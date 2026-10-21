@@ -1,0 +1,21 @@
+# OS / 编辑器垃圾
+Thumbs.db
+Desktop.ini
+*.log
+*.tmp
+~$*
+
+# 万一有人把软件本体拷进来，挡住
+6000/
+stdcd/
+bin/
+sdf/
+cst/
+data/
+ddf/
+dsbin/
+dev/
+*.exe
+*.dll
+*.dmb
+*.zip
