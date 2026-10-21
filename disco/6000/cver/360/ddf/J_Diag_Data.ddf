@@ -1,0 +1,27 @@
+; NCS繰り返し精度測定（_J_CUT_NCS）
+J_CN_AXIS			= "Z1" $Now			;動作軸
+J_CN_UNIT			= "MM" $Now			;ユニットモード
+J_CN_WORK_SIZE_SEL	= 1 $Now			;ワークサイズの入力方法選択
+										;(0:手入力、1:最大ﾜｰｸｻｲｽﾞ)
+J_CN_WORK_SIZE		= 203200000 $Now	;ワークサイズ直径
+J_CN_SPD			= 100000000 $Now	;送り速度
+J_CN_LIN			= 50 $Now			;セットアップ回数
+J_CN_ERR			= 3 $Now			;エラー許容回数
+J_CN_LAST_DIF		= 5000 $Now			;前回差分の許容値
+
+;NCS3用エラー回数許容値:デフォは技術管理シート:TC210430にて指示しており、
+;工場入力手間考慮にて下記としている。
+JIG_NCS3_MIST_L		= 50 $Now		;ミストエラー回数許容値
+JIG_NCS3_FSTD_L		= 5 $Now		;検出位置エラー回数許容値
+JIG_NCS3_ECCVOL_L	= 5 $Now		;偏芯量エラー回数許容値
+JIG_NCS3_ECCREG_L	= 5 $Now		;偏芯量記録エラー回数許容値
+JIG_NCS3_AFTNCS_L	= 20 $Now		;最終チェックエラー回数許容値
+JIG_NCS3_VOLERR_L	= 3 $Now		;VOLERR(透過チェック)エラー回数許容値
+
+;合否判定値
+;｢結果｣項目
+JIG_AS_JDGS	= 5000 $Now				;単一誤差
+JIG_AS_JDGM	= 5000 $Now				;累積誤差(±で見ます｡)
+;｢結果(NCS3)｣項目
+JIG_NCS3_JDGS	= 3000 $Now			;単一誤差
+JIG_NCS3_JDGM	= 3000 $Now			;累積誤差

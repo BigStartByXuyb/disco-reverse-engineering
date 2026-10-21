@@ -1,0 +1,158 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=OPEDEV0.SDM
+INCLUDE=$INC_SDS_DIS:1
+INCLUDE=$INC_INDEX_DIS:1
+
+!%%0 ComClr
+%%0 ModDevH 1 CLR	
+NSET NOW_HANDLE 0
+%%3 FileCountH 1
+%%0 ModDev CLR	! SECS‚ÍHANDLE0‘¤‚µ‚©ƒ`ƒFƒbƒN‚µ‚Ä‚¢‚È‚¢ˆ×’Ç‰Á
+NSET COMMENT 158										!‚µ‚Î‚ç‚­‚¨‘Ò‚¿‚­‚¾‚³‚¢
+SCMP $PRIV_SDF $DEVSDF && SSET SEL_DIR:1 ""				!
+SCMP $PRIV_SDF $DEVSDF && SSET TMP_SEL_DIR:1 ""			!
+SCMP $PRIV_SDF $DEVSDF && SSET TMP_DEV_NO:1 ""			!
+SCMP $PRIV_SDF $DEVSDF && %%3 NowDev CLR				!
+NSET NOW_HANDLE 1
+
+!%%3 NowDevH 1
+%%5 CmdToIPU "DISPLAY -1",%%5 CmdToIPU "wndset hide"
+
+%%6 SetMinPanel		! OpepaneÁ‚·
+
+!DeviceSearch
+DLLRTN DeviceSearch CreateAllItems #MMM_HWND "c:\\disco\\6000\\cver\\360\\dev\\"
+!%%3 FileCount
+
+! _DEV_LOG >>>>>
+NSET DEV_NEW 1		! “ÁŽê—p
+! _DEV_LOG <<<<<
+
+@CLOSE
+DLLRTN DeviceSearch HideDeviceSearchDlg
+
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE  *01,*02,*03,*04,*05,*08,*09
+DISABLE *06,*07,*10,*11,*12
+ENABLE	*13,*14,*15,*16,*18,*19
+DISABLE *17,*20
+
+ENABLE  *54,*55
+DISABLE *56
+ENABLE 	ENT
+
+ENABLE	*83,*84,*85,*89
+
+!
+!	‚s‚’‚…‚…‚u‚‰‚…‚—•‚s‚‚‚‚k‚‰‚“‚”
+!
+!	W: TreeView		eID,x,y,w,h,ŒŸõŠJŽnDir,•Û‘¶æ•¶Žš‚u‚l,font,•\Ž¦‚‚³,Command-List
+!	A: TabList		eID,x,y,w,h,“ÇžDir,“Çžƒtƒ@ƒCƒ‹,•\Ž¦€–Ú”,•Û‘¶•¶Žš‚u‚l,•Û‘¶€–Ú‚m‚,Font,•\Ž¦‚‚³
+!
+!	’Ç‰ÁƒRƒ}ƒ“ƒhFREAD_TABLIST ƒ^ƒuƒŠƒXƒg‚Ì“à—eÄ•\Ž¦
+!
+!	“®ìà–¾:TreeView‚ÍŒŸõŠJŽnDirˆÈ‰º‚Ì‚ÌƒcƒŠ[‚ðì¬A‰‰ñ‚Í‚±‚ÌDir‚ð•Û‘¶æVM‚Ö“ü‚êAƒRƒ}ƒ“ƒh‚ð‹N“®B
+!				“¯‚¶‚­AƒcƒŠ[‚Ìƒm[ƒh‚ð‘I‘ð‚³‚ê‚é‚ÆA‚»‚Ìƒm[ƒh‚Ìƒtƒ‹ƒpƒX‚ð•Û‘¶æVM‚Ö‚¢‚êAƒRƒ}ƒ“ƒh‚ð‹N“®B
+!
+!			TabList‚Í“Çž‚ÝæDir‚É“Çž‚Ýƒtƒ@ƒCƒ‹‚ª—L‚ê‚ÎA‚»‚ê‚ð“Ç‚Ýž‚ÝŽw’è‚³‚ê‚½€–Ú”•ª•\Ž¦‚·‚éB
+!				‘I‘ð‚³‚ê‚é‚ÆAŽw’è‚³‚ê‚½•Û‘¶€–ÚNo‚Ìƒf[ƒ^‚ðØ‚èo‚µAe‚ÉƒeƒLƒXƒg‚©ƒ‰ƒxƒ‹‚ªŽw’è‚³‚ê‚Ä‚¢‚ê‚ÎA
+!				‚»‚±‚É•\Ž¦‚µ‚Ü‚·B
+!				VM_UPDATE‚ÅŽw’èVM‚Ö‚»‚Ìƒf[ƒ^‚ð•Û‘¶‚µ‚Ü‚·B
+!
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"ƒfƒoƒCƒXƒf[ƒ^ƒŠƒXƒg",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L03,^F01,1040, 60,  90,  20,"ŒÂ",
+
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"ÇÐ¸î²ÎÊý±í",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L03,^F01,1040, 60,  90,  20,"¸ö",
+!	^L04,^F01,670, 30, 90, 20,"²ÎÊý×ÜÊý",
+!	^L05,^F01,670, 60, 80, 20,"²ÎÊý",
+!	^L06,^F01,830, 30, 80, 20,"¸ö",
+!	^L07,^F01,830, 60, 80, 20,"¸ö",
+
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"¤Á³Î°Ñ¼Æªí",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L03,^F01,1040, 60,  90,  20,"­Ó",
+!	^L04,^F01,670, 30, 90, 20,"°Ñ¼ÆÁ`¼Æ",
+!	^L05,^F01,670, 60, 80, 20,"°Ñ¼Æ",
+!	^L06,^F01,830, 30, 80, 20,"­Ó",
+!	^L07,^F01,830, 60, 80, 20,"­Ó",
+!	
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"µð¹ÙÀÌ½º µ¥ÀÌÅÍ ¸ñ·Ï",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L03,^F01,1040, 60,  90,  20,"°³",
+!	^L04,^F01,670, 30, 110, 20,"µ¥ÀÌÅÍ ÃÑ¼ö",
+!	^L05,^F01,670, 60, 80, 20,"µ¥ÀÌÅÍ",
+!	^L06,^F01,830, 30, 80, 20,"°³",
+!	^L07,^F01,830, 60, 80, 20,"°³",
+
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Device Data List",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L03,^F01,1040, 60,  90,  20,"",
+!	^L04,^F01,670, 30, 90, 20,"Sum total",
+!	^L05,^F01,670, 60, 80, 20,"Data sum",
+
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!^B11,^F02,872, 20,134, 70,"",FONT7,1211
+!^B13,^F02,872,180,134, 70,"",FONT7,1213
+?if %%0 ChkCndBdCheck "SUBCT"
+!Read Only(SubC/T Z1)
+^B12,^F02,1118,128, 134,  70,"SubC/T cond.\ndata(Z1)\n(Read Only)",,
+!Read Only(SubC/T Z2)
+^B13,^F02,1118,206, 134,  70,"SubC/T cond.\ndata(Z2)\n(Read Only)",,
+?endif
+!Read Only
+^B14,^F02,1118,284, 134,  70,"C/T processing\ndata\n(Read Only)",,
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+!‘I‘ð‚µ‚Ä‚¢‚éÌ«ÙÀÞ‚Ì•\Ž¦
+^T01,^F01,100, 50, 225,  30,TMP_SEL_DIR:1,S,,*,2,,RYL,,,FONT6
+!‘I‘ð‚µ‚Ä‚¢‚éÃÞÊÞ²½No‚Ì•\Ž¦
+^T02,^F01,335, 50, 505,  30,TMP_DEV_NO:1,S,,*,0,,,,,FONT1
+
+!	^W01,^F01, 15, 80,230,380,$ENV_DEV,SEL_DIR:1,FONT6,50,10,1810,1811,0,%%3 SetDirH 1 D,%%3 FileCountH 1,READ_TABLIST
+!	^A01,^T02,250, 80,610,380,SEL_DIR:1,TAB_LIST_NAME,2,SELNAME:1,1,FONT6,50,2,20,20,10000
+
+
+!Ì§²Ù”‚Ì•\Ž¦(ÊÝÄÞÙ‚Í0‚Ì‚Ü‚Ü)
+^T03,^F01,865, 50,  70,  30,DEV_SUB_FILE,N,4,*,2,,RYL,
+^L10,^T03,940, 55,15,20,"/",FONT0,0,"",2
+^T04,^F01,960, 50,  70,  30,DEV_TOTAL_FILE,B,4,*,2,,RYL,
+
+
+@FKEY
+^*54,%%0 ComClr,MENU $DEVSDF
+^ENT,SSET TMP_DEV_NO:1 $TMP_DEV_NORSV,UPDATE_VM:1,%%3 SelDataH 1 D,SSET MOD_DEV $DEV_NO:1,%%2 RH1 1 $ENV_DEV, SECSEVT 73,KEYSIM ^*NOERR
+^*NOERR,%%0 ChkStdDevDataH 1 0 && %%0 SetDevOpenSdf 1 0,KEYSIM ^*OPEN_DEV2 ||  %%0 SetDevOpenSdf 1 1,KEYSIM ^*OPEN_DEV2
+^*OPEN_DEV2,SSET PASS_GO $DEV_OPEN_SDF,%%0 PassChk CHECK DEV1 && SSET DEVSDF1 $PRESENT_SDF,SSET DEVSDF2 $PRESENT_SDF ,MENU $PASS_SDF
+
+
+?if %%0 ChkCndBdCheck "SUBCT"
+^B12,NCMP #EP_DRESSF 1 {AND} NNCP #EP_TOTAL_CUT_L[0] 0 && %%0 MakeDevNoH 1 $PB_DEV_NO_Z1,KEYSIM ^B90 || NSET COMMENT 73
+^B13,NCMP #EP_DRESSF 1 {AND} NNCP #EP_TOTAL_CUT_L[1] 0 && %%0 MakeDevNoH 1 $PB_DEV_NO_Z2,KEYSIM ^B90 || NSET COMMENT 73
+^B90,%%2 RH1 1 $ENV_DEV,%%6 SetMinPanel,SSET DEVSDF2 $PRESENT_SDF,%%0 SetDevOpenSdf 1 1,MENU $DEV_OPEN_SDF
+?endif
+^B14,NSET LCL_STD_UPDATE_NG 1,KEYSIM ^*DEV_WR_NG
+^*21,MENU IMAGE_IMPORT.SDF
+!	^B21,=^*21
+
+^B16,=^*54
+^B15,=^ENT
+
+@END

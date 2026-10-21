@@ -1,0 +1,222 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+INCLUDE=$INC_ALL_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+
+%%2 DriveInit
+NSET USER_AXIS_COMFIRM 0
+
+@MAIN
+DISABLE *0A,*0B
+DISABLE	*01,*02,*03,*04,*05,*06,*07,*08,*09,*10
+DISABLE	*51,*52,*53,*55,*56,*57
+ENABLE  *54
+ENABLE  *85
+DISABLE ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"軸ドライバパラメータ書き込み内容確認",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L11,^F01,110,130, 690,  30,"※書き込む軸をもう一度確認してください",FONT7
+
+?if NCMP #USER_AXISPW_W_TYPE 0
+^L03,^L11,110,190, 720,  30,"調整していない初期パラメータ",FONT3
+!^L12,^F01, 50,200,600,30,"調整していない初期のデータを書き込みます"
+?endif
+
+?if NCMP #USER_AXISPW_W_TYPE 1
+^L04,^L11,110,190, 720,  30,"最後に保存された調整パラメータ",FONT3
+^L22,^L04,175,230, 170,  20,"保存日時"
+?endif
+
+?if NCMP #USER_AXISPW_W_TYPE 2
+^L05,^L11,110,190, 720,  30,"外部メディアに保存されたパラメータ",FONT3
+^L23,^L05,175,230, 170,  20,"保存日時"
+?endif
+
+!-------------------------------------注意書-------------------------------------------------------------
+^L30,^F01,110,320, 970, 190,"",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L31,^L30,130,330, 915,  30,"■本機能の説明■",FONT3,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L32,^L30,130,360, 915,  20,"・本機能は、故障等による軸ドライバの交換などで、軸ドライバにパラメータを",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L33,^L30,130,380, 915,  20,"　書き込む必要がある場合に使用する機能です。",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L34,^L30,130,410, 915,  20,"・軸ドライバを機械に接続後に実行してください。",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L35,^L30,130,440, 915,  20,"・作業は、ディスコカスタマーエンジニアの指示、依頼によって行ってください。",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L36,^L30,130,460, 915,  20,"　指示無く作業を行った場合、予期せぬ動作により、機械が故障・破損したり、",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L37,^L30,130,480, 915,  20,"　その結果が安全に関して重大な影響を与えるおそれがあります。",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"Content Confirmation Of Writing Axis Driver Parameter",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L11,^F01,110,130, 690,  30,"CAUTION! Please confirm the writing axis again.",FONT7
+
+?if NCMP #USER_AXISPW_W_TYPE 0
+^L03,^L11,110,190, 720,  30,"Not adjusting initial parameters",FONT3
+!^L12,"Writing the data that is not adjusted to axis driver."
+?endif
+
+?if NCMP #USER_AXISPW_W_TYPE 1
+^L04,^L11,110,190, 720,  30,"Last saved adjusted parameters",FONT3
+^L22,^L04,175,230, 170,  20,"Saved date"
+?endif
+
+?if NCMP #USER_AXISPW_W_TYPE 2
+^L05,^L11,110,190, 720,  30,"Parameters stored in the external media",FONT3
+^L23,^L05,175,230, 170,  20,"Saved date"
+?endif
+
+!-------------------------------------注意書-------------------------------------------------------------
+^L30,^F01,110,320, 970, 190,"",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L31,^L30,130,330, 915,  30,"[Description of this function]",FONT3,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L32,^L30,130,360, 915,  20,"-Use this function to write parameters into the axis driver if you need to ",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L33,^L30,130,380, 915,  20,"  update the parameters or during after replacing an axis driver.",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L34,^L30,130,410, 915,  20,"-Please make sure the axis drivers is connected before using this function.",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L35,^L30,130,440, 915,  20,"-Please follow the instruction of Disco customer engineer when run this function.",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L36,^L30,130,460, 915,  20,"  Running this function without the instruction can make the unexpected behavior\,",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L37,^L30,130,480, 915,  20,"  machine failure or damage. As a result might be have a sifnificant impact on safety.",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"Content Confirmation Of Writing Axis Driver Parameter",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L11,^F01,110,130, 690,  30,"CAUTION! Please confirm the writing axis again.",FONT7
+
+?if NCMP #USER_AXISPW_W_TYPE 0
+^L03,^L11,110,190, 720,  30,"Not adjusting initial parameters",FONT3
+!^L12,"Writing the data that is not adjusted to axis driver."
+?endif
+
+?if NCMP #USER_AXISPW_W_TYPE 1
+^L04,^L11,110,190, 720,  30,"Last saved adjusted parameters",FONT3
+^L22,^L04,175,230, 170,  20,"Saved date"
+?endif
+
+?if NCMP #USER_AXISPW_W_TYPE 2
+^L05,^L11,110,190, 720,  30,"Parameters stored in the external media",FONT3
+^L23,^L05,175,230, 170,  20,"Saved date"
+?endif
+
+!-------------------------------------注意書-------------------------------------------------------------
+^L30,^F01,110,320, 970, 190,"",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L31,^L30,130,330, 915,  30,"[Description of this function]",FONT3,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L32,^L30,130,360, 915,  20,"-Use this function to write parameters into the axis driver if you need to ",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L33,^L30,130,380, 915,  20,"  update the parameters or during after replacing an axis driver.",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L34,^L30,130,410, 915,  20,"-Please make sure the axis drivers is connected before using this function.",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L35,^L30,130,440, 915,  20,"-Please follow the instruction of Disco customer engineer when run this function.",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L36,^L30,130,460, 915,  20,"  Running this function without the instruction can make the unexpected behavior\,",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L37,^L30,130,480, 915,  20,"  machine failure or damage. As a result might be have a sifnificant impact on safety.",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"Content Confirmation Of Writing Axis Driver Parameter",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L11,^F01,110,130, 690,  30,"CAUTION! Please confirm the writing axis again.",FONT7
+
+?if NCMP #USER_AXISPW_W_TYPE 0
+^L03,^L11,110,190, 720,  30,"Not adjusting initial parameters",FONT3
+!^L12,"Writing the data that is not adjusted to axis driver."
+?endif
+
+?if NCMP #USER_AXISPW_W_TYPE 1
+^L04,^L11,110,190, 720,  30,"Last saved adjusted parameters",FONT3
+^L22,^L04,175,230, 170,  20,"Saved date"
+?endif
+
+?if NCMP #USER_AXISPW_W_TYPE 2
+^L05,^L11,110,190, 720,  30,"Parameters stored in the external media",FONT3
+^L23,^L05,175,230, 170,  20,"Saved date"
+?endif
+
+!-------------------------------------注意書-------------------------------------------------------------
+^L30,^F01,110,320, 970, 190,"",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L31,^L30,130,330, 915,  30,"[Description of this function]",FONT3,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L32,^L30,130,360, 915,  20,"-Use this function to write parameters into the axis driver if you need to ",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L33,^L30,130,380, 915,  20,"  update the parameters or during after replacing an axis driver.",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L34,^L30,130,410, 915,  20,"-Please make sure the axis drivers is connected before using this function.",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L35,^L30,130,440, 915,  20,"-Please follow the instruction of Disco customer engineer when run this function.",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L36,^L30,130,460, 915,  20,"  Running this function without the instruction can make the unexpected behavior\,",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L37,^L30,130,480, 915,  20,"  machine failure or damage. As a result might be have a sifnificant impact on safety.",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Content Confirmation Of Writing Axis Driver Parameter",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L11,^F01,110,130, 690,  30,"CAUTION! Please confirm the writing axis again.",FONT7
+
+?if NCMP #USER_AXISPW_W_TYPE 0
+^L03,^L11,110,190, 720,  30,"Not adjusting initial parameters",FONT3
+!^L12,"Writing the data that is not adjusted to axis driver."
+?endif
+
+?if NCMP #USER_AXISPW_W_TYPE 1
+^L04,^L11,110,190, 720,  30,"Last saved adjusted parameters",FONT3
+^L22,^L04,175,230, 170,  20,"Saved date"
+?endif
+
+?if NCMP #USER_AXISPW_W_TYPE 2
+^L05,^L11,110,190, 720,  30,"Parameters stored in the external media",FONT3
+^L23,^L05,175,230, 170,  20,"Saved date"
+?endif
+
+!-------------------------------------注意書-------------------------------------------------------------
+^L30,^F01,110,320, 970, 190,"",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L31,^L30,130,330, 915,  30,"[Description of this function]",FONT3,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L32,^L30,130,360, 915,  20,"-Use this function to write parameters into the axis driver if you need to ",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L33,^L30,130,380, 915,  20,"  update the parameters or during after replacing an axis driver.",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L34,^L30,130,410, 915,  20,"-Please make sure the axis drivers is connected before using this function.",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L35,^L30,130,440, 915,  20,"-Please follow the instruction of Disco customer engineer when run this function.",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L36,^L30,130,460, 915,  20,"  Running this function without the instruction can make the unexpected behavior\,",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L37,^L30,130,480, 915,  20,"  machine failure or damage. As a result might be have a sifnificant impact on safety.",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+
+^L01,^F01,135, 60, 140,  20,"Axis"
+^T01,^L01,275, 55, 220,  25,USER_AXISPW_SEL_N,S,20,*,1
+
+^L02,^L01,135, 90, 140,  20,"Driver Type"
+^T02,^L02,275, 85, 220,  25,$AXIS_SLAVE_NAME[#USER_AXISPW_DOKO],S,20,*,1
+
+?if NCMP #USER_AXISPW_W_TYPE 1
+^T22,^L22,345,225, 220,  25,$AXIS_PARA_INFO_TIME,S,30,*,1
+?endif
+
+?if NCMP #USER_AXISPW_W_TYPE 2
+^T32,^L22,345,225, 220,  25,$AXIS_PARA_INFO_TIME,S,30,*,1
+?endif
+
+^B01,^F01,920,140, 140, 140,"",,32164,
+
+?if NCMP #USER_AXISPW_W_TYPE 2
+?if SCMP $KIND_OF_OS WindowsXP
+^L20,^F02,1110, 60, 140,  20,"External Unit",FONT1
+^T01,^L20,1110, 80, 130,  25,$TEMP_DRIVE_DISP,S,10,*,2,,RYL,,
+?endif
+?endif
+
+!Exit
+^B54,^F02,1118,596, 134,  70,"",FONT7,1216
+
+@FKEY
+
+^B54,MENU UserAxisParamWSel.SDF
+
+?if NCMP #USER_AXISPW_W_TYPE 0
+^B01,%%0 FunctionConfirm "2 USER_AXIS_COMFIRM 2447",NSET AXP_LOG_PAT 6,%%0 ComClr,%%0 AxisDefParaRead "0 $ENV_CST $MC_NAME DAT $USER_AXISPW_SEL",KEYSIM ^*85
+?endif
+
+?if NCMP #USER_AXISPW_W_TYPE 1
+^B01,%%0 FunctionConfirm "2 USER_AXIS_COMFIRM 2447",NSET AXP_LOG_PAT 7,%%0 ComClr,%%0 AxisParaDatRead "0 $ENV_DATA AXIS_PARA DAT $USER_AXISPW_SEL",KEYSIM ^*85
+?endif
+
+?if NCMP #USER_AXISPW_W_TYPE 2
+^B01,%%0 FunctionConfirm "2 USER_AXIS_COMFIRM 2447",NSET AXP_LOG_PAT 8,%%0 ComClr,%%2 DriveSelect "READ",%%0 AxisParaDatRead "0 $TEMP_ENV_DRIVE_PATH DATA\AXIS_PARA DAT $USER_AXISPW_SEL",KEYSIM ^*85 || %%2 DriveInit
+?endif
+
+^*85,NSET COMMENT 158,%%2 RunBat $ENV_DDF AXPR_UTY.BAT "TAIHI $ENV_DATA",%%0 AxisParamWR "WRITE $USER_AXISPW_SEL",%%0 AxisParamWR "READ $USER_AXISPW_SEL",%%0 AxisDrvInfoSet "$USER_AXISPW_SEL",%%1 DmWrite "$ENV_DATA AXIS_PARA DAT $ENV_DDF AXIS_PARA DDF",%%2 RunBat $ENV_DDF AXPR_UTY.BAT "REN $ENV_DATA",MENU UserAxisParamWEnd.SDF || %%2 DriveInit
+
+@LOOP
+%%2 DriveScan
+
+
+@END

@@ -1,0 +1,96 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+INCLUDE=$INC_ALL_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+
+%%5 CmdToIPU "DISPLAY -1",%%5 CmdToIPU "wndset hide"
+
+@MAIN
+DISABLE *0A,*0B
+DISABLE *01,*02,*03,*04,*05,*06,*07,*08,*09,*10
+
+ENABLE  *54,*55
+DISABLE *56
+ENABLE 	ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"僨僶僀僗僨乕僞堏摦   (3.3)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,100, 95, 250,  20,"堏摦尦",
+^L02,^L01,100,155, 250,  20,"堏摦愭",
+^L03,^L01,200, 60, 250,  20,"僨傿儗僋僩儕",
+^L04,^L03,550, 60, 250,  20,"僨僶僀僗僨乕僞 No.",
+
+^L05,^L02,100,235, 990,  20,"堏摦愭偺僨傿儗僋僩儕傪慖傫偱壓偝偄丅",FONT9,,,5
+^L06,^L05,100,260, 990,  20,"ENTER儃僞儞偱堏摦傪幚峴偟傑偡丅",FONT9,,,5
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"切割参数移动  (3.3)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,100, 95, 250,  20,"移动对象",
+^L02,^L01,100,155, 250,  20,"移动地点",
+^L03,^L01,200, 60, 250,  20,"目录",
+^L04,^L03,550, 60, 250,  20,"切割参数 No.",
+
+^L05,^L02,100,235, 990,  20,"请选择移动地点的目录。",FONT9,,,5
+^L06,^L05,100,260, 990,  20,"按ENTER钮实行移动。",FONT9,,,5
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"ち澄把计簿笆  (3.3)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,100, 95, 250,  20,"簿笆癸禜",
+^L02,^L01,100,155, 250,  20,"簿笆翴",
+^L03,^L01,200, 60, 250,  20,"ヘ魁",
+^L04,^L03,550, 60, 250,  20,"ち澄把计 No.",
+
+^L05,^L02,100,235, 990,  20,"叫匡拒簿笆翴ヘ魁",FONT9,,,5
+^L06,^L05,100,260, 990,  20,"ENTER秙龟︽簿笆",FONT9,,,5
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"叼官捞胶 单捞磐 捞悼 (3.3)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,100, 95, 250,  20,"盔夯",
+^L02,^L01,100,155, 250,  20,"捞悼厘家",
+^L03,^L01,200, 60, 250,  20,"叼泛配府",
+^L04,^L03,550, 60, 250,  20,"叼官捞胶 单捞磐 No.",
+
+^L05,^L02,100,235, 990,  20,"捞悼厘家狼 叼泛配府甫 急琶秦林技夸.",FONT9,,,5
+^L06,^L05,100,260, 990,  20,"ENTER滚瓢栏肺 捞悼阑 角青钦聪促.",FONT9,,,5
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Device Data Move     (3.3)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,100, 95, 250,  20,"from",
+^L02,^L01,100,155, 250,  20,"to",
+^L03,^L01,200, 60, 250,  20,"Directory",
+^L04,^L03,550, 60, 250,  20,"Device data No.",
+
+^L05,^L02,100,235, 990,  20,"Choose the destination directory to transfer.",FONT9,,,5
+^L06,^L05,100,260, 990,  20,"Transferring the data can be achieved by pressing the ENTER button.",FONT9,,,5
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!^F01,    , 5, 0,1005,508,"僨僶僀僗僨乕僞堏摦   (3.3)",FONT4
+!^B11,^F02,872, 20,134, 70,"Start",FONT7
+!^B12,^F02,872,100,134, 70,"Stop",FONT7
+!^B13,^F02,872,180,134, 70,"",FONT7
+!^B14,^F02,872,260,134, 70,"",FONT7
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+!^L01,^F01,300,120,160, 20,"堏摦尦",
+^T01,^L01,200, 85, 345,  35,DEV_DIR:1,S,30,*,1,RYL,,,,FONT1
+^T02,^T01,550, 85, 475,  35,TMP_DEV_NO:1,S,50,*,1,RYL,,,,FONT1
+
+!^L02,^F01,295,175, 60, 20,"堏摦愭",
+^C01,^L02,200,145, 345, 300,NEW_DEV_DIR:1,S,30,*,FONT1,30
+^D01,^C01,DEV_DIR_LST[0]:1,,201
+
+@FKEY
+^*54,MENU OPEDEV0.SDF
+^ENT,UPDATE_VM:1,%%3 CopyDevH 1 Move,SECSEVT 124,MENU OPEDEV0.SDF
+
+^B16,=^*54
+^B15,=^ENT
+
+@END

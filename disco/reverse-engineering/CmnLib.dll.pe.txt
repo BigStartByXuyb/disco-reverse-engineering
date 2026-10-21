@@ -1,0 +1,442 @@
+
+Dump of file 6000\cver\360\bin\CmnLib.dll
+
+PE signature found
+
+File Type: DLL
+
+FILE HEADER VALUES
+             14C machine (x86)
+               5 number of sections
+        4FED16E4 time date stamp Fri Jun 29 10:45:56 2012
+               0 file pointer to symbol table
+               0 number of symbols
+              E0 size of optional header
+            2102 characteristics
+                   Executable
+                   32 bit word machine
+                   DLL
+
+OPTIONAL HEADER VALUES
+             10B magic # (PE32)
+            8.00 linker version
+            9000 size of code
+            A000 size of initialized data
+               0 size of uninitialized data
+            966E entry point (1000966E)
+            1000 base of code
+            A000 base of data
+        10000000 image base (10000000 to 10015FFF)
+            1000 section alignment
+            1000 file alignment
+            4.00 operating system version
+            0.00 image version
+            4.00 subsystem version
+               0 Win32 version
+           16000 size of image
+            1000 size of headers
+           19F5A checksum
+               2 subsystem (Windows GUI)
+               0 DLL characteristics
+          100000 size of stack reserve
+            1000 size of stack commit
+          100000 size of heap reserve
+            1000 size of heap commit
+               0 loader flags
+              10 number of directories
+            F000 [    1B03] RVA [size] of Export Directory
+            E6DC [      78] RVA [size] of Import Directory
+           14000 [     4D8] RVA [size] of Resource Directory
+               0 [       0] RVA [size] of Exception Directory
+               0 [       0] RVA [size] of Certificates Directory
+           15000 [     C84] RVA [size] of Base Relocation Directory
+               0 [       0] RVA [size] of Debug Directory
+               0 [       0] RVA [size] of Architecture Directory
+               0 [       0] RVA [size] of Global Pointer Directory
+               0 [       0] RVA [size] of Thread Storage Directory
+            E440 [      40] RVA [size] of Load Configuration Directory
+               0 [       0] RVA [size] of Bound Import Directory
+            A000 [     1CC] RVA [size] of Import Address Table Directory
+               0 [       0] RVA [size] of Delay Import Directory
+               0 [       0] RVA [size] of COM Descriptor Directory
+               0 [       0] RVA [size] of Reserved Directory
+
+
+SECTION HEADER #1
+   .text name
+    8DB8 virtual size
+    1000 virtual address (10001000 to 10009DB7)
+    9000 size of raw data
+    1000 file pointer to raw data (00001000 to 00009FFF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+60000020 flags
+         Code
+         Execute Read
+
+SECTION HEADER #2
+  .rdata name
+    6B03 virtual size
+    A000 virtual address (1000A000 to 10010B02)
+    7000 size of raw data
+    A000 file pointer to raw data (0000A000 to 00010FFF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+40000040 flags
+         Initialized Data
+         Read Only
+
+  Section contains the following exports for CmnLib.dll
+
+    00000000 characteristics
+    4FED16E4 time date stamp Fri Jun 29 10:45:56 2012
+        0.00 version
+           1 ordinal base
+         141 number of functions
+         141 number of names
+
+    ordinal hint RVA      name
+
+          1    0 00001530 ??0CApiBinaryCommand@@QAE@XZ
+          2    1 00001000 ??0CDevBase@@QAE@ABV0@@Z
+          3    2 00003DD0 ??0CDevBase@@QAE@XZ
+          4    3 00001010 ??0CDevEthernet@@QAE@ABV0@@Z
+          5    4 00003E20 ??0CDevEthernet@@QAE@PAU_ST_ETHERNET_CONNECTION_INFORMATION@@@Z
+          6    5 00001200 ??0CDevRs232c@@QAE@ABV0@@Z
+          7    6 00005920 ??0CDevRs232c@@QAE@PAU_ST_RS232C_CONNECTION_INFORMATION@@@Z
+          8    7 00001480 ??0CDevUsb@@QAE@ABV0@@Z
+          9    8 000084E0 ??0CDevUsb@@QAE@PAU_ST_USB_CONNECTION_INFORMATION@@@Z
+         10    9 00008B00 ??0CUtilDebug@@QAE@XZ
+         11    A 00008B10 ??1CApiBinaryCommand@@QAE@XZ
+         12    B 00005A30 ??1CDevBase@@QAE@XZ
+         13    C 00005A30 ??1CDevEthernet@@QAE@XZ
+         14    D 00005A30 ??1CDevRs232c@@QAE@XZ
+         15    E 00005A30 ??1CDevUsb@@QAE@XZ
+         16    F 00008B10 ??1CUtilDebug@@QAE@XZ
+         17   10 00001500 ??4CApiBinaryCommand@@QAEAAV0@ABV0@@Z
+         18   11 00001520 ??4CDevBase@@QAEAAV0@ABV0@@Z
+         19   12 00001110 ??4CDevEthernet@@QAEAAV0@ABV0@@Z
+         20   13 00001340 ??4CDevRs232c@@QAEAAV0@ABV0@@Z
+         21   14 000014C0 ??4CDevUsb@@QAEAAV0@ABV0@@Z
+         22   15 00001520 ??4CUtilDebug@@QAEAAV0@ABV0@@Z
+         23   16 0000AB40 ??_7CDevBase@@6B@
+         24   17 0000AB60 ??_7CDevEthernet@@6B@
+         25   18 0000AB80 ??_7CDevRs232c@@6B@
+         26   19 0000ABA0 ??_7CDevUsb@@6B@
+         27   1A 00005690 ?AnalyzeData@CDevEthernet@@AAE?AW4eRETURN_CODE@@H@Z
+         28   1B 000080A0 ?AnalyzeData@CDevRs232c@@AAE?AW4eRETURN_CODE@@H@Z
+         29   1C 00005840 ?CallRecvAndSendCallBack@CDevEthernet@@AAE?AW4eRETURN_CODE@@PAE@Z
+         30   1D 00008380 ?CallRecvAndSendCallBack@CDevRs232c@@AAE?AW4eRETURN_CODE@@PAE@Z
+         31   1E 00005790 ?CallRecvCallBack@CDevEthernet@@AAE?AW4eRETURN_CODE@@PAE@Z
+         32   1F 000082C0 ?CallRecvCallBack@CDevRs232c@@AAE?AW4eRETURN_CODE@@PAE@Z
+         33   20 00001760 ?ChangeConnection@CApiBinaryCommand@@QAE?AW4eRETURN_CODE@@PAU_ST_CONNECTION_INFORMATION@@@Z
+         34   21 00001BC0 ?ChangeConnectionMain@CApiBinaryCommand@@AAE?AW4eRETURN_CODE@@PAU_ST_CONNECTION_INFORMATION@@@Z
+         35   22 00003DE0 ?Close@CDevBase@@UAE?AW4eRETURN_CODE@@XZ
+         36   23 00004180 ?Close@CDevEthernet@@UAE?AW4eRETURN_CODE@@XZ
+         37   24 000060B0 ?Close@CDevRs232c@@UAE?AW4eRETURN_CODE@@XZ
+         38   25 000086B0 ?Close@CDevUsb@@UAE?AW4eRETURN_CODE@@XZ
+         39   26 00001850 ?CloseConnection@CApiBinaryCommand@@QAE?AW4eRETURN_CODE@@XZ
+         40   27 00008CE0 ?CloseLog@CUtilDebug@@SAXXZ
+         41   28 00006C30 ?ComEvtRecvThread@CDevRs232c@@CGIPAX@Z
+         42   29 00006C80 ?ComEvtRecvThreadMain@CDevRs232c@@AAE?AW4eRETURN_CODE@@XZ
+         43   2A 000091D0 ?CreateLogFile@CUtilDebug@@CAXXZ
+         44   2B 00008460 ?CreateSum@CDevRs232c@@AAEEPAEH@Z
+         45   2C 00003DE0 ?EndControllerSimulator@CDevBase@@UAE?AW4eRETURN_CODE@@XZ
+         46   2D 00004720 ?EndControllerSimulator@CDevEthernet@@UAE?AW4eRETURN_CODE@@XZ
+         47   2E 000067B0 ?EndControllerSimulator@CDevRs232c@@UAE?AW4eRETURN_CODE@@XZ
+         48   2F 00004FB0 ?EthEvtRecvThread@CDevEthernet@@CGIPAX@Z
+         49   30 00005000 ?EthEvtRecvThreadMain@CDevEthernet@@AAE?AW4eRETURN_CODE@@XZ
+         50   31 00001B20 ?GetConnectionStatus@CApiBinaryCommand@@QAE?AW4eRETURN_CODE@@XZ
+         51   32 00009290 ?GetCurrentDateTimeString@CUtilDebug@@SAXPA_WH@Z
+         52   33 00001B70 ?GetProgress@CApiBinaryCommand@@QAE?AW4eRETURN_CODE@@PAH@Z
+         53   34 00003E00 ?GetProgress@CDevBase@@UAE?AW4eRETURN_CODE@@PAH@Z
+         54   35 000044B0 ?GetProgress@CDevEthernet@@UAE?AW4eRETURN_CODE@@PAH@Z
+         55   36 000063D0 ?GetProgress@CDevRs232c@@UAE?AW4eRETURN_CODE@@PAH@Z
+         56   37 000088C0 ?GetProgress@CDevUsb@@UAE?AW4eRETURN_CODE@@PAH@Z
+         57   38 00003DE0 ?GetStatus@CDevBase@@UAE?AW4eRETURN_CODE@@XZ
+         58   39 00004460 ?GetStatus@CDevEthernet@@UAE?AW4eRETURN_CODE@@XZ
+         59   3A 00006370 ?GetStatus@CDevRs232c@@UAE?AW4eRETURN_CODE@@XZ
+         60   3B 00008860 ?GetStatus@CDevUsb@@UAE?AW4eRETURN_CODE@@XZ
+         61   3C 00008D20 ?Log@CUtilDebug@@SAXPB_WH0ZZ
+         62   3D 00008EC0 ?LogBinary@CUtilDebug@@SAXPB_WHPAXH0ZZ
+         63   3E 00003DE0 ?Open@CDevBase@@UAE?AW4eRETURN_CODE@@XZ
+         64   3F 00003EE0 ?Open@CDevEthernet@@UAE?AW4eRETURN_CODE@@XZ
+         65   40 00005A40 ?Open@CDevRs232c@@UAE?AW4eRETURN_CODE@@XZ
+         66   41 00008550 ?Open@CDevUsb@@UAE?AW4eRETURN_CODE@@XZ
+         67   42 00001560 ?OpenConnection@CApiBinaryCommand@@QAE?AW4eRETURN_CODE@@PAU_ST_CONNECTION_INFORMATION@@@Z
+         68   43 00008B20 ?OpenLog@CUtilDebug@@SAXPAUHINSTANCE__@@@Z
+         69   44 00004890 ?OpenSocket@CDevEthernet@@AAE?AW4eRETURN_CODE@@PADGH@Z
+         70   45 000053D0 ?RecvData@CDevEthernet@@AAE?AW4eRETURN_CODE@@XZ
+         71   46 000070B0 ?RecvData@CDevRs232c@@AAE?AW4eRETURN_CODE@@XZ
+         72   47 00005190 ?ReportStatusEvent@CDevEthernet@@AAE?AW4eRETURN_CODE@@XZ
+         73   48 00006F70 ?ReportStatusEvent@CDevRs232c@@AAE?AW4eRETURN_CODE@@K@Z
+         74   49 00001E40 ?ResetConnection@CApiBinaryCommand@@AAEXXZ
+         75   4A 00007530 ?SearchCommand@CDevRs232c@@AAEHH@Z
+         76   4B 00004570 ?Send@CDevEthernet@@QAE?AW4eRETURN_CODE@@PAXH@Z
+         77   4C 000064B0 ?Send@CDevRs232c@@QAE?AW4eRETURN_CODE@@PAXHH@Z
+         78   4D 000018F0 ?SendAndReceive@CApiBinaryCommand@@QAE?AW4eRETURN_CODE@@PAXH0HPAH@Z
+         79   4E 00003DF0 ?SendAndReceive@CDevBase@@UAE?AW4eRETURN_CODE@@PAXH0HPAH@Z
+         80   4F 00004310 ?SendAndReceive@CDevEthernet@@UAE?AW4eRETURN_CODE@@PAXH0HPAH@Z
+         81   50 00006220 ?SendAndReceive@CDevRs232c@@UAE?AW4eRETURN_CODE@@PAXH0HPAH@Z
+         82   51 00008710 ?SendAndReceive@CDevUsb@@UAE?AW4eRETURN_CODE@@PAXH0HPAH@Z
+         83   52 00001C60 ?SendAndReceiveMain@CApiBinaryCommand@@AAE?AW4eRETURN_CODE@@PAXH0HPAH@Z
+         84   53 00004D50 ?SendAndReceiveMain@CDevEthernet@@AAE?AW4eRETURN_CODE@@PAXH0HPAH@Z
+         85   54 000067D0 ?SendAndReceiveMain@CDevRs232c@@AAE?AW4eRETURN_CODE@@PAXH0HPAHH@Z
+         86   55 00008920 ?SendAndReceiveMain@CDevUsb@@IAE?AW4eRETURN_CODE@@PAXH0HPAH@Z
+         87   56 000065E0 ?SendDirectAndRecvDirect@CDevRs232c@@QAE?AW4eRETURN_CODE@@PAXH0HPAH@Z
+         88   57 00004EC0 ?SendMain@CDevEthernet@@AAE?AW4eRETURN_CODE@@PAXH@Z
+         89   58 00006960 ?SendMain@CDevRs232c@@AAE?AW4eRETURN_CODE@@PAXHH@Z
+         90   59 00004500 ?SetRecvCallback@CDevEthernet@@QAE?AW4eRETURN_CODE@@PAXHP6G?AW42@H@Z@Z
+         91   5A 00006440 ?SetRecvCallback@CDevRs232c@@QAE?AW4eRETURN_CODE@@PAXHP6G?AW42@H@Z@Z
+         92   5B 00004740 ?StartChildSocket@CDevEthernet@@IAE?AW4eRETURN_CODE@@IPAXHP6G?AW42@HPAPAXPAH@Z@Z
+         93   5C 00003E10 ?StartControllerSimulator@CDevBase@@UAE?AW4eRETURN_CODE@@PAXHP6G?AW42@HPAPAXPAH@Z@Z
+         94   5D 000046A0 ?StartControllerSimulator@CDevEthernet@@UAE?AW4eRETURN_CODE@@PAXHP6G?AW42@HPAPAXPAH@Z@Z
+         95   5E 00006730 ?StartControllerSimulator@CDevRs232c@@UAE?AW4eRETURN_CODE@@PAXHP6G?AW42@HPAPAXPAH@Z@Z
+         96   5F 00009180 ?WriteLog@CUtilDebug@@CAXPAEK@Z
+         97   60 00011880 ?m_hLogFile@CUtilDebug@@0PAXA
+         98   61 0001187C ?m_hLogMutex@CUtilDebug@@0PAXA
+         99   62 00012088 ?m_iLogLevel@CUtilDebug@@0HA
+        100   63 0001208C ?m_iLogMaxPage@CUtilDebug@@0HA
+        101   64 00012090 ?m_iLogMaxSize@CUtilDebug@@0HA
+        102   65 00011884 ?m_iNextPageNum@CUtilDebug@@0HA
+        103   66 00012898 ?m_szLogDirectoryPath@CUtilDebug@@0PA_WA
+        104   67 00012098 ?m_szLogFileNamePrefix@CUtilDebug@@0PA_WA
+        105   68 00011888 ?m_szLogFilePath@CUtilDebug@@0PA_WA
+        106   69 00002110 ChangeConnection
+        107   6A 000030E0 ClearStorageStatus
+        108   6B 00002170 CloseConnection
+        109   6C 000029F0 CloseDevice
+        110   6D 000039F0 ConvertByteArrayToInt
+        111   6E 00003920 ConvertIntToByteArray
+        112   6F 000026B0 DataStorageGetData
+        113   70 000023D0 EndControllerSimulator
+        114   71 00002470 GetCalcData
+        115   72 00002250 GetConnectionStatus
+        116   73 000036E0 GetHeadType
+        117   74 000022D0 GetProgress
+        118   75 00002D40 GetSetting
+        119   76 000033E0 GetStorageStatus
+        120   77 000035D0 GetStorageStatusForGetMode
+        121   78 000027C0 GetWaveData
+        122   79 00002000 InitCmnLib
+        123   7A 00003800 InitSRAM
+        124   7B 00003900 IsRcSuccess
+        125   7C 00003910 IsStorageExecuting
+        126   7D 00002070 OpenConnection
+        127   7E 00002960 OpenDeviceETHER
+        128   7F 000028F0 OpenUsb
+        129   80 00002460 OutputLog
+        130   81 00002350 RegisterCmnLibCallback
+        131   82 000021E0 SendAndReceive
+        132   83 00002570 SetAutoZero
+        133   84 00002EA0 SetReset
+        134   85 00002C00 SetSetting
+        135   86 00002FC0 SetTiming
+        136   87 00002360 StartControllerSimulator
+        137   88 00002A00 StartMeasure
+        138   89 000031E0 StartStorage
+        139   8A 00002B00 StopMeasure
+        140   8B 000032E0 StopStorage
+        141   8C 00003AB0 logn
+
+  Section contains the following imports:
+
+    WS2_32.dll
+              1000A16C Import Address Table
+              1000E8C0 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                      Ordinal     8
+                   4E WSASetEvent
+                      Ordinal   115
+                      Ordinal    16
+                      Ordinal    22
+                      Ordinal     1
+                      Ordinal    19
+                   27 WSAEnumNetworkEvents
+                   59 WSAWaitForMultipleEvents
+                      Ordinal     4
+                      Ordinal    11
+                      Ordinal    13
+                      Ordinal     2
+                      Ordinal     9
+                      Ordinal    21
+                   2A WSAEventSelect
+                   20 WSACreateEvent
+                      Ordinal   111
+                      Ordinal    23
+                      Ordinal   116
+                      Ordinal     3
+                   1B WSACloseEvent
+                      Ordinal    12
+
+    KeyUsbDrv.dll
+              1000A0B4 Import Address Table
+              1000E808 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                    B ?KeyUsbSizeIoPtr@@YAKPAEKPAPAEPAPAXAAK@Z
+                    E ?TestUsbConnect@@YAKXZ
+                    6 ?InitPid@@YAHUsUSBPARAM@@G@Z
+                    D ?SetUsbType@@YAJJ@Z
+                    5 ?InitKeyUsbTypeParam@@YAJPAUsKEYUSBTYPEPARAM@@J@Z
+
+    KERNEL32.dll
+              1000A000 Import Address Table
+              1000E754 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                  15E FormatMessageW
+                  23C GetPrivateProfileIntW
+                  242 GetPrivateProfileStringW
+                  279 GetSystemTimeAsFileTime
+                  3A7 QueryPerformanceCounter
+                  300 IsDebuggerPresent
+                  4A5 SetUnhandledExceptionFilter
+                  4D3 UnhandledExceptionFilter
+                  1C0 GetCurrentProcess
+                  4C0 TerminateProcess
+                  2E9 InterlockedCompareExchange
+                  2EC InterlockedExchange
+                   D6 DeleteFileW
+                  54E lstrlenW
+                  466 SetFilePointer
+                  1C1 GetCurrentProcessId
+                  1C5 GetCurrentThreadId
+                  203 GetLocalTime
+                  2CF HeapFree
+                  4F7 WaitForMultipleObjects
+                  4F5 WaitCommEvent
+                  238 GetOverlappedResult
+                  525 WriteFile
+                  425 SetCommState
+                  184 GetCommState
+                  426 SetCommTimeouts
+                  39B PurgeComm
+                  4AE SetupComm
+                  424 SetCommMask
+                   50 ClearCommError
+                   9E CreateMutexW
+                  202 GetLastError
+                  4F9 WaitForSingleObject
+                  3FA ReleaseMutex
+                   52 CloseHandle
+                  293 GetTickCount
+                  4B2 Sleep
+                  214 GetModuleFileNameW
+                  4C1 TerminateThread
+                  40F ResetEvent
+                  459 SetEvent
+                   85 CreateEventW
+                  3C0 ReadFile
+                   8F CreateFileW
+
+    USER32.dll
+              1000A164 Import Address Table
+              1000E8B8 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                  333 wsprintfW
+
+    MSVCR80.dll
+              1000A0CC Import Address Table
+              1000E820 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                   6D __CppXcptFilter
+                   43 ?terminate@@YAXXZ
+                   36 ?_type_info_dtor_internal_method@type_info@@QAEXXZ
+                  113 _adjust_fdiv
+                   8F __clean_type_info_names_internal
+                  536 memcpy
+                  3F3 _unlock
+                   99 __dllonexit
+                  282 _lock
+                  328 _onexit
+                  17B _except_handler4_common
+                   52 _CIlog
+                  53A memset
+                  153 _crt_debugger_hook
+                  11D _amsg_exit
+                  211 _initterm_e
+                  532 mbstowcs_s
+                    F ??2@YAPAXI@Z
+                   11 ??3@YAXPAX@Z
+                  4F4 free
+                  52B malloc
+                  59B wcscpy_s
+                  562 strcpy_s
+                  175 _endthreadex
+                  12C _beginthreadex
+                  56A strncmp
+                  578 swprintf_s
+                  4CF atoi
+                  537 memcpy_s
+                  596 wcscat_s
+                  4AA _wsplitpath_s
+                  383 _snwprintf_s
+                  172 _encode_pointer
+                  293 _malloc_crt
+                  173 _encoded_null
+                  168 _decode_pointer
+                  210 _initterm
+
+SECTION HEADER #3
+   .data name
+    20B4 virtual size
+   11000 virtual address (10011000 to 100130B3)
+    1000 size of raw data
+   11000 file pointer to raw data (00011000 to 00011FFF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+C0000040 flags
+         Initialized Data
+         Read Write
+
+SECTION HEADER #4
+   .rsrc name
+     4D8 virtual size
+   14000 virtual address (10014000 to 100144D7)
+    1000 size of raw data
+   12000 file pointer to raw data (00012000 to 00012FFF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+40000040 flags
+         Initialized Data
+         Read Only
+
+SECTION HEADER #5
+  .reloc name
+     DA4 virtual size
+   15000 virtual address (10015000 to 10015DA3)
+    1000 size of raw data
+   13000 file pointer to raw data (00013000 to 00013FFF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+42000040 flags
+         Initialized Data
+         Discardable
+         Read Only
+
+  Summary
+
+        3000 .data
+        7000 .rdata
+        1000 .reloc
+        1000 .rsrc
+        9000 .text

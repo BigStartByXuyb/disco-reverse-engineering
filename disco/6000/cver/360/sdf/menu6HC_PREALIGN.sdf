@@ -1,0 +1,315 @@
+! Created with toSDsfm(ver.1.00)
+! _ANALOG_PT_SENSOR Ç™OFFÇÃèÍçáÇÃâÊñ ÇÕñ¢ämîF
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+INCLUDE=$INC_INDEX_DIS:1
+INCLUDE=$INC_SDS_ENA:1
+?if SNCP $OP_DBG YES
+MENU $PRIV_SDF
+?endif
+?if NCMP #CT_SIZE 8
+NSET LCL_APS_DIM 1
+?else
+NSET LCL_APS_DIM 0
+?endif
+
+!Initialize
+%%1 DmRead "$ENV_DATA MACHINE DAT", $DmRead "$ENV_DATA JIKU DAT" ,SSET UNIT $UNIT_SET
+%%0 ComClr
+NSET #IN_ORIFLA 0
+%%6 SetMinPanel		! Opepaneè¡Ç∑
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE  *02,*04
+DISABLE *01,*03,*05,*06,*07,*08,*09,*10
+ENABLE  *12,*14,*16
+DISABLE	*11,*13,*15,*17,*18,*19,*20
+DISABLE	*51,*52,*53,*57
+ENABLE  *54,*55,*56
+DISABLE	ENT
+
+ENABLE	ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"ÉvÉäÉAÉâÉCÉÅÉìÉgÉÅÉìÉeÉiÉìÉX    (6.11.2)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L29,^F01,105, 55, 580,  20,"Å¶ÉIÉäÉtÉâçáÇÌÇπé¿çséûÇÕÉèÅ[ÉNî¿ëóÇÃÉfÉoÉCÉXÉfÅ[É^ÇëIëÇµÇƒÇ≠ÇæÇ≥Ç¢"
+
+^L01,^F01,105, 90, 170,  30,"C/TÉTÉCÉY"
+^L02,^F01,105,130, 170,  30,"ÉXÉLÉÉÉìë¨ìx"
+^L03,^F01,105,170, 170,  30,"ÉIÉäÉtÉâîFéØäp"
+
+^L04,^F01,105,220, 170,  30,"ÉIÉäÉtÉâäp org."
+
+^L08,^F01,490, 90, 170,  30,"ÉeÅ[ÉuÉãà íuï‚ê≥ó X"
+^L09,^F01,490,130, 170,  30,"ÉeÅ[ÉuÉãà íuï‚ê≥ó Y"
+^L10,^F01,490,210, 170,  30,"åüèoÇµÇ´Ç¢íl1"
+^L11,^F01,490,250, 170,  30,"åüèoÇµÇ´Ç¢íl2"
+
+^L12,^F01,405, 90,  55,  20,"inch"
+^L13,^F01,405,130,  55,  20,"Åã/s"
+^L14,^F01,405,170, 100,  20,"Å}5Åã"
+
+^L15,^F01,920, 70, 135,  20,"ÉZÉbÉg",
+^L25,^F01,920, 90, 135,  20,"  ÉJÉZÉbÉgêî",
+
+^L16,^F01,920,140, 135,  20,"äJén",
+^L26,^F01,920,160, 135,  20,"  ÉJÉZÉbÉgíiêî",
+
+^L17,^F01,825,300, 145,  20,"ÉfÉBÉåÉNÉgÉä",
+
+^L18,^F01,825,370, 155,  20,"ÉfÉoÉCÉXNo.",
+
+^L19,^F01,405,220,  55,  20,"Åã"
+?if %%0 DBGCheck "CST"
+^L20,^F01,105,300, 575,  25,"Å¶C/TÉTÉCÉYñàÇ…SensorSetupÇé¿é{ÇµÇƒÇ≠ÇæÇ≥Ç¢ÅB",FONT0
+?endif
+
+@FIELD.S_CHINESE
+
+^L00,,  5,  0,1260,  40,"‘§∂‘◊ºŒ¨ª§    (6.11.2)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!^L29,"* ÷¥––∑ΩœÚ ∂±±Íº«µ˜’˚ ±«Î—°‘Ò∞Î«–∏Óµƒ«–∏Ó ˝æ›°£"
+^L29,^F01,105, 55, 580,  20,"* To perform orientation flat pre-alignment\, select the device data for work-handling."
+
+^L01,^F01,105, 90, 170,  30,"π§◊˜Ã®≥ﬂ¥Á"
+^L02,^F01,105,130, 170,  30,"…®√ËÀŸ∂»"
+^L03,^F01,105,170, 170,  30,"∑ΩœÚ ∂±Ω«"
+
+^L04,^F01,105,220, 170,  30,"∑ΩœÚ ∂±±Íº«Ω«"
+
+^L08,^F01,490, 90, 170,  30,"π§◊˜Ã®Œª÷√–£’˝¡øX"
+^L09,^F01,490,130, 170,  30,"π§◊˜Ã®Œª÷√–£’˝¡øY"
+^L10,^F01,490,210, 170,  30,"ºÏ≤‚„–÷µ1"
+^L11,^F01,490,250, 170,  30,"ºÏ≤‚„–÷µ2"
+
+^L12,^F01,405, 90,  55,  20,"inch"
+^L13,^F01,405,130,  55,  20,"°„/s"
+^L14,^F01,405,170, 100,  20,"-5°„ - +5°„"
+
+^L15,^F01,920, 70, 135,  20,"…Ë÷√",
+^L25,^F01,920, 90, 135,  20," æß∆¨∫– ˝¡ø",
+
+^L16,^F01,920,140, 135,  20,"ø™ º",
+^L26,^F01,920,160, 135,  20," æß∆¨∫–≤„ ˝",
+
+^L17,^F01,825,300, 145,  20,"ƒø¬º",
+
+^L18,^F01,825,370, 155,  20,"«–∏Ó ˝æ›±‡∫≈",
+
+^L19,^F01,405,220,  55,  20,"°„"
+?if %%0 DBGCheck "CST"
+^L20,^F01,105,300, 575,  25,"* «Î∂‘√ø∏ˆπ§◊˜Ã®≥ﬂ¥Á µ ©SensorSetup°£",FONT0
+?endif
+
+@FIELD.T_CHINESE
+
+^L00,,  5,  0,1260,  40,"πw•˝πÔ∑«∫˚≈@    (6.11.2)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!^L29,"* ∞ı¶Ê§Ë¶V√—ßOº–∞OΩ’æ„Æ…Ω–øÔæ‹•b§¡≥Œ™∫§¡≥Œº∆æ⁄°C"
+^L29,^F01,105, 55, 580,  20,"* To perform orientation flat pre-alignment\, select the device data for work-handling."
+
+^L01,^F01,105, 90, 170,  30,"§uß@•x§ÿ§o"
+^L02,^F01,105,130, 170,  30,"±Ω¥y≥t´◊"
+^L03,^F01,105,170, 170,  30,"§Ë¶V√—ßO®§"
+
+^L04,^F01,105,220, 170,  30,"§Ë¶V√—ßOº–∞O®§"
+
+^L08,^F01,490, 90, 170,  30,"§uß@•x¶Ï∏mÆ’•ø∂qX"
+^L09,^F01,490,130, 170,  30,"§uß@•x¶Ï∏mÆ’•ø∂qY"
+^L10,^F01,490,210, 170,  30,"¿À¥˙ÏH≠»1"
+^L11,^F01,490,250, 170,  30,"¿À¥˙ÏH≠»2"
+
+^L12,^F01,405, 90,  55,  20,"inch"
+^L13,^F01,405,130,  55,  20,"¢X/s"
+^L14,^F01,405,170, 100,  20,"-5¢X - +5¢X"
+
+^L15,^F01,920, 70, 135,  20,"≥]∏m",
+^L25,^F01,920, 90, 135,  20," ¥π§˘≤∞º∆∂q",
+
+^L16,^F01,920,140, 135,  20,"∂}©l",
+^L26,^F01,920,160, 135,  20," ¥π§˘≤∞ºhº∆",
+
+^L17,^F01,825,300, 145,  20,"•ÿø˝",
+
+^L18,^F01,825,370, 155,  20,"§¡≥Œº∆æ⁄Ωs∏π",
+
+^L19,^F01,405,220,  55,  20,"¢X"
+?if %%0 DBGCheck "CST"
+^L20,^F01,105,300, 575,  25,"* Ω–πÔ®C≠”§uß@•x§ÿ§oπÍ¨ISensorSetup°C",FONT0
+?endif
+
+@FIELD.KOREAN
+
+^L00,,  5,  0,1260,  40,"«¡∏Æ æÛ∂Û¿Ã∏’∆Æ ∏ﬁ¿Œ≈Õ≥ÕΩ∫    (6.11.2)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!^L29,"* ø¿∏Æ»ƒ∂Û ∏¬√„ Ω««‡ Ω√ø°¥¬ «œ«¡ƒ∆ µπŸ¿ÃΩ∫ µ•¿Ã≈Õ∏¶ º±≈√«ÿ¡÷Ω Ω√ø¿."
+^L29,^F01,105, 55, 580,  20,"* To perform orientation flat pre-alignment\, select the device data for work-handling."
+
+^L01,^F01,105, 90, 170,  30,"C/T ªÁ¿Ã¡Ó"
+^L02,^F01,105,130, 170,  30,"Ω∫ƒµ º”µµ"
+^L03,^F01,105,170, 170,  30,"ø¿∏Æ»ƒ∂Û ¿ŒΩƒ∞¢µµ"
+
+^L04,^F01,105,220, 170,  30,"ø¿∏Æ»ƒ∂Û ∞¢µµ org."
+
+^L08,^F01,490, 90, 170,  30,"≈◊¿Ã∫Ì ¿ßƒ° ∫∏¡§ X"
+^L09,^F01,490,130, 170,  30,"≈◊¿Ã∫Ì ¿ßƒ° ∫∏¡§ Y"
+^L10,^F01,490,210, 170,  30,"∞À√‚ «—∞Ëƒ° 1"
+^L11,^F01,490,250, 170,  30,"∞À√‚ «—∞Ëƒ° 2"
+
+^L12,^F01,405, 90,  55,  20,"inch"
+^L13,^F01,405,130,  55,  20,"°∆/s"
+^L14,^F01,405,170, 100,  20,"-5°∆ - +5°∆"
+
+^L15,^F01,920, 70, 135,  20,"ƒ´ºº∆Æ",
+^L25,^F01,920, 90, 135,  20," ºº∆Æ ºˆ",
+
+^L16,^F01,920,140, 135,  20,"∞≥Ω√",
+^L26,^F01,920,160, 135,  20," ƒ´ºº∆Æ ΩΩ∑‘ ºˆ",
+
+^L17,^F01,825,300, 145,  20,"µ∑∫≈‰∏Æ",
+
+^L18,^F01,825,370, 155,  20,"µπŸ¿ÃΩ∫ µ•¿Ã≈Õ No.",
+
+^L19,^F01,405,220,  55,  20,"°∆"
+?if %%0 DBGCheck "CST"
+^L20,^F01,105,300, 575,  25,"* C/T ªÁ¿Ã¡Ó ∫∞∑Œ ºæº≠ º¬æ˜¿ª Ω«Ω√«ÿ¡÷Ω Ω√ø¿.",FONT0
+?endif
+
+@FIELD
+
+^L00,,  5,  0,1260,  40,"Pre-Alignment Maintenance    (6.11.2)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!Åöñ|ñÛÇ¢Ç¢ÅH
+^L29,^F01,105, 55, 580,  20,"* To perform orientation flat pre-alignment\, select the device data for work-handling."
+
+^L01,^F01,105, 90, 170,  30,"C/T size"
+^L02,^F01,105,130, 170,  30,"Scan speed"
+^L03,^F01,105,170, 170,  30,"O.F. arg."
+
+^L04,^F01,105,220, 170,  30,"O.F. org."
+
+^L08,^F01,490, 90, 170,  30,"Pos. adjust X"
+^L09,^F01,490,130, 170,  30,"Pos. adjust Y"
+^L10,^F01,490,210, 170,  30,"Detect th.1"
+^L11,^F01,490,250, 170,  30,"Detect th.2"
+
+^L12,^F01,405, 90,  55,  20,"inch"
+^L13,^F01,405,130,  55,  20,"Åã/s"
+^L14,^F01,405,170, 100,  20,"-5Åã - +5Åã"
+
+^L15,^F01,920, 70, 135,  20,"# of",
+^L25,^F01,920, 90, 135,  20," cassette set",
+
+^L16,^F01,920,140, 135,  20,"Starting",
+^L26,^F01,920,160, 135,  20," cassette slot",
+
+^L17,^F01,825,300, 145,  20,"Directory",
+
+^L18,^F01,825,370, 155,  20,"Device data No.",
+
+^L19,^F01,405,220,  55,  20,"Åã"
+?if %%0 DBGCheck "CST"
+^L20,^F01,105,300, 575,  25,"* Perform Sensor Setup for each C/T size.",FONT0
+?endif
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+?if %%0 DBGCheck "CST"
+^B23,^F01,1118, 50, 134,  70,"",FONT1,25023,
+! NewCst
+^B12,^F02,1118,128, 134,  70,"",FONT7,20710,
+?endif
+! DeviceData
+^B14,^F02,1118,284, 134,  70,"",FONT7,20420,
+!Enter
+^B15,^F04,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F04,1118,596, 134,  70,"",FONT7,1216
+
+^B20,^F02,1118,362, 134,  70,"",,25105
+^B21,^F02,1118,440, 134,  70,"",,25040
+
+
+!C/Tª≤Ωﬁ
+^T23,^F01,285, 80, 110,  25,CT_SIZE,N,2,*,2
+!ÉXÉLÉÉÉìë¨ìx
+^T23,^F01,285,120, 110,  25,ORI_SPD[#FRAME_SIZE],N,8.3,DEG,2
+!µÿÃ◊îFéØäp
+^T23,^F01,285,160, 110,  25,ORIFLA_DEG,N,8.3,DEG,2
+
+!µÿÃ◊ org.
+^T23,^F01,285,210, 110,  25,ORIFLA_CTR_DEG[0],N,8.3,DEG,2
+
+^T32,^F01,685, 80, 110,  25,APS_SHIFT_X[#LCL_APS_DIM],N,8.3,MM,0,,RYL,GE=-5000000,LE=5000000,
+^L42,^F01,810, 90,  55,  30,MM[0],
+^T33,^F01,685,120, 110,  25,APS_SHIFT_Y[#LCL_APS_DIM],N,8.3,MM,0,,RYL,GE=-5000000,LE=5000000,
+^L43,^F01,810,130,  55,  30,MM[0],
+^T33,^F01,685,200, 110,  25,APS_DETECT_TH_FOR[#LCL_APS_DIM],N,4,,0,,RYL,GE=0,LE=1024,
+^T34,^F01,685,240, 110,  25,APS_DETECT_TH_REV[#LCL_APS_DIM],N,4,,0,,RYL,GE=0,LE=1024,
+
+^T35,^F01,950,110, 110,  25,CASSET_NO,N,1,*,1,,RYL,,,
+
+^C02,^F01,950,180, 110, 400,CASSET_STAR,B,2,*,,25
+^D01,^C02,#CST_SELECT_NO[0],,51
+
+^T03,^F01,825,325, 240,  25,DEV_DIR,S,30,*,1,,RYL,,,FONT0
+^T04,^F01,825,395, 240,  50,TMP_DEV_NO,S,50,*,1,,RYL,,,FONT0
+
+?if %%0 DBGCheck "CST"
+?if %%0 FOUPCheck "OPTION"
+^F03,,105,330, 605, 230,"Sensor Setup",
+^K01,^B30,150,525, 205,  25,"FOUP Opener"     ,FOUP_PASS  ,S,"YES","NO",,2,,
+?else
+^F03,,105,330, 605, 210,"Sensor Setup",
+?endif
+^B30,^F03,130,360, 160, 160,"", FONT7, 30480,1101,
+^L30,^B30,300,430,  50,  25,">>",FONT0,
+^B31,^F03,325,360, 160, 160,"AutoSetup", FONT7, 31560,1102,
+^L30,^B31,495,430,  50,  25,">>",FONT0,
+^B32,^F03,520,360, 160, 160,"", FONT7, 30920,1103,
+?endif
+
+@FKEY
+
+!^*01,
+!^*02,
+!^*03,
+!^*04,
+!^*05,
+!^*06,
+!^*07,
+^*12,%%0 Err,%%0 ComClr ,NCMP #AUTO_FLAG 0 && SSET DEVSDF $PRESENT_SDF ,MENU MENU30.SDF
+^*14,%%0 Err,UPDATE_VM,%%0 CWAuto "FULLAUTO NEWCST",READ_VMWK
+!ìÆçÏíÜÇÕî≤ÇØÇÁÇÍÇ»Ç¢
+^ENT, UPDATE_VM, %%1 DmWrite "$ENV_DATA MACHINE DAT $ENV_DDF MACHINE DDF"
+^*54,NSET EXIT 1, NCMP #MANU_FLAG 0, MENU MENU6B.SDF
+
+^B23,%%0 Err,%%0 WMAuto "ORIFLA MANUAL" && %%0 Err,%%0 WMAuto "ORIFLA STAT"
+^B30,%%0 Err,UPDATE_VM,%%0 Initial,%%3 CheckSingleDevKind PRE_ALI_MENT,%%0 FrameSizeCheck,%%0 CAuto "FULLAUTO ORI_LOAD"
+^B31,%%0 Initial,%%0 Err,%%0 WMAuto "ORIFLA ASETUP", %%1 DmWrite "$ENV_DATA MACHINE DAT $ENV_DDF MACHINE DDF"
+^B32,%%0 Err,UPDATE_VM,%%0 Initial,%%0 FrameSizeCheck,%%0 CAuto "FULLAUTO ORI_UNLOAD"
+!^B01,=^*01
+!^B02,=^*02
+!^B03,=^*03
+!^B04,=^*04
+!^B05,=^*05
+!^B06,=^*06
+!^B07,=^*07
+^B12,=^*14
+^B14,=^*12
+^B15,=^ENT
+^B16,=^*54
+^B11,=^*56
+
+^B20,%%0 RunCmd "COMMON PICK_VAC" 
+^B21,%%0 RunCmd "COMMON PT_VAC"
+
+!@LOOP
+!ÇQèdãNìÆÇÕÇµÇ»Ç¢
+!%%0 Err,%%0 WMAuto "ORIFLA STAT"
+
+@END

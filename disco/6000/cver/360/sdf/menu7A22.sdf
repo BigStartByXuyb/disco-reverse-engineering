@@ -1,0 +1,161 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+%%6 SetMinPanel
+MENUKEY=MENU7A22.SDM
+%%0 DriverWarningDisp STEPPING
+! _UVLED >>>
+INCLUDE_SCROLL=MENU7A22_SUB.SDF  420 60 670 470 1426 0
+! _UVLED <<<
+INCLUDE=$INC_AUX_ONLY:1
+NSET COMMENT -1
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE	*01
+DISABLE *02,
+ENABLE  *05,*06
+DISABLE *03,*04,*07,*08,*09,*10
+ENABLE  *54,*55
+DISABLE *56
+DISABLE	ENT
+
+@FIELD.JAPANESE
+!	^L00,^F01,  15, 30,280, 40,"",,,,6,,3
+^L00,,  5,  0,1260,  40,"ステッピングモータドライバ警告    (7.10.2.2)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L41,^F01,100,103, 320,  25,"10h システム設定未完了 "   ,,,,6,,3
+^L42,^L41,100,128, 320,  25,"30h 原点復帰異常 "              ,,,,6,,3
+^L43,^L42,100,153, 320,  25,"50h モータ脱調 "                ,,,,6,,3
+^L44,^L43,100,178, 320,  25,"28h STP入力 "                   ,,,,6,,3
+^L45,^L44,100,203, 320,  25,"42h 過電流異常 "                ,,,,6,,3
+^L46,^L45,100,228, 320,  25,"20h +LS検知 "                   ,,,,6,,3
+^L47,^L46,100,253, 320,  25,"21h -LS検知 "                   ,,,,6,,3
+^L48,^L47,100,278, 320,  25,"29h 断線検出 "                  ,,,,6,,3
+^L49,^L48,100,303, 320,  25,"41h 制御電源電圧異常 "          ,,,,6,,3
+^L50,^L49,100,328, 320,  25,"40h モータ電源電圧異常 "        ,,,,6,,3
+^L51,^L50,100,353, 320,  25,"60h ブレーキ保持中動作指令受信 ",,,,6,,3
+^L52,^L51,100,378, 320,  25,"01-0Fh システム異常 "           ,,,,6,,3
+^L53,^L52,100,403, 320,  25,""                               ,,,,6,,3
+^L54,^L53,100,428, 320,  25,""                               ,,,,6,,3
+^L55,^L54,100,453, 320,  25,""                               ,,,,6,,3
+
+^L30,^F02,200,560, 900,  20,"「On」が表示されている場合: DISCOに連絡。使い続けると軸が動かなくなるおそれあり。",
+^L31,^L30,200,590, 900,  20,"「F5」ボタン：全てのデータをリセット。",
+^L32,^L31,200,640, 900,  20," DISCO CE作業：「On」表示のあるドライバを確認すること",
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"Stepping motor driver warning    (7.10.2.2)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L41,^F01,100,103, 320,  25,"10h System Settings incomplete "  ,FONT1,,,6,,3
+^L42,^L41,100,128, 320,  25,"30h Homing error "                ,FONT1,,,6,,3
+^L43,^L42,100,153, 320,  25,"50h Motor desynchronization "     ,FONT1,,,6,,3
+^L44,^L43,100,178, 320,  25,"28h STP input "                   ,FONT1,,,6,,3
+^L45,^L44,100,203, 320,  25,"42h Overcurrent abnormal "        ,FONT1,,,6,,3
+^L46,^L45,100,228, 320,  25,"20h +LS detection "               ,FONT1,,,6,,3
+^L47,^L46,100,253, 320,  25,"21h -LS detection "               ,FONT1,,,6,,3
+^L48,^L47,100,278, 320,  25,"29h Disconnection detection "     ,FONT1,,,6,,3
+^L49,^L48,100,303, 320,  25,"41h Control power Volt. abnormal ",FONT1,,,6,,3
+^L50,^L49,100,328, 320,  25,"40h Motor power Volt. abnormal "  ,FONT1,,,6,,3
+^L51,^L50,100,353, 320,  25,"60h Cmd. Recv. during the brake " ,FONT1,,,6,,3
+^L52,^L51,100,378, 320,  25,"01-0Fh "                          ,FONT1,,,6,,3
+^L53,^L52,100,403, 320,  25,""                                 ,FONT1,,,6,,3
+^L54,^L53,100,428, 320,  25,""                                 ,FONT1,,,6,,3
+^L55,^L54,100,453, 320,  25,""                                 ,FONT1,,,6,,3
+
+^L30,^F02,200,560, 900,  20,"When "On" is displayed: Contact DISCO. The axes may seize up if continued to be used.",
+^L31,^L30,200,590, 900,  20,"The <F5> button: Resets all data.",
+^L32,^L31,200,640, 900,  20,"Task to be handled by DISCO CE: Check the driver with "On" indicated.",
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"Stepping motor driver warning    (7.10.2.2)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L41,^F01,100,103, 320,  25,"10h System Settings incomplete "  ,FONT1,,,6,,3
+^L42,^L41,100,128, 320,  25,"30h Homing error "                ,FONT1,,,6,,3
+^L43,^L42,100,153, 320,  25,"50h Motor desynchronization "     ,FONT1,,,6,,3
+^L44,^L43,100,178, 320,  25,"28h STP input "                   ,FONT1,,,6,,3
+^L45,^L44,100,203, 320,  25,"42h Overcurrent abnormal "        ,FONT1,,,6,,3
+^L46,^L45,100,228, 320,  25,"20h +LS detection "               ,FONT1,,,6,,3
+^L47,^L46,100,253, 320,  25,"21h -LS detection "               ,FONT1,,,6,,3
+^L48,^L47,100,278, 320,  25,"29h Disconnection detection "     ,FONT1,,,6,,3
+^L49,^L48,100,303, 320,  25,"41h Control power Volt. abnormal ",FONT1,,,6,,3
+^L50,^L49,100,328, 320,  25,"40h Motor power Volt. abnormal "  ,FONT1,,,6,,3
+^L51,^L50,100,353, 320,  25,"60h Cmd. Recv. during the brake " ,FONT1,,,6,,3
+^L52,^L51,100,378, 320,  25,"01-0Fh "                          ,FONT1,,,6,,3
+^L53,^L52,100,403, 320,  25,""                                 ,FONT1,,,6,,3
+^L54,^L53,100,428, 320,  25,""                                 ,FONT1,,,6,,3
+^L55,^L54,100,453, 320,  25,""                                 ,FONT1,,,6,,3
+
+^L30,^F02,200,560, 900,  20,"When "On" is displayed: Contact DISCO. The axes may seize up if continued to be used.",
+^L31,^L30,200,590, 900,  20,"The <F5> button: Resets all data.",
+^L32,^L31,200,640, 900,  20,"Task to be handled by DISCO CE: Check the driver with "On" indicated.",
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"Stepping motor driver warning    (7.10.2.2)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L41,^F01,100,103, 320,  25,"10h System Settings incomplete "  ,FONT1,,,6,,3
+^L42,^L41,100,128, 320,  25,"30h Homing error "                ,FONT1,,,6,,3
+^L43,^L42,100,153, 320,  25,"50h Motor desynchronization "     ,FONT1,,,6,,3
+^L44,^L43,100,178, 320,  25,"28h STP input "                   ,FONT1,,,6,,3
+^L45,^L44,100,203, 320,  25,"42h Overcurrent abnormal "        ,FONT1,,,6,,3
+^L46,^L45,100,228, 320,  25,"20h +LS detection "               ,FONT1,,,6,,3
+^L47,^L46,100,253, 320,  25,"21h -LS detection "               ,FONT1,,,6,,3
+^L48,^L47,100,278, 320,  25,"29h Disconnection detection "     ,FONT1,,,6,,3
+^L49,^L48,100,303, 320,  25,"41h Control power Volt. abnormal ",FONT1,,,6,,3
+^L50,^L49,100,328, 320,  25,"40h Motor power Volt. abnormal "  ,FONT1,,,6,,3
+^L51,^L50,100,353, 320,  25,"60h Cmd. Recv. during the brake " ,FONT1,,,6,,3
+^L52,^L51,100,378, 320,  25,"01-0Fh "                          ,FONT1,,,6,,3
+^L53,^L52,100,403, 320,  25,""                                 ,FONT1,,,6,,3
+^L54,^L53,100,428, 320,  25,""                                 ,FONT1,,,6,,3
+^L55,^L54,100,453, 320,  25,""                                 ,FONT1,,,6,,3
+
+^L30,^F02,200,560, 900,  20,"When "On" is displayed: Contact DISCO. The axes may seize up if continued to be used.",
+^L31,^L30,200,590, 900,  20,"The <F5> button: Resets all data.",
+^L32,^L31,200,640, 900,  20,"Task to be handled by DISCO CE: Check the driver with "On" indicated.",
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Stepping motor driver warning    (7.10.2.2)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L41,^F01,100,103, 320,  25,"10h System Settings incomplete "  ,FONT1,,,6,,3
+^L42,^L41,100,128, 320,  25,"30h Homing error "                ,FONT1,,,6,,3
+^L43,^L42,100,153, 320,  25,"50h Motor desynchronization "     ,FONT1,,,6,,3
+^L44,^L43,100,178, 320,  25,"28h STP input "                   ,FONT1,,,6,,3
+^L45,^L44,100,203, 320,  25,"42h Overcurrent abnormal "        ,FONT1,,,6,,3
+^L46,^L45,100,228, 320,  25,"20h +LS detection "               ,FONT1,,,6,,3
+^L47,^L46,100,253, 320,  25,"21h -LS detection "               ,FONT1,,,6,,3
+^L48,^L47,100,278, 320,  25,"29h Disconnection detection "     ,FONT1,,,6,,3
+^L49,^L48,100,303, 320,  25,"41h Control power Volt. abnormal ",FONT1,,,6,,3
+^L50,^L49,100,328, 320,  25,"40h Motor power Volt. abnormal "  ,FONT1,,,6,,3
+^L51,^L50,100,353, 320,  25,"60h Cmd. Recv. during the brake " ,FONT1,,,6,,3
+^L52,^L51,100,378, 320,  25,"01-0Fh "                          ,FONT1,,,6,,3
+^L53,^L52,100,403, 320,  25,""                                 ,FONT1,,,6,,3
+^L54,^L53,100,428, 320,  25,""                                 ,FONT1,,,6,,3
+^L55,^L54,100,453, 320,  25,""                                 ,FONT1,,,6,,3
+
+^L30,^F02,200,560, 900,  20,"When "On" is displayed: Contact DISCO. The axes may seize up if continued to be used.",
+^L31,^L30,200,590, 900,  20,"The <F5> button: Resets all data.",
+^L32,^L31,200,640, 900,  20,"Task to be handled by DISCO CE: Check the driver with "On" indicated.",
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!^B11,^F02,872, 20,134, 70,"Start",FONT7
+!^B12,^F02,872,100,134, 70,"Stop",FONT7
+!^B13,^F02,872,180,134, 70,"",FONT7
+!^B14,^F02,872,260,134, 70,"",FONT7
+!Enter
+!	^B15,^F02,872,340,134, 70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+
+
+@FKEY
+^*01,MENU MENU7A2.SDF
+^B01,=^*01
+^*05,%%0 RunCmd "AXISCMD"
+^*06,
+^*54,MENU MENU7A.SDF
+!	^ENT,
+
+
+^B16,=^*54
+!	^B15,=^ENT
+
+@END

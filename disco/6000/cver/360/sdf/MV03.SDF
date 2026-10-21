@@ -1,0 +1,138 @@
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+%%6 SetMinPanel
+@MAIN
+DISABLE *01,*02,*03,*04,*05,*06,*07,*08,*09,*10,*11,*12,*13,*14,*56,ENT
+ENABLE *54
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"儅僯儏傾儖傾儔僀儊儞僩     (2.3)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,^F01,660, 60, 150,  20,"尠旝嬀攞棪",
+^L02,^L01,660, 90, 150,  20,"僠儍儞僱儖"
+?if SCMP $OP_ALICSP YES
+! _ALI_CSP 捛壛
+^L03,^L02,660,120, 150,  20,"張棟儚乕僋 No."
+?endif
+
+?if SCMP $OP_ALICSP YES
+^L04,^L03,660,160, 400,  20,"兤崌偣屻僗僩儕乕僩傾僕儍僗僩傪偟偰",FONT5
+^L05,^L04,660,180, 400,  20,"ENTER 儃僞儞傪墴偟偰偔偩偝偄丅",FONT5
+?else
+^L04,^L03,660,160, 400,  20,"傾儔僀儊儞僩屻僗僩儕乕僩傾僕儍僗僩傪偟偰",FONT5
+^L05,^L04,660,180, 400,  20,"ENTER 儃僞儞傪墴偟偰偔偩偝偄丅",FONT5
+?endif
+^L06,^L04,660,210, 400,  20,"僇乕僼僠僃僢僋偼ENTER儃僞儞傪墴偟偨埵抲偱",FONT5
+^L07,^L06,660,230, 400,  20,"峴傢傟傑偡丅",FONT5
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"手动对准     (2.3)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,660, 60, 150,  20,"显微镜倍率",
+^L02,^L01,660, 90, 150,  20,"切割方向"
+?if SCMP $OP_ALICSP YES
+! _ALI_CSP 捛壛
+^L03,^L02,660,120, 150,  20,"工件 No."
+?endif
+
+?if SCMP $OP_ALICSP YES
+!偲傝偁偊偢堦弿
+^L04,^L03,660,160, 400,  20,"对准后\,调整切割道\,然后按ENTER钮。",FONT5
+^L05,^L04,660,180, 400,  20,"",FONT5
+?else
+^L04,^L03,660,160, 400,  20,"对准后\,调整切割道\,然后按ENTER钮。",FONT5
+^L05,^L04,660,180, 400,  20,"",FONT5
+?endif
+^L06,^L04,660,210, 400,  20,"刀痕检测在按下ENTER钮位置上进行。",FONT5
+^L07,^L06,660,230, 400,  20,"",FONT5
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"も笆癸非     (2.3)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,660, 60, 150,  20,"陪稬描瞯",
+^L02,^L01,660, 90, 150,  20,"ち澄よ"
+?if SCMP $OP_ALICSP YES
+! _ALI_CSP 捛壛
+^L03,^L02,660,120, 150,  20,"ン No."
+?endif
+
+?if SCMP $OP_ALICSP YES
+!偲傝偁偊偢堦弿
+^L04,^L03,660,160, 400,  20,"癸非秸俱ち澄笵礛ENTER秙",FONT5
+^L05,^L04,660,180, 400,  20,"",FONT5
+?else
+^L04,^L03,660,160, 400,  20,"癸非秸俱ち澄笵礛ENTER秙",FONT5
+^L05,^L04,660,180, 400,  20,"",FONT5
+?endif
+^L06,^L04,660,210, 400,  20,"勃浪代ENTER秙竚秈︽",FONT5
+^L07,^L06,660,230, 400,  20,"",FONT5
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"概春倔 倔扼牢刚飘     (2.3)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,660, 60, 150,  20,"泅固版 硅啦",
+^L02,^L01,660, 90, 150,  20,"盲澄"
+?if SCMP $OP_ALICSP YES
+! _ALI_CSP ??
+^L03,^L02,660,120, 150,  20,"贸府况农 No."
+?endif
+
+?if SCMP $OP_ALICSP YES
+^L04,^L03,660,160, 400,  20,"ヨ嘎勉 饶 胶飘府飘 绢廉胶飘窍咯",FONT5
+^L05,^L04,660,180, 400,  20,"ENTER滚瓢阑 喘矾林技夸.",FONT5
+?else
+^L04,^L03,660,160, 400,  20,"倔扼牢刚飘 饶 胶飘府飘 绢廉胶飘窍咯",FONT5
+^L05,^L04,660,180, 400,  20,"ENTER滚瓢阑 喘矾林技夸.",FONT5
+?endif
+^L06,^L04,660,210, 400,  20,"目橇 眉农绰 ENTER滚瓢阑",FONT5
+^L07,^L06,660,230, 400,  20,"穿弗 困摹俊辑 角青邓聪促.",FONT5
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Manual Alignment     (2.3)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,^F01,660, 60, 150,  20,"Magnification",
+^L02,^L01,660, 90, 150,  20,"Channel"
+?if SCMP $OP_ALICSP YES
+! _ALI_CSP 捛壛
+^L03,^L02,660,120, 150,  20,"Workpiece No."
+?endif
+
+?if SCMP $OP_ALICSP YES
+^L04,^L03,660,160, 400,  20,"After 兤 alignment\, perform street adjustment.",FONT5
+^L05,^L04,660,180, 400,  20,"Then press ENTER.",FONT5
+?else
+^L04,^L03,660,160, 400,  20,"After alignment\, perform street adjustment.",FONT5
+^L05,^L04,660,180, 400,  20,"Then press ENTER.",FONT5
+?endif
+^L06,^L04,660,210, 400,  20,"Kerf Check will be performed at the position",FONT5
+^L07,^L06,660,230, 400,  20,"where you press ENTER.",FONT5
+
+@FIELD.COMMON
+^LOF,,5,0,1260,40,"OFFLINE F03 - Alignment",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!IPU榞忋曈,嵍曈,壓曈,塃曈
+^L70,, 91, 50,  562,    9,"",,0,,,"NBK"
+^L71,^L70, 91, 50,   25,  498,"",,0,,,"NBK"
+^L72,^L70, 91,539,  562,    9,"",,0,,,"NBK"
+^L73,^L70,628, 50,   25,  498,"",,0,,,"NBK"
+
+!Start/Stop
+!^B11,^F02,872, 20,134, 70,"",FONT7,1217
+^B12,^F02,1118,128, 134,  70,"",FONT7,1212
+!^B13,^F02,872,180,134, 70,"",FONT7
+!^B14,^F02,872,260,134, 70,"",FONT7
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+
+^T01,^L01,810, 55,  45,  25,ALU_MAG_NOW,S,2,*,2,,,
+^T02,^L02,810, 85,  45,  25,ALU_CH_NOW,S,2,*,2,,,
+?if SCMP $OP_ALICSP YES
+^T03,^L03,810,115,  45,  25,CSP_WORK,S,1,*,2,,RYL,
+?endif
+
+
+^B16,^F02,1118,596,134,70,"",FONT7,1216
+@FKEY
+^*54,MENU MAN_VIEW.SDF
+^B16,=^*54
+@END

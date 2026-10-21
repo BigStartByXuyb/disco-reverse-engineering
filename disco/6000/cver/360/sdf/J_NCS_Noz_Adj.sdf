@@ -1,0 +1,379 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+INCLUDE=$INC_AUX_ONLY:1
+!>>>_SPINDLE_REV_SWEEP
+DLLNORTN DMD DmRead "$ENV_DATA SETUP DAT"
+!<<<_SPINDLE_REV_SWEEP
+
+%%0 RunProc "COMMON NCSCOVER OPEN"
+
+SSET J_NCS_R_ADJ_NOZ1 "---"
+SSET J_NCS_R_ADJ_NOZ2 "---"
+!>>>_LAST_BLOW_VOL_CHK
+SSET J_NCS_S_ADJ_RES1 "---"
+SSET J_NCS_S_ADJ_RES2 "---"
+!<<<_LAST_BLOW_VOL_CHK
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE	*01,*02
+DISABLE *03,*04,*05,*06,*07,*08,*09,*10
+
+ENABLE  *54
+!>>>_ALM_CLR
+!	!アラームクリアできないように。正式対応で元に戻す
+!	DISABLE *55
+!本画面はフルオートからは呼ばません。
+!よって本アラームクリアキーは有効とする｡
+ENABLE  *55
+!<<<_ALM_CLR
+!>>>_EXIT_CHK
+ENABLE  *80
+!<<<_EXIT_CHK
+DISABLE *56
+ENABLE	ENT
+
+
+@FIELD.JAPANESE
+!>>>_NOZ_JUDGE_TITL_CHG
+!	^L00,,   5,   0,1260,  40,"非接触セットアップ ノズル調整",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L00,,  5,  0,1260,  40,"非接触セットアップ ノズル自動判定",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!<<<_NOZ_JUDGE_TITL_CHG
+!	^L01,^F01, 320, 380, 225,  25,"センサー電圧レベル    Z1",
+!	^L02,^F01, 320, 460, 225,  25,"センサー電圧レベル    Z2",
+^L01,^F01,320,385, 225,  25,"センサー電圧レベル    Z1",
+^L02,^F01,320,465, 225,  25,"センサー電圧レベル    Z2",
+!>>>_CNT_ABORT_NUM
+!	^F03,    ,360, 30,480,280," 自動判定データ ",
+^F02,,500, 70, 550, 300," 自動判定データ ",
+!<<<_CNT_ABORT_NUM
+!	^L04,^F02, 505, 110, 225,  20,"透過電圧[V]",FONT1
+^L04,^F02,505,110, 225,  20,"透過電圧[V]",
+^L05,^F02,790,100, 225,  20,"しきい値",
+^L06,^F02,905,100, 225,  20,"タイマー[ms]",
+!	^L07,^F02, 905, 135, 225,  20,"洗浄",FONT1
+^L07,^F02,900,135, 225,  20,"洗浄",
+!	^L08,^F02, 905, 160, 225,  20,"洗浄後",FONT1
+^L08,^F02,900,158, 225,  20,"洗浄後",
+!	^L09,^F02, 905, 175, 225,  20,"安定",FONT1
+^L09,^F02,900,173, 225,  20,"安定",
+!	^L10,^F02, 905, 195, 225,  20,"ブローON",FONT1
+^L10,^F02,900,195, 225,  20,"ブローON",
+!	^L11,^F02, 905, 220, 225,  20,"ブローOFF",FONT1
+^L11,^F02,900,215, 225,  20,"ブローOFF",
+!	^L12,^F02, 905, 235, 225,  20,"安定",FONT1
+^L12,^F02,900,230, 225,  20,"安定",
+!	^L20,^F03,710,215,200, 20,"ﾌﾞﾛｰOFF",FONT1
+^L13,^F02,515,315,  80,  20,"結果",
+!>>>_CNT_ABORT_NUM
+^L14,^F02,515,345,  80,  20,"NG回数",
+!<<<_CNT_ABORT_NUM
+^L15,^F02,790,315, 225,  20,"動作回数",
+
+!	^L16,^F02, 905, 390, 225,  20,"X0:長吹&ブローOFF後",FONT1
+!	^L17,^F02, 905, 410, 225,  20,"X1:測定&ブローOFF後",FONT1
+!	^L18,^F02, 905, 430, 225,  20,"Y1:X1 500ms後",FONT1
+!	^L19,^F02, 905, 450, 225,  20,"Y2:Y1 500ms後",FONT1
+!	^L20,^F02, 905, 470, 225,  20,"Y3:Y2 500ms後",FONT1
+!	^L21,^F02, 905, 490, 225,  20,"Y4:Y3 500ms後",FONT1
+^L16,^F02,845,390, 300,  20,"X0：長吹&ブローOFF後",
+^L17,^F02,845,410, 300,  20,"X1：測定&ブローOFF後",
+^L18,^F02,845,430, 225,  20,"Y1：X1  500ms後",
+^L19,^F02,845,450, 225,  20,"Y2：Y1  500ms後",
+^L20,^F02,845,470, 225,  20,"Y3：Y2  500ms後",
+^L21,^F02,845,490, 225,  20,"Y4：Y3  500ms後",
+
+!>>>_LAST_BLOW_VOL_CHK
+!>>>_CNT_ABORT_NUM
+!	^F04,    , 10,230,345, 95," 最終チェックデータ ",
+^F03,,100,270, 395, 110," 最終チェックデータ ",
+!<<<_CNT_ABORT_NUM
+!	^L22,^F03, 105, 315, 225,  20,"透過電圧[V]",FONT1
+!	^L23,^F03, 385, 290, 225,  20,"しきい値->X0",FONT1
+!	^L24,^F03, 105, 340,  80,  20,"結果",FONT1
+^L22,^F03,105,310, 225,  20,"透過電圧[V]",
+^L23,^F03,385,290, 225,  20,"しきい値->X0",
+^L24,^F03,105,335,  80,  20,"結果",
+!<<<_LAST_BLOW_VOL_CHK
+!>>>_CNT_ABORT_NUM
+!	^L25,^F03, 105, 360,  80,  20,"NG回数",FONT1
+^L25,^F03,105,355,  80,  20,"NG回数",
+!<<<_CNT_ABORT_NUM
+
+!>>>_SPINDLE_REV_SWEEP
+!	^K01,^F05, 105, 380, 225,  20,"スピンドル回転&下降",J_NCS_SPINDLE_ENA,N,1,0,FONT1
+^K01,^F05,105,385, 225,  25,"スピンドル回転&下降",J_NCS_SPINDLE_ENA,N,1,0
+!<<<_SPINDLE_REV_SWEEP
+
+!>>>_ABORT_STOP
+!	^B11,^F02,872,200,134, 70,"自動判定実行",
+!>>>_SPINDLE_REV_SWEE3
+!	^B11,^F02,872,180,134, 70,"自動判定実行",
+!<<<_SPINDLE_REV_SWEE3
+!<<<_ABORT_STOP
+!>>>_ABORT_STOP
+!	^L02,^F01,872, 50,120, 20,"判定軸",
+^L26,^F01,1110, 60, 150,  20,"判定軸",
+!<<<_ABORT_STOP
+
+@FIELD
+!>>>_NOZ_JUDGE_TITL_CHG
+!	^L00,"N.C.S. Nozzle Adjustment"
+^L00,,  5,  0,1260,  40,"NCS Nozzle Auto Judgement",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!<<<_NOZ_JUDGE_TITL_CHG
+^L01,^F01,320,385, 225,  25,"Sensor voltage level  Z1",
+^L02,^F01,320,465, 225,  25,"Sensor voltage level  Z2",
+!>>>_CNT_ABORT_NUM
+!	^F03,    ,360, 30,480,280," Auto Judgment Data ",
+^F02,,500, 70, 550, 300," Auto Judgment Data ",
+!<<<_CNT_ABORT_NUM
+!	^L04,"Voltage[V]",FONT1
+^L04,^F02,505,110, 225,  20,"Voltage[V]",
+^L05,^F02,790,100, 225,  20,"Limit",
+^L06,^F02,905,100, 225,  20,"Timer[ms]",
+!	^L27,^F02, 705,  95, 100,  20,"Wash",
+^L07,^F02,900,135, 225,  20,"Wash",
+!	^L28,^F02, 705, 120, 200,  20,"Aft Wash",FONT1
+!	^L29,^F02, 705, 135, 200,  20,"Stability",FONT1
+^L08,^F02,900,158, 225,  20,"Aft Wash",
+^L09,^F02,900,173, 225,  20,"Stability",
+!	^L30,^F02, 705, 155, 200,  20,"Blow ON",
+^L10,^F02,900,195, 225,  20,"Blow ON",
+!	^L31,^F02, 705, 180, 200,  20,"Blow OFF",FONT1
+!	^L32,^F02, 705, 195, 200,  20,"Stability",FONT1
+^L11,^F02,900,215, 225,  20,"Blow OFF",
+^L12,^F02,900,230, 225,  20,"Stability",
+!	^L20,^F03,705,215,200, 20,"Blow OFF",
+^L13,^F02,515,315,  80,  20,"Result",
+!>>>_CNT_ABORT_NUM
+^L14,^F02,515,345,  80,  20,"NG_cnt",
+!<<<_CNT_ABORT_NUM
+^L15,^F02,790,315, 225,  20,"Count",
+
+!	^L16,"X0:L_Blw&Aft Blw OFF",FONT1
+!	^L17,"X1:Meas.&Aft Blw OFF",FONT1
+!	^L18,"Y1:Aft X1 500ms",FONT1
+!	^L19,"Y2:Aft Y1 500ms",FONT1
+!	^L20,"Y3:Aft Y2 500ms",FONT1
+!	^L21,"Y4:Aft Y3 500ms",FONT1
+^L16,^F02,845,390, 300,  20,"X0 : Long Blow & Aft Blow OFF",
+^L17,^F02,845,410, 300,  20,"X1 : Meas. & Aft Blow OFF",
+^L18,^F02,845,430, 225,  20,"Y1 : After X1  500ms",
+^L19,^F02,845,450, 225,  20,"Y2 : After Y1  500ms",
+^L20,^F02,845,470, 225,  20,"Y3 : After Y2  500ms",
+^L21,^F02,845,490, 225,  20,"Y4 : After Y3  500ms",
+
+!>>>_LAST_BLOW_VOL_CHK
+!>>>_CNT_ABORT_NUM
+!	^F04,    , 10,230,345, 95," Final Judgment Data ",
+^F03,,100,270, 395, 110," Final Judgment Data ",
+!<<<_CNT_ABORT_NUM
+!	^L22,"Voltage[V]",FONT1
+!	^L23,"Limit->X0",FONT1
+!	^L24,"Result",FONT1
+^L22,^F03,105,310, 225,  20,"Voltage[V]",
+^L23,^F03,385,290, 225,  20,"Limit->X0",
+^L24,^F03,105,335,  80,  20,"Result",
+!<<<_LAST_BLOW_VOL_CHK
+!>>>_CNT_ABORT_NUM
+!	^L25,"NG_cnt",FONT1
+^L25,^F03,105,355,  80,  20,"NG_cnt",
+!<<<_CNT_ABORT_NUM
+
+!>>>_SPINDLE_REV_SWEEP
+^K01,^F05,105,385, 225,  25,"Spindle Rev & Dwn",J_NCS_SPINDLE_ENA,N,1,0,
+!<<<_SPINDLE_REV_SWEEP
+
+!>>>_SPINDLE_REV_SWEE3
+!	^B11,^F02,872,180,134, 70,"GO !!\nAuto\nJudgment",FONT3
+!<<<_SPINDLE_REV_SWEE3
+^L26,^F01,1110, 60, 150,  20,"Axis",
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!>>>_ABORT_STOP
+!	^C01,^F01,872, 70,100,200,NOZ_ADJ_AXIS,S,4,*,,25
+^C01,^F01,1118, 80, 110, 200,NOZ_ADJ_AXIS,S,4,*,,25
+!<<<_ABORT_STOP
+^D01,^C01,"Z1","Z1"
+^D02,^C01,"Z2","Z2"
+^D03,^C01,"Z1Z2","Z1Z2"
+
+!>>>_SPINDLE_REV_SWEE3
+!Start
+^B11,^F02,1118,206, 134,  70,"",FONT7,1211
+!<<<_SPINDLE_REV_SWEE3
+!>>>_ABORT_STOP
+!Stop
+^B14,^F02,1118,284, 134,  70,"",FONT7,1212
+!<<<_ABORT_STOP
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+!F1:
+^B01,^F01,110, 80, 160, 160,"",,#ICON_NCS_W,1001
+!F2:
+^B02,^F01,310, 80, 160, 160,"",,#ICON_NCS_A,1002
+
+^T04,^F01,605,375, 100,  25,L_NO[0],N,6.2,1000,2,,,,,FONT0
+^L03,^F01,720,380,  30,  25,"V",
+
+^T04,^F01,605,455, 100,  25,L_NO2[0],N,6.2,1000,2,,,,,FONT0
+^L03,^F01,720,460,  30,  25,"V",
+
+!Bar Display
+!	^M01,^F01,200,370,500,30,S_NCS_VOL_PER,2,0,0,6500,PEEK,L_NO[0],"NYL",1,"NBK",0,4900,"NGR",5100,"NYL",4,
+^M01,^F01,320,410,500,30,S_NCS_VOL_PER,2,0,0,6500,PEEK,L_NO[0],"NYL",1,"NBK",0,4900,"NGR",5100,"NYL",4,
+
+!	^M01,^F01,200,450,500,30,S_NCS_VOL_PER2,2,0,0,6500,PEEK,L_NO2[0],"NYL",1,"NBK",0,4900,"NGR",5100,"NYL",4,
+^M02,^F01,320,490,500,30,S_NCS_VOL_PER2,2,0,0,6500,PEEK,L_NO2[0],"NYL",1,"NBK",0,4900,"NGR",5100,"NYL",4,
+
+!   ^M01,^F01,x,y,w,h,TEXT,textPos,Type,rangeMin,rangeMax,peekData,barData,barColor,
+!                   peekFlag,peekColor,peekResetTime,
+!                   borderPoint1,borderPoint1Color,borderPoint2,borderPoint2Color,lineCount
+!
+!       標準ＶＭデータ      :   表示テキストデータ
+!       textPos             :   0:非表示 1:右中央、2:中央中央、3:左中央、4:右上
+!       type                :   0:横 1:縦 2:三角
+!       rangeMin            :
+!       rangeMax            :
+!       peekData            :   -> 保存
+!       barData             :
+!       barColor            :   def:SysColor NRD, NBL, NGR, NYL, NWT, NPL, NWH, NBK
+!       peekFlag            :   0:OFF  0以外:ON
+!       peekColor           :   def:SysColor NRD, NBL, NGR, NYL, NWT, NPL, NWH, NBK
+!       peekResetTime       :   1-    (100ms)
+!       borderPoint1        :   1-
+!       borderPoint1Color   :   def:SysColor NRD, NBL, NGR, NYL, NWT, NPL, NWH, NBK
+!       borderPoint2        :   1-
+!       borderPoint2Color   :   def:SysColor NRD, NBL, NGR, NYL, NWT, NPL, NWH, NBK
+!       lineCount           :   0-
+
+!
+!  該当ボタンの処理を記述
+!
+!	^L91,^F03, 615, 100,  20,  20,"Z1",
+!	^L92,^F03, 720, 100,  20,  20,"Z2",
+^L91,^F03,615,105,  30,  20,"Z1",
+^L92,^F03,720,105,  30,  20,"Z2",
+!	^L93,^F03,690, 60,200, 20,"Limit[X-V*]",
+!	^L11,^F03, 525, 135,  20,  20,"X0",
+!	^L11,^F03, 525, 165,  20,  20,"X1",
+!	^L02,^F03, 525, 195,  20,  20,"Y1",
+!	^L03,^F03, 525, 225,  20,  20,"Y2",
+!	^L04,^F03, 525, 255,  20,  20,"Y3",
+!	^L05,^F03, 525, 285,  20,  20,"Y4",
+^L11,^F03,525,135,  30,  20,"X0",
+^L11,^F03,525,165,  30,  20,"X1",
+^L02,^F03,525,195,  30,  20,"Y1",
+^L03,^F03,525,225,  30,  20,"Y2",
+^L04,^F03,525,255,  30,  20,"Y3",
+^L05,^F03,525,285,  30,  20,"Y4",
+!	^L06,^F03, 790, 130, 100,  20,"[X0-X1]",FONT1
+!	^L06,^F03, 790, 175, 100,  20,"[X1-Y*]",FONT1
+^L06,^F03,790,125, 100,  20,"[X0-X1]",
+^L06,^F03,790,170, 100,  20,"[X1-Y*]",
+!	^L07,^F03, 945, 315,  10,  20,"/",
+^L07,^F03,945,315,  20,  20,"/",
+^T01,^F01,580,130,  80,  25,J_NCS_V_ADJ_NOZ1[0],N,5.3,1000,2,,RYL,
+^T02,^F01,580,160,  80,  25,J_NCS_V_ADJ_NOZ1[1],N,5.3,1000,2,,RYL,
+^T03,^F01,580,190,  80,  25,J_NCS_V_ADJ_NOZ1[2],N,5.3,1000,2,,RYL,
+^T04,^F01,580,220,  80,  25,J_NCS_V_ADJ_NOZ1[3],N,5.3,1000,2,,RYL,
+^T05,^F01,580,250,  80,  25,J_NCS_V_ADJ_NOZ1[4],N,5.3,1000,2,,RYL,
+^T06,^F01,580,280,  80,  25,J_NCS_V_ADJ_NOZ1[5],N,5.3,1000,2,,RYL,
+^T07,^F01,580,310,  45,  25,J_NCS_R_ADJ_NOZ1,S,4,*,2,
+!>>>_CNT_ABORT_NUM
+^T08,^F01,580,340,  45,  25,J_NCS_T_ADJ_KNG1,N,3,*,2,
+!<<<_CNT_ABORT_NUM
+^T11,^F01,685,130,  80,  25,J_NCS_V_ADJ_NOZ2[0],N,5.3,1000,2,,RYL,
+^T12,^F01,685,160,  80,  25,J_NCS_V_ADJ_NOZ2[1],N,5.3,1000,2,,RYL,
+^T13,^F01,685,190,  80,  25,J_NCS_V_ADJ_NOZ2[2],N,5.3,1000,2,,RYL,
+^T14,^F01,685,220,  80,  25,J_NCS_V_ADJ_NOZ2[3],N,5.3,1000,2,,RYL,
+^T15,^F01,685,250,  80,  25,J_NCS_V_ADJ_NOZ2[4],N,5.3,1000,2,,RYL,
+^T16,^F01,685,280,  80,  25,J_NCS_V_ADJ_NOZ2[5],N,5.3,1000,2,,RYL,
+^T17,^F01,685,310,  45,  25,J_NCS_R_ADJ_NOZ2,S,4,*,2,
+!>>>_CNT_ABORT_NUM
+^T18,^F01,685,340,  45,  25,J_NCS_T_ADJ_KNG2,N,3,*,2,
+!<<<_CNT_ABORT_NUM
+!>>>_SPINDLE_REV_SWEE3
+!	^T22,^F01,610,105, 70, 25,J_NCS_L_ADJ_NOZ[0],N,5.3,1000,0,,RYL,GE=0,LE=1000
+!	^T23,^F01,610,150, 70, 25,J_NCS_L_ADJ_NOZ[1],N,5.3,1000,0,,RYL,GE=0,LE=1000
+!	^T24,^F01,610,180, 70, 25,J_NCS_L_ADJ_NOZ[2],N,5.3,1000,0,,RYL,GE=0,LE=1000
+!	^T25,^F01,610,210, 70, 25,J_NCS_L_ADJ_NOZ[3],N,5.3,1000,0,,RYL,GE=0,LE=1000
+!	^T25,^F01,610,240, 70, 25,J_NCS_L_ADJ_NOZ[4],N,5.3,1000,0,,RYL,GE=0,LE=1000
+^T22,^F01,790,145,  80,  25,J_NCS_L_ADJ_NOZ[0],N,5.3,1000,2,
+^T23,^F01,790,190,  80,  25,J_NCS_L_ADJ_NOZ[1],N,5.3,1000,2,
+^T24,^F01,790,220,  80,  25,J_NCS_L_ADJ_NOZ[2],N,5.3,1000,2,
+^T25,^F01,790,250,  80,  25,J_NCS_L_ADJ_NOZ[3],N,5.3,1000,2,
+^T25,^F01,790,280,  80,  25,J_NCS_L_ADJ_NOZ[4],N,5.3,1000,2,
+!<<<_SPINDLE_REV_SWEE3
+^T31,^F01,985,130,  55,  25,J_NCS_T_ADJ_CON,N,4,*,0,,RYL,GE=0,LE=9999
+^T31,^F01,985,160,  55,  25,J_NCS_T_ADJ_COF,N,4,*,0,,RYL,GE=0,LE=9999
+^T32,^F01,985,190,  55,  25,J_NCS_T_ADJ_BON,N,4,*,0,,RYL,GE=0,LE=9999
+^T33,^F01,985,220,  55,  25,J_NCS_T_ADJ_BOC,N,4,*,0,,RYL,GE=0,LE=9999
+!	^T34,^F01,780,210, 50, 25,J_NCS_T_ADJ_BOF,N,4,*,0,,RYL,GE=0,LE=9999
+^T41,^F01,880,310,  55,  25,J_NCS_T_ADJ_CNT,N,3,*,2,
+!>>>_SPINDLE_REV_SWEE3
+!	^T42,^F01,760,270, 50, 25,J_NCS_T_ADJ_NUM,N,3,*,0,,RYL,GE=1,LE=999
+^T42,^F01,960,310,  55,  25,J_NCS_T_ADJ_NUM,N,3,*,0,,RYL,GE=1,LE=100
+!<<<_SPINDLE_REV_SWEE3
+
+!>>>_LAST_BLOW_VOL_CHK
+^T51,^F04,210,310,  80,  20,J_NCS_S_ADJ_VOL1,N,5.3,1000,2,,RYL,
+!>>>_SPINDLE_REV_SWEE3
+!	^T55,^F04,265,270, 70, 20,J_NCS_S_ADJ_LMT,N,5.3,1000,0,,RYL,GE=0,LE=1000
+^T55,^F04,390,310,  80,  20,J_NCS_S_ADJ_LMT,N,5.3,1000,2,
+!<<<_SPINDLE_REV_SWEE3
+^T53,^F04,210,335,  45,  20,J_NCS_S_ADJ_RES1,S,4,*,2,
+!>>>_CNT_ABORT_NUM
+^T56,^F04,210,355,  45,  20,J_NCS_T_ADJ_LNG1,N,3,*,2,
+!<<<_CNT_ABORT_NUM
+!	^L31,^F04, 235, 290,  20,  20,"Z1",FONT1
+!	^L32,^F04, 330, 290,  20,  20,"Z2",FONT1
+^L31,^F04,235,290,  30,  20,"Z1",
+^L32,^F04,330,290,  30,  20,"Z2",
+^T52,^F04,300,310,  80,  20,J_NCS_S_ADJ_VOL2,N,5.3,1000,2,,RYL,
+^T54,^F04,300,335,  45,  20,J_NCS_S_ADJ_RES2,S,4,*,2,
+!>>>_CNT_ABORT_NUM
+^T57,^F04,300,355,  45,  20,J_NCS_T_ADJ_LNG2,N,3,*,2,
+!<<<_CNT_ABORT_NUM
+!<<<_LAST_BLOW_VOL_CHK
+
+@FKEY
+^*01,%%0 RunProc "WATER TGLNCS U"
+^*02,%%0 RunProc "WATER TGLNCS S"
+!>>>_EXIT_CHK
+!	^*54,%%0 RunProc "COMMON NCSCOVER CLOSE",NSET TOUKA_CHK 0,NCMP #NCS_WATER_TIME 0 && %%0 RunProc "WATER ON U OFF S",MENU SETCHECK.SDF || %%0 RunProc "WATER OFF SU",MENU SETCHECK.SDF
+!>>>_SPINDLE_REV_SWEEP
+!	^*54,%%0 ManuFlag,KEYSIM ^*80
+^*54,%%0 ManuFlag,%%0 CWAuto "SPNDL OFF",KEYSIM ^*80
+!<<<_SPINDLE_REV_SWEEP
+^*80,%%0 RunProc "COMMON NCSCOVER CLOSE",NSET TOUKA_CHK 0,NCMP #NCS_WATER_TIME 0 && %%0 RunProc "WATER ON U OFF S",MENU SETCHECK.SDF || %%0 RunProc "WATER OFF SU",MENU SETCHECK.SDF
+!<<<_EXIT_CHK
+^ENT,UPDATE_VM,%%1 DmWrite "$ENV_DATA MAKER DAT $ENV_DDF MAKER DDF"
+
+^B01,=^*01
+^B02,=^*02
+!>>>_EXIT_CHK
+!	^B11,UPDATE_VM,%%0 RunProc "J_NCS_NOZZLE"
+^B11,UPDATE_VM,%%0 WMAuto "COMMON COVER_CHK",%%0 MAuto "J_NCS_NOZZLE"
+!<<<_EXIT_CHK
+!>>>_ABORT_STOP
+!>>>_ABORT_STO2
+!	^B14,NSET START_STOP 1
+^B14,NSET J_NCS_NOZ_STOP 1
+!<<<_ABORT_STO2
+!<<<_ABORT_STOP
+^B15,=^ENT
+^B16,=^*54
+
+@LOOP
+DISP_BTN
+
+@END
+

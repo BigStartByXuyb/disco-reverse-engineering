@@ -1,0 +1,595 @@
+;起動ログダイアログボックスの表示(表示しない場合は記述しないか、"OK"以外を指定してください)
+LOGDLG OK
+
+; ドライブ認識
+LOAD C:\disco\6000\cver\360\bin\DiskRecognition.exe
+; ファイルが大きいこと考慮して(10分くらい待ちます)
+WAITEVENT LOAD.DISK 6000000
+
+; SH側LANのリンクチェック
+RUN C:\disco\6000\cver\360\bin\LanLinkupCheck.exe
+
+LOAD C:\disco\6000\cver\360\bin\msgmsock.exe
+;LOAD C:\disco\6000\cver\360\bin\fileio.exe
+LOAD C:\disco\6000\cver\360\bin\vm.EXE
+WAITEVENT LOAD.VM 30000
+;スタートアプリケーション(Start3.Exe)に対応：コメントをはずして下さい。
+;ＳＨが、接続されるまで30秒待ちます。（2000-7-10 : K.Shigematsu）
+;タイムアウト時間(今は、30秒)は、設定して下さい。
+WAITEVENT Msgm.Sock.Start 300000
+
+MSG ENVSET CD MMFILEIO/C:\DISCO\6000\CVER\360\DSBIN
+MSG ENV EXT .DMB
+MSG PROC vmsh.dmb
+WAIT 1000
+;MSG TRA 0x53 0x5 0 1
+
+;OS種別をVMに書き込みます
+;VM名  Ｓ変数  KIND_OF_OS
+WRITEOSTYPE
+;PC種別をVMに書き込みます
+;VM名  Ｓ変数  PC_TYPE
+WRITEPCTYPE
+;DECOS_VER書き込み
+DECOS_VER
+
+;;;;; Ver2.50追加 ここから ;;;;;;
+MSG ENVSET BMEM_DIR MMFILEIO/C:\TEMP
+;SHのCPUTYPEの取得
+WRITECPUTYPE
+;時刻同期
+SYNCHRONIZE_TIME
+;;;;; Ver2.50追加 ここまで ;;;;;;
+
+;COGNEXのボード用ドライバの起動が必要かをチェックします。
+COGNEX-CHK
+
+; UraLog用
+LOAD c:\disco\6000\cver\360\bin\UraLog.exe
+
+;WindowsNT（OS)パーツナンバーを読み込みます
+RUN c:\disco\6000\cver\360\bin\dm.exe s c:\NT_VER.DAT
+
+RUN c:\disco\6000\cver\360\bin\dm.exe s c:\disco\6000\cver\360\cst\constant.dat
+RUN c:\disco\6000\cver\360\bin\dm.exe s c:\disco\6000\cver\360\cst\icon.dat
+RUN c:\disco\6000\cver\360\bin\dm.exe s c:\disco\6000\cver\360\data\super.dat
+RUN c:\disco\6000\cver\360\bin\dm.exe s c:\disco\6000\cver\360\data\maker.dat
+RUN c:\disco\6000\cver\360\bin\dm.exe s c:\disco\6000\cver\360\data\SETUP.dat
+RUN c:\disco\6000\cver\360\bin\dm.exe s c:\disco\6000\cver\360\data\SiChipInf.dat
+RUN c:\disco\6000\cver\360\bin\dm.exe s c:\disco\6000\cver\360\data\BladeInf.dat
+RUN c:\disco\6000\cver\360\bin\dm.exe s c:\disco\6000\cver\360\data\MACHINE.dat
+RUN c:\disco\6000\cver\360\bin\dm.exe s c:\disco\6000\cver\360\data\thair.dat
+;Ver1.30からALU.DATはここでは読み込みしません。CONSTANT.DATに移動しました。
+;RUN c:\disco\6000\cver\360\bin\dm.exe s c:\disco\6000\cver\360\data\alu.dat
+RUN c:\disco\6000\cver\360\bin\dm.exe s c:\disco\6000\cver\360\dev\000.dfd
+RUN c:\disco\6000\cver\360\bin\dm.exe s c:\disco\6000\cver\360\data\gem.dat
+RUN c:\disco\6000\cver\360\bin\dm.exe s c:\disco\6000\cver\360\data\aval.dat
+RUN c:\disco\6000\cver\360\bin\dm.exe s c:\disco\6000\cver\360\data\USER_PASS_ID.dat
+RUN c:\disco\6000\cver\360\bin\dm.exe s c:\disco\6000\cver\360\data\MemoRichData.dat
+;_GEM300 >>>
+RUN c:\disco\6000\cver\360\bin\dm.exe 5 s c:\disco\6000\cver\360\cst\CJPJOpeConstant_S.dat
+RUN c:\disco\6000\cver\360\bin\dm.exe 5 s c:\disco\6000\cver\360\cst\CJPJOpeConstant_S2.dat
+RUN c:\disco\6000\cver\360\bin\dm.exe 5 s c:\disco\6000\cver\360\cst\CJPJOpeConstant_N.dat
+RUN c:\disco\6000\cver\360\bin\dm.exe 5 s c:\disco\6000\cver\360\cst\CJPJOpeErrorConstant_S.dat
+;_GEM300 <<<<
+
+;CrashDumpsの待避
+RUN c:\disco\6000\cver\360\bin\CrashDumps.bat
+
+; ======== Decos Kernel Log ======== 
+
+; BMEM保存
+NCMP $OP_BMEM_SAVE 1
+:if RESULT 0 BMEM_SAVE_PASS
+BMEM_SAVE
+:BMEM_SAVE_PASS
+
+; INT CPU Log
+NCMP $OP_DKL_LOG_INTCPU 1
+:if RESULT 0 DKL_LOG_INTCPU_PASS
+KERNELLOG INTCPU ON
+:DKL_LOG_INTCPU_PASS
+
+; Process Printb
+NCMP $OP_DKL_LOG_PROCESS 1
+:if RESULT 0 DKL_LOG_PROCESS_PASS
+KERNELLOG PROCESS ON
+:DKL_LOG_PROCESS_PASS
+
+; TASK_TRACE
+NCMP $OP_TASK_TRACE_LOG 1
+:if RESULT 0 TASK_TRACE_LOG_PASS
+TASK_TRACE START
+:TASK_TRACE_LOG_PASS
+
+; ======== Decos Kernel Log ======== 
+
+;Disco Anti Virus
+SCMP $OP_DAV YES
+:if RESULT 0 DAV_PASS
+EXISTS c:\disco\6000\cver\360\bin\davmmm.exe
+:if RESULT 0 DAV_PASS
+RUN c:\disco\6000\cver\360\bin\dm.exe s c:\disco\6000\cver\360\data\DAV.dat
+LOAD c:\disco\6000\cver\360\bin\davmmm.exe
+:DAV_PASS
+
+;_SELF_MENT_FDC_TO_STD
+SCMP $OP_SELFMENT_FDC_STD YES
+:if RESULT 0 SELF_MENT_PASS
+RUN c:\disco\6000\cver\360\bin\dm.exe s c:\disco\6000\cver\360\data\DataCollection.dat
+:SELF_MENT_PASS
+
+;_SELF_DIAGNOSIS
+SCMP $OP_DIAGNOSIS YES
+:if RESULT 0 DIAG_PASS
+RUN c:\disco\6000\cver\360\bin\dm.exe s c:\disco\6000\cver\360\data\Diagnosis.dat
+LOAD c:\disco\6000\cver\360\bin\SelfDiag.EXE
+:DIAG_PASS
+
+LOAD c:\disco\6000\cver\360\bin\LogDBDlg.exe
+LOAD c:\disco\6000\cver\360\bin\IPU21.EXE
+
+SCMP $DECOSTM_USE YES
+:if RESULT 0 DECOSTM_PASS
+LOAD c:\disco\6000\cver\360\bin\DECOSTM.EXE
+:DECOSTM_PASS
+
+SCMP $PASS_AUTOCONNECT YES
+:if RESULT 0 PW_PASS
+RUN C:\disco\6000\cver\360\bin\WLANChk.exe
+LOAD C:\disco\6000\cver\360\bin\PassFileCheck.exe 0
+:PW_PASS
+
+;FONTの設定
+SCMP $LANG JAPANESE
+:if RESULT 0 S_CHINESE
+RUN dm.exe s c:\disco\6000\cver\360\cst\FONT_J.DAT
+:goto FONT_END
+
+:S_CHINESE
+SCMP $LANG S_CHINESE
+:if RESULT 0 CHINESE
+RUN dm.exe s c:\disco\6000\cver\360\cst\FONT_SCX.DAT
+:goto FONT_END
+
+:CHINESE
+SCMP $LANG CHINESE
+:if RESULT 0 T_CHINESE
+; JIS中国語の設定だったら繁体字にします。
+RUN SSET.exe LANG T_CHINESE
+RUN dm.exe W "$ENV_DATA MACHINE DAT $ENV_DDF MACHINE DDF"
+
+:T_CHINESE
+SCMP $LANG T_CHINESE
+:if RESULT 0 KOREAN
+RUN dm.exe s c:\disco\6000\cver\360\cst\FONT_TC.DAT
+:goto FONT_END
+
+:KOREAN
+SCMP $LANG KOREAN
+:if RESULT 0 ANOTHER
+RUN dm.exe s c:\disco\6000\cver\360\cst\FONT_K.DAT
+:goto FONT_END
+
+:ANOTHER
+RUN dm.exe s c:\disco\6000\cver\360\cst\FONT_E.DAT
+:FONT_END
+
+; データチェック
+RUN c:\disco\6000\cver\360\bin\dm.exe b c:\disco\6000\cver\360\data\maker.dat
+RUN c:\disco\6000\cver\360\bin\dm.exe b c:\disco\6000\cver\360\data\MACHINE.dat
+
+; デバイスデータロード用
+LOAD c:\disco\6000\cver\360\bin\DeviceRead.exe
+;MTBAの見える化機能で、ログ分析はSTAYLOADをやっている間に行います。
+LOAD c:\disco\6000\cver\360\bin\Kit6000.exe
+; Option
+LOAD c:\disco\6000\cver\360\bin\OptionDaemon.exe
+; DPR
+LOAD c:\disco\6000\cver\360\bin\DprDaemon.exe
+
+;輸送診断用プログラム
+LOAD c:\disco\6000\cver\360\bin\TransVib.EXE
+
+;滞在型プログラムの読み込み
+;New Safety Board 対策。100Vの立ち上がりが遅いのでAEHOSTやる前Stayloadで時間を稼ぐ
+MSG STAYLOAD SYSINIT
+MSG STAYLOAD COMMON
+MSG STAYLOAD AUTO1
+MSG STAYLOAD CTVAC
+MSG STAYLOAD INDEX
+MSG STAYLOAD DISP
+MSG STAYLOAD FOCUS
+MSG STAYLOAD TEACH
+MSG STAYLOAD ENTRY
+MSG STAYLOAD MANUALI
+MSG STAYLOAD ALI
+MSG STAYLOAD ALI_FAST
+;MSG STAYLOAD ALI_DUAL
+MSG STAYLOAD LIGHT
+MSG STAYLOAD WATER
+MSG STAYLOAD SPNDL
+MSG STAYLOAD CUT
+MSG STAYLOAD CUT_AR
+MSG STAYLOAD STVAC
+MSG STAYLOAD CLEAN
+MSG STAYLOAD FULLAUTO
+MSG STAYLOAD SETUP
+MSG STAYLOAD AUTO
+MSG STAYLOAD CLICK
+MSG STAYLOAD CLICKWAFER
+MSG STAYLOAD SELF
+MSG STAYLOAD THETA
+MSG STAYLOAD KERFC
+MSG STAYLOAD CNTREAD
+MSG STAYLOAD BBDAPP
+MSG STAYLOAD IOCHECK
+MSG STAYLOAD TAPEHAIR
+MSG STAYLOAD CENT
+MSG STAYLOAD PIXELM
+MSG STAYLOAD J_CLNWET
+MSG STAYLOAD IDLING
+MSG STAYLOAD AXISCMD
+MSG STAYLOAD TRANSVIBCHECK
+
+;_RTEX_FSD
+MSG STAYLOAD FSD
+
+; _PB_KINOU >>>>>
+; SUPERを判断してステイロードします。
+MSG COMMON SYOKILOAD
+; _PB_KINOU <<<<<
+
+SCMP $OP_ALI_3EDGE_LITE YES
+:if RESULT 0 ALI_3EDGE_LITE_PASS
+MSG STAYLOAD ALI_3EDGE_LITE
+MSG STAYLOAD FINDEDGE
+:ALI_3EDGE_LITE_PASS
+
+SCMP $OP_ALI_3EDGE YES
+:if RESULT 0 ALI_3EDGE_PASS
+MSG STAYLOAD ALI_3EDGE
+:ALI_3EDGE_PASS
+
+SCMP $OP_ALICSP YES
+:if RESULT 0 ALICSP_PASS
+MSG STAYLOAD ALI_CSP
+MSG STAYLOAD CUT_CSP
+;MSG STAYLOAD CUT_CSP_S
+:ALICSP_PASS
+
+SCMP $OP_ALIFRONT YES
+:if RESULT 0 ALIFRONT_PASS
+MSG STAYLOAD ALIFRONT
+:ALIFRONT_PASS
+
+SCMP $OP_ANGLE YES
+:if RESULT 0 ALIANGLE_PASS
+MSG STAYLOAD ALIANGLE
+:ALIANGLE_PASS
+
+SCMP $RTEX_DATALOG YES
+:if RESULT 0 RTEX_PASS
+MSG PROC RtexDataCollector
+:RTEX_PASS
+
+SCMP $OP_GEM300 YES
+:if RESULT 0 GEM300_PASS
+MSG STAYLOAD OHT_COMMON
+MSG STAYLOAD CASSET_1
+MSG STAYLOAD CASSET_2
+:GEM300_PASS
+
+; >>> HALF_CUT
+SCMP $OP_DBG YES
+:if RESULT 0 DBG_PASS
+MSG STAYLOAD ORIFLA
+MSG STAYLOAD ALI_NSD
+MSG STAYLOAD CTCLEAN
+MSG STAYLOAD CCSETUP
+SCMP $OP_FOUP YES
+:if RESULT 0 DBG_PASS
+MSG STAYLOAD FOUP
+:DBG_PASS
+; <<<
+
+;_SELF_DIAGNOSIS 
+SCMP $OP_DIAGNOSIS YES
+:if RESULT 0 DIAG_PASS
+MSG STAYLOAD SELFDIAGNOSIS
+:DIAG_PASS
+
+; _ABC
+SCMP $OP_ABC YES
+:if RESULT 0 ABC_PASS
+MSG STAYLOAD ABC
+MSG STAYLOAD ABCSUB
+:ABC_PASS
+
+; FN_CUT_CIRCLE >>>>>
+SCMP $OP_CUT_CIRCLE YES
+:if RESULT 0 CUT_CIRCLE_PASS
+MSG STAYLOAD CUT_CIRCLE
+MSG STAYLOAD ADJEDGE
+:CUT_CIRCLE_PASS
+; FN_CUT_CIRCLE <<<<<
+
+; _UVLED >>>>>
+SCMP $OP_UVLED YES
+:if RESULT 0 UVLED_STAYLOAD
+MSG STAYLOAD UVLED
+MSG STAYLOAD UVSTAT
+:UVLED_STAYLOAD
+; _UVLED <<<<<
+
+; _WATER_ES >>>>>
+MSG STAYLOAD WATERES
+; _WATER_ES <<<<<
+
+; _UPS_FUJIELE >>>>>
+;0:従来,0>:新型タイプ群
+NCMP $NEW_UPS_PASS 0
+:if RESULT 1 NO_USE_NEW_UPS
+MSG STAYLOAD J_UPS_DI_Update
+:NO_USE_NEW_UPS
+; _UPS_FUJIELE <<<<<
+
+; _HEIGHT_ORDER >>>
+SCMP $OP_HEIGHT_ORDER  YES
+:if RESULT 0 LSD_STAYLOAD
+MSG STAYLOAD ALI_LSD
+MSG STAYLOAD WTCCS
+:LSD_STAYLOAD
+; _HEIGHT_ORDER <<<
+
+;B型のUPDATE
+MSG BUPDATE
+
+;ドライバ類のロード
+;MSG AEHOST8
+MSG AEHOST8 /B01=300,100
+;RTEX
+MSG RTEXDRV
+MSG VALVEDRV
+MSG AXISDRV
+MSG ZREV
+
+; DFD6363
+; >>> HALF_CUT
+SCMP $OP_DBG YES
+:if RESULT 0 DBG_AXIS
+;フルハーフ兼用機
+; _UVLED対応
+SCMP $OP_UVLED YES
+:if RESULT 0 UVLED_PASS
+MSG SLCTSTEPPINGDRV /NUM=3 /NAME=NUu
+:goto DBG_AXIS_FIN
+:UVLED_PASS
+MSG SLCTSTEPPINGDRV /NUM=2 /NAME=NU
+:goto DBG_AXIS_FIN
+:DBG_AXIS
+;標準機(フルカット専用)
+; _UVLED対応
+SCMP $OP_UVLED YES
+:if RESULT 0 UVLED_PASS2
+MSG SLCTSTEPPINGDRV /NUM=2 /NAME=Nu
+:goto DBG_AXIS_FIN
+:UVLED_PASS2
+MSG SLCTSTEPPINGDRV /NUM=1 /NAME=N
+:DBG_AXIS_FIN
+; なめらカットを使用する装置
+MSG ACTIONLIST
+
+; _ABC
+SCMP $OP_ABC YES
+:if RESULT 0 ABC_AXIS
+;ABC搭載機
+MSG SLCTRTEXDRV /NAME=XTYZVWESPOFBLDAHab
+MSG LIGHTDRV /NUM=3
+:goto ABC_AXIS_FIN
+:ABC_AXIS
+;ABC非搭載機
+MSG SLCTRTEXDRV /NAME=XTYZVWESPOFB
+MSG LIGHTDRV
+:ABC_AXIS_FIN
+
+MSG SPNDLDRV
+MSG BBDDRV
+MSG EMDRV
+MSG AI16DRV
+MSG TIDRV
+MSG TempMonitorDrv
+MSG CPUBOARDACCESS
+
+; _UVLED >>>>>
+SCMP $OP_UVLED YES
+:if RESULT 0 UVLEDDRV_PASS
+MSG UVLEDDRV
+:UVLEDDRV_PASS
+; _UVLED <<<<<
+
+;セットアップドライバをセットアップボードドライバに変更
+;MSG SETUPDRV
+MSG NCSDRV2 /NUM=2 /PORT=03
+
+;流量コントローラのドライバを起動
+; _FLOW_INDEP_CTRL >>>>>
+SCMP $OP_FLOW_INDEP_CTRL YES
+:if RESULT 0 FLOWSW_STD
+MSG FlowSw /NUM=8
+:goto FLOWSW_FIN
+:FLOWSW_STD
+MSG FlowSw /NUM=6
+:FLOWSW_FIN
+; _FLOW_INDEP_CTRL <<<<<
+
+;すべての軸を初期化
+SCMP $OP_DBG YES
+:if RESULT 0 DBG_SYOKI
+MSG Syoki.dmb XYZNFESVWPOBU
+:goto DBG_SYOKI_FIN
+:DBG_SYOKI
+MSG Syoki.dmb XYZNFESVWPOB
+:DBG_SYOKI_FIN
+MSG Syoki.dmb T NOINIT
+
+; _UVLED	UVLEDの軸を初期化
+SCMP $OP_UVLED YES
+:if RESULT 0 UVLED_SYOKI_PASS
+MSG Syoki.dmb u
+:UVLED_SYOKI_PASS
+
+;ABCの軸を初期化(STAYLOAD部で纏めるのも有)
+SCMP $OP_ABC YES
+:if RESULT 0 ABC_SYOKI
+MSG Syoki.dmb LDAHab
+:ABC_SYOKI
+
+;常駐プログラムの起動
+MSG PROC ERRM
+MSG PROC AUTO
+MSG PROC SCHEDULE
+
+SCMP $OP_SECS YES
+:if RESULT 0 SECS_PASS
+MSG PROC SECS
+:SECS_PASS
+
+;システムの初期化コマンドを設定
+MSG COMMON SYOKI
+
+?ＲＡＳのサービスが完全に起動したかどうかのチェック
+RASCHECK
+
+;>>>_DISCO878MGR
+;IPUスタート待ち
+WAITEVENT IPU.EVENT.START 120000
+;<<<_DISCO878MGR
+
+;０００デバイスデータの読み込み
+;なぜかできないです。いまのところ抜きでいきます。
+;DLLの呼び出し機能がないので、KIT600のデバイス読み込みを使ってます。
+;MSG SSET DEV_NO 000
+;MSG DEVICER ALL
+
+SCMP $OP_SECS YES
+:if RESULT 0 SECS_PASS
+SCMP $OP_IGEM YES
+:if RESULT 0 IGEM_PASS
+
+NCMP $AlarmIDOffset 1
+:if RESULT 0 ALARM_OFS_PASS
+RUN NSET.exe OPT_ALARMID_CONVERT 0
+RUN c:\disco\6000\cver\360\bin\iGEMFileConverter.exe c:\disco\6000\cver\360\bin\iGEMFileConverterOfsOn.ini
+:goto ALARM_CONV_END
+:ALARM_OFS_PASS
+RUN NSET.exe OPT_ALARMID_CONVERT 1
+RUN c:\disco\6000\cver\360\bin\iGEMFileConverter.exe c:\disco\6000\cver\360\bin\iGEMFileConverterOfsOff.ini
+:goto ALARM_CONV_END
+:ALARM_CONV_END
+
+LOAD c:\disco\6000\cver\360\bin\iGEMModel.exe c:\disco\6000\cver\360\share\igem\equip_files.ini
+LOAD c:\disco\6000\cver\360\bin\iGEMComm.EXE c:\disco\6000\cver\360\share\igem\comm_files.ini
+LOAD c:\disco\6000\cver\360\bin\iGEMCycle.EXE c:\disco\6000\cver\360\share\igem\igemcycle_config.ini
+:goto SECS_LOADEND
+:IGEM_PASS
+LOAD c:\disco\6000\cver\360\bin\DSDPLOG.EXE
+LOAD c:\disco\6000\cver\360\bin\DSDGEM.EXE
+LOAD c:\disco\6000\cver\360\bin\DSDLTTR.EXE
+SCMP $PROTOCOL SECS-I
+:if RESULT 0 HSMS
+LOAD c:\disco\6000\cver\360\bin\DSDSECSI.EXE
+:goto SECS_LOADEND
+:HSMS
+LOAD c:\disco\6000\cver\360\bin\DSDHSMS.EXE
+:SECS_LOADEND
+
+:SECS_PASS
+
+SCMP $OP_BCR_DEV YES
+:if RESULT 0 BCR_BLD
+LOAD c:\disco\6000\cver\360\bin\BARCODE.EXE
+:goto BCR_PASS
+
+:BCR_BLD
+SCMP $OP_BCR_BLD YES
+; _FRAME_BCR >>>>>
+:if RESULT 0 BCR_FRM
+LOAD c:\disco\6000\cver\360\bin\BARCODE.EXE
+:goto BCR_PASS
+
+:BCR_FRM
+SCMP $OP_BCR_FRM YES
+; _FRAME_BCR <<<<<
+:if RESULT 0 BCR_RFID
+LOAD c:\disco\6000\cver\360\bin\BARCODE.EXE
+:goto BCR_PASS
+
+:BCR_RFID
+SCMP $OP_RFID YES
+:if RESULT 0 BCR_PASS
+LOAD c:\disco\6000\cver\360\bin\BARCODE.EXE
+
+:BCR_PASS
+
+;_PB_BC PB_BARCODE
+LOAD c:\disco\6000\cver\360\bin\PBMgr.exe
+
+; ---> (_GEM300)(_OHT_LOADPORT)
+MSG NSET UPDATE_LP_START 1
+; <--- (_GEM300)(_OHT_LOADPORT)
+
+; FN_RAID >>>>>
+SCMP $OP_RAID YES
+:if RESULT 0 RAID_PASS
+RUNRAIDWATCH
+:RAID_PASS
+; FN_RAID <<<<<
+
+LOAD c:\disco\6000\cver\360\bin\Opepane.exe
+BSET UV_LAMP_STAT 0
+?最低待ち時間
+WAIT 3000
+
+?ログスタート待ち
+WAITEVENT LogDBDlg.Start 120000
+
+?RAS情報のログスタート
+RASSTATWATCH
+SMARTSTATWATCH
+
+;ブレード摩耗予測起動
+LOAD c:\disco\6000\cver\360\bin\BldLifePredict.exe
+
+; PCの日付更新監視
+LOAD c:\disco\6000\cver\360\bin\DateTimeCtrl.exe
+
+;MemoRich起動
+LOAD c:\disco\6000\cver\360\bin\MemoRich.EXE
+
+;ShWatch起動
+LOAD c:\disco\6000\cver\360\bin\ShWatch.EXE
+
+;VpnMng起動(VPN接続機能)
+LOAD c:\disco\6000\cver\360\bin\VpnMng.EXE
+
+; ディレクトリ単位でコピーしてくれる
+LOAD c:\disco\6000\cver\360\bin\CopyLog.EXE
+
+;システムイニシャルする前に、アナログセンサーしきい値を設定しておきます。
+MSG COMMON SET_ANALOG
+LOAD c:\disco\6000\cver\360\bin\NTMMM.EXE
+; _HEIGHT_ORDER >>>
+SCMP $OP_HEIGHT_ORDER  YES
+:if RESULT 0 LSD_LOAD
+LOAD c:\disco\6000\cver\360\bin\hakeianalyze.exe
+RUN c:\disco\6000\cver\360\bin\laserDllSwitcher.exe
+LOAD c:\disco\6000\cver\360\bin\laserMeasure.exe
+:LSD_LOAD
+; _HEIGHT_ORDER <<<
+
+?MSG nset SPDLCHK_PASS 1
+?MSG TRA 0x53 0x5 0 1
+
+; 一番最後に起動すること。終了時は一番最初にいなくなる。
+LOAD c:\disco\6000\cver\360\bin\ProcessMonitor.EXE

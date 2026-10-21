@@ -1,0 +1,54 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=MENUKEY
+!
+!ボタンのみ記述する事
+!
+!	＜制限＞
+!	ボタン  ：１０
+!	フレーム：１
+!
+@FIELD
+!OFFSET=470
+^L1,,   5,  1, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L2,,   5,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L3,,1105,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L4,,1265,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L5,,   5,170, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+
+^B01 ,^F1,  58,  15, 134,  70,"",,32628,1001
+! _ABC_STEP_STK >>>
+!DFD6363では不要(画面統一)
+^B02 ,^F1, 228,  15, 134,  70,"",,,1002
+! _ABC_END_SENS_DETCT >>>
+^B03,^F1, 398,  15, 134,  70,"END_SENS_DETCT",,,1002
+! _ABC_END_SENS_DETCT <<<
+^B04 ,^F1, 568,  15, 134,  70,"",
+^B05 ,^F1, 738,  15, 134,  70,"",
+^B101,^F1, 908,  15, 134,  70,"",FONT7
+^B06 ,^F1,  58,  90, 134,  70,"",
+^B07 ,^F1, 228,  90, 134,  70,"",
+^B08 ,^F1, 398,  90, 134,  70,"",
+^B09 ,^F1, 568,  90, 134,  70,"",
+^B10 ,^F1, 738,  90, 134,  70,"",,32725,1010
+^B102,^F1, 908,  90, 134,  70,"",FONT7
+
+! ここに追加ボタン
+!
+!  該当ボタンの処理を記述
+!
+@FKEY
+^*01, MENU ABCTEACHING.SDF
+! _ABC_STEP_STK >>>
+!^*02,NSET SETABCPOS 30,%%0 MAuto "ABCSUB SETTMPDATA 0",%%1 DmRead "$ENV_DATA JIKU DAT",%%1 DmRead "$ENV_DATA MACHINE DAT",MENU ABCSTOCKER3.SDF
+! _ABC_END_SENS_DETCT >>>
+^*03, MENU ABCDATAMNT_SP.SDF
+! _ABC_END_SENS_DETCT <<<
+^*10, MENU ABCDATAVIEW.SDF
+
+^B01, =^*01
+!^B02, =^*02
+^B03, =^*03
+^B10, =^*10
+
+@END

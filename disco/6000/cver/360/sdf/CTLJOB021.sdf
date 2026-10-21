@@ -1,0 +1,150 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=CTLJOB021.SDM
+
+INCLUDE=CJPJMENU.inc
+
+INCLUDE=$INC_ALL_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+
+?if NCMP #CJ_NEW_EDIT_F:5 1
+NSET PJ_TOTAL:5 0
+SSET PR_OR_MGMT:5 "LIST"
+SSET STARTMETHOD:5 "Auto"
+SSET CTLJOBID:5 "CJ000"
+SSET CARRIER_ID:5 ""
+?endif
+NSET PAUSE_EVENT:5 0
+
+@MAIN
+ENABLE	*09,*10
+DISABLE *01,*02,*03,*04,*05,*06,*07,*08
+DISABLE	*11,*12,*13,*14,*15,*16,*17,*18,*19,*20
+
+ENABLE  *21,*22,*29,*30
+DISABLE *23,*24,*25,*26,*27,*28
+ENABLE  *37,*38
+DISABLE *31,*32,*33,*34,*35,*36,*39,*40
+DISABLE	*41,*42,*43,*44
+
+DISABLE  *54,*55,*56
+DISABLE ENT
+
+@FIELD.JAPANESE
+
+@FIELD.S_CHINESE
+
+@FIELD.T_CHINESE
+
+@FIELD
+
+@FIELD.COMMON
+!****************************
+!* Frame
+!****************************
+?if NCMP #CJ_NEW_EDIT_F:5 1
+^L00,,  5,  0,1260,  40,"Control Job Edit/New",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?else
+^L00,,  5,  0,1260,  40,"Control Job Edit/Edit",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+
+^L11,,550,475, 200,  20,"ProcessOrderMgmt",FONT6,0,"NBK",7,,,,,,
+^L12,^L11,550,510, 200,  20,"StartMethod"	,FONT6,0,"NBK",7,,,,,,
+^C01,^L11,750,470, 170, 100,PR_OR_MGMT:5,S,5,*,,25,,,,1
+!^D01,^C01,"ARRIVAL","ARRIVAL"
+!^D02,^C01,"OPTIMIZE","OPTIMIZE"
+^D03,^C01,"LIST","LIST"
+
+^C02,^L12,750,505, 170, 100,STARTMETHOD:5,S,5,*,,25,,,,1
+^D01,^C02,"Auto","Auto"
+^D02,^C02,"UserStart","UserStart"
+
+!Back
+^B20,^F01,965,600, 110,  50,"Back",FONT1,,,,#F_BTN_CJBACK:5
+
+!Save
+^B26,^F01,965,530, 110,  50,"Save",FONT1,,,,#F_BTN_CJCreate:5
+
+!****************************
+!* 画面上部表示部分 CtrlJobID/Carrier ID
+!****************************
+^L21,^F01,115, 60, 100,  20, "CtrlJobID",FONT6,0,"NBK",7,,,,,,
+^L22,^L21,115, 90, 100,  20, "CarrierID",FONT6,0,"NBK",7,,,,,,
+!>>> iGEM300組込時修正 By H.Imano
+!^T37,,120,50,320, 20,CTLJOBID:5,S,32,,3,,
+!^T39,,120,74,320, 20,CARRIER_ID:5,S,32,,3,,
+^T37,^L21,215, 55, 365,  25,CTLJOBID:5  ,S,32,,3,,RYL,
+^T39,^L22,215, 85, 365,  25,CARRIER_ID:5,S,32,,3,,RYL,
+!<<< iGEM300組込時修正 By H.Imano
+
+!キャリアIDが16バイトに満たないとき足りない分スペースを詰める
+^K20,^L22,635, 90, 345,  40," Padding CarrierID with space",SP_CID_SPC,S,"YES","NO",FONT6
+
+!****************************
+!* Select Process Job
+!****************************
+!全PJのリスト
+^F02,,100,130, 995, 310,"Select Process Job",FONT6
+^L31,^F02,655,160,  90,  20," PJ Total",FONT1,0,"NBK",,,,,,
+^T35,^L31,745,155,  65,  25,#PJ_TOTAL:5,N,,,2,,,,,FONT1,,
+
+^L32,^F02,110,190,  58,  25," No."    ,FONT1,0,"NWH",4,"RGB",0,,,,0,0,160
+^L33,^L32,170,190, 153,  25," Date"   ,FONT1,0,"NWH",4,"RGB",0,,,,0,0,160
+^L34,^L33,325,190, 220,  25," PRJOBID",FONT1,0,"NWH",4,"RGB",0,,,,0,0,160
+^A01,^F02,110,215, 435, 215,$ListFilePath:5,$LISTFILE_PJ_C_FILE:5,3,SELECTPJ:5,3,FONT19,25,1,10,25,11100,UPDATE_VM
+
+!CJに登録済みPJのリスト
+^L35,^F02,655,190,  58,  25," No."    ,FONT1,0,"NWH",4,"RGB",0,,,,0,0,160
+^L36,^L35,715,190, 153,  25," Date"   ,FONT1,0,"NWH",4,"RGB",0,,,,0,0,160
+^L37,^L36,870,190, 220,  25," PRJOBID",FONT1,0,"NWH",4,"RGB",0,,,,0,0,160
+^A02,^F02,655,215, 435, 215,$CJPJEDITFOLDER:5,$LISTFILE_CJ_PJSEL:5,3,DELETEPJ:5,3,FONT19,25,1,10,25,11100,UPDATE_VM
+
+^B21,,565,230,  70,  50,">>",FONT1,,,,#F_BTN_CJCreate:5	!一覧からPJを選択
+^B22,,565,300,  70,  50,"<<",FONT1,,,,#F_BTN_CJCreate:5	!選択したPJを削除
+
+!****************************
+!* Pause Event
+!****************************
+^F03,,100,460, 410, 200, "Pause Event",FONT6
+^L41,^F03,110,490, 200,  25, " Pause Event",FONT1,0,"NWH",4,"RGB",0,,,,0,0,160
+^A03,^F03,110,515, 200, 130,$CJPJEDITFOLDER:5,$LISTFILE_CJ_PE:5,1,SEL_PE:5,1,FONT19,25,1,10,25,,UPDATE_VM
+
+^T36,^L41,330,490, 125,  25,PAUSE_EVENT:5,N,5,,0,,,,,FONT1
+!Button
+^B23,^T36,330,530, 110,  50, "Add"   ,FONT1,,,,#F_BTN_CJCreate:5
+^B25,^T36,330,590, 110,  50, "Delete",FONT1,,,,#F_BTN_CJCreate:5
+
+@FKEY
+!Back
+^B20,KEYSIMW ^N520,KEYSIMW ^N610
+
+!選んだPJを選択済みPJに移すﾎﾞﾀﾝ
+!>>ﾎﾞﾀﾝ
+!>>> iGEM300組込時修正 By H.Imano
+!^B21,SNCP $SELECTPJ:5 "", %%10 CreateCJSelectedPJ $CJPJEDITFOLDER:5 "C:\TEMP\PJ_OPE_CREATE_PRJobFileList.lst" $LISTFILE_CJ_PJSEL:5 "ErrorMsg" $SELECTPJ:5,READ_TABLIST,READ_VMTEXT
+^B21,SNCP $SELECTPJ:5 "", %%10 CreateCJSelectedPJ $CJPJEDITFOLDER:5 $LISTFILE_PJ_C_FILE:5 $LISTFILE_CJ_PJSEL:5 "ErrorMsg" $SELECTPJ:5,READ_TABLIST,READ_VMTEXT
+!<<< iGEM300組込時修正 By H.Imano
+
+!選択済みPJの中から選んだPJを消すﾎﾞﾀﾝ
+!<<ﾎﾞﾀﾝ
+^B22,SNCP $DELETEPJ:5 "", %%10 CreateCJDelete $CJPJEDITFOLDER:5 $LISTFILE_CJ_PJSEL:5 "ErrorMsg" $DELETEPJ:5 "PJ" , READ_TABLIST,READ_VMTEXT
+
+!Addﾎﾞﾀﾝ
+^B23,UPDATE_VM,%%10 CreateCJPauseEvent $CJPJEDITFOLDER:5 $LISTFILE_CJ_PE:5 $SEL_PE:5 0 "EP_ERR" , READ_TABLIST
+
+!Editﾎﾞﾀﾝ
+!B24, 
+
+!Deleteﾎﾞﾀﾝ
+^B25, %%10 CreateCJDelete $CJPJEDITFOLDER:5 $LISTFILE_CJ_PE:5 "ErrorMsg" $SEL_PE:5 , READ_TABLIST
+
+!Saveﾎﾞﾀﾝ
+!>>> iGEM300組込時修正 By H.Imano
+!^B26,UPDATE_VM,%%1 DmWrite "$ENV_DATA GEM DAT $ENV_DDF GEM DDF",DLLNORTN GemFunc PaddingWithSpace CARRIER_ID 5,%%10 CreateCJFileSave $ENV_CJ:5 $CJPJEDITFOLDER:5 $LISTFILE_CJ_PJSEL:5 $LISTFILE_CJ_PE:5
+^B26,UPDATE_VM,%%1 DmWrite "$ENV_DATA GEM DAT $ENV_DDF GEM DDF",DLLNORTN GemFunc PaddingWithSpace CARRIER_ID 5,READ_VM,%%10 CreateCJFileSave $ENV_CJ:5 $CJPJEDITFOLDER:5 $LISTFILE_CJ_PJSEL:5 $LISTFILE_CJ_PE:5
+!<<< iGEM300組込時修正 By H.Imano
+
+@LOOP
+@END

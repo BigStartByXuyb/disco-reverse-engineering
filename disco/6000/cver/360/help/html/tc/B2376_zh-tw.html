@@ -1,0 +1,49 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>B2376: 測高時轉速與切割時轉速差超出閥值。（禁止進行切割）<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>檢出內容</h4></th>
+				<td width="500">上一次執行的測高中的主軸回轉數和切割動作開始時的主軸回轉數之差超出了容許值</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>檢測時機</h4></th>
+				<td width="500">在切割動作開始時檢測</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>檢出後機器的動作</h4></th>
+				<td width="500">無法實施切割動作</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>異常內容及<br/>確認部位</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">異常情況</th>
+							<th width="150">原因</th>
+							<th width="150">處理</th>
+						</tr>
+						<tr>
+							<td rowspan="2">故障頻繁發生</td>
+							<td>測高參數畫面［4.7］的『Change in RPM to trigger Setup』的數值過小</td>
+							<td>修改設定值</td>
+						</tr>
+						<tr>
+							<td>切割參數畫面［3.1.2］和測高參數畫面［4.7］的『主軸回轉數』之差過大</td>
+							<td>修改設定值</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>故障發生後的<br/>恢復步驟</h4></th>
+				<td width="500">（1）取消警報<br/>（2）中止切割動作，進行測高<br/>（3）測高正常結束後，重新開始切割動作</td>
+			</tr>
+		</table>
+	</body>
+</html>

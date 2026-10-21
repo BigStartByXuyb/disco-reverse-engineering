@@ -1,0 +1,430 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=LIGHT.SDM
+INCLUDE=$INC_INDEX_THETA_ENA:1
+INCLUDE=$INC_INDEX_JOG_ENA:1
+INCLUDE=$INC_INDEX_CST_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+!_OP_IR >>>
+?if SCMP $OP_IR YES
+INCLUDE=SP_Panel.sdf
+?endif
+!_OP_IR <<<
+
+%%0 WMAuto "LIGHT NOW"
+
+NCMP #SET_LIGHT_SDF 0 && NSET SET_LIGHT_SDF 1 , SSET PREV_LIGHT_SDF $PRIV_SDF
+%%5 CmdToIPU "wndset show",%%5 CmdToIPU "wndsize -1",%%5 CmdToIPU "DISPLAY 0 0 1"
+!_OP_IR >>>
+?if SCMP $OP_IR YES
+! _OP_IR_KCTEACH >>>>>
+!DLLRTN USBCAMWND CreateUSBCamWnd "GMA 700 600 330 230"
+?if NNCP #IR_DEVWRITE_READY 2
+DLLRTN USBCAMWND CreateUSBCamWnd "GMA 700 600 330 230"
+?endif
+?if NCMP #IR_DEVWRITE_READY 1
+?if NCMP #CUTF 1
+NCMP #IR_SEL_TYPE 0, %%0 MakeIRLabels, KEYSIM ^*IR_SEL_SET1
+?else
+NCMP #IR_SEL_TYPE 0, %%0 MakeIRLabels, KEYSIM ^*IR_SEL_SET4
+?endif
+?endif
+! _OP_IR_KCTEACH <<<<<
+?endif
+!_OP_IR <<<
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE	*01,*02,*03,*04,*05,*06,*07,*08,*09,*10
+ENABLE	*13,*16
+DISABLE	*11,*12,*14,*15,*17,*18,*19,*20
+
+ENABLE	*54,*55
+DISABLE *56
+ENABLE	ENT
+
+@FIELD.JAPANESE
+!^F01,    , 5, 0,1005,508,"Lighting Adjustment",FONT4
+^L00,,  5,  0,1260,  40,"岝 検 挷 惍",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L02,   ,660, 55, 170,  20,"尠旝嬀攞棪",
+
+^L03,^L02,660, 85, 400,  20,"僨僼僅儖僩岝検",
+^L04,^L03,690,115,  45,  20,"棊幩",
+^L05,^L04,790,115,  20,  20,"%",
+^L06,^L04,690,145,  45,  20,"幬岝",
+^L07,^L06,790,145,  20,  20,"%",
+?if NCMP #OBL_XY 1
+^L20,^L06,855,140,  80,  25,"曽岦 ",,,,6
+^F03,^L02,1110, 55, 150, 120,"幬岝揰摂曽岦"
+^O01,^F03,1130, 85, 110,  25,"XY          ",OBL_LED_XY,N,0,,#OBL_XY_NOTUSE,,,,,,,,,UPDATE_VM,%%0 WMAuto "LIGHT OBL_CHG_XY"
+^O02,^F03,1130,115, 110,  25,"X           ",OBL_LED_XY,N,1,,#OBL_XY_NOTUSE,,,,,,,,,UPDATE_VM,%%0 WMAuto "LIGHT OBL_CHG_XY"
+^O03,^F03,1130,145, 110,  25,"Y           ",OBL_LED_XY,N,2,,#OBL_XY_NOTUSE,,,,,,,,,UPDATE_VM,%%0 WMAuto "LIGHT OBL_CHG_XY"
+?else
+?endif	
+^L08,^L06,660,175, 170,  20,"尰岝検",
+^L09,^L08,690,205,  45,  20,"棊幩",
+^L12,^L09,690,235,  45,  20,"幬岝",
+
+! _OP_IR_KCTEACH >>>>>
+?if SCMP $OP_IR YES {AND} NNCP #IR_DEVWRITE_READY 0
+^L21,    ,1118,360, 345,  25,"ENTER儃僞儞偱   ",FONT9
+^L22,^L21,1118,385, 345,  25,"尰岝検傪        ",FONT9
+^L23,^L22,1118,410, 345,  25,"僨僼僅儖僩岝検偵",FONT9
+^L24,^L23,1118,435, 345,  25,"搊榐偟傑偡丅    ",FONT9
+^L25,^L24,1118,460, 345,  25,"",FONT9
+
+?if NCMP #IR_DEVWRITE_READY 1
+^F04,    ,680,260, 400, 160,"IR僷儔儊乕僞 僨僶僀僗僙僢僩"
+?elseif NCMP #IR_DEVWRITE_READY 2
+^F05,    ,680,260, 400, 300,"IR僷儔儊乕僞 僨僶僀僗僙僢僩"
+^L31,^F05,700,280, 575,  30,"偙偺IR愝掕偱僇乕僼僠僃僢僋傪幚峴偟傑偡",FONT9,,"NRD"
+^L32,^L31,700,305, 575,  30,"僨僶僀僗僨乕僞傪曄峏偟傑偡",FONT9,,"NRD"
+^L33,^L32,700,330, 120,  20,"曄峏僨乕僞:",FONT6,,"NRD"
+^L34,^L33,820,330, 220,  20,$IR_SEL_TYPE_S,FONT6,,"NRD"
+^L35,^F05,750,360,  80,  40,"崟曗惓婸搙",,,,7
+^L36,^L35,830,360,  80,  40,"敀曗惓婸搙",,,,7
+^L37,^L36,910,360,  80,  40,"僈儞儅嬋慄",,,,7
+^L38,^L37,990,360,  80,  40,"僲僀僘彍嫀Lv",,,,7
+^L39,^L35,690,410,  60,  20,"尰嵼"
+^L40,^L39,690,465,  60,  20,"曄峏屻"
+^L41,^L39,850,435, 100,  20,"伀伀伀伀伀伀",,,,5
+^B83,^F05,780,500,  80,  40,"妋掕"
+^B84,^F05,940,500,  80,  40,"拞抐"
+?endif
+?else
+^L14,^L02,660,305, 345,  25,"ENTER儃僞儞偱尰岝検傪",FONT9
+^L15,^L14,660,335, 355,  50,"僨僼僅儖僩岝検偵搊榐偟傑偡丅",FONT9
+?endif
+! _OP_IR_KCTEACH <<<<<
+!^L16,,540,360,300, 25,"to DEFAULT light level.",FONT9
+
+@FIELD.S_CHINESE
+!^F01,    , 5, 0,1005,508,"Lighting Adjustment",FONT4
+
+^L00,,  5,  0,1260,  40,"光量调整",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L02,   ,660, 55, 170,  20,"显微镜倍率",
+
+^L03,^L02,660, 85, 400,  20,"初期光量",
+^L04,^L03,690,115,  45,  20,"直射",
+^L05,^L04,790,115,  20,  20,"%",
+^L06,^L04,690,145,  45,  20,"斜射",
+^L07,^L06,790,145,  20,  20,"%",
+?if NCMP #OBL_XY 1
+^L20,^L06,855,140,  80,  25,"Direction ",FONT2,,,6
+^F03,^L02,1110, 55, 150, 120,"Obl Direction",FONT1
+^O01,^F03,1130, 85, 110,  25,"XY          ",OBL_LED_XY,N,0,,#OBL_XY_NOTUSE,,,,,,,,,UPDATE_VM,%%0 WMAuto "LIGHT OBL_CHG_XY"
+^O02,^F03,1130,115, 110,  25,"X           ",OBL_LED_XY,N,1,,#OBL_XY_NOTUSE,,,,,,,,,UPDATE_VM,%%0 WMAuto "LIGHT OBL_CHG_XY"
+^O03,^F03,1130,145, 110,  25,"Y           ",OBL_LED_XY,N,2,,#OBL_XY_NOTUSE,,,,,,,,,UPDATE_VM,%%0 WMAuto "LIGHT OBL_CHG_XY"
+?else
+?endif	
+
+^L08,^L06,660,175, 170,  20,"目前光量",
+^L09,^L08,690,205,  45,  20,"直射",
+^L12,^L09,690,235,  45,  20,"斜射",
+
+! _OP_IR_KCTEACH >>>>>
+?if SCMP $OP_IR YES {AND} NNCP #IR_DEVWRITE_READY 0
+^L21,    ,1118,360, 345,  25,"按ENTER钮后     ",FONT9
+^L22,^L21,1118,385, 345,  25,"目前光量        ",FONT9
+^L23,^L22,1118,410, 345,  25,"作为初期        ",FONT9
+^L24,^L23,1118,435, 345,  25,"光量保存        ",FONT9
+^L25,^L24,1118,460, 345,  25,"",FONT9
+
+?if NCMP #IR_DEVWRITE_READY 1
+^F04,    ,680,260, 400, 160,"IR Parameter Device Set"
+?elseif NCMP #IR_DEVWRITE_READY 2
+^F05,    ,680,260, 400, 300,"IR Parameter Device Set"
+^L31,^F05,700,280, 575,  30,"Use these IR Settings for Kerf Check",FONT9,,"NRD"
+^L32,^L31,700,305, 575,  30,"Device Data will be changed",FONT9,,"NRD"
+^L33,^L32,700,330, 120,  20,"Change Data:",FONT6,,"NRD"
+^L34,^L33,820,330, 220,  20,$IR_SEL_TYPE_S,FONT6,,"NRD"
+^L35,^F05,750,360,  80,  40,"Black adjust",,,,7
+^L36,^L35,830,360,  80,  40,"White adjust",,,,7
+^L37,^L36,910,360,  80,  40,"Gamma curve",,,,7
+^L38,^L37,990,360,  80,  40,"Noise reduction",,,,7
+^L39,^L35,690,410,  60,  20,"Current"
+^L40,^L39,690,465,  60,  20,"After"
+^L41,^L39,850,435, 100,  20,"↓↓↓↓↓↓",,,,5
+^B83,^F05,780,500,  80,  40,"Confirm"
+^B84,^F05,940,500,  80,  40,"Abort"
+?endif
+?else
+^L14,^L02,660,305, 345,  25,"按ENTER钮后目前光量",FONT9
+^L15,^L14,660,335, 355,  50,"作为初期光量保存",FONT9
+?endif
+! _OP_IR_KCTEACH <<<<<
+!^L16,,540,360,300, 25,"to DEFAULT light level.",FONT9
+
+@FIELD.T_CHINESE
+!^F01,    , 5, 0,1005,508,"Lighting Adjustment",FONT4
+
+^L00,,  5,  0,1260,  40,"秖秸俱",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L02,   ,660, 55, 170,  20,"陪稬描瞯",
+
+^L03,^L02,660, 85, 400,  20,"戳秖",
+^L04,^L03,690,115,  45,  20,"甮",
+^L05,^L04,790,115,  20,  20,"%",
+^L06,^L04,690,145,  45,  20,"弊甮",
+^L07,^L06,790,145,  20,  20,"%",
+?if NCMP #OBL_XY 1
+^L20,^L06,855,140,  80,  25,"Direction ",FONT2,,,6
+^F03,^L02,1110, 55, 150, 120,"Obl Direction",FONT1
+^O01,^F03,1130, 85, 110,  25,"XY          ",OBL_LED_XY,N,0,,#OBL_XY_NOTUSE,,,,,,,,,UPDATE_VM,%%0 WMAuto "LIGHT OBL_CHG_XY"
+^O02,^F03,1130,115, 110,  25,"X           ",OBL_LED_XY,N,1,,#OBL_XY_NOTUSE,,,,,,,,,UPDATE_VM,%%0 WMAuto "LIGHT OBL_CHG_XY"
+^O03,^F03,1130,145, 110,  25,"Y           ",OBL_LED_XY,N,2,,#OBL_XY_NOTUSE,,,,,,,,,UPDATE_VM,%%0 WMAuto "LIGHT OBL_CHG_XY"
+?else
+?endif	
+
+^L08,^L06,660,175, 170,  20,"ヘ玡秖",
+^L09,^L08,690,205,  45,  20,"甮",
+^L12,^L09,690,235,  45,  20,"弊甮",
+
+! _OP_IR_KCTEACH >>>>>
+?if SCMP $OP_IR YES {AND} NNCP #IR_DEVWRITE_READY 0
+^L21,    ,1118,360, 345,  25,"ENTER秙     ",FONT9
+^L22,^L21,1118,385, 345,  25,"ヘ玡秖        ",FONT9
+^L23,^L22,1118,410, 345,  25,"戳        ",FONT9
+^L24,^L23,1118,435, 345,  25,"秖玂        ",FONT9
+^L25,^L24,1118,460, 345,  25,"",FONT9
+
+?if NCMP #IR_DEVWRITE_READY 1
+^F04,    ,680,260, 400, 160,"IR Parameter Device Set"
+?elseif NCMP #IR_DEVWRITE_READY 2
+^F05,    ,680,260, 400, 300,"IR Parameter Device Set"
+^L31,^F05,700,280, 575,  30,"Use these IR Settings for Kerf Check",FONT9,,"NRD"
+^L32,^L31,700,305, 575,  30,"Device Data will be changed",FONT9,,"NRD"
+^L33,^L32,700,330, 120,  20,"Change Data:",FONT6,,"NRD"
+^L34,^L33,820,330, 220,  20,$IR_SEL_TYPE_S,FONT6,,"NRD"
+^L35,^F05,750,360,  80,  40,"Black adjust",,,,7
+^L36,^L35,830,360,  80,  40,"White adjust",,,,7
+^L37,^L36,910,360,  80,  40,"Gamma curve",,,,7
+^L38,^L37,990,360,  80,  40,"Noise reduction",,,,7
+^L39,^L35,690,410,  60,  20,"Current"
+^L40,^L39,690,465,  60,  20,"After"
+^L41,^L39,850,435, 100,  20,"□□□□□□",,,,5
+^B83,^F05,780,500,  80,  40,"Confirm"
+^B84,^F05,940,500,  80,  40,"Abort"
+?endif
+?else
+^L14,^L02,660,305, 345,  25,"ENTER秙ヘ玡秖",FONT9
+^L15,^L14,660,335, 355,  50,"戳秖玂",FONT9
+?endif
+! _OP_IR_KCTEACH <<<<<
+!^L16,,540,360,300, 25,"to DEFAULT light level.",FONT9
+
+@FIELD.KOREAN
+!^F01,    , 5, 0,1005,508,"Lighting Adjustment",FONT4
+
+^L00,,  5,  0,1260,  40,"堡 樊 炼 例",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L02,   ,660, 55, 170,  20,"泅固版 硅啦",
+
+^L03,^L02,660, 85, 400,  20,"单弃飘堡樊",
+^L04,^L03,690,115,  45,  20,"倡荤",
+^L05,^L04,790,115,  20,  20,"%",
+^L06,^L04,690,145,  45,  20,"荤堡",
+^L07,^L06,790,145,  20,  20,"%",
+?if NCMP #OBL_XY 1
+^L20,^L06,855,140,  80,  25,"Direction ",FONT2,,,6
+^F03,^L02,1110, 55, 150, 120,"Obl Direction",FONT1
+^O01,^F03,1130, 85, 110,  25,"XY          ",OBL_LED_XY,N,0,,#OBL_XY_NOTUSE,,,,,,,,,UPDATE_VM,%%0 WMAuto "LIGHT OBL_CHG_XY"
+^O02,^F03,1130,115, 110,  25,"X           ",OBL_LED_XY,N,1,,#OBL_XY_NOTUSE,,,,,,,,,UPDATE_VM,%%0 WMAuto "LIGHT OBL_CHG_XY"
+^O03,^F03,1130,145, 110,  25,"Y           ",OBL_LED_XY,N,2,,#OBL_XY_NOTUSE,,,,,,,,,UPDATE_VM,%%0 WMAuto "LIGHT OBL_CHG_XY"
+?else
+?endif	
+
+^L08,^L06,660,175, 170,  20,"泅犁堡樊",
+^L09,^L08,690,205,  45,  20,"倡荤",
+^L12,^L09,690,235,  45,  20,"荤堡",
+
+! _OP_IR_KCTEACH >>>>>
+?if SCMP $OP_IR YES {AND} NNCP #IR_DEVWRITE_READY 0
+^L21,    ,1118,360, 345,  25,"ENTER滚瓢栏肺   ",FONT9
+^L22,^L21,1118,385, 345,  25,"泅犁堡樊阑      ",FONT9
+^L23,^L22,1118,410, 345,  25,"单弃飘堡樊俊    ",FONT9
+^L24,^L23,1118,435, 345,  25,"殿废钦聪促.     ",FONT9
+^L25,^L24,1118,460, 345,  25,"",FONT9
+
+?if NCMP #IR_DEVWRITE_READY 1
+^F04,    ,680,260, 400, 160,"IR Parameter Device Set"
+?elseif NCMP #IR_DEVWRITE_READY 2
+^F05,    ,680,260, 400, 300,"IR Parameter Device Set"
+^L31,^F05,700,280, 575,  30,"Use these IR Settings for Kerf Check",FONT9,,"NRD"
+^L32,^L31,700,305, 575,  30,"Device Data will be changed",FONT9,,"NRD"
+^L33,^L32,700,330, 120,  20,"Change Data:",FONT6,,"NRD"
+^L34,^L33,820,330, 220,  20,$IR_SEL_TYPE_S,FONT6,,"NRD"
+^L35,^F05,750,360,  80,  40,"Black adjust",,,,7
+^L36,^L35,830,360,  80,  40,"White adjust",,,,7
+^L37,^L36,910,360,  80,  40,"Gamma curve",,,,7
+^L38,^L37,990,360,  80,  40,"Noise reduction",,,,7
+^L39,^L35,690,410,  60,  20,"Current"
+^L40,^L39,690,465,  60,  20,"After"
+^L41,^L39,850,435, 100,  20,"￠￠￠￠￠￠",,,,5
+^B83,^F05,780,500,  80,  40,"Confirm"
+^B84,^F05,940,500,  80,  40,"Abort"
+?endif
+?else
+^L14,^L02,660,305, 345,  25,"ENTER滚瓢栏肺 泅犁堡樊阑",FONT9
+^L15,^L14,660,335, 355,  50,"单弃飘堡樊俊 殿废钦聪促.",FONT9
+?endif
+! _OP_IR_KCTEACH <<<<<
+!^L16,,540,360,300, 25,"to DEFAULT light level.",FONT9
+
+@FIELD
+!^F01,    , 5, 0,1005,508,"Lighting Adjustment",FONT4
+
+^L00,,  5,  0,1260,  40,"Lighting Adjustment",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L02,   ,660, 55, 170,  20,"Magnification",
+
+^L03,^L02,660, 85, 400,  20,"Default level",
+^L04,^L03,690,115,  45,  20,"Dir",
+^L05,^L04,790,115,  20,  20,"%",
+^L06,^L04,690,145,  45,  20,"Obl",
+^L07,^L06,790,145,  20,  20,"%",
+?if NCMP #OBL_XY 1
+^L20,^L06,855,140,  80,  25,"Direction ",FONT2,,,6
+^F03,^L02,1110, 55, 150, 120,"Obl Direction",FONT1,
+^O01,^F03,1130, 85, 110,  25,"XY          ",OBL_LED_XY,N,0,,#OBL_XY_NOTUSE,,,,,,,,,UPDATE_VM,%%0 WMAuto "LIGHT OBL_CHG_XY"
+^O02,^F03,1130,115, 110,  25,"X           ",OBL_LED_XY,N,1,,#OBL_XY_NOTUSE,,,,,,,,,UPDATE_VM,%%0 WMAuto "LIGHT OBL_CHG_XY"
+^O03,^F03,1130,145, 110,  25,"Y           ",OBL_LED_XY,N,2,,#OBL_XY_NOTUSE,,,,,,,,,UPDATE_VM,%%0 WMAuto "LIGHT OBL_CHG_XY"
+?else
+?endif	
+
+^L08,^L06,660,175, 170,  20,"Current level",
+^L09,^L08,690,205,  45,  20,"Dir",
+^L12,^L09,690,235,  45,  20,"Obl",
+
+! _OP_IR_KCTEACH >>>>>
+?if SCMP $OP_IR YES {AND} NNCP #IR_DEVWRITE_READY 0
+^L21,    ,1118,360, 345,  25,"Press ENTER     ",FONT9
+^L22,^L21,1118,385, 345,  25,"to record       ",FONT9
+^L23,^L22,1118,410, 345,  25," the current    ",FONT9
+^L24,^L23,1118,435, 345,  25," light level    ",FONT9
+^L25,^L24,1118,460, 345,  25,"as DEFAULT.     ",FONT9
+
+?if NCMP #IR_DEVWRITE_READY 1
+^F04,    ,680,260, 400, 160,"IR Parameter Device Set"
+?elseif NCMP #IR_DEVWRITE_READY 2
+^F05,    ,680,260, 400, 300,"IR Parameter Device Set"
+^L31,^F05,700,280, 575,  30,"Use these IR Settings for Kerf Check",FONT9,,"NRD"
+^L32,^L31,700,305, 575,  30,"Device Data will be changed",FONT9,,"NRD"
+^L33,^L32,700,330, 120,  20,"Change Data:",FONT6,,"NRD"
+^L34,^L33,820,330, 220,  20,$IR_SEL_TYPE_S,FONT6,,"NRD"
+^L35,^F05,750,360,  80,  40,"Black adjust",,,,7
+^L36,^L35,830,360,  80,  40,"White adjust",,,,7
+^L37,^L36,910,360,  80,  40,"Gamma curve",,,,7
+^L38,^L37,990,360,  80,  40,"Noise reduction",,,,7
+^L39,^L35,690,410,  60,  20,"Current"
+^L40,^L39,690,465,  60,  20,"After"
+^L41,^L39,850,435, 100,  20,"伀伀伀伀伀伀",,,,5
+^B83,^F05,780,500,  80,  40,"Confirm"
+^B84,^F05,940,500,  80,  40,"Abort"
+?endif
+?else
+^L14,^L02,660,305, 345,  25,"Press ENTER to record",FONT9
+^L15,^L14,660,335, 355,  50,"the current light level as DEFAULT.",FONT9
+?endif
+! _OP_IR_KCTEACH <<<<<
+!	^L16,"to DEFAULT light level.",FONT9
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!IPU榞忋曈,嵍曈,壓曈,塃曈
+^L70,+0, 91, 50,  562,    9,"",,0,,,"NBK"
+^L71,^L70, 91, 50,   25,  498,"",,0,,,"NBK"
+^L72,^L70, 91,539,  562,    9,"",,0,,,"NBK"
+^L73,^L70,628, 50,   25,  498,"",,0,,,"NBK"
+
+!^B11,^F02,872, 20,134, 70,"Start",FONT7
+!^B12,^F02,872,100,134, 70,"Stop",FONT7
+!^B13,^F02,872,180,134, 70,"",FONT7
+!^B14,^F02,872,260,134, 70,"",FONT7
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+^T01,^L02,850, 50,  45,  25,ALU_MAG_NOW,S,2,*,2,,,
+
+^T02,^L04,735,110,  45,  25,DEFAULT_DIR,B,3,*,2,,,
+^T03,^L06,735,140,  45,  25,DEFAULT_OBL,B,3,*,2,,,
+?if NCMP #OBL_XY 1
+^C20,^L20,935,140, 100,  90,DEFAULT_OBL_XY,B, 9 ,*,FONT1,20,,,,1
+^D11,^C20,"XY",0
+^D12,^C20,"X" ,1
+^D13,^C20,"Y" ,2
+?else
+?endif	
+
+^M01,^L09,735,200,300,25,S_ALU_DIR_NOW,2,0,0,100,PEEK,ALU_DIR_NOW,"NYL",0,"NBK",1,100,"NYL",100,"NYL",4,
+^M01,^L12,735,230,300,25,S_ALU_OBL_NOW,2,0,0,100,PEEK,ALU_OBL_NOW,"NYL",0,"NBK",1,100,"NYL",100,"NYL",4,
+
+! _OP_IR_KCTEACH >>>>>
+?if SCMP $OP_IR YES
+?if NCMP #IR_DEVWRITE_READY 1
+?if NCMP #CUTF 1
+^O23,^F04,700,290, 160,  25,"Advanced"        ,IR_SEL_TYPE,N,1,,,,,,,,,,,UPDATE_VM,KEYSIM ^*IR_SEL_SET1
+^O24,^F04,700,330, 160,  25,"Easy"            ,IR_SEL_TYPE,N,2,,,,,,,,,,,UPDATE_VM,KEYSIM ^*IR_SEL_SET2
+^O25,^F04,700,370, 160,  25,$IR_SP_LABEL      ,IR_SEL_TYPE,N,3,,,,,,,,,,,UPDATE_VM,KEYSIM ^*IR_SEL_SET3
+?else
+^O26,^F04,700,290, 160,  25,$IR_CUTCHK_LABEL  ,IR_SEL_TYPE,N,4,,,,,,,,,,,UPDATE_VM,KEYSIM ^*IR_SEL_SET4
+?endif
+^B82,^F04,920,280, 130, 130,"",,30830
+
+?elseif NCMP #IR_DEVWRITE_READY 2
+^T11,^L35,750,405,  60,  25, ALU_GMAST_DISP  ,N,6  ,*  ,1,,RYL,GE=0,LE=4095,
+^T12,^L36,830,405,  60,  25, ALU_GMAED_DISP  ,N,6  ,*  ,1,,RYL,GE=0,LE=4095,
+^T13,^L37,910,405,  60,  25, ALU_GMAPW_DISP  ,N,6.2,100,1,,RYL,GE=0,LE=300,
+^T14,^L38,990,405,  60,  25, ALU_GMANR_DISP  ,N,6  ,*  ,1,,RYL,GE=0,LE=5,
+
+^T15,^T11,750,460,  60,  25, ALU_GMAST_NOW   ,N,6  ,*  ,1,,RYL,GE=0,LE=4095,
+^T16,^T12,830,460,  60,  25, ALU_GMAED_NOW   ,N,6  ,*  ,1,,RYL,GE=0,LE=4095,
+^T17,^T13,910,460,  60,  25, ALU_GMAPW_NOW   ,N,6.2,100,1,,RYL,GE=0,LE=300,
+^T18,^T14,990,460,  60,  25, ALU_GMANR_NOW   ,N,6  ,*  ,1,,RYL,GE=0,LE=5,
+?endif
+?endif
+! _OP_IR_KCTEACH <<<<<
+
+!DEBUG
+!^B01,    , 15, 15,512,480,"512亊480",FONT2,
+
+@FKEY
+!_OP_IR >>>
+?if SCMP $OP_IR YES
+! _OP_IR_KCTEACH >>>>>
+!^*54, NCMP #AUTO_L_FLAG 0,DLLNORTN USBCAMWND SaveUSBCamWnd,NSET SET_LIGHT_SDF 0,MENU $PREV_LIGHT_SDF
+^*54, NCMP #AUTO_L_FLAG 0,DLLNORTN USBCAMWND SaveUSBCamWnd,NSET SET_LIGHT_SDF 0,NSET IR_DEVWRITE_READY 0,NSET IR_SEL_TYPE 0,MENU $PREV_LIGHT_SDF
+?if NCMP #IR_DEVWRITE_READY 1
+^B82, %%0 KerfGamma $IR_SEL_DISP_CMD,DLLNORTN USBCAMWND SaveUSBCamWnd,NSET IR_DEVWRITE_READY 2,MENU LIGHT.SDF
+^*IR_SEL_SET1,NSET IR_SEL_TYPE 1,SSET IR_SEL_DISP_CMD "D"     ,SSET IR_SEL_SAVE_CMD "SW"     ,SSET IR_SEL_TYPE_S "Advanced"
+^*IR_SEL_SET2,NSET IR_SEL_TYPE 2,SSET IR_SEL_DISP_CMD "D EASY",SSET IR_SEL_SAVE_CMD "SW EASY",SSET IR_SEL_TYPE_S "Easy"
+^*IR_SEL_SET3,NSET IR_SEL_TYPE 3,SSET IR_SEL_DISP_CMD "D SP"  ,SSET IR_SEL_SAVE_CMD "SW SP"  ,SSET IR_SEL_TYPE_S $IR_SP_LABEL
+^*IR_SEL_SET4,NSET IR_SEL_TYPE 4,SSET IR_SEL_DISP_CMD "D MAE" ,SSET IR_SEL_SAVE_CMD "SW MAE" ,SSET IR_SEL_TYPE_S $IR_CUTCHK_LABEL
+?elseif NCMP #IR_DEVWRITE_READY 2
+^B83, %%0 KerfGamma $IR_SEL_SAVE_CMD,%%2 DevWriteCut 0,NSET IR_DEVWRITE_READY 1,MENU LIGHT.SDF
+^B84, NSET IR_DEVWRITE_READY 1,MENU LIGHT.SDF
+?endif
+! _OP_IR_KCTEACH <<<<<
+?else
+^*54, NCMP #AUTO_L_FLAG 0,NSET SET_LIGHT_SDF 0,MENU $PREV_LIGHT_SDF
+?endif
+!_OP_IR <<<
+^ENT, NCMP #AUTO_L_FLAG 0,%%0 WMAuto "LIGHT UPDATE"
+
+^B16,=^*54
+^B15,=^ENT
+
+@LOOP
+!XIS偱偺曄峏偺偨傔儔僕僆儃僞儞峏怴
+DISP_RADIOALL
+
+@CLOSE
+!_OP_IR >>>
+?if SCMP $OP_IR YES
+DLLNORTN USBCAMWND DeleteUSBCamWnd
+?endif
+!_OP_IR <<<
+@END

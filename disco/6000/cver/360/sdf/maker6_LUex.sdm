@@ -1,0 +1,95 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=MENUKEY
+!
+!ボタンのみ記述する事
+!
+!	＜制限＞
+!	ボタン  ：１０
+!	フレーム：１
+!
+@FIELD
+^L1,,   5,  1, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L2,,   5,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L3,,1105,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L4,,1265,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L5,,   5,170, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+
+
+^B01 ,^F1,  58,  15, 134,  70,"X/T/Y1/Y2"   ,,21560,1001
+^B02 ,^F1, 228,  15, 134,  70,"Z1/Z2/N"     ,,21560,1002
+! _UVLED >>>
+?if SCMP $OP_DBG YES {AND} SCMP $OP_UVLED YES
+^B03 ,^F1, 398,  15, 134,  70,"E/S/F/PT/UV" ,,21560,1003
+?elseif SCMP $OP_DBG YES
+^B03 ,^F1, 398,  15, 134,  70,"E/S/F/PT"    ,,21560,1003
+?elseif SCMP $OP_UVLED YES
+^B03 ,^F1, 398,  15, 134,  70,"E/S/F/UV"    ,,21560,1003
+?else
+^B03 ,^F1, 398,  15, 134,  70,"E/S/F"       ,,21560,1003
+?endif
+! _UVLED <<<
+
+^B04 ,^F1, 568,  15, 134,  70,""            ,,21560,1004
+
+?if SCMP $OP_XENON YES
+^B05 ,^F1, 738,  15, 134,  70,"XENON"       ,,21560,1005
+?else
+^B05 ,^F1, 738,  15, 134,  70,""            ,,21560,1005
+?endif
+!SP1
+^B101,^F1, 908,  15, 134,  70,"",FONT7
+
+^B06 ,^F1,  58,  90, 134,  70,""            ,,21560,1006
+! _ABC_ >>>
+?if SCMP $OP_ABC YES
+^B07 ,^F1, 228,  90, 134,  70,"ABC"         ,,21560,1007
+?else
+^B07 ,^F1, 228,  90, 134,  70,""            ,,21560,1007
+?endif
+^B08 ,^F1, 398,  90, 134,  70,"AxisDataAdj.",,21560,1008
+^B09 ,^F1, 568,  90, 134,  70,"ScaleData"   ,,21560,1009
+^B10 ,^F1, 738,  90, 134,  70,"Scope-Adjust",,21560,1010
+!SP2
+^B102,^F1, 908,  90, 134,  70,"",FONT7
+
+! ここに追加ボタン
+!
+!  該当ボタンの処理を記述
+!
+@FKEY
+! ＾B101,^B102ボタンは　^B101,=^*0A,^B102,=^*0B で定義
+
+^*01, MENU MAKER6.SDF
+^*02, MENU MAKER62.SDF
+^*03, MENU MAKER63.SDF
+!^*04, MENU MAKER6_LU.SDF
+?if SCMP $OP_XENON YES
+^*05, MENU MAKER6_RK.SDF
+?else
+^*05,
+?endif
+^*06,
+! _ABC_ >>>
+?if SCMP $OP_ABC YES
+^*07, MENU MAKER67.SDF
+?else
+^*07,
+?endif
+! _ABC_ <<<
+^*08, %%1 DmRead "$ENV_DATA MAKER DAT",MENU MAKER6_Y1.SDF
+^*09, MENU MAKER6_SCL.SDF
+^*10, %%1 DmRead "$ENV_DATA MAKER DAT",MENU MAKER610.SDF
+
+^B01, =^*01
+^B02, =^*02
+^B03, =^*03
+!^B04, =^*04
+^B05, =^*05
+^B06, =^*06
+^B07, =^*07
+^B08, =^*08
+^B09, =^*09
+^B10, =^*10
+
+@END

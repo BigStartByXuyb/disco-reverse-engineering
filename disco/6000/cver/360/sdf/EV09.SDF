@@ -1,0 +1,79 @@
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+%%6 SetMinPanel
+SSET UNIT $UNIT_MODE
+@MAIN
+DISABLE *01,*02,*03,*04,*05,*06,*07,*08,*09,*10,*55,*56,*80,*81,*96,ENT
+ENABLE *54
+@FIELD.JAPANESE
+!^F01,, 705,  40, 380, 500,"僒僽C/T僼僅乕僇僗僙僢僩傾僢僾",FONT4
+^L00,,  5,  0,1260,  40,"僒僽C/T僼僅乕僇僗僙僢僩傾僢僾     (6.9)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,680,140, 210,  20,"C/T->僒僽C/T嫍棧"
+^L02,^L01,890,140, 100,  20,"(慜夞搊榐抣)"
+
+@FIELD.S_CHINESE
+!^F01,"副工作台对焦测高",FONT4
+^L00,,  5,  0,1260,  40,"副工作台对焦测高     (6.9)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,680,140, 210,  20,"工作台->副工作台距离."
+^L02,^L01,890,140, 100,  20,"(Last time)"
+
+@FIELD.T_CHINESE
+!^F01,"捌癸礘代蔼",FONT4
+^L00,,  5,  0,1260,  40,"捌癸礘代蔼     (6.9)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,680,140, 210,  20,"->捌禯瞒"
+^L02,^L01,890,140, 100,  20,"(Last time)"
+
+@FIELD.KOREAN
+!^F01,"辑宏 C/T 器目胶 悸诀",FONT4
+^L00,,  5,  0,1260,  40,"辑宏 C/T 器目胶 悸诀     (6.9)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,680,140, 210,  20,"C/T->辑宏 C/T 芭府"
+^L02,^L01,890,140, 100,  20,"(Last time)"
+
+@FIELD
+!^F01,"Sub C/T Setup by focus",FONT4
+^L00,,  5,  0,1260,  40,"Sub C/T Setup by focus     (6.9)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,680,140, 210,  20,"C/T->Sub C/T dist."
+^L02,^L01,890,140, 100,  20,"(Last time)"
+
+@FIELD.COMMON
+^LOF,,5,0,1260,40,"OFFLINE EQUIPMENT F9 - VIEW ONLY",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!^L01,^F01, 705,  70, 380,  30,"                (6.1.11)",FONT4
+
+^L08,^L01,700,165,  30,  20, "Z1"
+^T04,^L01,740,160,  90,  25, LCL_PBFOCUS_POS[0],N,7.3,MM,2,,,
+^L09,^L01,835,165,  45,  20, MM[0],
+
+^L10,^L08,700,195,  30,  20, "Z2"
+^T05,^T04,740,190,  90,  25, LCL_PBFOCUS_POS[1],N,7.3,MM,2,,,
+^L11,^L09,835,195,  45,  20, MM[0],
+
+^T06,^L02,890,160,  90,  25, PB_CTDT_POS_B,B,7.3,MM,2,,,
+^L12,^L02,985,165,  45,  20, MM[0],
+
+^T07,^T06,890,190,  90,  25, PB_CTDT_PO2_B,B,7.3,MM,2,,,
+^L13,^L12,985,195,  45,  20, MM[0],
+
+!儃乕僪偑僒僽C/T偵忔偭偰偄偰傕奜偣傞傛偆偵岎姺夋柺儃僞儞捛壛
+!SubC/T Board Change
+^B12,^F02,1118,128, 134,  70,"",,32222,
+
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+
+!IPU榞忋曈,嵍曈,壓曈,塃曈
+^L70,, 91, 50,  562,    9,"",,0,,,"NBK"
+^L71,^L70, 91, 50,   25,  498,"",,0,,,"NBK"
+^L72,^L70, 91,539,  562,    9,"",,0,,,"NBK"
+^L73,^L70,628, 50,   25,  498,"",,0,,,"NBK"
+
+
+^B16,^F02,1118,596,134,70,"",FONT7,1216
+@FKEY
+^*54,MENU EQUIPOF.SDF
+^B16,=^*54
+@END

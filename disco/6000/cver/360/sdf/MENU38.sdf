@@ -1,0 +1,65 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+INCLUDE=$INC_ALL_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+
+%%5 CmdToIPU "DISPLAY -1",%%5 CmdToIPU "wndset hide"
+
+@MAIN
+DISABLE *0A,*0B
+DISABLE *01,*02,*03,*04,*05,*06,*07,*08,*09,*10
+
+ENABLE  *54,*55
+DISABLE *56
+ENABLE 	ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"ƒfƒBƒŒƒNƒgƒŠì¬ (3.8)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,450, 80, 330,  20,"ì¬‚·‚éƒfƒBƒŒƒNƒgƒŠ–¼",,,,5
+^L02,^L01,100,200, 990,  20,"ƒfƒBƒŒƒNƒgƒŠ–¼‚ð“ü—Í‚µAENTERƒ{ƒ^ƒ“‚Åì¬‚ðŽÀs‚µ‚Ü‚·B",FONT9,,,5
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"Ä¿Â¼×÷³É (3.8)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,450, 80, 330,  20,"×÷³ÉµÄÄ¿Â¼Ãû",,,,5
+^L02,^L01,100,200, 990,  20,"ÊäÈëÄ¿Â¼Ãûºó\,°´ENTERÅ¥È·¶¨¡£",FONT9,,,5
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"¥Ø¿ý§@¦¨ (3.8)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,450, 80, 330,  20,"§@¦¨ªº¥Ø¿ý¦W",,,,5
+^L02,^L01,100,200, 990,  20,"¿é¤J¥Ø¿ý¦W«á¡A«öENTER¶s½T©w¡C",FONT9,,,5
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"µð·ºÅä¸® ÀÛ¼º (3.8)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,450, 80, 330,  20,"ÀÛ¼ºÇÒ µð·ºÅä¸®¸í",,,,5
+^L02,^L01,100,200, 990,  20,"µð·ºÅä¸®¸íÀ» ÀÔ·ÂÇÏ¿© ENTER¹öÆ°À¸·Î ÀÛ¼ºÀ» ½ÇÇàÇÕ´Ï´Ù.",FONT9,,,5
+@FIELD
+^L00,,  5,  0,1260,  40,"Create Directory (3.8)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,450, 80, 330,  20,"Create directory name",,,,5
+^L02,^L01,100,200, 990,  20,"Input directory name and press ENTER button.",FONT9,,,5
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!^F01,    , 5, 0,1005,508,"ƒfƒBƒŒƒNƒgƒŠì¬ (3.8)",FONT4
+!^B11,^F02,872, 20,134, 70,"Start",FONT7
+!^B12,^F02,872,100,134, 70,"Stop",FONT7
+!^B13,^F02,872,180,134, 70,"",FONT7
+!^B14,^F02,872,260,134, 70,"",FONT7
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+
+!^L01,^F01,380,120,200, 20,"ì¬‚·‚éÃÞ¨Ú¸ÄØ–¼",
+^T01,^L01,450,110, 330,  30,NEW_DEV_DIR:0,S,30,*,0,RYL,,,
+
+@FKEY
+^*54,MENU MENU30.SDF
+^ENT,UPDATE_VM,%%3 MakeDir,MENU MENU30.SDF || UPDATE_VM, RENEWAL
+
+^B16,=^*54
+^B15,=^ENT
+
+@END

@@ -1,0 +1,111 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=MENUKEY
+!
+!ボタンのみ記述する事
+!
+!	＜制限＞
+!	ボタン  ：１０
+!	フレーム：１
+!
+@FIELD
+^L1,,   5,  1, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L2,,   5,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L3,,1105,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L4,,1265,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L5,,   5,170, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+
+!F1
+^B01 ,^F1,  58,  15, 134,  70,"",FONT7,
+!F2
+^B02 ,^F1, 228,  15, 134,  70,"",FONT7,
+!F3
+^B03 ,^F1, 398,  15, 134,  70,"",FONT7,
+?if %%0 ChkCndBdDevSelectH CST 1 {OR} %%0 ChkCndBdDevSelectH SPCST 1 {OR} %%0 ChkCndBdDevSelectH CST_FLAT 1 {OR} %%0 ChkCndBdDevSelectH SPCST_FLAT 1
+!User Data,F4
+^B04 ,^F1, 568,  15, 134,  70,"",FONT7,20310,1004
+?else
+^B04 ,^F1, 568,  15, 134,  70,"",FONT7,
+?endif
+!F5
+?if SCMP $OP_SCI YES
+^B05 ,^F1, 738,  15, 134,  70,"Water/StayClean",FONT0,21560,1005
+?else
+^B05 ,^F1, 738,  15, 134,  70,"",FONT7,
+?endif
+!SP1
+^B101,^F1, 908,  15, 134,  70,"",FONT7,,
+!	!StayClean,F6
+!	?if SCMP $OP_SCI YES
+!	^B06 ,^F1,  58,  90, 134,  70,"StayClean",FONT0,21560,1006
+!	?else
+^B06 ,^F1,  58,  90, 134,  70,"",FONT7,
+!	?endif
+!F7
+^B07 ,^F1, 228,  90, 134,  70,"",FONT7,
+!F8
+^B08 ,^F1, 398,  90, 134,  70,"",FONT7,
+!F9
+^B09 ,^F1, 568,  90, 134,  70,"",FONT7,
+!F10
+^B10 ,^F1, 738,  90, 134,  70,"",FONT7,
+!User SP,SP2
+?if SCMP $MENU312_SDF OPEDEV2.SDF
+^B102,^F1, 908,  90, 134,  70,"",FONT7,21490,32426
+?else
+^B102,^F1, 908,  90, 134,  70,"",FONT7,
+?endif
+
+! ここに追加ボタン
+
+!
+!  該当ボタンの処理を記述
+!
+@FKEY
+! ＾B101,^B102ボタンは　^B101,=^*0A,^B102,=^*0B で定義
+
+^*01,
+^*02,
+^*03,
+?if %%0 ChkCndBdDevSelectH CST 1 {OR} %%0 ChkCndBdDevSelectH SPCST 1 {OR} %%0 ChkCndBdDevSelectH CST_FLAT 1 {OR} %%0 ChkCndBdDevSelectH SPCST_FLAT 1
+^*04,MENU OPEDEV44_PB.SDF
+?else
+^*04,
+?endif	
+?if SCMP $OP_SCI YES
+^*05,SSET TMP_COM_WATER $COM_WATER:1,MENU OPEDEV46_PB.SDF
+?else
+^*05,
+?endif
+
+^*0A,
+!	?if SCMP $OP_SCI YES
+!	^*06,MENU OPEDEV46.SDF
+!	?else
+^*06,
+!	?endif
+^*07,
+^*08,
+^*09,
+^*10,
+?if SCMP $MENU312_SDF OPEDEV2.SDF
+^*0B,%%0 SwitchSdfSearch OPEDEV4_SP "NEXT_SDF" "OPSP_RETURN_SDF", MENU $NEXT_SDF
+?else
+^*0B,
+?endif
+
+^B01,=^*01
+^B02,=^*02
+^B03,=^*03
+^B04,=^*04
+^B05,=^*05
+^B101,=^*0A
+^B06,=^*06
+^B07,=^*07
+^B08,=^*08
+^B09,=^*09
+^B10,=^*10
+^B102,=^*0B
+
+@END
+

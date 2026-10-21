@@ -1,0 +1,165 @@
+! Created with toSDsfm(ver.1.00)
+
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=BASIC.SDM
+INCLUDE=$INC_ALL_ENA:1
+INCLUDE=$INC_SDS_ENA:1
+
+%%6 SetDirPanel		! Directƒ{ƒ^ƒ“
+%%0 RunProc "WATER OFF cm"
+
+?if %%0 ChkCndBdCheck "SUBCT"
+SSET EP_CHGSDF $PRESENT_SDF
+?endif
+
+!_ABC_ >>>>>
+%%1 DmRead "$ENV_DATA BLADEINF DAT"
+!_ABC_ <<<<<
+
+!ƒpƒXƒ[ƒhƒŒƒxƒ‹‚ðŒ³‚É–ß‚·
+%%0 GetCurPasswdLevel
+
+!ƒwƒAƒ‰ƒCƒ“‡‚í‚¹‰æ–Ê‚É“ü‚é‚Æƒf[ƒ^‚ª‰ó‚ê‚é‚Ì‚Å–ß‚Á‚Ä‚«‚½‚Æ‚«‚É•œŒ³‚·‚é
+SNCP $DEV_NO "",%%2 RCutOnly
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE	*01,*02,*03,*04,*05,*06,*07,*08
+
+?if %%0 ChkCndBdCheck "SUBCT"
+ENABLE	*09
+?else
+DISABLE	*09
+?endif
+
+! _ABC_ >>>>>
+?if SCMP $OP_ABC YES
+ENABLE	*10,*96
+?else
+DISABLE	*10,*96
+?endif
+! _ABC_ <<<<<
+
+ENABLE  *54,*55
+DISABLE *56
+DISABLE ENT
+ENABLE  *86
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"ƒuƒŒ[ƒh ƒƒ“ƒeƒiƒ“ƒX     (4.0)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"µ¶Æ¬ Î¬»¤   (4.0)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"¤M¤ù ºûÅ@   (4.0)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"ºí·¹ÀÌµå ¸ÞÀÎÅÍ³Í½º     (4.0)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+@FIELD
+^L00,,  5,  0,1260,  40,"Blade Maintenance     (4.0)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!CTZ2,F1
+^B01,^F01,110, 80, 160, 160,"",FONT7,31270,1001
+!BBD ADJ,F2
+^B02,^F01,310, 80, 160, 160,"",FONT7,30080,1002
+!Blade Setup F3
+^B03,^F01,510, 80, 160, 160,"",FONT7,30120,1003
+!Dress,F4
+^B04,^F01,710, 80, 160, 160,"",FONT7,30320,1004
+!Hairline Alignment,F5
+^B05,^F01,910, 80, 160, 160,"",FONT7,30420,1005
+!Blade Info.,F6
+^B06,^F01,110,280, 160, 160,"",FONT7,30100,1006
+!Blade Setup Data,F7
+^B07,^F01,310,280, 160, 160,"",FONT7,30130,1007
+!NCS Sensor Cleaning,F8
+^B08,^F01,510,280, 160, 160,"",FONT7,30590,1008
+
+?if %%0 ChkCndBdCheck "SUBCT"
+! SubC/T Board Change,F9
+^B09,^F01,710,280, 160, 160,"",FONT7,32212,1009
+?endif
+
+! _ABC_ >>>>>
+!Blade Stocker
+?if SCMP $OP_ABC YES
+?if SCMP $ABC_PASS YES
+^B10,^F01,910,280, 160, 160,"",FONT1,32600,1010
+?endif
+?endif
+
+?if SCMP $OP_ABC YES
+^B86,^F01,1118,205, 134,  70,"",FONT1,32623,
+?endif
+! _ABC_ <<<<<
+
+!^B11,^F02,872, 20,134, 70,"",FONT7,1211
+!^B12,^F02,872,100,134, 70,"",FONT7,1212
+!^B13,^F02,872,180,134, 70,"",FONT7
+!^B14,^F02,872,260,134, 70,"",FONT7
+!^B15,^F02,872,340,134, 70,"",FONT7,1215
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+
+
+@FKEY
+!ƒuƒŒ[ƒhŒðŠ·ƒiƒr
+!ª‘OVer‚Ìã‹L*01/*86‹Lq‚ÍBLADEREPLACENAVI.SDF‚©‚ç¢ÌÞÚ°ÄÞŒðŠ·£‚ðŒÄ‚ÔŽž‚É
+!•K—v‚É‚È‚è‚Ü‚·¡‰º‹LBLADEINF DAT“Çž‚ÍMMÌINCHØ‘Ö‚ÉŽg—p‚µ‚Ä‚¢‚Ü‚·¡
+^*01,%%0 ComClr ,%%0 S_CLASS_CHK MENU41.SDF,%%0 PreBldRlcNv,%%1 DmRead "$ENV_DATA BLADEINF DAT",SSET SDFBLD $PRESENT_SDF,MENU BLADEREPLACENAVI.SDF
+!¢ƒuƒŒ[ƒhŒðŠ·£‘O‚É‚à“ü‚ê‚é‚Ì‚ÅˆÀ‘Sl—¶‚ÅƒXƒsƒ“ƒhƒ‹‹y‚ÑØí…’âŽ~‚³‚¹‚é¡
+!ƒXƒsƒ“ƒhƒ‹‚Í•’Ê‚É—¼Ž²Ž~‚ß‚Ü‚·B
+^*02,%%0 ComClr ,%%0 OP_Check OP_BLBRAKE,%%0 S_CLASS_CHK MENU42.SDF,%%0 CWAuto "WATER OFF WFUCP CTWCTN OFF",%%0 CWAuto "SPNDL OFF",SSET SDFBLD $PRESENT_SDF,MENU MENU42.SDF
+^*03,%%0 ComClr ,%%0 S_CLASS_CHK MENU43.SDF,%%0 Initial,MENU MENU43.SDF
+^*04,%%0 ComClr ,%%0 S_CLASS_CHK MENU44.SDF,MENU MENU44.SDF
+^*05,%%0 ComClr ,%%0 S_CLASS_CHK MENU45.SDF,%%0 VacCheck 1,%%1 DmRead "$ENV_DATA HAIR DAT",%%1 DmRead "$ENV_PRE 0 PRE",%%0 WMAuto "COMMON MSPOS",NSET WORK_THETA 0,MENU MENU45.SDF
+^*06,%%0 ComClr ,SSET SDFBLD $PRESENT_SDF,MENU MENU46.SDF
+^*07,%%0 ComClr ,SSET PASS_GO MENU47.SDF,%%0 PassChk CHECK DATA ,MENU $PASS_SDF
+^*08,%%0 ComClr ,%%0 OP_Check OP_UNSETUP,%%0 S_CLASS_CHK MENU48.SDF,%%0 CWAuto "WATER OFF WFU CTWCTN OFF",%%0 CWAuto "COMMON NCSCLEAN",%%0 CWAuto "SPNDL OFF",%%0 RunProc "NCSLEVEL",SSET SDFBLD $PRESENT_SDF,MENU MENU48.SDF
+! _PB_BC
+?if %%0 ChkCndBdCheck "SUBCT"
+?if SCMP $PB_BARCODE YES
+^*09,%%0 ComClr ,%%0 S_CLASS_CHK CHGDRS.SDF,%%0 Err,%%0 Initial,%%0 WMAuto "Water OFF WFU",%%0 WMAuto "Spndl OFF",%%0 WMAuto "PBCOMMON STORE_POS",%%0 WMAuto "PBCOMMON MOVE_CHG_POS",MENU CHGDRS_PB_BC.SDF
+?else
+^*09,%%0 ComClr ,%%0 S_CLASS_CHK CHGDRS.SDF,%%0 Err,%%0 Initial,%%0 WMAuto "Water OFF WFU",%%0 WMAuto "Spndl OFF",%%0 WMAuto "PBCOMMON STORE_POS",%%0 WMAuto "PBCOMMON MOVE_CHG_POS",MENU CHGDRS.SDF
+?endif
+?else
+^*09,
+?endif
+! _ABC_ >>>>>
+?if SCMP $OP_ABC YES
+^*10, %%0 Err,%%0 Initial,SSET $ABCPRE_SDF $PRESENT_SDF,MENU ABCSTK.SDF
+?else
+^*10,
+?endif
+! _ABC_ <<<<<
+^*54,MENU MENU00.SDF
+
+! _ABC_ >>>>>
+^*96, %%0 Err, %%0 WMAuto "COMMON SPLCOV_OPNCHK", %%0 WMAuto "ABC COVER_TGL"
+! _ABC_ <<<<<
+
+^B01,=^*01
+^B02,=^*02
+^B03,=^*03
+^B04,=^*04
+^B05,=^*05
+^B06,=^*06
+^B07,=^*07
+^B08,=^*08
+^B09,=^*09
+^B10,=^*10
+
+^B11,
+^B12,
+^B13,
+^B14,
+^B15,
+^B16,=^*54
+
+! _ABC_ >>>>>
+^B86,=^*96
+! _ABC_ <<<<<
+
+@END

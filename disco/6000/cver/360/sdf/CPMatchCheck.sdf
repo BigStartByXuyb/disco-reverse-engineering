@@ -1,0 +1,166 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=CPMatchCheck.SDM
+! 兤幉偺摦嶌嬛巭
+INCLUDE=$INC_INDEX_THETA_DIS:1
+INCLUDE=$INC_INDEX_JOG_ENA:1
+INCLUDE=$INC_INDEX_CST_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+
+%%6 SetMinPanel
+%%0 ComClr
+ 	SSET GURI_TNOMOVE_SDF $PRESENT_SDF
+%%5 CmdToIPU "wndset show",%%5 CmdToIPU "wndsize -1",%%5 CmdToIPU "DISPLAY 0 0 1"
+NCMP #CP_B_TARGET 1 && NSET #T_MATCH_CHECK_RO 1 || NSET #T_MATCH_CHECK_RO 0
+NSET #SDF_BK_CLICK_NO_Y #CLICK_NO_Y, NSET #CLICK_NO_Y 0
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE	*01,*02,*07,*08,*10
+DISABLE	*03,*04,*05,*06,*09
+
+ENABLE  *54
+DISABLE *55,*56
+ENABLE	ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"Q抣妋擣",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L02,^F01,660, 60, 460,  20,"Q抣傪妋擣偟偨偄埵抲偵堏摦偟偰丄[F1:妋擣]儃僞儞傪墴偟偰偔偩偝偄丅",
+^L03,^L02,660, 80, 460,  20,"",
+
+^L04,^L03,670,130, 115,  20,"Q偟偒偄抣",
+
+?if SCMP $OP_CP_ALI YES
+?if SCMP $USE_CONT_ALN[#CONT_DATA_CH] YES
+^L05,^L04,670,180, 400,  20,"僞乕僎僢僩偺戝偒偝丒宍偺偽傜偮偒",
+^C01,^L05,785,210, 180, 210,CONT_ALN_FIL_SIZE[#CONT_DATA_CH],N,,*,FONT0,35,,,,#T_MATCH_CHECK_RO
+^D21,^C01,"戝偒偄",20
+^D22,^C01,"晛捠"  ,10
+^D23,^C01,"彫偝偄",5
+?endif
+?endif
+
+^L07,^L05,660,280, 400,  20,"EXIT偡傞偲尦偺埵抲偵栠傝傑偡丅",
+^L08,^L07,660,300, 400,  20,"",
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"确认Q值",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L02,^F01,660, 60, 460,  20,"移动至要确认Q值的位置，按【F1：确认】",
+^L03,^L02,660, 80, 460,  20,"",
+
+^L04,^L03,670,130, 115,  20,"Q极限值",
+
+?if SCMP $OP_CP_ALI YES
+?if SCMP $USE_CONT_ALN[#CONT_DATA_CH] YES
+^L05,^L04,670,180, 400,  20,"目标大小或形状的偏差",
+!^L13,^F05,580,250,200, 20,"",FONT1
+^C01,^L05,785,210, 180, 210,CONT_ALN_FIL_SIZE[#CONT_DATA_CH],N,,*,FONT0,35,,,,#T_MATCH_CHECK_RO
+^D21,^C01,"大",20
+^D22,^C01,"中",10
+^D23,^C01,"小",5
+?endif
+?endif
+
+^L07,^L05,660,280, 400,  20,"按Exit键回到原来的位置",
+^L08,^L07,660,300, 400,  20,"",
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"絋粄Q",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L02,^F01,660, 60, 460,  20,"簿笆璶絋粄Q竚F1絋粄",
+^L03,^L02,660, 80, 460,  20,"",
+
+^L04,^L03,670,130, 115,  20,"Q伐",
+
+?if SCMP $OP_CP_ALI YES
+?if SCMP $USE_CONT_ALN[#CONT_DATA_CH] YES
+^L05,^L04,670,180, 400,  20,"ヘ夹┪熬畉",
+!^L13,^F05,580,250,200, 20,"",FONT1
+^C01,^L05,785,210, 180, 210,CONT_ALN_FIL_SIZE[#CONT_DATA_CH],N,,*,FONT0,35,,,,#T_MATCH_CHECK_RO
+^D21,^C01,"",20
+^D22,^C01,"い",10
+^D23,^C01,"",5
+?endif
+?endif
+
+^L07,^L05,660,280, 400,  20,"Exit龄ㄓ竚",
+^L08,^L07,660,300, 400,  20,"",
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"Q蔼 犬牢",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L02,^F01,660, 60, 460,  20,"Q蔼阑 犬牢窍绊 酵篮 困摹肺 捞悼窍咯 [F1:犬牢]滚瓢阑",
+^L03,^L02,660, 80, 460,  20,"喘矾林技夸.",
+
+^L04,^L03,670,130, 115,  20,"Q饭骇",
+
+?if SCMP $OP_CP_ALI YES
+?if SCMP $USE_CONT_ALN[#CONT_DATA_CH] YES
+^L05,^L04,670,180, 400,  20,"鸥百狼 农扁 /屈怕狼 瞒捞",
+^C01,^L05,785,210, 180, 210,CONT_ALN_FIL_SIZE[#CONT_DATA_CH],N,,*,FONT0,35,,,,#T_MATCH_CHECK_RO
+^D21,^C01,"农促",20
+^D22,^C01,"老馆",10
+^D23,^C01,"累促",5
+?endif
+?endif
+
+^L07,^L05,660,280, 400,  20,"EXIT窍搁 盔贰困摹肺 倒酒癌聪促.",
+^L08,^L07,660,300, 400,  20,"",
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Q-level Confirmation",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L02,^F01,660, 60, 460,  20,"Move to position where Q-level is to be confirmed\, ",
+^L03,^L02,660, 80, 460,  20,"and press [F1:Confirm] button.",
+
+^L04,^L03,670,130, 115,  20,"Q-level",
+
+?if SCMP $OP_CP_ALI YES
+?if SCMP $USE_CONT_ALN[#CONT_DATA_CH] YES
+^L05,^L04,670,180, 400,  20,"Variation in target size and/or shape",
+^C01,^L05,785,210, 180, 210,CONT_ALN_FIL_SIZE[#CONT_DATA_CH],N,,*,FONT0,35,,,,#T_MATCH_CHECK_RO
+^D21,^C01,"Large" ,20
+^D22,^C01,"Normal",10
+^D23,^C01,"Small" ,5
+?endif
+?endif
+
+^L07,^L05,660,280, 400,  20,"Press EXIT button\,",
+^L08,^L07,660,300, 400,  20," to return to previous position.",
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160,  40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!IPU榞忋曈,嵍曈,壓曈,塃曈
+^L70,, 91, 50,  562,    9,"",,0,,,"NBK"
+^L71,^L70, 91, 50,   25,  498,"",,0,,,"NBK"
+^L72,^L70, 91,539,  562,    9,"",,0,,,"NBK"
+^L73,^L70,628, 50,   25,  498,"",,0,,,"NBK"
+
+!^B11,^F02,872, 20,134, 70,"",FONT7,1211
+!^B12,^F02,872,100,134, 70,"",FONT7,1212
+!^B13,^F02,872,180,134, 70,"",FONT7
+!^B14,^F02,872,260,134, 70,"",FONT7
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+^T11,^L04,785,125,  90,  25,MATCH_CHECK_Q_LEVEL,N,3,*,#T_MATCH_CHECK_RO,,RYL,GE=0,LE=100,
+
+@FKEY
+^*54,%%0 WMAuto "ENTRY CONTOUR_QLEVEL EXIT", NSET #CLICK_NO_Y #SDF_BK_CLICK_NO_Y, MENU $PREV_QCHECK_SDF
+^ENT,UPDATE_VM, %%0 SetContourParamH "0 CP_ALI_DATA_CH", %%0 WMAuto "ENTRY CONTOUR_QLEVEL SET_QLEVEL",NSET COMMENT 84
+
+^B16,=^*54
+^B15,=^ENT
+
+^B20,
+
+@LOOP
+
+@END

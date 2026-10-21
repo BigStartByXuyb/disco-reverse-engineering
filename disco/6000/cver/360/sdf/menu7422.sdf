@@ -1,0 +1,249 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=MENU742.SDM
+INCLUDE=$INC_INDEX_JOG_DIS:1
+INCLUDE=$INC_INDEX_THETA_DIS:1
+INCLUDE=$INC_INDEX_CST_ENA:1
+INCLUDE=$INC_SDS_DIS:1
+
+%%6 SetMinPanel
+SSET UNIT $UNIT_MODE
+
+@MAIN
+ENABLE	*0B
+DISABLE *0A
+ENABLE	*01,*02,*03,*05,*07
+DISABLE *04,*06,*08,*09,*10
+ENABLE	*13,*16
+DISABLE	*11,*12,*14,*15,*17,*18,*19,*20
+
+ENABLE  *54,*55
+DISABLE *56
+ENABLE	ENT
+
+@FIELD.JAPANESE
+!^F01傛傝忋偵彂偔偙偲-------
+^F90,^F01,100, 50, 490, 600,""
+^F92,^F01,600, 50, 490, 600,""
+!---------------------------
+^L00,,  5,  0,1260,  40,"儐乕僓乕愝掕僨乕僞(僾儘僙僗娗棟)    (7.4.2.2)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+?if %%0 DBGCheck "OPTION"
+^L01,^F90,110, 80, 300,  20,"僄傾乕僇乕僥儞捠夁斖埻",
+^L02,^L01,305, 80, 100,  40,"僼儗乕儉斃憲 ",,,,3
+^L03,^L02,255,130, 150,  20,"儚乕僋斃憲 ",,,,3
+?endif
+
+! 僄傾乕僇乕僥儞捠夁帪偵IN/OUT懁椉曽偵僗僩儘乕僋捛壛
+! OP_DBG=NO偺応崌偱傕昞帵偱偒傞傛偆偵L01偐傜偺僷僗偱偼側偔F90偐傜偵偟傑偡
+^L07,^F90,110,185, 300,  20,"僄傾乕僇乕僥儞捠夁梋桾暆",
+?if %%0 DBGCheck "OPTION"
+^L08,^L07,305,185, 100,  40,"僼儗乕儉斃憲 ",,,,3
+^L09,^L08,255,235, 150,  20,"儚乕僋斃憲 ",,,,3
+?endif
+
+! _WAFER_HANDLING_STRENGTHEN_SCOPE >>>>>
+?if %%0 DBGCheck "OPTION"
+^L04,^L01,110,290, 300,  20,"僇僢僩廔椆帪Z1尠旝嬀埵抲",
+^L05,^L04,305,290, 100,  40,"僼儗乕儉斃憲 ",,,,3
+^L06,^L05,255,340, 150,  20,"儚乕僋斃憲 ",,,,3
+?endif
+! _WAFER_HANDLING_STRENGTHEN_SCOPE <<<<<
+
+! _SONY_KUMA_SPCUTMV >>>>>
+^K01,^F90,110,380, 470,  40,"僇僢僩慜C/T尨揰埵抲堏摦",CT_HOME_PASS,S,"YES","NO",
+! _SONY_KUMA_SPCUTMV <<<<<
+
+@FIELD.S_CHINESE
+!^F01より上に書くこと-------
+^F90,^F01,100, 50, 490, 600,""
+^F92,^F01,600, 50, 490, 600,""
+!---------------------------
+^L00,,  5,  0,1260,  40,"用户设定数据(工艺管理) (7.4.2.2)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+?if %%0 DBGCheck "OPTION"
+^L01,^F90,110, 80, 300,  20,"气帘通过范围",
+!	^L02,"全切割",
+!	^L03,"半切割",
+^L02,^L01,305, 80, 100,  40,"框架搬送",,,,3
+^L03,^L02,255,130, 150,  20,"加工物搬送 ",,,,3
+?endif
+
+! 僄傾乕僇乕僥儞捠夁帪偵IN/OUT懁椉曽偵僗僩儘乕僋捛壛
+^L07,^F90,110,185, 300,  20,"气帘通过 余留长度",
+?if %%0 DBGCheck "OPTION"
+^L08,^L07,305,185, 100,  40,"框架搬送",,,,3
+^L09,^L08,255,235, 150,  20,"加工物搬送 ",,,,3
+?endif
+
+! _WAFER_HANDLING_STRENGTHEN_SCOPE >>>>>
+?if %%0 DBGCheck "OPTION"
+^L04,^L01,110,290, 300,  20,"切割终了时Z1位置",
+^L05,^L04,305,290, 100,  40,"框架搬送",,,,3
+^L06,^L05,255,340, 150,  20,"加工物搬送 ",,,,3
+?endif
+! _WAFER_HANDLING_STRENGTHEN_SCOPE <<<<<
+
+! _SONY_KUMA_SPCUTMV >>>>>
+^K01,^F90,110,380, 470,  40,"Move C/T org pos. before cutting",CT_HOME_PASS,S,"YES","NO",
+! _SONY_KUMA_SPCUTMV <<<<<
+
+@FIELD.T_CHINESE
+!^F01??????-------
+^F90,^F01,100, 50, 490, 600,""
+^F92,^F01,600, 50, 490, 600,""
+!---------------------------
+^L00,,  5,  0,1260,  40,"ノめ砞﹚计沮(祘恨瞶) (7.4.2.2)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+?if %%0 DBGCheck "OPTION"
+^L01,^F90,110, 80, 300,  20,"卯硄筁絛瞅",
+!	^L02,"ち澄",
+!	^L03,"ち澄",
+^L02,^L01,305, 80, 100,  40,"臟穐癳",,,,3
+^L03,^L02,255,130, 150,  20,"穐癳 ",,,,3
+?endif
+
+! 僄傾乕僇乕僥儞捠夁帪偵IN/OUT懁椉曽偵僗僩儘乕僋捛壛
+^L07,^F90,110,185, 300,  20,"卯硄筁 痙",
+?if %%0 DBGCheck "OPTION"
+^L08,^L07,305,185, 100,  40,"臟穐癳",,,,3
+^L09,^L08,255,235, 150,  20,"穐癳 ",,,,3
+?endif
+
+! _WAFER_HANDLING_STRENGTHEN_SCOPE >>>>>
+?if %%0 DBGCheck "OPTION"
+^L04,^L01,110,290, 300,  20,"ち澄沧Z1竚",
+^L05,^L04,305,290, 100,  40,"臟穐癳",,,,3
+^L06,^L05,255,340, 150,  20,"穐癳 ",,,,3
+?endif
+! _WAFER_HANDLING_STRENGTHEN_SCOPE <<<<<
+
+! _SONY_KUMA_SPCUTMV >>>>>
+^K01,^F90,110,380, 470,  40,"Move C/T org pos. before cutting",CT_HOME_PASS,S,"YES","NO",
+! _SONY_KUMA_SPCUTMV <<<<<
+
+@FIELD.KOREAN
+!^F01呔喏-------
+^F90,^F01,100, 50, 490, 600,""
+^F92,^F01,600, 50, 490, 600,""
+!---------------------------
+^L00,,  5,  0,1260,  40,"蜡历 汲沥单捞磐(橇肺技胶 包府)    (7.4.2.2)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+?if %%0 DBGCheck "OPTION"
+^L01,^F90,110, 80, 300,  20,"俊绢目瓢 烹苞 裹困",
+!	^L02,"橇饭烙 馆价",
+!	^L03,"况农 馆价",
+^L02,^L01,305, 80, 100,  40,"橇饭烙 馆价",,,,3
+^L03,^L02,255,130, 150,  20,"况农 馆价",,,,3
+?endif
+
+! 僄傾乕僇乕僥儞捠夁帪偵IN/OUT懁椉曽偵僗僩儘乕僋捛壛
+^L07,^F90,110,185, 300,  20,"俊绢目瓢 烹苞 咯蜡 气",
+?if %%0 DBGCheck "OPTION"
+^L08,^L07,305,185, 100,  40,"橇饭烙 馆价",,,,3
+^L09,^L08,255,235, 150,  20,"况农 馆价",,,,3
+?endif
+
+! _WAFER_HANDLING_STRENGTHEN_SCOPE >>>>>
+?if %%0 DBGCheck "OPTION"
+^L04,^L01,110,290, 300,  20,"目泼辆丰矫 Z1 困摹",
+^L05,^L04,305,290, 100,  40,"橇饭烙 馆价",,,,3
+^L06,^L05,255,340, 150,  20,"况农 馆价",,,,3
+?endif
+! _WAFER_HANDLING_STRENGTHEN_SCOPE <<<<<
+
+! _SONY_KUMA_SPCUTMV >>>>>
+^K01,^F90,110,380, 470,  40,"Move C/T org pos. before cutting",CT_HOME_PASS,S,"YES","NO",
+! _SONY_KUMA_SPCUTMV <<<<<
+
+@FIELD
+!^F01傛傝忋偵彂偔偙偲-------
+^F90,^F01,100, 50, 490, 600,""
+^F92,^F01,600, 50, 490, 600,""
+!---------------------------
+^L00,,  5,  0,1260,  40,"User Define Data (Process Setting)   (7.4.2.2)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+?if %%0 DBGCheck "OPTION"
+^L01,^F90,110, 80, 300,  20,"Air curtain passage area",
+^L02,^L01,305, 80, 100,  40,"Frame  transfer ",,,,3
+^L03,^L02,255,130, 150,  20,"Workpiece transfer ",,,,3
+?endif
+
+! 僄傾乕僇乕僥儞捠夁帪偵IN/OUT懁椉曽偵僗僩儘乕僋捛壛
+^L07,^F90,110,185, 300,  20,"Air curtain passage Clearance",
+?if %%0 DBGCheck "OPTION"
+^L08,^L07,305,185, 100,  40,"Frame  transfer ",,,,3
+^L09,^L08,255,235, 150,  20,"Workpiece transfer ",,,,3
+?endif
+
+! _WAFER_HANDLING_STRENGTHEN_SCOPE >>>>>
+?if %%0 DBGCheck "OPTION"
+^L04,^L01,110,290, 300,  20,"Z1 scope pos. after cutting",
+^L05,^L04,305,290, 100,  40,"Frame  transfer ",,,,3
+^L06,^L05,255,340, 150,  20,"Workpiece transfer ",,,,3
+?endif
+! _WAFER_HANDLING_STRENGTHEN_SCOPE <<<<<
+
+! _SONY_KUMA_SPCUTMV >>>>>
+^K01,^F90,110,380, 470,  40,"Move C/T org pos. before cutting",CT_HOME_PASS,S,"YES","NO",
+! _SONY_KUMA_SPCUTMV <<<<<
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!^B11,^F02,872, 20,134, 70,"Start",
+!^B12,^F02,872,100,134, 70,"Stop",
+!^B13,^F02,872,180,134, 70,"",
+!^B14,^F02,872,260,134, 70,"",
+!Enter
+^B15,^F02,1118,518, 134,  70,"",,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",,1216
+
+?if %%0 DBGCheck "OPTION"
+!Air curtain passage area Fullcut
+^C01,^L01,410, 70, 170, 200,CURTAIN_AREA[0],N,,*,,35
+^D11,^C01,"WORK"       ,0,
+^D12,^C01,"WORK+SUB CT",1,
+
+!Air curtain passage area Halfcut
+^C02,^L01,410,120, 170, 200,CURTAIN_AREA[1],N,,*,,35
+^D21,^C02,"WORK"       ,0,
+^D22,^C02,"WORK+SUB CT",1,
+?endif
+
+! 僄傾乕僇乕僥儞捠夁帪偵IN/OUT懁椉曽偵僗僩儘乕僋捛壛
+?if %%0 DBGCheck "OPTION"
+^T08,^L08,410,180, 120,  30,CURTAIN_ROOM_X[0],N,6.3,MM,0,,RYL,GE=0,LE=50000000
+^L48,^T08,535,185,  50,  20,MM[0],
+^T09,^L09,410,230, 120,  30,CURTAIN_ROOM_X[1],N,6.3,MM,0,,RYL,GE=0,LE=50000000
+^L49,^T09,535,235,  50,  20,MM[0],
+?else
+^T07,^L07,415,180, 120,  25,CURTAIN_ROOM_X[0],N,6.3,MM,0,,RYL,GE=0,LE=50000000
+^L47,^T07,540,185,  50,  20,MM[0],
+?endif
+
+! _WAFER_HANDLING_STRENGTHEN_SCOPE >>>>>
+?if %%0 DBGCheck "OPTION"
+^C03,^L04,410,280, 170, 200,Z1SCOPE_POS_AFTCUT[0],N,,*,,35
+^D31,^C03,"C/T Center pos.",0,
+^D32,^C03,"Initial pos.",1,
+
+^C04,^L04,410,330, 170, 200,Z1SCOPE_POS_AFTCUT[1],N,,*,,35
+^D41,^C04,"C/T Center pos.",0,
+^D42,^C04,"Initial pos.",1,
+
+?endif
+! _WAFER_HANDLING_STRENGTHEN_SCOPE <<<<<
+
+@FKEY
+^*54,MENU MENU70.SDF
+^ENT,UPDATE_VM,%%1 DmWrite "$ENV_DATA MACHINE DAT $ENV_DDF MACHINE DDF"
+
+^B21,=^*21
+^B22,=^*22
+^B16,=^*54
+^B15,=^ENT
+
+@END

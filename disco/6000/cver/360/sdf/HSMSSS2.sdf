@@ -1,0 +1,114 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=GEM.SDM
+SSET UPER_MENU_SDF MENU00.SDF
+SSET GEMMODE_PRIV HSMSSS2.SDF
+
+@MAIN
+DISABLE *03
+ENABLE  *01,*02,*04,*05,*06,*07,*08,*09,*10
+?if SCMP $OP_GEM300 YES
+ENABLE *10
+?else
+DISABLE *10
+?endif
+ENABLE *0B
+DISABLE *0A
+
+ENABLE	*13,*16
+DISABLE	*11,*12,*14,*15,*17,*18,*19,*20
+
+ENABLE  *54
+DISABLE *55,*56
+ENABLE ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"HSMS-SS Parameter",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,^L00,100, 60, 195,  20,"Device ID",	
+^F02,^L01,100, 90, 420, 180,"Network",	
+^L02,^F02,115,120, 180,  20,"Remote host",
+^L03,^L02,115,160, 180,  20,"Port number",
+^L04,^L03,115,200, 180,  20,"Control mode",
+^L05,^L04,115,240, 180,  50,"Remote confirm",
+
+^F03,    ,100,275, 420, 200,"Timeout",
+^L06,^F03,115,305, 180,  20,"T3 Reply",
+^L07,^L06,375,305,  30,  20,"s",
+^L08,^L06,115,340, 180,  20,"T5 Separate",
+^L09,^L08,375,340,  30,  20,"s",
+
+^L10,^L08,115,375, 180,  20,"T6 Transaction",
+^L11,^L10,375,375,  30,  20,"s",
+
+^L12,^L10,115,410, 180,  20,"T7 Select",
+^L13,^L12,375,410,  30,  20,"s",
+
+^L14,^L12,115,445, 180,  20,"T8 Character",
+^L15,^L14,375,445,  30,  20,"s",
+
+!-----------------------------------------
+^F04,,100,480, 420,  60,"Transaction",
+^L16,^F04,115,510, 180,  20,"Initial value",
+
+^I01,^F01,430,160, 134,  70,"12_034.bmp"
+
+@FIELD
+^L00,,  5,  0,1260,  40,"HSMS-SS Parameter",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,^L00,100, 60, 195,  20,"Device ID",	
+^F02,^L01,100, 90, 420, 180,"Network",	
+^L02,^F02,115,120, 180,  20,"Remote host",
+^L03,^L02,115,160, 180,  20,"Port number",
+^L04,^L03,115,200, 180,  20,"Control mode",
+^L05,^L04,115,240, 180,  50,"Remote confirm",
+
+^F03,    ,100,275, 420, 200,"Timeout",
+^L06,^F03,115,305, 180,  20,"T3 Reply",
+^L07,^L06,375,305,  30,  20,"s",
+^L08,^L06,115,340, 180,  20,"T5 Separate",
+^L09,^L08,375,340,  30,  20,"s",
+
+^L10,^L08,115,375, 180,  20,"T6 Transaction",
+^L11,^L10,375,375,  30,  20,"s",
+
+^L12,^L10,115,410, 180,  20,"T7 Select",
+^L13,^L12,375,410,  30,  20,"s",
+
+^L14,^L12,115,445, 180,  20,"T8 Character",
+^L15,^L14,375,445,  30,  20,"s",
+
+!-----------------------------------------
+^F04,,100,480, 420,  60,"Transaction",
+^L16,^F04,115,510, 180,  20,"Initial value",
+
+^I01,^F01,430,160, 134,  70,"12_034.bmp"
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^T01,^L01,295, 55,210, 25,GEM_DEVID[0],N,5,,1,,,,,
+^T02,^L02,295,115,210, 25,HSMS_RemoteNode_IP[0],S,,,1,,,,,
+^T03,^L03,295,155,210, 25,HSMS_PortNo[0],N,,,1,,,,,
+^T04,^L04,295,195,210, 25,HSMS_ConnectMode[0],S,,,1,,,,,
+^T05,^L05,295,235,210, 25,HSMS_RemoteCheck[0],S,,,1,,,,,
+^T06,^L06,295,300, 70, 25,GEM_TO_T3[0],N,3,1000,1,,,,,
+^T07,^L08,295,335, 70, 25,GEM_TO_T5[0],N,3,1000,1,,,,,
+^T08,^L10,295,370, 70, 25,GEM_TO_T6[0],N,3,1000,1,,,,,
+^T09,^L12,295,405, 70, 25,GEM_TO_T7[0],N,3,1000,1,,,,,
+^T10,^L14,295,440, 70, 25,GEM_TO_T8[0],N,3,1000,1,,,,,
+^T11,^L16,295,505, 70, 25,GEM_TRANS[0],N,3,,1,,,,,
+
+^B16,^F08,1118,596,134, 70,"",,1216
+!^B16,^F08,872,420,134, 70,"",,"TO-GEM.bmp"
+
+
+@FKEY
+^*54, NCMP #InitCommState 1 && MENU GEM2.SDF || MENU GEM.SDF
+!^ENT,UPDATE_VM,%%1 DmWrite "$ENV_DATA ROT DAT $ENV_DDF ROT DDF"
+
+^B16,=^*54
+!^B15,=^ENT
+@END

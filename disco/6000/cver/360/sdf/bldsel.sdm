@@ -1,0 +1,111 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=MENUKEY
+!
+@FIELD
+^L1,,   5,  1, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L2,,   5,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L3,,1105,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L4,,1265,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L5,,   5,170, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+
+!F1:
+^B01,^F1,  58,  15, 134,  70,"",FONT0
+!F2:
+^B02,^F1, 228,  15, 134,  70,"",FONT0
+!	!F3:Z1 BLADE
+?if NCMP #DSP_CHG_BLADE1 1
+!F3:Z1 BLADE
+?if SCMP $OP_ABC YES {AND} SCMP $ABC_PASS YES
+!ABCの時は実行しない
+^B03,^F1, 398,  15, 134,  70,"",,,1003
+?else
+^B03,^F1, 398,  15, 134,  70,"",,21910,1003
+?endif
+?else
+!F3:
+^B03,^F1, 398,  15, 134,  70,"",FONT0
+?endif
+!	!F4:Z2 BLADE
+?if NCMP #DSP_CHG_BLADE2 1
+?if SCMP $OP_ABC YES {AND} SCMP $ABC_PASS YES
+!ABCの時は実行しない
+^B04,^F1, 568,  15, 134,  70,"",,,1004
+?else
+!F4:Z2 BLADE
+^B04,^F1, 568,  15, 134,  70,"",,21930,1004
+?endif
+?else
+!F4:
+^B04,^F1, 568,  15, 134,  70,"",FONT0
+?endif
+!F5:USER BLADE
+^B05,^F1, 738,  15, 134,  70,"",,21860,1005
+!SP1
+^B101,^F1, 908,  15, 134,  70,"",FONT7
+!F6 Delete Blade Data
+^B06,^F1,  58,  90, 134,  70,"",,20400,1006
+!
+^B07,^F1, 228,  90, 134,  70,"",FONT0
+!	!F8 Z1 USER ENTRY
+?if NCMP #DSP_CHG_BLADE1 1
+!F8:Z1 USER ENTRY
+^B08,^F1, 398,  90, 134,  70,"",,21920,1008
+?else
+!F8:
+^B08,^F1, 398,  90, 134,  70,"",FONT0
+?endif
+!	!F9:Z2 USER ENTRY
+?if NCMP #DSP_CHG_BLADE2 1
+!F9:Z2 USER ENTRY
+^B09,^F1, 568,  90, 134,  70,"",,21940,1009
+?else
+!F9:
+^B09,^F1, 568,  90, 134,  70,"",FONT0
+?endif
+!DISCO BLADE
+^B10,^F1, 738,  90, 134,  70,"",,21660,1010
+!SP2
+^B102,^F1, 908,  90, 134,  70,"",FONT7
+
+! ここに追加ボタン
+!
+@FKEY
+! ＾B101,^B102ボタンは　^B101,=^*0A,^B102,=^*0B で定義
+
+^*01, 
+^*02, 
+?if SCMP $OP_ABC YES {AND} SCMP $ABC_PASS YES
+!ABCの時は実行しない
+^*03, 
+^*04, 
+?else
+^*03, DLLRTN Bldsel SetBladeData "Z1",SSET BL_OLD_NEW NEW,UPDATE_VM,SSET UNIT_BLD $UNIT,NCMP #BLDCHG_DISP_TYPE 2 && NSET #LCL_COL #SPC_BLDCHG_COL 
+^*04, DLLRTN Bldsel SetBladeData "Z2",SSET BL_OLD_NEW2 NEW,UPDATE_VM,SSET UNIT_BLD $UNIT,NCMP #BLDCHG_DISP_TYPE 2 && NSET #LCL_COL2 #SPC_BLDCHG_COL2 
+?endif
+^*05, DLLRTN Bldsel ChengeDataBase "USER"
+^*06, %%0 F_CLASS_CHK BLADE_CHG,DLLRTN Bldsel DeleteBladeData
+^*07, 
+!_HANDY_BCR
+?if SCMP $OP_BCR_BLD YES
+^*08,UPDATE_VM,,NCMP #BLDCHG_DISP_TYPE 2 && %%0 F_CLASS_CHK BLADE_CHG,NSET #SPC_BLDCHG_COL #LCL_COL,DLLRTN Bldsel RegistrationBcrData "Z1" || %%0 F_CLASS_CHK BLADE_CHG,DLLRTN Bldsel RegistrationBcrData "Z1"
+^*09,UPDATE_VM,,NCMP #BLDCHG_DISP_TYPE 2 && %%0 F_CLASS_CHK BLADE_CHG,NSET #SPC_BLDCHG_COL2 #LCL_COL2,DLLRTN Bldsel RegistrationBcrData "Z2" || %%0 F_CLASS_CHK BLADE_CHG,DLLRTN Bldsel RegistrationBcrData "Z2"
+?else
+^*08,NCMP #BLDCHG_DISP_TYPE 2 && %%0 F_CLASS_CHK BLADE_CHG,NSET #SPC_BLDCHG_COL #LCL_COL,DLLRTN Bldsel RegistrationData "Z1" ||  %%0 F_CLASS_CHK BLADE_CHG,DLLRTN Bldsel RegistrationData "Z1"
+^*09,NCMP #BLDCHG_DISP_TYPE 2 && %%0 F_CLASS_CHK BLADE_CHG,NSET #SPC_BLDCHG_COL2 #LCL_COL2,DLLRTN Bldsel RegistrationData "Z2" || %%0 F_CLASS_CHK BLADE_CHG,DLLRTN Bldsel RegistrationData "Z2"
+?endif
+^*10, DLLRTN Bldsel ChengeDataBase "DISCO"
+
+
+!^B01, =^*01
+!^B02, =^*02
+^B03, =^*03
+^B04, =^*04
+^B05, =^*05
+^B06, =^*06
+!^B07, =^*07
+^B08, =^*08
+^B09, =^*09
+^B10, =^*10
+
+@END

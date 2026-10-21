@@ -1,0 +1,43 @@
+
+Info-ZIP license
+
+
+Copyright (c) 1990-2007 Info-ZIP. All rights reserved. 
+
+For the purposes of this copyright and license, "Info-ZIP" is defined as the following set of individuals: 
+
+
+Mark Adler, John Bush, Karl Davis, Harald Denker, Jean-Michel Dubois, Jean-loup Gailly, Hunter Goatley, Ed Gordon, Ian Gorman, Chris Herborth, Dirk Haase, Greg Hartwig, Robert Heath, Jonathan Hudson, Paul Kienitz, David Kirschbaum, Johnny Lee, Onno van der Linden, Igor Mandrichenko, Steve P. Miller, Sergio Monesi, Keith Owens, George Petrov, Greg Roelofs, Kai Uwe Rommel, Steve Salisbury, Dave Smith, Steven M. Schweda, Christian Spieler, Cosmin Truta, Antoine Verheijen, Paul von Behren, Rich Wales, Mike White. 
+
+This software is provided "as is," without warranty of any kind, express or implied. In no event shall Info-ZIP or its contributors be held liable for any direct, indirect, incidental, special or consequential damages arising out of the use of or inability to use this software. 
+
+Permission is granted to anyone to use this software for any purpose, including commercial applications, and to alter it and redistribute it freely, subject to the above disclaimer and the following restrictions: 
+
+
+1. Redistributions of source code (in whole or in part) must retain the above copyright notice, definition, disclaimer, and this list of conditions. 
+2. Redistributions in binary form (compiled executables and libraries) must reproduce the above copyright notice, definition, disclaimer, and this list of conditions in documentation and/or other materials provided with the distribution. The sole exception to this condition is redistribution of a standard UnZipSFX binary (including SFXWiz) as part of a self-extracting archive; that is permitted without inclusion of this license, as long as the normal SFX banner has not been removed from the binary or disabled. 
+3. Altered versions--including, but not limited to, ports to new operating systems, existing ports with new graphical interfaces, versions with modified or added functionality, and dynamic, shared, or static library versions not from Info-ZIP--must be plainly marked as such and must not be misrepresented as being the original source or, if binaries, compiled from the original source. Such altered versions also must not be misrepresented as being Info-ZIP releases--including, but not limited to, labeling of the altered versions with the names "Info-ZIP" (or any variation thereof, including, but not limited to, different capitalizations), "Pocket UnZip," "WiZ" or "MacZip" without the explicit permission of Info-ZIP. Such altered versions are further prohibited from misrepresentative use of the Zip-Bugs or Info-ZIP e-mail addresses or the Info-ZIP URL(s), such as to imply Info-ZIP will provide support for the altered versions. 
+4. Info-ZIP retains the right to use the names "Info-ZIP," "Zip," "UnZip," "UnZipSFX," "WiZ," "Pocket UnZip," "Pocket Zip," and "MacZip" for its own source and binary releases. 
+ 
+本書の和文は、「Info-ZIP license」（Info-ZIPの使用許諾に関するライセンス）を参考用として訳したものです。正式文書は「Info-ZIP license」（英文）が優先されます。
+
+Info-ZIP license
+
+
+Copyright (c) 1990-2007 Info-ZIP. 無断複写・転載を禁じます。
+
+本著作権、およびライセンスを目的として、「Info-ZIP」を以下に挙げる個人の集合体と定義します。
+
+Mark Adler, John Bush, Karl Davis, Harald Denker, Jean-Michel Dubois, Jean-loup Gailly, Hunter Goatley, Ed Gordon, Ian Gorman, Chris Herborth, Dirk Haase, Greg Hartwig, Robert Heath, Jonathan Hudson, Paul Kienitz, David Kirschbaum, Johnny Lee, Onno van der Linden, Igor Mandrichenko, Steve P. Miller, Sergio Monesi, Keith Owens, George Petrov, Greg Roelofs, Kai Uwe Rommel, Steve Salisbury, Dave Smith, Steven M. Schweda, Christian Spieler, Cosmin Truta, Antoine Verheijen, Paul von Behren, Rich Wales, Mike White
+
+本ソフトウェアは、いかなる種類の明示、または暗示の保証をすることなく「現状のまま」提供するものです。Info-ZIP、またはその寄与者は、本ソフトウェアの使用、または使用できないことから生じる直接的、間接的、付随的、特別、または結果的な損害に対し、いかなる責任も負わないものとします。
+
+上記免責事項、および以下の制限事項に従うことを条件として、本許諾はすべての人に対し、商用アプリケーションを含むいかなる目的においても、本ソフトウェアを自由に使用、改変、および再配布することを認めるものです。
+
+1. ソース・コード（全部、または一部）を再配布する際には、上記著作権に関する注意、定義、免責事項、および本条件書を添えなければなりません。
+2. バイナリ形式（コンパイル済実行可能ファイル、およびライブラリ）で再配布する場合、上記著作権に関する注意、定義、免責事項、および本条件書が記載された文書、および（または）配布時のその他データを複製しなければなりません。ただし、自己解凍アーカイブの一部として標準UnZipSFX（SFXWizを含む）を再配布する場合は唯一例外とし、通常のSFXバナーがバイナリから削除されるか機能を無効にされていない限り、本ライセンスを添付せずに上記標準UnZipSFXを配布すること可能です。
+3. 改変版（新OS対応ポート、新グラフィカル・インターフェイス対応の既存ポート、修正、または追加機能を含むバージョン、Info-ZIP以外から入手した動的、共有、または静的ライブラリ・バージョン、およびその他を含む）については、改変版であることを明白に記載しなければなりません。改変版がオリジナルソースである（バイナリの場合はオリジナルソースからのコンパイルである）と誤った記載をしてはなりません。また、Info-ZIPの明確な許諾がない限り、上記改変版がInfo-ZIPによる発行であると誤った記載をしてはなりません。（改変版を「Info-ZIP」｛またはその変化形。誤った大文字使用その他を含む｝、「Pocket UnZip」、「WiZ」、または「MacZip」と名付けること、およびその他を含む）
+また、上記改変版に対し、Info-ZIPが改変版をサポートしていることを暗示するようなZipバグ、またはInfo-ZIPの表記を含む電子メールアドレス、もしくはURLの不適切な使用を禁じます。
+4. Info-Zip は「Info-ZIP」、「Zip」、「UnZip」、「UnZipSFX」、「WiZ」、「Pocket UnZip」、および「MacZip」の各名称をInfo-Zip所有のソース、およびバイナリのリリース時に使用する権利を有します。
+
+

@@ -1,0 +1,424 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=RECKC_LGT.SDM
+INCLUDE=$INC_AUX_INIT_ENA:1
+
+%%5 CmdToIPU "wndset hide" , %%5 livestop
+
+
+!尰嵼偺僇乕僼僠僃僢僋岝検傪僥儞億儔儕偵僐僺乕偟傑偡丅----------------------
+!僨僶僀僗僨乕僞偵斀塮偡傞偺偼寛掕夋柺偵偰偱偡丅
+NCMP #TMP_KC_DIR_CH1 0,NCMP #TMP_KC_OBL_CH1 0 && NSET TMP_KC_DIR_CH1 #EASYKC_KC_DIR_CH1,NSET TMP_KC_OBL_CH1 #EASYKC_KC_OBL_CH1,NSET TMP_KC_OBL_XY_CH1 #EASYKC_OBL_XY_CH1
+
+
+!HAIR_AXIS偵壗傕側偄偲偒偼偙偺夋柺偵擖傟側偄
+!EASYKC_SNAPSHOT_REQ=1偺帪偼丄僇僢僩偐傜偺嵟弶偺屇傃弌偟偱偟偐偙偙傪傗傜側偄
+NCMP #EASYKC_SNAPSHOT_REQ 1,NSET #LGL_KC_LGT_DIR #KC_LGT_DIR,NSET #LGL_KC_LGT_OBL #KC_LGT_OBL
+NCMP #EASYKC_SNAPSHOT_AXS 2 && NSET LCL_Z2_RADIO 0, NSET LCL_Z1_RADIO 1 || NSET LCL_Z1_RADIO 0, NSET LCL_Z2_RADIO 1
+
+!_OP_IR >>>
+?if SCMP $OP_IR YES
+?if NCMP #LCL_KCG_FROM 4
+?else
+%%0 KerfGamma "LW EASY"
+NSET LCL_KCG_FROM 4
+?endif
+?endif
+!_OP_IR <<<
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE *07,*70,*71,*72,*73,*74,*75,*76,*77
+DISABLE *01,*02,*03,*04,*05,*06,*08,*09,*10
+
+ENABLE  *54,*81
+DISABLE *55,*56,ENT
+
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"僄儔乕儕僇僶儕乕 (僇乕僼僠僃僢僋岝検挷惍(Easy愝掕))",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!------		岝検偺愝掕	----------
+^L01,    ,110,245, 180,  20,"棊幩 / 幬岝(%)",
+^L02,^L01,110,445, 180,  20,"棊幩 / 幬岝(%)",
+
+!------		愢柧	--------
+^L03,    ,340,490, 690,  38,"僇乕僼偑惓偟偔専弌偝傟傞夋憸傪慖戰偟偰偔偩偝偄丅 *椢榞偺夋憸偼僄儔乕偑偁傝傑偣傫丅",FONT1,0,,5,,1
+
+!------- 岝検偺峏怴	----------
+^L04,^L03,535,550,  90,  20,"棊幩(%)",
+^L05,^L04,535,580,  90,  20,"幬岝(%)",
+^L06,^L04,695,550,  90,  20,"亇",
+^L07,^L05,695,580,  90,  20,"亇",
+
+^B90,^F02,1118,425, 134,  70,"僄儔乕儕僇僶儕乕\n(僇乕僼僠僃僢僋)",FONT1
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"故障排除(刀痕检测光亮(Easy设定))",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!------		岝検偺愝掕	----------
+^L01,    ,110,245, 180,  20,"直射 / 斜射(%)",
+^L02,^L01,110,445, 180,  20,"直射 / 斜射(%)",
+
+!------		愢柧	--------
+^L03,    ,340,490, 690,  38,"请选择最佳的刀痕检测画面(*带有绿框的画面没有刀痕检测错误)",FONT1,0,,5,,1
+
+!------- 岝検偺峏怴	----------
+^L04,^L03,535,550,  90,  20,"直射(%)",
+^L05,^L04,535,580,  90,  20,"斜射(%)",
+^L06,^L04,695,550,  90,  20,"±",
+^L07,^L05,695,580,  90,  20,"±",
+
+^B90,^F02,1118,425, 134,  70,"故障排除\n（刀痕测定）",FONT1
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"珿毁逼埃(勃浪代獹(Easy砞﹚))",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!------		岝検偺愝掕	----------
+^L01,    ,110,245, 180,  20,"甮 / 弊甮(%)",
+^L02,^L01,110,445, 180,  20,"甮 / 弊甮(%)",
+
+!------		愢柧	--------
+^L03,    ,340,490, 690,  38,"叫匡拒程ㄎ勃浪代礶(’盿Τ厚礶⊿Τ勃浪代岿粇)",FONT1,0,,5,,1
+
+!------- 岝検偺峏怴	----------
+^L04,^L03,535,550,  90,  20,"甮(%)",
+^L05,^L04,535,580,  90,  20,"弊甮(%)",
+^L06,^L04,695,550,  90,  20,"∮",
+^L07,^L05,695,580,  90,  20,"∮",
+
+^B90,^F02,1118,425, 134,  70,"珿毁逼埃\n勃代﹚",FONT1
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"俊矾 府目滚府 (目橇 眉农 堡樊 炼例(Easy汲沥))",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!------		??? ??	----------
+^L01,    ,110,245, 180,  20,"倡荤 / 荤堡(%)",
+^L02,^L01,110,445, 180,  20,"倡荤 / 荤堡(%)",
+
+!------		??	--------
+^L03,    ,340,490, 690,  38,"目橇啊 沥犬窍霸 八免等 捞固瘤甫 急琶秦林技夸. *踌祸撇狼 捞固瘤绰 俊矾啊 绝嚼聪促.",FONT1,0,,5,,1
+
+!------- 岝検偺峏怴	----------
+^L04,^L03,535,550,  90,  20,"倡荤(%)",
+^L05,^L04,535,580,  90,  20,"荤堡(%)",
+^L06,^L04,695,550,  90,  20,"【",
+^L07,^L05,695,580,  90,  20,"【",
+
+^B90,^F02,1118,425, 134,  70,"俊矾 府目滚府\n(目橇 眉农)",FONT1
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Error Recovery(Kerf Check Light Level Adjustment(Easy Setting))",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!------		岝検偺愝掕	----------
+^L01,    ,110,245, 180,  20,"Dir / Obl(%)",
+^L02,^L01,110,445, 180,  20,"Dir / Obl(%)",
+
+!------		愢柧	--------
+^L03,    ,340,490, 690,  38,"Select an image where Kerf is correctly detected and proceed to the next step. *Green Border indicates images where no error was detected",FONT1,0,,5,,1
+
+!------- 岝検偺峏怴	----------
+^L04,^L03,535,550,  90,  20,"Dir(%)",
+^L05,^L04,535,580,  90,  20,"Obl(%)",
+^L06,^L04,695,550,  90,  20,"亇",
+^L07,^L05,695,580,  90,  20,"亇",
+
+^B90,^F02,1118,425, 134,  70,"ErrorRecovery\n(KerfCheck)",FONT1
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+
+!--------------------------------------------------------------------------------------------------------
+!				侾枃栚
+!--------------------------------------------------------------------------------------------------------
+?if NCMP #EASYKC_SNAPSHOT_REQ 5		!----僗僫僢僾僔儑僢僩偑姰椆偟偰偄傞偲偒偩偗丄夋憸傪昞帵偟傑偡丅
+?if NCMP #EASYKC_RESULT[0] 1	!---- 寢壥OK偺応崌丄椢榞傪昞帵偟傑偡丅
+^I01,,230, 65, 180, 160,"..\img\hikari_back_grn.bmp"	!敾掕 椢丂儃僞儞傪昞帵
+?else
+^I01,,230, 65, 180, 160,"..\img\hikari_back_red.bmp"	!敾掕 愒丂儃僞儞傪昞帵
+?endif
+^B01,,235, 70, 176, 165,""	,FONT7,$LCL_REC_EASYKC_BMP[0],,,,1
+?elseif NCMP #EASYKC_SNAPSHOT_REQ 2	!---僗僫僢僾僔儑僢僩偟偰傞搑拞----
+!--僗僫僢僾僔儑僢僩拞偱傕丄傕偟夋憸偑庢摼偱偒偰偄偨傜丄夋憸傪昞帵偟傑偡丅(夋柺庢摼偺帪娫偑挿偄偺偱僾儘僌儗僗昞帵)
+?if NCMP #EASYKC_RESULT[0] -1
+^B01,,235, 70, 176, 165,"Capturing\nImage..."	,FONT5,
+?else 
+^B01,,235, 70, 176, 165,""	,FONT7,$LCL_REC_EASYKC_BMP[0],,,,1
+?endif
+?else
+^B01,,235, 70, 176, 165,"No Image"	,FONT5,
+?endif
+
+^T01,^B01,255,240,  45,  25,KC_HIKARI_D[0]:0,N,3,*,1,,RYL,
+^L11,^T01,300,245,  45,  15,"/",,,,2
+^T11,^L11,345,240,  45,  25,KC_HIKARI_O[0]:0,N,3,*,1,,RYL,
+
+!--------------------------------------------------------------------------------------------------------
+!				俀枃栚
+!--------------------------------------------------------------------------------------------------------
+?if NCMP #EASYKC_SNAPSHOT_REQ 5		!----僗僫僢僾僔儑僢僩偑姰椆偟偰偄傞偲偒偩偗丄夋憸傪昞帵偟傑偡丅
+?if NCMP #EASYKC_RESULT[1] 1	!---- 寢壥OK偺応崌丄椢榞傪昞帵偟傑偡丅
+^I02,^I01,450, 65, 180, 160,"..\img\hikari_back_grn.bmp"			!敾掕 
+?else
+^I02,^I01,450, 65, 180, 160,"..\img\hikari_back_red.bmp"			!敾掕 
+?endif
+^B02,^B01,455, 70, 176, 165,"",FONT7,$LCL_REC_EASYKC_BMP[1],,,,1
+?elseif NCMP #EASYKC_SNAPSHOT_REQ 2
+!--僗僫僢僾僔儑僢僩拞偱傕丄傕偟夋憸偑庢摼偱偒偰偄偨傜丄夋憸傪昞帵偟傑偡丅(夋柺庢摼偺帪娫偑挿偄偺偱僾儘僌儗僗昞帵)
+?if NCMP #EASYKC_RESULT[1] -1
+^B02,^B01,455, 70, 176, 165,"Capturing\nImage...",FONT5,
+?else 
+^B02,^B01,455, 70, 176, 165,"",FONT7,$LCL_REC_EASYKC_BMP[1],,,,1
+?endif
+?else
+^B02,^B01,455, 70, 176, 165,"No Image",FONT5,
+?endif
+^T02,^B02,475,240,  45,  25,KC_HIKARI_D[1]:0,N,3,*,1,,RYL,
+^L12,^T02,520,245,  45,  15,"/",,,,2
+^T12,^L12,565,240,  45,  25,KC_HIKARI_O[1]:0,N,3,*,1,,RYL,
+
+!--------------------------------------------------------------------------------------------------------
+!				俁枃栚
+!--------------------------------------------------------------------------------------------------------
+?if NCMP #EASYKC_SNAPSHOT_REQ 5		!----僗僫僢僾僔儑僢僩偑姰椆偟偰偄傞偲偒偩偗丄夋憸傪昞帵偟傑偡丅
+?if NCMP #EASYKC_RESULT[2] 1	!---- 寢壥OK偺応崌丄椢榞傪昞帵偟傑偡丅
+^I03,^I02,670, 65, 180, 160,"..\img\hikari_back_grn.bmp"		!敾掕 
+?else
+^I03,^I02,670, 65, 180, 160,"..\img\hikari_back_red.bmp"		!敾掕 
+?endif
+^B03,^B02,675, 70, 176, 165,"",FONT7,$LCL_REC_EASYKC_BMP[2],,,,1
+?elseif NCMP #EASYKC_SNAPSHOT_REQ 2
+!--僗僫僢僾僔儑僢僩拞偱傕丄傕偟夋憸偑庢摼偱偒偰偄偨傜丄夋憸傪昞帵偟傑偡丅(夋柺庢摼偺帪娫偑挿偄偺偱僾儘僌儗僗昞帵)
+?if NCMP #EASYKC_RESULT[2] -1
+^B03,^B02,675, 70, 176, 165,"Capturing\nImage...",FONT5,
+?else 
+^B03,^B02,675, 70, 176, 165,"",FONT7,$LCL_REC_EASYKC_BMP[2],,,,1
+?endif
+?else
+^B03,^B02,675, 70, 176, 165,"No Image",FONT5,
+?endif
+
+^T03,^B03,695,240,  45,  25,KC_HIKARI_D[2]:0,N,3,*,1,,RYL,
+^L13,^T03,740,245,  45,  15,"/",,,,2
+^T13,^L13,785,240,  45,  25,KC_HIKARI_O[2]:0,N,3,*,1,,RYL,
+
+!--------------------------------------------------------------------------------------------------------
+!				係枃栚
+!--------------------------------------------------------------------------------------------------------
+?if NCMP #EASYKC_SNAPSHOT_REQ 5		!----僗僫僢僾僔儑僢僩偑姰椆偟偰偄傞偲偒偩偗丄夋憸傪昞帵偟傑偡丅
+?if NCMP #EASYKC_RESULT[3] 1	!---- 寢壥OK偺応崌丄椢榞傪昞帵偟傑偡丅
+^I04,^I03,890, 65, 180, 160,"..\img\hikari_back_grn.bmp"		!敾掕 
+?else
+^I04,^I03,890, 65, 180, 160,"..\img\hikari_back_red.bmp"		!敾掕 
+?endif	
+^B04,^B03,895, 70, 176, 165,"",FONT7,$LCL_REC_EASYKC_BMP[3],,,,1
+?elseif NCMP #EASYKC_SNAPSHOT_REQ 2
+!--僗僫僢僾僔儑僢僩拞偱傕丄傕偟夋憸偑庢摼偱偒偰偄偨傜丄夋憸傪昞帵偟傑偡丅(夋柺庢摼偺帪娫偑挿偄偺偱僾儘僌儗僗昞帵)
+?if NCMP #EASYKC_RESULT[3] -1
+^B04,^B03,895, 70, 176, 165,"Capturing\nImage...",FONT5,
+?else 
+^B04,^B03,895, 70, 176, 165,"",FONT7,$LCL_REC_EASYKC_BMP[3],,,,1
+?endif
+?else
+^B04,^B03,895, 70, 176, 165,"No Image",FONT5,
+?endif
+^T04,^B04,915,240,  45,  25,KC_HIKARI_D[3]:0,N,3,*,1,,RYL,
+^L14,^T04,960,245,  45,  15,"/",,,,2
+^T14,^L14,1005,240,  45,  25,KC_HIKARI_O[3]:0,N,3,*,1,,RYL,
+
+
+!--------------------------------------------	2抜栚	-------------------------------------------------
+
+!--------------------------------------------------------------------------------------------------------
+!				俆枃栚
+!--------------------------------------------------------------------------------------------------------
+?if NCMP #EASYKC_SNAPSHOT_REQ 5		!----僗僫僢僾僔儑僢僩偑姰椆偟偰偄傞偲偒偩偗丄夋憸傪昞帵偟傑偡丅
+?if NCMP #EASYKC_RESULT[4] 1	!---- 寢壥OK偺応崌丄椢榞傪昞帵偟傑偡丅
+^I05,^I01,230,265, 180, 160,"..\img\hikari_back_grn.bmp"				!敾掕 
+?else
+^I05,^I01,230,265, 180, 160,"..\img\hikari_back_red.bmp"				!敾掕 
+?endif
+^B05,^B01,235,270, 176, 165,"",FONT7,$LCL_REC_EASYKC_BMP[4],,,,1
+?elseif NCMP #EASYKC_SNAPSHOT_REQ 2
+!--僗僫僢僾僔儑僢僩拞偱傕丄傕偟夋憸偑庢摼偱偒偰偄偨傜丄夋憸傪昞帵偟傑偡丅(夋柺庢摼偺帪娫偑挿偄偺偱僾儘僌儗僗昞帵)
+?if NCMP #EASYKC_RESULT[4] -1
+^B05,^B01,235,270, 176, 165,"Capturing\nImage...",FONT5,
+?else 
+^B05,^B01,235,270, 176, 165,"",FONT7,$LCL_REC_EASYKC_BMP[4],,,,1
+?endif
+?else
+^B05,^B01,235,270, 176, 165,"No Image",FONT5,
+?endif
+^T05,^B05,255,440,  45,  25,KC_HIKARI_D[4]:0,N,3,*,1,,RYL,
+^L15,^T05,300,445,  45,  15,"/",,,,2
+^T15,^L15,345,440,  45,  25,KC_HIKARI_O[4]:0,N,3,*,1,,RYL,
+
+!--------------------------------------------------------------------------------------------------------
+!				俇枃栚
+!--------------------------------------------------------------------------------------------------------
+?if NCMP #EASYKC_SNAPSHOT_REQ 5		!----僗僫僢僾僔儑僢僩偑姰椆偟偰偄傞偲偒偩偗丄夋憸傪昞帵偟傑偡丅
+?if NCMP #EASYKC_RESULT[5] 1	!---- 寢壥OK偺応崌丄椢榞傪昞帵偟傑偡丅
+^I06,^I05,450,265, 180, 160,"..\img\hikari_back_grn.bmp"				!敾掕 
+?else
+^I06,^I05,450,265, 180, 160,"..\img\hikari_back_red.bmp"				!敾掕 
+?endif
+^B06,^B05,455,270, 176, 165,"",FONT7,$LCL_REC_EASYKC_BMP[5],,,,1
+?elseif NCMP #EASYKC_SNAPSHOT_REQ 2
+!--僗僫僢僾僔儑僢僩拞偱傕丄傕偟夋憸偑庢摼偱偒偰偄偨傜丄夋憸傪昞帵偟傑偡丅(夋柺庢摼偺帪娫偑挿偄偺偱僾儘僌儗僗昞帵)
+?if NCMP #EASYKC_RESULT[5] -1
+^B06,^B05,455,270, 176, 165,"Capturing\nImage...",FONT5,
+?else 
+^B06,^B05,455,270, 176, 165,"",FONT7,$LCL_REC_EASYKC_BMP[5],,,,1
+?endif
+?else
+^B06,^B05,455,270, 176, 165,"No Image",FONT5,
+?endif
+^T06,^B06,475,440,  45,  25,KC_HIKARI_D[5]:0,N,3,*,1,,RYL,
+^L16,^T06,520,445,  45,  15,"/",,,,2
+^T16,^L16,565,440,  45,  25,KC_HIKARI_O[5]:0,N,3,*,1,,RYL,
+
+!--------------------------------------------------------------------------------------------------------
+!				俈枃栚
+!--------------------------------------------------------------------------------------------------------
+?if NCMP #EASYKC_SNAPSHOT_REQ 5		!----僗僫僢僾僔儑僢僩偑姰椆偟偰偄傞偲偒偩偗丄夋憸傪昞帵偟傑偡丅
+?if NCMP #EASYKC_RESULT[6] 1	!---- 寢壥OK偺応崌丄椢榞傪昞帵偟傑偡丅
+^I07,^I06,670,265, 180, 160,"..\img\hikari_back_grn.bmp"				!敾掕 
+?else
+^I07,^I06,670,265, 180, 160,"..\img\hikari_back_red.bmp"				!敾掕 
+?endif
+^B07,^B06,675,270, 176, 165,"",FONT7,$LCL_REC_EASYKC_BMP[6],,,,1
+?elseif NCMP #EASYKC_SNAPSHOT_REQ 2
+!--僗僫僢僾僔儑僢僩拞偱傕丄傕偟夋憸偑庢摼偱偒偰偄偨傜丄夋憸傪昞帵偟傑偡丅(夋柺庢摼偺帪娫偑挿偄偺偱僾儘僌儗僗昞帵)
+?if NCMP #EASYKC_RESULT[6] -1
+^B07,^B06,675,270, 176, 165,"Capturing\nImage...",FONT5,
+?else 
+^B07,^B06,675,270, 176, 165,"",FONT7,$LCL_REC_EASYKC_BMP[6],,,,1
+?endif
+?else
+^B07,^B06,675,270, 176, 165,"No Image",FONT5,
+?endif
+^T07,^B07,695,440,  45,  25,KC_HIKARI_D[6]:0,N,3,*,1,,RYL,
+^L17,^T07,740,445,  45,  15,"/",,,,2
+^T17,^L17,785,440,  45,  25,KC_HIKARI_O[6]:0,N,3,*,1,,RYL,
+
+!--------------------------------------------------------------------------------------------------------
+!				俉枃栚
+!--------------------------------------------------------------------------------------------------------
+?if NCMP #EASYKC_SNAPSHOT_REQ 5		!----僗僫僢僾僔儑僢僩偑姰椆偟偰偄傞偲偒偩偗丄夋憸傪昞帵偟傑偡丅
+?if NCMP #EASYKC_RESULT[7] 1	!---- 寢壥OK偺応崌丄椢榞傪昞帵偟傑偡丅
+^I08,^I07,890,265, 180, 160,"..\img\hikari_back_grn.bmp"				!敾掕 
+?else
+^I08,^I07,890,265, 180, 160,"..\img\hikari_back_red.bmp"				!敾掕 
+?endif
+^B08,^B07,895,270, 176, 165,"",FONT7,$LCL_REC_EASYKC_BMP[7],,,,1
+?elseif NCMP #EASYKC_SNAPSHOT_REQ 2
+!--僗僫僢僾僔儑僢僩拞偱傕丄傕偟夋憸偑庢摼偱偒偰偄偨傜丄夋憸傪昞帵偟傑偡丅(夋柺庢摼偺帪娫偑挿偄偺偱僾儘僌儗僗昞帵)
+?if NCMP #EASYKC_RESULT[7] -1
+^B08,^B07,895,270, 176, 165,"Capturing\nImage...",FONT5,
+?else 
+^B08,^B07,895,270, 176, 165,"",FONT7,$LCL_REC_EASYKC_BMP[7],,,,1
+?endif
+
+?else
+^B08,^B07,895,270, 176, 165,"No Image",FONT5,
+?endif
+^T08,^B08,915,440,  45,  25,KC_HIKARI_D[7]:0,N,3,*,1,,RYL,
+^L18,^T08,960,445,  45,  15,"/",,,,2
+^T18,^L18,1005,440,  45,  25,KC_HIKARI_O[7]:0,N,3,*,1,,RYL,
+
+
+!------- 岝検偺峏怴	----------
+!--幉巜掕偵偟傑偡丅
+^O01,,295,550,  90,  25,"Z1   "					,EASYKC_SNAPSHOT_AXS,N,1,FONT0,#LCL_Z1_RADIO,,,,,,,,NSET #EASYKC_SNAPSHOT_AXS 1
+^O02,^O01,375,550,  90,  25,"Z2   "					,EASYKC_SNAPSHOT_AXS,N,2,FONT0,#LCL_Z2_RADIO,,,,,,,,NSET #EASYKC_SNAPSHOT_AXS 2
+
+^T20,^L04,620,545,  45,  25,TMP_KC_DIR_CH1:0 ,N,3,*,0,,RYL,GE=0,LE=100,
+^T21,^L05,620,575,  45,  25,TMP_KC_OBL_CH1:0 ,N,3,*,0,,RYL,GE=0,LE=100,
+
+^T22,^L06,735,545,  45,  25,LGL_KC_LGT_DIR,N,3,*,0,,RYL,
+^T23,^L07,735,575,  45,  25,LGL_KC_LGT_OBL,N,3,*,0,,RYL,
+
+?if NCMP #OBL_XY 1
+^C01,^L05,800,575,  90,  20,TMP_KC_OBL_XY_CH1:0,N, 9 ,*,FONT2,20,,,,1
+^D11,^C01,"XY",0
+^D12,^C01,"X" ,1
+^D13,^C01,"Y" ,2
+^B18,^L04,910,555, 100,  40,"Display",FONT3,
+?else
+^B18,^L04,810,545, 100,  40,"Display",FONT3,
+?endif
+
+
+@FKEY
+!_OP_IR >>>
+?if SCMP $OP_IR YES
+! _OP_IR_KCTEACH >>>>>
+!^B90,%%0 KerfGamma "R EASY", NSET LCL_KCG_FROM 0,NCMP #MANU_FLAG 0 && NSET EASYKC_SNAPSHOT_REQ 0,NSET #TMP_KC_DIR_CH1 0,NSET #TMP_KC_OBL_CH1 0,%%0 WMAuto "LIGHT NOW",%%5 CmdToIPU "CHILDCLEAR 0" , MENU RECKERF.SDF     || NSET COMMENT 74
+^B90,NCMP #MANU_FLAG 0 && NSET LCL_KCG_FROM 0,NSET EASYKC_SNAPSHOT_REQ 0,NSET #TMP_KC_DIR_CH1 0,NSET #TMP_KC_OBL_CH1 0,%%0 WMAuto "LIGHT NOW",%%5 CmdToIPU "CHILDCLEAR 0" , MENU RECKERF.SDF     || NSET COMMENT 74
+! _OP_IR_KCTEACH <<<<<
+?else
+^B90,NCMP #MANU_FLAG 0 && NSET EASYKC_SNAPSHOT_REQ 0,NSET #TMP_KC_DIR_CH1 0,NSET #TMP_KC_OBL_CH1 0,%%0 WMAuto "LIGHT NOW",%%5 CmdToIPU "CHILDCLEAR 0" , MENU RECKERF.SDF     || NSET COMMENT 74
+?endif
+!_OP_IR <<<
+!Display儃僞儞
+!^*18,NCMP #MANU_FLAG 0 && UPDATE_VM,NSET EASYKC_SNAPSHOT_REQ 1, MENU RECKC_LGT.SDF           || NSET COMMENT 74
+!_OP_IR >>>
+?if SCMP $OP_IR YES
+! _OP_IR_KCTEACH >>>>>
+!^B18,%%0 KerfGamma "S EASY",NCMP #MANU_FLAG 0 && UPDATE_VM,NSET EASYKC_SNAPSHOT_REQ 1          || NSET COMMENT 74
+^B18,NCMP #MANU_FLAG 0 && UPDATE_VM,%%0 KerfGamma "S EASY",NSET EASYKC_SNAPSHOT_REQ 1          || NSET COMMENT 74
+! _OP_IR_KCTEACH <<<<<
+?else
+^B18,NCMP #MANU_FLAG 0 && UPDATE_VM,NSET EASYKC_SNAPSHOT_REQ 1          || NSET COMMENT 74
+?endif
+!_OP_IR <<<
+
+^*70,NCMP #MANU_FLAG 0,NCMP #EASYKC_SNAPSHOT_REQ 5 && NSET EASYKC_KETTEI 0,MENU RECKC_LGT_OK.SDF || NSET COMMENT 74
+^*71,NCMP #MANU_FLAG 0,NCMP #EASYKC_SNAPSHOT_REQ 5 && NSET EASYKC_KETTEI 1,MENU RECKC_LGT_OK.SDF || NSET COMMENT 74
+^*72,NCMP #MANU_FLAG 0,NCMP #EASYKC_SNAPSHOT_REQ 5 && NSET EASYKC_KETTEI 2,MENU RECKC_LGT_OK.SDF || NSET COMMENT 74
+^*73,NCMP #MANU_FLAG 0,NCMP #EASYKC_SNAPSHOT_REQ 5 && NSET EASYKC_KETTEI 3,MENU RECKC_LGT_OK.SDF || NSET COMMENT 74 
+^*74,NCMP #MANU_FLAG 0,NCMP #EASYKC_SNAPSHOT_REQ 5 && NSET EASYKC_KETTEI 4,MENU RECKC_LGT_OK.SDF || NSET COMMENT 74
+^*75,NCMP #MANU_FLAG 0,NCMP #EASYKC_SNAPSHOT_REQ 5 && NSET EASYKC_KETTEI 5,MENU RECKC_LGT_OK.SDF || NSET COMMENT 74
+^*76,NCMP #MANU_FLAG 0,NCMP #EASYKC_SNAPSHOT_REQ 5 && NSET EASYKC_KETTEI 6,MENU RECKC_LGT_OK.SDF || NSET COMMENT 74
+^*77,NCMP #MANU_FLAG 0,NCMP #EASYKC_SNAPSHOT_REQ 5 && NSET EASYKC_KETTEI 7,MENU RECKC_LGT_OK.SDF || NSET COMMENT 74
+
+!---- 儃僞儞偲婡擻偺妱晅 -----
+^B16,=^*54
+
+^B01,=^*70
+^B02,=^*71
+^B03,=^*72
+^B04,=^*73
+^B05,=^*74
+^B06,=^*75
+^B07,=^*76
+^B08,=^*77
+
+
+@LOOP
+!-----------------------------------------------------------------------------
+!	僗僫僢僾僔儑僢僩梫媮偑偁傟偽丄幚峴偟傑偡丅
+!	僇僢僩傗懠偺僾儘僌儔儉偐傜偺梫媮偵偙偨偊傞偨傔偵丄偙偙偱幚峴偟偰偄傑偡丅
+!	夋柺偑屌傑偭偰偟傑偆偺偑偄傗側偺偱丄LOOP偵偟偰傒傑偟偨丅
+!	EASYKC_SNAPSHOT_REQ偼僴儞僪僔僃乕僋偵側偭偰傑偡
+!	0	儕僋僄僗僩側偟
+!	1	儕僋僄僗僩偁傝(偙偺夋柺偲Cut偑棫偰傑偡乯
+!	2	儕僋僄僗僩庴晅偟偰幚峴拞乮偙偺夋柺偑彂偒傑偡乯
+!	3	堦枃張棟傪姰椆偟偨偺偱丄夋柺傪峏怴偟偰偔偩偝偄丅(SnapShot偺娭悢偑彂偒傑偡丅)仺偙傟傪庴偗傞偲夋柺偼丄夋柺傪峏怴偟偰丄2偵栠偟傑偡丅
+!	4	儕僋僄僗僩偵摎偊偰張棟傪姰椆偟傑偟偨丅乮COMMON偺僗僫僢僾僔儑僢僩傪偡傞娭悢偑彂偒傑偡丅乯
+!	5	夋柺偑僆儁儗乕僞偵寢壥傪昞帵偟偰偄傑偡丅(偙偙偱偼偠傔偰偙偺夋柺偱偺昞帵偑桳岠偱偡丅偙傟埲奜偺忬懺偺偲偒偼丄
+!		僆儁儗乕僞偑夋柺傪慖戰偡傞偙偲偑弌棃傑偣傫丅)
+!	6	Snapshot偑幐攕偟傑偟偨丅乮惉岟偼3偱偡丅乯
+!-----------------------------------------------------------------------------
+NCMP #EASYKC_SNAPSHOT_REQ 1 ,%%0 Manu,NSET EASYKC_SNAPSHOT_REQ 2,%%0 MAuto "COMMON EASYKC_SNAPSHOT" , MENU RECKC_LGT.SDF
+NCMP #EASYKC_SNAPSHOT_REQ 3 ,NSET EASYKC_SNAPSHOT_REQ 2, MENU RECKC_LGT.SDF	!---	夋柺峏怴梫媮乮僗僫僢僾僔儑僢僩拞乯
+! _OP_IR_KCTEACH >>>>>
+! 偙偭偪偼岝検愝掕夋柺偵擖傟側偄偺偱IR愝掕傪偄偠傞偙偲偼側偄偼偢偱偡偑張棟傪崌傢偣偰偍偒傑偡
+?if SCMP $OP_IR YES
+NCMP #EASYKC_SNAPSHOT_REQ 4 ,%%0 KerfGamma "R EASY",NSET EASYKC_SNAPSHOT_REQ 5, MENU RECKC_LGT.SDF	!---	僗僫僢僾僔儑僢僩廔椆乮惓忢乯庴晅
+NCMP #EASYKC_SNAPSHOT_REQ 6 ,%%0 KerfGamma "R EASY",NSET EASYKC_SNAPSHOT_REQ 0, MENU RECKC_LGT.SDF	!---	僗僫僢僾僔儑僢僩廔椆乮僄儔乕乯庴晅
+?else
+NCMP #EASYKC_SNAPSHOT_REQ 4 ,NSET EASYKC_SNAPSHOT_REQ 5, MENU RECKC_LGT.SDF	!---	僗僫僢僾僔儑僢僩廔椆乮惓忢乯庴晅
+NCMP #EASYKC_SNAPSHOT_REQ 6 ,NSET EASYKC_SNAPSHOT_REQ 0, MENU RECKC_LGT.SDF	!---	僗僫僢僾僔儑僢僩廔椆乮僄儔乕乯庴晅
+?endif
+! _OP_IR_KCTEACH <<<<<
+
+@END

@@ -1,0 +1,125 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+INCLUDE=$INC_INDEX_DIS:1
+%%0 ComClr
+%%5 CmdToIPU "DISPLAY -1",%%5 CmdToIPU "wndset hide"
+SSET UNIT:0 $UNIT_DEV:0
+
+@MAIN
+!僨僶僀僗傾僀僐儞儃僞儞偱偺僆乕僾儞NG偱僋儘乕僘NG
+DISABLE	*DEV_OPEN
+DISABLE	*DEV_CLOSE
+
+DISABLE	*0A,*0B
+DISABLE	*01,*02,*03,*04,*05
+DISABLE	*06,*07,*08,*09,*10
+
+ENABLE	*13,*16
+DISABLE	*11,*12,*14,*15,*17,*18,*19,*20
+
+ENABLE  *54,*55
+DISABLE *56
+ENABLE	ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"僐儞僨傿僔儑僯儞僌儃乕僪 僨僶僀僗僨乕僞 2 (3.1.2.2)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+
+^F06,^F01,100, 50, 300, 205,"僇僢僩梋桾暆"
+^K01,^F06,115, 65, 160,  40,"僨僶僀僗僨乕僞",USE_ROOM_DEV:0,S,"YES","NO",,0,,UPDATE_VM:0,MENU $PRESENT_SDF
+^L07,^K01,115,135,  55,  20,"X幉"
+^L08,^L07,170,135,  80,  20,"奐巒曽岦"
+^L09,^L08,170,175,  80,  20,"廔椆曽岦"
+^L10,^L09,115,215, 135,  20,"Y幉"
+
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"Conditioning Board 切割参数 2 (3.1.2.2)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F06,^F01,100, 50, 300, 205,"切割余留长度"
+^K01,^F06,115, 65, 160,  40,"切割参数",USE_ROOM_DEV:0,S,"YES","NO",,0,,UPDATE_VM:0,MENU $PRESENT_SDF
+^L07,^K01,115,135,  55,  20,"X轴"
+^L08,^L07,170,135,  80,  20,"开始方向"
+^L09,^L08,170,175,  80,  20,"完了方向"
+^L10,^L09,115,215, 135,  20,"Y轴"
+
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"Conditioning Board ち澄把计 2 (3.1.2.2)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F06,^F01,100, 50, 300, 205,"ち澄痙"
+^K01,^F06,115, 65, 160,  40,"ち澄把计",USE_ROOM_DEV:0,S,"YES","NO",,0,,UPDATE_VM:0,MENU $PRESENT_SDF
+^L07,^K01,115,135,  55,  20,"X禸"
+^L08,^L07,170,135,  80,  20,"秨﹍よ"
+^L09,^L08,170,175,  80,  20,"Чよ"
+^L10,^L09,115,215, 135,  20,"Y禸"
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"Conditioning Board 喉饭捞靛 单捞磐 2     (3.1.2.2)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+
+^F06,^F01,100, 50, 300, 205,"目泼 咯蜡 气"
+^K01,^F06,115, 65, 160,  40,"叼官捞胶单捞磐",USE_ROOM_DEV:0,S,"YES","NO",,0,,UPDATE_VM:0,MENU $PRESENT_SDF
+^L07,^K01,115,135,  55,  20,"X绵"
+^L08,^L07,170,135,  80,  20,"矫累 规氢"
+^L09,^L08,170,175,  80,  20,"辆丰 规氢"
+^L10,^L09,115,215, 135,  20,"Y绵"
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Conditioning Board Device Data 2     (3.1.2.2)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+
+^F06,^F01,100, 50, 300, 205,"Clearance"
+^K01,^F06,115, 65, 160,  40,"Device data",USE_ROOM_DEV:0,S,"YES","NO",,0,,UPDATE_VM:0,MENU $PRESENT_SDF
+^L07,^K01,115,135,  55,  20,"X-axis"
+^L08,^L07,170,135,  80,  20,"Start"
+^L09,^L08,170,175,  80,  20,"End"
+^L10,^L09,115,215, 135,  20,"Y-axis"
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!^F01,    , 5, 0,1005,508,"僨僶僀僗僨乕僞 1     (3.1.2.2)",FONT4
+!^B11,^F02,872, 20,134, 70,"Start",FONT7
+!^B12,^F02,872,100,134, 70,"Stop",FONT7
+!^B13,^F02,872,180,134, 70,"",FONT7
+!^B14,^F02,872,260,134, 70,"",FONT7
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+?if SCMP $USE_ROOM_DEV:0 YES
+^T07,^L08,250,130,  90,  25,ROOM_X_DEV[    1]:0,N,6.3,MM,0,,RYL,,
+^T11,^T07,250,170,  90,  25,ROOM_X_END_DEV[1]:0,N,6.3,MM,0,,RYL,,
+^T15,^T11,250,210,  90,  25,ROOM_Y_DEV[    1]:0,N,6.3,MM,0,,RYL,,
+?else           
+^T07,^L08,250,130,  90,  25,ROOM_X:0    ,N,6.3,MM,1,,RYL,,
+?if NCMP #ROOM_X_END 0
+^T11,^L09,250,170,  90,  25,ROOM_X:0    ,N,6.3,MM,1,,RYL,,
+?else           
+^T11,^L09,250,170,  90,  25,ROOM_X_END:0,N,6.3,MM,1,,RYL,,
+?endif
+^T15,^L10,250,210,  90,  25,ROOM_Y:0    ,N,6.3,MM,1,,RYL,,
+?endif
+
+^L11,^T07,250,110,  90,  20,"Ch1",,,,2
+^L15,^T07,345,135,  45,  20,MM[0]:0
+^L16,^T11,345,175,  45,  20,MM[0]:0
+^L17,^T15,345,215,  45,  20,MM[0]:0
+
+@FKEY
+!僨僶僀僗僨乕僞夋柺偺EXIT偱張棟偑偁傞応崌偼@CLOSE婰擖丄EXIT偱偒側偄敾掕偑偁傞側傜僨僶僀僗傾僀僐儞偱僋儘乕僘(*DEV_CLOS)傪DISABLE偵偟偰偔偩偝偄
+^*54,KEYSIM ^*81,MENU $MENU312_SDF
+^*81,%%2 RDfdOnly
+^ENT,UPDATE_VM,%%2 W,SECSEVT 72
+
+
+
+^B16,=^*54
+^B15,=^ENT
+
+
+@END

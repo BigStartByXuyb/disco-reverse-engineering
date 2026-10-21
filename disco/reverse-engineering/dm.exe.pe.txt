@@ -1,0 +1,288 @@
+Microsoft (R) COFF/PE Dumper Version 14.51.36260.0
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+
+Dump of file C:\Disco\6000\cver\360\bin\dm.exe
+
+PE signature found
+
+File Type: EXECUTABLE IMAGE
+
+FILE HEADER VALUES
+             14C machine (x86)
+               7 number of sections
+        651E9982 time date stamp Thu Oct  5 19:09:54 2023
+               0 file pointer to symbol table
+               0 number of symbols
+              E0 size of optional header
+             102 characteristics
+                   Executable
+                   32 bit word machine
+
+OPTIONAL HEADER VALUES
+             10B magic # (PE32)
+           14.00 linker version
+           6BC00 size of code
+           1DA00 size of initialized data
+               0 size of uninitialized data
+           2286F entry point (0042286F)
+            1000 base of code
+           6D000 base of data
+          400000 image base (00400000 to 0048DFFF)
+            1000 section alignment
+             200 file alignment
+            6.00 operating system version
+            0.00 image version
+            6.00 subsystem version
+               0 Win32 version
+           8E000 size of image
+             400 size of headers
+               0 checksum
+               3 subsystem (Windows CUI)
+            8140 DLL characteristics
+                   Dynamic base
+                   NX compatible
+                   Terminal Server Aware
+          100000 size of stack reserve
+            1000 size of stack commit
+          100000 size of heap reserve
+            1000 size of heap commit
+               0 loader flags
+              10 number of directories
+               0 [       0] RVA [size] of Export Directory
+           816DC [      28] RVA [size] of Import Directory
+           88000 [     1E0] RVA [size] of Resource Directory
+               0 [       0] RVA [size] of Exception Directory
+               0 [       0] RVA [size] of Certificates Directory
+           89000 [    49F4] RVA [size] of Base Relocation Directory
+           7B280 [      54] RVA [size] of Debug Directory
+               0 [       0] RVA [size] of Architecture Directory
+               0 [       0] RVA [size] of Global Pointer Directory
+           7B334 [      18] RVA [size] of Thread Storage Directory
+           7B2D8 [      40] RVA [size] of Load Configuration Directory
+               0 [       0] RVA [size] of Bound Import Directory
+           6D000 [     17C] RVA [size] of Import Address Table Directory
+               0 [       0] RVA [size] of Delay Import Directory
+               0 [       0] RVA [size] of COM Descriptor Directory
+               0 [       0] RVA [size] of Reserved Directory
+
+
+SECTION HEADER #1
+   .text name
+   6BB81 virtual size
+    1000 virtual address (00401000 to 0046CB80)
+   6BC00 size of raw data
+     400 file pointer to raw data (00000400 to 0006BFFF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+60000020 flags
+         Code
+         Execute Read
+
+SECTION HEADER #2
+  .rdata name
+   14F66 virtual size
+   6D000 virtual address (0046D000 to 00481F65)
+   15000 size of raw data
+   6C000 file pointer to raw data (0006C000 to 00080FFF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+40000040 flags
+         Initialized Data
+         Read Only
+
+  Debug Directories
+
+        Time Type        Size      RVA  Pointer
+    -------- ------- -------- -------- --------
+    651E9982 cv            3F 0007D240    7C240    Format: RSDS, {F77E2576-B23C-48C2-99F1-403BBB3CBA30}, 1, C:\DISCO\6000\V301trunk\360\bin\dm.pdb
+    651E9982 feat          14 0007D280    7C280    Counts: Pre-VC++ 11.00=0, C/C++=265, /GS=265, /sdl=0, guardN=264
+    651E9982 coffgrp      3AC 0007D294    7C294
+
+  Section contains the following imports:
+
+    KERNEL32.dll
+                46D000 Import Address Table
+                481704 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                  3F9 OutputDebugStringA
+                  29D GetProcAddress
+                  3A5 LoadLibraryA
+                  19A FormatMessageW
+                  5CD WideCharToMultiByte
+                  121 EncodePointer
+                   FE DecodePointer
+                  125 EnterCriticalSection
+                  3A2 LeaveCriticalSection
+                  105 DeleteCriticalSection
+                  3D1 MultiByteToWideChar
+                  50B SetLastError
+                  348 InitializeCriticalSectionAndSpinCount
+                   B6 CreateEventW
+                  552 Sleep
+                  573 TlsAlloc
+                  575 TlsGetValue
+                  576 TlsSetValue
+                  574 TlsFree
+                  2D6 GetSystemTimeAsFileTime
+                  2F2 GetTickCount
+                  267 GetModuleHandleW
+                   93 CompareStringW
+                  396 LCMapStringW
+                  254 GetLocaleInfoW
+                  2C5 GetStringTypeW
+                  1B3 GetCPInfo
+                   7F CloseHandle
+                  4F0 SetEvent
+                  4A2 ResetEvent
+                  5AC WaitForSingleObjectEx
+                  36D IsProcessorFeaturePresent
+                  367 IsDebuggerPresent
+                  582 UnhandledExceptionFilter
+                  543 SetUnhandledExceptionFilter
+                  2BE GetStartupInfoW
+                  209 GetCurrentProcess
+                  561 TerminateProcess
+                  42D QueryPerformanceCounter
+                  20A GetCurrentProcessId
+                  20E GetCurrentThreadId
+                  34B InitializeSListHead
+                  440 RaiseException
+                  4AD RtlUnwind
+                  250 GetLastError
+                  19E FreeLibrary
+                  3A7 LoadLibraryExW
+                  357 InterlockedPushEntrySList
+                  354 InterlockedFlushSList
+                  32F HeapAlloc
+                  333 HeapFree
+                  336 HeapReAlloc
+                  151 ExitProcess
+                  266 GetModuleHandleExW
+                  262 GetModuleFileNameA
+                  263 GetModuleFileNameW
+                  2C0 GetStdHandle
+                  5E1 WriteFile
+                  1C8 GetCommandLineA
+                  1C9 GetCommandLineW
+                  1A4 GetACP
+                  20D GetCurrentThread
+                  23E GetFileType
+                  213 GetDateFormatW
+                  2F7 GetTimeFormatW
+                  374 IsValidLocale
+                  2FC GetUserDefaultLCID
+                  147 EnumSystemLocalesW
+                  192 FlushFileBuffers
+                  1DC GetConsoleCP
+                  1EE GetConsoleMode
+                  450 ReadFile
+                  4FD SetFilePointerEx
+                  2A2 GetProcessHeap
+                  4C3 SetConsoleCtrlHandler
+                  2F9 GetTimeZoneInformation
+                  168 FindClose
+                  16D FindFirstFileExA
+                  16E FindFirstFileExW
+                  17D FindNextFileA
+                  17F FindNextFileW
+                  372 IsValidCodePage
+                  286 GetOEMCP
+                  227 GetEnvironmentStringsW
+                  19D FreeEnvironmentStringsW
+                  4ED SetEnvironmentVariableA
+                  4EE SetEnvironmentVariableW
+                  3FA OutputDebugStringW
+                   E8 CreateThread
+                  522 SetStdHandle
+                  5E0 WriteConsoleW
+                  44E ReadConsoleW
+                  338 HeapSize
+                   C2 CreateFileW
+
+SECTION HEADER #3
+   .data name
+    30C0 virtual size
+   82000 virtual address (00482000 to 004850BF)
+    1A00 size of raw data
+   81000 file pointer to raw data (00081000 to 000829FF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+C0000040 flags
+         Initialized Data
+         Read Write
+
+SECTION HEADER #4
+  .gfids name
+     97C virtual size
+   86000 virtual address (00486000 to 0048697B)
+     A00 size of raw data
+   82A00 file pointer to raw data (00082A00 to 000833FF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+40000040 flags
+         Initialized Data
+         Read Only
+
+SECTION HEADER #5
+    .tls name
+       9 virtual size
+   87000 virtual address (00487000 to 00487008)
+     200 size of raw data
+   83400 file pointer to raw data (00083400 to 000835FF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+C0000040 flags
+         Initialized Data
+         Read Write
+
+SECTION HEADER #6
+   .rsrc name
+     1E0 virtual size
+   88000 virtual address (00488000 to 004881DF)
+     200 size of raw data
+   83600 file pointer to raw data (00083600 to 000837FF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+40000040 flags
+         Initialized Data
+         Read Only
+
+SECTION HEADER #7
+  .reloc name
+    49F4 virtual size
+   89000 virtual address (00489000 to 0048D9F3)
+    4A00 size of raw data
+   83800 file pointer to raw data (00083800 to 000881FF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+42000040 flags
+         Initialized Data
+         Discardable
+         Read Only
+
+  Summary
+
+        4000 .data
+        1000 .gfids
+       15000 .rdata
+        5000 .reloc
+        1000 .rsrc
+       6C000 .text
+        1000 .tls

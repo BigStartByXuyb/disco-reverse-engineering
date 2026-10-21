@@ -1,0 +1,74 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=MENUKEY
+!
+!ボタンのみ記述する事
+!
+!	＜制限＞
+!	ボタン  ：１０
+!	フレーム：１
+!
+@FIELD
+^L1,,   5,  1, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L2,,   5,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L3,,1105,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L4,,1265,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L5,,   5,170, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+
+!Direct-5,F1
+^B01,^F01,  58,  15, 134,  70,"",,21360,1001
+!Direct-1,F2
+^B02,^F01, 228,  15, 134,  70,"",,21350,1002
+!Direct+1,F3
+^B03,^F01, 398,  15, 134,  70,"",,21330,1003
+!Direct+5,F4
+^B04,^F01, 568,  15, 134,  70,"",,21340,1004
+!Auto Light,F5
+^B05,^F01, 738,  15, 134,  70,"",,21290,1005
+!SP1
+^B101,^F1, 908,  15, 134,  70,"",FONT7
+!Oblique-5,F6
+^B06,^F01,  58,  90, 134,  70,"",,21430,1006
+!Oblique-1,F7
+^B07,^F01, 228,  90, 134,  70,"",,21420,1007
+!Oblique+1,F8
+^B08,^F01, 398,  90, 134,  70,"",,21400,1008
+!Oblique+5,F9
+^B09,^F01, 568,  90, 134,  70,"",,21410,1009
+!Default,F10
+^B10,^F01, 738,  90, 134,  70,"",,21320,1010
+!SP2
+^B102,^F1, 908,  90, 134,  70,"",FONT7
+
+! ここに追加ボタン
+!
+!  該当ボタンの処理を記述
+!
+@FKEY
+! ＾B101,^B102ボタンは　^B101,=^*0A,^B102,=^*0B で定義
+
+^*01,NCMP #AUTO_L_FLAG 0,%%0 WMAuto "LIGHT MANUAL -5D"
+^*02,NCMP #AUTO_L_FLAG 0,%%0 WMAuto "LIGHT MANUAL -1D"
+^*03,NCMP #AUTO_L_FLAG 0,%%0 WMAuto "LIGHT MANUAL +1D"
+^*04,NCMP #AUTO_L_FLAG 0,%%0 WMAuto "LIGHT MANUAL +5D"
+^*05,NCMP #AUTO_L_FLAG 0 && %%0 MAuto "LIGHT AUTO" || NSET AUTO_L_FLAG 2
+^*06,NCMP #AUTO_L_FLAG 0,%%0 WMAuto "LIGHT MANUAL -5O"
+^*07,NCMP #AUTO_L_FLAG 0,%%0 WMAuto "LIGHT MANUAL -1O"
+^*08,NCMP #AUTO_L_FLAG 0,%%0 WMAuto "LIGHT MANUAL +1O"
+^*09,NCMP #AUTO_L_FLAG 0,%%0 WMAuto "LIGHT MANUAL +5O"
+^*10,NCMP #AUTO_L_FLAG 0,%%0 WMAuto "LIGHT MANUAL I"
+
+^B01,=^*01
+^B02,=^*02
+^B03,=^*03
+^B04,=^*04
+^B05,=^*05
+^B06,=^*06
+^B07,=^*07
+^B08,=^*08
+^B09,=^*09
+^B10,=^*10
+
+
+@END
+

@@ -1,0 +1,440 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=MENU25.SDM
+INCLUDE=$INC_INDEX_THETA_ENA:1
+INCLUDE=$INC_INDEX_JOG_ENA:1
+INCLUDE=$INC_INDEX_CST_DIS:1
+INCLUDE=$INC_SDS_ENA:1
+!_OP_IR >>>
+?if SCMP $OP_IR YES
+INCLUDE=SP_Panel.sdf
+?endif
+!_OP_IR <<<
+
+%%6 SetMinPanel
+%%5 CmdToIPU "wndset show",%%5 CmdToIPU "wndsize -1",%%5 CmdToIPU "DISPLAY 0 0 1",%%5 drawHairLine "2 C"
+!_OP_IR >>>
+?if SCMP $OP_IR YES
+%%0 WMAuto "DISP IR ALI_T 1"
+?endif
+!_OP_IR <<<
+! _HEIGHT_ORDER >>>
+?if SCMP $OP_HEIGHT_ORDER YES
+?if NCMP #AUTO1_RUN 0
+NSET LSD_MANUMEAS 0
+
+%%0 RunCmd "DISP MAG HI"
+SSET BACKSDF $PRESENT_SDF
+SSET UNIT $UNIT_DEV
+NSET SEMI_DIRF 0
+SSET SEMI_DIR_CH -------
+SSET LOG_SEMI_DIR_CH "CutDir:-------"
+%%2 R
+!			;NSET SEMI_SPNDL_REV  #SPNDL_REV	;ÉXÉsÉìÉhÉãâÒì]êîÇÕîpé~Ç…Ç»ÇËÇ‹ÇµÇΩÅB
+!			;NSET SEMI_SPNDL_REV2 #SPNDL_REV2	;ÉXÉsÉìÉhÉãâÒì]êîÇÕîpé~Ç…Ç»ÇËÇ‹ÇµÇΩÅB
+%%0 WMAuto "COMMON INTRPT_CUT CLR_COM"
+%%0 OppBlade "StartChkFlagClr"
+SSET GURI_LINE_SDF $PRESENT_SDF
+!XISÇ…åªç›ÇÃÉEÉFÅ[ÉnÇÉZÉbÉgÇ∑ÇÈ
+%%0 RunProc "COMMON XIS_NOW_WAFER NEWSET"
+?endif
+?else
+! _HEIGHT_ORDER <<<
+%%0 RunCmd "DISP MAG HI"
+SSET BACKSDF $PRESENT_SDF
+SSET UNIT $UNIT_DEV
+NSET SEMI_DIRF 0
+SSET SEMI_DIR_CH -------
+SSET LOG_SEMI_DIR_CH "CutDir:-------"
+%%2 R
+!	;NSET SEMI_SPNDL_REV  #SPNDL_REV	;ÉXÉsÉìÉhÉãâÒì]êîÇÕîpé~Ç…Ç»ÇËÇ‹ÇµÇΩÅB
+!	;NSET SEMI_SPNDL_REV2 #SPNDL_REV2	;ÉXÉsÉìÉhÉãâÒì]êîÇÕîpé~Ç…Ç»ÇËÇ‹ÇµÇΩÅB
+%%0 WMAuto "COMMON INTRPT_CUT CLR_COM"
+%%0 OppBlade "StartChkFlagClr"
+SSET GURI_LINE_SDF $PRESENT_SDF
+!XISÇ…åªç›ÇÃÉEÉFÅ[ÉnÇÉZÉbÉgÇ∑ÇÈ
+%%0 RunProc "COMMON XIS_NOW_WAFER NEWSET"
+! _HEIGHT_ORDER >>>
+?endif
+! _HEIGHT_ORDER <<<
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE	*01,*02,*04,*05,*06,*07,*08,*09,*10
+?if SCMP $OP_ALICSP YES
+ENABLE *03
+?else
+DISABLE *03
+?endif
+ENABLE	*12,*13,*16,*17,*18,*20
+DISABLE	*11,*14,*15,*19
+
+!>>>_TERM_BTN_VALID
+ENABLE  *60
+!>>>_TERM_BTN_VALID
+ENABLE	*54,*55,*56
+ENABLE	*81,*82
+DISABLE ENT
+?if SCMP $OP_ALICSP YES
+! _ALI_CSP í«â¡
+ENABLE  *83,*84,*85
+?endif
+
+ENABLE *102,*107
+! _HEIGHT_ORDER >>>
+!ENABLE *52
+! _HEIGHT_ORDER <<<
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"ÉZÉ~ÉIÅ[Ég ÉJÉbÉg     (2.5)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,660, 60, 150,  20,"É`ÉÉÉìÉlÉã",
+?if %%0 DBGCheck "DEV"
+
+! _HEIGHT_ORDER >>>
+!^L02,^L01,  +0, +60, 135,  20,"êÿÇËçûÇ›ó ",
+!?else
+!^L02,^L01,  +0, +60, 135,  20,"ÉuÉåÅ[ÉhÉnÉCÉg",
+?if SCMP $LSD_MODE POINT {AND} SCMP $LSD_TAR_MEA_OFFS_F YES
+^L102,^L01,660,110, 100,  20,"ï\ñ ñåíÍ",
+?endif
+^L02,^L01,660,125, 135,  20,"êÿÇËçûÇ›ó ",
+?else
+^L02,^L01,660,125, 135,  20,"ÉuÉåÅ[ÉhÉnÉCÉg",	
+! _HEIGHT_ORDER <<<
+?endif
+^L03,^L02,660,205, 135,  20,"ëóÇËë¨ìx",
+^L04,^L03,660,255, 135,  20,"ÉJÉbÉgï˚å¸",
+?if %%0 DBGCheck "DEV"
+^L05,^L02,820,125, 135,  20,"êÿÇËçûÇ›ï‚ê≥",
+?else
+^L05,^L02,820,125, 135,  20,"ÉnÉCÉgï‚ê≥",
+?endif
+^L06,^L03,820,205, 135,  20,"ïœçXëóÇËë¨ìx",
+^L07,^L04,820,255, 135,  20,"ÉAÉâÉCÉì",
+^L08,^L04,660,355, 200,  20,"ÉJÉbÉgñ{êî (0=All)",
+^L09,^L08,810,380,  65,  20,"ñ{",	
+?if SCMP $OP_ALICSP YES
+! _ALI_CSP í«â¡
+^L10,^L01,660, 90, 150,  20,"èàóùÉèÅ[ÉNNo."
+^L11,^L04,660,305, 240,  20,"ë™í∑ÉAÉâÉCÉÅÉìÉgäJénÉâÉCÉì",
+?endif
+
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"∞Î◊‘∂Ø«–∏Ó (2.5)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,660, 60, 150,  20,"«–∏Ó∑ΩœÚ",
+?if %%0 DBGCheck "DEV"
+! _HEIGHT_ORDER >>>
+?if SCMP $LSD_MODE POINT {AND} SCMP $LSD_TAR_MEA_OFFS_F YES
+^L102,^L01,660,110, 100,  20,"Film bottom",
+?endif
+^L02,^L01,660,125, 135,  20,"Cutting depth",
+?else
+^L02,^L01,660,125, 135,  20,"µ∂∆¨∏ﬂ∂»",
+?endif
+! _HEIGHT_ORDER <<<
+^L03,^L02,660,205, 135,  20,"Ω¯µ∂ÀŸ∂»",
+^L04,^L03,660,255, 135,  20,"«–∏Ó∑ΩœÚ",
+?if %%0 DBGCheck "DEV"
+^L05,^L02,820,125, 135,  20,"Cutting depth",
+?else
+^L05,^L02,820,125, 135,  20,"µ∂∆¨∏ﬂ∂»–£’˝",
+?endif
+^L06,^L03,820,205, 135,  20,"Ω¯µ∂ÀŸ∂»∏¸–¬",
+^L07,^L04,820,255, 135,  20,"∆´“∆¡ø",
+^L08,^L04,660,355, 200,  20,"«–∏ÓÃı ˝ (0=All)",
+^L09,^L08,810,380,  65,  20,"Ãı",	
+?if SCMP $OP_ALICSP YES
+! _ALI_CSP í«â¡
+^L10,^L01,660, 90, 150,  20,"º”π§ŒÔNo."
+^L11,^L04,660,305, 240,  20,"≤‚≥§∂‘◊ºø™ ºline",
+?endif
+
+!^L25,^F01,710,400,150, 20,"÷˜÷·◊™ÀŸ",
+
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"•b¶€∞ §¡≥Œ     (2.5)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,660, 60, 150,  20,"§¡≥Œ§Ë¶V",
+?if %%0 DBGCheck "DEV"
+! _HEIGHT_ORDER >>>
+?if SCMP $LSD_MODE POINT {AND} SCMP $LSD_TAR_MEA_OFFS_F YES
+^L102,^L01,660,110, 100,  20,"Film bottom",
+?endif
+^L02,^L01,660,125, 135,  20,"Cutting depth",
+?else
+^L02,^L01,660,125, 135,  20,"§M§˘∞™´◊",
+?endif
+! _HEIGHT_ORDER <<<
+^L03,^L02,660,205, 135,  20,"∂i§M≥t´◊",
+^L04,^L03,660,255, 135,  20,"§¡≥Œ§Ë¶V",
+?if %%0 DBGCheck "DEV"
+^L05,^L02,820,125, 135,  20,"Cutting depth",
+?else
+^L05,^L02,820,125, 135,  20,"§M§˘∞™´◊Æ’•ø",
+?endif
+^L06,^L03,820,205, 135,  20,"∂i§M≥t´◊ßÛ∑s",
+^L07,^L04,820,255, 135,  20,"∞æ≤æ∂q",
+^L08,^L04,660,355, 200,  20,"§¡≥Œ±¯º∆ (0=All)",
+^L09,^L08,810,380,  65,  20,"±¯",	
+?if SCMP $OP_ALICSP YES
+! _ALI_CSP í«â¡
+^L10,^L01,660, 90, 150,  20,"•[§u™´No."
+^L11,^L04,660,305, 240,  20,"¥˙™¯πÔ∑«∂}©lline",
+?endif
+
+
+!^L25,^F01,710,400,150, 20,"•D∂b¬‡≥t",
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"ººπÃø¿≈‰ ƒø∆√     (2.5)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,660, 60, 150,  20,"√§≥Œ",
+?if %%0 DBGCheck "DEV"
+! _HEIGHT_ORDER >>>
+?if SCMP $LSD_MODE POINT {AND} SCMP $LSD_TAR_MEA_OFFS_F YES
+^L102,^L01,660,110, 100,  20,"Film bottom",
+?endif
+^L02,^L01,660,125, 135,  20,"Cutting depth",
+?else
+^L02,^L01,660,125, 135,  20,"∫Ì∑π¿ÃµÂ «œ¿Ã∆Æ",
+?endif
+! _HEIGHT_ORDER <<<
+^L03,^L02,660,205, 135,  20,"ƒø∆√ º”µµ",
+^L04,^L03,660,255, 135,  20,"ƒø∆√ πÊ«‚",
+?if %%0 DBGCheck "DEV"
+^L05,^L02,820,125, 135,  20,"Cutting depth",
+?else
+^L05,^L02,820,125, 135,  20,"«œ¿Ã∆Æ ∫∏¡§",
+?endif
+^L06,^L03,820,205, 135,  20,"∫Ø∞Ê ƒø∆√ º”µµ",
+^L07,^L04,820,255, 135,  20,"æÛ∂Û¿Œ",
+^L08,^L04,660,355, 200,  20,"ƒø∆√ ∂Û¿Œºˆ (0=All)",
+^L09,^L08,810,380,  65,  20,"∂Û¿Œ",	
+?if SCMP $OP_ALICSP YES
+! _ALI_CSP ??
+^L10,^L01,660, 90, 150,  20,"√≥∏Æ øˆ≈©No."
+^L11,^L04,660,305, 240,  20,"√¯¿ÂæÛ∂Û¿Œ∏’∆ÆΩ√¿€∂Û¿Œ",
+?endif
+
+!^L25,^F01,710,400,150, 20,"Ω∫«…µÈ »∏º±ºˆ",
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Semi Automatic Cutting     (2.5)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,660, 60, 150,  20,"Channel",
+?if %%0 DBGCheck "DEV"
+! _HEIGHT_ORDER >>>
+?if SCMP $LSD_MODE POINT {AND} SCMP $LSD_TAR_MEA_OFFS_F YES
+^L102,^L01,660,110, 100,  20,"Film bottom",
+?endif
+^L02,^L01,660,125, 135,  20,"Cutting depth",
+?else
+^L02,^L01,660,125, 135,  20,"Height",
+?endif
+! _HEIGHT_ORDER <<<
+^L03,^L02,660,205, 135,  20,"Feed speed",
+^L04,^L03,660,255, 135,  20,"Cut direction",
+?if %%0 DBGCheck "DEV"
+^L05,^L02,820,125, 135,  20,"Cutting depth",
+?else
+^L05,^L02,820,125, 135,  20,"Height adjust",
+?endif
+^L06,^L03,820,205, 135,  20,"Feed speed change",
+^L07,^L04,820,255, 135,  20,"Align",
+^L08,^L04,660,355, 200,  20,"Cut lines (0=All)",
+^L09,^L08,810,380,  65,  20,"lines",	
+?if SCMP $OP_ALICSP YES
+! _ALI_CSP í«â¡
+^L10,^L01,660, 90, 150,  20,"Workpiece No."
+^L11,^L04,660,305, 240,  20,"Meas. align start line",
+?endif
+
+!^L25,^F01,710,400,150, 20,"Spindl rev.",
+
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!IPUògè„ï”,ç∂ï”,â∫ï”,âEï”
+^L70,, 91, 50,  562,    9,"",,0,,,"NBK"
+^L71,^L70, 91, 50,   25,  498,"",,0,,,"NBK"
+^L72,^L70, 91,539,  562,    9,"",,0,,,"NBK"
+^L73,^L70,628, 50,   25,  498,"",,0,,,"NBK"
+
+!Start
+^B11,^F02,1118, 50, 134,  70,"",FONT7,1211
+!^B12,^F02,872,100,134, 70,"Stop",FONT7
+!^B13,^F02,872,180,134, 70,"",FONT7
+?if SCMP $OP_ALICSP YES
+! _ALI_CSP í«â¡
+! Index by Cut Line
+^B14,^F02,1118,284, 134,  70,"",FONT1,25210
+^B15,^F02,1118,518, 134,  70,"",FONT1,25211
+?else
+!^B14,^F02,872,260,134, 70,"",FONT7
+!^B15,^F02,872,340,134, 70,"Enter",FONT7
+?endif
+?if SCMP $OP_ALICSP YES
+! _ALI_CSP ïœçX
+!Z1Select
+^B18,^F02,1118,128, 134,  70,"",FONT7,31810
+!Z2Select
+^B19,^F02,1118,206, 134,  70,"",FONT7,31820
+?else
+!Z1Select
+^B18,^F02,1118,206, 134,  70,"",FONT7,31810
+!Z2Select
+^B19,^F02,1118,284, 134,  70,"",FONT7,31820
+?endif
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+! _HEIGHT_ORDER >>>
+!?if SCMP $OP_HEIGHT_ORDER YES
+!	^B21,^L08,695, +80,134, 70,"",FONT7,35020
+!?endif
+! _HEIGHT_ORDER <<<
+
+^T04,^L01,810, 55,  45,  25,ALU_CH_NOW, S ,5,*,2,,RYL
+
+?if SCMP $OP_ALICSP YES
+! _ALI_CSP í«â¡
+^T05,^L10,810, 85,  45,  25,CSP_WORK,S,1,*,0,,RYL,
+?endif
+
+!^L06,^F01,560,160, 90, 20,"Ãﬁ⁄∞ƒﬁ ≤ƒ",
+! _HEIGHT_ORDER >>>
+! êÿÇËçûÇ›ó ÅEªÃﬁ–∏€›ëŒâû
+!^T06,^L02, +35, +20, 100,  25,NOW_HEIGHT, N ,6.3,MM,2,,RYL
+?if SCMP $OP_HEIGHT_ORDER YES
+^T06,^L02,695,145, 100,  25,NOW_HEIGHT, N ,7.4,MM,2,,RYL
+?else
+^T06,^L02,695,145, 100,  25,NOW_HEIGHT, N ,6.3,MM,2,,RYL
+?endif
+! _HEIGHT_ORDER <<<
+
+^L21,^T06,665,150,  30,  20,"Z1",
+! _HEIGHT_ORDER >>>
+!^T07,^T06,  +0, +30, 100,  25,NOW_HEIGHT2, N ,6.3,MM,2,,RYL
+?if SCMP $OP_HEIGHT_ORDER YES
+^T07,^T06,695,175, 100,  25,NOW_HEIGHT2, N ,7.4,MM,2,,RYL
+?else
+^T07,^T06,695,175, 100,  25,NOW_HEIGHT2, N ,6.3,MM,2,,RYL
+?endif
+! _HEIGHT_ORDER <<<
+^L22,^T07,665,180,  30,  20,"Z2",
+
+^T08,^L03,695,225, 100,  25,NOW_SPEED, N ,7.3,MM,2,,RYL
+^T09,^L04,695,275, 100,  25,SEMI_DIR_CH, S ,7,*,2,,RYL,,,
+
+
+-----------------------------------------------------------
+!^L18,^F01,710,160,120, 20," ≤ƒï‚ê≥",
+! _HEIGHT_ORDER >>>
+! êÿÇËçûÇ›ó ÅEªÃﬁ–∏€›ëŒâû
+!^T10,^L05, +35, +20, 100,  25,B_TMP_HEIGHT,B,7.3,MM,0,,RYL,GE=-100000,LE=100000
+?if SCMP $OP_HEIGHT_ORDER YES
+^T10,^L05,855,145, 100,  25,B_TMP_HEIGHT,B,7.4,MM,0,,RYL,GE=-100000,LE=100000
+?else
+^T10,^L05,855,145, 100,  25,B_TMP_HEIGHT,B,7.3,MM,0,,RYL,GE=-100000,LE=100000
+?endif
+! _HEIGHT_ORDER <<<
+^L23,^T10,960,150,  45,  20,MM[0],
+! _HEIGHT_ORDER >>>
+!^T11,^T10,  +0, +30, 100,  25,B_TMP_HEIGHT2,B,7.3,MM,0,,RYL,GE=-100000,LE=100000
+?if SCMP $OP_HEIGHT_ORDER YES
+^T11,^T10,855,175, 100,  25,B_TMP_HEIGHT2,B,7.4,MM,0,,RYL,GE=-100000,LE=100000
+?else
+^T11,^T10,855,175, 100,  25,B_TMP_HEIGHT2,B,7.3,MM,0,,RYL,GE=-100000,LE=100000
+?endif
+! _HEIGHT_ORDER <<<
+^L24,^T11,960,180,  45,  20,MM[0],
+^T12,^L06,855,225, 100,  25,TMP_SPEED[0],N,7.3,MM,0,,RYL,GE=0,LE=#MAX_SPEED[0]
+^L25,^T12,960,230,  65,  20,MMS[0],
+^T13,^L07,855,275, 100,  25,ALIN_INDEX, N ,8.3,MM,0,,RYL,GE=0,,
+^L26,^T13,960,280,  45,  20,MM[0],
+^T14,^L08,695,375, 100,  25,TOTAL_LIN,N,4,*,0,,RYL,GE=0,,
+!;^L26,^F01,710,430, 20, 20,"Z1",
+!;^T14,^F01,730,420, 70, 25,SEMI_SPNDL_REV,N,5,*,0,,RYL,GE=#SPNDL_REV_MIN,LE=#SPNDL_MAX
+!;^L27,^F01,805,430, 40, 20,"/min",
+!;^L28,^F01,710,470, 20, 20,"Z2",
+!;^T15,^F01,730,460, 70, 25,SEMI_SPNDL_REV2,N,5,*,0,,RYL,GE=#SPNDL_REV_MIN,LE=#SPNDL_MAX
+!;^L29,^F01,805,470, 40, 20,"/min",
+?if SCMP $OP_ALICSP YES
+! _ALI_CSP í«â¡
+^T15,^L11,695,325, 100,  25,ALI_LINE,N,3,*,0,,RYL,GE=0,,
+?endif
+------------------------------------------------------------
+
+
+
+@FKEY
+?if SCMP $OP_ALICSP YES
+! _ALI_CSP ïœçX
+^*31,NCMP #AUTO1_RUN 0 && %%0 JogKey "INDEX T+A", %%5 drawHairLine "2 C"
+^*32,NCMP #AUTO1_RUN 0 && %%0 JogKey "INDEX T-A", %%5 drawHairLine "2 C"
+?else
+^*31,%%0 JogKey "INDEX T+A", %%5 drawHairLine "2 C"
+^*32,%%0 JogKey "INDEX T-A", %%5 drawHairLine "2 C"
+?endif
+^*54,%%0 WMAuto "COMMON INTRPT_CUT CLR_COM",%%5 CmdToIPU "wndset hide",%%5 livestop,%%0 ComClr,MENU MENU20.SDF
+
+! FN_CUT_CIRCLE >>>>>
+! ÉTÅ[ÉNÉãÉJÉbÉgÇ™ÉZÉbÉgÇ≥ÇÍÇƒÇ¢ÇÈèÍçáÇÕÉZÉ~ÉIÅ[ÉgÉJÉbÉgÇé¿çsÇ≈Ç´Ç‹ÇπÇÒ
+?if %%0 IsExistCutCircle
+^*56,NSET COMMENT 73
+^*81,NSET COMMENT 73
+^*82,NSET COMMENT 73
+?else
+?if %%0 ChkCndBdCheck "SUBCT"
+^*56,%%0 Err,%%0 LogW "MANU SemiCut Start $LOG_SEMI_DIR_CH",%%0 WMAuto "COMMON INTRPT_CUT CLR_COM",NCMP #SEMI_DIRF 1 && UPDATE_VM ,%%0 CheckTwoWayAndCst,%%0 VacCheck 1,%%0 WMAuto "CTVAC CLMP_VACON",%%0 OnStartChk "SEMI",%%0 WMAuto "COMMON INTRPT_CUT SET_DISABLE",%%0 WMAuto "COMMON SEMI_DATASET",%%0 CheckPbData,%%0 WMAuto "PBCOMMON MANUC",%%0 CAuto_Ct "AUTO1 CUTSEMI",MENU CUTSTAT.SDF || NSET COM_MSGNO 42
+?else
+^*56,%%0 Err,%%0 LogW "MANU SemiCut Start $LOG_SEMI_DIR_CH",%%0 WMAuto "COMMON INTRPT_CUT CLR_COM",NCMP #SEMI_DIRF 1 && UPDATE_VM ,%%0 CheckTwoWayAndCst,%%0 VacCheck 1,%%0 WMAuto "CTVAC CLMP_VACON",%%0 OnStartChk "SEMI",%%0 WMAuto "COMMON INTRPT_CUT SET_DISABLE",%%0 WMAuto "COMMON SEMI_DATASET",%%0 CAuto_Ct "AUTO1 CUTSEMI",MENU CUTSTAT.SDF || NSET COM_MSGNO 42
+?endif
+
+?if %%0 ChkCndBdCheck "SUBCT"
+^*81,UPDATE_VM ,%%0 LogW "MANU SemiCut Restart:Y1", %%0 CheckTwoWayAndCst, %%0 VacCheck 1,%%0 OnStartChk "SEMI",%%0 WMAuto "COMMON INTRPT_CUT SET_SEMI_Y1",%%0 CheckPbData,%%0 WMAuto "PBCOMMON MANUC",%%0 CAuto_Ct "AUTO1 CUTSEMI",MENU CUTSTAT.SDF
+?else
+^*81,UPDATE_VM ,%%0 LogW "MANU SemiCut Restart:Y1", %%0 CheckTwoWayAndCst, %%0 VacCheck 1,%%0 OnStartChk "SEMI",%%0 WMAuto "COMMON INTRPT_CUT SET_SEMI_Y1",%%0 CAuto_Ct "AUTO1 CUTSEMI",MENU CUTSTAT.SDF
+?endif
+
+?if %%0 ChkCndBdCheck "SUBCT"
+^*82,UPDATE_VM ,%%0 LogW "MANU SemiCut Restart:Y2", %%0 CheckTwoWayAndCst, %%0 VacCheck 1,%%0 OnStartChk "SEMI",%%0 WMAuto "COMMON INTRPT_CUT SET_SEMI_Y2",%%0 CheckPbData,%%0 WMAuto "PBCOMMON MANUC",%%0 CAuto_Ct "AUTO1 CUTSEMI",MENU CUTSTAT.SDF
+?else
+^*82,UPDATE_VM ,%%0 LogW "MANU SemiCut Restart:Y2", %%0 CheckTwoWayAndCst, %%0 VacCheck 1,%%0 OnStartChk "SEMI",%%0 WMAuto "COMMON INTRPT_CUT SET_SEMI_Y2",%%0 CAuto_Ct "AUTO1 CUTSEMI",MENU CUTSTAT.SDF
+?endif
+?endif
+! FN_CUT_CIRCLE <<<<<
+?if SCMP $OP_ALICSP YES
+! _ALI_CSP í«â¡
+^*84,%%0 JogKey "INDEX Y-L"
+^*85,%%0 JogKey "INDEX Y+L"
+?endif
+
+! _HEIGHT_ORDER >>>
+!?if SCMP $OP_HEIGHT_ORDER YES
+!	^*52,NCMP #SEMI_DIRF 1 && UPDATE_VM ,%%0 CAuto "AUTO1 MESSEMI" || NSET COM_MSGNO 42
+!?endif
+! _HEIGHT_ORDER <<<
+
+^B11,=^*56
+^B16,=^*54
+^B18,=^*81
+^B19,=^*82
+?if SCMP $OP_ALICSP YES
+! _ALI_CSP í«â¡
+^B14D,=^*84
+^B15D,=^*85
+?endif
+
+! _HEIGHT_ORDER >>>
+!?if SCMP $OP_HEIGHT_ORDER YES
+!	^B21,=^*52
+!?endif
+! _HEIGHT_ORDER <<<
+
+@LOOP
+NNCP #INTRPT_COM 0 && NSET COMMENT #INTRPT_COM
+
+@END

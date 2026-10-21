@@ -1,0 +1,77 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>K1853: 刀痕超出切割道［参考刀痕检测参数］<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>检出内容</h4></th>
+				<td width="500">识别为刀痕溢到根据刀痕检测Easy设定画面［3.1.8］的『切割道宽度』和『切割道允许范围』计算出的切割道范围的外侧<br/>发生的原因是基准线偏移、崩边过大、刀痕宽度异常等</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>检测时机</h4></th>
+				<td width="500">执行刀痕检测时</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>检出后机器的动作</h4></th>
+				<td width="500">刀痕检测停止。<br/>X轴在显微镜下待机（暂停状态）</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>异常内容及<br/>确认部位</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">异常情况</th>
+							<th width="150">原因</th>
+							<th width="150">处理</th>
+						</tr>
+						<tr>
+							<td rowspan="3">对画面进行确认后发现崩边宽度较大</td>
+							<td>刀片崩碎</td>
+							<td>更换刀片</td>
+						</tr>
+						<tr>
+							<td>硬刀座或法兰盘的端面状态较差</td>
+							<td>进行整面研磨作业</td>
+						</tr>
+						<tr>
+							<td>刀片尖端及侧面状态较差</td>
+							<td>重新进行预切割</td>
+						</tr>
+						<tr>
+							<td>对画面进行确认后发现，刀痕线旁存在测试图案</td>
+							<td>将测试图案识别为崩边</td>
+							<td>变更检测位置，避开测试图案</td>
+						</tr>
+						<tr>
+							<td>对画面进行确认后发现，刀痕线较宽</td>
+							<td>光量小，刀痕看上去比较宽</td>
+							<td>在暂停校正画面中按『F4』按钮，调出刀痕检测Easy设定1画面。通过『F7』按钮调出光量调整画面，对光量进行调整</td>
+						</tr>
+						<tr>
+							<td>对画面进行确认后发现，误识别刀痕线</td>
+							<td>刀痕线的槽底比较亮，因此将槽底识别为刀痕边缘</td>
+							<td>在暂停校正画面中按『F4』按钮，调出刀痕检测Easy设定1画面。通过『F7』按钮调出光量调整画面，对光量进行调整</td>
+						</tr>
+						<tr>
+							<td rowspan="2">故障频繁发生</td>
+							<td>刀痕检测Easy设定画面[3.1.8]中『切割道允许范围』值过大</td>
+							<td>修改刀痕检测Easy设定画面[3.1.8]中『切割道允许范围』值</td>
+						</tr>
+						<tr>
+							<td>刀痕检测Easy设定画面[3.1.8]中『切割道宽度』值过小</td>
+							<td>修改刀痕检测Easy设定画面[3.1.8]中『切割道宽度』值</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>错误发生后的<br/>恢复步骤</h4></th>
+				<td width="500">（1）取消警报后显示故障排除（刀痕检测）画面<br/>（2）依照故障排除画面的指示进行作业</td>
+			</tr>
+		</table>
+	</body>
+</html>

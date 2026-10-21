@@ -1,0 +1,73 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=MENUKEY
+!
+!ボタンのみ記述する事
+!
+!	＜制限＞
+!	ボタン  ：１０
+!	フレーム：１
+!
+@FIELD
+^L1,,   5,  1, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L2,,   5,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L3,,1105,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L4,,1265,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L5,,   5,170, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+
+!F1:
+^B01 ,^F1,  58,  15, 134,  70,"",FONT0,25035,1101
+!F2:
+^B02 ,^F1, 228,  15, 134,  70,"",FONT0,25036,1102
+!F3:
+^B03 ,^F1, 398,  15, 134,  70,"",FONT0,25037,1103
+!F4:
+^B04 ,^F1, 568,  15, 134,  70,"",FONT0,25038,1104
+!F5:
+^B05 ,^F1, 738,  15, 134,  70,"",FONT0,
+!SP1
+^B101,^F1, 908,  15, 134,  70,"",FONT7
+!F6:
+^B06 ,^F1,  58,  90, 134,  70,"",FONT0,25016,1106
+!F7:
+^B07 ,^F1, 228,  90, 134,  70,"",FONT0,
+!F8:
+^B08 ,^F1, 398,  90, 134,  70,"",FONT0,
+!F9:
+^B09 ,^F1, 568,  90, 134,  70,"",FONT0,25107,1009
+!F10: N.S.D Center Adjust (_NSD_POS_ADJ)
+^B10 ,^F1, 738,  90, 134,  70,"",FONT0,32449,1010
+!SP2
+^B102,^F1, 908,  90, 134,  70,"",FONT7
+
+! ここに追加ボタン
+!
+!  該当ボタンの処理を記述
+!
+@FKEY
+! ＾B101,^B102ボタンは　^B101,=^*0A,^B102,=^*0B で定義
+
+^*01,%%0 Err,%%0 Initial,UPDATE_VM,%%0 WMAuto "ALI_NSD MENT POS1"
+^*02,%%0 Err,%%0 Initial,UPDATE_VM,%%0 WMAuto "ALI_NSD MENT POS2"
+^*03,%%0 Err,%%0 Initial,UPDATE_VM,%%0 WMAuto "ALI_NSD MENT POS3"
+^*04,%%0 Err,%%0 Initial,UPDATE_VM,%%0 WMAuto "ALI_NSD MENT POS4"
+^*05,
+^*06,%%0 Err,%%0 Initial,UPDATE_VM,%%0 WMAuto "ALI_NSD MENT POS0"
+^*07,
+^*08,
+^*09,%%0 Err,%%0 Initial,%%0 WMAuto "ALI_NSD MENT AIR"
+! _NSD_POS_ADJ
+^*10,%%0 Err,%%0 Initial,%%0 WMAuto "CTVAC CHK",%%0 VacCheckMode 3,%%0 WMAuto "ALI_NSD MENT SETUP_CHK Z1Z2",%%1 DmRead "$ENV_DATA REV DAT",%%1 DmRead "$ENV_PRE 0 PRE",%%0 WMAuto "LIGHT MANUAL +0D+0O",%%0 StayloadForOldCpu "CENT",%%0 WMAuto "CENT READY",%%0 RunProc "WATER ON CM OFF F CTWCTN OFF",MENU MENU7B10.SDF
+
+^B01,=^*01
+^B02,=^*02
+^B03,=^*03
+^B04,=^*04
+^B05,=^*05
+^B06,=^*06
+^B07,=^*07
+^B08,=^*08
+^B09,=^*09
+^B10,=^*10
+
+@END

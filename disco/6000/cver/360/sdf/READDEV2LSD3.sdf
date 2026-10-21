@@ -1,0 +1,174 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=READDEV2LSD3.SDM
+%%0 ComClr
+%%5 CmdToIPU "DISPLAY -1",%%5 CmdToIPU "wndset hide"
+SSET UNIT:1 $UNIT_DEV:1
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE	*01,*02,*06,*07
+DISABLE	*03,*04,*05,*08,*09,*10
+
+ENABLE	*13,*16
+ENABLE *DEV_OPEN
+DISABLE	*11,*12,*14,*15,*17,*18,*19,*20
+
+DISABLE *21,*22,*23,*24,*25,*26,*27,*28,*29,*30
+DISABLE *31,*32,*33,*34,*35,*36,*37,*38,*39,*40
+DISABLE	*41,*42,*43,*44
+
+ENABLE  *54
+DISABLE *55,*56
+DISABLE	ENT
+
+
+@FIELD.JAPANESE
+!__HEIGHT_ATSUMI ->
+?if SCMP $OP_LSD_THICK YES
+?if SCMP $LSD_KIND THICK
+^L00,,  5,  0, 1100,  40,"ＬＳＤ ワーク厚み測定　データ ３",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?else
+^L00,,  5,  0, 1100,  40,"ＬＳＤ ワーク上面測定　データ ３",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+?else
+^L00,,  5,  0, 1100,  40,"ＬＳＤ ワーク上面測定　データ ３",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+!__HEIGHT_ATSUMI <-
+
+^F02,^F01,110, 70, 950, 320,"LSDエラー設定",FONT3
+^F03,^F02,130, 95, 440, 150,"エッジ探索/データ欠損",
+!ｴｯｼﾞ検出方向 INSIDE/OUTSIDE
+^L01,^F03,145,130, 180,  20,"エッジ検出方向",
+
+!光量閾値
+^L02,^F03,145,170, 145,  20,"光量閾値",
+
+!ﾜｰｸ上面位置閾値
+^L03,^F03,145,210, 225,  20,"ワーク上面位置閾値",
+
+
+!中央部異常変化
+^F04,^F02,605, 95, 440, 100, "中央部異常変化",
+^L04,^F04,620,130, 225,  20, "チェック区間",
+^L05,^F04,620,170, 225,  20, "異常変化量",
+
+
+!ﾉｲｽﾞ除去(convex;) 大きさ
+^F05,^F02,605,210, 440, 165,"ノイズ",
+^L06,^F05,620,245, 225,  20, "グラフ上下 変化量",
+^L07,^F05,620,285, 225,  20, "補正許容回数",
+^L08,^F05,650,325, 355,  20, "",
+^L18,^F05,680,345, 355,  20, "※変化量を超えるとノイズを補正します。",
+
+!測定点数誤差許容値
+^F06,^F02,130,260, 440,  90,"データ点数",
+^L09,^F06,145,295, 225,  20,"測定点数誤差許容値",
+^L19,^F06,195,315, 225,  20,"",
+
+
+@FIELD
+!__HEIGHT_ATSUMI ->
+?if SCMP $OP_LSD_THICK YES
+?if SCMP $LSD_KIND THICK
+^L00,,  5,  0, 1100,  40,"LSD Workpiece Thickness Measurement Data 3",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?else
+^L00,,  5,  0, 1100,  40,"LSD Workpiece Surface Measurement Data 3",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+?else
+^L00,,  5,  0, 1100,  40,"LSD Workpiece Surface Measurement Data 3",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+!__HEIGHT_ATSUMI <-
+
+! LSDエラー設定
+^F02,^F01,110, 70, 950, 320,"LSD Error Setting",FONT3
+! ｴｯｼﾞ探索/ﾃﾞｰﾀ欠損
+^F03,^F02,130, 95, 440, 150,"Edge detection/Data missing",
+! ｴｯｼﾞ検出方向 INSIDE/OUTSIDE
+^L01,^F03,145,130, 180,  20,"Edge detection dir",
+
+! 光量閾値
+^L02,^F03,145,170, 145,  20,"Light level threshold",
+
+! ﾜｰｸ上面位置閾値
+^L03,^F03,145,210, 225,  20,"Limit from work surface",
+
+
+! 中央部異常変化
+^F04,^F02,605, 95, 440, 100,"Center points",
+! ﾁｪｯｸ区間
+^L04,^F04,620,130, 225,  20,"Check section",
+! 異常変化量
+^L05,^F04,620,170, 225,  20,"Abnormal change",
+
+
+! ﾉｲｽﾞ除去(convex;) 大きさ
+! ﾉｲｽﾞ
+^F05,^F02,605,210, 440, 165,"Noise",
+! ｸﾞﾗﾌ上下 変化量
+^L06,^F05,620,245, 225,  20,"Change",
+! 補正許容回数
+^L07,^F05,620,285, 225,  20,"Correction allowable number",
+! ※変化量を超えるとﾉｲｽﾞを補正します。
+^L08,^F05,650,325, 355,  20,"(*) Noise rejection interpolate value",
+^L18,^F05,680,345, 355,  20," if it is over the setting",
+!測定点数誤差許容値
+! ﾃﾞｰﾀ点数
+^F06,^F02,130,260, 440,  90,"Theoretical points",
+! 測定点数誤差許容値
+^L09,^F06,145,295, 225,  20,"Measurement score",
+^L19,^F06,195,315, 225,  20,"error tolerance",
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,0,$TITLE_C,5,$TITLE_BACK_C
+
+!Enter
+!^B15,^F02,872,340,134, 70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+
+! ｴｯｼﾞ検出方向
+^C01,^F03,400,120, 140, 175,L_SEARCH_DIR:1,S,5,,,,,,,1
+^D01,^C01,"INSIDE","INSIDE"
+^D01,^C01,"OUTSIDE","OUTSIDE"
+
+! 光量閾値
+^T02,^F04,400,160,  90,  25,LIGHT_TH_OPT[0]:1,N,3,*,1,,RYL,GE=0,LE=255,
+
+! ﾜｰｸ上面位置閾値
+^T03,^F05,400,200, 100,  25,MES_RSV:1,N,7.3,MM,1,,RYL,,,
+^L03,^F05,505,210,  40,  20,MM[0],
+
+
+!中央部異常変化
+!ﾜｰｸ中央部の異常警告
+! ﾁｪｯｸ区間
+^T04,^F05,875,120, 100,  25,CENTER_DIS[0]:1,N,7.3,MM,1,,RYL,,,
+^L04,^F05,985,130,  40,  20,MM[0],
+! 異常変化量
+^T05,^F05,875,160, 100,  25,CENTER_TH[0]:1,N,7.4,MM,1,,RYL,,,
+^L05,^F05,985,170,  40,  20,MM[0],
+
+
+! ﾉｲｽﾞ除去
+! ｸﾞﾗﾌ上下 変化量
+^T06,^F06,875,235, 100,  25,RAPID_CHG_DATA[0]:1,N,7.4,MM,1,,RYL,,,
+^L06,^F06,985,245,  40,  20,MM[0],
+! 補正許容回数
+^T07,^F06,875,275, 100,  25,NOIZE_ERROR_NUM[0]:1,N,5,,1,,RYL,,,
+
+
+! 測定点数誤差許容値
+^T09,^F07,400,285,  90,  25,LSD_ERROR_MES:1,N,8,*,1,,RYL,GE=0,,
+^L09,^F07,495,295,  45,  20,"%",FONT1
+
+
+@FKEY
+^*54,MENU READDEV2.SDF
+^B16,=^*54
+^B15,=^ENT
+
+@END

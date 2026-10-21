@@ -1,0 +1,2268 @@
+
+Dump of file 6000\cver\360\bin\GenDI.dll
+
+File Type: DLL
+
+  10001000: mov         ecx,100051A0h
+  10001005: call        10001060
+  1000100A: push        100029B0h
+  1000100F: call        10001A62
+  10001014: pop         ecx
+  10001015: ret
+  10001016: push        0
+  10001018: push        0E00h
+  1000101D: push        1000150Ch
+  10001022: push        1
+  10001024: mov         ecx,100052A0h
+  10001029: call        100027EC
+  1000102E: push        100029BAh
+  10001033: mov         dword ptr ds:[100052A0h],100033BCh
+  1000103D: call        10001A62
+  10001042: pop         ecx
+  10001043: ret
+  10001044: mov         ecx,100056D8h
+  10001049: call        100026B8
+  1000104E: push        100029C4h
+  10001053: call        10001A62
+  10001058: pop         ecx
+  10001059: ret
+  1000105A: int         3
+  1000105B: int         3
+  1000105C: int         3
+  1000105D: int         3
+  1000105E: int         3
+  1000105F: int         3
+  10001060: push        ebp
+  10001061: mov         ebp,esp
+  10001063: push        ecx
+  10001064: push        esi
+  10001065: mov         esi,ecx
+  10001067: push        0
+  10001069: mov         dword ptr [ebp-4],esi
+  1000106C: call        10001380
+  10001071: mov         dword ptr [esi],10003254h
+  10001077: mov         eax,esi
+  10001079: pop         esi
+  1000107A: mov         esp,ebp
+  1000107C: pop         ebp
+  1000107D: ret
+  1000107E: int         3
+  1000107F: int         3
+  10001080: push        ebp
+  10001081: mov         ebp,esp
+  10001083: push        esi
+  10001084: mov         esi,ecx
+  10001086: call        10001446
+  1000108B: mov         eax,dword ptr [ebp+8]
+  1000108E: test        al,1
+  10001090: je          100010B4
+  10001092: test        al,4
+  10001094: jne         100010A6
+  10001096: push        esi
+  10001097: call        100012E4
+  1000109C: add         esp,4
+  1000109F: mov         eax,esi
+  100010A1: pop         esi
+  100010A2: pop         ebp
+  100010A3: ret         4
+  100010A6: push        0CCh
+  100010AB: push        esi
+  100010AC: call        100012A0
+  100010B1: add         esp,8
+  100010B4: mov         eax,esi
+  100010B6: pop         esi
+  100010B7: pop         ebp
+  100010B8: ret         4
+  100010BB: int         3
+  100010BC: int         3
+  100010BD: int         3
+  100010BE: int         3
+  100010BF: int         3
+  100010C0: push        esi
+  100010C1: push        dword ptr ds:[10005198h]
+  100010C7: mov         esi,ecx
+  100010C9: call        dword ptr ds:[10003054h]
+  100010CF: mov         ecx,esi
+  100010D1: pop         esi
+  100010D2: jmp         10001422
+  100010D7: int         3
+  100010D8: int         3
+  100010D9: int         3
+  100010DA: int         3
+  100010DB: int         3
+  100010DC: int         3
+  100010DD: int         3
+  100010DE: int         3
+  100010DF: int         3
+  100010E0: mov         eax,1388h
+  100010E5: ret
+  100010E6: int         3
+  100010E7: int         3
+  100010E8: int         3
+  100010E9: int         3
+  100010EA: int         3
+  100010EB: int         3
+  100010EC: int         3
+  100010ED: int         3
+  100010EE: int         3
+  100010EF: int         3
+  100010F0: push        ebp
+  100010F1: mov         ebp,esp
+  100010F3: sub         esp,10h
+  100010F6: push        esi
+  100010F7: call        10001506
+  100010FC: push        eax
+  100010FD: lea         ecx,[ebp-10h]
+  10001100: call        100012EA
+  10001105: cmp         dword ptr ds:[1000519Ch],6
+  1000110C: lea         eax,[ebp-8]
+  1000110F: push        0
+  10001111: push        eax
+  10001112: push        1
+  10001114: lea         eax,[ebp-1]
+  10001117: push        eax
+  10001118: push        0
+  1000111A: push        0
+  1000111C: je          1000114C
+  1000111E: push        9C40648Ch
+  10001123: push        dword ptr ds:[10005198h]
+  10001129: call        dword ptr ds:[1000304Ch]
+  1000112F: cmp         eax,1
+  10001132: jne         10001162
+  10001134: movzx       esi,byte ptr [ebp-1]
+  10001138: lea         ecx,[ebp-10h]
+  1000113B: shr         esi,3
+  1000113E: and         esi,eax
+  10001140: call        100012F0
+  10001145: mov         eax,esi
+  10001147: pop         esi
+  10001148: mov         esp,ebp
+  1000114A: pop         ebp
+  1000114B: ret
+  1000114C: push        9C406480h
+  10001151: push        dword ptr ds:[10005198h]
+  10001157: call        dword ptr ds:[1000304Ch]
+  1000115D: cmp         eax,1
+  10001160: je          10001174
+  10001162: lea         ecx,[ebp-10h]
+  10001165: or          esi,0FFFFFFFFh
+  10001168: call        100012F0
+  1000116D: mov         eax,esi
+  1000116F: pop         esi
+  10001170: mov         esp,ebp
+  10001172: pop         ebp
+  10001173: ret
+  10001174: movzx       esi,byte ptr [ebp-1]
+  10001178: lea         ecx,[ebp-10h]
+  1000117B: call        100012F0
+  10001180: mov         eax,esi
+  10001182: pop         esi
+  10001183: mov         esp,ebp
+  10001185: pop         ebp
+  10001186: ret
+  10001187: int         3
+  10001188: int         3
+  10001189: int         3
+  1000118A: int         3
+  1000118B: int         3
+  1000118C: int         3
+  1000118D: int         3
+  1000118E: int         3
+  1000118F: int         3
+  10001190: jmp         100011A0
+  10001195: int         3
+  10001196: int         3
+  10001197: int         3
+  10001198: int         3
+  10001199: int         3
+  1000119A: int         3
+  1000119B: int         3
+  1000119C: int         3
+  1000119D: int         3
+  1000119E: int         3
+  1000119F: int         3
+  100011A0: mov         eax,10003384h
+  100011A5: ret
+  100011A6: int         3
+  100011A7: int         3
+  100011A8: int         3
+  100011A9: int         3
+  100011AA: int         3
+  100011AB: int         3
+  100011AC: int         3
+  100011AD: int         3
+  100011AE: int         3
+  100011AF: int         3
+  100011B0: push        esi
+  100011B1: push        0
+  100011B3: push        0
+  100011B5: push        3
+  100011B7: push        0
+  100011B9: push        3
+  100011BB: push        0C0000000h
+  100011C0: push        1000338Ch
+  100011C5: mov         esi,ecx
+  100011C7: call        dword ptr ds:[10003058h]
+  100011CD: mov         dword ptr ds:[10005198h],eax
+  100011D2: cmp         eax,0FFFFFFFFh
+  100011D5: jne         100011FE
+  100011D7: call        dword ptr ds:[10003050h]
+  100011DD: push        eax
+  100011DE: push        10003398h
+  100011E3: push        2
+  100011E5: call        dword ptr ds:[100030C0h]
+  100011EB: add         esp,4
+  100011EE: push        eax
+  100011EF: call        100012C0
+  100011F4: add         esp,0Ch
+  100011F7: mov         eax,1
+  100011FC: pop         esi
+  100011FD: ret
+  100011FE: mov         ecx,esi
+  10001200: pop         esi
+  10001201: jmp         1000141C
+  10001206: int         3
+  10001207: int         3
+  10001208: int         3
+  10001209: int         3
+  1000120A: int         3
+  1000120B: int         3
+  1000120C: int         3
+  1000120D: int         3
+  1000120E: int         3
+  1000120F: int         3
+  10001210: mov         eax,dword ptr [ecx+000000ACh]
+  10001216: and         eax,10h
+  10001219: ret
+  1000121A: int         3
+  1000121B: int         3
+  1000121C: int         3
+  1000121D: int         3
+  1000121E: int         3
+  1000121F: int         3
+  10001220: mov         eax,dword ptr [ecx+000000ACh]
+  10001226: and         eax,20h
+  10001229: ret
+  1000122A: int         3
+  1000122B: int         3
+  1000122C: int         3
+  1000122D: int         3
+  1000122E: int         3
+  1000122F: int         3
+  10001230: ret         4
+  10001233: int         3
+  10001234: int         3
+  10001235: int         3
+  10001236: int         3
+  10001237: int         3
+  10001238: int         3
+  10001239: int         3
+  1000123A: int         3
+  1000123B: int         3
+  1000123C: int         3
+  1000123D: int         3
+  1000123E: int         3
+  1000123F: int         3
+  10001240: push        ebp
+  10001241: mov         ebp,esp
+  10001243: mov         eax,dword ptr [ebp+8]
+  10001246: mov         dword ptr ds:[1000519Ch],eax
+  1000124B: pop         ebp
+  1000124C: ret
+  1000124D: int         3
+  1000124E: int         3
+  1000124F: int         3
+  10001250: mov         eax,dword ptr [ecx+000000ACh]
+  10001256: and         eax,2
+  10001259: ret
+  1000125A: int         3
+  1000125B: int         3
+  1000125C: int         3
+  1000125D: int         3
+  1000125E: int         3
+  1000125F: int         3
+  10001260: mov         eax,dword ptr [ecx+000000ACh]
+  10001266: and         eax,8
+  10001269: ret
+  1000126A: int         3
+  1000126B: int         3
+  1000126C: int         3
+  1000126D: int         3
+  1000126E: int         3
+  1000126F: int         3
+  10001270: mov         eax,dword ptr [ecx+000000ACh]
+  10001276: and         eax,4
+  10001279: ret
+  1000127A: int         3
+  1000127B: int         3
+  1000127C: int         3
+  1000127D: int         3
+  1000127E: int         3
+  1000127F: int         3
+  10001280: mov         eax,dword ptr [ecx+000000ACh]
+  10001286: and         eax,1
+  10001289: ret
+  1000128A: int         3
+  1000128B: int         3
+  1000128C: int         3
+  1000128D: int         3
+  1000128E: int         3
+  1000128F: int         3
+  10001290: xor         eax,eax
+  10001292: ret
+  10001293: int         3
+  10001294: int         3
+  10001295: int         3
+  10001296: int         3
+  10001297: int         3
+  10001298: int         3
+  10001299: int         3
+  1000129A: int         3
+  1000129B: int         3
+  1000129C: int         3
+  1000129D: int         3
+  1000129E: int         3
+  1000129F: int         3
+  100012A0: ret
+  100012A1: int         3
+  100012A2: int         3
+  100012A3: int         3
+  100012A4: int         3
+  100012A5: int         3
+  100012A6: int         3
+  100012A7: int         3
+  100012A8: int         3
+  100012A9: int         3
+  100012AA: int         3
+  100012AB: int         3
+  100012AC: int         3
+  100012AD: int         3
+  100012AE: int         3
+  100012AF: int         3
+  100012B0: mov         eax,10005270h
+  100012B5: ret
+  100012B6: int         3
+  100012B7: int         3
+  100012B8: int         3
+  100012B9: int         3
+  100012BA: int         3
+  100012BB: int         3
+  100012BC: int         3
+  100012BD: int         3
+  100012BE: int         3
+  100012BF: int         3
+  100012C0: push        ebp
+  100012C1: mov         ebp,esp
+  100012C3: lea         eax,[ebp+10h]
+  100012C6: push        eax
+  100012C7: push        0
+  100012C9: push        dword ptr [ebp+0Ch]
+  100012CC: push        dword ptr [ebp+8]
+  100012CF: call        100012B0
+  100012D4: push        dword ptr [eax+4]
+  100012D7: push        dword ptr [eax]
+  100012D9: call        dword ptr ds:[100030C4h]
+  100012DF: add         esp,18h
+  100012E2: pop         ebp
+  100012E3: ret
+  100012E4: jmp         dword ptr ds:[10003200h]
+  100012EA: jmp         dword ptr ds:[10003128h]
+  100012F0: jmp         dword ptr ds:[10003124h]
+  100012F6: jmp         dword ptr ds:[10003120h]
+  100012FC: jmp         dword ptr ds:[1000311Ch]
+  10001302: jmp         dword ptr ds:[10003168h]
+  10001308: jmp         dword ptr ds:[10003114h]
+  1000130E: jmp         dword ptr ds:[10003110h]
+  10001314: jmp         dword ptr ds:[1000310Ch]
+  1000131A: jmp         dword ptr ds:[10003108h]
+  10001320: jmp         dword ptr ds:[10003104h]
+  10001326: jmp         dword ptr ds:[10003100h]
+  1000132C: jmp         dword ptr ds:[100030FCh]
+  10001332: jmp         dword ptr ds:[100031B8h]
+  10001338: jmp         dword ptr ds:[100030F4h]
+  1000133E: jmp         dword ptr ds:[100030F0h]
+  10001344: jmp         dword ptr ds:[100030ECh]
+  1000134A: jmp         dword ptr ds:[100030E8h]
+  10001350: jmp         dword ptr ds:[100030E4h]
+  10001356: jmp         dword ptr ds:[100030E0h]
+  1000135C: jmp         dword ptr ds:[100030DCh]
+  10001362: jmp         dword ptr ds:[100030D8h]
+  10001368: jmp         dword ptr ds:[100030D4h]
+  1000136E: jmp         dword ptr ds:[100030D0h]
+  10001374: jmp         dword ptr ds:[100030CCh]
+  1000137A: jmp         dword ptr ds:[10003118h]
+  10001380: jmp         dword ptr ds:[10003164h]
+  10001386: jmp         dword ptr ds:[100031B4h]
+  1000138C: jmp         dword ptr ds:[100030F8h]
+  10001392: jmp         dword ptr ds:[1000312Ch]
+  10001398: jmp         dword ptr ds:[10003130h]
+  1000139E: jmp         dword ptr ds:[10003134h]
+  100013A4: jmp         dword ptr ds:[10003138h]
+  100013AA: jmp         dword ptr ds:[1000313Ch]
+  100013B0: jmp         dword ptr ds:[10003140h]
+  100013B6: jmp         dword ptr ds:[10003144h]
+  100013BC: jmp         dword ptr ds:[10003148h]
+  100013C2: jmp         dword ptr ds:[1000314Ch]
+  100013C8: jmp         dword ptr ds:[10003150h]
+  100013CE: jmp         dword ptr ds:[10003154h]
+  100013D4: jmp         dword ptr ds:[10003158h]
+  100013DA: jmp         dword ptr ds:[1000315Ch]
+  100013E0: jmp         dword ptr ds:[10003160h]
+  100013E6: jmp         dword ptr ds:[100031BCh]
+  100013EC: jmp         dword ptr ds:[100031B0h]
+  100013F2: jmp         dword ptr ds:[100031ACh]
+  100013F8: jmp         dword ptr ds:[100031A8h]
+  100013FE: jmp         dword ptr ds:[100031A4h]
+  10001404: jmp         dword ptr ds:[100031A0h]
+  1000140A: jmp         dword ptr ds:[1000319Ch]
+  10001410: jmp         dword ptr ds:[10003198h]
+  10001416: jmp         dword ptr ds:[10003194h]
+  1000141C: jmp         dword ptr ds:[10003190h]
+  10001422: jmp         dword ptr ds:[1000318Ch]
+  10001428: jmp         dword ptr ds:[10003188h]
+  1000142E: jmp         dword ptr ds:[10003184h]
+  10001434: jmp         dword ptr ds:[10003180h]
+  1000143A: jmp         dword ptr ds:[1000317Ch]
+  10001440: jmp         dword ptr ds:[10003178h]
+  10001446: jmp         dword ptr ds:[10003174h]
+  1000144C: jmp         dword ptr ds:[10003170h]
+  10001452: jmp         dword ptr ds:[1000316Ch]
+  10001458: push        esi
+  10001459: xor         esi,esi
+  1000145B: push        esi
+  1000145C: push        ecx
+  1000145D: call        dword ptr ds:[10003048h]
+  10001463: test        eax,eax
+  10001465: jne         1000147C
+  10001467: call        dword ptr ds:[10003050h]
+  1000146D: mov         esi,eax
+  1000146F: test        esi,esi
+  10001471: jle         1000147C
+  10001473: movzx       esi,si
+  10001476: or          esi,80070000h
+  1000147C: mov         eax,esi
+  1000147E: pop         esi
+  1000147F: ret
+  10001480: push        ebp
+  10001481: mov         ebp,esp
+  10001483: cmp         dword ptr [ebp+0Ch],1
+  10001487: jne         100014B2
+  10001489: push        2000h
+  1000148E: push        0
+  10001490: call        dword ptr ds:[10003034h]
+  10001496: test        eax,eax
+  10001498: je          100014CF
+  1000149A: push        eax
+  1000149B: call        dword ptr ds:[10003030h]
+  100014A1: push        100052A0h
+  100014A6: call        100027F8
+  100014AB: mov         dword ptr ds:[1000533Ch],eax
+  100014B0: jmp         100014CC
+  100014B2: cmp         dword ptr [ebp+0Ch],0
+  100014B6: jne         100014CC
+  100014B8: cmp         dword ptr ds:[10005340h],0
+  100014BF: jne         100014CC
+  100014C1: push        dword ptr ds:[1000533Ch]
+  100014C7: call        100027F8
+  100014CC: xor         eax,eax
+  100014CE: inc         eax
+  100014CF: pop         ebp
+  100014D0: ret         0Ch
+  100014D3: push        ebp
+  100014D4: mov         ebp,esp
+  100014D6: push        esi
+  100014D7: mov         esi,ecx
+  100014D9: call        100027F2
+  100014DE: test        byte ptr [ebp+8],1
+  100014E2: je          100014FF
+  100014E4: test        byte ptr [ebp+8],4
+  100014E8: jne         100014F2
+  100014EA: push        esi
+  100014EB: call        100027E6
+  100014F0: jmp         100014FF
+  100014F2: push        9Ch
+  100014F7: push        esi
+  100014F8: call        100012A0
+  100014FD: pop         ecx
+  100014FE: pop         ecx
+  100014FF: mov         eax,esi
+  10001501: pop         esi
+  10001502: pop         ebp
+  10001503: ret         4
+  10001506: mov         eax,100052A0h
+  1000150B: ret
+  1000150C: push        8
+  1000150E: mov         eax,10002968h
+  10001513: call        10001EF8
+  10001518: call        10001290
+  1000151D: push        100052A0h
+  10001522: lea         ecx,[ebp-14h]
+  10001525: call        100012EA
+  1000152A: push        dword ptr [ebp+14h]
+  1000152D: and         dword ptr [ebp-4],0
+  10001531: push        dword ptr [ebp+10h]
+  10001534: push        dword ptr [ebp+0Ch]
+  10001537: push        dword ptr [ebp+8]
+  1000153A: call        1000280A
+  1000153F: lea         ecx,[ebp-14h]
+  10001542: mov         esi,eax
+  10001544: call        100012F0
+  10001549: mov         eax,esi
+  1000154B: call        10001EE3
+  10001550: ret         10h
+  10001553: push        ebp
+  10001554: mov         ebp,esp
+  10001556: cmp         dword ptr ds:[10005340h],0
+  1000155D: je          10001596
+  1000155F: mov         ecx,dword ptr [ebp+0Ch]
+  10001562: cmp         ecx,1
+  10001565: jne         10001584
+  10001567: call        100027FE
+  1000156C: mov         ecx,dword ptr [ebp+8]
+  1000156F: push        dword ptr ds:[1000533Ch]
+  10001575: mov         dword ptr [eax+8],ecx
+  10001578: call        100027F8
+  1000157D: xor         eax,eax
+  1000157F: inc         eax
+  10001580: pop         ebp
+  10001581: ret         0Ch
+  10001584: test        ecx,ecx
+  10001586: je          1000157D
+  10001588: push        dword ptr [ebp+10h]
+  1000158B: push        ecx
+  1000158C: push        dword ptr [ebp+8]
+  1000158F: call        1000159C
+  10001594: jmp         10001580
+  10001596: pop         ebp
+  10001597: jmp         1000159C
+  1000159C: push        18h
+  1000159E: mov         eax,10002994h
+  100015A3: call        10001F2C
+  100015A8: mov         eax,dword ptr [ebp+0Ch]
+  100015AB: cmp         eax,1
+  100015AE: jne         1000167F
+  100015B4: xor         edi,edi
+  100015B6: mov         dword ptr [ebp-18h],edi
+  100015B9: call        1000282E
+  100015BE: push        edi
+  100015BF: push        100033B4h
+  100015C4: push        edi
+  100015C5: push        dword ptr [ebp+8]
+  100015C8: call        10002804
+  100015CD: test        eax,eax
+  100015CF: jne         100015DB
+  100015D1: call        10002816
+  100015D6: jmp         1000166D
+  100015DB: call        1000173E
+  100015E0: mov         ebx,eax
+  100015E2: mov         dword ptr [ebp-14h],ebx
+  100015E5: test        ebx,ebx
+  100015E7: je          1000160F
+  100015E9: mov         eax,dword ptr [ebx]
+  100015EB: mov         esi,dword ptr [eax+58h]
+  100015EE: mov         ecx,esi
+  100015F0: call        10001EDD
+  100015F5: mov         ecx,ebx
+  100015F7: call        esi
+  100015F9: test        eax,eax
+  100015FB: jne         1000160F
+  100015FD: mov         eax,dword ptr [ebx]
+  100015FF: mov         esi,dword ptr [eax+70h]
+  10001602: mov         ecx,esi
+  10001604: call        10001EDD
+  10001609: mov         ecx,ebx
+  1000160B: call        esi
+  1000160D: jmp         100015D1
+  1000160F: push        dword ptr [ebp+8]
+  10001612: mov         esi,1000528Ch
+  10001617: push        esi
+  10001618: call        10002822
+  1000161D: push        40h
+  1000161F: mov         dword ptr [ebp-4],edi
+  10001622: call        1000171E
+  10001627: mov         dword ptr [ebp-1Ch],eax
+  1000162A: mov         byte ptr [ebp-4],1
+  1000162E: test        eax,eax
+  10001630: je          1000163B
+  10001632: push        edi
+  10001633: push        esi
+  10001634: mov         ecx,eax
+  10001636: call        1000281C
+  1000163B: xor         edi,edi
+  1000163D: inc         edi
+  1000163E: jmp         1000166D
+  10001640: mov         ecx,dword ptr [ebp-24h]
+  10001643: test        ecx,ecx
+  10001645: je          1000164C
+  10001647: call        100027E0
+  1000164C: mov         edi,dword ptr [ebp-14h]
+  1000164F: mov         eax,dword ptr [edi]
+  10001651: mov         esi,dword ptr [eax+70h]
+  10001654: mov         ecx,esi
+  10001656: call        10001EDD
+  1000165B: mov         ecx,edi
+  1000165D: call        esi
+  1000165F: call        10002816
+  10001664: mov         eax,1000166Ah
+  10001669: ret
+  1000166A: mov         edi,dword ptr [ebp-18h]
+  1000166D: push        dword ptr ds:[1000533Ch]
+  10001673: call        100027F8
+  10001678: mov         eax,edi
+  1000167A: jmp         10001716
+  1000167F: test        eax,eax
+  10001681: jne         100016E0
+  10001683: push        100052A0h
+  10001688: call        100027F8
+  1000168D: mov         dword ptr ds:[1000533Ch],eax
+  10001692: call        1000173E
+  10001697: mov         edi,eax
+  10001699: test        edi,edi
+  1000169B: je          100016AD
+  1000169D: mov         eax,dword ptr [edi]
+  1000169F: mov         esi,dword ptr [eax+70h]
+  100016A2: mov         ecx,esi
+  100016A4: call        10001EDD
+  100016A9: mov         ecx,edi
+  100016AB: call        esi
+  100016AD: call        10002834
+  100016B2: push        0FFFFFFFFh
+  100016B4: call        1000283A
+  100016B9: call        10002816
+  100016BE: push        1
+  100016C0: push        1000528Ch
+  100016C5: call        10002828
+  100016CA: cmp         dword ptr ds:[10005340h],0
+  100016D1: je          10001713
+  100016D3: push        dword ptr ds:[1000533Ch]
+  100016D9: call        100027F8
+  100016DE: jmp         10001713
+  100016E0: push        3
+  100016E2: pop         esi
+  100016E3: cmp         eax,esi
+  100016E5: jne         10001713
+  100016E7: push        100052A0h
+  100016EC: lea         ecx,[ebp-20h]
+  100016EF: call        100012EA
+  100016F4: mov         dword ptr [ebp-4],esi
+  100016F7: call        10002834
+  100016FC: push        0FFFFFFFFh
+  100016FE: call        1000283A
+  10001703: push        dword ptr [ebp+8]
+  10001706: call        10002810
+  1000170B: lea         ecx,[ebp-20h]
+  1000170E: call        100012F0
+  10001713: xor         eax,eax
+  10001715: inc         eax
+  10001716: call        10001EE3
+  1000171B: ret         0Ch
+  1000171E: push        ebp
+  1000171F: mov         ebp,esp
+  10001721: push        dword ptr [ebp+8]
+  10001724: call        1000204D
+  10001729: pop         ecx
+  1000172A: pop         ebp
+  1000172B: ret         4
+  1000172E: push        ebp
+  1000172F: mov         ebp,esp
+  10001731: push        dword ptr [ebp+8]
+  10001734: call        100012E4
+  10001739: pop         ecx
+  1000173A: pop         ebp
+  1000173B: ret         4
+  1000173E: call        100027FE
+  10001743: mov         eax,dword ptr [eax+4]
+  10001746: ret
+  10001747: push        ebp
+  10001748: mov         ebp,esp
+  1000174A: mov         eax,dword ptr [ebp+8]
+  1000174D: push        esi
+  1000174E: mov         ecx,dword ptr [eax+3Ch]
+  10001751: add         ecx,eax
+  10001753: movzx       eax,word ptr [ecx+14h]
+  10001757: lea         edx,[ecx+18h]
+  1000175A: add         edx,eax
+  1000175C: movzx       eax,word ptr [ecx+6]
+  10001760: imul        esi,eax,28h
+  10001763: add         esi,edx
+  10001765: cmp         edx,esi
+  10001767: je          10001782
+  10001769: mov         ecx,dword ptr [ebp+0Ch]
+  1000176C: cmp         ecx,dword ptr [edx+0Ch]
+  1000176F: jb          1000177B
+  10001771: mov         eax,dword ptr [edx+8]
+  10001774: add         eax,dword ptr [edx+0Ch]
+  10001777: cmp         ecx,eax
+  10001779: jb          10001787
+  1000177B: add         edx,28h
+  1000177E: cmp         edx,esi
+  10001780: jne         1000176C
+  10001782: xor         eax,eax
+  10001784: pop         esi
+  10001785: pop         ebp
+  10001786: ret
+  10001787: mov         eax,edx
+  10001789: jmp         10001784
+  1000178B: call        1000221E
+  10001790: test        eax,eax
+  10001792: jne         10001797
+  10001794: xor         al,al
+  10001796: ret
+  10001797: mov         eax,dword ptr fs:[00000018h]
+  1000179D: push        esi
+  1000179E: mov         esi,1000534Ch
+  100017A3: mov         edx,dword ptr [eax+4]
+  100017A6: jmp         100017AC
+  100017A8: cmp         edx,eax
+  100017AA: je          100017BC
+  100017AC: xor         eax,eax
+  100017AE: mov         ecx,edx
+  100017B0: lock cmpxchg dword ptr [esi],ecx
+  100017B4: test        eax,eax
+  100017B6: jne         100017A8
+  100017B8: xor         al,al
+  100017BA: pop         esi
+  100017BB: ret
+  100017BC: mov         al,1
+  100017BE: pop         esi
+  100017BF: ret
+  100017C0: call        1000221E
+  100017C5: test        eax,eax
+  100017C7: je          100017D0
+  100017C9: call        10002080
+  100017CE: jmp         100017E8
+  100017D0: call        1000221A
+  100017D5: push        eax
+  100017D6: call        1000279E
+  100017DB: pop         ecx
+  100017DC: test        eax,eax
+  100017DE: je          100017E3
+  100017E0: xor         al,al
+  100017E2: ret
+  100017E3: call        100027A4
+  100017E8: mov         al,1
+  100017EA: ret
+  100017EB: push        0
+  100017ED: call        100018C1
+  100017F2: test        al,al
+  100017F4: pop         ecx
+  100017F5: setne       al
+  100017F8: ret
+  100017F9: call        1000294F
+  100017FE: test        al,al
+  10001800: jne         10001805
+  10001802: xor         al,al
+  10001804: ret
+  10001805: call        1000294F
+  1000180A: test        al,al
+  1000180C: jne         10001815
+  1000180E: call        1000294F
+  10001813: jmp         10001802
+  10001815: mov         al,1
+  10001817: ret
+  10001818: call        1000294F
+  1000181D: call        1000294F
+  10001822: mov         al,1
+  10001824: ret
+  10001825: push        ebp
+  10001826: mov         ebp,esp
+  10001828: call        1000221E
+  1000182D: test        eax,eax
+  1000182F: jne         10001849
+  10001831: cmp         dword ptr [ebp+0Ch],1
+  10001835: jne         10001849
+  10001837: push        dword ptr [ebp+10h]
+  1000183A: mov         ecx,dword ptr [ebp+14h]
+  1000183D: push        eax
+  1000183E: push        dword ptr [ebp+8]
+  10001841: call        10001EDD
+  10001846: call        dword ptr [ebp+14h]
+  10001849: push        dword ptr [ebp+1Ch]
+  1000184C: push        dword ptr [ebp+18h]
+  1000184F: call        10002798
+  10001854: pop         ecx
+  10001855: pop         ecx
+  10001856: pop         ebp
+  10001857: ret
+  10001858: call        1000221E
+  1000185D: test        eax,eax
+  1000185F: je          1000186D
+  10001861: push        10005350h
+  10001866: call        100027B6
+  1000186B: pop         ecx
+  1000186C: ret
+  1000186D: call        10001290
+  10001872: test        eax,eax
+  10001874: je          100027C2
+  1000187A: ret
+  1000187B: push        0
+  1000187D: call        1000294F
+  10001882: pop         ecx
+  10001883: jmp         1000294F
+  10001888: push        ebp
+  10001889: mov         ebp,esp
+  1000188B: cmp         dword ptr [ebp+8],0
+  1000188F: jne         10001898
+  10001891: mov         byte ptr ds:[10005368h],1
+  10001898: call        10002080
+  1000189D: call        1000294F
+  100018A2: test        al,al
+  100018A4: jne         100018AA
+  100018A6: xor         al,al
+  100018A8: pop         ebp
+  100018A9: ret
+  100018AA: call        1000294F
+  100018AF: test        al,al
+  100018B1: jne         100018BD
+  100018B3: push        0
+  100018B5: call        1000294F
+  100018BA: pop         ecx
+  100018BB: jmp         100018A6
+  100018BD: mov         al,1
+  100018BF: pop         ebp
+  100018C0: ret
+  100018C1: push        ebp
+  100018C2: mov         ebp,esp
+  100018C4: sub         esp,0Ch
+  100018C7: push        esi
+  100018C8: mov         esi,dword ptr [ebp+8]
+  100018CB: test        esi,esi
+  100018CD: je          100018D4
+  100018CF: cmp         esi,1
+  100018D2: jne         10001950
+  100018D4: call        1000221E
+  100018D9: test        eax,eax
+  100018DB: je          10001907
+  100018DD: test        esi,esi
+  100018DF: jne         10001907
+  100018E1: push        10005350h
+  100018E6: call        100027AA
+  100018EB: pop         ecx
+  100018EC: test        eax,eax
+  100018EE: je          100018F4
+  100018F0: xor         al,al
+  100018F2: jmp         1000194B
+  100018F4: push        1000535Ch
+  100018F9: call        100027AA
+  100018FE: neg         eax
+  10001900: pop         ecx
+  10001901: sbb         al,al
+  10001903: inc         al
+  10001905: jmp         1000194B
+  10001907: mov         eax,dword ptr ds:[1000500Ch]
+  1000190C: lea         esi,[ebp-0Ch]
+  1000190F: push        edi
+  10001910: and         eax,1Fh
+  10001913: mov         edi,10005350h
+  10001918: push        20h
+  1000191A: pop         ecx
+  1000191B: sub         ecx,eax
+  1000191D: or          eax,0FFFFFFFFh
+  10001920: ror         eax,cl
+  10001922: xor         eax,dword ptr ds:[1000500Ch]
+  10001928: mov         dword ptr [ebp-0Ch],eax
+  1000192B: mov         dword ptr [ebp-8],eax
+  1000192E: mov         dword ptr [ebp-4],eax
+  10001931: movs        dword ptr es:[edi],dword ptr [esi]
+  10001932: movs        dword ptr es:[edi],dword ptr [esi]
+  10001933: movs        dword ptr es:[edi],dword ptr [esi]
+  10001934: mov         edi,1000535Ch
+  10001939: mov         dword ptr [ebp-0Ch],eax
+  1000193C: mov         dword ptr [ebp-8],eax
+  1000193F: lea         esi,[ebp-0Ch]
+  10001942: mov         dword ptr [ebp-4],eax
+  10001945: mov         al,1
+  10001947: movs        dword ptr es:[edi],dword ptr [esi]
+  10001948: movs        dword ptr es:[edi],dword ptr [esi]
+  10001949: movs        dword ptr es:[edi],dword ptr [esi]
+  1000194A: pop         edi
+  1000194B: pop         esi
+  1000194C: mov         esp,ebp
+  1000194E: pop         ebp
+  1000194F: ret
+  10001950: push        5
+  10001952: call        1000222A
+  10001957: int         3
+  10001958: push        8
+  1000195A: push        10003CF8h
+  1000195F: call        10001F70
+  10001964: and         dword ptr [ebp-4],0
+  10001968: mov         eax,5A4Dh
+  1000196D: cmp         word ptr ds:[10000000h],ax
+  10001974: jne         100019D3
+  10001976: mov         eax,dword ptr ds:[1000003Ch]
+  1000197B: cmp         dword ptr [eax+10000000h],4550h
+  10001985: jne         100019D3
+  10001987: mov         ecx,10Bh
+  1000198C: cmp         word ptr [eax+10000018h],cx
+  10001993: jne         100019D3
+  10001995: mov         eax,dword ptr [ebp+8]
+  10001998: mov         ecx,10000000h
+  1000199D: sub         eax,ecx
+  1000199F: push        eax
+  100019A0: push        ecx
+  100019A1: call        10001747
+  100019A6: pop         ecx
+  100019A7: pop         ecx
+  100019A8: test        eax,eax
+  100019AA: je          100019D3
+  100019AC: cmp         dword ptr [eax+24h],0
+  100019B0: jl          100019D3
+  100019B2: mov         dword ptr [ebp-4],0FFFFFFFEh
+  100019B9: mov         al,1
+  100019BB: jmp         100019DC
+  100019BD: mov         eax,dword ptr [ebp-14h]
+  100019C0: mov         eax,dword ptr [eax]
+  100019C2: xor         ecx,ecx
+  100019C4: cmp         dword ptr [eax],0C0000005h
+  100019CA: sete        cl
+  100019CD: mov         eax,ecx
+  100019CF: ret
+  100019D0: mov         esp,dword ptr [ebp-18h]
+  100019D3: mov         dword ptr [ebp-4],0FFFFFFFEh
+  100019DA: xor         al,al
+  100019DC: call        10001FB6
+  100019E1: ret
+  100019E2: push        ebp
+  100019E3: mov         ebp,esp
+  100019E5: call        1000221E
+  100019EA: test        eax,eax
+  100019EC: je          100019FD
+  100019EE: cmp         byte ptr [ebp+8],0
+  100019F2: jne         100019FD
+  100019F4: xor         eax,eax
+  100019F6: mov         ecx,1000534Ch
+  100019FB: xchg        eax,dword ptr [ecx]
+  100019FD: pop         ebp
+  100019FE: ret
+  100019FF: push        ebp
+  10001A00: mov         ebp,esp
+  10001A02: cmp         byte ptr ds:[10005368h],0
+  10001A09: je          10001A11
+  10001A0B: cmp         byte ptr [ebp+0Ch],0
+  10001A0F: jne         10001A23
+  10001A11: push        dword ptr [ebp+8]
+  10001A14: call        1000294F
+  10001A19: push        dword ptr [ebp+8]
+  10001A1C: call        1000294F
+  10001A21: pop         ecx
+  10001A22: pop         ecx
+  10001A23: mov         al,1
+  10001A25: pop         ebp
+  10001A26: ret
+  10001A27: push        ebp
+  10001A28: mov         ebp,esp
+  10001A2A: mov         eax,dword ptr ds:[1000500Ch]
+  10001A2F: mov         ecx,eax
+  10001A31: xor         eax,dword ptr ds:[10005350h]
+  10001A37: and         ecx,1Fh
+  10001A3A: push        dword ptr [ebp+8]
+  10001A3D: ror         eax,cl
+  10001A3F: cmp         eax,0FFFFFFFFh
+  10001A42: jne         10001A4B
+  10001A44: call        100027BC
+  10001A49: jmp         10001A56
+  10001A4B: push        10005350h
+  10001A50: call        100027B0
+  10001A55: pop         ecx
+  10001A56: neg         eax
+  10001A58: pop         ecx
+  10001A59: sbb         eax,eax
+  10001A5B: not         eax
+  10001A5D: and         eax,dword ptr [ebp+8]
+  10001A60: pop         ebp
+  10001A61: ret
+  10001A62: push        ebp
+  10001A63: mov         ebp,esp
+  10001A65: push        dword ptr [ebp+8]
+  10001A68: call        10001A27
+  10001A6D: neg         eax
+  10001A6F: pop         ecx
+  10001A70: sbb         eax,eax
+  10001A72: neg         eax
+  10001A74: dec         eax
+  10001A75: pop         ebp
+  10001A76: ret
+  10001A77: push        ebp
+  10001A78: mov         ebp,esp
+  10001A7A: test        byte ptr [ebp+8],1
+  10001A7E: push        esi
+  10001A7F: mov         esi,ecx
+  10001A81: mov         dword ptr [esi],100033C4h
+  10001A87: je          10001A93
+  10001A89: push        0Ch
+  10001A8B: push        esi
+  10001A8C: call        10001B93
+  10001A91: pop         ecx
+  10001A92: pop         ecx
+  10001A93: mov         eax,esi
+  10001A95: pop         esi
+  10001A96: pop         ebp
+  10001A97: ret         4
+  10001A9A: push        ebx
+  10001A9B: push        esi
+  10001A9C: push        edi
+  10001A9D: push        0
+  10001A9F: push        0FA0h
+  10001AA4: push        1000536Ch
+  10001AA9: call        1000276E
+  10001AAE: add         esp,0Ch
+  10001AB1: push        100033C8h
+  10001AB6: call        dword ptr ds:[1000303Ch]
+  10001ABC: mov         esi,eax
+  10001ABE: test        esi,esi
+  10001AC0: je          10001B52
+  10001AC6: push        100033E4h
+  10001ACB: push        esi
+  10001ACC: call        dword ptr ds:[10003038h]
+  10001AD2: push        10003400h
+  10001AD7: push        esi
+  10001AD8: mov         ebx,eax
+  10001ADA: call        dword ptr ds:[10003038h]
+  10001AE0: push        1000341Ch
+  10001AE5: push        esi
+  10001AE6: mov         edi,eax
+  10001AE8: call        dword ptr ds:[10003038h]
+  10001AEE: mov         esi,eax
+  10001AF0: test        ebx,ebx
+  10001AF2: je          10001B2B
+  10001AF4: test        edi,edi
+  10001AF6: je          10001B2B
+  10001AF8: test        esi,esi
+  10001AFA: je          10001B2B
+  10001AFC: and         dword ptr ds:[10005388h],0
+  10001B03: mov         ecx,ebx
+  10001B05: push        10005384h
+  10001B0A: call        10001EDD
+  10001B0F: call        ebx
+  10001B11: push        edi
+  10001B12: call        10001B5A
+  10001B17: push        esi
+  10001B18: mov         dword ptr ds:[1000538Ch],eax
+  10001B1D: call        10001B5A
+  10001B22: pop         ecx
+  10001B23: pop         ecx
+  10001B24: mov         dword ptr ds:[10005390h],eax
+  10001B29: jmp         10001B41
+  10001B2B: xor         eax,eax
+  10001B2D: push        eax
+  10001B2E: push        eax
+  10001B2F: push        1
+  10001B31: push        eax
+  10001B32: call        dword ptr ds:[1000302Ch]
+  10001B38: mov         dword ptr ds:[10005388h],eax
+  10001B3D: test        eax,eax
+  10001B3F: je          10001B52
+  10001B41: push        10001B77h
+  10001B46: call        10001A62
+  10001B4B: pop         ecx
+  10001B4C: pop         edi
+  10001B4D: pop         esi
+  10001B4E: xor         eax,eax
+  10001B50: pop         ebx
+  10001B51: ret
+  10001B52: push        7
+  10001B54: call        1000222A
+  10001B59: int         3
+  10001B5A: push        ebp
+  10001B5B: mov         ebp,esp
+  10001B5D: mov         eax,dword ptr ds:[1000500Ch]
+  10001B62: and         eax,1Fh
+  10001B65: push        20h
+  10001B67: pop         ecx
+  10001B68: sub         ecx,eax
+  10001B6A: mov         eax,dword ptr [ebp+8]
+  10001B6D: ror         eax,cl
+  10001B6F: xor         eax,dword ptr ds:[1000500Ch]
+  10001B75: pop         ebp
+  10001B76: ret
+  10001B77: push        1000536Ch
+  10001B7C: call        dword ptr ds:[10003044h]
+  10001B82: mov         eax,dword ptr ds:[10005388h]
+  10001B87: test        eax,eax
+  10001B89: je          10001B92
+  10001B8B: push        eax
+  10001B8C: call        dword ptr ds:[10003054h]
+  10001B92: ret
+  10001B93: push        ebp
+  10001B94: mov         ebp,esp
+  10001B96: push        dword ptr [ebp+8]
+  10001B99: call        100012E4
+  10001B9E: pop         ecx
+  10001B9F: pop         ebp
+  10001BA0: ret
+  10001BA1: cmp         ecx,dword ptr ds:[1000500Ch]
+  10001BA7: bnd jne     10001BAC
+  10001BAA: bnd ret
+  10001BAC: bnd jmp     1000236D
+  10001BB2: push        ebp
+  10001BB3: mov         ebp,esp
+  10001BB5: mov         eax,dword ptr [ebp+0Ch]
+  10001BB8: sub         eax,0
+  10001BBB: je          10001BF0
+  10001BBD: sub         eax,1
+  10001BC0: je          10001BE2
+  10001BC2: sub         eax,1
+  10001BC5: je          10001BD8
+  10001BC7: sub         eax,1
+  10001BCA: je          10001BD1
+  10001BCC: xor         eax,eax
+  10001BCE: inc         eax
+  10001BCF: jmp         10001C01
+  10001BD1: call        10001818
+  10001BD6: jmp         10001BDD
+  10001BD8: call        100017F9
+  10001BDD: movzx       eax,al
+  10001BE0: jmp         10001C01
+  10001BE2: push        dword ptr [ebp+10h]
+  10001BE5: push        dword ptr [ebp+8]
+  10001BE8: call        10001C05
+  10001BED: pop         ecx
+  10001BEE: jmp         10001C00
+  10001BF0: cmp         dword ptr [ebp+10h],0
+  10001BF4: setne       al
+  10001BF7: movzx       eax,al
+  10001BFA: push        eax
+  10001BFB: call        10001D17
+  10001C00: pop         ecx
+  10001C01: pop         ebp
+  10001C02: ret         0Ch
+  10001C05: push        10h
+  10001C07: push        10003D18h
+  10001C0C: call        10001F70
+  10001C11: push        0
+  10001C13: call        10001888
+  10001C18: pop         ecx
+  10001C19: test        al,al
+  10001C1B: jne         10001C24
+  10001C1D: xor         eax,eax
+  10001C1F: jmp         10001D04
+  10001C24: call        1000178B
+  10001C29: mov         byte ptr [ebp-1Dh],al
+  10001C2C: mov         bl,1
+  10001C2E: mov         byte ptr [ebp-19h],bl
+  10001C31: and         dword ptr [ebp-4],0
+  10001C35: cmp         dword ptr ds:[10005348h],0
+  10001C3C: je          10001C45
+  10001C3E: push        7
+  10001C40: call        1000222A
+  10001C45: mov         dword ptr ds:[10005348h],1
+  10001C4F: call        100017EB
+  10001C54: test        al,al
+  10001C56: je          10001CBD
+  10001C58: call        10002545
+  10001C5D: push        10002570h
+  10001C62: call        10001A62
+  10001C67: call        10002504
+  10001C6C: mov         dword ptr [esp],10002510h
+  10001C73: call        10001A62
+  10001C78: call        10002522
+  10001C7D: mov         dword ptr [esp],10003228h
+  10001C84: push        10003220h
+  10001C89: call        100027CE
+  10001C8E: pop         ecx
+  10001C8F: pop         ecx
+  10001C90: test        eax,eax
+  10001C92: jne         10001CBD
+  10001C94: call        100017C0
+  10001C99: test        al,al
+  10001C9B: je          10001CBD
+  10001C9D: push        1000321Ch
+  10001CA2: push        1000320Ch
+  10001CA7: call        100027C8
+  10001CAC: pop         ecx
+  10001CAD: pop         ecx
+  10001CAE: mov         dword ptr ds:[10005348h],2
+  10001CB8: xor         bl,bl
+  10001CBA: mov         byte ptr [ebp-19h],bl
+  10001CBD: mov         dword ptr [ebp-4],0FFFFFFFEh
+  10001CC4: call        10001D0D
+  10001CC9: test        bl,bl
+  10001CCB: jne         10001C1D
+  10001CD1: call        1000253F
+  10001CD6: mov         esi,eax
+  10001CD8: cmp         dword ptr [esi],0
+  10001CDB: je          10001CFB
+  10001CDD: push        esi
+  10001CDE: call        10001958
+  10001CE3: pop         ecx
+  10001CE4: test        al,al
+  10001CE6: je          10001CFB
+  10001CE8: push        dword ptr [ebp+0Ch]
+  10001CEB: push        2
+  10001CED: push        dword ptr [ebp+8]
+  10001CF0: mov         esi,dword ptr [esi]
+  10001CF2: mov         ecx,esi
+  10001CF4: call        10001EDD
+  10001CF9: call        esi
+  10001CFB: inc         dword ptr ds:[10005398h]
+  10001D01: xor         eax,eax
+  10001D03: inc         eax
+  10001D04: call        10001FB6
+  10001D09: ret
+  10001D0A: mov         bl,byte ptr [ebp-19h]
+  10001D0D: push        dword ptr [ebp-1Dh]
+  10001D10: call        100019E2
+  10001D15: pop         ecx
+  10001D16: ret
+  10001D17: push        0Ch
+  10001D19: push        10003D38h
+  10001D1E: call        10001F70
+  10001D23: mov         eax,dword ptr ds:[10005398h]
+  10001D28: test        eax,eax
+  10001D2A: jg          10001D30
+  10001D2C: xor         eax,eax
+  10001D2E: jmp         10001D7F
+  10001D30: dec         eax
+  10001D31: mov         dword ptr ds:[10005398h],eax
+  10001D36: call        1000178B
+  10001D3B: mov         byte ptr [ebp-1Ch],al
+  10001D3E: and         dword ptr [ebp-4],0
+  10001D42: cmp         dword ptr ds:[10005348h],2
+  10001D49: je          10001D52
+  10001D4B: push        7
+  10001D4D: call        1000222A
+  10001D52: call        10001858
+  10001D57: and         dword ptr ds:[10005348h],0
+  10001D5E: mov         dword ptr [ebp-4],0FFFFFFFEh
+  10001D65: call        10001D85
+  10001D6A: push        0
+  10001D6C: push        dword ptr [ebp+8]
+  10001D6F: call        100019FF
+  10001D74: pop         ecx
+  10001D75: pop         ecx
+  10001D76: xor         ecx,ecx
+  10001D78: test        al,al
+  10001D7A: setne       cl
+  10001D7D: mov         eax,ecx
+  10001D7F: call        10001FB6
+  10001D84: ret
+  10001D85: call        1000187B
+  10001D8A: push        dword ptr [ebp-1Ch]
+  10001D8D: call        100019E2
+  10001D92: pop         ecx
+  10001D93: ret
+  10001D94: push        0Ch
+  10001D96: push        10003D58h
+  10001D9B: call        10001F70
+  10001DA0: mov         edi,dword ptr [ebp+0Ch]
+  10001DA3: test        edi,edi
+  10001DA5: jne         10001DB6
+  10001DA7: cmp         dword ptr ds:[10005398h],edi
+  10001DAD: jg          10001DB6
+  10001DAF: xor         eax,eax
+  10001DB1: jmp         10001E8A
+  10001DB6: and         dword ptr [ebp-4],0
+  10001DBA: cmp         edi,1
+  10001DBD: je          10001DC9
+  10001DBF: cmp         edi,2
+  10001DC2: je          10001DC9
+  10001DC4: mov         ebx,dword ptr [ebp+10h]
+  10001DC7: jmp         10001DFA
+  10001DC9: mov         ebx,dword ptr [ebp+10h]
+  10001DCC: push        ebx
+  10001DCD: push        edi
+  10001DCE: push        dword ptr [ebp+8]
+  10001DD1: call        10001E90
+  10001DD6: mov         esi,eax
+  10001DD8: mov         dword ptr [ebp-1Ch],esi
+  10001DDB: test        esi,esi
+  10001DDD: je          10001E81
+  10001DE3: push        ebx
+  10001DE4: push        edi
+  10001DE5: push        dword ptr [ebp+8]
+  10001DE8: call        10001BB2
+  10001DED: mov         esi,eax
+  10001DEF: mov         dword ptr [ebp-1Ch],esi
+  10001DF2: test        esi,esi
+  10001DF4: je          10001E81
+  10001DFA: push        ebx
+  10001DFB: push        edi
+  10001DFC: push        dword ptr [ebp+8]
+  10001DFF: call        10001553
+  10001E04: mov         esi,eax
+  10001E06: mov         dword ptr [ebp-1Ch],esi
+  10001E09: cmp         edi,1
+  10001E0C: jne         10001E30
+  10001E0E: test        esi,esi
+  10001E10: jne         10001E30
+  10001E12: push        ebx
+  10001E13: push        eax
+  10001E14: push        dword ptr [ebp+8]
+  10001E17: call        10001553
+  10001E1C: push        ebx
+  10001E1D: push        esi
+  10001E1E: push        dword ptr [ebp+8]
+  10001E21: call        10001BB2
+  10001E26: push        ebx
+  10001E27: push        esi
+  10001E28: push        dword ptr [ebp+8]
+  10001E2B: call        10001E90
+  10001E30: test        edi,edi
+  10001E32: je          10001E39
+  10001E34: cmp         edi,3
+  10001E37: jne         10001E81
+  10001E39: push        ebx
+  10001E3A: push        edi
+  10001E3B: push        dword ptr [ebp+8]
+  10001E3E: call        10001BB2
+  10001E43: mov         esi,eax
+  10001E45: mov         dword ptr [ebp-1Ch],esi
+  10001E48: test        esi,esi
+  10001E4A: je          10001E81
+  10001E4C: push        ebx
+  10001E4D: push        edi
+  10001E4E: push        dword ptr [ebp+8]
+  10001E51: call        10001E90
+  10001E56: mov         esi,eax
+  10001E58: jmp         10001E7E
+  10001E5A: mov         ecx,dword ptr [ebp-14h]
+  10001E5D: mov         eax,dword ptr [ecx]
+  10001E5F: push        ecx
+  10001E60: push        dword ptr [eax]
+  10001E62: push        10001BB2h
+  10001E67: push        dword ptr [ebp+10h]
+  10001E6A: push        dword ptr [ebp+0Ch]
+  10001E6D: push        dword ptr [ebp+8]
+  10001E70: call        10001825
+  10001E75: add         esp,18h
+  10001E78: ret
+  10001E79: mov         esp,dword ptr [ebp-18h]
+  10001E7C: xor         esi,esi
+  10001E7E: mov         dword ptr [ebp-1Ch],esi
+  10001E81: mov         dword ptr [ebp-4],0FFFFFFFEh
+  10001E88: mov         eax,esi
+  10001E8A: call        10001FB6
+  10001E8F: ret
+  10001E90: push        ebp
+  10001E91: mov         ebp,esp
+  10001E93: push        esi
+  10001E94: mov         esi,dword ptr ds:[1000353Ch]
+  10001E9A: test        esi,esi
+  10001E9C: jne         10001EA3
+  10001E9E: xor         eax,eax
+  10001EA0: inc         eax
+  10001EA1: jmp         10001EB5
+  10001EA3: push        dword ptr [ebp+10h]
+  10001EA6: mov         ecx,esi
+  10001EA8: push        dword ptr [ebp+0Ch]
+  10001EAB: push        dword ptr [ebp+8]
+  10001EAE: call        10001EDD
+  10001EB3: call        esi
+  10001EB5: pop         esi
+  10001EB6: pop         ebp
+  10001EB7: ret         0Ch
+  10001EBA: push        ebp
+  10001EBB: mov         ebp,esp
+  10001EBD: cmp         dword ptr [ebp+0Ch],1
+  10001EC1: jne         10001EC8
+  10001EC3: call        10002468
+  10001EC8: push        dword ptr [ebp+10h]
+  10001ECB: push        dword ptr [ebp+0Ch]
+  10001ECE: push        dword ptr [ebp+8]
+  10001ED1: call        10001D94
+  10001ED6: add         esp,0Ch
+  10001ED9: pop         ebp
+  10001EDA: ret         0Ch
+  10001EDD: jmp         dword ptr ds:[10003208h]
+  10001EE3: mov         ecx,dword ptr [ebp-0Ch]
+  10001EE6: mov         dword ptr fs:[00000000h],ecx
+  10001EED: pop         ecx
+  10001EEE: pop         edi
+  10001EEF: pop         edi
+  10001EF0: pop         esi
+  10001EF1: pop         ebx
+  10001EF2: mov         esp,ebp
+  10001EF4: pop         ebp
+  10001EF5: push        ecx
+  10001EF6: bnd ret
+  10001EF8: push        eax
+  10001EF9: push        dword ptr fs:[00000000h]
+  10001F00: lea         eax,[esp+0Ch]
+  10001F04: sub         esp,dword ptr [esp+0Ch]
+  10001F08: push        ebx
+  10001F09: push        esi
+  10001F0A: push        edi
+  10001F0B: mov         dword ptr [eax],ebp
+  10001F0D: mov         ebp,eax
+  10001F0F: mov         eax,dword ptr ds:[1000500Ch]
+  10001F14: xor         eax,ebp
+  10001F16: push        eax
+  10001F17: push        dword ptr [ebp-4]
+  10001F1A: mov         dword ptr [ebp-4],0FFFFFFFFh
+  10001F21: lea         eax,[ebp-0Ch]
+  10001F24: mov         dword ptr fs:[00000000h],eax
+  10001F2A: bnd ret
+  10001F2C: push        eax
+  10001F2D: push        dword ptr fs:[00000000h]
+  10001F34: lea         eax,[esp+0Ch]
+  10001F38: sub         esp,dword ptr [esp+0Ch]
+  10001F3C: push        ebx
+  10001F3D: push        esi
+  10001F3E: push        edi
+  10001F3F: mov         dword ptr [eax],ebp
+  10001F41: mov         ebp,eax
+  10001F43: mov         eax,dword ptr ds:[1000500Ch]
+  10001F48: xor         eax,ebp
+  10001F4A: push        eax
+  10001F4B: mov         dword ptr [ebp-10h],esp
+  10001F4E: push        dword ptr [ebp-4]
+  10001F51: mov         dword ptr [ebp-4],0FFFFFFFFh
+  10001F58: lea         eax,[ebp-0Ch]
+  10001F5B: mov         dword ptr fs:[00000000h],eax
+  10001F61: bnd ret
+  10001F63: int         3
+  10001F64: int         3
+  10001F65: int         3
+  10001F66: int         3
+  10001F67: int         3
+  10001F68: int         3
+  10001F69: int         3
+  10001F6A: int         3
+  10001F6B: int         3
+  10001F6C: int         3
+  10001F6D: int         3
+  10001F6E: int         3
+  10001F6F: int         3
+  10001F70: push        1000202Ah
+  10001F75: push        dword ptr fs:[00000000h]
+  10001F7C: mov         eax,dword ptr [esp+10h]
+  10001F80: mov         dword ptr [esp+10h],ebp
+  10001F84: lea         ebp,[esp+10h]
+  10001F88: sub         esp,eax
+  10001F8A: push        ebx
+  10001F8B: push        esi
+  10001F8C: push        edi
+  10001F8D: mov         eax,dword ptr ds:[1000500Ch]
+  10001F92: xor         dword ptr [ebp-4],eax
+  10001F95: xor         eax,ebp
+  10001F97: push        eax
+  10001F98: mov         dword ptr [ebp-18h],esp
+  10001F9B: push        dword ptr [ebp-8]
+  10001F9E: mov         eax,dword ptr [ebp-4]
+  10001FA1: mov         dword ptr [ebp-4],0FFFFFFFEh
+  10001FA8: mov         dword ptr [ebp-8],eax
+  10001FAB: lea         eax,[ebp-10h]
+  10001FAE: mov         dword ptr fs:[00000000h],eax
+  10001FB4: bnd ret
+  10001FB6: mov         ecx,dword ptr [ebp-10h]
+  10001FB9: mov         dword ptr fs:[00000000h],ecx
+  10001FC0: pop         ecx
+  10001FC1: pop         edi
+  10001FC2: pop         edi
+  10001FC3: pop         esi
+  10001FC4: pop         ebx
+  10001FC5: mov         esp,ebp
+  10001FC7: pop         ebp
+  10001FC8: push        ecx
+  10001FC9: bnd ret
+  10001FCB: int         3
+  10001FCC: int         3
+  10001FCD: int         3
+  10001FCE: int         3
+  10001FCF: int         3
+  10001FD0: push        1000202Ah
+  10001FD5: push        dword ptr fs:[00000000h]
+  10001FDC: mov         eax,dword ptr [esp+10h]
+  10001FE0: mov         dword ptr [esp+10h],ebp
+  10001FE4: lea         ebp,[esp+10h]
+  10001FE8: sub         esp,eax
+  10001FEA: push        ebx
+  10001FEB: push        esi
+  10001FEC: push        edi
+  10001FED: mov         eax,dword ptr ds:[1000500Ch]
+  10001FF2: xor         dword ptr [ebp-4],eax
+  10001FF5: xor         eax,ebp
+  10001FF7: mov         dword ptr [ebp-1Ch],eax
+  10001FFA: push        eax
+  10001FFB: mov         dword ptr [ebp-18h],esp
+  10001FFE: push        dword ptr [ebp-8]
+  10002001: mov         eax,dword ptr [ebp-4]
+  10002004: mov         dword ptr [ebp-4],0FFFFFFFEh
+  1000200B: mov         dword ptr [ebp-8],eax
+  1000200E: lea         eax,[ebp-10h]
+  10002011: mov         dword ptr fs:[00000000h],eax
+  10002017: bnd ret
+  10002019: mov         ecx,dword ptr [ebp-1Ch]
+  1000201C: xor         ecx,ebp
+  1000201E: bnd call    10001BA1
+  10002024: bnd jmp     10001FB6
+  1000202A: push        ebp
+  1000202B: mov         ebp,esp
+  1000202D: push        dword ptr [ebp+14h]
+  10002030: push        dword ptr [ebp+10h]
+  10002033: push        dword ptr [ebp+0Ch]
+  10002036: push        dword ptr [ebp+8]
+  10002039: push        10001BA1h
+  1000203E: push        1000500Ch
+  10002043: call        10002774
+  10002048: add         esp,18h
+  1000204B: pop         ebp
+  1000204C: ret
+  1000204D: push        ebp
+  1000204E: mov         ebp,esp
+  10002050: jmp         10002071
+  10002052: push        dword ptr [ebp+8]
+  10002055: call        100027D4
+  1000205A: pop         ecx
+  1000205B: test        eax,eax
+  1000205D: jne         10002071
+  1000205F: cmp         dword ptr [ebp+8],0FFFFFFFFh
+  10002063: jne         1000206C
+  10002065: call        10002688
+  1000206A: jmp         10002071
+  1000206C: call        1000266B
+  10002071: push        dword ptr [ebp+8]
+  10002074: call        100027DA
+  10002079: pop         ecx
+  1000207A: test        eax,eax
+  1000207C: je          10002052
+  1000207E: pop         ebp
+  1000207F: ret
+  10002080: push        ebp
+  10002081: mov         ebp,esp
+  10002083: and         dword ptr ds:[1000539Ch],0
+  1000208A: sub         esp,28h
+  1000208D: push        ebx
+  1000208E: xor         ebx,ebx
+  10002090: inc         ebx
+  10002091: or          dword ptr ds:[10005010h],ebx
+  10002097: push        0Ah
+  10002099: call        100026B2
+  1000209E: test        eax,eax
+  100020A0: je          10002213
+  100020A6: and         dword ptr [ebp-10h],0
+  100020AA: xor         eax,eax
+  100020AC: or          dword ptr ds:[10005010h],2
+  100020B3: xor         ecx,ecx
+  100020B5: push        esi
+  100020B6: push        edi
+  100020B7: mov         dword ptr ds:[1000539Ch],ebx
+  100020BD: lea         edi,[ebp-28h]
+  100020C0: push        ebx
+  100020C1: cpuid
+  100020C3: mov         esi,ebx
+  100020C5: pop         ebx
+  100020C6: mov         dword ptr [edi],eax
+  100020C8: mov         dword ptr [edi+4],esi
+  100020CB: mov         dword ptr [edi+8],ecx
+  100020CE: mov         dword ptr [edi+0Ch],edx
+  100020D1: mov         eax,dword ptr [ebp-28h]
+  100020D4: mov         ecx,dword ptr [ebp-1Ch]
+  100020D7: mov         dword ptr [ebp-8],eax
+  100020DA: xor         ecx,49656E69h
+  100020E0: mov         eax,dword ptr [ebp-20h]
+  100020E3: xor         eax,6C65746Eh
+  100020E8: or          ecx,eax
+  100020EA: mov         eax,dword ptr [ebp-24h]
+  100020ED: push        1
+  100020EF: xor         eax,756E6547h
+  100020F4: or          ecx,eax
+  100020F6: pop         eax
+  100020F7: push        0
+  100020F9: pop         ecx
+  100020FA: push        ebx
+  100020FB: cpuid
+  100020FD: mov         esi,ebx
+  100020FF: pop         ebx
+  10002100: mov         dword ptr [edi],eax
+  10002102: mov         dword ptr [edi+4],esi
+  10002105: mov         dword ptr [edi+8],ecx
+  10002108: mov         dword ptr [edi+0Ch],edx
+  1000210B: jne         10002150
+  1000210D: mov         eax,dword ptr [ebp-28h]
+  10002110: and         eax,0FFF3FF0h
+  10002115: cmp         eax,106C0h
+  1000211A: je          1000213F
+  1000211C: cmp         eax,20660h
+  10002121: je          1000213F
+  10002123: cmp         eax,20670h
+  10002128: je          1000213F
+  1000212A: cmp         eax,30650h
+  1000212F: je          1000213F
+  10002131: cmp         eax,30660h
+  10002136: je          1000213F
+  10002138: cmp         eax,30670h
+  1000213D: jne         10002150
+  1000213F: mov         edi,dword ptr ds:[100053A0h]
+  10002145: or          edi,1
+  10002148: mov         dword ptr ds:[100053A0h],edi
+  1000214E: jmp         10002156
+  10002150: mov         edi,dword ptr ds:[100053A0h]
+  10002156: cmp         dword ptr [ebp-8],7
+  1000215A: mov         eax,dword ptr [ebp-1Ch]
+  1000215D: mov         dword ptr [ebp-18h],eax
+  10002160: mov         eax,dword ptr [ebp-20h]
+  10002163: mov         dword ptr [ebp-4],eax
+  10002166: mov         dword ptr [ebp-14h],eax
+  10002169: jl          1000219D
+  1000216B: push        7
+  1000216D: pop         eax
+  1000216E: xor         ecx,ecx
+  10002170: push        ebx
+  10002171: cpuid
+  10002173: mov         esi,ebx
+  10002175: pop         ebx
+  10002176: lea         ebx,[ebp-28h]
+  10002179: mov         dword ptr [ebx],eax
+  1000217B: mov         dword ptr [ebx+4],esi
+  1000217E: mov         dword ptr [ebx+8],ecx
+  10002181: mov         dword ptr [ebx+0Ch],edx
+  10002184: mov         eax,dword ptr [ebp-24h]
+  10002187: test        eax,200h
+  1000218C: mov         dword ptr [ebp-10h],eax
+  1000218F: mov         eax,dword ptr [ebp-4]
+  10002192: je          1000219D
+  10002194: or          edi,2
+  10002197: mov         dword ptr ds:[100053A0h],edi
+  1000219D: pop         edi
+  1000219E: pop         esi
+  1000219F: test        eax,100000h
+  100021A4: je          10002213
+  100021A6: or          dword ptr ds:[10005010h],4
+  100021AD: mov         dword ptr ds:[1000539Ch],2
+  100021B7: test        eax,8000000h
+  100021BC: je          10002213
+  100021BE: test        eax,10000000h
+  100021C3: je          10002213
+  100021C5: xor         ecx,ecx
+  100021C7: xgetbv
+  100021CA: mov         dword ptr [ebp-0Ch],eax
+  100021CD: mov         dword ptr [ebp-8],edx
+  100021D0: mov         eax,dword ptr [ebp-0Ch]
+  100021D3: mov         ecx,dword ptr [ebp-8]
+  100021D6: and         eax,6
+  100021D9: xor         ecx,ecx
+  100021DB: cmp         eax,6
+  100021DE: jne         10002213
+  100021E0: test        ecx,ecx
+  100021E2: jne         10002213
+  100021E4: mov         eax,dword ptr ds:[10005010h]
+  100021E9: or          eax,8
+  100021EC: mov         dword ptr ds:[1000539Ch],3
+  100021F6: test        byte ptr [ebp-10h],20h
+  100021FA: mov         dword ptr ds:[10005010h],eax
+  100021FF: je          10002213
+  10002201: or          eax,20h
+  10002204: mov         dword ptr ds:[1000539Ch],5
+  1000220E: mov         dword ptr ds:[10005010h],eax
+  10002213: xor         eax,eax
+  10002215: pop         ebx
+  10002216: mov         esp,ebp
+  10002218: pop         ebp
+  10002219: ret
+  1000221A: xor         eax,eax
+  1000221C: inc         eax
+  1000221D: ret
+  1000221E: xor         eax,eax
+  10002220: cmp         dword ptr ds:[10005014h],eax
+  10002226: setne       al
+  10002229: ret
+  1000222A: push        ebp
+  1000222B: mov         ebp,esp
+  1000222D: sub         esp,324h
+  10002233: push        ebx
+  10002234: push        esi
+  10002235: push        17h
+  10002237: call        100026B2
+  1000223C: test        eax,eax
+  1000223E: je          10002245
+  10002240: mov         ecx,dword ptr [ebp+8]
+  10002243: int         29h
+  10002245: xor         esi,esi
+  10002247: lea         eax,[ebp+FFFFFCDCh]
+  1000224D: push        2CCh
+  10002252: push        esi
+  10002253: push        eax
+  10002254: mov         dword ptr ds:[100053A4h],esi
+  1000225A: call        10002768
+  1000225F: add         esp,0Ch
+  10002262: mov         dword ptr [ebp+FFFFFD8Ch],eax
+  10002268: mov         dword ptr [ebp+FFFFFD88h],ecx
+  1000226E: mov         dword ptr [ebp+FFFFFD84h],edx
+  10002274: mov         dword ptr [ebp+FFFFFD80h],ebx
+  1000227A: mov         dword ptr [ebp+FFFFFD7Ch],esi
+  10002280: mov         dword ptr [ebp+FFFFFD78h],edi
+  10002286: mov         word ptr [ebp+FFFFFDA4h],ss
+  1000228D: mov         word ptr [ebp+FFFFFD98h],cs
+  10002294: mov         word ptr [ebp+FFFFFD74h],ds
+  1000229B: mov         word ptr [ebp+FFFFFD70h],es
+  100022A2: mov         word ptr [ebp+FFFFFD6Ch],fs
+  100022A9: mov         word ptr [ebp+FFFFFD68h],gs
+  100022B0: pushfd
+  100022B1: pop         dword ptr [ebp+FFFFFD9Ch]
+  100022B7: mov         eax,dword ptr [ebp+4]
+  100022BA: mov         dword ptr [ebp+FFFFFD94h],eax
+  100022C0: lea         eax,[ebp+4]
+  100022C3: mov         dword ptr [ebp+FFFFFDA0h],eax
+  100022C9: mov         dword ptr [ebp+FFFFFCDCh],10001h
+  100022D3: mov         eax,dword ptr [eax-4]
+  100022D6: push        50h
+  100022D8: mov         dword ptr [ebp+FFFFFD90h],eax
+  100022DE: lea         eax,[ebp-58h]
+  100022E1: push        esi
+  100022E2: push        eax
+  100022E3: call        10002768
+  100022E8: mov         eax,dword ptr [ebp+4]
+  100022EB: add         esp,0Ch
+  100022EE: mov         dword ptr [ebp-58h],40000015h
+  100022F5: mov         dword ptr [ebp-54h],1
+  100022FC: mov         dword ptr [ebp-4Ch],eax
+  100022FF: call        dword ptr ds:[10003024h]
+  10002305: push        esi
+  10002306: lea         ebx,[eax-1]
+  10002309: neg         ebx
+  1000230B: lea         eax,[ebp-58h]
+  1000230E: mov         dword ptr [ebp-8],eax
+  10002311: lea         eax,[ebp+FFFFFCDCh]
+  10002317: sbb         bl,bl
+  10002319: mov         dword ptr [ebp-4],eax
+  1000231C: inc         bl
+  1000231E: call        dword ptr ds:[1000301Ch]
+  10002324: lea         eax,[ebp-8]
+  10002327: push        eax
+  10002328: call        dword ptr ds:[10003020h]
+  1000232E: test        eax,eax
+  10002330: jne         1000233F
+  10002332: movzx       eax,bl
+  10002335: neg         eax
+  10002337: sbb         eax,eax
+  10002339: and         dword ptr ds:[100053A4h],eax
+  1000233F: pop         esi
+  10002340: pop         ebx
+  10002341: mov         esp,ebp
+  10002343: pop         ebp
+  10002344: ret
+  10002345: push        ebp
+  10002346: mov         ebp,esp
+  10002348: push        0
+  1000234A: call        dword ptr ds:[1000301Ch]
+  10002350: push        dword ptr [ebp+8]
+  10002353: call        dword ptr ds:[10003020h]
+  10002359: push        0C0000409h
+  1000235E: call        dword ptr ds:[10003018h]
+  10002364: push        eax
+  10002365: call        dword ptr ds:[10003014h]
+  1000236B: pop         ebp
+  1000236C: ret
+  1000236D: push        ebp
+  1000236E: mov         ebp,esp
+  10002370: sub         esp,324h
+  10002376: push        17h
+  10002378: call        100026B2
+  1000237D: test        eax,eax
+  1000237F: je          10002386
+  10002381: push        2
+  10002383: pop         ecx
+  10002384: int         29h
+  10002386: mov         dword ptr ds:[100054A8h],eax
+  1000238B: mov         dword ptr ds:[100054A4h],ecx
+  10002391: mov         dword ptr ds:[100054A0h],edx
+  10002397: mov         dword ptr ds:[1000549Ch],ebx
+  1000239D: mov         dword ptr ds:[10005498h],esi
+  100023A3: mov         dword ptr ds:[10005494h],edi
+  100023A9: mov         word ptr ds:[100054C0h],ss
+  100023B0: mov         word ptr ds:[100054B4h],cs
+  100023B7: mov         word ptr ds:[10005490h],ds
+  100023BE: mov         word ptr ds:[1000548Ch],es
+  100023C5: mov         word ptr ds:[10005488h],fs
+  100023CC: mov         word ptr ds:[10005484h],gs
+  100023D3: pushfd
+  100023D4: pop         dword ptr ds:[100054B8h]
+  100023DA: mov         eax,dword ptr [ebp]
+  100023DD: mov         dword ptr ds:[100054ACh],eax
+  100023E2: mov         eax,dword ptr [ebp+4]
+  100023E5: mov         dword ptr ds:[100054B0h],eax
+  100023EA: lea         eax,[ebp+8]
+  100023ED: mov         dword ptr ds:[100054BCh],eax
+  100023F2: mov         eax,dword ptr [ebp+FFFFFCDCh]
+  100023F8: mov         dword ptr ds:[100053F8h],10001h
+  10002402: mov         eax,dword ptr ds:[100054B0h]
+  10002407: mov         dword ptr ds:[100053B4h],eax
+  1000240C: mov         dword ptr ds:[100053A8h],0C0000409h
+  10002416: mov         dword ptr ds:[100053ACh],1
+  10002420: mov         dword ptr ds:[100053B8h],1
+  1000242A: push        4
+  1000242C: pop         eax
+  1000242D: imul        eax,eax,0
+  10002430: mov         dword ptr [eax+100053BCh],2
+  1000243A: push        4
+  1000243C: pop         eax
+  1000243D: imul        eax,eax,0
+  10002440: mov         ecx,dword ptr ds:[1000500Ch]
+  10002446: mov         dword ptr [ebp+eax-8],ecx
+  1000244A: push        4
+  1000244C: pop         eax
+  1000244D: shl         eax,0
+  10002450: mov         ecx,dword ptr ds:[10005008h]
+  10002456: mov         dword ptr [ebp+eax-8],ecx
+  1000245A: push        1000343Ch
+  1000245F: call        10002345
+  10002464: mov         esp,ebp
+  10002466: pop         ebp
+  10002467: ret
+  10002468: push        ebp
+  10002469: mov         ebp,esp
+  1000246B: sub         esp,14h
+  1000246E: and         dword ptr [ebp-0Ch],0
+  10002472: and         dword ptr [ebp-8],0
+  10002476: mov         eax,dword ptr ds:[1000500Ch]
+  1000247B: push        esi
+  1000247C: push        edi
+  1000247D: mov         edi,0BB40E64Eh
+  10002482: mov         esi,0FFFF0000h
+  10002487: cmp         eax,edi
+  10002489: je          10002498
+  1000248B: test        esi,eax
+  1000248D: je          10002498
+  1000248F: not         eax
+  10002491: mov         dword ptr ds:[10005008h],eax
+  10002496: jmp         100024FE
+  10002498: lea         eax,[ebp-0Ch]
+  1000249B: push        eax
+  1000249C: call        dword ptr ds:[10003004h]
+  100024A2: mov         eax,dword ptr [ebp-8]
+  100024A5: xor         eax,dword ptr [ebp-0Ch]
+  100024A8: mov         dword ptr [ebp-4],eax
+  100024AB: call        dword ptr ds:[10003008h]
+  100024B1: xor         dword ptr [ebp-4],eax
+  100024B4: call        dword ptr ds:[1000300Ch]
+  100024BA: xor         dword ptr [ebp-4],eax
+  100024BD: lea         eax,[ebp-14h]
+  100024C0: push        eax
+  100024C1: call        dword ptr ds:[10003010h]
+  100024C7: mov         ecx,dword ptr [ebp-10h]
+  100024CA: lea         eax,[ebp-4]
+  100024CD: xor         ecx,dword ptr [ebp-14h]
+  100024D0: xor         ecx,dword ptr [ebp-4]
+  100024D3: xor         ecx,eax
+  100024D5: cmp         ecx,edi
+  100024D7: jne         100024E0
+  100024D9: mov         ecx,0BB40E64Fh
+  100024DE: jmp         100024F0
+  100024E0: test        esi,ecx
+  100024E2: jne         100024F0
+  100024E4: mov         eax,ecx
+  100024E6: or          eax,4711h
+  100024EB: shl         eax,10h
+  100024EE: or          ecx,eax
+  100024F0: mov         dword ptr ds:[1000500Ch],ecx
+  100024F6: not         ecx
+  100024F8: mov         dword ptr ds:[10005008h],ecx
+  100024FE: pop         edi
+  100024FF: pop         esi
+  10002500: mov         esp,ebp
+  10002502: pop         ebp
+  10002503: ret
+  10002504: push        100056C8h
+  10002509: call        dword ptr ds:[10003000h]
+  1000250F: ret
+  10002510: push        100056C8h
+  10002515: call        1000277A
+  1000251A: pop         ecx
+  1000251B: ret
+  1000251C: mov         eax,100056D0h
+  10002521: ret
+  10002522: call        100012B0
+  10002527: mov         ecx,dword ptr [eax+4]
+  1000252A: or          dword ptr [eax],4
+  1000252D: mov         dword ptr [eax+4],ecx
+  10002530: call        1000251C
+  10002535: mov         ecx,dword ptr [eax+4]
+  10002538: or          dword ptr [eax],2
+  1000253B: mov         dword ptr [eax+4],ecx
+  1000253E: ret
+  1000253F: mov         eax,10005714h
+  10002544: ret
+  10002545: push        ebx
+  10002546: push        esi
+  10002547: mov         esi,10003C54h
+  1000254C: mov         ebx,10003C54h
+  10002551: cmp         esi,ebx
+  10002553: jae         1000256D
+  10002555: push        edi
+  10002556: mov         edi,dword ptr [esi]
+  10002558: test        edi,edi
+  1000255A: je          10002565
+  1000255C: mov         ecx,edi
+  1000255E: call        10001EDD
+  10002563: call        edi
+  10002565: add         esi,4
+  10002568: cmp         esi,ebx
+  1000256A: jb          10002556
+  1000256C: pop         edi
+  1000256D: pop         esi
+  1000256E: pop         ebx
+  1000256F: ret
+  10002570: push        ebx
+  10002571: push        esi
+  10002572: mov         esi,10003C5Ch
+  10002577: mov         ebx,10003C5Ch
+  1000257C: cmp         esi,ebx
+  1000257E: jae         10002598
+  10002580: push        edi
+  10002581: mov         edi,dword ptr [esi]
+  10002583: test        edi,edi
+  10002585: je          10002590
+  10002587: mov         ecx,edi
+  10002589: call        10001EDD
+  1000258E: call        edi
+  10002590: add         esi,4
+  10002593: cmp         esi,ebx
+  10002595: jb          10002581
+  10002597: pop         edi
+  10002598: pop         esi
+  10002599: pop         ebx
+  1000259A: ret
+  1000259B: push        ebp
+  1000259C: mov         ebp,esp
+  1000259E: push        esi
+  1000259F: push        dword ptr [ebp+8]
+  100025A2: mov         esi,ecx
+  100025A4: call        10002601
+  100025A9: mov         dword ptr [esi],10003468h
+  100025AF: mov         eax,esi
+  100025B1: pop         esi
+  100025B2: pop         ebp
+  100025B3: ret         4
+  100025B6: and         dword ptr [ecx+4],0
+  100025BA: mov         eax,ecx
+  100025BC: and         dword ptr [ecx+8],0
+  100025C0: mov         dword ptr [ecx+4],10003470h
+  100025C7: mov         dword ptr [ecx],10003468h
+  100025CD: ret
+  100025CE: push        ebp
+  100025CF: mov         ebp,esp
+  100025D1: push        esi
+  100025D2: push        dword ptr [ebp+8]
+  100025D5: mov         esi,ecx
+  100025D7: call        10002601
+  100025DC: mov         dword ptr [esi],10003484h
+  100025E2: mov         eax,esi
+  100025E4: pop         esi
+  100025E5: pop         ebp
+  100025E6: ret         4
+  100025E9: and         dword ptr [ecx+4],0
+  100025ED: mov         eax,ecx
+  100025EF: and         dword ptr [ecx+8],0
+  100025F3: mov         dword ptr [ecx+4],1000348Ch
+  100025FA: mov         dword ptr [ecx],10003484h
+  10002600: ret
+  10002601: push        ebp
+  10002602: mov         ebp,esp
+  10002604: push        esi
+  10002605: mov         esi,ecx
+  10002607: lea         eax,[esi+4]
+  1000260A: mov         dword ptr [esi],10003448h
+  10002610: and         dword ptr [eax],0
+  10002613: and         dword ptr [eax+4],0
+  10002617: push        eax
+  10002618: mov         eax,dword ptr [ebp+8]
+  1000261B: add         eax,4
+  1000261E: push        eax
+  1000261F: call        10002780
+  10002624: pop         ecx
+  10002625: pop         ecx
+  10002626: mov         eax,esi
+  10002628: pop         esi
+  10002629: pop         ebp
+  1000262A: ret         4
+  1000262D: lea         eax,[ecx+4]
+  10002630: mov         dword ptr [ecx],10003448h
+  10002636: push        eax
+  10002637: call        10002786
+  1000263C: pop         ecx
+  1000263D: ret
+  1000263E: push        ebp
+  1000263F: mov         ebp,esp
+  10002641: push        esi
+  10002642: mov         esi,ecx
+  10002644: lea         eax,[esi+4]
+  10002647: mov         dword ptr [esi],10003448h
+  1000264D: push        eax
+  1000264E: call        10002786
+  10002653: test        byte ptr [ebp+8],1
+  10002657: pop         ecx
+  10002658: je          10002664
+  1000265A: push        0Ch
+  1000265C: push        esi
+  1000265D: call        10001B93
+  10002662: pop         ecx
+  10002663: pop         ecx
+  10002664: mov         eax,esi
+  10002666: pop         esi
+  10002667: pop         ebp
+  10002668: ret         4
+  1000266B: push        ebp
+  1000266C: mov         ebp,esp
+  1000266E: sub         esp,0Ch
+  10002671: lea         ecx,[ebp-0Ch]
+  10002674: call        100025B6
+  10002679: push        10003D74h
+  1000267E: lea         eax,[ebp-0Ch]
+  10002681: push        eax
+  10002682: call        1000278C
+  10002687: int         3
+  10002688: push        ebp
+  10002689: mov         ebp,esp
+  1000268B: sub         esp,0Ch
+  1000268E: lea         ecx,[ebp-0Ch]
+  10002691: call        100025E9
+  10002696: push        10003DC8h
+  1000269B: lea         eax,[ebp-0Ch]
+  1000269E: push        eax
+  1000269F: call        1000278C
+  100026A4: int         3
+  100026A5: mov         eax,dword ptr [ecx+4]
+  100026A8: test        eax,eax
+  100026AA: jne         100026B1
+  100026AC: mov         eax,10003450h
+  100026B1: ret
+  100026B2: jmp         dword ptr ds:[10003028h]
+  100026B8: push        esi
+  100026B9: mov         esi,ecx
+  100026BB: call        1000270B
+  100026C0: mov         eax,10000000h
+  100026C5: mov         dword ptr [esi],38h
+  100026CB: lea         ecx,[esi+14h]
+  100026CE: mov         dword ptr [esi+8],eax
+  100026D1: mov         dword ptr [esi+4],eax
+  100026D4: mov         dword ptr [esi+0Ch],0E00h
+  100026DB: mov         dword ptr [esi+10h],100034A4h
+  100026E2: call        10001458
+  100026E7: test        eax,eax
+  100026E9: jns         10002707
+  100026EB: call        dword ptr ds:[10003024h]
+  100026F1: test        eax,eax
+  100026F3: je          10002700
+  100026F5: push        100034B8h
+  100026FA: call        dword ptr ds:[10003040h]
+  10002700: mov         byte ptr ds:[1000527Ch],1
+  10002707: mov         eax,esi
+  10002709: pop         esi
+  1000270A: ret
+  1000270B: push        esi
+  1000270C: push        edi
+  1000270D: mov         esi,ecx
+  1000270F: xor         edi,edi
+  10002711: push        18h
+  10002713: push        edi
+  10002714: lea         eax,[esi+14h]
+  10002717: push        eax
+  10002718: call        10002768
+  1000271D: add         esp,0Ch
+  10002720: mov         dword ptr [esi+2Ch],edi
+  10002723: mov         dword ptr [esi+30h],edi
+  10002726: mov         eax,esi
+  10002728: mov         dword ptr [esi+34h],edi
+  1000272B: pop         edi
+  1000272C: pop         esi
+  1000272D: ret
+  1000272E: push        esi
+  1000272F: mov         esi,ecx
+  10002731: lea         eax,[esi+14h]
+  10002734: push        eax
+  10002735: call        dword ptr ds:[10003044h]
+  1000273B: lea         ecx,[esi+2Ch]
+  1000273E: pop         esi
+  1000273F: jmp         10002744
+  10002744: push        esi
+  10002745: mov         esi,ecx
+  10002747: cmp         dword ptr [esi],0
+  1000274A: je          10002757
+  1000274C: push        dword ptr [esi]
+  1000274E: call        10002792
+  10002753: and         dword ptr [esi],0
+  10002756: pop         ecx
+  10002757: and         dword ptr [esi+4],0
+  1000275B: and         dword ptr [esi+8],0
+  1000275F: pop         esi
+  10002760: ret
+  10002761: int         3
+  10002762: jmp         dword ptr ds:[10003068h]
+  10002768: jmp         dword ptr ds:[1000306Ch]
+  1000276E: jmp         dword ptr ds:[10003070h]
+  10002774: jmp         dword ptr ds:[10003074h]
+  1000277A: jmp         dword ptr ds:[10003078h]
+  10002780: jmp         dword ptr ds:[1000307Ch]
+  10002786: jmp         dword ptr ds:[10003060h]
+  1000278C: jmp         dword ptr ds:[10003064h]
+  10002792: jmp         dword ptr ds:[10003084h]
+  10002798: jmp         dword ptr ds:[100030B8h]
+  1000279E: jmp         dword ptr ds:[10003094h]
+  100027A4: jmp         dword ptr ds:[10003098h]
+  100027AA: jmp         dword ptr ds:[1000309Ch]
+  100027B0: jmp         dword ptr ds:[100030A0h]
+  100027B6: jmp         dword ptr ds:[100030A4h]
+  100027BC: jmp         dword ptr ds:[100030A8h]
+  100027C2: jmp         dword ptr ds:[100030ACh]
+  100027C8: jmp         dword ptr ds:[100030B0h]
+  100027CE: jmp         dword ptr ds:[100030B4h]
+  100027D4: jmp         dword ptr ds:[1000308Ch]
+  100027DA: jmp         dword ptr ds:[10003088h]
+  100027E0: jmp         dword ptr ds:[100031C0h]
+  100027E6: jmp         dword ptr ds:[100031C4h]
+  100027EC: jmp         dword ptr ds:[100031C8h]
+  100027F2: jmp         dword ptr ds:[100031CCh]
+  100027F8: jmp         dword ptr ds:[100031D0h]
+  100027FE: jmp         dword ptr ds:[100031D4h]
+  10002804: jmp         dword ptr ds:[100031D8h]
+  1000280A: jmp         dword ptr ds:[100031DCh]
+  10002810: jmp         dword ptr ds:[100031E0h]
+  10002816: jmp         dword ptr ds:[100031E4h]
+  1000281C: jmp         dword ptr ds:[100031E8h]
+  10002822: jmp         dword ptr ds:[100031ECh]
+  10002828: jmp         dword ptr ds:[100031F0h]
+  1000282E: jmp         dword ptr ds:[100031F4h]
+  10002834: jmp         dword ptr ds:[100031F8h]
+  1000283A: jmp         dword ptr ds:[100031FCh]
+  10002840: push        ebp
+  10002841: mov         ebp,esp
+  10002843: cmp         dword ptr ds:[100033B0h],0
+  1000284A: je          10002877
+  1000284C: push        100033B0h
+  10002851: call        100028C2
+  10002856: pop         ecx
+  10002857: test        eax,eax
+  10002859: je          1000287A
+  1000285B: push        esi
+  1000285C: push        dword ptr [ebp+10h]
+  1000285F: mov         esi,dword ptr ds:[100033B0h]
+  10002865: mov         ecx,esi
+  10002867: push        dword ptr [ebp+0Ch]
+  1000286A: push        dword ptr [ebp+8]
+  1000286D: call        10001EDD
+  10002872: call        esi
+  10002874: pop         esi
+  10002875: jmp         1000287A
+  10002877: xor         eax,eax
+  10002879: inc         eax
+  1000287A: pop         ebp
+  1000287B: ret         0Ch
+  1000287E: push        ebp
+  1000287F: mov         ebp,esp
+  10002881: mov         eax,dword ptr [ebp+8]
+  10002884: push        esi
+  10002885: push        edi
+  10002886: xor         esi,esi
+  10002888: mov         ecx,dword ptr [eax+3Ch]
+  1000288B: add         ecx,eax
+  1000288D: movzx       eax,word ptr [ecx+14h]
+  10002891: lea         edx,[ecx+18h]
+  10002894: movzx       edi,word ptr [ecx+6]
+  10002898: add         edx,eax
+  1000289A: test        edi,edi
+  1000289C: je          100028B8
+  1000289E: mov         ecx,dword ptr [ebp+0Ch]
+  100028A1: cmp         ecx,dword ptr [edx+0Ch]
+  100028A4: jb          100028B0
+  100028A6: mov         eax,dword ptr [edx+8]
+  100028A9: add         eax,dword ptr [edx+0Ch]
+  100028AC: cmp         ecx,eax
+  100028AE: jb          100028BE
+  100028B0: inc         esi
+  100028B1: add         edx,28h
+  100028B4: cmp         esi,edi
+  100028B6: jb          100028A1
+  100028B8: xor         eax,eax
+  100028BA: pop         edi
+  100028BB: pop         esi
+  100028BC: pop         ebp
+  100028BD: ret
+  100028BE: mov         eax,edx
+  100028C0: jmp         100028BA
+  100028C2: push        8
+  100028C4: push        10003E08h
+  100028C9: call        10001F70
+  100028CE: and         dword ptr [ebp-4],0
+  100028D2: mov         eax,5A4Dh
+  100028D7: cmp         word ptr ds:[10000000h],ax
+  100028DE: jne         10002940
+  100028E0: mov         eax,dword ptr ds:[1000003Ch]
+  100028E5: cmp         dword ptr [eax+10000000h],4550h
+  100028EF: jne         10002940
+  100028F1: mov         ecx,10Bh
+  100028F6: cmp         word ptr [eax+10000018h],cx
+  100028FD: jne         10002940
+  100028FF: mov         eax,dword ptr [ebp+8]
+  10002902: mov         ecx,10000000h
+  10002907: sub         eax,ecx
+  10002909: push        eax
+  1000290A: push        ecx
+  1000290B: call        1000287E
+  10002910: pop         ecx
+  10002911: pop         ecx
+  10002912: test        eax,eax
+  10002914: je          10002940
+  10002916: mov         eax,dword ptr [eax+24h]
+  10002919: shr         eax,1Fh
+  1000291C: not         eax
+  1000291E: and         eax,1
+  10002921: mov         dword ptr [ebp-4],0FFFFFFFEh
+  10002928: jmp         10002949
+  1000292A: mov         eax,dword ptr [ebp-14h]
+  1000292D: mov         eax,dword ptr [eax]
+  1000292F: xor         ecx,ecx
+  10002931: cmp         dword ptr [eax],0C0000005h
+  10002937: sete        cl
+  1000293A: mov         eax,ecx
+  1000293C: ret
+  1000293D: mov         esp,dword ptr [ebp-18h]
+  10002940: mov         dword ptr [ebp-4],0FFFFFFFEh
+  10002947: xor         eax,eax
+  10002949: call        10001FB6
+  1000294E: ret
+  1000294F: mov         al,1
+  10002951: ret
+  10002952: int         3
+  10002953: int         3
+  10002954: int         3
+  10002955: int         3
+  10002956: int         3
+  10002957: int         3
+  10002958: int         3
+  10002959: int         3
+  1000295A: int         3
+  1000295B: int         3
+  1000295C: int         3
+  1000295D: int         3
+  1000295E: int         3
+  1000295F: int         3
+  10002960: lea         ecx,[ebp-14h]
+  10002963: jmp         100012F0
+  10002968: mov         edx,dword ptr [esp+8]
+  1000296C: lea         eax,[edx+0Ch]
+  1000296F: mov         ecx,dword ptr [edx-18h]
+  10002972: xor         ecx,eax
+  10002974: call        10001BA1
+  10002979: mov         eax,10003C68h
+  1000297E: jmp         10002762
+  10002983: push        dword ptr [ebp-1Ch]
+  10002986: call        1000172E
+  1000298B: ret
+  1000298C: lea         ecx,[ebp-20h]
+  1000298F: jmp         100012F0
+  10002994: mov         edx,dword ptr [esp+8]
+  10002998: lea         eax,[edx+0Ch]
+  1000299B: mov         ecx,dword ptr [edx-28h]
+  1000299E: xor         ecx,eax
+  100029A0: call        10001BA1
+  100029A5: mov         eax,10003CD0h
+  100029AA: jmp         10002762
+  100029AF: int         3
+  100029B0: mov         ecx,100051A0h
+  100029B5: jmp         10001446
+  100029BA: mov         ecx,100052A0h
+  100029BF: jmp         100027F2
+  100029C4: mov         ecx,100056D8h
+  100029C9: jmp         1000272E
+
+  Summary
+
+        1000 .data
+        1000 .gfids
+        2000 .rdata
+        1000 .reloc
+        1000 .rsrc
+        2000 .text
+        1000 .tls

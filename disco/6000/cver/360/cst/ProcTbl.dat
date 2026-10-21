@@ -1,0 +1,110 @@
+﻿@JAPANESE                                                                      
+@ENGLISH                                                                       
+@T_CHINESE                                                                     
+@S_CHINESE                                                                     
+@KOREAN                                                                        
+ALI			標準アライメント
+ALI			Standard alignment
+ALI			標準對準
+ALI			标准对准
+ALI			표준 얼라인먼트 
+ALI_FAST	高速アライメント
+ALI_FAST	Alignment fast
+ALI_FAST	高速對準
+ALI_FAST	高速对准
+ALI_FAST	고속 얼라인먼트
+ALI_CSP		測長アライメント
+ALI_CSP		Measuring Alignment
+ALI_CSP		測長對準
+ALI_CSP		测长对准
+ALI_CSP		측장 얼라인먼트
+ALI_REF		リファレンスダイアライメント
+ALI_REF		Alignment with reffering die
+ALI_REF		參考模具對準
+ALI_REF		参考模具对准
+ALI_REF		리퍼런스 다이 얼라인먼트
+ALI_BCR		バーコード認識
+ALI_BCR		Alignment for barcode recognization
+ALI_BCR		條形碼識別
+ALI_BCR		条形码识别 
+ALI_BCR		바코드 인식
+ALI_DUAL	デュアル顕微鏡アライメント
+ALI_DUAL        Dual scope alignment
+ALI_DUAL        雙顯微鏡對準
+ALI_DUAL        双显微镜对准
+ALI_DUAL        듀얼 현미경 얼라인먼트
+ALIFRONT	Yフロントアライメント
+ALIFRONT	Y-Front alignment
+ALIFRONT	Y前方對準
+ALIFRONT	Y前方对准
+ALIFRONT	Y front 얼라인먼트
+ALI_SP		特殊アライメント
+ALI_SP		Special alignment
+ALI_SP		特殊對準
+ALI_SP		特殊对准
+ALI_SP		특수 얼라인먼트
+ALIANGLE	角度認識
+ALIANGLE	Angle Recognition
+ALIANGLE	Angle Recognition
+ALIANGLE	Angle Recognition
+ALIANGLE	각도인식
+ALI_NSD		排圧による上面測定
+ALI_NSD		Non-contacting surface measurement
+ALI_NSD		Non-contacting surface measurement
+ALI_NSD		Non-contacting surface measurement
+ALI_NSD		Non-contacting surface measurement
+ALI_CSPC	コンディショニング アライメント
+ALI_CSPC	Conditioning Alignment
+ALI_CSPC	Conditioning Alignment
+ALI_CSPC	Conditioning Alignment
+ALI_CSPC	Conditioning Alignment
+CUT			標準カット
+CUT			Standard cut
+CUT			標準切割
+CUT			标准切割 
+CUT			표준 컷
+CUT_CSP		測長カット
+CUT_CSP		Measuring Cut
+CUT_CSP		測長切割
+CUT_CSP		测长切割 
+CUT_CSP		측장 컷
+CUT_S		高速標準カット
+CUT_S		Standard cut fast
+CUT_S		Standard cut fast
+CUT_S		Standard cut fast
+CUT_S		Standard cut fast
+CUT_CSP_S	高速測長カット
+CUT_CSP_S	Measuring cut fast
+CUT_CSP_S	Measuring cut fast
+CUT_CSP_S	Measuring cut fast
+CUT_CSP_S	Measuring cut fast
+CUT_CSPC	コンディショニング カット
+CUT_CSPC	Conditioning Cut
+CUT_CSPC	Conditioning Cut
+CUT_CSPC	Conditioning Cut
+CUT_CSPC	Conditioning Cut
+ALI_3EDGE	3点エッジアライメント
+ALI_3EDGE	3 point edge alignment
+ALI_3EDGE	3 point edge alignment
+ALI_3EDGE	3 point edge alignment
+ALI_3EDGE	3 point edge alignment
+ALI_3EDGE_LITE	3点エッジアライメント(簡易)
+ALI_3EDGE_LITE	3 point edge alignment(lite)
+ALI_3EDGE_LITE	3 point edge alignment(lite)
+ALI_3EDGE_LITE	3 point edge alignment(lite)
+ALI_3EDGE_LITE	3 point edge alignment(lite)
+CUT_CIRCLE	サークルカット
+CUT_CIRCLE	Circle Cut
+CUT_CIRCLE	Circle Cut
+CUT_CIRCLE	Circle Cut
+CUT_CIRCLE	Circle Cut
+CUT_FLAT	カット フラット ドレス
+CUT_FLAT	Cut flat dress
+CUT_FLAT	Cut flat dress
+CUT_FLAT	Cut flat dress
+CUT_FLAT	Cut flat dress
+ALI_LSD		レーザーによる上面測定
+ALI_LSD		Laser surface measurement
+ALI_LSD		Laser surface measurement
+ALI_LSD		Laser surface measurement
+ALI_LSD		Laser surface measurement

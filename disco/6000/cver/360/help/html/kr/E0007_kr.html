@@ -1,0 +1,45 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>E0007: 정전대책장치가 작동했습니다.<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>검출내용</h4></th>
+				<td width="500">170V이하의 전압이2s이상 계속되어 정전 대책 장치가 작동한다</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>검출 타이밍</h4></th>
+				<td width="500">아무 때나</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>검출 후 기계동작</h4></th>
+				<td width="500">Z축이 업 엔드까지 물러나고,스핀들은 프리런닝 상태가 된다.<br/>그 외의 축의 구동은 즉시 정지</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>이상 내용이나<br/>확인 사항</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">이럴 때는</th>
+							<th width="150">이런 이유로</th>
+							<th width="150">이렇게 합니다</th>
+						</tr>
+						<tr>
+							<td>전원을 다시 넣어도 에러 발생</td>
+							<td>설비전원의 전압 하강 또는 정전이 있다</td>
+							<td>설비보수 메인터 넌스 직원에게 연락하여 전압을 확인시킨다.<br/>장비의 전원이 OFF가 되어 90s간은 정전대책 장치에서 위험전 압이 공급될 수 있기 때문에 장비에 손대면 안 됨</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>에러 발생 후<br/>복귀 순서</h4></th>
+				<td width="500">(1)알람 캔슬<br/>(2)전원을 차단한다<br/>(3)약 1분 후 전원을 넣는다<br/>(4)시스템초기화를 실행한다</td>
+			</tr>
+		</table>
+	</body>
+</html>

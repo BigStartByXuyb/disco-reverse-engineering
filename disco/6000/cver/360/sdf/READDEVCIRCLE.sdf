@@ -1,0 +1,328 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=READDEVCIRCLE.SDM
+INCLUDE=$INC_INDEX_DIS:1
+!%%0 ComClr
+%%5 CmdToIPU "DISPLAY -1",%%5 CmdToIPU "wndset hide"
+SSET UNIT:1 $UNIT_DEV:1
+
+@MAIN
+!ÉfÉoÉCÉXÉAÉCÉRÉìÉ{É^ÉìÇ≈ÇÃÉIÅ[ÉvÉìNGÇ≈ÉNÉçÅ[ÉYOK
+DISABLE	*DEV_OPEN
+ENABLE	*DEV_CLOSE
+
+DISABLE *0A,*0B
+ENABLE	*05
+DISABLE	*01,*02,*03,*04,*06,*07,*08,*09,*10
+
+ENABLE	*13,*16
+DISABLE	*11,*12,*14,*15,*17,*18,*19,*20
+
+ENABLE  *54
+DISABLE *55,*56
+DISABLE	ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0, 1260,  40,"ÉTÅ[ÉNÉãÉJÉbÉgÉfÅ[É^",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^F06,    ,105, 70, 475, 470,"ÉJÉbÉgÉfÅ[É^"          ,FONT6
+^F07,^F06,120,435, 450,  95,"ÉJÉbÉgäJénÉèÅ[ÉNÉTÉCÉY",
+
+^L19,^F06,125,100, 110,  20,"ÉJÉbÉgÉÇÅ[Éh"
+^L20,^L19,125,150, 180,  20,"ÉJÉbÉgà íu"
+^L21,^L20,125,200, 180,  20,"ÉJÉbÉgï˚ñ@"
+^L22,^L21,125,250, 180,  20,"É`ÉáÉbÉpÅ[ë¨ìx"
+?if SCMP $DEV_KIND_H_F:1 "YES"
+^L23,^L22,125,290, 180,  20,"êÿÇËçûÇ›ó "
+?else
+^L23,^L22,125,290, 180,  20,"ÉuÉåÅ[ÉhÉnÉCÉg"
+?endif
+^L24,^L23,125,330, 180,  20,"ëóÇËë¨ìx"
+^L25,^L24,125,370, 180,  20,"ÉgÉäÉÄïù"
+
+^L26,^F07,145,465, 180,  20,"égópÇ∑ÇÈÉfÅ[É^ëIë"
+^L27,^L26,145,500, 180,  20,"éwíËÉèÅ[ÉNÉTÉCÉY"
+
+^L28,^L24,460,330,  55,  20,"Åã/s"
+?if SCMP $EDGE_CUT_MODE[0]:1 SUB_INDEX
+^C01,^L20,345,145, 170, 105,EDGE_CUT_POS[0]:1,S,8,*,,25,,,,1
+^D09,^C01,"éËëO","NEAR"
+^D10,^C01,"âú"  ,"FAR" 
+
+^C02,^L26,345,455, 210, 105,EDGE_DIA_SEL[0]:1,S,8,*,,25,,,,1
+^D11,^C02,"ÉAÉâÉCÉÅÉìÉgåãâ ","AUTO"  
+^D12,^C02,"éwíËÉèÅ[ÉNÉTÉCÉY","MANUAL"
+?else
+^C01,^L20,345,145, 170, 105,EDGE_CUT_POS[0]:1,S,8,*,,25,,,,1
+^D09,^C01,"éËëO","NEAR"
+^D10,^C01,"âú"  ,"FAR" 
+
+^C02,^L26,345,455, 210, 105,EDGE_DIA_SEL[0]:1,S,8,*,,25,,,,1
+^D11,^C02,"ÉAÉâÉCÉÅÉìÉgåãâ ","AUTO"  
+^D12,^C02,"éwíËÉèÅ[ÉNÉTÉCÉY","MANUAL"
+?endif
+
+@FIELD.S_CHINESE
+^L00,,  5,  0, 1260,  40,"Circle Cut Data",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^F06,    ,105, 70, 475, 470,"Cut data"           ,FONT6
+^F07,^F06,120,435, 450,  95,"Cut start work size",
+
+^L19,^F06,125,100, 110,  20,"Cut mode"
+^L20,^L19,125,150, 180,  20,"Cutting position"
+^L21,^L20,125,200, 180,  20,"Cut method"
+^L22,^L21,125,250, 180,  20,"Chopper speed"
+?if SCMP $DEV_KIND_H_F:1 "YES"
+^L23,^L22,125,290, 180,  20,"Cut depth"
+?else
+^L23,^L22,125,290, 180,  20,"Blade height"
+?endif
+^L24,^L23,125,330, 180,  20,"Feed speed"
+^L25,^L24,125,370, 180,  20,"Cut width"
+
+^L26,^F07,145,465, 180,  20,"Size data selection"
+^L27,^L26,145,500, 180,  20,"Specified data"
+
+^L28,^L24,460,330,  55,  20,"°„/s"
+?if SCMP $EDGE_CUT_MODE[0]:1 SUB_INDEX
+^C01,^L20,345,145, 170, 105,EDGE_CUT_POS[0]:1,S,8,*,,25,,,,1
+^D09,^C01,"NEAR","NEAR"
+^D10,^C01,"FAR" ,"FAR" 
+
+^C02,^L26,345,455, 210, 105,EDGE_DIA_SEL[0]:1,S,8,*,,25,,,,1
+^D11,^C02,"Ali. result"   ,"AUTO"  
+^D12,^C02,"Specified data","MANUAL"
+?else
+^C01,^L20,345,145, 170, 105,EDGE_CUT_POS[0]:1,S,8,*,,25,,,,1
+^D09,^C01,"NEAR","NEAR"
+^D10,^C01,"FAR" ,"FAR" 
+
+^C02,^L26,345,455, 210, 105,EDGE_DIA_SEL[0]:1,S,8,*,,25,,,,1
+^D11,^C02,"Ali. result"   ,"AUTO"  
+^D12,^C02,"Specified data","MANUAL"
+?endif
+
+@FIELD.T_CHINESE
+^L00,,  5,  0, 1260,  40,"Circle Cut Data",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^F06,    ,105, 70, 475, 470,"Cut data"           ,FONT6
+^F07,^F06,120,435, 450,  95,"Cut start work size",
+
+^L19,^F06,125,100, 110,  20,"Cut mode"
+^L20,^L19,125,150, 180,  20,"Cutting position"
+^L21,^L20,125,200, 180,  20,"Cut method"
+^L22,^L21,125,250, 180,  20,"Chopper speed"
+?if SCMP $DEV_KIND_H_F:1 "YES"
+^L23,^L22,125,290, 180,  20,"Cut depth"
+?else
+^L23,^L22,125,290, 180,  20,"Blade height"
+?endif
+^L24,^L23,125,330, 180,  20,"Feed speed"
+^L25,^L24,125,370, 180,  20,"Cut width"
+
+^L26,^F07,145,465, 180,  20,"Size data selection"
+^L27,^L26,145,500, 180,  20,"Specified data"
+
+^L28,^L24,460,330,  55,  20,"¢X/s"
+?if SCMP $EDGE_CUT_MODE[0]:1 SUB_INDEX
+^C01,^L20,345,145, 170, 105,EDGE_CUT_POS[0]:1,S,8,*,,25,,,,1
+^D09,^C01,"NEAR","NEAR"
+^D10,^C01,"FAR" ,"FAR" 
+
+^C02,^L26,345,455, 210, 105,EDGE_DIA_SEL[0]:1,S,8,*,,25,,,,1
+^D11,^C02,"Ali. result"   ,"AUTO"  
+^D12,^C02,"Specified data","MANUAL"
+?else
+^C01,^L20,345,145, 170, 105,EDGE_CUT_POS[0]:1,S,8,*,,25,,,,1
+^D09,^C01,"NEAR","NEAR"
+^D10,^C01,"FAR" ,"FAR" 
+
+^C02,^L26,345,455, 210, 105,EDGE_DIA_SEL[0]:1,S,8,*,,25,,,,1
+^D11,^C02,"Ali. result"   ,"AUTO"  
+^D12,^C02,"Specified data","MANUAL"
+?endif
+
+@FIELD.KOREAN
+^L00,,  5,  0, 1260,  40,"Circle Cut Data",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^F06,    ,105, 70, 475, 470,"Cut data"           ,FONT6
+^F07,^F06,120,435, 450,  95,"Cut start work size",
+
+^L19,^F06,125,100, 110,  20,"Cut mode"
+^L20,^L19,125,150, 180,  20,"Cutting position"
+^L21,^L20,125,200, 180,  20,"Cut method"
+^L22,^L21,125,250, 180,  20,"Chopper speed"
+?if SCMP $DEV_KIND_H_F:1 "YES"
+^L23,^L22,125,290, 180,  20,"Cut depth"
+?else
+^L23,^L22,125,290, 180,  20,"Blade height"
+?endif
+^L24,^L23,125,330, 180,  20,"Feed speed"
+^L25,^L24,125,370, 180,  20,"Cut width"
+
+^L26,^F07,145,465, 180,  20,"Size data selection"
+^L27,^L26,145,500, 180,  20,"Specified data"
+
+^L28,^L24,460,330,  55,  20,"°∆/s"
+?if SCMP $EDGE_CUT_MODE[0]:1 SUB_INDEX
+^C01,^L20,345,145, 170, 105,EDGE_CUT_POS[0]:1,S,8,*,,25,,,,1
+^D09,^C01,"NEAR","NEAR"
+^D10,^C01,"FAR" ,"FAR" 
+
+^C02,^L26,345,455, 210, 105,EDGE_DIA_SEL[0]:1,S,8,*,,25,,,,1
+^D11,^C02,"Ali. result"   ,"AUTO"  
+^D12,^C02,"Specified data","MANUAL"
+?else
+^C01,^L20,345,145, 170, 105,EDGE_CUT_POS[0]:1,S,8,*,,25,,,,1
+^D09,^C01,"NEAR","NEAR"
+^D10,^C01,"FAR" ,"FAR" 
+
+^C02,^L26,345,455, 210, 105,EDGE_DIA_SEL[0]:1,S,8,*,,25,,,,1
+^D11,^C02,"Ali. result"   ,"AUTO"  
+^D12,^C02,"Specified data","MANUAL"
+?endif
+
+@FIELD
+^L00,,  5,  0, 1260,  40,"Circle Cut Data",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^F06,    ,105, 70, 475, 470,"Cut data"           ,FONT6
+^F07,^F06,120,435, 450,  95,"Cut start work size",
+
+^L19,^F06,125,100, 110,  20,"Cut mode"
+^L20,^L19,125,150, 180,  20,"Cutting position"
+^L21,^L20,125,200, 180,  20,"Cut method"
+^L22,^L21,125,250, 180,  20,"Chopper speed"
+?if SCMP $DEV_KIND_H_F:1 "YES"
+^L23,^L22,125,290, 180,  20,"Cut depth"
+?else
+^L23,^L22,125,290, 180,  20,"Blade height"
+?endif
+^L24,^L23,125,330, 180,  20,"Feed speed"
+^L25,^L24,125,370, 180,  20,"Cut width"
+
+^L26,^F07,145,465, 180,  20,"Size data selection"
+^L27,^L26,145,500, 180,  20,"Specified data"
+
+^L28,^L24,460,330,  55,  20,"Åã/s"
+?if SCMP $EDGE_CUT_MODE[0]:1 SUB_INDEX
+^C01,^L20,345,145, 170, 105,EDGE_CUT_POS[0]:1,S,8,*,,25,,,,1
+^D09,^C01,"NEAR","NEAR"
+^D10,^C01,"FAR" ,"FAR" 
+
+^C02,^L26,345,455, 210, 105,EDGE_DIA_SEL[0]:1,S,8,*,,25,,,,1
+^D11,^C02,"Ali. result"   ,"AUTO"  
+^D12,^C02,"Specified data","MANUAL"
+?else
+^C01,^L20,345,145, 170, 105,EDGE_CUT_POS[0]:1,S,8,*,,25,,,,1
+^D09,^C01,"NEAR","NEAR"
+^D10,^C01,"FAR" ,"FAR" 
+
+^C02,^L26,345,455, 210, 105,EDGE_DIA_SEL[0]:1,S,8,*,,25,,,,1
+^D11,^C02,"Ali. result"   ,"AUTO"  
+^D12,^C02,"Specified data","MANUAL"
+?endif
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!^F01,    , 5, 0,1005,508,"ÉTÅ[ÉNÉãÉJÉbÉgÉfÅ[É^     (3.1.2.2.1)",FONT4
+!^B11,^F02,872, 20,134, 70,"Start",FONT7
+!^B12,^F02,872,100,134, 70,"Stop",FONT7
+!^B13,^F02,872,180,134, 70,"",FONT7
+!^B14,^F02,872,260,134, 70,"",FONT7
+!Enter
+!^B15,^F02,872, 340, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+^C03,^L19,345, 95, 170, 105,EDGE_CUT_MODE[0]:1,S,8,*,,25,,,,1
+^D01,^C03,"A","A"
+^D02,^C03,"A_UP","A_UP"
+^D03,^C03,"SUB_INDEX","SUB_INDEX"
+
+?if SCMP $EDGE_CUT_MODE[0]:1 SUB_INDEX
+^C04,^L21,345,195, 170, 130,EDGE_CUT_PROC[0]:1,S,8,*,,25,,,,1
+^D01,^C04,"Z1"        ,"Z1"        
+^D02,^C04,"Z2"        ,"Z2"        
+^D03,^C04,"Z1 chopper","Z1_CHOPPER"
+^D04,^C04,"Z2 chopper","Z2_CHOPPER"
+
+!^L05,^F01,458,210,150, 20,"Chopper speed"
+?if SCMP $EDGE_CUT_PROC[0]:1 Z1_CHOPPER
+^T01,^L22,345,245, 100,  25,EDGE_CUT_SPDZ[0]:1,N,6.3,MM,1,,RYL,GE=1,LE=500000,
+?elseif SCMP $EDGE_CUT_PROC[0]:1 Z2_CHOPPER
+^T01,^L22,345,245, 100,  25,EDGE_CUT_SPDZ[0]:1,N,6.3,MM,1,,RYL,GE=1,LE=500000,
+?else
+^T01,^L22,345,245, 100,  25,"     -",S,6.3,MM,1,,RYL,GE=1,LE=500000,
+?endif
+^L31,^T01,460,250,  90,  20,MMS[0]:1
+
+?if SCMP $DEV_KIND_H_F:1 "YES"
+?if NCMP #LCL_STD_WORNING_COM 3469
+^L84,^L23,125,305, 215,  3,"",FONT0,,"",,"NYL"
+?endif
+^T02,^L23,345,285, 100,  25,EDGE_CH1_HEI[0]:1,N,6.3,MM,1,,RYL,GE=-9999999,LE=5000000,
+?else
+^T02,^L23,345,285, 100,  25,EDGE_CH1_HEI[0]:1,N,6.3,MM,1,,RYL,GE=0,LE=5000000,
+?endif
+^L32,^T02,460,290,  55,  20,MM[0]:1
+
+!^L01,^F01,458,290,150, 20,"Feed speed"
+^T03,^L24,345,325, 100,  25,EDGE_CH1_SPD[0]:1,N,6.3,DEG,1,,RYL,GE=0,LE=#MAX_SPEED[#AXIS_DOKO_T],
+
+!^L12,^F01,458,330,150, 20,"Cut width"
+^T04,^L25,345,365, 100,  25,EDGE_TRIM_WIDTH[0]:1,N,6.3,MM,1,,RYL,GE=-5000000,LE=200000000,
+^L33,^T04,460,370,  55,  20,MM[0]:1
+
+!^L10,^F01,473,455,150, 20,"Specified data"
+?if SCMP $EDGE_DIA_SEL[0]:1 AUTO
+^T05,^L27,345,495, 100,  25,"     -",S,7.3,MM,1,,RYL,GE=0,LE=#WORK_SIZER,
+?else
+^T05,^L27,345,495, 100,  25,EDGE_CUT_SIZE[0]:1,N,7.3,MM,1,,RYL,GE=50000000,LE=#WORK_SIZER,
+?endif
+^L34,^T05,460,500,  55,  20,MM[0]:1
+?else
+^C04,^L21,345,195, 170, 130,EDGE_CUT_PROC[0]:1,S,8,*,,25,,,,1
+^D01,^C04,"Z1"        ,"Z1"        
+^D02,^C04,"Z2"        ,"Z2"        
+^D03,^C04,"Z1 chopper","Z1_CHOPPER"
+^D04,^C04,"Z2 chopper","Z2_CHOPPER"
+
+!^L05,^F01,458,210,150, 20,"Chopper speed"
+?if SCMP $EDGE_CUT_PROC[0]:1 Z1_CHOPPER
+^T01,^L22,345,245, 100,  25,EDGE_CUT_SPDZ[0]:1,N,6.3,MM,1,,RYL,GE=1,LE=500000,
+?elseif SCMP $EDGE_CUT_PROC[0]:1 Z2_CHOPPER
+^T01,^L22,345,245, 100,  25,EDGE_CUT_SPDZ[0]:1,N,6.3,MM,1,,RYL,GE=1,LE=500000,
+?else
+^T01,^L22,345,245, 100,  25,"     -",S,6.3,MM,1,,RYL,GE=1,LE=500000,
+?endif
+^L31,^T01,460,250,  90,  20,MMS[0]:1
+
+?if %%0 DBGDevCheckH 1
+^T02,^L23,345,285, 100,  25,EDGE_CH1_HEI[0]:1,N,6.3,MM,1,,RYL,GE=-9999999,LE=5000000,
+?else
+^T02,^L23,345,285, 100,  25,EDGE_CH1_HEI[0]:1,N,6.3,MM,1,,RYL,GE=0,LE=5000000,
+?endif
+^L32,^T02,460,290,  55,  20,MM[0]:1
+
+!^L01,^F01,458,290,150, 20,"Feed speed"
+^T03,^L24,345,325, 100,  25,EDGE_CH1_SPD[0]:1,N,6.3,DEG,1,,RYL,GE=0,LE=#MAX_SPEED[#AXIS_DOKO_T],
+
+!^L12,^F01,458,330,150, 20,"Cut width"
+^T04,^L25,345,365, 100,  25,EDGE_TRIM_WIDTH[0]:1,N,6.3,MM,1,,RYL,GE=-5000000,LE=200000000,
+^L33,^T04,460,370,  55,  20,MM[0]:1
+
+!^L10,^F01,473,455,150, 20,"Specified data"
+?if SCMP $EDGE_DIA_SEL[0]:1 AUTO
+^T05,^L27,345,495, 100,  25,"     -",S,7.3,MM,1,,RYL,GE=0,LE=#WORK_SIZER,
+?else
+^T05,^L27,345,495, 100,  25,EDGE_CUT_SIZE[0]:1,N,7.3,MM,1,,RYL,GE=50000000,LE=#WORK_SIZER,
+?endif
+^L34,^T05,460,500,  55,  20,MM[0]:1
+?endif
+
+@FKEY
+!ÉfÉoÉCÉXÉfÅ[É^âÊñ ÇÃEXITÇ≈èàóùÇ™Ç†ÇÈèÍçáÇÕ@CLOSEãLì¸ÅAEXITÇ≈Ç´Ç»Ç¢îªíËÇ™Ç†ÇÈÇ»ÇÁÉfÉoÉCÉXÉAÉCÉRÉìÇ≈ÉNÉçÅ[ÉY(*DEV_CLOS)ÇDISABLEÇ…ÇµÇƒÇ≠ÇæÇ≥Ç¢
+^*54,MENU READDEV22.SDF
+
+^B16,=^*54
+^B15,=^ENT
+
+@END

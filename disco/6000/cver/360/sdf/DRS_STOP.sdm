@@ -1,0 +1,104 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=MENUKEY
+!
+@FIELD
+^L1,,   5,  1, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L2,,   5,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L3,,1105,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L4,,1265,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L5,,   5,170, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+
+!F1:
+^B01 ,^F1 ,  58,  15, 134,  70,"",FONT0,
+!F2:
+^B02 ,^F1 , 228,  15, 134,  70,"",FONT0,
+!F3:
+^B03 ,^F1 , 398,  15, 134,  70,"",FONT0,
+!Narrow Hair,F4
+^B04 ,^F01, 568,  15, 134,  70,"",FONT7,20670,1004
+!Hairline ADJ,F5
+! FN_FLAT_DRS >>>>>
+?if SNCP $OP_FLAT_DRS YES {OR} SNCP $DRS_MODE SPECIAL
+^B05 ,^F01, 738,  15, 134,  70,"",     ,20480,1005
+?elseif NCMP #EP_FLATDF 1	! _PB_SUBCT_FLAT
+^B05 ,^F01, 738,  15, 134,  70,"",     ,20480,1005
+?else
+^B05 ,^F01, 738,  15, 134,  70,"",FONT0,
+?endif
+! FN_FLAT_DRS <<<<<
+!SP1
+^B101,^F1 , 908,  15, 134,  70,"",FONT7,
+!F6:
+^B06 ,^F01,  58,  90, 134,  70,"",FONT0,
+!Light,F7
+^B07 ,^F01, 228,  90, 134,  70,"",FONT7,20560,1007
+!Focus,F8
+^B08 ,^F01, 398,  90, 134,  70,"",FONT7,20460,1008
+!Widen Hair,F9
+^B09 ,^F01, 568,  90, 134,  70,"",FONT7,21070,1009
+!F10:
+! FN_FLAT_DRS >>>>>
+?if SCMP $OP_FLAT_DRS YES {AND} SCMP $DRS_MODE SPECIAL
+^B10 ,^F1 , 738,  90, 134,  70,"",FONT7,20190,1010
+?elseif NCMP #EP_DRESSF 1 {AND} NCMP #EP_FLATDF 1		! _PB_SUBCT_FLAT
+^B10 ,^F1 , 738,  90, 134,  70,"",FONT7,20190,1010
+?elseif NCMP #EP_DRESSF 1								! _PB_SUBCT_FLAT
+^B10 ,^F1 , 738,  90, 134,  70,"Save_Lighting",FONT1,21560,1010
+?else
+^B10 ,^F1 , 738,  90, 134,  70,"",FONT0,
+?endif
+! FN_FLAT_DRS <<<<<
+!SP2
+^B102,^F1 , 908,  90, 134,  70,"",FONT7,
+
+! ここに追加ボタン
+!
+
+@FKEY
+! ＾B101,^B102ボタンは　^B101,=^*0A,^B102,=^*0B で定義
+
+
+!^*01,
+!^*02,
+!^*03,
+^*04, %%0 Err,%%5 Hair_Line_Key "-"
+! FN_FLAT_DRS >>>>>
+?if SNCP $OP_FLAT_DRS YES {OR} SNCP $DRS_MODE SPECIAL
+^*05,%%0 ComClr,%%0 Err,%%0 F_CLASS_CHK HAIR_ADJ,KEYSIM ^*80
+?elseif NCMP #EP_DRESSF 1 {AND} NNCP #EP_FLATDF 1		! _PB_SUBCT_FLAT
+^*05,%%0 ComClr,%%0 Err,%%0 F_CLASS_CHK HAIR_ADJ,KEYSIM ^*80
+?else
+^*05,
+?endif
+^*80,%%0 WMAuto "COMMON H_ADJ" || KEYSIM ^*81
+^*81,NCMP #RECHADJF 1 && SSET BACKHADJSDF $PRESENT_SDF,SSET GOHADJSDF $PRESENT_SDF,NSET RECHADJM 2,MENU RECHADJ.SDF
+! FN_FLAT_DRS <<<<<
+!^*06,
+^*07, NCMP #AUTO_L_FLAG 0 && %%0 KeepDown "" "LIGHT AUTO" "W=2", MENU LIGHT.SDF || NSET AUTO_L_FLAG 2
+^*08,%%0 KeepDown "" "FOCUS SUPER 50000 #FOCUS_LONG" "W=0", MENU FOCUS.SDF
+^*09, %%0 Err,%%5 Hair_Line_Key "+"
+! FN_FLAT_DRS >>>>>
+?if SCMP $OP_FLAT_DRS YES {AND} SCMP $DRS_MODE SPECIAL
+^*10,%%0 Err,%%0 WMAuto "DISP MAG TGL_CUR"
+?elseif NCMP #EP_DRESSF 1 {AND} ?if NCMP #EP_FLATDF 1	! _PB_SUBCT_FLAT
+^*10,%%0 Err,%%0 WMAuto "DISP MAG TGL_CUR"
+?elseif NCMP #EP_DRESSF 1								! _PB_SUBCT_FLAT
+^*10, NSET D_F_DOWN 10,%%2 LightingSave,NSET D_E_DOWN 10
+?endif
+! FN_FLAT_DRS <<<<<
+
+!^B01, 
+!^B02, 
+!^B03, 
+^B04D,=^*04
+^B05,=^*05
+!^B06, 
+^B07D,=^*07
+^B08D,=^*08
+^B09D,=^*09
+! FN_FLAT_DRS >>>>>
+^B10,=^*10
+! FN_FLAT_DRS <<<<<
+
+@END

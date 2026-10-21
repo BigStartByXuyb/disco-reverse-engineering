@@ -1,0 +1,58 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>E0002: EM switch pressed.<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>What was detected</h4></th>
+				<td width="500">The signal input from the EMO switch was detected.</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>During what operation it occurred</h4></th>
+				<td width="500">At any time.</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>State after detection</h4></th>
+				<td width="500">The Z-axis retreats to the upper end and the power turns OFF.<br/>The other axis drive systems come to an immediate stop.<br/>(If the error occurs during spindle rotation, the power turns OFF and the spindle enters the free running state with the covers locked.)</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>What to do</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">Phenomenon</th>
+							<th width="150">Probable causes</th>
+							<th width="150">Remedy</th>
+						</tr>
+						<tr>
+							<td rowspan="2">EMO operation is not actuated even after the EMO switch is pressed.</td>
+							<td>The switch is defective.</td>
+							<td>Replace the switch.<br/>Contact your nearest DISCO Service Office.</td>
+						</tr>
+						<tr>
+							<td>The wiring is shorted.</td>
+							<td>Contact your nearest DISCO Service Office.</td>
+						</tr>
+						<tr>
+							<td rowspan="2">The EMO operation is actuated although the EMO switch is OFF.</td>
+							<td>The switch is defective.</td>
+							<td>Replace the switch.<br/>Contact your nearest DISCO Service Office.</td>
+						</tr>
+						<tr>
+							<td>The wiring is broken.</td>
+							<td>Contact your nearest DISCO Service Office.</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>Recovery</h4></th>
+				<td width="500">(1) Turn the EMO switch in the direction of the arrow to put it back to the normal position.<br/>(2) Turn OFF the machine power.<br/>(3) Wait more than one minute and then turn the power back ON.<br/>(4) Effect system initialization.</td>
+			</tr>
+		</table>
+	</body>
+</html>

@@ -1,0 +1,49 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>V1267: 上部操作架切割片真空异常。警报解除后请确认并取下加工物。<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>检出内容</h4></th>
+				<td width="500">真空传感器检测到上臂搬运时加工物掉落</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>检测时机</h4></th>
+				<td width="500">在上臂搬运动作期间常时检测</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>检出后机器的动作</h4></th>
+				<td width="500">Z轴退避到上端，主轴停止旋转。<br/>立即停止其他轴的驱动</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>异常内容及<br/>确认部位</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">异常情况</th>
+							<th width="150">原因</th>
+							<th width="150">处理</th>
+						</tr>
+						<tr>
+							<td rowspan="2">加工物未掉落，但仍然发生了故障</td>
+							<td>真空下限值设定不良</td>
+							<td>修改“上臂下限值”</td>
+						</tr>
+						<tr>
+							<td>传感器不良</td>
+							<td>更换传感器</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>错误发生后的<br/>恢复步骤</h4></th>
+				<td width="500">（1）取消警报<br/>（2）取下掉落的加工物<br/>（3）执行系统初始化</td>
+			</tr>
+		</table>
+	</body>
+</html>

@@ -1,0 +1,156 @@
+! Created with toSDsfm(ver.1.00)
+! >>> _SELF_DIAGNOSIS
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=DIAGNOSIS_AXIS_W_RET_DETAIL.SDM
+
+%%6 SetMinPanel
+NSET COVER_PASS 1
+SSET UNIT $UNIT_MODE
+
+!僌儔僼儌僕儏乕儖偵僨傿儗僋僩儕傪捠抦偡傞偨傔偵愝掕偡傞昁梫偁傝丅
+SSET DC_SEL_DIR $DX_AXIS_PATHW
+SSET DC_SELNAME ""
+
+SSET DC_DATA_DEV $DX_AXIS_PATHW
+SSET DC_TAB_LIST_NAME "DCDATA.LST"
+!夝愅梡
+SSET SELFDIAG_LOG_PATH $DX_AXIS_PATHW
+
+DLLRTN GraphModule2 CreateWnd "95 220 540 480 NORM CTRL_L"
+DLLRTN GraphModule2 SetDir
+DLLRTN GraphModule2 SetFile
+DLLRTN GraphModule2 CreateValidFileReverseList "*.csv"
+DLLRTN GraphModule2 DrawGraph "NORM Time"
+
+!應掕忣曬偺僋儕傾
+SSET DX_AXIS_LASTDATE[#AXIS_DOKO_W] ""
+NSET DX_AXIS_VVALUE[#AXIS_DOKO_W] 0
+!NSET DX_AXIS_WRN_THR[#AXIS_DOKO_W] 0
+!NSET DX_AXIS_ERR_THR[#AXIS_DOKO_W] 0
+SSET DX_AXIS_RES[#AXIS_DOKO_W] ""
+
+@MAIN
+ENABLE	*54,*56
+ENABLE	ENT
+ENABLE  *01,*02,*03,*04,*05,*06,*07,*08,*09,*10
+DISABLE *11,*12,*13,*14,*15,*16,*17,*18,*19,*20
+DISABLE *21,*22,*23,*24,*25,*26,*27,*28,*29,*30
+DISABLE *31,*32,*33,*34,*35,*36,*37,*38,*39,*40
+DISABLE *41,*42,*43,*44
+ENABLE  *85
+DISABLE *86,*87
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"Z2幉忬懺恌抐 (寢壥) ",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^F03,    ,1120,140, 130, 110,"恌抐寢壥",
+
+^L11,^L00,660, 80, 100,  25,"恌抐擔帪",
+^L12,^L11,660,120, 300,  25,"恌抐僩儖僋抣",
+
+?if NCMP #IS_DISP_DIAG_TRQTHR 1
+! 偟偒偄抣(懳墳)
+^L13,^L12,660,160, 300,  25,"偟偒偄抣(寈崘)",
+^L14,^L13,660,200, 300,  25,"偟偒偄抣(僄儔乕)",
+?else
+! 偟偒偄抣(枹懳墳)
+?endif
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"Z2轴状态诊断（结果） ",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^F03,    ,1120,140, 130, 110,"诊断结果",
+
+^L11,^L00,660, 80, 100,  25,"诊断日",
+
+^L12,^L11,660,120, 300,  25,"诊断扭矩值",
+
+?if NCMP #IS_DISP_DIAG_TRQTHR 1
+! 偟偒偄抣(懳墳)
+^L13,^L12,660,160, 300,  25,"阈值警告",
+^L14,^L13,660,200, 300,  25,"阈值错误",
+?else
+! 偟偒偄抣(枹懳墳)
+?endif
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"Z2禸篈禘耞挡狦",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^F03,    ,1120,140, 130, 110,"禘耞挡狦",
+
+^L11,^L00,660, 80, 100,  25,"禘耞ら",
+
+^L12,^L11,660,120, 300,  25,"禘耞п痻",
+
+?if NCMP #IS_DISP_DIAG_TRQTHR 1
+! 偟偒偄抣(懳墳)
+^L13,^L12,660,160, 300,  25,"霩牡",
+^L14,^L13,660,200, 300,  25,"霩岿粇",
+?else
+! 偟偒偄抣(枹懳墳)
+?endif
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"Z2绵 惑怕 柳窜 (搬苞) ",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^F03,    ,1120,140, 130, 110,"柳窜 搬苞",
+
+^L11,^L00,660, 80, 100,  25,"柳窜 老矫",
+
+^L12,^L11,660,120, 300,  25,"柳窜 配农 蔼",
+
+?if NCMP #IS_DISP_DIAG_TRQTHR 1
+! 偟偒偄抣(懳墳)
+^L13,^L12,660,160, 300,  25,"茄拌摹(版绊)",
+^L14,^L13,660,200, 300,  25,"茄拌摹(俊矾)",
+?else
+! 偟偒偄抣(枹懳墳)
+?endif
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Z2-Axis Diagnosis (Result) ",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^F03,    ,1120,140, 130, 110,"Result",
+
+^L11,^L00,660, 80, 100,  25,"Date",
+
+^L12,^L11,660,120, 300,  25,"Torque Diag.Value",
+
+?if NCMP #IS_DISP_DIAG_TRQTHR 1
+! 偟偒偄抣(懳墳)
+^L13,^L12,660,160, 300,  25,"Threshold(Warning)",
+^L14,^L13,660,200, 300,  25,"Threshold(Error)",
+?else
+! 偟偒偄抣(枹懳墳)
+?endif
+
+@FIELD.COMMON
+^T11,^L11,920, 75, 160,  25,DX_AXIS_LASTDATE[#AXIS_DOKO_W],S,16,*,2,,,,,FONT1
+^T12,^L12,920,115,  95,  25,DX_AXIS_VVALUE[#AXIS_DOKO_W],N,5.2,100,2,,RYL,
+
+?if NCMP #IS_DISP_DIAG_TRQTHR 1
+! 偟偒偄抣(懳墳)
+^T13,^L13,920,155,  95,  25,DX_AXIS_WRN_THR[#AXIS_DOKO_W],N,5.2,100,1,,
+^T14,^L14,920,195,  95,  25,DX_AXIS_ERR_THR[#AXIS_DOKO_W],N,5.2,100,1,,
+?else
+! 偟偒偄抣(枹懳墳)
+?endif
+
+^T15,^F01,1130,165, 110,  25,DX_AXIS_RES[#AXIS_DOKO_W],S,4,*,2,,,
+
+^A01,,660,250, 340, 290,DC_SEL_DIR,DC_TAB_LIST_NAME,2,DC_SELNAME,1,FONT1,30,0,10,10,10000
+!Open
+?if SCMP $LANG JAPANESE
+^B02,^F01,660,550, 120,  30,"昤夋",,
+?else
+^B02,^F01,660,550, 120,  30,"DRAW",,
+?endif
+!Exit
+^B16,^F02,1118,596, 134,  70,"",,1216
+
+@FKEY
+^*54, DLLRTN GraphModule2 DeleteWnd,MENU MENU7A6.SDF
+^*85,%%0 ComClr,UPDATE_VM,DLLRTN GraphModule2 SetFile, DLLRTN GraphModule2 DrawGraph "CONV",SSET DIAG_LOG_NEWFILE $DC_SELNAME,SSET SELFDIAG_ADD_EXT ".CSV",%%0 SendMSGMMsg "SELFDIAG" "ANALYZE_AXIS_NOREC"
+^B16,=^*54
+
+^B02,=^*85
+
+@END
+

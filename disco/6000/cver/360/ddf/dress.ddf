@@ -1,0 +1,36 @@
+;	ﾄﾞﾚｽ用ﾃﾞｰﾀ（6360）
+;
+UNIT_DRS		= "MM" $Now					;  ユニットモード
+DRS_AXIS		= "Z1" $Now					;　動作軸 (Z1,Z2,Z1Z2)
+SPNDL_REV		= 30000 $Now				;  Z1　回転数
+SPNDL_REV2		= 30000 $Now				;  Z2　回転数
+DRS_CUT_MODE	= "A" $Now					;　カットモード(B ,B_ZKEEP,A ,A_UP)
+DRS_TOTAL_LIN	= 0 $Now					;　トータルカットライン
+DRS_WORK_SIZE1	= 100000000 $Now			;　X　ｽﾄﾛｰｸ
+DRS_WORK_SIZE2	= 100000000 $Now			;　Y　ｽﾄﾛｰｸ
+WORK_THICK		= 1000000 $Now				;　ﾜｰｸ厚み
+TAPE_THICK		= 0 $Now					;　ﾃｰﾌﾟ厚み
+DRS_HEI			= 2000000 $Now				;　Z1　ﾊｲﾄ
+DRS_HEI2		= 2000000 $Now				;　Z2　ﾊｲﾄ
+DRS_INDEX		= 1000000 $Now				;　ｲﾝﾃﾞｯｸｽ
+DRS_LIN[10] = {0,0,0,0,0,0,0,0,0,0} $Now	;  ｶｯﾄ本数(SEQ1->10)
+DRS_SPD[10] = {0,0,0,0,0,0,0,0,0,0} $Now	;  ｶｯﾄ速度(SEQ1->10)
+
+;DBG 兼用機 HALF/FULLの種別
+DRS_DEV_KIND_H_F = "NO" $Now
+
+; FN_FLAT_DRS
+DRS_MODE			= "NORMAL" $Now					; フラットドレス選択用
+DRS_FLATZ_SPD		= 0 $Now						; フラットドレス用Ｚ軸移動速度
+DRS_FLATY_SPD[6]	= {500000,100000,0,0,0,0} $Now	; フラットドレス用Ｙ軸移動速度
+DRS_FLATZ_IDX[6]	= {1000,0,0,0,0,0} $Now			; フラットドレス用Ｚ軸インデックス
+DRS_SO_TIMES[6]		= {1,1,0,0,0,0} $Now			; スパークアウト回数
+DRS_ZTI[6]			= {10,0,0,0,0,0} $Now			; Z軸送り回数(SEQ1,2,3,4,5,6)
+FD_Z_OFFSET			= 0 $Now						; Z　ｵﾌｾｯﾄ
+SETUP_AFTERFLATDRS	= "NO" $Now						; フラットドレス後のセットアップ有無(NCS搭載時のみ)
+FD_X_OFFSET			= 0 $Now						; Xｵﾌｾｯﾄ
+FD_Y_ROOM			= 0 $Now						; Y余裕量
+FD_THETA_ADJ_DIR	= "X" $Now						; θ合わせ方向
+FD_CPOSX			= 0 $Now						; ボード中心位置X
+FD_CPOSY			= 0 $Now						; ボード中心位置Y
+FD_POST				= 0 $Now						; ボード中心位置T

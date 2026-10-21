@@ -1,0 +1,121 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+INCLUDE=$INC_INDEX_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+
+NSET RECHANF 0
+NSET INDEX_OK 0
+NSET RECVERF 0
+NSET CT_PAUSE 0
+SSET RECALI_SDF $PRESENT_SDF
+!XISÇ…åªç›ÇÃÉEÉFÅ[ÉnÇÉZÉbÉgÇ∑ÇÈ
+%%0 RunProc "COMMON XIS_NOW_WAFER NEWSET"
+
+%%5 CmdToIPU "wndset hide" , %%5 livestop
+DLLNORTN TargetViewDll ExitTargetView
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE  *01,*02,*03,*04,*05,*06,*07,*08
+DISABLE *09,*10
+
+ENABLE	*13,*16
+DISABLE	*11,*12,*14,*15,*17,*18,*19,*20
+
+DISABLE *54,*55,*56
+DISABLE ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"ÉGÉâÅ[ÉäÉJÉoÉäÅ[   (ÉAÉâÉCÉÅÉìÉg)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"π ’œ≈≈≥˝(∂‘◊º)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"¨GªŸ±∆∞£(πÔ∑«)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"ø°∑Ø ∏Æƒøπˆ∏Æ   (æÛ∂Û¿Œ∏’∆Æ)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Error Recovery   (Alignment)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!Retry Alignment,F1
+^B01,^F01,110, 80, 160, 160,"",,30720,1001
+!Manual Alignment,F2
+^B02,^F01,310, 80, 160, 160,"",,30530,1002
+!Unload,F3
+^B03,^F01,510, 80, 160, 160,"",,30920,1003
+!Retry Process Control Table,F4
+^B04,^F01,710, 80, 160, 160,"",,30780,1004
+!Change Device Data,F5
+?if SCMP $OP_GEM300 "YES"
+?if NCMP #LP_GEM300_USE 3
+!ï\é¶ÇµÇ‹ÇπÇÒ
+?else
+^B05,^F01,910, 80, 160, 160,"",,30170,1005
+?endif
+?else
+^B05,^F01,910, 80, 160, 160,"",,30170,1005
+?endif
+
+!Abort Full Auto,F6
+^B06,^F01,110,280, 160, 160,"",,31240,1006
+!Alignment Teach,F7
+^B07,^F01,310,280, 160, 160,"",,30020,1007
+!Change Light Level
+^B08,^F01,510,280, 160, 160,"",,31620,1008
+
+@FKEY
+?if SCMP $OP_ALICSP YES
+^*01,%%0 Initial,%%0 LogW "ERRRCV Alignment F1:Retry",KEYSIM ^*83
+?if NCMP #ALI_3EDGE_RUN 1
+^*02,%%0 Initial,%%0 LogW "ERRRCV Alignment F2:Manual_Alignment",NSET RECVERF 2,NSET CT_PAUSE 1,%%0 WMAuto "MANUALI MANUSTART",NSET DI_FLAG 6, NSET EDGE_PNO 1,SSET TEACH_BACK $ERRSDF,%%0 WMAuto "TEACH CH_E",MENU MENU221EM.SDF
+?else
+^*02,%%0 Initial,%%0 RunCmd "TEACH ISNALISP 0 73",%%0 LogW "ERRRCV Alignment F2:Manual_Alignment",NSET RECVERF 2,NSET CT_PAUSE 1,%%0 WMAuto "DISP CAMERA HI",%%0 WMAuto "MANUALI MANUSTART",MENU MANUALI.SDF
+?endif
+?else
+^*01,%%0 Initial,%%0 LogW "ERRRCV Alignment F1:Retry",NSET RECVERF 1,MENU $ERRSDF
+?if NCMP #ALI_3EDGE_RUN 1
+^*02,%%0 Initial,%%0 LogW "ERRRCV Alignment F2:Manual_Alignment",NSET RECVERF 2,NSET CT_PAUSE 1,%%0 WMAuto "MANUALI MANUSTART",NSET DI_FLAG 6, NSET EDGE_PNO 1,SSET TEACH_BACK $ERRSDF,%%0 WMAuto "TEACH CH_E",MENU MENU221EM.SDF
+?else
+^*02,%%0 Initial,%%0 LogW "ERRRCV Alignment F2:Manual_Alignment",NSET RECVERF 2,NSET CT_PAUSE 1,%%0 WMAuto "DISP CAMERA HI",%%0 WMAuto "MANUALI MANUSTART",MENU MANUALI.SDF
+?endif
+?endif
+^*03,%%0 Initial,%%0 LogW "ERRRCV Alignment F3:Unload",NSET RECVERF 3,MENU $ERRSDF
+^*04,%%0 Initial,%%0 LogW "ERRRCV Alignment F4:Retry(process)",NSET RECVERF 4,MENU $ERRSDF
+?if SCMP $OP_GEM300 "YES"
+?if NCMP #LP_GEM300_USE 3
+^*05,
+?else
+^*05,%%0 Initial,%%0 LogW "ERRRCV Alignment F5:Change_Dev_No.",NSET REC_DEVICE 0,SCMP $BACKSDF MENU10.SDF && SSET PASS_GO RECDEV.SDF,%%0 PassChk CHECK DATA ,MENU $PASS_SDF || SSET PASS_GO RECDEV2.SDF,%%0 PassChk CHECK DATA ,MENU $PASS_SDF
+?endif
+?else
+^*05,%%0 Initial,%%0 LogW "ERRRCV Alignment F5:Change_Dev_No.",NSET REC_DEVICE 0,SCMP $BACKSDF MENU10.SDF && SSET PASS_GO RECDEV.SDF,%%0 PassChk CHECK DATA ,MENU $PASS_SDF || SSET PASS_GO RECDEV2.SDF,%%0 PassChk CHECK DATA ,MENU $PASS_SDF
+?endif
+^*06,%%0 Initial,%%0 LogW "ERRRCV Alignment F6:Abort_fullauto",NSET FULL_BREAK 1,NSET RECVERF 3,MENU $ERRSDF
+!íçà”ÅF%%2 RCutOnlyÇ∆NSET RECVERF 5ÇÕMENU221Ç÷à⁄ìÆÇµÇ‹ÇµÇΩ
+^*07,%%0 Initial,SSET PASS_GO MENU221.SDF,%%0 PassChk CHECK DATA,%%0 LogW "ERRRCV Alignment F7:Teach",%%5 CmdToIPU "CLEAR 2",%%5 CmdToIPU "DISP L0",%%0 VacCheck 0,NSET ALI_READY 0,NSET INDEX_OK 1,NSET DI_FLAG 0,NSET NEWF 1,SSET TEACH_BACK $PRESENT_SDF,NSET #FROM_REC_ALI 1,MENU $PASS_SDF
+^*08,%%0 Initial,%%0 LogW "ERRRCV Alignment F8:Change_light",%%2 RH 1 $ENV_DEV,MENU SETLIGHT.SDF
+
+?if SCMP $OP_ALICSP YES
+! _ALI_CSP í«â¡
+! ÉfÉoÉCÉXÇ™ïœçXÇ≥ÇÍÇΩèÍçáÇÃF1ÅiÉäÉgÉâÉCÅjÇÕÅAF4ÅiÉvÉçÉZÉXÉäÉgÉâÉCÅjÇ∆ìØÇ∂
+^*83,SCMP $PROC_DEV $DEV_NO && NSET RECVERF 1 ,MENU $ERRSDF || NSET RECVERF 4 ,MENU $ERRSDF
+?endif
+
+^B01,=^*01
+^B02,=^*02
+^B03,=^*03
+^B04,=^*04
+^B05,=^*05
+^B06,=^*06
+^B07,=^*07
+^B08,=^*08
+
+@END

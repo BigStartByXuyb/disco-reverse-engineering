@@ -1,0 +1,58 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>K0038: 刀痕檢測 : 沒有尋到<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>檢出內容</h4></th>
+				<td width="500">為Easy刀痕檢測時<br/>刀痕點數低於30點，在進行檢測的畫面上機器識別為無刀痕<br/>為Advanced刀痕檢測時<br/>點數低於刀痕檢測參數畫面［3.1.8.2］中的『刀痕點數』，在進行檢測的畫面上機器識別為無刀痕</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>檢測時機</h4></th>
+				<td width="500">在執行刀痕檢測時檢測</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>檢出後機器的動作</h4></th>
+				<td width="500">刀痕檢測停止。X軸在顯微鏡下待機（暫停狀態）</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>異常內容及<br/>確認部位</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">異常情況</th>
+							<th width="150">原因</th>
+							<th width="150">處理</th>
+						</tr>
+						<tr>
+							<td rowspan="2">故障頻繁發生</td>
+							<td>進行刀痕檢測的光量不合適</td>
+							<td>為Easy刀痕檢測時<br/>在暫停校正畫面中按下『F4』按鈕，調出刀痕檢測Easy設定1畫面。對光量及實施位置進行確認後，按下『F5』按鈕實施刀痕檢測<br/>為Advanced刀痕檢測時<br/>在暫停校正畫面中按下『F4』按鈕，調出刀痕檢測參數1畫面。對光量及實施位置進行確認後，按下『F5』按鈕實施刀痕檢測</td>
+						</tr>
+						<tr>
+							<td>僅限Advanced刀痕檢測時<br/>刀痕檢測參數畫面［3.1.8.2］中設定的『刀痕點數』的允許值過大</td>
+							<td>僅限Advanced刀痕檢測時<br/>修改刀痕檢測參數畫面［3.1.8.2］的『刀痕點數』的數值</td>
+						</tr>
+						<tr>
+							<td rowspan="2">對畫面進行確認後沒有找到刀痕線</td>
+							<td>刀片沒有切入到加工物中</td>
+							<td>確認切割參數的刀片高度量。</td>
+						</tr>
+						<tr>
+							<td>刀片破損</td>
+							<td>更換刀片</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>故障發生後的<br/>恢復步驟</h4></th>
+				<td width="500">為Easy刀痕檢測時<br/>（1）取消警報後顯示故障排除（刀痕檢測光量調整（Easy設定））畫面<br/>（2）依照故障排除畫面的指示進行作業<br/>為Advanced刀痕檢測時<br/>（1）取消警報後顯示故障排除（刀痕檢測）畫面<br/>（2）依照故障排除畫面的指示進行作業</td>
+			</tr>
+		</table>
+	</body>
+</html>

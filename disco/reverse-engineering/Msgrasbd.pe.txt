@@ -1,0 +1,231 @@
+
+Dump of file 6000\cver\360\bin\Msgrasbd.dll
+
+File Type: DLL
+
+  Section contains the following exports for Msgrasbd.dll
+
+    00000000 characteristics
+    651E9A68 time date stamp Thu Oct  5 19:13:44 2023
+        0.00 version
+           1 ordinal base
+           3 number of functions
+           3 number of names
+
+    ordinal hint RVA      name
+
+          1    0 00001260 GendoControl
+          2    1 00001330 GetRASStatus
+          3    2 00001730 SetPcGen
+
+  Section contains the following imports:
+
+    mfc140.dll
+              10005138 Import Address Table
+              10008A10 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                      Ordinal  6323
+                      Ordinal   993
+                      Ordinal  6831
+                      Ordinal  3844
+                      Ordinal  5894
+                      Ordinal 12182
+                      Ordinal  8180
+                      Ordinal 12194
+                      Ordinal 12162
+                      Ordinal  5228
+                      Ordinal  5528
+                      Ordinal  5739
+                      Ordinal  9305
+                      Ordinal 14582
+                      Ordinal  5742
+                      Ordinal  5231
+                      Ordinal  5390
+                      Ordinal  5210
+                      Ordinal  7687
+                      Ordinal  7688
+                      Ordinal  7677
+                      Ordinal  5388
+                      Ordinal  8182
+                      Ordinal 10202
+                      Ordinal  9166
+                      Ordinal  1050
+                      Ordinal   324
+                      Ordinal  6324
+                      Ordinal 14583
+                      Ordinal  6322
+                      Ordinal 14581
+                      Ordinal  7964
+                      Ordinal 12474
+                      Ordinal 14380
+                      Ordinal 11927
+                      Ordinal 11928
+                      Ordinal  2027
+                      Ordinal  7905
+                      Ordinal 12888
+                      Ordinal  4082
+                      Ordinal  4143
+                      Ordinal  8429
+                      Ordinal  7618
+                      Ordinal  1468
+                      Ordinal  8347
+                      Ordinal 12190
+                      Ordinal 10383
+                      Ordinal 12869
+                      Ordinal 12806
+                      Ordinal  4580
+                      Ordinal  7961
+                      Ordinal  8285
+                      Ordinal  5336
+                      Ordinal  2484
+                      Ordinal 12485
+                      Ordinal 12484
+                      Ordinal 14509
+                      Ordinal  7886
+                      Ordinal 14507
+                      Ordinal  5504
+                      Ordinal  9353
+                      Ordinal  3841
+                      Ordinal  1510
+                      Ordinal   325
+                      Ordinal  1051
+                      Ordinal  2359
+                      Ordinal  2241
+                      Ordinal  2406
+                      Ordinal  2409
+                      Ordinal  2372
+                      Ordinal  2408
+                      Ordinal   485
+                      Ordinal  2263
+                      Ordinal  2370
+                      Ordinal  2178
+                      Ordinal  2294
+                      Ordinal  2397
+                      Ordinal   486
+                      Ordinal  1509
+
+    KERNEL32.dll
+              10005000 Import Address Table
+              100088D8 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                  263 GetModuleFileNameW
+                  34B InitializeSListHead
+                  2D6 GetSystemTimeAsFileTime
+                  20E GetCurrentThreadId
+                  20A GetCurrentProcessId
+                  42D QueryPerformanceCounter
+                  561 TerminateProcess
+                  209 GetCurrentProcess
+                  2BE GetStartupInfoW
+                  543 SetUnhandledExceptionFilter
+                  582 UnhandledExceptionFilter
+                  367 IsDebuggerPresent
+                  36D IsProcessorFeaturePresent
+                   B6 CreateEventW
+                  5AC WaitForSingleObjectEx
+                  4A2 ResetEvent
+                  4F0 SetEvent
+                  3A2 LeaveCriticalSection
+                  125 EnterCriticalSection
+                  3B2 LocalFree
+                  3AE LocalAlloc
+                  3A8 LoadLibraryW
+                  29D GetProcAddress
+                  267 GetModuleHandleW
+                  264 GetModuleHandleA
+                  3FA OutputDebugStringW
+                  50B SetLastError
+                  3F9 OutputDebugStringA
+                  105 DeleteCriticalSection
+                  348 InitializeCriticalSectionAndSpinCount
+                  2A2 GetProcessHeap
+                  338 HeapSize
+                  333 HeapFree
+                  336 HeapReAlloc
+                  32F HeapAlloc
+                  332 HeapDestroy
+                  250 GetLastError
+                  440 RaiseException
+                   FE DecodePointer
+                  112 DeviceIoControl
+                   7F CloseHandle
+                   BA CreateFileA
+
+    USER32.dll
+              100050B4 Import Address Table
+              1000898C Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                  348 UnregisterClassA
+
+    OLEAUT32.dll
+              100050AC Import Address Table
+              10008984 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                      Ordinal     6
+
+    VCRUNTIME140.dll
+              100050BC Import Address Table
+              10008994 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                   22 __std_exception_destroy
+                    1 _CxxThrowException
+                   47 memmove
+                   23 __std_terminate
+                   10 __CxxFrameHandler3
+                   48 memset
+                   30 __vcrt_InitializeCriticalSectionEx
+                   35 _except_handler4_common
+                   25 __std_type_info_destroy_list
+                   21 __std_exception_copy
+
+    api-ms-win-crt-heap-l1-1-0.dll
+              100050E8 Import Address Table
+              100089C0 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                   15 _recalloc
+                   18 free
+                   19 malloc
+                    8 _callnewh
+
+    api-ms-win-crt-runtime-l1-1-0.dll
+              100050FC Import Address Table
+              100089D4 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                   19 _configure_narrow_argv
+                   35 _initialize_narrow_environment
+                   36 _initialize_onexit_table
+                   3E _register_onexit_function
+                   24 _execute_onexit_table
+                   1F _crt_atexit
+                   1E _crt_at_quick_exit
+                   17 _cexit
+                   38 _initterm
+                   39 _initterm_e
+                   6A terminate
+                   3A _invalid_parameter_noinfo
+                   23 _errno
+                   41 _seh_filter_dll
+
+  Summary
+
+        1000 .data
+        1000 .gfids
+        5000 .rdata
+        1000 .reloc
+        1000 .rsrc
+        4000 .text
+        1000 .tls

@@ -1,0 +1,255 @@
+! Created with toSDsfm(ver.1.00)
+!偙偺夋柺偵擖偭偰偒偨応崌偼OP_DBG偑桳岠偩偲偄偆偙偲偱傢偞傢偞尒傑偣傫
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=MENU53HC.SDM
+INCLUDE=$INC_INDEX_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+
+%%6 SetMinPanel
+%%0 ComClr
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE	*03,*01,*02,*04,*05,*08,*09
+DISABLE *06,*07,*10,*0B
+ENABLE	*13,*16,
+DISABLE	*11,*12,*14,*15,*17,*18,*19,*20
+
+ENABLE  *54,*55
+DISABLE *56
+ENABLE	ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"僴乕僼僇僢僩婡擻僨乕僞 儊儞僥僫儞僗   (5.3.HC)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!--Left Side-------------------------------------------------------------
+?if %%0 FOUPCheck "OPTION"
+^K01,^F01,120, 70, 205,  40,"FOUP 僆乕僾僫乕"     ,FOUP_PASS  ,S,"YES","NO",,2,,
+^L10,^K01,155, 97, 240, 25,"*僇僙僢僩搊榐夋柺乵5.3.8乶偱愝掕", FONT2
+^K06,^F01,365, 70, 253,  40,"FOUP僇僶乕桳柍妋擣"  ,FOUP_CV_CHK,S,"YES","NO",
+?endif
+^K02,^F01,120,110, 205,  40,"儅僢僺儞僌婡擻"      ,MAP_PASS   ,S,"YES","NO",
+^K03,^F01,120,150, 205,  40,"儚乕僋旘傃弌偟僙儞僒",FOUP_WORK_SENSOR,N,1,0,
+^L01,^F01,200,180, 120,  20,"",,
+?if %%0 FOUPCheck "OPTION"
+^L02,^F01,365,160, 180,  20,"旘傃弌偟帪帺摦儕僩儔僀",,
+?endif
+^K04,^F01,120,190, 205,  40,"僆儕僼儔専弌"        ,OF_PASS    ,S,"YES","NO",
+^K05,^F01,120,230, 205,  40,"僗僺儞僫忋棤柺僽儘乕",ST_BACKBLOW_PASS,N,1,0
+! >>>> _SONY_JIKAHAN_KAIZEN_THICK
+^K07,^F01,120,270, 285,  40,"儚乕僋岤傒偵傛傞傾乕儉崅偝曗惓",WHAND_THICK_PASS[1],S,"YES","NO"
+! <<<< _SONY_JIKAHAN_KAIZEN_THICK
+
+
+!--Center Side-----------------------------------------------------------
+^L31,^F01,365,200, 180,  25,"僆儕僼儔帺摦儕僩儔僀",,
+^L32,^F01,365,240,  60,  25,"夞悢",,
+^L33,^F01,500,240,  80,  25,"曽岦",,
+
+!--Right Side------------------------------------------------------------
+^L51,^F01,700, 80, 255,  25,"C/T僶僉儏乕儉僠僃僢僋帪娫",
+^L52,^L51,700,120, 255,  25,"傾乕儉僶僉儏乕儉懸偪帪娫"
+^L53,^L52,700,160, 255,  25,"儚乕僋庢傝彍偒帪偺C/T僽儘乕帪娫"
+
+! _PT_OKINAOSHI >>>>>
+^F04,^L53,755,190, 320,  85,"P/T忋 僙儞僞儕儞僌婡擻",
+^L54,^F04,765,215, 120,  25,"鑷抣",
+^L55,^L54,765,245, 120,  25,"嵟戝夞悢",
+! _PT_OKINAOSHI <<<<<
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"半切割功能数据维护   (5.3.HC)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!--Left Side-------------------------------------------------------------
+?if %%0 FOUPCheck "OPTION"
+^K01,^F01,120, 70, 205,  40,"FOUP 开启器",FOUP_PASS  ,S,"YES","NO",,2,,
+^L10,^K01,155, 97, 240, 25,"*Set on 晶片盒登录 [5.3.8]", FONT2
+^K06,^F01,365, 70, 253,  40,"FOUP 外盖检测",FOUP_CV_CHK,S,"YES","NO",
+?endif
+^K02,^F01,120,110, 205,  40,"图形布置功能",MAP_PASS   ,S,"YES","NO",
+^K03,^F01,120,150, 205,  40,"加工物飞出检测传感器",FOUP_WORK_SENSOR,N,1,0,
+^L01,^F01,200,180, 120,  20,"",,
+?if %%0 FOUPCheck "OPTION"
+^L02,^F01,365,160, 180,  20,"飞出时自动重试",,
+?endif
+^K04,^F01,120,190, 205,  40,"方向识别标记检测",OF_PASS    ,S,"YES","NO",
+^K05,^F01,120,230, 205,  40,"清洗台背面吹气",ST_BACKBLOW_PASS,N,1,0
+! >>>> _SONY_JIKAHAN_KAIZEN_THICK
+^K07,^F01,120,270, 285,  40,"Arm height adjustment by thickness",WHAND_THICK_PASS[1],S,"YES","NO"
+! <<<< _SONY_JIKAHAN_KAIZEN_THICK
+
+!--Center Side-----------------------------------------------------------
+^L31,^F01,365,200, 180,  25,"方向识别自动重试",,
+^L32,^F01,365,240,  60,  25,"次数",,
+^L33,^F01,500,240,  80,  25,"方向",,
+
+!--Right Side------------------------------------------------------------
+^L51,^F01,700, 80, 255,  25,"工作台真空检测时间",
+^L52,^L51,700,120, 255,  25,"机械手臂真空等待时间"
+^L53,^L52,700,160, 255,  25,"移除加工物时工作台吹气时间"
+
+! _PT_OKINAOSHI >>>>>
+^F04,^L53,755,190, 320,  85,"Wafer centering on P/T",
+^L54,^F04,765,215, 120,  25,"Threshold",
+^L55,^L54,765,245, 120,  25,"Times (Max)",
+! _PT_OKINAOSHI <<<<<
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"ち澄计沮蝴臔   (5.3.HC)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!--Left Side-------------------------------------------------------------
+?if %%0 FOUPCheck "OPTION"
+^K01,^F01,120, 70, 205,  40,"FOUP 秨币竟",FOUP_PASS  ,S,"YES","NO",,2,,
+^L10,^K01,155, 97, 240, 25,"*Set on 垂舶祅魁 [5.3.8]", FONT2
+^K06,^F01,365, 70, 253,  40,"FOUP 籠浪代",FOUP_CV_CHK,S,"YES","NO",
+?endif
+^K02,^F01,120,110, 205,  40,"臟苯磞诀",MAP_PASS   ,S,"YES","NO",
+^K03,^F01,120,150, 205,  40,"浪代肚稰竟",FOUP_WORK_SENSOR,N,1,0,
+^L01,^F01,200,180, 120,  20,"",,
+?if %%0 FOUPCheck "OPTION"
+^L02,^F01,365,160, 180,  20,"笆刚",,
+?endif
+^K04,^F01,120,190, 205,  40,"よ醚浪代",OF_PASS    ,S,"YES","NO",
+^K05,^F01,120,230, 205,  40,"睲瑍璉",ST_BACKBLOW_PASS,N,1,0
+! >>>> _SONY_JIKAHAN_KAIZEN_THICK
+^K07,^F01,120,270, 285,  40,"Arm height adjustment by thickness",WHAND_THICK_PASS[1],S,"YES","NO"
+! <<<< _SONY_JIKAHAN_KAIZEN_THICK
+
+!--Center Side-----------------------------------------------------------
+^L31,^F01,365,200, 180,  25,"よ醚笆刚",,
+^L32,^F01,365,240,  60,  25,"Ω计",,
+^L33,^F01,500,240,  80,  25,"よ",,
+
+!--Right Side------------------------------------------------------------
+^L51,^F01,700, 80, 255,  25,"痷浪代丁",
+^L52,^L51,700,120, 255,  25,"诀瘪も羥痷单丁"
+^L53,^L52,700,160, 255,  25,"簿埃丁"
+
+! _PT_OKINAOSHI >>>>>
+^F04,^L53,755,190, 320,  85,"Wafer centering on P/T",
+^L54,^F04,765,215, 120,  25,"Threshold",
+^L55,^L54,765,245, 120,  25,"Times (Max)",
+! _PT_OKINAOSHI <<<<<
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"窍橇钠 荤剧 扁瓷 单捞磐 皋捞磐惩胶  (5.3.HC)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!--Left Side-------------------------------------------------------------
+?if %%0 FOUPCheck "OPTION"
+^K01,^F01,120, 70, 205,  40,"FOUP 坷橇呈",FOUP_PASS  ,S,"YES","NO",,2,,
+^L10,^K01,155, 97, 240, 25,"*Set on 墨技飘 殿废 [5.3.8]", FONT2
+^K06,^F01,365, 70, 253,  40,"FOUP 目滚 蜡公 眉农",FOUP_CV_CHK,S,"YES","NO",
+?endif
+^K02,^F01,120,110, 205,  40,"甘俏 扁瓷",MAP_PASS   ,S,"YES","NO",
+^K03,^F01,120,150, 205,  40,"况农 脾绢唱咳 皑瘤 季辑",FOUP_WORK_SENSOR,N,1,0,
+^L01,^F01,200,180, 120,  20,"",,
+?if %%0 FOUPCheck "OPTION"
+^L02,^F01,365,160, 180,  20,"皑瘤 矫 磊悼 犁矫档",,
+?endif
+^K04,^F01,120,190, 205,  40,"坷府饶扼/瞅摹 八免",OF_PASS    ,S,"YES","NO",
+^K05,^F01,120,230, 205,  40,"胶巧呈 困/缔搁 喉肺快",ST_BACKBLOW_PASS,N,1,0
+! >>>> _SONY_JIKAHAN_KAIZEN_THICK
+^K07,^F01,120,270, 285,  40,"Arm height adjustment by thickness",WHAND_THICK_PASS[1],S,"YES","NO"
+! <<<< _SONY_JIKAHAN_KAIZEN_THICK
+
+!--Center Side-----------------------------------------------------------
+^L31,^F01,365,200, 180,  25,"八免 磊悼 犁矫档",,
+^L32,^F01,365,240,  60,  25,"冉荐",,
+^L33,^F01,500,240,  80,  25,"规氢",,
+
+!--Right Side------------------------------------------------------------
+^L51,^F01,700, 80, 255,  25,"C/T 硅浓 眉农 矫埃",
+^L52,^L51,700,120, 255,  25,"鞠 硅浓 措扁 矫埃"
+^L53,^L52,700,160, 255,  25,"况农 力芭 矫 C/T 喉肺快 矫埃"
+
+! _PT_OKINAOSHI >>>>>
+^F04,^L53,755,190, 320,  85,"Wafer centering on P/T",
+^L54,^F04,765,215, 120,  25,"Threshold",
+^L55,^L54,765,245, 120,  25,"Times (Max)",
+! _PT_OKINAOSHI <<<<<
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Half-Cut Function Data Maintenance   (5.3.HC)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!--Left Side-------------------------------------------------------------
+?if %%0 FOUPCheck "OPTION"
+^K01,^F01,120, 70, 205,  40,"FOUP Opener",FOUP_PASS  ,S,"YES","NO",,2,,
+^L10,^K01,155, 97, 240, 25,"*Set on Cst.Rgstr screen [5.3.8]", FONT2
+^K06,^F01,365, 70, 253,  40,"FOUP cover check",FOUP_CV_CHK,S,"YES","NO",
+?endif
+^K02,^F01,120,110, 205,  40,"Mapping Func.",MAP_PASS   ,S,"YES","NO",
+^K03,^F01,120,150, 205,  40,"Foup popped out",FOUP_WORK_SENSOR,N,1,0,
+^L01,^F01,200,180, 120,  20,"work sensor",,
+?if %%0 FOUPCheck "OPTION"
+^L02,^F01,365,160, 180,  20,"Auto retry(popped out)",,
+?endif
+^K04,^F01,120,190, 205,  40,"Orifla/Notch",OF_PASS    ,S,"YES","NO",
+^K05,^F01,120,230, 205,  40,"Back side blow(S/T)",ST_BACKBLOW_PASS,N,1,0
+! >>>> _SONY_JIKAHAN_KAIZEN_THICK
+^K07,^F01,120,270, 285,  40,"Arm height adjustment by thickness",WHAND_THICK_PASS[1],S,"YES","NO"
+! <<<< _SONY_JIKAHAN_KAIZEN_THICK
+
+!--Center Side-----------------------------------------------------------
+^L31,^F01,365,200, 180,  25,"O.F. auto retry",,
+^L32,^F01,365,240,  60,  25,"Num",,
+^L33,^F01,500,240,  80,  25,"Direction",,
+
+!--Right Side------------------------------------------------------------
+^L51,^F01,700, 80, 255,  25,"C/T vacuum check time",
+^L52,^L51,700,120, 255,  25,"Arm vacuum wait time"
+^L53,^L52,700,160, 255,  25,"C/T blow time at remove work"
+
+! _PT_OKINAOSHI >>>>>
+^F04,^L53,755,190, 320,  85,"Wafer centering on P/T",
+^L54,^F04,765,215, 120,  25,"Threshold",
+^L55,^L54,765,245, 120,  25,"Times (Max)",
+! _PT_OKINAOSHI <<<<<
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!^B11,^F02,872, 20,134, 70,"Start",FONT7
+!^B12,^F02,872,100,134, 70,"Stop",FONT7
+!^B13,^F02,872,180,134, 70,"",FONT7
+!^B14,^F02,872,260,134, 70,"",FONT7
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+!---------------------------------------------------------------
+?if %%0 FOUPCheck "OPTION"
+^T02,^L02,545,155,  70, 25, FOUP_RET[0],N,,*,,,RYL,GE=0,LE=5
+?endif
+
+!---------------------------------------------------------------
+^T31,^L31,545,195,  70, 25, ORI_RETRY     ,N,,*,,,RYL,GE=0,LE=10,
+^T32,^L32,425,235,  65, 25, STBACKBLOW_CNT,N,,*,,,RYL,GE=0,LE=10,
+^C01,^L33,580,235, 150,110, STBACKBLOW_DIR,N,,*,,25,
+^D01,^C01,"OPEN",1
+^D02,^C01,"CLOSE",2
+^D03,^C01,"BOTH",3
+
+!-----------------------------------------------------------------------
+!^L51,^F01, 700,  80, 255,  25,"C/T僶僉儏乕儉僠僃僢僋帪娫",
+^T51,^L51,955, 75,  90, 25, CT_VAC_CHECK_TIME,N,,*,,,RYL,GE=200,LE=30000
+^L99,^T51,1050, 80,  50, 25, "ms"
+^T52,^L52,955,115,  90, 25, ARM_VAC_WAIT     ,N,,*,,,RYL,GE=200,LE=10000
+^L98,^T52,1050,120,  50, 25, "ms"
+^T53,^L53,955,155,  90, 25, HC_CT_BLOW_T     ,N,3,*,0,,RYL,GE=0,LE=30,
+^L97,^T53,1050,160,  50, 25, "s"
+
+! _PT_OKINAOSHI >>>>>
+^T54,^L54,885,210, 100, 25, APS_REPOS_THRE   ,N,7.3,MM,,,RYL,GE=0,LE=5000000
+^L91,^T54,990,215,  50, 25, MM[0]
+^T55,^L55,885,240, 100, 25, APS_REPOS_MAX    ,N,,*,,,RYL,GE=0,LE=10
+! _PT_OKINAOSHI <<<<<
+
+@FKEY
+^*54,MENU MENU53.SDF
+^ENT,UPDATE_VM,%%0 CstSet,%%1 DmWrite "$ENV_DATA MACHINE DAT $ENV_DDF MACHINE DDF",%%0 CtrlScreenSaver,%%6 ChkOpeAbcQwe
+
+^B16,=^*54
+^B15,=^ENT
+
+@END

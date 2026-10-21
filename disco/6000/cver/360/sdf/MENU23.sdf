@@ -1,0 +1,243 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=MENU23.SDM
+INCLUDE=$INC_INDEX_THETA_ENA:1
+INCLUDE=$INC_INDEX_JOG_ENA:1
+INCLUDE=$INC_INDEX_CST_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+!_OP_IR >>>
+?if SCMP $OP_IR YES
+INCLUDE=SP_Panel.sdf
+?endif
+!_OP_IR <<<
+
+%%6 SetMinPanel
+NCMP #SET_PREMENU23 0 && NSET SET_PREMENU23 1 , SSET PREV_MENU23 $PRIV_SDF
+%%5 CmdToIPU "wndset show",%%5 CmdToIPU "wndsize -1",%%5 CmdToIPU "DISPLAY 0 0 1"
+! _HEIGHT_ORDER >>>
+!%%5 CmdToIPU "CLEAR 2"
+!%%5 drawHairLine "2 C"
+?if SCMP $OP_HEIGHT_ORDER YES
+?else
+%%5 CmdToIPU "CLEAR 2"
+%%5 drawHairLine "2 C"
+?endif
+! _HEIGHT_ORDER <<<
+
+%%0 RunProc "WATER ON CM OFF F CTWCTN OFF"
+
+
+!_OP_IR >>>
+?if SCMP $OP_IR YES
+NCMP #ALI_READY 0 && %%0 WMAuto "DISP IR ALI_T 1"
+?endif
+!_OP_IR <<<
+NCMP #ALI_READY 0 && %%0 RunCmd "DISP MAG HI",%%0 RunCmd "LIGHT SET"
+NSET ALI_READY 1
+NCMP #WORK_THETA 1 && NSET COMMENT 101
+?if SCMP $OP_ALICSP YES
+! ALI_CSP ’Ç‰Á
+SSET BACKSDF $PRESENT_SDF
+?endif
+!XIS‚ÉŒ»Ý‚ÌƒEƒF[ƒn‚ðƒZƒbƒg‚·‚é
+%%0 RunProc "COMMON XIS_NOW_WAFER NEWSET"
+
+?if %%0 EdgeAliCheck
+%%5 CmdToIPU "CLEAR 0"
+%%5 CmdToIPU "CLEAR 1"
+%%5 CmdToIPU "CLEAR 3"
+?endif
+@MAIN
+DISABLE *0A,*0B
+ENABLE	*01,*04,*05,*07,*08,*09,*10
+DISABLE	*06
+?if %%0 EdgeAliCheck
+ENABLE	*02
+?else
+DISABLE	*02
+?endif
+?if SCMP $OP_ALICSP YES
+ENABLE	*03
+?else
+DISABLE	*03
+?endif
+?if SCMP $EVAL_XENON YES
+ENABLE	*06
+?else
+DISABLE	*06
+?endif
+ENABLE	*13,*16,*18
+DISABLE	*11,*12,*14,*15,*17,*19,*20
+
+ENABLE	*54,*55,*56
+ENABLE	ENT
+
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"ƒ}ƒjƒ…ƒAƒ‹ƒAƒ‰ƒCƒƒ“ƒg     (2.3)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,^F01,660, 60, 150,  20,"Œ°”÷‹¾”{—¦",
+^L02,^L01,660, 90, 150,  20,"ƒ`ƒƒƒ“ƒlƒ‹"
+?if SCMP $OP_ALICSP YES
+! _ALI_CSP ’Ç‰Á
+^L03,^L02,660,120, 150,  20,"ˆ—ƒ[ƒN No."
+?endif
+
+?if SCMP $OP_ALICSP YES
+^L04,^L03,660,160, 400,  20,"ƒÆ‡‚¹ŒãƒXƒgƒŠ[ƒgƒAƒWƒƒƒXƒg‚ð‚µ‚Ä",FONT5
+^L05,^L04,660,180, 400,  20,"ENTER ƒ{ƒ^ƒ“‚ð‰Ÿ‚µ‚Ä‚­‚¾‚³‚¢B",FONT5
+?else
+^L04,^L03,660,160, 400,  20,"ƒAƒ‰ƒCƒƒ“ƒgŒãƒXƒgƒŠ[ƒgƒAƒWƒƒƒXƒg‚ð‚µ‚Ä",FONT5
+^L05,^L04,660,180, 400,  20,"ENTER ƒ{ƒ^ƒ“‚ð‰Ÿ‚µ‚Ä‚­‚¾‚³‚¢B",FONT5
+?endif
+^L06,^L04,660,210, 400,  20,"ƒJ[ƒtƒ`ƒFƒbƒN‚ÍENTERƒ{ƒ^ƒ“‚ð‰Ÿ‚µ‚½ˆÊ’u‚Å",FONT5
+^L07,^L06,660,230, 400,  20,"s‚í‚ê‚Ü‚·B",FONT5
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"ÊÖ¶¯¶Ô×¼     (2.3)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,660, 60, 150,  20,"ÏÔÎ¢¾µ±¶ÂÊ",
+^L02,^L01,660, 90, 150,  20,"ÇÐ¸î·½Ïò"
+?if SCMP $OP_ALICSP YES
+! _ALI_CSP ’Ç‰Á
+^L03,^L02,660,120, 150,  20,"¹¤¼þ No."
+?endif
+
+?if SCMP $OP_ALICSP YES
+!‚Æ‚è‚ ‚¦‚¸ˆê
+^L04,^L03,660,160, 400,  20,"¶Ô×¼ºó\,µ÷ÕûÇÐ¸îµÀ\,È»ºó°´ENTERÅ¥¡£",FONT5
+^L05,^L04,660,180, 400,  20,"",FONT5
+?else
+^L04,^L03,660,160, 400,  20,"¶Ô×¼ºó\,µ÷ÕûÇÐ¸îµÀ\,È»ºó°´ENTERÅ¥¡£",FONT5
+^L05,^L04,660,180, 400,  20,"",FONT5
+?endif
+^L06,^L04,660,210, 400,  20,"µ¶ºÛ¼ì²âÔÚ°´ÏÂENTERÅ¥Î»ÖÃÉÏ½øÐÐ¡£",FONT5
+^L07,^L06,660,230, 400,  20,"",FONT5
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"¤â°Ê¹ï·Ç     (2.3)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,660, 60, 150,  20,"Åã·LÃè­¿²v",
+^L02,^L01,660, 90, 150,  20,"¤Á³Î¤è¦V"
+?if SCMP $OP_ALICSP YES
+! _ALI_CSP ’Ç‰Á
+^L03,^L02,660,120, 150,  20,"¤u¥ó No."
+?endif
+
+?if SCMP $OP_ALICSP YES
+!‚Æ‚è‚ ‚¦‚¸ˆê
+^L04,^L03,660,160, 400,  20,"¹ï·Ç«á¡A½Õ¾ã¤Á³Î¹D¡AµM«á«öENTER¶s¡C",FONT5
+^L05,^L04,660,180, 400,  20,"",FONT5
+?else
+^L04,^L03,660,160, 400,  20,"¹ï·Ç«á¡A½Õ¾ã¤Á³Î¹D¡AµM«á«öENTER¶s¡C",FONT5
+^L05,^L04,660,180, 400,  20,"",FONT5
+?endif
+^L06,^L04,660,210, 400,  20,"¤M²ªÀË´ú¦b«ö¤UENTER¶s¦ì¸m¤W¶i¦æ¡C",FONT5
+^L07,^L06,660,230, 400,  20,"",FONT5
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"¸Å´º¾ó ¾ó¶óÀÎ¸ÕÆ®     (2.3)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,660, 60, 150,  20,"Çö¹Ì°æ ¹èÀ²",
+^L02,^L01,660, 90, 150,  20,"Ã¤³Î"
+?if SCMP $OP_ALICSP YES
+! _ALI_CSP ??
+^L03,^L02,660,120, 150,  20,"Ã³¸®¿öÅ© No."
+?endif
+
+?if SCMP $OP_ALICSP YES
+^L04,^L03,660,160, 400,  20,"¥è¸ÂÃã ÈÄ ½ºÆ®¸®Æ® ¾îÁ®½ºÆ®ÇÏ¿©",FONT5
+^L05,^L04,660,180, 400,  20,"ENTER¹öÆ°À» ´­·¯ÁÖ¼¼¿ä.",FONT5
+?else
+^L04,^L03,660,160, 400,  20,"¾ó¶óÀÎ¸ÕÆ® ÈÄ ½ºÆ®¸®Æ® ¾îÁ®½ºÆ®ÇÏ¿©",FONT5
+^L05,^L04,660,180, 400,  20,"ENTER¹öÆ°À» ´­·¯ÁÖ¼¼¿ä.",FONT5
+?endif
+^L06,^L04,660,210, 400,  20,"Ä¿ÇÁ Ã¼Å©´Â ENTER¹öÆ°À»",FONT5
+^L07,^L06,660,230, 400,  20,"´©¸¥ À§Ä¡¿¡¼­ ½ÇÇàµË´Ï´Ù.",FONT5
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Manual Alignment     (2.3)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,^F01,660, 60, 150,  20,"Magnification",
+^L02,^L01,660, 90, 150,  20,"Channel"
+?if SCMP $OP_ALICSP YES
+! _ALI_CSP ’Ç‰Á
+^L03,^L02,660,120, 150,  20,"Workpiece No."
+?endif
+
+?if SCMP $OP_ALICSP YES
+^L04,^L03,660,160, 400,  20,"After ƒÆ alignment\, perform street adjustment.",FONT5
+^L05,^L04,660,180, 400,  20,"Then press ENTER.",FONT5
+?else
+^L04,^L03,660,160, 400,  20,"After alignment\, perform street adjustment.",FONT5
+^L05,^L04,660,180, 400,  20,"Then press ENTER.",FONT5
+?endif
+^L06,^L04,660,210, 400,  20,"Kerf Check will be performed at the position",FONT5
+^L07,^L06,660,230, 400,  20,"where you press ENTER.",FONT5
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!IPU˜gã•Ó,¶•Ó,‰º•Ó,‰E•Ó
+^L70,, 91, 50,  562,    9,"",,0,,,"NBK"
+^L71,^L70, 91, 50,   25,  498,"",,0,,,"NBK"
+^L72,^L70, 91,539,  562,    9,"",,0,,,"NBK"
+^L73,^L70,628, 50,   25,  498,"",,0,,,"NBK"
+
+!Start/Stop
+!^B11,^F02,872, 20,134, 70,"",FONT7,1217
+^B12,^F02,1118,128, 134,  70,"",FONT7,1212
+!^B13,^F02,872,180,134, 70,"",FONT7
+!^B14,^F02,872,260,134, 70,"",FONT7
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+^T01,^L01,810, 55,  45,  25,ALU_MAG_NOW,S,2,*,2,,,
+^T02,^L02,810, 85,  45,  25,ALU_CH_NOW,S,2,*,2,,,
+?if SCMP $OP_ALICSP YES
+^T03,^L03,810,115,  45,  25,CSP_WORK,S,1,*,2,,RYL,
+?endif
+
+@FKEY
+!^*54,NSET SET_PREMENU23 0 ,MENU $PREV_MENU23
+!^ENT,MENU $PREV_MENU23
+
+?if SCMP $OP_ALICSP YES
+! _ALI_CSP ’Ç‰Á (ƒ}ƒjƒ…ƒAƒ‹ƒAƒ‰ƒCƒƒ“ƒgI—¹Œã‚Ì‚Ý—LŒø)
+^*31,NCMP #AUTO1_RUN 0 && %%0 JogKey "INDEX T+I"
+^*32,NCMP #AUTO1_RUN 0 && %%0 JogKey "INDEX T-I"
+! _ALI_CSP •ÏX
+^*54,NCMP #ALI_SP 1, NCMP #AUTO1_RUN 1 && KEYSIM ^*86 || KEYSIM ^*87
+?else
+^*31,%%0 JogKey "INDEX T+I"
+^*32,%%0 JogKey "INDEX T-I"
+^*54,NSET SET_PREMENU23 0 , %%5 CmdToIPU "wndset hide",%%5 livestop,MENU $PREV_MENU23
+?endif
+^*56,NSET START_STOP 1
+?if SCMP $OP_ALICSP YES
+! _ALI_CSP •ÏX
+^ENT,%%0 LogW "MANU ManuAli",NCMP #ALI_SP 1 && KEYSIM ^*83 || KEYSIM ^*84
+! _ALI_CSP ’Ç‰Á
+^*83,%%0 ManuFlag,NCMP #CT_PAUSE 1 && NSET CSP_ENTER 1
+^*84,%%0 ManuFlag && KEYSIM ^*85
+^*85,%%0 WMAuto "ManuAli STREET CH+" || NSET SET_PREMENU23 0 ,%%5 CmdToIPU "wndset hide",%%5 livestop,MENU $PREV_MENU23
+^*86,%%0 ManuFlag,NCMP #CT_PAUSE 1 && NSET SET_PREMENU23 0 , NSET SET_PREPROCESS 0, NSET EXIT 1, %%5 CmdToIPU "wndset hide",%%5 livestop,MENU $PREV_MENU23
+^*87,%%0 ManuFlag,NSET SET_PREMENU23 0 , NSET SET_PREPROCESS 0, %%5 CmdToIPU "wndset hide",%%5 livestop,MENU $PREV_MENU23
+?else
+^ENT,%%0 LogW "MANU ManuAli",%%0 WMAuto "ManuAli STREET CH+" || NSET SET_PREMENU23 0 ,%%5 CmdToIPU "wndset hide",%%5 livestop,MENU $PREV_MENU23
+?endif
+
+^B16,=^*54
+^B12,=^*56
+^B15,=^ENT
+
+?if SCMP $OP_ALICSP YES
+! _ALI_CSP ’Ç‰Á
+@LOOP
+! CSPÏÆ­±Ù±×²ÒÝÄ‚ªI—¹‚µ‚½‚ç‘O‰æ–Ê‚É–ß‚è‚Ü‚·
+NCMP #ALI_SP 1 , NCMP #CSP_MANU 0 , NNCP #AUTO1_RUN 1 , SNCP $PRIV_SDF MENU231.SDF && NSET SET_PREMENU23 0 , NSET SET_PREPROCESS 0, %%5 CmdToIPU "wndset hide",%%5 livestop,MENU $PREV_MENU23
+?endif
+
+
+@END

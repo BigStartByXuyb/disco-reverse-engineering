@@ -1,0 +1,53 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>A0551: 加工物厚度與設定參數不一致。<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>檢出內容</h4></th>
+				<td width="500">在自動對準時的自動對焦中測定加工物的厚度時，超出了加工物厚度的允許值</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>檢測時機</h4></th>
+				<td width="500">在自動對準時最初的自動對焦結束時檢測</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>檢出後機器的動作</h4></th>
+				<td width="500">自動對準動作中斷</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>異常內容及<br/>確認部位</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">異常情況</th>
+							<th width="150">原因</th>
+							<th width="150">處理</th>
+						</tr>
+						<tr>
+							<td rowspan="3">故障頻繁發生</td>
+							<td>加工物厚度的偏差較大</td>
+							<td>研究動作參數維護畫面［5.3.1］的『自動對焦加工物厚度檢測極限值』</td>
+						</tr>
+						<tr>
+							<td>加工物厚度的輸入值錯誤及允許值過小</td>
+							<td>確認切割參數的加工物厚度值。<br/>確認動作參數維護畫面［5.3.1］的『自動對焦加工物厚度檢測極限值』</td>
+						</tr>
+						<tr>
+							<td>沒有對焦</td>
+							<td>執行焦距維護</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>故障發生後的<br/>恢復步驟</h4></th>
+				<td width="500">（1）取消警報後顯示故障排除（對準）畫面<br/>（2）依照故障排除畫面的指示進行作業</td>
+			</tr>
+		</table>
+	</body>
+</html>

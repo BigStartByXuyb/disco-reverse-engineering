@@ -1,0 +1,94 @@
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+%%6 SetMinPanel
+@MAIN
+DISABLE *01,*02,*03,*04,*05,*06,*07,*08,*09,*10,*11,*12,*13,*14,*56,ENT
+ENABLE *54
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"僾儘僙僗 僐儞僩儘乕儖 僥乕僽儖偺幚峴",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,660, 60, 150,  25,"僠儍儞僱儖",
+
+! 3揰僄僢僕
+?if SCMP $OP_ALI_3EDGE_LITE YES
+^L06,^F01,1120,280,200, 25,"儚乕僋偢傟嫍棧",
+^L20,^F01,1120,340,200, 25,"應掕儚乕僋捈宎",
+?endif
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"工艺控制表实施",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,660, 60, 150,  25,"切割方向",
+
+! 3揰僄僢僕
+?if SCMP $OP_ALI_3EDGE_LITE YES
+^L06,^F01,1120,280,200, 25,"加工物偏移距离",
+^L20,^F01,1120,340,200, 25,"测定加工物直径",
+?endif
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"祘北龟琁",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,660, 60, 150,  25,"ち澄よ",
+
+! 3揰僄僢僕
+?if SCMP $OP_ALI_3EDGE_LITE YES
+^L06,^F01,1120,280,200, 25,"熬簿禯瞒",
+^L20,^F01,1120,340,200, 25,"代﹚畖",
+?endif
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"橇肺技胶　牧飘费　抛捞喉 角青",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,660, 60, 150,  25,"盲澄",
+
+! 3揰僄僢僕
+?if SCMP $OP_ALI_3EDGE_LITE YES
+^L06,^F01,1120,280,200, 25,"况农 绢边抄 芭府",
+^L20,^F01,1120,340,200, 25,"螟沥 况农 流版",
+?endif
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Process Control Table Progress",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,660, 60, 150,  25,"Channel",
+
+! 3揰僄僢僕
+?if SCMP $OP_ALI_3EDGE_LITE YES
+^L06,^F01,1120,280,200, 25,"Cent. Offset",
+^L20,^F01,1120,340,200, 25,"Workpiece Dia.",
+?endif
+
+@FIELD.COMMON
+^LOF,,5,0,1260,40,"OFFLINE F10 - Process without cutting",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!IPU榞忋曈,嵍曈,壓曈,塃曈
+^L70,, 91, 50,  562,    9,"",,0,,,"NBK"
+^L71,^L70, 91, 50,   25,  498,"",,0,,,"NBK"
+^L72,^L70, 91,539,  562,    9,"",,0,,,"NBK"
+^L73,^L70,628, 50,   25,  498,"",,0,,,"NBK"
+
+!Start/Stop
+^B11,^F02,1118, 50, 134,  70,"",,1217
+!^B12,^F02,872,100,134, 70,"",,1212
+!^B13,^F02,872,180,134, 70,"",,
+!^B14,^F02,872,260,134, 70,"",,
+!^B15,^F02,872,340,134, 70,"",,
+
+!^L01,^F01,560,170, 70, 25,"Channel",
+^T04,^L01,810, 55,  55,  25,ALU_CH_NOW, S ,5,*,2,,RYL
+
+! 3揰僄僢僕
+?if SCMP $OP_ALI_3EDGE_LITE YES
+!^L06,^F01,880,280,200, 25,"馨附挹嫍棧",
+^T05,^F01,1120,300, 90, 25,WORK_OFFSET_LEN,N,7.4,MM,2,,RYL
+^L07,^F01,1225,310, 40, 25,MM[0]
+!^L20,^F01,880,340,200, 25,"應掕馨笒紝a",
+^T20,^F01,1120,360, 90, 25,WORK_DIAMETER  ,N,7.3,MM,2,,RYL
+^L21,^F01,1225,370, 40, 25,MM[0]
+?endif
+
+
+^B16,^F02,1118,596,134,70,"",FONT7,1216
+@FKEY
+^*54,MENU MAN_VIEW.SDF
+^B16,=^*54
+@END

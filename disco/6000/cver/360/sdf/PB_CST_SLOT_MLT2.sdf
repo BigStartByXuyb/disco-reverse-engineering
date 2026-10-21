@@ -1,0 +1,463 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=PB_CST_SLOT_MLT2.SDM
+%%0 ComClr
+
+SSET PRECUT_RESET_JIKU "Z2"
+%%0 RunProc "PBCOMMON UPDATE_PB_STAT"
+
+! 注意
+! スロットの状態をアップデートが必要です
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE  *05,*10
+DISABLE *01,*02,*03,*04,*06,*07,*08,*09
+
+ENABLE *DEV_OPEN
+DISABLE	*11,*12,*13,*14,*15,*16,*17,*18,*19,*20
+DISABLE *21,*22,*23,*24,*25,*26,*27,*28,*29,*30
+DISABLE *31,*32,*33,*34,*35,*36,*37,*38,*39,*40
+DISABLE	*41,*42,*43,*44
+
+ENABLE  *54
+DISABLE *55,*56
+
+ENABLE	*80,*81,*82
+
+@FIELD.JAPANESE
+^L00,,  5,  0, 1260,  40,"ブレード コンディショニング用 ボード設定 (Z2) ",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!------------------------------------------------------------------------
+^F03,^F01,110, 80, 620, 450,"Z2側",
+^L01,^F03,180,120, 905, 160,"設置段数",
+^L02,^L01,385,120, 225, 160,"ボード品種",
+^L03,^L02,595,120, 225, 160,"ステータス",
+
+^L21,^F04,1110, 50, 150, 20,""
+^L22,^F04,1110, 65, 150, 20,"交換するZ2ボード品種"
+
+!ボード交換(元 BOARD SET ボタン)
+^B80,^F02,1118,140, 134,  70,"ボード交換",FONT1,
+
+!データ変更(元 ENT ボタン)
+^L23,^F04,750,110, 360, 20,"データの変更後に押すボタンです。"
+^B85,^F02,755,140, 134,  70,"データ変更",FONT1,
+^L24,^B85,755,225, 360, 20,"ボードの交換後はボード交換ボタンを押して下さい。"
+^L25,^L24,755,245, 360, 20,""
+
+@FIELD.S_CHINESE
+^L00,,  5,  0, 1260,  40,"Blade Conditioning Board Setting (Z2) ",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!------------------------------------------------------------------------
+^F03,^F01,110, 80, 620, 450,"Z2 Axis",
+^L01,^F03,180,120, 905, 160,"Slot No.",
+^L02,^L01,385,120, 225, 160,"Board Spec",
+^L03,^L02,595,120, 225, 160,"Status",
+
+^L21,^F04,1110, 50, 150, 20,"Z2 Board Spec"
+^L22,^F04,1110, 65, 150, 20,"              to replace"
+
+!ボード交換(元 BOARD SET ボタン)
+^B80,^F02,1118,140, 134,  70,"Board\nReplace",FONT1,
+
+!データ変更(元 ENT ボタン)
+^L23,^F04,750,110, 360, 20,"Press this button if you've changed the data."
+^B85,^F02,755,140, 134,  70,"Reflect\nChange",FONT1,
+^L24,^B85,755,225, 360, 20,"Press the "Board Replace" button"
+^L25,^L24,755,245, 360, 20,"if you've replaced the board."
+
+@FIELD.T_CHINESE
+^L00,,  5,  0, 1260,  40,"Blade Conditioning Board Setting (Z2) ",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!------------------------------------------------------------------------
+^F03,^F01,110, 80, 620, 450,"Z2 Axis",
+^L01,^F03,180,120, 905, 160,"Slot No.",
+^L02,^L01,385,120, 225, 160,"Board Spec",
+^L03,^L02,595,120, 225, 160,"Status",
+
+^L21,^F04,1110, 50, 150, 20,"Z2 Board Spec"
+^L22,^F04,1110, 65, 150, 20,"              to replace"
+
+!ボード交換(元 BOARD SET ボタン)
+^B80,^F02,1118,140, 134,  70,"Board\nReplace",FONT1,
+
+!データ変更(元 ENT ボタン)
+^L23,^F04,750,110, 360, 20,"Press this button if you've changed the data."
+^B85,^F02,755,140, 134,  70,"Reflect\nChange",FONT1,
+^L24,^B85,755,225, 360, 20,"Press the "Board Replace" button"
+^L25,^L24,755,245, 360, 20,"if you've replaced the board."
+
+@FIELD.KOREAN
+^L00,,  5,  0, 1260,  40,"Blade Conditioning Board Setting (Z2) ",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!------------------------------------------------------------------------
+^F03,^F01,110, 80, 620, 450,"Z2 Axis",
+^L01,^F03,180,120, 905, 160,"Slot No.",
+^L02,^L01,385,120, 225, 160,"Board Spec",
+^L03,^L02,595,120, 225, 160,"Status",
+
+^L21,^F04,1110, 50, 150, 20,"Z2 Board Spec"
+^L22,^F04,1110, 65, 150, 20,"              to replace"
+
+!ボード交換(元 BOARD SET ボタン)
+^B80,^F02,1118,140, 134,  70,"Board\nReplace",FONT1,
+
+!データ変更(元 ENT ボタン)
+^L23,^F04,750,110, 360, 20,"Press this button if you've changed the data."
+^B85,^F02,755,140, 134,  70,"Reflect\nChange",FONT1,
+^L24,^B85,755,225, 360, 20,"Press the "Board Replace" button"
+^L25,^L24,755,245, 360, 20,"if you've replaced the board."
+
+@FIELD
+^L00,,  5,  0, 1260,  40,"Blade Conditioning Board Setting (Z2) ",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!------------------------------------------------------------------------
+^F03,^F01,110, 80, 620, 450,"Z2 Axis",
+^L01,^F03,180,120, 905, 160,"Slot No.",
+^L02,^L01,385,120, 225, 160,"Board Spec",
+^L03,^L02,595,120, 225, 160,"Status",
+
+^L21,^F04,1110, 50, 150, 20,"Z2 Board Spec"
+^L22,^F04,1110, 65, 150, 20,"              to replace"
+
+!ボード交換(元 BOARD SET ボタン)
+^B80,^F02,1118,140, 134,  70,"Board\nReplace",FONT1,
+
+!データ変更(元 ENT ボタン)
+^L23,^F04,750,110, 360, 20,"Press this button if you've changed the data."
+^B85,^F02,755,140, 134,  70,"Reflect\nChange",FONT1,
+^L24,^B85,755,225, 360, 20,"Press the "Board Replace" button"
+^L25,^L24,755,245, 360, 20,"if you've replaced the board."
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!=======================================================================
+!^F04,^F01, 20, 40,400,450,"Z2側",
+
+! ダブルクォーテーション内はfor対応できない為べた書き
+^L07,^F04,120,170,  30,  55,"1.",
+^L08,^F04,120,205,  30,  55,"2.",
+^L09,^F04,120,240,  30,  55,"3.",
+^L10,^F04,120,275,  30,  55,"4.",
+^L11,^F04,120,310,  30,  55,"5.",
+^L12,^F04,120,345,  30,  55,"6.",
+^L13,^F04,120,380,  30,  55,"7.",
+^L14,^F04,120,415,  30,  55,"8.",
+^L15,^F04,120,450,  30,  55,"9.",
+^L16,^F04,120,480,  30,  55,"10.",
+
+^C1,^F03,155,160, 170, 200,PRECUT_WORK2[0], N,4,*,,20
+^D01,^C1,"NOT USE",-1,
+?if %%0 ChkCndBdCheck "CST"
+^D02,^C1, CST_SELECT_NO[1],,50
+?endif
+!専用ステージ(インスペクションステージ)
+?if %%0 ChkCndBdCheck "SPCST"
+^D51,^C1, "PBSTG1",2002,
+^D52,^C1, "PBSTG2",2003,
+^D53,^C1, "PBSTG3",2004,
+?endif
+
+?if SCMP $OP_ABC "YES"
+^C11,^F03,350,160, 205, 200,PBOARD_SPEC2[0], N,4,*,,20
+^D00,^C11, "NO SELECT",0,
+^D01,^C11, $PBOARD_LIST2[0],1,
+^D02,^C11, $PBOARD_LIST2[1],2,
+^D03,^C11, $PBOARD_LIST2[2],3,
+^D04,^C11, $PBOARD_LIST2[3],4,
+^D05,^C11, $PBOARD_LIST2[4],5,
+^D06,^C11, $PBOARD_LIST2[5],6,
+^D07,^C11, $PBOARD_LIST2[6],7,
+?endif
+
+^T08,^F04,580,160, 110,  25,PRECUT_STAT2[0],S, 8,*,2,,RYL,,,
+^C2,^F03,155,195, 170, 200,PRECUT_WORK2[1], N,4,*,,20
+^D01,^C2,"NOT USE",-1,
+?if %%0 ChkCndBdCheck "CST"
+^D02,^C2, CST_SELECT_NO[1],,50
+?endif
+!専用ステージ(インスペクションステージ)
+?if %%0 ChkCndBdCheck "SPCST"
+^D51,^C2, "PBSTG1",2002,
+^D52,^C2, "PBSTG2",2003,
+^D53,^C2, "PBSTG3",2004,
+?endif
+
+?if SCMP $OP_ABC "YES"
+^C12,^F03,350,195, 205, 200,PBOARD_SPEC2[1], N,4,*,,20
+^D00,^C12, "NO SELECT",0,
+^D01,^C12, $PBOARD_LIST2[0],1,
+^D02,^C12, $PBOARD_LIST2[1],2,
+^D03,^C12, $PBOARD_LIST2[2],3,
+^D04,^C12, $PBOARD_LIST2[3],4,
+^D05,^C12, $PBOARD_LIST2[4],5,
+^D06,^C12, $PBOARD_LIST2[5],6,
+^D07,^C12, $PBOARD_LIST2[6],7,
+?endif
+
+^T08,^F04,580,195, 110,  25,PRECUT_STAT2[1],S, 8,*,2,,RYL,,,
+^C3,^F03,155,230, 170, 200,PRECUT_WORK2[2], N,4,*,,20
+^D01,^C3,"NOT USE",-1,
+?if %%0 ChkCndBdCheck "CST"
+^D02,^C3, CST_SELECT_NO[1],,50
+?endif
+!専用ステージ(インスペクションステージ)
+?if %%0 ChkCndBdCheck "SPCST"
+^D51,^C3, "PBSTG1",2002,
+^D52,^C3, "PBSTG2",2003,
+^D53,^C3, "PBSTG3",2004,
+?endif
+
+?if SCMP $OP_ABC "YES"
+^C13,^F03,350,230, 205, 200,PBOARD_SPEC2[2], N,4,*,,20
+^D00,^C13, "NO SELECT",0,
+^D01,^C13, $PBOARD_LIST2[0],1,
+^D02,^C13, $PBOARD_LIST2[1],2,
+^D03,^C13, $PBOARD_LIST2[2],3,
+^D04,^C13, $PBOARD_LIST2[3],4,
+^D05,^C13, $PBOARD_LIST2[4],5,
+^D06,^C13, $PBOARD_LIST2[5],6,
+^D07,^C13, $PBOARD_LIST2[6],7,
+?endif
+
+^T08,^F04,580,230, 110,  25,PRECUT_STAT2[2],S, 8,*,2,,RYL,,,
+^C4,^F03,155,265, 170, 200,PRECUT_WORK2[3], N,4,*,,20
+^D01,^C4,"NOT USE",-1,
+?if %%0 ChkCndBdCheck "CST"
+^D02,^C4, CST_SELECT_NO[1],,50
+?endif
+!専用ステージ(インスペクションステージ)
+?if %%0 ChkCndBdCheck "SPCST"
+^D51,^C4, "PBSTG1",2002,
+^D52,^C4, "PBSTG2",2003,
+^D53,^C4, "PBSTG3",2004,
+?endif
+
+?if SCMP $OP_ABC "YES"
+^C14,^F03,350,265, 205, 200,PBOARD_SPEC2[3], N,4,*,,20
+^D00,^C14, "NO SELECT",0,
+^D01,^C14, $PBOARD_LIST2[0],1,
+^D02,^C14, $PBOARD_LIST2[1],2,
+^D03,^C14, $PBOARD_LIST2[2],3,
+^D04,^C14, $PBOARD_LIST2[3],4,
+^D05,^C14, $PBOARD_LIST2[4],5,
+^D06,^C14, $PBOARD_LIST2[5],6,
+^D07,^C14, $PBOARD_LIST2[6],7,
+?endif
+
+^T08,^F04,580,265, 110,  25,PRECUT_STAT2[3],S, 8,*,2,,RYL,,,
+^C5,^F03,155,300, 170, 200,PRECUT_WORK2[4], N,4,*,,20
+^D01,^C5,"NOT USE",-1,
+?if %%0 ChkCndBdCheck "CST"
+^D02,^C5, CST_SELECT_NO[1],,50
+?endif
+!専用ステージ(インスペクションステージ)
+?if %%0 ChkCndBdCheck "SPCST"
+^D51,^C5, "PBSTG1",2002,
+^D52,^C5, "PBSTG2",2003,
+^D53,^C5, "PBSTG3",2004,
+?endif
+
+?if SCMP $OP_ABC "YES"
+^C15,^F03,350,300, 205, 200,PBOARD_SPEC2[4], N,4,*,,20
+^D00,^C15, "NO SELECT",0,
+^D01,^C15, $PBOARD_LIST2[0],1,
+^D02,^C15, $PBOARD_LIST2[1],2,
+^D03,^C15, $PBOARD_LIST2[2],3,
+^D04,^C15, $PBOARD_LIST2[3],4,
+^D05,^C15, $PBOARD_LIST2[4],5,
+^D06,^C15, $PBOARD_LIST2[5],6,
+^D07,^C15, $PBOARD_LIST2[6],7,
+?endif
+
+^T08,^F04,580,300, 110,  25,PRECUT_STAT2[4],S, 8,*,2,,RYL,,,
+^C6,^F03,155,335, 170, 200,PRECUT_WORK2[5], N,4,*,,20
+^D01,^C6,"NOT USE",-1,
+?if %%0 ChkCndBdCheck "CST"
+^D02,^C6, CST_SELECT_NO[1],,50
+?endif
+!専用ステージ(インスペクションステージ)
+?if %%0 ChkCndBdCheck "SPCST"
+^D51,^C6, "PBSTG1",2002,
+^D52,^C6, "PBSTG2",2003,
+^D53,^C6, "PBSTG3",2004,
+?endif
+
+?if SCMP $OP_ABC "YES"
+^C16,^F03,350,335, 205, 200,PBOARD_SPEC2[5], N,4,*,,20
+^D00,^C16, "NO SELECT",0,
+^D01,^C16, $PBOARD_LIST2[0],1,
+^D02,^C16, $PBOARD_LIST2[1],2,
+^D03,^C16, $PBOARD_LIST2[2],3,
+^D04,^C16, $PBOARD_LIST2[3],4,
+^D05,^C16, $PBOARD_LIST2[4],5,
+^D06,^C16, $PBOARD_LIST2[5],6,
+^D07,^C16, $PBOARD_LIST2[6],7,
+?endif
+
+^T08,^F04,580,335, 110,  25,PRECUT_STAT2[5],S, 8,*,2,,RYL,,,
+^C7,^F03,155,370, 170, 200,PRECUT_WORK2[6], N,4,*,,20
+^D01,^C7,"NOT USE",-1,
+?if %%0 ChkCndBdCheck "CST"
+^D02,^C7, CST_SELECT_NO[1],,50
+?endif
+!専用ステージ(インスペクションステージ)
+?if %%0 ChkCndBdCheck "SPCST"
+^D51,^C7, "PBSTG1",2002,
+^D52,^C7, "PBSTG2",2003,
+^D53,^C7, "PBSTG3",2004,
+?endif
+
+?if SCMP $OP_ABC "YES"
+^C17,^F03,350,370, 205, 200,PBOARD_SPEC2[6], N,4,*,,20
+^D00,^C17, "NO SELECT",0,
+^D01,^C17, $PBOARD_LIST2[0],1,
+^D02,^C17, $PBOARD_LIST2[1],2,
+^D03,^C17, $PBOARD_LIST2[2],3,
+^D04,^C17, $PBOARD_LIST2[3],4,
+^D05,^C17, $PBOARD_LIST2[4],5,
+^D06,^C17, $PBOARD_LIST2[5],6,
+^D07,^C17, $PBOARD_LIST2[6],7,
+?endif
+
+^T08,^F04,580,370, 110,  25,PRECUT_STAT2[6],S, 8,*,2,,RYL,,,
+^C8,^F03,155,405, 170, 200,PRECUT_WORK2[7], N,4,*,,20
+^D01,^C8,"NOT USE",-1,
+?if %%0 ChkCndBdCheck "CST"
+^D02,^C8, CST_SELECT_NO[1],,50
+?endif
+!専用ステージ(インスペクションステージ)
+?if %%0 ChkCndBdCheck "SPCST"
+^D51,^C8, "PBSTG1",2002,
+^D52,^C8, "PBSTG2",2003,
+^D53,^C8, "PBSTG3",2004,
+?endif
+
+?if SCMP $OP_ABC "YES"
+^C18,^F03,350,405, 205, 200,PBOARD_SPEC2[7], N,4,*,,20
+^D00,^C18, "NO SELECT",0,
+^D01,^C18, $PBOARD_LIST2[0],1,
+^D02,^C18, $PBOARD_LIST2[1],2,
+^D03,^C18, $PBOARD_LIST2[2],3,
+^D04,^C18, $PBOARD_LIST2[3],4,
+^D05,^C18, $PBOARD_LIST2[4],5,
+^D06,^C18, $PBOARD_LIST2[5],6,
+^D07,^C18, $PBOARD_LIST2[6],7,
+?endif
+
+^T08,^F04,580,405, 110,  25,PRECUT_STAT2[7],S, 8,*,2,,RYL,,,
+^C9,^F03,155,440, 170, 200,PRECUT_WORK2[8], N,4,*,,20
+^D01,^C9,"NOT USE",-1,
+?if %%0 ChkCndBdCheck "CST"
+^D02,^C9, CST_SELECT_NO[1],,50
+?endif
+!専用ステージ(インスペクションステージ)
+?if %%0 ChkCndBdCheck "SPCST"
+^D51,^C9, "PBSTG1",2002,
+^D52,^C9, "PBSTG2",2003,
+^D53,^C9, "PBSTG3",2004,
+?endif
+
+?if SCMP $OP_ABC "YES"
+^C19,^F03,350,440, 205, 200,PBOARD_SPEC2[8], N,4,*,,20
+^D00,^C19, "NO SELECT",0,
+^D01,^C19, $PBOARD_LIST2[0],1,
+^D02,^C19, $PBOARD_LIST2[1],2,
+^D03,^C19, $PBOARD_LIST2[2],3,
+^D04,^C19, $PBOARD_LIST2[3],4,
+^D05,^C19, $PBOARD_LIST2[4],5,
+^D06,^C19, $PBOARD_LIST2[5],6,
+^D07,^C19, $PBOARD_LIST2[6],7,
+?endif
+
+^T08,^F04,580,440, 110,  25,PRECUT_STAT2[8],S, 8,*,2,,RYL,,,
+^C10,^F03,155,475, 170, 200,PRECUT_WORK2[9], N,4,*,,20
+^D01,^C10,"NOT USE",-1,
+?if %%0 ChkCndBdCheck "CST"
+^D02,^C10, CST_SELECT_NO[1],,50
+?endif
+!専用ステージ(インスペクションステージ)
+?if %%0 ChkCndBdCheck "SPCST"
+^D51,^C10, "PBSTG1",2002,
+^D52,^C10, "PBSTG2",2003,
+^D53,^C10, "PBSTG3",2004,
+?endif
+
+?if SCMP $OP_ABC "YES"
+^C20,^F03,350,475, 205, 200,PBOARD_SPEC2[9], N,4,*,,20
+^D00,^C20, "NO SELECT",0,
+^D01,^C20, $PBOARD_LIST2[0],1,
+^D02,^C20, $PBOARD_LIST2[1],2,
+^D03,^C20, $PBOARD_LIST2[2],3,
+^D04,^C20, $PBOARD_LIST2[3],4,
+^D05,^C20, $PBOARD_LIST2[4],5,
+^D06,^C20, $PBOARD_LIST2[5],6,
+^D07,^C20, $PBOARD_LIST2[6],7,
+?endif
+
+^T08,^F04,580,475, 110,  25,PRECUT_STAT2[9],S, 8,*,2,,RYL,,,
+
+!=======================================================================
+!^L20,^F04,920,170,70, 60,"Axis"
+!^C22,^F01,870,200,130,200,PRECUT_RESET_JIKU,S,4,*,,20
+!^D01,^C22,"Z1"
+!^D02,^C22,"Z2"
+!^D03,^C22,"Z1Z2"
+
+!^L21,^F04,1125, 210, 110,  60,"PB SPEC Z2"
+!^C21,^F01,1118, 240, 134, 200,PBSPEC_RESET,N,4,*,,20
+^C21,^L21,1106, 90, 158, 200,PBSPEC_RESET2,N,4,*,,20
+
+^D00,^C21,"NO SELECT",0,
+^D01,^C21,$PBOARD_LIST2[0],1,
+^D02,^C21,$PBOARD_LIST2[1],2,
+^D03,^C21,$PBOARD_LIST2[2],3,
+^D04,^C21,$PBOARD_LIST2[3],4,
+^D05,^C21,$PBOARD_LIST2[4],5,
+^D06,^C21,$PBOARD_LIST2[5],6,
+^D07,^C21,$PBOARD_LIST2[6],7,
+
+!------------------------------------------------------------------------
+!!ALL RESET は各言語のFIELDへ移動
+!^B80,^F02,1118,  50, 134,  70,"BOARD SET",FONT1,
+!RESET
+!^B81,^F02,872,110,134, 70,"RESET",FONT1,
+!予約
+!^B82,^F02,872,270,134, 70,"REV",FONT1,
+!!Enter はやめて各言語のFIELDにデータ更新ボタン設置
+!^B15,^F02,1118, 518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+!------------------------------------------------------------------------
+@FKEY
+!ALL RESET(元 BOARD SET ボタン)
+^B80,UPDATE_VM,%%1 DmWrite "$ENV_DATA MACHINE DAT $ENV_DDF MACHINE DDF" , %%0 RunCmd "PBCOMMON RESET_PRECUT_ALL" ,%%0 RunProc "PBCOMMON UPDATE_PB_STAT"
+!データ更新(元 ENT ボタン)
+^B85,UPDATE_VM,%%1 DmWrite "$ENV_DATA MACHINE DAT $ENV_DDF MACHINE DDF",%%0 RunProc "PBCOMMON UPDATE_PB_STAT"
+
+!^*81,UPDATE_VM , %%0 RunCmd "PBCOMMON RESET_PRECUT" ,
+!^*82,UPDATE_VM , %%0 RunCmd "PBCOMMON REV_PRECUT" ,
+
+! _ABC_
+?if SCMP $OP_ABC YES
+^*54,%%1 DmRead "$ENV_DATA MACHINE DAT", NSET PB_CST_REC_EXIT 1, SCMP $PB_PRIV_MENU REC_PB_CST.SDF && MENU $ERRSDF || MENU $PB_CST_SLOT_BACKSDF
+?else
+^*54,%%1 DmRead "$ENV_DATA MACHINE DAT", NSET PB_CST_REC_EXIT 1, SCMP $PRIV_MENU REC_PB_CST.SDF && MENU $ERRSDF || MENU $PB_CST_SLOT_BACKSDF
+?endif
+!^ENT,UPDATE_VM,%%1 DmWrite "$ENV_DATA MACHINE DAT $ENV_DDF MACHINE DDF",%%0 RunCmd "COMMON UPDATE_PRECUT_STAT"
+!Enter はやめて各言語のFIELDにデータ更新ボタン設置
+!^ENT,UPDATE_VM,%%1 DmWrite "$ENV_DATA MACHINE DAT $ENV_DDF MACHINE DDF",%%0 RunProc "PBCOMMON UPDATE_PB_STAT"
+
+!^B80,=^*80
+!^B81,=^*81
+!^B82,=^*82
+^B16,=^*54
+!^B15,=^ENT
+
+
+@END

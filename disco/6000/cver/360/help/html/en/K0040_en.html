@@ -1,0 +1,63 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>K0040: Kerf check: Too wide.<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>What was detected</h4></th>
+				<td width="500">This error occurs if the kerf width is recognized to be greater than the permissible value specified in the column &lt;Kerf width (without chipping): MAX&gt; on the KERF CHECK DATA screen [3.1.8.2].</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>During what operation it occurred</h4></th>
+				<td width="500">During kerf check execution.</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>State after detection</h4></th>
+				<td width="500">The kerf check process stops.<br/>The X-axis waits below the microscope (comes a temporary halt).</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>What to do</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">Phenomenon</th>
+							<th width="150">Probable causes</th>
+							<th width="150">Remedy</th>
+						</tr>
+						<tr>
+							<td rowspan="3">The screen indicates that the kerf line is wide.</td>
+							<td>The blade is chipped.</td>
+							<td>Replace the blade.</td>
+						</tr>
+						<tr>
+							<td>The wheel mount or flange end face is in poor condition.</td>
+							<td>Perform conditioning.</td>
+						</tr>
+						<tr>
+							<td>The light intensity is so low that the kerf looks wide.</td>
+							<td>Call up the KERF CHECK PARAMETER 1 screen by pressing the &lt;F4&gt; button on the STOP CORRECTION screen. Call up the LIGHTING ADJUSTMENT screen by pressing the &lt;F7&gt; button, and adjust the light intensity.</td>
+						</tr>
+						<tr>
+							<td>Significant chipping continuously occurs.</td>
+							<td>The blade end and lateral surfaces are in poor condition.</td>
+							<td>Do precutting again.</td>
+						</tr>
+						<tr>
+							<td>The error occurs frequently.</td>
+							<td>The value specified in the column &lt;Kerf width (without chipping): MAX&gt; on the KERF CHECK DATA screen [3.1.8.2] is too small.</td>
+							<td>Correct the value of the column &lt;Kerf width (without chipping): MAX&gt; on the KERF CHECK DATA screen [3.1.8.2].</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>Recovery</h4></th>
+				<td width="500">(1) Cancel the alarm, then the ERROR RECOVERY (KERF CHECK) screen is displayed.<br/>(2) Perform the error recovery steps indicated on the screen.</td>
+			</tr>
+		</table>
+	</body>
+</html>

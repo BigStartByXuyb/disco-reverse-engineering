@@ -1,0 +1,239 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=MENU53_OP.SDM
+SSET UNIT $UNIT_MODE
+%%0 ComClr
+
+@MAIN
+ENABLE  *0A,*0B
+ENABLE  *01,*02,*03,*04,*05
+ENABLE  *06,*07,*08,*09,*10
+ENABLE	*14,*15,*16,*17,*18,*19,*20
+DISABLE	*11,*12,*13
+
+DISABLE *21,*22,*23,*24,*25,*26,*27,*28,*29,*30
+DISABLE *31,*32,*33,*34,*35,*36,*37,*38,*39,*40
+DISABLE	*41,*42,*43,*44
+
+ENABLE  *54
+DISABLE *55,*56
+ENABLE	ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0, 1260,  40,"ABC“®ìƒf[ƒ^     (5.3.SP)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!------------------------------------------------------------------------
+^K01,^F01,125, 70, 285,  40,"ABC"                                 ,ABC_PASS         ,S,"YES","NO",
+^K02,^K01,125,110, 400,  40,"ƒuƒŒ[ƒhŒðŠ·Œã‚ÌŽ©“®ƒwƒAƒ‰ƒCƒ“‡‚í‚¹",AUTO_HAIRADJ     ,S,"YES","NO",
+! _BLADE_MANAGEMENT >>>
+^K05,^K01,625, 70, 410,  40,"ƒuƒŒ[ƒh ƒI[ƒg ƒZƒŒƒNƒg"            ,BLADE_AUTO_SELECT,S,"YES","NO",
+! _BLADE_MANAGEMENT <<<
+
+
+^F03,^F01,100,160, 990, 110,"ƒtƒ‹ƒI[ƒg’†‚ÌŽ©“®ŒðŠ·ðŒ",
+^L01,^F03,125,190, 395,  25,"ƒuƒŒ[ƒhŽg—pŒÀŠE ^ næo‚µŒÀŠE",
+^C01,^F03,130,215, 250, 200,ABC_TIMING[0],S,16,*,,35
+^D01,^C01,"ƒ[ƒNˆ—‘O","BEFORE"
+^D02,^C01,"ƒ[ƒNˆ—Œã","AFTER" 
+^D03,^C01,"ƒ[ƒNˆ—’†","DURING"
+^D04,^C01,"‚µ‚È‚¢"      ,"NON"   
+
+!FULLAUTO ABC
+^K03,^F03,625,185, 295,  40,"ƒuƒŒ[ƒhŒðŠ·“¯Šú",ABC_DUR_WITH,S,"YES","NO",
+
+!BBDÅ‘å“§‰ß—Êƒ`ƒFƒbƒN(BBD_MAX_CHECK)
+?if SCMP $BBD_MAX_CHECK YES
+^F04,^F03,100,280, 490,  70,"BBDÅ‘å“§‰ß—Êƒ`ƒFƒbƒNðŒ",
+^L02,^F04,125,315, 285,  60,"ƒ}ƒEƒ“ƒg´‘|Œxè‡’l(BBD“§‰ß—Ê)",
+?endif
+
+!ƒI[ƒgƒCƒ“ƒXƒyƒNƒVƒ‡ƒ“(_ABC_AUTO_INS) >>>>>
+^F05,^F04,100,360, 490,  70,"ABC ƒuƒŒ[ƒhŒðŠ·Œã“®ìÝ’è",
+^K04,^F05,125,385, 410,  40,"ƒI[ƒg ƒCƒ“ƒXƒyƒNƒVƒ‡ƒ“",ABC_AUTO_INSPECTION,S,"YES","NO",
+!ƒI[ƒgƒCƒ“ƒXƒyƒNƒVƒ‡ƒ“(_ABC_AUTO_INS) <<<<<
+!µ°Ä¾Ý»°ˆÊ’u¾¯Ä±¯Ìß(_ABC_AUTO_SENSORCALIB) >>>>>
+!^K26,^F04, 40,435,360, 40,"ƒI[ƒgƒZƒ“ƒT[ˆÊ’uƒZƒbƒgƒAƒbƒv",ABC_AUTO_SENSORCALIB,S,"YES","NO",
+!µ°Ä¾Ý»°ˆÊ’u¾¯Ä±¯Ìß(_ABC_AUTO_SENSORCALIB) <<<<<
+
+
+! _ABC_USEBLADE_NEWONLY_ >>
+!^F04,^F01, 445,245,405, 65,""
+!^L01,^F03, 460,275,170, 60,"Žg—p—DæÌÞÚ°ÄÞ",
+!^C02,^F03,720,260,110, 100,PRI_USEBLD,S,16,*,,35
+!^D01,^C02,"Nomal","USED"
+!^D02,^C02,"NewOnly","NEW"
+! _ABC_USEBLADE_NEWONLY_ <<
+
+!^F05,^F01, 445,315, 405, 65,""
+!^K28,^F04, 460,335,360, 40,"‘•’…’†ÌÞÚ°ÄÞ”pŠü",ABC_DONOT_REUSE,S,"YES","NO",
+
+@FIELD.S_CHINESE
+^L00,,  5,  0, 1260,  40,"ABCÔËÐÐÊý¾Ý (5.3.SP)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!------------------------------------------------------------------------
+^K01,^F01,125, 70, 285,  40,"ABC"                               ,ABC_PASS         ,S,"YES","NO",
+^K02,^K01,125,110, 400,  40,"µ¶Æ¬¸ü»»ºó×Ô¶¯¶ÔÆë»ù×¼Ïß",AUTO_HAIRADJ     ,S,"YES","NO",
+! _BLADE_MANAGEMENT >>>
+^K05,^K01,625, 70, 410,  40,"µ¶Æ¬×Ô¶¯Ñ¡Ôñ"                 ,BLADE_AUTO_SELECT,S,"YES","NO",
+! _BLADE_MANAGEMENT <<<
+
+
+^F03,^F01,100,160, 990, 110,"È«×Ô¶¯ÇÐ¸î¹ý³ÌÖÐµÄ×Ô¶¯¸ü»»Ìõ¼þ",
+^L01,^F03,125,190, 395,  25,"µ¶Æ¬Ê¹ÓÃ¼«ÏÞ/µ¶ÈÐÂ¶³ö¼«ÏÞ",
+^C01,^F03,130,215, 250, 200,ABC_TIMING[0],S,16,*,,35
+^D01,^C01,"¼Ó¹¤Îï´¦ÀíÇ°","BEFORE"
+^D02,^C01,"¼Ó¹¤Îï´¦Àíºó","AFTER" 
+^D03,^C01,"¼Ó¹¤Îï´¦ÀíÖÐ","DURING"
+^D04,^C01,"²»´¦Àí"                ,"NON"   
+
+?if SCMP $BBD_MAX_CHECK YES
+^F04,^F03,100,280, 490,  70,"BBD×î´óÍ¸¹ýÁ¿¼ì²éÌõ¼þ",
+^L02,^F04,125,315, 285,  60,"°²×°ÇåÉ¨¾¯¸æãÐÖµ£¨BBDÍ¸¹ýÁ¿£©",
+?endif
+
+!FULLAUTO ABC
+^K03,^F03,625,185, 295,  40,"µ¶Æ¬¸ü»»Í¬²½",ABC_DUR_WITH,S,"YES","NO",
+
+!ƒI[ƒgƒCƒ“ƒXƒyƒNƒVƒ‡ƒ“(_ABC_AUTO_INS) >>>>>
+^F05,^F04,100,360, 490,  70,"ABC ¸ü»»µ¶Æ¬ºóµÄ²Ù×÷ÉèÖÃ",
+^K04,^F05,125,385, 410,  40,"×Ô¶¯¼ì²é",ABC_AUTO_INSPECTION,S,"YES","NO",
+
+@FIELD.T_CHINESE
+^L00,,  5,  0, 1260,  40,"ABC°Ê§@¼Æ¾Ú (5.3.SP)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!------------------------------------------------------------------------
+^K01,^F01,125, 70, 285,  40,"ABC"                               ,ABC_PASS         ,S,"YES","NO",
+^K02,^K01,125,110, 400,  40,"¤M¤ù§ó´««á¦Û°Ê¹ï»ô°ò·Ç½u",AUTO_HAIRADJ     ,S,"YES","NO",
+! _BLADE_MANAGEMENT >>>
+^K05,^K01,625, 70, 410,  40,"¤M¤ù¦Û°Ê¿ï¾Ü"                 ,BLADE_AUTO_SELECT,S,"YES","NO",
+! _BLADE_MANAGEMENT <<<
+
+
+^F03,^F01,100,160, 990, 110,"¥þ¦Û°Ê¤Á³Î¹Lµ{¤¤ªº¦Û°Ê§ó´«±ø¥ó",
+^L01,^F03,125,190, 395,  25,"¤M¤ù¨Ï¥Î·¥­­/¤M¤bÅS¥X·¥­­",
+^C01,^F03,130,215, 250, 200,ABC_TIMING[0],S,16,*,,35
+^D01,^C01,"¥[¤uª«³B²z«e","BEFORE"
+^D02,^C01,"¥[¤uª«³B²z«á","AFTER" 
+^D03,^C01,"¥[¤uª«³B²z¤¤","DURING"
+^D04,^C01,"¤£³B²z"                ,"NON"   
+
+?if SCMP $BBD_MAX_CHECK YES
+^F04,^F03,100,280, 490,  70,"BBD³Ì¤j³z¹L¶qÀË¬d±ø¥ó",
+^L02,^F04,125,315, 285,  60,"¦w¸Ë²M±½Äµ§iìH­È¡]BBD³z¹L¶q¡^",
+?endif
+
+!FULLAUTO ABC
+^K03,^F03,625,185, 295,  40,"¤M¤ù§ó´«¦P¨B",ABC_DUR_WITH,S,"YES","NO",
+
+!ƒI[ƒgƒCƒ“ƒXƒyƒNƒVƒ‡ƒ“(_ABC_AUTO_INS) >>>>>
+^F05,^F04,100,360, 490,  70,"ABC §ó´«¤M¤ù«áªº¾Þ§@³]¸m",
+^K04,^F05,125,385, 410,  40,"¦Û°ÊÀË¬d",ABC_AUTO_INSPECTION,S,"YES","NO",
+
+@FIELD.KOREAN
+^L00,,  5,  0, 1260,  40,"ABC µ¿ÀÛ µ¥ÀÌÅÍ (5.3.SP)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!------------------------------------------------------------------------
+^K01,^F01,125, 70, 285,  40,"ABC"                               ,ABC_PASS         ,S,"YES","NO",
+^K02,^K01,125,110, 400,  40,"ºí·¹ÀÌµå ±³È¯ ÈÄ ÀÚµ¿ Çì¾î¶óÀÎ ¸ÂÃã",AUTO_HAIRADJ     ,S,"YES","NO",
+! _BLADE_MANAGEMENT >>>
+^K05,^K01,625, 70, 410,  40,"ºí·¹ÀÌµå ÀÚµ¿ ¼±ÅÃ"                 ,BLADE_AUTO_SELECT,S,"YES","NO",
+! _BLADE_MANAGEMENT <<<
+
+
+^F03,^F01,100,160, 990, 110,"Ç®¿ÀÅä Áß ÀÚµ¿ ±³È¯ Á¶°Ç",
+^L01,^F03,125,190, 395,  25,"ºí·¹ÀÌµå »ç¿ë ÇÑ°è / ³¯µ¹Ãâ·® ÇÑ°è",
+^C01,^F03,130,215, 250, 200,ABC_TIMING[0],S,16,*,,35
+^D01,^C01,"¿öÅ© Ã³¸® Àü","BEFORE"
+^D02,^C01,"¿öÅ© Ã³¸® ÈÄ","AFTER" 
+^D03,^C01,"¿öÅ© Ã³¸® Áß","DURING"
+^D04,^C01,"ÇÏÁö ¾ÊÀ½"                ,"NON"   
+
+?if SCMP $BBD_MAX_CHECK YES
+^F04,^F03,100,280, 490,  70,"BBD ÃÖ´ë Åõ°ú·® È®ÀÎ Á¶°Ç",
+^L02,^F04,125,315, 285,  60,"¸¶¿îÆ® Ã»¼Ò °æ°í ÇÑ°è·®(BBD Åõ°ú·®)",
+?endif
+
+!FULLAUTO ABC
+^K03,^F03,625,185, 295,  40,"ºí·¹ÀÌµå ±³È¯ µ¿±â",ABC_DUR_WITH,S,"YES","NO",
+
+!ƒI[ƒgƒCƒ“ƒXƒyƒNƒVƒ‡ƒ“(_ABC_AUTO_INS) >>>>>
+^F05,^F04,100,360, 490,  70,"ABC ºí·¹ÀÌµå ±³È¯ ÈÄ µ¿ÀÛ ¼³Á¤",
+^K04,^F05,125,385, 410,  40,"ÀÚµ¿ ÀÎ½ºÆå¼Ç",ABC_AUTO_INSPECTION,S,"YES","NO",
+
+@FIELD
+^L00,,  5,  0, 1260,  40,"ABC Action Setting (5.3.SP)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!------------------------------------------------------------------------
+^K01,^F01,125, 70, 285,  40,"ABC"                               ,ABC_PASS         ,S,"YES","NO",
+^K02,^K01,125,110, 400,  40,"Auto HairLine ADJ after blade chg.",AUTO_HAIRADJ     ,S,"YES","NO",
+! _BLADE_MANAGEMENT >>>
+^K05,^K01,625, 70, 410,  40,"Blade auto select"                 ,BLADE_AUTO_SELECT,S,"YES","NO",
+! _BLADE_MANAGEMENT <<<
+
+
+^F03,^F01,100,160, 990, 110,"ABC Timing",
+^L01,^F03,125,190, 395,  25,"Blade Use Limit / Exposure Limit",
+^C01,^F03,130,215, 250, 200,ABC_TIMING[0],S,16,*,,35
+^D01,^C01,"Before work process","BEFORE"
+^D02,^C01,"After  work process","AFTER" 
+^D03,^C01,"During work process","DURING"
+^D04,^C01,"Non"                ,"NON"   
+
+?if SCMP $BBD_MAX_CHECK YES
+^F04,^F03,100,280, 490,  70,"BBD Max Sensitivity Check Condition",
+^L02,^F04,125,315, 285,  60,"Lower Bound Value",
+?endif
+
+!FULLAUTO ABC
+^K03,^F03,625,185, 295,  40,"Exchange at the same time",ABC_DUR_WITH,S,"YES","NO",
+
+!ƒI[ƒgƒCƒ“ƒXƒyƒNƒVƒ‡ƒ“(_ABC_AUTO_INS) >>>>>
+^F05,^F04,100,360, 490,  70,"ABC Operation After BladeExchange",
+^K04,^F05,125,385, 410,  40,"Auto Inspection",ABC_AUTO_INSPECTION,S,"YES","NO",
+
+!ƒI[ƒgƒCƒ“ƒXƒyƒNƒVƒ‡ƒ“(_ABC_AUTO_INS) <<<<<
+!µ°Ä¾Ý»°ˆÊ’u¾¯Ä±¯Ìß(_ABC_AUTO_SENSORCALIB) >>>>>
+!^K26,^F04, 40, 435, 360, 40,"Auto Sensor Calibration",ABC_AUTO_SENSORCALIB,S,"YES","NO",
+!µ°Ä¾Ý»°ˆÊ’u¾¯Ä±¯Ìß(_ABC_AUTO_SENSORCALIB) <<<<<
+
+! _ABC_USEBLADE_NEWONLY_ >>
+!^F04,^F01, 445,245, 405, 65,""
+!^L01,^F03, 460,275, 170, 60,"Priority Use Blade",
+!^C02,^F03, 720,260, 110, 100,PRI_USEBLD,S,16,*,,35
+!^D01,^C02,"Nomal","USED"
+!^D02,^C02,"NewOnly","NEW"
+! _ABC_USEBLADE_NEWONLY_ <<
+
+!^F05,^F01, 445,315, 405, 65,""
+!^K28,^F04, 460,335,360, 40,"Do Not Reues Blade",ABC_DONOT_REUSE,S,"YES","NO",
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!BBDÅ‘å“§‰ß—Êƒ`ƒFƒbƒN(BBD_MAX_CHECK)
+?if SCMP $BBD_MAX_CHECK YES
+^T01,^L02,425,310,  80,  25,BBDMAX_ERR,N,2,*,0,,RYL,GE=0,LE=99,
+^L01,^T01,510,315,  20,  25,"%",
+?endif
+
+!------------------------------------------------------------------------
+!ABC Device Select
+!^B14,
+!Enter
+^B25,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B21,^F02,1118,596, 134,  70,"",FONT7,1216
+
+!------------------------------------------------------------------------
+
+@FKEY
+^*54,MENU $OPSP_RETURN_SDF
+^ENT,SSET ABC_PASS_BUF $ABC_PASS,UPDATE_VM,%%1 DmWrite "$ENV_DATA MACHINE DAT $ENV_DDF MACHINE DDF",
+
+^B25,=^ENT
+^B21,=^*54
+
+@END
+

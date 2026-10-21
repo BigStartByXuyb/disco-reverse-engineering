@@ -1,0 +1,203 @@
+! Created with toSDsfm(ver.1.00)
+! _PB_BC >>>>> New File
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+%%6 SetMinPanel		! Opepane消す
+%%5 CmdToIPU "DISPLAY -1",%%5 CmdToIPU "wndset hide"
+
+@MAIN
+DISABLE *0A,*0B
+DISABLE *01,*02,*03,*04,*05,*06,*07,*08,*09,*10
+
+ENABLE	*16
+ENABLE *DEV_OPEN
+DISABLE	*11,*12,*13,*14,*15,*17,*18,*19,*20
+
+DISABLE *21,*22,*23,*24,*25,*26,*27,*28,*29,*30
+DISABLE *31,*32,*33,*34,*35,*36,*37,*38,*39,*40
+DISABLE	*41,*42,*43,*44
+
+ENABLE	*54,*55
+DISABLE	*56
+
+@FIELD.JAPANESE
+^L00,,  5,  0, 1100,  40,"コンディショニングボード情報",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!--- ｻﾌﾞC/T ----------------------------------------
+?if %%0 ChkCndBdCheck "SUBCT"
+^F02,^F01,105, 70, 480, 468,"サブC/T",
+^L01,^F02,120,145, 135,  20,"シリアル番号"
+^L02,^F02,120,185, 135,  20,"品種"
+^L03,^F02,120,225, 135,  20,"製品コード"
+^L04,^F02,120,265, 135,  20,"使用期限"
+^L05,^F02,120,305, 135,  20,"サイズ"
+^L06,^F02,120,345, 135,  20,"厚さ"
+^L07,^F02,120,425, 135,  20,"登録ボード"
+?endif
+
+?if 0
+! 2DはサブCTでのみ有効
+!--- ｶｾｯﾄ ----------------------------------------
+?if %%0 ChkCndBdCheck "CST"
+^F03,^F01,595, 70, 480, 468,"カセット",
+^L08,^F03,610,145, 135,  20,"シリアル番号"
+^L09,^F03,610,185, 135,  20,"品種"
+^L10,^F03,610,225, 135,  20,"製品コード"
+^L11,^F03,610,265, 135,  20,"使用期限"
+^L12,^F03,610,305, 135,  20,"サイズ"
+^L13,^F03,610,345, 135,  20,"厚さ"
+?if NCMP #PB_CST_CND 1
+^L14,^F03,610,425, 170,  20,"登録ボード"
+?endif
+!--- 専用ｽﾛｯﾄ ----------------------------------------
+?elseif %%0 ChkCndBdCheck "SPCST"
+^F03,^F01,595, 70, 480, 468,"専用スロット",
+^L08,^F03,610,145, 135,  20,"シリアル番号"
+^L09,^F03,610,185, 135,  20,"品種"
+^L10,^F03,610,225, 135,  20,"製品コード"
+^L11,^F03,610,265, 135,  20,"使用期限"
+^L12,^F03,610,305, 135,  20,"サイズ"
+^L13,^F03,610,345, 135,  20,"厚さ"
+?if NCMP #PB_CST_CND 1
+^L14,^F03,610,425, 170,  20,"登録ボード"
+?endif
+?endif
+
+?endif
+
+@FIELD
+^L00,,  5,  0, 1100,  40,"Conditioning Board Information",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!--- ｻﾌﾞC/T ----------------------------------------
+?if %%0 ChkCndBdCheck "SUBCT"
+^F02,^F01,105, 70, 480, 468,"SubC/T",
+^L01,^F02,120,145, 135,  20,"Serial No."
+^L02,^F02,120,185, 135,  20,"Specification"
+^L03,^F02,120,225, 135,  20,"Product code"
+^L04,^F02,120,265, 135,  20,"Expiration"
+^L05,^F02,120,305, 135,  20,"Size"
+^L06,^F02,120,345, 135,  20,"Thickness"
+^L07,^F02,120,425, 135,  20,"Registered Board"
+?endif
+
+?if 0
+! 2DはサブCTでのみ有効
+!--- ｶｾｯﾄ ----------------------------------------
+?if %%0 ChkCndBdCheck "CST"
+^F03,^F01,595, 70, 480, 468,"Cassette",
+^L08,^F03,610,145, 135,  20,"Serial No."
+^L09,^F03,610,185, 135,  20,"Specification"
+^L10,^F03,610,225, 135,  20,"Product code"
+^L11,^F03,610,265, 135,  20,"Expiration"
+^L12,^F03,610,305, 135,  20,"Size"
+^L13,^F03,610,345, 135,  20,"Thickness"
+?if NCMP #PB_CST_CND 1
+^L14,^F03,610,425, 170,  20,"Registered Board"
+?endif
+!--- 専用ｽﾛｯﾄ ----------------------------------------
+?elseif %%0 ChkCndBdCheck "SPCST"
+^F03,^F01,595, 70, 480, 468,"Dedicated Slot",
+^L08,^F03,610,145, 135,  20,"Serial No."
+^L09,^F03,610,185, 135,  20,"Specification"
+^L10,^F03,610,225, 135,  20,"Product code"
+^L11,^F03,610,265, 135,  20,"Expiration"
+^L12,^F03,610,305, 135,  20,"Size"
+^L13,^F03,610,345, 135,  20,"Thickness"
+?if NCMP #PB_CST_CND 1
+^L14,^F03,610,425, 170,  20,"Registered Board"
+?endif
+?endif
+?endif
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!Enter
+!^B15,^F02,872,340,134, 70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+!--- ｻﾌﾞC/T ----------------------------------------
+?if %%0 ChkCndBdCheck "SUBCT"
+^L31,^F03,365,120, 135,  20,"Z1"
+^T01,^F03,320,140, 110,  25,PBBC_DT_SERIAL[0]		,S,16,*,2,,RYL,
+^T02,^F03,320,180, 110,  25,PB_MC_PB_KIND[0]		,S,16,*,2,,RYL,
+^T03,^F03,320,220, 110,  25,PBBC_DT_PART[0]		,S,16,*,2,,RYL,
+^T04,^F03,320,260, 110,  25,PBBC_DT_EXP[0]		,S,16,*,2,,RYL,
+^T05,^F03,320,300, 110,  25,PBBC_DT_SIZE[0]		,S,16,*,2,,RYL,
+^T06,^F03,320,340, 110,  25,PBBC_DT_THICK[0]		,S,16,*,2,,RYL,
+^T07,^F03,320,420, 110,  25,PBBC_DT_RGST_TYPE[0]	,S,16,*,2,,RYL,
+^L32,^F03,500,120, 135,  20,"Z2"
+^T11,^F03,455,140, 110,  25,PBBC_DT_SERIAL[1]		,S,16,*,2,,RYL,
+^T12,^F03,455,180, 110,  25,PB_MC_PB_KIND[1]		,S,16,*,2,,RYL,
+^T13,^F03,455,220, 110,  25,PBBC_DT_PART[1]		,S,16,*,2,,RYL,
+^T14,^F03,455,260, 110,  25,PBBC_DT_EXP[1]		,S,16,*,2,,RYL,
+^T15,^F03,455,300, 110,  25,PBBC_DT_SIZE[1]		,S,16,*,2,,RYL,
+^T16,^F03,455,340, 110,  25,PBBC_DT_THICK[1]		,S,16,*,2,,RYL,
+^T17,^F03,455,420, 110,  25,PBBC_DT_RGST_TYPE[1]	,S,16,*,2,,RYL,
+?endif
+
+?if 0
+! 2DはサブCTでのみ有効
+!--- ｶｾｯﾄ ----------------------------------------
+?if %%0 ChkCndBdCheck "CST"
+^L33,^F04,850,120, 135,  20,"Z1"
+^T21,^F04,805,140, 110,  25,PBBC_CT_SERIAL[0]	,S,16,*,2,,RYL,
+^T22,^F04,805,180, 110,  25,PBBC_CT_TYPE[0]	,S,16,*,2,,RYL,
+^T23,^F04,805,220, 110,  25,PBBC_CT_PART[0]	,S,16,*,2,,RYL,
+^T24,^F04,805,260, 110,  25,PBBC_CT_EXP[0]	,S,16,*,2,,RYL,
+^T25,^F04,805,300, 110,  25,PBBC_CT_SIZE[0]	,S,16,*,2,,RYL,
+^T26,^F04,805,340, 110,  25,PBBC_CT_THICK[0]	,S,16,*,2,,RYL,
+?if NCMP #PB_CST_CND 1
+?if SCMP $CUT_PROC[1] Z1
+^T27,^F04,805,420, 110,  25,PBBC_RGST_TYPE	,S,16,*,2,,RYL,
+?endif
+?endif
+^L34,^F04,990,120, 135,  20,"Z2"
+^T27,^F04,945,140, 110,  25,PBBC_CT_SERIAL[1]	,S,16,*,2,,RYL,
+^T28,^F04,945,180, 110,  25,PBBC_CT_TYPE[1]	,S,16,*,2,,RYL,
+^T29,^F04,945,220, 110,  25,PBBC_CT_PART[1]	,S,16,*,2,,RYL,
+^T30,^F04,945,260, 110,  25,PBBC_CT_EXP[1]	,S,16,*,2,,RYL,
+^T31,^F04,945,300, 110,  25,PBBC_CT_SIZE[1]	,S,16,*,2,,RYL,
+^T32,^F04,945,340, 110,  25,PBBC_CT_THICK[1]	,S,16,*,2,,RYL,
+?if NCMP #PB_CST_CND 1
+?if SCMP $CUT_PROC[1] Z2
+^T37,^F04,945,420, 110,  25,PBBC_RGST_TYPE	,S,16,*,2,,RYL,
+?endif
+?endif
+
+!--- 専用ｽﾛｯﾄ ----------------------------------------
+?elseif %%0 ChkCndBdCheck "SPCST"
+^L33,^F04,850,120, 135,  20,"Z1"
+^T21,^F04,805,140, 110,  25,PBBC_CT_SERIAL[0]	,S,16,*,2,,RYL,
+^T22,^F04,805,180, 110,  25,PBBC_CT_TYPE[0]	,S,16,*,2,,RYL,
+^T23,^F04,805,220, 110,  25,PBBC_CT_PART[0]	,S,16,*,2,,RYL,
+^T24,^F04,805,260, 110,  25,PBBC_CT_EXP[0]	,S,16,*,2,,RYL,
+^T25,^F04,805,300, 110,  25,PBBC_CT_SIZE[0]	,S,16,*,2,,RYL,
+^T26,^F04,805,340, 110,  25,PBBC_CT_THICK[0]	,S,16,*,2,,RYL,
+?if NCMP #PB_CST_CND 1
+?if SCMP $CUT_PROC[1] Z1
+^T27,^F04,805,420, 110,  25,PBBC_RGST_TYPE	,S,16,*,2,,RYL,
+?endif
+?endif
+^L34,^F04,990,120, 135,  20,"Z2"
+^T31,^F04,945,140, 110,  25,PBBC_CT_SERIAL[1]	,S,16,*,2,,RYL,
+^T32,^F04,945,180, 110,  25,PBBC_CT_TYPE[1]	,S,16,*,2,,RYL,
+^T33,^F04,945,220, 110,  25,PBBC_CT_PART[1]	,S,16,*,2,,RYL,
+^T34,^F04,945,260, 110,  25,PBBC_CT_EXP[1]	,S,16,*,2,,RYL,
+^T35,^F04,945,300, 110,  25,PBBC_CT_SIZE[1]	,S,16,*,2,,RYL,
+^T36,^F04,945,340, 110,  25,PBBC_CT_THICK[1]	,S,16,*,2,,RYL,
+?if NCMP #PB_CST_CND 1
+?if SCMP $CUT_PROC[1] Z2
+^T37,^F04,945,420, 110,  25,PBBC_RGST_TYPE	,S,16,*,2,,RYL,
+?endif
+?endif
+?endif
+?endif
+
+@FKEY
+^*54,MENU $PREV_PBBC_SDF
+^B16,=^*54
+
+@END

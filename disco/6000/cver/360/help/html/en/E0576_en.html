@@ -1,0 +1,53 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>E0576: Pressure of water dropped.<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>What was detected</h4></th>
+				<td width="500">The supply pressure of deionized water dropped to under the lower limit defined on the SENSOR THRESHOLD DATA screen [6.6].</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>During what operation it occurred</h4></th>
+				<td width="500">While the wheel coolant water is supplied.</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>State after detection</h4></th>
+				<td width="500">The wheel coolant water stops. The spindle continues rotation.</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>What to do</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">Phenomenon</th>
+							<th width="150">Probable causes</th>
+							<th width="150">Remedy</th>
+						</tr>
+						<tr>
+							<td rowspan="3">The error occurs even when the deionized water supply pressure is proper.</td>
+							<td>The wire of the pressure sensor is broken.</td>
+							<td>Contact your nearest DISCO Service Office.</td>
+						</tr>
+						<tr>
+							<td>The sensor is defective.</td>
+							<td>Replace the sensor.</td>
+						</tr>
+						<tr>
+							<td>The setting value of the lower limit is too high.</td>
+							<td>Correct the setting value.</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>Recovery</h4></th>
+				<td width="500">(1) Cancel the alarm.<br/>(2) Press the &lt;Sensor&gt; button to call up the SENSOR STATUS screen.<br/>(3) Make sure that the deionized water pressure gauge reads 0.3 MPa.<br/>(4) Turn ON the wheel coolant water again.</td>
+			</tr>
+		</table>
+	</body>
+</html>

@@ -1,0 +1,106 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=FD_ALI.SDM
+INCLUDE=$INC_INDEX_THETA_ENA:1
+INCLUDE=$INC_INDEX_JOG_ENA:1
+INCLUDE=$INC_INDEX_CST_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+
+%%5 CmdToIPU "wndset show",%%5 CmdToIPU "wndsize -1",%%5 CmdToIPU "DISPLAY 0 0 1"
+%%5 CmdToIPU "CLEAR 2"
+! êÍópÇÃÉâÉCÉìÇï\é¶
+%%5 CmdToIPU "LINE 2 64 240 576 240 green"
+%%5 CmdToIPU "LINE 2 320 0 320 480 green"
+%%0 RunCmd "LIGHT NOW"
+%%0 RunProc "WATER ON CM OFF F CTWCTN OFF"
+!XISÇ…åªç›ÇÃÉEÉFÅ[ÉnÇÉZÉbÉgÇ∑ÇÈ
+%%0 RunProc "COMMON XIS_NOW_WAFER NEWSET"
+?if SCMP $PRIV_SDF $BACKSDF
+SCMP $FD_THETA_ADJ_DIR X && NSET COMMENT 1953 || NSET COMMENT 1955
+?endif
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE	*01,*02,*07,*08,*10
+DISABLE	*03,*04,*05,*06,*09
+
+ENABLE	*13,*16,*18
+DISABLE	*11,*12,*14,*15,*17,*19,*20
+
+ENABLE	*54,*55,*56
+ENABLE	ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"ÉtÉâÉbÉgÉhÉåÉXópÉAÉâÉCÉÅÉìÉg",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,^F01,660, 60, 160,  20,"å∞î˜ãæî{ó¶",
+^L02,^L01,660, 90, 160,  20,"É`ÉÉÉìÉlÉã"
+^L03,^L02,660,120, 160,  20,"É∆çáÇÌÇπï˚å¸"
+
+^L04,^L03,660,210, 420,  20,"é¿çsäÓèÄà íuÇ…à⁄ìÆå„ÅAENTER É{É^ÉìÇâüÇµÇƒÇ≠ÇæÇ≥Ç¢ÅB",FONT5
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"Alignment for F_Dress",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,660, 60, 160,  20,"œ‘Œ¢æµ±∂¬ ",
+^L02,^L01,660, 90, 160,  20,"«–∏Ó∑ΩœÚ"
+^L03,^L02,660,120, 160,  20,"¶» adjustment dir."
+
+^L04,^L03,660,210, 420,  20,"Move to X Y-Position then press ENTER button.",FONT5
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"Alignment for F_Dress",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,660, 60, 160,  20,"≈„∑L√Ë≠ø≤v",
+^L02,^L01,660, 90, 160,  20,"§¡≥Œ§Ë¶V"
+^L03,^L02,660,120, 160,  20,"£c adjustment dir."
+
+^L04,^L03,660,210, 420,  20,"Move to X Y-Position then press ENTER button.",FONT5
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"Alignment for F_Dress",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,660, 60, 160,  20,"«ˆπÃ∞Ê πË¿≤",
+^L02,^L01,660, 90, 160,  20,"√§≥Œ"
+^L03,^L02,660,120, 160,  20,"•Ë adjustment dir."
+
+^L04,^L03,660,210, 420,  20,"Move to X Y-Position then press ENTER button.",FONT5
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Alignment for F_Dress",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,660, 60, 160,  20,"Magnification",
+^L02,^L01,660, 90, 160,  20,"Channel"
+^L03,^L02,660,120, 160,  20,"É∆ adjustment dir."
+
+^L04,^L03,660,210, 420,  20,"Move to X Y-Position then press ENTER button.",FONT5
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!IPUògè„ï”,ç∂ï”,â∫ï”,âEï”
+^L70,, 91, 50,  562,    9,"",,0,,,"NBK"
+^L71,^L70, 91, 50,   25,  498,"",,0,,,"NBK"
+^L72,^L70, 91,539,  562,    9,"",,0,,,"NBK"
+^L73,^L70,628, 50,   25,  498,"",,0,,,"NBK"
+
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+^T01,^L01,820, 55,  45,  25,ALU_MAG_NOW,S,2,*,2,,,
+^T02,^L02,820, 85,  45,  25,ALU_CH_NOW,S,2,*,2,,,
+^T03,^L03,820,115,  45,  25,FD_THETA_ADJ_DIR,S,2,*,2,,,
+
+@FKEY
+! EXIT
+^*54,%%0 ComClr,%%5 CmdToIPU "wndset hide",%%5 livestop,MENU $BACKSDF
+! ENTER
+^ENT,%%0 Initial,%%0 WMAuto "DRESS ENTRY POS",READ_VMMK
+
+^B16,=^*54
+^B15,=^ENT
+
+@LOOP
+NCMP #FD_ALIF 3 && %%5 CmdToIPU "wndset hide",%%5 livestop,UPDATE_VM,%%1 DmWrite "$ENV_DRS $DRS_NO DRS $ENV_DDF DRESS DDF",%%3 MKList R,MENU $BACKSDF
+
+@END

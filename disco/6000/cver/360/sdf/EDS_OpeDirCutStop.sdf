@@ -1,0 +1,16 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+@MAIN
+! FN_INTVL_IDLING >>>>>
+?if NCMP #IDLINGF 1
+ENABLE	*12,*13,*16,*17,*18
+DISABLE	*11,*14,*15,*19,*20
+?else
+ENABLE	*11,*12,*13,*16,*17,*18
+DISABLE	*14,*15,*19,*20
+?endif
+! FN_INTVL_IDLING <<<<<
+DISABLE	*B1,*B2,*B3,*B4,*B5,*B6,*B7,*B8,*B9,*BA
+ENABLE	*87,*88
+@CLOSE
+@END

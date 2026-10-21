@@ -1,0 +1,329 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+INCLUDE=$INC_INDEX_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+
+%%6 SetMinPanel
+SSET UNIT $UNIT_FDRS
+NSET COVER_PASS 1
+%%0 BldJig_Msg "INIT"		! åä∑é°ãÔéÊÇËñYÇÍÉÅÉbÉZÅ[ÉWëŒâû
+
+?if #CT_VAC_STAT 1		!C/TÉoÉLÉÖÅ[ÉÄÉ{É^Éìê›íË
+NSET LCL_CT_VAC_ON_OFF 25199	!C/TÉoÉLÉÖÅ[ÉÄON
+?else
+NSET LCL_CT_VAC_ON_OFF 25200	!C/TÉoÉLÉÖÅ[ÉÄOFF
+?endif
+
+?if #DFD_TYPE >= 2	!DUALã@ÇÃèÍçá
+?else				!SINGLEã@ÇÃèÍçá
+SSET AXIS_NAME Z1
+?endif
+
+%%0 RunProc "WATER WHLCOVER OPEN3"
+
+?if SCMP $FLANGE_MODE FLANGE
+!ëIëÉÇÅ[ÉhÇ™FLANGEÇ»ÇÃÇ…ÉTÉCÉYÇ™MOUNTÇ…Ç»Ç¡ÇƒÇΩÇÁFLANGEÇ…èëÇ´ä∑Ç¶ÇÈ
+?if SCMP $FDRS_SIZE MOUNT
+SSET FDRS_SIZE "FLG_D49.4"
+?endif
+?else
+!ëIëÉÇÅ[ÉhÇ™MOUNTÇæÇ¡ÇΩÇÁÉTÉCÉYÇ‡MOUNTÇ…èëÇ´ä∑Ç¶ÇÈ
+SSET FDRS_SIZE "MOUNT"
+?endif
+
+@MAIN
+DISABLE *0A,*0B
+DISABLE	*01,*02,*03,*04,*05,*06,*07,*08,*09,*10
+
+!ENABLE	*20
+DISABLE	*11,*12,*14,*15,*17,*18,*19,*13,*16,
+
+! _ABC_
+?if SCMP $OP_ABC YES
+ENABLE	*96
+?else
+DISABLE	*96
+?endif
+
+DISABLE	*52
+ENABLE	*54,*55,*56
+ENABLE	ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"é©ìÆí[ñ èCê≥     (7.1.Auto)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F02,^F01,115, 85, 250,  50,"ÉÜÉjÉbÉg",
+
+^L01,^F01,115,165,  90,  25,"ÉfÅ[É^ No.",FONT0
+^L02,^L01,115,210,  85,  20,"ëIëÉÇÅ[Éh",
+^L03,^L02,115,255,  85,  20,"ÉTÉCÉY",
+?if #DFD_TYPE >= 2	!DUALã@ÇÃèÍçá
+^L04,^L03,115,300,  85,  20,"ìÆçÏé≤",
+?endif
+
+!--------------------------------------------------------
+^L05,^F01,515, 95, 170,  20,"ÉXÉsÉìÉhÉãâÒì]êî",
+
+^L06,^L05,515,145, 170,  20,"X ÉXÉgÉçÅ[ÉN",
+
+?if #DFD_TYPE >= 2	!DUALã@ÇÃèÍçá
+^L07,^L06,515,195, 170,  20,"Y1 / Y2 ÉCÉìÉfÉbÉNÉX",
+?else				!SINGLEã@ÇÃèÍçá
+^L07,^L06,515,195, 170,  20,"Y ÉCÉìÉfÉbÉNÉX",
+?endif
+
+^L08,^L07,515,245, 170,  20,"ëóÇËë¨ìx",
+
+^L09,^L08,515,295, 170,  20,"ÉXÉpÅ[ÉNÉAÉEÉgâÒêî",
+^L10,^L09,650,320,  55,  20,"âÒ",
+
+^L11,^L09,515,345, 170,  20,"ÉgÅ[É^Éã âÒêî",
+^L12,^L11,650,370,  55,  20,"âÒ",
+
+!------------------------------------------------------------
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"’˚√Ê—–ƒ•     (7.1.Auto)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F02,^F01,115, 85, 250,  50,"µ•Œª",
+
+^L01,^F01,115,165,  90,  25,"≤Œ ˝No.",FONT0
+^L02,^L01,115,210,  85,  20,"—°‘Òƒ£ Ω",
+^L03,^L02,115,255,  85,  20,"≥ﬂ¥Á",
+?if #DFD_TYPE >= 2	!DUALôC§Œàˆ∫œ
+^L04,^L03,115,300,  85,  20,"∂Ø◊˜÷·",
+?endif
+
+!--------------------------------------------------------
+^L05,^F01,515, 95, 170,  20,"÷˜÷·◊™ÀŸ",
+
+^L06,^L05,515,145, 170,  20,"X÷·––≥Ã",
+
+?if #DFD_TYPE >= 2	!DUALôC§Œàˆ∫œ
+^L07,^L06,515,195, 170,  20,"Y1/Y2 ÷·≤ΩΩ¯",
+?else				!SINGLEôC§Œàˆ∫œ
+^L07,^L06,515,195, 170,  20,"Y÷·≤ΩΩ¯",
+?endif
+
+^L08,^L07,515,245, 170,  20,"Ω¯µ∂ÀŸ∂»",
+
+^L09,^L08,515,295, 170,  20,"Œﬁªª®—–œ˜¥Œ ˝",
+^L10,^L09,650,320,  55,  20,"¥Œ",
+
+^L11,^L09,515,345, 170,  20,"◊‹¥Œ ˝",
+^L12,^L11,650,370,  55,  20,"¥Œ",
+
+!------------------------------------------------------------
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"æ„≠±¨„øi     (7.1.Auto)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F02,^F01,115, 85, 250,  50,"≥Ê¶Ï",
+
+^L01,^F01,115,165,  90,  25,"∞—º∆No.",FONT0
+^L02,^L01,115,210,  85,  20,"øÔæ‹º“¶°",
+^L03,^L02,115,255,  85,  20,"§ÿ§o",
+?if #DFD_TYPE >= 2	!DUALæ˜?≥ı¶X
+^L04,^L03,115,300,  85,  20,"∞ ß@∂b",
+?endif
+
+!--------------------------------------------------------
+^L05,^F01,515, 95, 170,  20,"•D∂b¬‡≥t",
+
+^L06,^L05,515,145, 170,  20,"X∂b¶Êµ{",
+
+?if #DFD_TYPE >= 2	!DUALæ˜?≥ı¶X
+^L07,^L06,515,195, 170,  20,"Y1/Y2∂b®B∂i",
+?else				!SINGLEæ˜?≥ı¶X
+^L07,^L06,515,195, 170,  20,"Y∂b®B∂i",
+?endif
+
+^L08,^L07,515,245, 170,  20,"∂i§M≥t´◊",
+
+^L09,^L08,515,295, 170,  20,"µL§ı™·¨„´d¶∏º∆",
+^L10,^L09,650,320,  55,  20,"¶∏",
+
+^L11,^L09,515,345, 170,  20,"¡`¶∏º∆",
+^L12,^L11,650,370,  55,  20,"¶∏",
+
+!------------------------------------------------------------
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"¥‹∏Èºˆ¡§     (7.1.Auto)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F02,^F01,115, 85, 250,  50,"¿Ø¥÷",
+
+^L01,^F01,115,165,  90,  25,"µ•¿Ã≈Õ No.",FONT0
+^L02,^L01,115,210,  85,  20,"º±≈√∏µÂ",
+^L03,^L02,115,255,  85,  20,"ªÁ¿Ã¡Ó",
+?if #DFD_TYPE >= 2	!DUAL—¶™ŒÌﬁ˘Í
+^L04,^L03,115,300,  85,  20,"µø¿€ √‡",
+?endif
+
+!--------------------------------------------------------
+^L05,^F01,515, 95, 170,  20,"Ω∫«…µÈ »∏¿¸ºˆ",
+
+^L06,^L05,515,145, 170,  20,"XΩ∫∆Æ∑Œ≈©",
+
+?if #DFD_TYPE >= 2	!DUAL—¶™ŒÌﬁ˘Í
+^L07,^L06,515,195, 170,  20,"Y1/Y2¿Œµ¶Ω∫",
+?else				!SINGLE—¶™ŒÌﬁ˘Í
+^L07,^L06,515,195, 170,  20,"Y¿Œµ¶Ω∫",
+?endif
+
+^L08,^L07,515,245, 170,  20,"ƒø∆√º”µµ",
+
+^L09,^L08,515,295, 170,  20,"Ω∫∆ƒ≈©æ∆øÙ »Ωºˆ",
+^L10,^L09,650,320,  55,  20,"»∏",
+
+^L11,^L09,515,345, 170,  20,"√— »Ωºˆ",
+^L12,^L11,650,370,  55,  20,"»∏",
+
+!------------------------------------------------------------
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Flange Dressing     (7.1.Auto)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F02,^F01,115, 85, 250,  50,"Unit",
+
+^L01,^F01,115,165,  90,  25,"Data No.",FONT0
+^L02,^L01,115,210,  85,  20,"Mode",
+^L03,^L02,115,255,  85,  20,"Size",
+?if #DFD_TYPE >= 2	!DUALã@ÇÃèÍçá
+^L04,^L03,115,300,  85,  20,"Axis",
+?endif
+
+!--------------------------------------------------------
+^L05,^F01,515, 95, 170,  20,"Spindle rev ",
+
+^L06,^L05,515,145, 170,  20,"X - stroke",
+
+?if #DFD_TYPE >= 2	!DUALã@ÇÃèÍçá
+^L07,^L06,515,195, 170,  20,"Y1 / Y2 - index",
+?else				!SINGLEã@ÇÃèÍçá
+^L07,^L06,515,195, 170,  20,"Y - index",
+?endif
+
+^L08,^L07,515,245, 170,  20,"Feed speed",
+
+^L09,^L08,515,295, 170,  20,"Dwell",
+^L10,^L09,650,320,  55,  20,"times",
+
+^L11,^L09,515,345, 170,  20,"Total times",
+^L12,^L11,650,370,  55,  20,"times",
+
+!------------------------------------------------------------
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!Start
+^B11,^F02,1118, 50, 134,  70,"",,1211
+
+?if SCMP $OP_ABC YES
+^B86,^F01,1118,205, 134,  70,"",FONT1,32623,
+?endif
+
+!CT Vac
+!^B14,^F02,872,260,134, 70,"",,20270
+^B14,^F01,115,370, 140, 140,"",,#LCL_CT_VAC_ON_OFF
+
+!Enter
+^B15,^F02,1118,518, 134,  70,"",,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",,1216
+
+^O01,^F02,145,105,  65,  25,"mm",UNIT,S,"MM",,SSET UNIT MM,READ_VMTEXT
+^O02,^F02,260,105,  65,  25,"inch",UNIT,S,"INCH",,SSET UNIT INCH,READ_VMTEXT
+
+!^L20,^F01, 25,170, 75, 20,"ëIë”∞ƒﬁ",
+!ÉÇÅ[ÉhÇÃïœçXÇ…âûÇ∂ÇƒÉTÉCÉYÇÃëIëéàÇ‡ïœÇ¶ÇÈÇÃÇ≈âÊñ Ççƒï\é¶Ç≥ÇπÇÈ
+^C01,^L02,230,200, 160, 120,FLANGE_MODE,S,8,*,,,,1,,,SCMP $FLANGE_MODE MOUNT,SNCP $FDRS_SIZE MOUNT && RENEWAL || SCMP $FLANGE_MODE FLANGE,SCMP $FDRS_SIZE MOUNT,RENEWAL
+^D01,^C01,"FLANGE"
+^D02,^C01,"MOUNT"
+
+?if #DFD_TYPE >= 2	!DUALã@ÇÃèÍçá
+!^L21,^F01, 25,260, 75, 20,"ìÆçÏé≤",
+^C02,^L04,230,290, 160, 120,AXIS_NAME,S,8,*,
+^D03,^C02,"Z1"
+^D04,^C02,"Z2"
+?endif
+
+!^L22,^F01, 25,125, 80, 25,"√ﬁ∞¿ No.",FONT0
+^T08,^L01,230,155, 160,  25,FDR_NO,S,8,*,1,,RYL,,,FONT0
+
+!^L23,^F01, 25,215, 75, 20,"ª≤Ωﬁ",
+^C03,^L03,230,245, 160, 120,FDRS_SIZE,S,10,*,
+?if SCMP $FLANGE_MODE MOUNT
+^D05,^C03,"MOUNT"
+?else
+^D04,^C03,"FLG_D48.2"
+^D05,^C03,"FLG_D49.4"
+^D06,^C03,"FLG_D50.6"
+^D07,^C03,"FLG_D52"
+^D08,^C03,"FLG_D54"
+?endif
+
+!------------------------------------------------------------
+!^L01,^F01,370, 55,150,20 ,"ΩÀﬂ›ƒﬁŸâÒì]êî",
+^T01,^L05,535,115, 105,  25,SPNDL_REV,N,5,*,0,,RYL,GE=#SPNDL_REV_MIN,LE=#SPNDL_MAX,
+^L02,^T01,650,120,  55,  20,"/min",
+
+!^L03,^F01,370,105,150,20 ,"X Ωƒ€∞∏",
+
+!^T02,^F01,390,125, 95,25 ,WORK_SIZE1,N,7.3,MM,0,,RYL,GE=1,LE=50000000,
+!^T02,^L06, +20, +20, 105,  25,WORK_SIZE1,N,7.3,MM,0,,RYL,GE=1,LE=18000000,
+^T02,^L06,535,165, 105,  25,WORK_SIZE1,N,7.3,MM,0,,RYL,GE=1,LE=20000000,
+
+^L04,^T02,650,170,  45,  20,MM[0],
+
+!^L05,^F01,370,155,150,20 ,"Y1 / Y2 ≤›√ﬁØ∏Ω",
+^T03,^L07,535,215, 105,  25,CH1_IDX[0],N,7.3,MM,0,,RYL,GE=0,LE=10000,
+^L06,^T03,650,220,  45,  20,MM[0],
+
+!^L07,^F01,370,205,150,20 ,"ëóÇËë¨ìx",
+^T04,^L08,535,265, 105,  25,CH1_SPD[0],N,5.1,MM,0,,RYL,GE=0,LE=#MAX_SPEED[0],
+^L08,^T04,650,270,  65,  20,MMS[0],
+
+!^L09,^F01,370,255,150,20 ,"Ω ﬂ∞∏±≥ƒâÒêî",
+^T05,^L09,535,315, 105,  25,FLANGE_NO,N,2,*,0,,RYL,GE=0,,
+
+!^L11,^F01,370,305,150,20 ,"ƒ∞¿Ÿ âÒêî",
+^T06,^L11,535,365, 105,  25,FLANGE_TOL,N,3,*,0,,RYL,GE=0,,
+
+!------------------------------------------------------------
+
+@FKEY
+!CT Vac
+^*20,NSET FDRESSF 1,%%0 LogW "MANU CT_Vacuum FDRESS",NNCP #AUTO_FLAG 0 , NNCP #AUTO_CT_FLAG 0 , NNCP #CT_VAC_OFF_OK 0 && %%0 RunCmd "CTVAC ATGL" || %%0 CAuto_Ct "CTVAC TGL"
+
+?if #DFD_TYPE >= 2	!DUALã@ÇÃèÍçá
+^*54,%%0 BldJig_Msg "EXIT",%%0 MntSwChk,%%0 CWAuto1 "WATER WHLCOVER CHECK3",%%0 WMAuto "FDRESS END", MENU MENU70.SDF
+?else				!SINGLEã@ÇÃèÍçá
+^*54,%%0 BldJig_Msg "EXIT",%%0 MntSwChk,%%0 CWAuto1 "WATER WHLCOVER CHECK1",%%0 WMAuto "FDRESS END", MENU MENU70.SDF
+?endif
+^*56,UPDATE_VM,%%0 VacCheck 0,%%0 WMAuto "COMMON COVER_CHK",%%0 CAuto "FDRESS GO_FDRESS", SSET FDRSSDF $PRESENT_SDF,MENU MENU711.SDF
+
+^ENT,UPDATE_VM,SSET UNIT_FDRS $UNIT , %%1 DmWrite "$ENV_FDRS $FDR_NO FDR $ENV_DDF FDRESS DDF",%%3 MKList F
+
+! _ABC_
+^*96, %%0 Err, %%0 WMAuto "COMMON SPLCOV_OPNCHK", %%0 WMAuto "ABC COVER_TGL"
+
+^B11,=^*56
+^B14,NSET FDRESSF 1,%%0 LogW "MANU CT_Vacuum FDRESS",NNCP #AUTO_FLAG 0 , NNCP #AUTO_CT_FLAG 0 , NNCP #CT_VAC_OFF_OK 0 && %%0 RunCmd "CTVAC ATGL" || %%0 CAuto_Ct "CTVAC TGL"
+^B16,=^*54
+^B15,=^ENT
+! _ABC_
+^B86,=^*96
+
+@LOOP
+
+!C/TÉoÉLÉÖÅ[ÉÄON/OFFêÿÇËë÷Ç¶
+NCMP #CT_VAC_STAT 1 && NSET LCL_CT_VAC_ON_OFF 25199 || NSET LCL_CT_VAC_ON_OFF 25200
+DISP_BTN_W
+
+
+@END

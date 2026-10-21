@@ -1,0 +1,267 @@
+! Created with toSDsfm(ver.1.00)
+!_heightOrder
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=RECLASER.SDM
+
+NSET RECHANF 0
+NSET INDEX_OK 0
+NSET RECVERF 0
+NSET CT_PAUSE 0
+SSET RECLASER_SDF $PRESENT_SDF	!戻り画面
+!XISに現在のウェーハをセットする
+%%0 RunProc "COMMON XIS_NOW_WAFER NEWSET"
+
+%%5 CmdToIPU "wndset hide" , %%5 livestop
+DLLNORTN TargetViewDll ExitTargetView
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE  *03,*04
+DISABLE *01,*02,*05,*06,*07,*08,*09,*10
+
+ENABLE *DEV_OPEN
+DISABLE	*11,*12,*13,*14,*15,*16,*17,*18,*19,*20
+
+ENABLE  *21,*22,*23,*24,*25
+DISABLE *26,*27,*28,*29,*30
+DISABLE *31,*32,*33,*34,*35,*36,*37,*38,*39,*40
+DISABLE	*41,*42,*43,*44
+
+DISABLE *54,*55,*56
+ENABLE	ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0, 1100,  40,"エラーリカバリー   (レーザー測定)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,115,300, 330,  25,"測定点数",
+^L02,^F01,115,340, 330,  25,"光量閾値 ",
+^L03,^F01,115,380, 330,  25,"ワーク上面閾値",
+^L04,^F01,570,380, 330,  25,"mm",
+^L05,^F01,115,460, 330,  25,"測定点数誤差 ",
+^L06,^F01,115,485, 330,  25,"           許容値",
+!^L06,^F01, 25,470,290, 25,"測定不能時の補間点数",
+
+! >>> _ERROR_STATE
+!	枠の大きさは同じでいい
+!	?if NCMP #PEAK_MODE 1
+^F03,,720,275, 345, 240,"",FONT4
+!	?else
+!		^F04,, 720, 275, 345, 210,"",FONT4
+!	?endif
+^L07,^F03,745,300, 345,  25,"エッジペーア探索",
+^L08,^F03,745,330, 345,  25,"データ欠落",
+^L09,^F03,745,360, 345,  25,"中央部異常変化",
+^L10,^F03,745,390, 345,  25,"ノイズ",
+^L11,^F03,745,420, 345,  25,"データ点数",
+!_THICK_CHECK >>>
+?if NCMP #PEAK_MODE 1
+^L12,^F03,745,450, 345,  25,"厚みチェック",
+?endif
+^L13,^F03,745,480, 345,  25,"補正禁止点数",FONT1
+!_THICK_CHECK <<< 
+! <<< _ERROR_STATE
+
+
+@FIELD.S_CHINESE
+^L00,,  5,  0, 1100,  40,"Error Recovery   (Laser Measure)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,115,300, 330,  25,"Measurement score",
+^L02,^F01,115,340, 330,  25,"Light Level Threshold ",
+^L03,^F01,115,380, 330,  25,"Limit from Work surface",
+^L04,^F01,570,380, 330,  25,"mm",
+^L05,^F01,115,460, 330,  25,"Measurement score ",
+^L06,^F01,115,485, 330,  25,"           Error tolerance",
+!^L06,^F01, 25,470,290, 25,"Unmeasurable Data Completion",
+!^L06,^F01,420,470,290, 25,"point(s)",
+
+! >>> _ERROR_STATE
+^F03,,720,275, 345, 240,"",FONT4
+^L07,^F03,745,300, 345,  25,"Edge Pair Finding",FONT1
+^L08,^F03,745,330, 345,  25,"Data Missing",FONT1
+^L09,^F03,745,360, 345,  25,"Center Points",FONT1
+^L10,^F03,745,390, 345,  25,"Noise",FONT1
+^L11,^F03,745,420, 345,  25,"Theoretical Points",FONT1
+!_THICK_CHECK >>>
+?if NCMP #PEAK_MODE 1
+^L12,^F03,745,450, 345,  25,"Layer Check",FONT1
+?endif
+^L13,^F03,745,480, 345,  25,"Invalid number",FONT1
+!_THICK_CHECK <<< 
+! <<< _ERROR_STATE
+
+
+@FIELD.T_CHINESE
+^L00,,  5,  0, 1100,  40,"Error Recovery   (Laser Measure)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,115,300, 330,  25,"Measurement score",
+^L02,^F01,115,340, 330,  25,"Light Level Threshold ",
+^L03,^F01,115,380, 330,  25,"Limit from Work surface",[
+^L04,^F01,570,380, 330,  25,"mm",
+^L05,^F01,115,460, 330,  25,"Measurement score ",
+^L06,^F01,115,485, 330,  25,"           Error tolerance",
+!^L06,^F01, 25,470,290, 25,"Unmeasurable Data Completion",
+!^L06,^F01,420,470,290, 25,"point(s)",
+
+! >>> _ERROR_STATE
+^F03,,720,275, 345, 240,"",FONT4
+^L07,^F03,745,300, 345,  25,"Edge Pair Finding",FONT1
+^L08,^F03,745,330, 345,  25,"Data Missing",FONT1
+^L09,^F03,745,360, 345,  25,"Center Points",FONT1
+^L10,^F03,745,390, 345,  25,"Noise",FONT1
+^L11,^F03,745,420, 345,  25,"Theoretical Points",FONT1
+!_THICK_CHECK >>>
+?if NCMP #PEAK_MODE 1
+^L12,^F03,745,450, 345,  25,"Layer Check",FONT1
+?endif
+^L13,^F03,745,480, 345,  25,"Invalid number",FONT1
+!_THICK_CHECK <<< 
+! <<< _ERROR_STATE
+
+@FIELD.KOREAN
+^L00,,  5,  0, 1100,  40,"Error Recovery   (Laser Measure)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,115,300, 330,  25,"Measurement score",
+^L02,^F01,115,340, 330,  25,"Light Level Threshold ",
+^L03,^F01,115,380, 330,  25,"Limit from Work surface",
+^L04,^F01,570,380, 330,  25,"mm",
+^L05,^F01,115,460, 330,  25,"Measurement score ",
+^L06,^F01,115,485, 330,  25,"           Error tolerance",
+!^L06,^F01, 25,470,290, 25,"Unmeasurable Data Completion",
+!^L06,^F01,420,470,290, 25,"point(s)",
+
+! >>> _ERROR_STATE
+^F03,,720,275, 345, 240,"",FONT4
+^L07,^F03,745,300, 345,  25,"Edge Pair Finding",FONT1
+^L08,^F03,745,330, 345,  25,"Data Missing",FONT1
+^L09,^F03,745,360, 345,  25,"Center Points",FONT1
+^L10,^F03,745,390, 345,  25,"Noise",FONT1
+^L11,^F03,745,420, 345,  25,"Theoretical Points",FONT1
+!_THICK_CHECK >>>
+?if NCMP #PEAK_MODE 1
+^L12,^F03,745,450, 345,  25,"Layer Check",FONT1
+?endif
+^L13,^F03,745,480, 345,  25,"Invalid number",FONT1
+!_THICK_CHECK <<< 
+! <<< _ERROR_STATE
+
+@FIELD
+^L00,,  5,  0, 1100,  40,"Error Recovery   (Laser Measure)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,115,300, 330,  25,"Measurement score",
+^L02,^F01,115,340, 330,  25,"Light Level Threshold ",
+^L03,^F01,115,380, 330,  25,"Limit from Work surface",
+^L04,^F01,570,380, 330,  25,"mm",
+^L05,^F01,115,460, 330,  25,"Measurement score ",
+^L06,^F01,115,485, 330,  25,"           Error tolerance",
+!^L06,^F01, 25,470,290, 25,"Unmeasurable Data Completion",
+!^L06,^F01,420,470,290, 25,"point(s)",
+
+! >>> _ERROR_STATE
+^F03,,720,275, 345, 240,"",FONT4
+^L07,^F03,745,300, 345,  25,"Edge Pair Finding",FONT1
+^L08,^F03,745,330, 345,  25,"Data Missing",FONT1
+^L09,^F03,745,360, 345,  25,"Center Points",FONT1
+^L10,^F03,745,390, 345,  25,"Noise",FONT1
+^L11,^F03,745,420, 345,  25,"Theoretical Points",FONT1
+!_THICK_CHECK >>>
+?if NCMP #PEAK_MODE 1
+^L12,^F03,745,450, 345,  25,"Layer Check",FONT1
+?endif
+^L13,^F03,745,480, 345,  25,"Invalid number",FONT1
+!_THICK_CHECK <<< 
+! <<< _ERROR_STATE
+
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,0,$TITLE_C,5,$TITLE_BACK_C
+!Retry Line Scan,F1
+^B01,^F01,110,110, 160, 160,"",FONT7,25074,1001
+!Next Line Scan F2
+^B05,^F01,310,110, 160, 160,"",FONT7,35001,1002
+!Pass,F3
+^B02,^F01,510,110, 160, 160,"",FONT7,25077,1003
+!このワーク、やめる。,F4
+^B03,^F01,710,110, 160, 160,"",FONT7,25101,1004
+!Abort Full Auto,F5
+^B04,^F01,910,110, 160, 160,"",FONT7,31240,1005
+
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!	^B08,^F01,365,270,140,140,"",,31620,1008
+
+!取得ポイント数/理想のポイント数
+^T01,^F01,435,295, 110,  25,ERR_LSD_POINT:0,N,8,*,1,,RYL,GE=0,,
+^L02,^F01,550,300,  20,  25," /",
+^T02,^F01,570,295, 110,  25,ERR_LSD_IDEAL:0,N,8,*,1,,RYL,GE=0,,
+
+!光量の閾値
+^T03,^F01,435,335, 110,  25,LIGHT_TH_OPT:0,N,3,*,#PEAK_MODE,,RYL,GE=0,LE=255,
+
+!変位の閾値±
+^T04,^F01,435,375, 110,  25,MES_RSV:0,N,7.3,MM,#PEAK_MODE,,RYL,,,
+
+!ポイント閾値
+^T06,^F01,435,465, 110,  25,LSD_ERROR_MES:0,N,8,*,0,,RYL,GE=0,,
+^L06,^F01,570,470,  20,  25,"%",
+
+!測定不能時の補間点数
+!^T06,^F01,300,465,100, 25,SENSOR_HOLD:0,N,4,*,0,,RYL,,,
+
+! >>> _ERROR_STATE
+!エラー詳細
+!NGR:緑 NRD:赤 NPLピンク
+!OK/Fail/--
+^L07,^F01,915,296,  55,  25,$ERROR_STATE[0],,1,"NBK",5,$STATE_COLOR[0],1,,
+^B07,^F01,985,296,  60,  28,"Detail",
+^L08,^F01,915,326,  55,  25,$ERROR_STATE[1],,1,"NBK",5,$STATE_COLOR[1],1,,
+^B08,^F01,985,326,  60,  28,"Detail",
+^L09,^F01,915,356,  55,  25,$ERROR_STATE[2],,1,"NBK",5,$STATE_COLOR[2],1,,
+^B09,^F01,985,356,  60,  28,"Detail",
+^L10,^F01,915,386,  55,  25,$ERROR_STATE[3],,1,"NBK",5,$STATE_COLOR[3],1,,
+^B10,^F01,985,386,  60,  28,"Detail",
+^L11,^F01,915,416,  55,  25,$ERROR_STATE[4],,1,"NBK",5,$STATE_COLOR[4],1,,
+!^B11,^F01,780,373,60,28,"Detail",
+!_THICK_CHECK >>>
+?if NCMP #PEAK_MODE 1
+^L12,^F01,915,446,  55,  25,$ERROR_STATE[5],,1,"NBK",5,$STATE_COLOR[5],1,,
+?endif
+^L13,^F01,915,476,  55,  25,$ERROR_STATE[6],,1,"NBK",5,$STATE_COLOR[6],1,,
+!_THICK_CHECK <<<
+! <<< _ERROR_STATE
+
+
+@FKEY
+! F1 ﾘﾄﾗｲ
+^*21,NSET #RECLASERF 2,MENU $ERRSDF
+! F3 ﾊﾟｽ
+^*22,NSET #RECLASERF 1,MENU $ERRSDF
+
+! F4 現在のﾜｰｸをﾊﾟｽ
+^*23,NSET #RECLASERF 3,MENU $ERRSDF
+
+
+! F5 ﾌﾙｵｰﾄ中止
+^*24,NSET #RECLASERF 3,NSET FULL_BREAK 1,MENU $ERRSDF
+
+
+! F2 次のﾗｲﾝ
+^*25,NSET #RECLASERF 4,MENU $ERRSDF
+! <<<< _ERROR_STATE
+^B07, MENU RECLASER_DET1.SDF
+^B08, MENU RECLASER_DET2.SDF
+^B09, MENU RECLASER_DET3.SDF
+^B10, MENU RECLASER_DET4.SDF
+!^B11, MENU RECLASER_DET5.SDF
+! >>> _ERROR_STATE
+
+^ENT,UPDATE_VM, %%2 W,SECSEVT 72, %%0 RunProc "COMMON XIS_NOW_WAFER NEWSET"
+
+!^*03,NSET #RECLASERF 3,MENU ERREDIT.SDF
+
+^B01,=^*21
+^B02,=^*22
+^B03,=^*23
+^B04,=^*24
+^B05,=^*25
+^B15,=^ENT
+
+!^B03,=^*03
+
+@END

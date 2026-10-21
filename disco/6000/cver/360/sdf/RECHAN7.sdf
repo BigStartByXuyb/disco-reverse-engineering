@@ -1,0 +1,71 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=BASIC.SDM
+INCLUDE=$INC_INDEX_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+
+NSET RECHANF 0
+NSET TMPRECF 0
+%%5 CmdToIPU "wndset hide" , %%5 livestop
+
+%%6 SetDirPanel		! Directボタン
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE  *01
+DISABLE *02,*03,*04,*05,*06,*07,*08,*09,*10
+
+ENABLE	*15,*16,*17,*18,*20
+DISABLE	*11,*12,*13,*14,*19
+
+ENABLE *56
+DISABLE *54,*55
+ENABLE ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"エラーリカバリー   (搬送)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,250,340, 690,  40,"注: キー押下後のメッセージ内容に従ってください。",FONT8
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"Error Recovery   (Handling)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,250,340, 690,  40,"Note: After pressing above key\,follow the instruction.",FONT8
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"Error Recovery   (Handling)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,250,340, 690,  40,"Note: After pressing above key\,follow the instruction.",FONT8
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"Error Recovery   (Handling)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,250,340, 690,  40,"Note: After pressing above key\,follow the instruction.",FONT8
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Error Recovery   (Handling)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,250,340, 690,  40,"Note: After pressing above key\,follow the instruction.",FONT8
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!Coutinue After Clean,F1
+^B01,^F01,110, 80, 160, 160,"",,31280,1001
+
+!Start/Stop
+^B11,^F02,1118, 50, 134,  70,"",,1217
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+^B20,^F02,1118,206, 134,  70,"",,25105
+^B21,^F02,1118,284, 134,  70,"",,25040
+
+
+@FKEY
+^*01,%%0 LogW "ERRRCV handling_7 F1:ContinueAfterRemove",NSET TMPRECF 2, NSET #ERR_MSGNO 0,%%0 ComClr,NSET COMMENT 1032
+^*56,%%0 LogW "ERRRCV handling_7 StartStop",NSET START_STOP 1
+^ENT,NNCP #TMPRECF 0 && %%0 LogW "ERRRCV handling_7 Enter",NSET RECHANF #TMPRECF, %%0 ComClr, MENU $ERRSDF
+
+^B01,=^*01
+^B11,=^*56
+^B15,=^ENT
+^B20,%%0 RunCmd "COMMON PICK_VAC" 
+^B21,%%0 RunCmd "COMMON PT_VAC"
+
+@END

@@ -1,0 +1,91 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+INCLUDE=$INC_ALL_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+
+!昞帵傪LOCK偵偡傞
+DLLNORTN LoginLogoutDll TempLockPasswordLevel "TRUE"
+
+%%5 CmdToIPU "DISPLAY -1",%%5 CmdToIPU "wndset hide"
+
+%%6 SetNumPlus
+%%6 SetAbcPanel		! Opepane l
+
+NCMP #SET_PASS_SDF:1 0 && NSET SET_PASS_SDF:1 1 , SSET PREV_PASS_SDF:1 $PRIV_SDF
+
+@MAIN
+DISABLE *0A,*0B
+DISABLE *01,*02,*03,*04,*05,*06,*07,*08,*09,*10
+
+ENABLE  *54
+DISABLE *56
+ENABLE 	ENT
+ENABLE 	*80
+! 傾儔乕儉僋儕傾偲僞乕儈僫儖
+DISABLE *55,*60
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"僷僗儚乕僪",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,320,140, 400,  30,"僷僗儚乕僪傪擖椡偟偰壓偝偄丅",FONT8
+^L02,^F01,260,370,1380,  25,"儊乕僇乕僷僗儚乕僪傪擖椡偡傞応崌丄敪峴偝傟偨僷僗儚乕僪傪擖椡偟偰壓偝偄丅",
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"密码",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,320,140, 400,  30,"请输入密码",FONT8
+^L02,^F01,260,370,1380,  25,"如输入厂家密码，请输入发行的密码",
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"盞絏",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,320,140, 400,  30,"叫块盞絏",FONT8
+^L02,^F01,260,370,1380,  25,"块紅產盞絏\, 叫块祇︽盞絏",
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"菩胶况靛",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,320,140, 400,  30,"菩胶况靛甫 涝仿窍绞矫坷",FONT8
+^L02,^F01,260,370,1380,  25,"皋捞目 菩胶况靛甫 涝仿且 版快 惯青等 菩胶况靛甫 涝仿秦林技夸.",
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Password",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,320,140, 400,  30,"Enter the password.",FONT8
+^L02,^F01,260,370,1380,  25,"If you enter a maker password\, please enter the password that was issued.",
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!^B11,^F02,872, 20,134, 70,"Start",
+!^B12,^F02,872,100,134, 70,"Stop",
+!Get Password
+?if SCMP $PASS_AUTOCONNECT YES
+^B13,^F02,1118,206, 134,  70,"Get\nPassword",
+?endif
+!^B14,^F02,872,260,134, 70,"",
+!Enter
+^B15,^F02,1118,518, 134,  70,"",,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",,1216
+
+
+^T01,^F01,320,240, 575,  30,PASS_WORD,S,30,*,100,RPL,RPL,,
+
+
+@FKEY
+^*54,%%6 SetMinPanel,%%6 UnsetNumPlus,NSET SET_PASS_SDF:1 0, MENU $PREV_PASS_SDF:1
+^ENT,UPDATE_VM,%%0 PassChk ENTER "" && %%6 SetMinPanel,%%6 UnsetNumPlus,KEYSIM ^*80 || READ_VMTEXT
+
+^*80,%%1 DmWrite "$ENV_DATA MAKER DAT $ENV_DDF MAKER DDF",%%0 RunProc "BBDApp UPDATE",%%0 RunProc "COMMON ResetBBD",NSET SET_PASS_SDF:1 0,MENU $PASS_GO
+
+^B16,=^*54
+^B15,=^ENT
+
+?if SCMP $PASS_AUTOCONNECT YES
+^B13,EXEC "WLANChk.exe", EXEC "PassFileCheck.exe", %%0 PassChk ENTER "" && %%6 SetMinPanel,%%6 UnsetNumPlus,KEYSIM ^*80 || READ_VMTEXT
+?endif
+
+@CLOSE
+!昞帵傪LOCK偐傜尦偵栠偡
+DLLNORTN LoginLogoutDll TempLockPasswordLevel "FALSE"
+
+
+@END

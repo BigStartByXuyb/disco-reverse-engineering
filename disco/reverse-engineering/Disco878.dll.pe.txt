@@ -1,0 +1,304 @@
+
+Dump of file 6000\cver\360\bin\Disco878.dll
+
+PE signature found
+
+File Type: DLL
+
+FILE HEADER VALUES
+             14C machine (x86)
+               6 number of sections
+        651E997D time date stamp Thu Oct  5 19:09:49 2023
+               0 file pointer to symbol table
+               0 number of symbols
+              E0 size of optional header
+            2102 characteristics
+                   Executable
+                   32 bit word machine
+                   DLL
+
+OPTIONAL HEADER VALUES
+             10B magic # (PE32)
+           14.00 linker version
+           3A600 size of code
+            CA00 size of initialized data
+               0 size of uninitialized data
+            1BAA entry point (10001BAA)
+            1000 base of code
+           3C000 base of data
+        10000000 image base (10000000 to 1004BFFF)
+            1000 section alignment
+             200 file alignment
+            6.00 operating system version
+            0.00 image version
+            6.00 subsystem version
+               0 Win32 version
+           4C000 size of image
+             400 size of headers
+               0 checksum
+               3 subsystem (Windows CUI)
+             140 DLL characteristics
+                   Dynamic base
+                   NX compatible
+          100000 size of stack reserve
+            1000 size of stack commit
+          100000 size of heap reserve
+            1000 size of heap commit
+               0 loader flags
+              10 number of directories
+           43C80 [     254] RVA [size] of Export Directory
+           43ED4 [      3C] RVA [size] of Import Directory
+           48000 [     1E0] RVA [size] of Resource Directory
+               0 [       0] RVA [size] of Exception Directory
+               0 [       0] RVA [size] of Certificates Directory
+           49000 [    2018] RVA [size] of Base Relocation Directory
+           42FA0 [      54] RVA [size] of Debug Directory
+               0 [       0] RVA [size] of Architecture Directory
+               0 [       0] RVA [size] of Global Pointer Directory
+               0 [       0] RVA [size] of Thread Storage Directory
+           42FF8 [      40] RVA [size] of Load Configuration Directory
+               0 [       0] RVA [size] of Bound Import Directory
+           3C000 [     174] RVA [size] of Import Address Table Directory
+               0 [       0] RVA [size] of Delay Import Directory
+               0 [       0] RVA [size] of COM Descriptor Directory
+               0 [       0] RVA [size] of Reserved Directory
+
+
+SECTION HEADER #1
+   .text name
+   3A4D9 virtual size
+    1000 virtual address (10001000 to 1003B4D8)
+   3A600 size of raw data
+     400 file pointer to raw data (00000400 to 0003A9FF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+60000020 flags
+         Code
+         Execute Read
+
+SECTION HEADER #2
+  .rdata name
+    8754 virtual size
+   3C000 virtual address (1003C000 to 10044753)
+    8800 size of raw data
+   3AA00 file pointer to raw data (0003AA00 to 000431FF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+40000040 flags
+         Initialized Data
+         Read Only
+
+  Debug Directories
+
+        Time Type        Size      RVA  Pointer
+    -------- ------- -------- -------- --------
+    651E997D cv            45 0004326C    41C6C    Format: RSDS, {834EF478-ACC2-40D5-B062-418A93E0FFFA}, 1, C:\DISCO\6000\V301trunk\360\bin\Disco878.pdb
+    651E997D feat          14 000432B4    41CB4    Counts: Pre-VC++ 11.00=0, C/C++=179, /GS=179, /sdl=0, guardN=177
+    651E997D coffgrp      2B0 000432C8    41CC8
+
+  Section contains the following exports for Disco878.dll
+
+    00000000 characteristics
+    651E997D time date stamp Thu Oct  5 19:09:49 2023
+        0.00 version
+           1 ordinal base
+          18 number of functions
+          18 number of names
+
+    ordinal hint RVA      name
+
+          1    0 00001010 Disco878CheckCognexInstalled
+          2    1 00001080 Disco878CheckDisco878
+          3    2 000010E0 Disco878Close
+          4    3 00001120 Disco878GetCamInfo
+          5    4 000011A0 Disco878GetDmaRun
+          6    5 00001230 Disco878GetImage
+          7    6 00001260 Disco878GetImageComplete
+          8    7 000012A0 Disco878GetImageRequest
+          9    8 000012E0 Disco878GetStatus
+         10    9 00001360 Disco878HDelayAdjust
+         11    A 000013E0 Disco878Open
+         12    B 00001480 Disco878RunDma
+         13    C 00001500 Disco878SetBrightness
+         14    D 00001580 Disco878SetCameraFormat
+         15    E 00001600 Disco878SetContrast
+         16    F 00001680 Disco878SetInputCamera
+         17   10 00001700 Disco878StopDma
+         18   11 00001780 Disco878VDelayAdjust
+
+  Section contains the following imports:
+
+    KERNEL32.dll
+              1003C00C Import Address Table
+              10043F1C Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                  287 GetOverlappedResult
+                   7F CloseHandle
+                   B3 CreateEventA
+                  450 ReadFile
+                  112 DeviceIoControl
+                  250 GetLastError
+                   BA CreateFileA
+                  582 UnhandledExceptionFilter
+                  543 SetUnhandledExceptionFilter
+                  209 GetCurrentProcess
+                  561 TerminateProcess
+                  36D IsProcessorFeaturePresent
+                  42D QueryPerformanceCounter
+                  20A GetCurrentProcessId
+                  20E GetCurrentThreadId
+                  2D6 GetSystemTimeAsFileTime
+                  34B InitializeSListHead
+                  367 IsDebuggerPresent
+                  2BE GetStartupInfoW
+                  267 GetModuleHandleW
+                  357 InterlockedPushEntrySList
+                  354 InterlockedFlushSList
+                  4AD RtlUnwind
+                  50B SetLastError
+                  125 EnterCriticalSection
+                  3A2 LeaveCriticalSection
+                  105 DeleteCriticalSection
+                  348 InitializeCriticalSectionAndSpinCount
+                  573 TlsAlloc
+                  575 TlsGetValue
+                  576 TlsSetValue
+                  574 TlsFree
+                  19E FreeLibrary
+                  29D GetProcAddress
+                  3A7 LoadLibraryExW
+                  151 ExitProcess
+                  266 GetModuleHandleExW
+                  262 GetModuleFileNameA
+                  263 GetModuleFileNameW
+                  3D1 MultiByteToWideChar
+                  5CD WideCharToMultiByte
+                  333 HeapFree
+                  32F HeapAlloc
+                  20D GetCurrentThread
+                  1A4 GetACP
+                  2C0 GetStdHandle
+                  23E GetFileType
+                  213 GetDateFormatW
+                  2F7 GetTimeFormatW
+                   93 CompareStringW
+                  396 LCMapStringW
+                  254 GetLocaleInfoW
+                  374 IsValidLocale
+                  2FC GetUserDefaultLCID
+                  147 EnumSystemLocalesW
+                  168 FindClose
+                  16D FindFirstFileExA
+                  16E FindFirstFileExW
+                  17D FindNextFileA
+                  17F FindNextFileW
+                  372 IsValidCodePage
+                  286 GetOEMCP
+                  1B3 GetCPInfo
+                  1C8 GetCommandLineA
+                  1C9 GetCommandLineW
+                  227 GetEnvironmentStringsW
+                  19D FreeEnvironmentStringsW
+                  4ED SetEnvironmentVariableA
+                  4EE SetEnvironmentVariableW
+                  2A2 GetProcessHeap
+                  4C3 SetConsoleCtrlHandler
+                  2C5 GetStringTypeW
+                  522 SetStdHandle
+                  338 HeapSize
+                  336 HeapReAlloc
+                  5E1 WriteFile
+                  1DC GetConsoleCP
+                  1EE GetConsoleMode
+                  4FD SetFilePointerEx
+                  192 FlushFileBuffers
+                  121 EncodePointer
+                   FE DecodePointer
+                  5E0 WriteConsoleW
+                  3F9 OutputDebugStringA
+                  3FA OutputDebugStringW
+                  5AC WaitForSingleObjectEx
+                   E8 CreateThread
+                  440 RaiseException
+                   C2 CreateFileW
+
+    ADVAPI32.dll
+              1003C000 Import Address Table
+              10043F10 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                  284 RegOpenKeyExA
+                  291 RegQueryValueExA
+
+SECTION HEADER #3
+   .data name
+    1B08 virtual size
+   45000 virtual address (10045000 to 10046B07)
+     A00 size of raw data
+   43200 file pointer to raw data (00043200 to 00043BFF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+C0000040 flags
+         Initialized Data
+         Read Write
+
+SECTION HEADER #4
+  .gfids name
+     164 virtual size
+   47000 virtual address (10047000 to 10047163)
+     200 size of raw data
+   43C00 file pointer to raw data (00043C00 to 00043DFF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+40000040 flags
+         Initialized Data
+         Read Only
+
+SECTION HEADER #5
+   .rsrc name
+     1E0 virtual size
+   48000 virtual address (10048000 to 100481DF)
+     200 size of raw data
+   43E00 file pointer to raw data (00043E00 to 00043FFF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+40000040 flags
+         Initialized Data
+         Read Only
+
+SECTION HEADER #6
+  .reloc name
+    2018 virtual size
+   49000 virtual address (10049000 to 1004B017)
+    2200 size of raw data
+   44000 file pointer to raw data (00044000 to 000461FF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+42000040 flags
+         Initialized Data
+         Discardable
+         Read Only
+
+  Summary
+
+        2000 .data
+        1000 .gfids
+        9000 .rdata
+        3000 .reloc
+        1000 .rsrc
+       3B000 .text

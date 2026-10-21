@@ -1,0 +1,63 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>V1275: C/T vacuum error.<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>What was detected</h4></th>
+				<td width="500">There is no input on the vacuum sensor when the chuck table vacuum is turned ON.<br/>・The criterion of vacuum ON/OFF is the lower limit of &lt;C/T work vacuum&gt; of the SENSOR THRESHOLD DATA screen [6.6].</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>During what operation it occurred</h4></th>
+				<td width="500">When turning on the chuck table vacuum or starting the chuck table setup</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>State after detection</h4></th>
+				<td width="500">No operation</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>What to do</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">Phenomenon</th>
+							<th width="150">Probable causes</th>
+							<th width="150">Remedy</th>
+						</tr>
+						<tr>
+							<td>The error occurs even when the chuck table vacuum pressure is enough.</td>
+							<td>The vacuum sensor setting is improper.</td>
+							<td>Change the value of   &lt;C/T work vacuum lower limit&gt; of the SENSOR THRESHOLD DATA screen [6.6].</td>
+						</tr>
+						<tr>
+							<td rowspan="2">The vacuum pressure does not increase.</td>
+							<td>A bend in the vacuum line piping.</td>
+							<td>Contact your nearest DISCO Service Office.</td>
+						</tr>
+						<tr>
+							<td>Clogging of the vacuum ejector.</td>
+							<td>Replace the vacuum ejector.</td>
+						</tr>
+						<tr>
+							<td rowspan="2">The vacuum leaks.</td>
+							<td>The chuck table is improperly mounted.</td>
+							<td>Check mounting status of the chuck table.</td>
+						</tr>
+						<tr>
+							<td>There are foreign matters on the backside of the chuck table.</td>
+							<td>Clean the chuck table.</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>Recovery</h4></th>
+				<td width="500">(1) Cancel the alarm.<br/>(2) Select the operation again.</td>
+			</tr>
+		</table>
+	</body>
+</html>

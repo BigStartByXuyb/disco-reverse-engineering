@@ -1,0 +1,316 @@
+
+Dump of file 6000\cver\360\bin\AutoBatSelect.exe
+
+PE signature found
+
+File Type: EXECUTABLE IMAGE
+
+FILE HEADER VALUES
+             14C machine (x86)
+               4 number of sections
+        57E9C387 time date stamp Tue Sep 27 08:55:35 2016
+               0 file pointer to symbol table
+               0 number of symbols
+              E0 size of optional header
+             10F characteristics
+                   Relocations stripped
+                   Executable
+                   Line numbers stripped
+                   Symbols stripped
+                   32 bit word machine
+
+OPTIONAL HEADER VALUES
+             10B magic # (PE32)
+            6.00 linker version
+            2000 size of code
+            3000 size of initialized data
+               0 size of uninitialized data
+            1FB0 entry point (00401FB0)
+            1000 base of code
+            3000 base of data
+          400000 image base (00400000 to 00405FFF)
+            1000 section alignment
+            1000 file alignment
+            4.00 operating system version
+            0.00 image version
+            4.00 subsystem version
+               0 Win32 version
+            6000 size of image
+            1000 size of headers
+               0 checksum
+               2 subsystem (Windows GUI)
+               0 DLL characteristics
+          100000 size of stack reserve
+            1000 size of stack commit
+          100000 size of heap reserve
+            1000 size of heap commit
+               0 loader flags
+              10 number of directories
+               0 [       0] RVA [size] of Export Directory
+            37D8 [      64] RVA [size] of Import Directory
+            5000 [     A30] RVA [size] of Resource Directory
+               0 [       0] RVA [size] of Exception Directory
+               0 [       0] RVA [size] of Certificates Directory
+               0 [       0] RVA [size] of Base Relocation Directory
+               0 [       0] RVA [size] of Debug Directory
+               0 [       0] RVA [size] of Architecture Directory
+               0 [       0] RVA [size] of Global Pointer Directory
+               0 [       0] RVA [size] of Thread Storage Directory
+               0 [       0] RVA [size] of Load Configuration Directory
+               0 [       0] RVA [size] of Bound Import Directory
+            3000 [     288] RVA [size] of Import Address Table Directory
+               0 [       0] RVA [size] of Delay Import Directory
+               0 [       0] RVA [size] of COM Descriptor Directory
+               0 [       0] RVA [size] of Reserved Directory
+
+
+SECTION HEADER #1
+   .text name
+    12F2 virtual size
+    1000 virtual address (00401000 to 004022F1)
+    2000 size of raw data
+    1000 file pointer to raw data (00001000 to 00002FFF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+60000020 flags
+         Code
+         Execute Read
+
+SECTION HEADER #2
+  .rdata name
+     CC2 virtual size
+    3000 virtual address (00403000 to 00403CC1)
+    1000 size of raw data
+    3000 file pointer to raw data (00003000 to 00003FFF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+40000040 flags
+         Initialized Data
+         Read Only
+
+  Section contains the following imports:
+
+    MFC42.DLL
+                403014 Import Address Table
+                403850 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                      Ordinal  2512
+                      Ordinal  5731
+                      Ordinal  3922
+                      Ordinal  1089
+                      Ordinal  5199
+                      Ordinal  2396
+                      Ordinal  3346
+                      Ordinal  5300
+                      Ordinal  5302
+                      Ordinal  4079
+                      Ordinal  4698
+                      Ordinal  5307
+                      Ordinal  5289
+                      Ordinal  5714
+                      Ordinal  2982
+                      Ordinal  3147
+                      Ordinal  3259
+                      Ordinal  4465
+                      Ordinal  3136
+                      Ordinal  3262
+                      Ordinal  2985
+                      Ordinal  3081
+                      Ordinal  2976
+                      Ordinal  3830
+                      Ordinal  3831
+                      Ordinal  3825
+                      Ordinal  3079
+                      Ordinal  4080
+                      Ordinal  4622
+                      Ordinal  4424
+                      Ordinal  3738
+                      Ordinal   561
+                      Ordinal   825
+                      Ordinal   815
+                      Ordinal   641
+                      Ordinal   656
+                      Ordinal   693
+                      Ordinal   800
+                      Ordinal  2514
+                      Ordinal   537
+                      Ordinal  2621
+                      Ordinal  1134
+                      Ordinal  2725
+                      Ordinal  3402
+                      Ordinal  3610
+                      Ordinal  5265
+                      Ordinal  4998
+                      Ordinal  6052
+                      Ordinal  1775
+                      Ordinal  4407
+                      Ordinal  5280
+                      Ordinal  4425
+                      Ordinal  3597
+                      Ordinal  2582
+                      Ordinal  6055
+                      Ordinal  4078
+                      Ordinal  1776
+                      Ordinal  4402
+                      Ordinal  5241
+                      Ordinal  2385
+                      Ordinal  2554
+                      Ordinal  6374
+                      Ordinal  4353
+                      Ordinal  5290
+                      Ordinal  3798
+                      Ordinal  4837
+                      Ordinal  4441
+                      Ordinal  2648
+                      Ordinal  2055
+                      Ordinal  6376
+                      Ordinal  3749
+                      Ordinal  5065
+                      Ordinal  1727
+                      Ordinal  5261
+                      Ordinal  2446
+                      Ordinal  2124
+                      Ordinal  5277
+                      Ordinal  3370
+                      Ordinal  4627
+                      Ordinal  3640
+                      Ordinal  1146
+                      Ordinal  1168
+                      Ordinal   540
+                      Ordinal   567
+                      Ordinal   324
+                      Ordinal  2302
+                      Ordinal  4234
+                      Ordinal  6215
+                      Ordinal  6197
+                      Ordinal  3092
+                      Ordinal  4710
+                      Ordinal  2379
+                      Ordinal   755
+                      Ordinal   470
+                      Ordinal  6334
+                      Ordinal  1997
+                      Ordinal  6199
+                      Ordinal  6007
+                      Ordinal  3998
+                      Ordinal   858
+                      Ordinal  4277
+                      Ordinal  2763
+                      Ordinal  2915
+                      Ordinal  6282
+                      Ordinal  2614
+                      Ordinal  5465
+                      Ordinal   941
+                      Ordinal   859
+                      Ordinal   798
+                      Ordinal  5194
+                      Ordinal   533
+                      Ordinal  4224
+                      Ordinal  4853
+                      Ordinal  3286
+                      Ordinal  4376
+                      Ordinal   860
+                      Ordinal  3619
+                      Ordinal  3626
+                      Ordinal  3663
+                      Ordinal  2414
+                      Ordinal  4486
+                      Ordinal  6375
+                      Ordinal  4274
+                      Ordinal  5163
+                      Ordinal  4673
+                      Ordinal  1576
+
+    MSVCRT.dll
+                403210 Import Address Table
+                403A4C Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                   D3 _exit
+                   48 _XcptFilter
+                  249 exit
+                   8F _acmdln
+                   58 __getmainargs
+                  10F _initterm
+                   83 __setusermatherr
+                   9D _adjust_fdiv
+                   6A __p__commode
+                   6F __p__fmode
+                   81 __set_app_type
+                   CA _except_handler3
+                   B7 _controlfp
+                   55 __dllonexit
+                  2B2 sprintf
+                  159 _mbscmp
+                  23D atoi
+                   49 __CxxFrameHandler
+                  1AA _setmbcp
+                  186 _onexit
+
+    KERNEL32.dll
+                403000 Import Address Table
+                40383C Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                  13E GetProcAddress
+                  126 GetModuleHandleA
+                  150 GetStartupInfoA
+                  1C2 LoadLibraryA
+
+    USER32.dll
+                403264 Import Address Table
+                403AA0 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                  15C GetWindowRect
+                  214 SendMessageA
+                   A9 DrawIcon
+                  146 GetSystemMetrics
+                  18C IsIconic
+                   B7 EnableWindow
+                  19E LoadIconA
+                   F0 GetClientRect
+
+SECTION HEADER #3
+   .data name
+     254 virtual size
+    4000 virtual address (00404000 to 00404253)
+    1000 size of raw data
+    4000 file pointer to raw data (00004000 to 00004FFF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+C0000040 flags
+         Initialized Data
+         Read Write
+
+SECTION HEADER #4
+   .rsrc name
+     A30 virtual size
+    5000 virtual address (00405000 to 00405A2F)
+    1000 size of raw data
+    5000 file pointer to raw data (00005000 to 00005FFF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+40000040 flags
+         Initialized Data
+         Read Only
+
+  Summary
+
+        1000 .data
+        1000 .rdata
+        1000 .rsrc
+        2000 .text

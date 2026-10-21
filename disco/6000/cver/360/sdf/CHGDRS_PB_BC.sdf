@@ -1,0 +1,295 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=CHGDRS_PB_BC.SDM
+
+NSET DEV_REV #SPNDL_REV,NSET DEV_REV2 #SPNDL_REV2
+
+!åıó ÅAÉtÉHÅ[ÉJÉXÅAÉwÉãÉvÅAèÓïÒÇ©ÇÁñﬂÇ¡ÇΩÇ∆Ç´åıó ÅEÉtÉâÉOÇÕïœçXÇµÇ‹ÇπÇÒ
+?ifn SCMP $PRIV_SDF LIGHT.SDF
+?ifn SCMP $PRIV_SDF FOCUS.SDF
+?ifn SCMP $PRIV_SDF CHGDRS_PB_BC_HELP.SDF
+?ifn SCMP $PRIV_SDF PBBC_INFO.SDF
+
+!åıó ê›íË
+%%0 WMAuto "PBCOMMON LOAD_BARCODE_LIGHT"
+
+! PB_BDCHGÇÕÇ¢ÇÁÇ»Ç¢Ç©Ç‡ÅBÅBãNìÆéûÇOÇ≈ó«Ç¢Ç©Ç‡ÇµÇÍÇ»Ç¢ÅB
+NSET PB_BDCHG[0] 0
+NSET PB_BDCHG[1] 0
+NSET PB_ENFORCE 0
+?endif
+?endif
+?endif
+?endif
+
+DLLNORTN DMD DmRead "$ENV_DATA BLADEINF DAT",SSET UNIT $UNIT_SET 
+%%0 ComClr
+%%6 SetMinPanel		! Opepaneè¡Ç∑
+
+
+%%6 SetMinPanel
+%%5 CmdToIPU "wndset show",%%5 CmdToIPU "wndsize -1",%%5 CmdToIPU "DISPLAY 0 0 1",	%%5 CmdToIPU "CLEAR 2",	%%0 RunCmd "DISP MAG LO"
+%%0 RunProc "WATER ON CL OFF F CTWCTN OFF"
+@MAIN
+ENABLE	*01,*02,*04,*05,*07,*08,*09,*10
+DISABLE	*03,*06
+
+ENABLE	*13,*16,*18
+DISABLE	*11,*12,*14,*15,*17,*19,*20
+
+ENABLE	*23,*24,*25,*26,*27,*28
+ENABLE	*31,*32,*33,*34,*35,*36,*39,*40
+ENABLE	*41,*42,*43,*44
+DISABLE *21,*22,*29,*30,*37,*38
+
+ENABLE	*54,*55,*56
+ENABLE	*81,*82
+ENABLE	ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"ÉRÉìÉfÉBÉVÉáÉjÉìÉOÉ{Å[Éhåä∑(ÉTÉuC/T)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L02,^F01,1115, 80,  55,  25,"ÉÜÉjÉbÉg"
+
+^F02,^F01,685, 45, 385, 305,"Z1ë§É{Å[Éh"
+^F12,^F02,695, 75, 365,  90,"ó]îí"
+?if SCMP $OP_PB_SUBCT YES {AND} SCMP $OP_PB_SUBCT_FLAT YES
+^L03,^F02,710,185, 170,  20,"ÉhÉåÉXéÌï "
+?endif
+^L04,^F02,710,215, 170,  20,"égópîÕàÕ"
+
+^L05,^L04,710,245, 170,  20,"ê›íuÉ{Å[Éh"
+^L06,^L05,710,275, 170,  20,"ìoò^É{Å[Éh"
+^L07,^L06,710,305, 170,  20,"ÉoÉLÉÖÅ[ÉÄ"
+
+^F03,^F01,685,355, 385, 305,"Z2ë§É{Å[Éh"
+
+^F13,^F03,695,385, 365,  90,"ó]îí"
+?if SCMP $OP_PB_SUBCT YES {AND} SCMP $OP_PB_SUBCT_FLAT YES
+^L08,^F03,710,495, 170,  20,"ÉhÉåÉXéÌï "
+?endif
+^L09,^F03,710,525, 170,  20,"égópîÕàÕ"
+^L10,^L09,710,555, 170,  20,"ê›íuÉ{Å[Éh"
+^L11,^L10,710,585, 170,  20,"ìoò^égópÉ{Å[Éh"
+^L12,^L11,710,615, 170,  20,"ÉoÉLÉÖÅ[ÉÄ"
+
+^L13,^F01,1115,185, 145,  40,"åä∑ë§",,,,7
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"∏¸ªªƒ•µ∂∞Â(∏±π§◊˜Ã®)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L02,^F01,1115, 80,  55,  25,"µ•Œª"
+
+^F02,^F01,685, 45, 385, 305,"Z1≤‡∞Â"
+^F12,^F02,695, 75, 365,  90,"ø’∞◊«¯”Ú"
+?if SCMP $OP_PB_SUBCT YES {AND} SCMP $OP_PB_SUBCT_FLAT YES
+^L03,^F02,710,185, 170,  20,"Kind of data(dress)"
+?endif
+^L04,^F02,710,215, 170,  20," π”√∑∂Œß"
+^L05,^L04,710,245, 170,  20,"“—…Ë÷√∞Â"
+^L06,^L05,710,275, 170,  20,"“—µ«¬º∞Â"
+^L07,^L06,710,305, 170,  20,"’Êø’"
+
+^F03,^F01,685,355, 385, 305,"Z2≤‡∞Â"
+^F13,^F03,695,385, 365,  90,"ø’∞◊«¯”Ú"
+?if SCMP $OP_PB_SUBCT YES {AND} SCMP $OP_PB_SUBCT_FLAT YES
+^L08,^F03,710,495, 170,  20,"Kind of data(dress)"
+?endif
+^L09,^F03,710,525, 170,  20," π”√∑∂Œß"
+^L10,^L09,710,555, 170,  20,"“—…Ë÷√∞Â"
+^L11,^L10,710,585, 170,  20,"“—µ«¬º∞Â"
+^L12,^L11,710,615, 170,  20,"’Êø’"
+
+^L13,^F01,1115,185, 145,  40,"Ωªªª∑Ω",,,,7
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"ßÛ¥´øi§M™O(∞∆§uß@•x)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L02,^F01,1115, 80,  55,  25,"≥Ê¶Ï"
+
+^F02,^F01,685, 45, 385, 305,"Z1∞º™O"
+^F12,^F02,695, 75, 365,  90,"™≈•’∞œ∞Ï"
+?if SCMP $OP_PB_SUBCT YES {AND} SCMP $OP_PB_SUBCT_FLAT YES
+^L03,^F02,710,185, 170,  20,"Kind of data(dress)"
+?endif
+^L04,^F02,710,215, 170,  20,"®œ•ŒΩd≥Ú"
+^L05,^L04,710,245, 170,  20,"§w≥]∏m™O"
+^L06,^L05,710,275, 170,  20,"§wµnø˝™O"
+^L07,^L06,710,305, 170,  20,"Øu™≈"
+
+^F03,^F01,685,355, 385, 305,"Z2∞º™O"
+^F13,^F03,695,385, 365,  90,"™≈•’∞œ∞Ï"
+?if SCMP $OP_PB_SUBCT YES {AND} SCMP $OP_PB_SUBCT_FLAT YES
+^L08,^F03,710,495, 170,  20,"Kind of data(dress)"
+?endif
+^L09,^F03,710,525, 170,  20,"®œ•ŒΩd≥Ú"
+^L10,^L09,710,555, 170,  20,"§w≥]∏m™O"
+^L11,^L10,710,585, 170,  20,"§wµnø˝™O"
+^L12,^L11,710,615, 170,  20,"Øu™≈"
+
+^L13,^F01,1115,185, 145,  40,"•Ê¥´§Ë",,,,7
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"ƒ¡µº≈¥◊ ∫∏µÂ ±≥»Ø(º≠∫ÍC/T)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L02,^F01,1115, 80,  55,  25,"¿Ø¥÷"
+
+^F02,^F01,685, 45, 385, 305,"Z1 √¯ ∫∏µÂ"
+^F12,^F02,695, 75, 365,  90,"ø©πÈ"
+?if SCMP $OP_PB_SUBCT YES {AND} SCMP $OP_PB_SUBCT_FLAT YES
+^L03,^F02,710,185, 170,  20,"Kind of data(dress)"
+?endif
+^L04,^F02,710,215, 170,  20,"ªÁøÎ π¸¿ß"
+^L05,^L04,710,245, 170,  20,"º≥ƒ° ∫∏µÂ"
+^L06,^L05,710,275, 170,  20,"µÓ∑œ ∫∏µÂ"
+^L07,^L06,710,305, 170,  20,"πË≈®"
+
+^F03,^F01,685,355, 385, 305,"Z2 √¯ ∫∏µÂ"
+^F13,^F03,695,385, 365,  90,"ø©πÈ"
+?if SCMP $OP_PB_SUBCT YES {AND} SCMP $OP_PB_SUBCT_FLAT YES
+^L08,^F03,710,495, 170,  20,"Kind of data(dress)"
+?endif
+^L09,^F03,710,525, 170,  20,"ªÁøÎ π¸¿ß"
+^L10,^L09,710,555, 170,  20,"º≥ƒ° ∫∏µÂ"
+^L11,^L10,710,585, 170,  20,"µÓ∑œ ∫∏µÂ"
+^L12,^L11,710,615, 170,  20,"πË≈®"
+
+^L13,^F01,1115,185, 145,  40,"±≥»Ø √¯",,,,7
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Conditioning Board Replacement(SubC/T)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L02,^F01,1115, 80,  55,  25,"Unit"
+
+^F02,^F01,685, 45, 385, 305,"Z1 Side Board"
+^F12,^F02,695, 75, 365,  90,"Margin"
+?if SCMP $OP_PB_SUBCT YES {AND} SCMP $OP_PB_SUBCT_FLAT YES
+^L03,^F02,710,185, 170,  20,"Kind of data(dress)"
+?endif
+^L04,^F02,710,215, 170,  20,"Status"
+^L05,^L04,710,245, 170,  20,"Current Board"
+^L06,^L05,710,275, 170,  20,"Registered Board"
+^L07,^L06,710,305, 170,  20,"Vacuum"
+
+^F03,^F01,685,355, 385, 305,"Z2 Side Board"
+^F13,^F03,695,385, 365,  90,"Margin"
+?if SCMP $OP_PB_SUBCT YES {AND} SCMP $OP_PB_SUBCT_FLAT YES
+^L08,^F03,710,495, 170,  20,"Kind of data(dress)"
+?endif
+^L09,^F03,710,525, 170,  20,"Status"
+^L10,^L09,710,555, 170,  20,"Current Board"
+^L11,^L10,710,585, 170,  20,"Registered Board"
+^L12,^L11,710,615, 170,  20,"Vacuum"
+
+^L13,^F01,1115,185, 145,  40,"Side to replacement",,,,7
+
+@FIELD.COMMON
+?if SCMP $OP_ABC YES
+^B14,^F02,1118,440, 134, 70,"",FONT7,32623,
+?endif
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+!IPUògè„ï”,ç∂ï”,â∫ï”,âEï”
+^L70,, 91, 50,  562,    9,"",,0,,,"NBK"
+^L71,^L70, 91, 50,   25,  498,"",,0,,,"NBK"
+^L72,^L70, 91,539,  562,    9,"",,0,,,"NBK"
+^L73,^L70,628, 50,   25,  498,"",,0,,,"NBK"
+
+^O01,^L02,1115,100,  80,  25,"mm",UNIT,S,"MM",,SSET UNIT MM,READ_VMTEXT
+^O02,^L02,1115,130,  80,  25,"inch",UNIT,S,"INCH",,SSET UNIT INCH,READ_VMTEXT
+
+!^L04,^F01,100,110, 50, 20,"ó]îí"
+?if SCMP $OP_PB_SUBCT YES
+^L14,^F12,860,100,  55,  20,"REAR"
+^T01,^L14,915, 95, 100,  25,EP_BOARD_MARGIN_R[0],N,7.3,MM,0,,RYL,GE=0,LE=#PB_BOARD_SIZE_Y
+^L15,^T01,1020,100,  45,  20,MM[0],
+^L16,^L14,860,130,  55,  20,"FRONT"
+^T02,^L16,915,125, 100,  25,EP_BOARD_MARGIN_F[0],N,7.3,MM,0,,RYL,GE=0,LE=#PB_BOARD_SIZE_Y
+^L17,^T02,1020,130,  45,  20,MM[0],
+?endif
+
+?if SCMP $OP_PB_SUBCT_FLAT YES
+^L24,^F12,710,100, 100,  20,"X-Offset"
+^T07,^L24,705,125, 100,  25,PB_FLAT_OFFSETX[0],N,7.3,MM,0,,RYL,GE=0,LE=#PB_BOARD_SIZE_X	!ñ{ìñÇÕSIZE_X/2Ç…ÇµÇΩÇ¢
+^L25,^T07,810,130,  45,  20,MM[0],
+?endif
+
+?if SCMP $OP_PB_SUBCT YES {AND} SCMP $OP_PB_SUBCT_FLAT YES
+^T08,^L03,915,180, 100,  25,LCL_PB_KIND[0],S,,,2,
+?endif
+
+!^L04,^F01,100,160, 50, 20,"èÛë‘"
+^T03,^L04,915,210, 100,  25,B_PB_FIN,N,7.3,MM,2,,RYL,
+^L18,^T03,1020,215,  45,  20,MM[0],
+
+!^L04,^F01,100,220, 50, 20,"ê›íuŒﬁ∞ƒﬁ"
+^T04,^L05,915,240, 100,  25,PB_MC_PB_KIND[0],S,10,*,2,,RYL,,,
+
+!^L04,^F01,100,260, 50, 20,"ìoò^Œﬁ∞ƒﬁ"
+^T05,^L06,915,270, 100,  25,PBBC_DT_RGST_TYPE[0],S,10,*,2,,RYL,,,
+
+!^L04,^F01,100,260, 50, 20," ﬁ∑≠∞—"
+^T06,^L07,915,300, 100,  25,PB_VAC_STATUS[0],S,10,*,2,,RYL,,,
+!--------------------------------------------------------------------------
+
+!^L04,^F01,500,110, 50, 20,"ó]îí"
+?if SCMP $OP_PB_SUBCT YES
+^L19,^F13,860,410,  55,  20,"REAR"
+^T11,^L19,915,405, 100,  25,EP_BOARD_MARGIN_R[1],N,7.3,MM,0,,RYL,GE=0,LE=#PB_BOARD_SIZE_Y
+^L20,^T11,1020,410,  45,  20,MM[0],
+^L21,^L19,860,440,  55,  20,"FRONT"
+^T12,^L21,915,435, 100,  25,EP_BOARD_MARGIN_F[1],N,7.3,MM,0,,RYL,GE=0,LE=#PB_BOARD_SIZE_Y
+^L22,^T12,1020,440,  45,  20,MM[0],
+?endif
+
+?if SCMP $OP_PB_SUBCT_FLAT YES
+^L26,^F13,710,410, 130,  20,"X-Offset"
+^T09,^L26,705,435, 100,  25,PB_FLAT_OFFSETX[1],N,7.3,MM,0,,RYL,GE=0,LE=#PB_BOARD_SIZE_X	!ñ{ìñÇÕSIZE_X/2Ç…ÇµÇΩÇ¢
+^L27,^T09,810,440,  45,  20,MM[0],
+?endif
+
+?if SCMP $OP_PB_SUBCT YES {AND} SCMP $OP_PB_SUBCT_FLAT YES
+^T10,^L08,915,490, 100,  25,LCL_PB_KIND[1],S,,,2,
+?endif
+
+!^L04,^F01,500,160, 50, 20,"èÛë‘"
+^T13,^L09,915,520, 100,  25,B_PB_FIN2,N,7.3,MM,2,,RYL,
+^L23,^T13,1020,525,  45,  20,MM[0],
+
+!^L04,^F01,500,220, 50, 20,"ê›íuŒﬁ∞ƒﬁ"
+^T14,^L10,915,550, 100,  25,PB_MC_PB_KIND[1],S,10,*,2,,RYL,,,
+
+!^L04,^F01,500,260, 50, 20,"ìoò^Œﬁ∞ƒﬁ"
+^T15,^L11,915,580, 100,  25,PBBC_DT_RGST_TYPE[1],S,10,*,2,,RYL,,,
+
+!^L04,^F01,100,260, 50, 20," ﬁ∑≠∞—"
+^T16,^L12,915,610, 100,  25,PB_VAC_STATUS2[0],S,10,*,2,,RYL,,,
+!--------------------------------------------------------------------------
+^C01,^L13,1115,230, 145, 200,CHG_BOARD_SIDE,S,6,*,,25,,1,,,NSET PB_ENFORCE 0
+^D04,^C01,"Z1","Y1"
+^D05,^C01,"Z2","Y2"
+^D06,^C01,"Z1Z2","Y1Y2"
+
+@FKEY
+!ÉXÉsÉìÉhÉãâÒì]êîÇå≥Ç…ñﬂÇµÇ‹Ç∑
+^*54,%%0 Initial,%%0 Err,%%0 ComClr,%%0 WMAuto "PBCOMMON RESTORE_POS", %%5 CmdToIPU "fill 0", %%5 CmdToIPU "wndset hide",%%5 livestop, MENU $EP_CHGSDF
+^ENT,%%0 Initial,%%0 Err,%%0 ComClr,UPDATE_VM, SSET UNIT_SET $UNIT, %%0 WMAuto "PBCOMMON CHG_SUBCT", %%1 DmWrite "$ENV_DATA BLADEINF DAT $ENV_DDF BLADEINF DDF", %%0 WMAuto "PBCOMMON READ_BARCODE_DT", NSET PB_BDCHG[0] 0, NSET PB_BDCHG[1] 0
+
+! _ABC_
+^*96, %%0 Err,%%0 WMAuto "COMMON SPLCOV_OPNCHK",%%0 MAuto "ABC COVER_TGL"
+
+^B16,=^*54
+^B15,=^ENT
+
+! _ABC_
+^B14,=^*96	
+
+@LOOP
+%%0 SubCTVacStatus
+
+@END

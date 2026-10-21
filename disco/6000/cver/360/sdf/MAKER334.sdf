@@ -1,0 +1,148 @@
+! Created with toSDsfm(ver.1.00)
+! >>>>>>>>>> _HEIGHT_ORDER (New File)
+! _LSD_CHANGE_DRIVE 新規ファイル
+
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=MAKER334.SDM
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE	*03,*05,*06,*07,*08
+DISABLE	*01,*02,*04,*09,*10
+ENABLE *DEV_OPEN
+DISABLE	*11,*12,*13,*14,*15,*16,*17,*18,*19,*20
+
+DISABLE *21,*22,*23,*24,*25,*26,*27,*28,*29,*30
+DISABLE *31,*32,*33,*34,*35,*36,*37,*38,*39,*40
+DISABLE	*41,*42,*43,*44
+
+ENABLE  *54,*55
+DISABLE *56
+ENABLE	ENT
+
+@FIELD.JAPANESE
+^F01,    ,100, 50, 400, 130,"ログ出力",
+^K01,^F01,110, 95, 220,  20,"カット追従ログ",LSD_DEBUG_DUMP,S,"YES","NO",
+^K02,^K01,110,115, 220,  20,"RTEX補正データ",LDEBUG_Z_CORR,S,"YES","NO",
+^K03,^K01,310, 95, 220,  20,"スキャン詳細ログ",SCAN_DETAIL_LOG,S,"YES","NO",
+!_VIR_LOG
+^K04,^K03,310,115, 220,  20,"仮想追従データの詳細ログ",VIR_DATA_LOG,S,"YES","NO",
+
+^L01,^F01,110, 70, 160,  20,"保存先"
+
+! _DELETE_LSD_LOG >>>
+^F03,^F01,100,185, 400,  75,"ログ削除",
+^K05,^F03,110,205, 220,  20,"自動削除",LSD_LOG_AUTO_DELETE,S,"YES","NO",
+^L02,^K05,110,225, 180,  20,"保存期間(日)",
+! _DELETE_LSD_LOG <<<
+
+!^*20番台を使います
+^F20,^F01,600, 50, 500, 600,"改善中項目",
+!_LSD_CENTER_UI
+^L20,^F20,620, 70, 400, 130,"顕微鏡-レーザー位置合わせ",
+^K20,^L20,640, 90, 455,  40,"LSD位置確認時 Z2降下",ADJ_LDOWN,N,1,0,
+!_ADJ_JITAN
+^L21,^K20,620,140, 400, 130,"軸ピッチング補正",
+^K21,^L21,640,160, 455,  40,"2軸連続取得",PITCH_AUTO,N,1,0,
+!_LSD_HIDE
+^L22,^K21,620,210, 400, 130,"SelectPeak",
+^K22,^L22,640,230, 455,  40,"膜厚表示",THICK_VIEW,N,1,0,
+!_LSD_ZDISP
+^L23,^K22,620,280, 400, 130,"カットステータス",
+^K23,^L23,640,300, 455,  40,"Z軸表示",LSD_ZDISP,N,1,0,
+@FIELD
+!ログ出力
+^F01,    ,100, 50, 400, 130,"Log output",
+!カット追従ログ
+^K01,^F01,110, 95, 220,  20,"Cut tracking log",LSD_DEBUG_DUMP,S,"YES","NO",
+!RTEX補正データ
+^K02,^K01,110,115, 220,  20,"RTEX correction data",LDEBUG_Z_CORR,S,"YES","NO",
+!スキャン詳細ログ
+^K03,^K01,310, 95, 220,  20,"Scan detail log",SCAN_DETAIL_LOG,S,"YES","NO",
+!_VIR_LOG
+!仮想追従データの詳細ログ
+^K04,^K03,310,115, 220,  20,"Virtual data detail log",VIR_DATA_LOG,S,"YES","NO",
+
+!保存先
+^L01,^F01,110, 70, 160,  20,"Save drive"
+
+! _DELETE_LSD_LOG >>>
+!ログ削除
+^F03,^F01,100,185, 400,  75,"Log delete",
+!自動削除
+^K05,^F03,110,205, 220,  20,"Auto delete",LSD_LOG_AUTO_DELETE,S,"YES","NO",
+!保存期間(日)
+^L02,^K05,110,225, 180,  20,"Retention period (Day)",
+! _DELETE_LSD_LOG <<<
+
+!^*20番台を使います
+^F20,^F01,600, 50, 500, 600,"Testing now",
+!_LSD_CENTER_UI
+^L20,^F20,620, 70, 400, 130,"Scope-Laser Pos.Adjust",
+^K20,^L20,640, 90, 455,  40,"Z2-down with LSD pos check",ADJ_LDOWN,N,1,0,
+!_ADJ_JITAN
+^L21,^K20,620,140, 400, 130,"Axis Pitching Adjust",
+^K21,^L21,640,160, 455,  40,"Z2-down with LSD pos check",PITCH_AUTO,N,1,0,
+!_LSD_HIDE
+^L22,^K21,620,210, 400, 130,"SelectPeak",
+^K22,^L22,640,230, 455,  40,"View Thickness",THICK_VIEW,N,1,0,
+!_LSD_ZDISP
+^L23,^K22,620,280, 400, 130,"Cut Status",
+^K23,^L23,640,300, 455,  40,"Z-axis pos.",LSD_ZDISP,N,1,0,
+@FIELD.COMMON
+^L00,,  5,  0, 1100,  40,"Maker Data LSD4",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L3,^L99,1105,  0, 160, 40,"",FONT4,0,$TITLE_C,5,$TITLE_BACK_C
+
+! _LSD_CHANGE_DRIVE >>>
+^C01,^L01,310, 65, 70, 140,LSD_LOG_DRIVE,S,
+^D01,^C01,"B","B"
+^D01,^C01,"D","D"
+^D01,^C01,"F","F"
+^D01,^C01,"G","G"
+^D01,^C01,"H","H"
+^D01,^C01,"I","I"
+^D01,^C01,"J","J"
+^D01,^C01,"K","K"
+^D01,^C01,"L","L"
+^D01,^C01,"M","M"
+^D01,^C01,"N","N"
+^D01,^C01,"O","O"
+^D01,^C01,"P","P"
+^D01,^C01,"Q","Q"
+^D01,^C01,"R","R"
+^D01,^C01,"S","S"
+^D01,^C01,"T","T"
+^D01,^C01,"U","U"
+^D01,^C01,"V","V"
+^D01,^C01,"W","W"
+^D01,^C01,"X","X"
+^D01,^C01,"Y","Y"
+^D01,^C01,"Z","Z"
+! _LSD_CHANGE_DRIVE <<<
+
+! _DELETE_LSD_LOG
+!保存期間(日)
+^T01,^L02,310,225,  70,  25,LSD_DELETE_DAY,N,6  ,* ,0,,RYL,,,
+
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+! _DELETE_LSD_LOG
+^B20,^F03,390,205, 100,  45,"All log\ndelete",
+
+@FKEY
+!Exit
+^*54,MENU Maker33.SDF
+^ENT,NSET INITIALF 0,UPDATE_VM,%%1 DmWrite "$ENV_DATA MAKER DAT $ENV_DDF MAKER DDF", %%0 mkDirLsd
+
+^B16,=^*54
+^B15,=^ENT
+
+! _DELETE_LSD_LOG
+^B20, DLLRTN CCanvas bulkDeleteLsdLog
+
+@END

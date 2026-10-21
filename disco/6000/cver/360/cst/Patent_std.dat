@@ -1,0 +1,58 @@
+############################################################
+#
+#  特許出願中表示管理ファイル
+#
+#  TAG=特許名(XISの場合ITEMNAME)
+#  IMG=Patent Pendingなしのimg
+#  IMG_PAT=Patent Pendingありのimg
+#  IMG_IDX=IMGの要素
+#  END_DAY=表示終了日
+#
+#  コメント
+#      1行コメント	：# ! // ; '
+#      複数			: 行頭に $S  ～  $E
+#      ファイル終了 : 行頭に $F  移行の記載全部無視される
+#
+############################################################
+
+# θ合わせ、ストリートアジャストアシスト機能
+TAG=EDGE_ASSIST
+IMG=1124,1123
+IMG_PAT=2013,2012
+IMG_IDX=SEL,NOSEL
+END_DAY=2099/12/31
+
+# カット位置表示機能
+TAG=CutLinePos
+// IMGはソース直に書いてあるので使用しない
+END_DAY=2099/12/31
+
+# ヘアライン、カット位置補正間違え防止機能①
+
+# ヘアライン、カット位置補正間違え防止機能②
+TAG=BACK_KERFC
+IMG=
+IMG_PAT=2418
+IMG_IDX=ICON
+END_DAY=2099/12/31
+
+# ヘアライン、カット位置補正間違え防止機能③
+TAG=BTN_COLOR_MISS
+IMG=
+IMG_PAT=2218
+IMG_IDX=ICON
+END_DAY=2099/12/31
+
+# なぞってティーチ
+TAG=TRACE_TEACH
+IMG=
+IMG_PAT=2217
+IMG_IDX=ICON
+END_DAY=2099/12/31
+
+# ストリートAR
+TAG=STREET_AR
+IMG=2027,2026
+IMG_PAT=2029,2028
+IMG_IDX=SEL,NOSEL
+END_DAY=2099/12/31

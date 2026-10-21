@@ -1,0 +1,83 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+INCLUDE=$INC_INDEX_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+
+NSET RECHANF 0
+%%5 CmdToIPU "wndset hide" , %%5 livestop
+DLLNORTN TargetViewDll ExitTargetView
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE  *01,*02,*03
+DISABLE *04,*05,*06,*07,*08,*09,*10
+
+ENABLE	*13,*16
+DISABLE	*11,*12,*14,*15,*17,*18,*19,*20
+
+ENABLE *56
+DISABLE *54,*55
+DISABLE ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"ÉGÉâÅ[ÉäÉJÉoÉäÅ[   (UV)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?if SCMP $OP_PREUV YES
+^L01,^F01,205,290, 760,  20,"F2:ÉJÉbÉgëOUVìÆçÏéûÇÕé¿çsÇ≈Ç´Ç‹ÇπÇÒÅB",FONT0
+?endif
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"π ’œ≈≈≥˝(◊œÕ‚œﬂ’’…‰)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?if SCMP $OP_PREUV YES
+^L01,^F01,205,290, 760,  20,"F2:Cannot perform requested operation while initial UV is in operation.",FONT0
+?endif
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"¨GªŸ±∆∞£(µµ•~Ωu∑”Æg)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?if SCMP $OP_PREUV YES
+^L01,^F01,205,290, 760,  20,"F2:Cannot perform requested operation while initial UV is in operation.",FONT0
+?endif
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"ø°∑Ø ∏Æƒøπˆ∏Æ   (UV)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?if SCMP $OP_PREUV YES
+^L01,^F01,205,290, 760,  20,"F2:ƒø∆√ ¿¸ UVµø¿€Ω√¥¬ Ω««‡«“ºˆ æ¯Ω¿¥œ¥Ÿ.",FONT0
+?endif
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Error Recovery   (UV)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?if SCMP $OP_PREUV YES
+^L01,^F01,205,290, 760,  20,"F2:Cannot perform requested operation while initial UV is in operation.",FONT0
+?endif
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!Retry F1
+^B01,^F01,110, 80, 160, 160,"",FONT1,30790,1001
+!UV LIGHTNING SYSTEM PASS
+^B02,^F01,310, 80, 160, 160,"",FONT1,30950,1002
+!Interrupt Full Auto,F3
+^B03,^F01,510, 80, 160, 160,"",FONT1,31240,1003
+
+!Start/Stop
+^B11,^F02,1118, 50, 134,  70,"",,1217
+
+
+@FKEY
+^*01,%%0 LogW "ERRRCV UV F1:Retry",NSET RECHANF 1 , MENU $ERRSDF
+?if SCMP $OP_PREUV YES
+^*02,%%0 PreUvWorkChk,%%0 LogW "ERRRCV UV F2:UV_Pass",NSET RECHANF 5 , MENU $ERRSDF
+?else
+^*02,%%0 LogW "ERRRCV UV F2:UV_Pass",NSET RECHANF 5 , MENU $ERRSDF
+?endif
+^*03,%%0 LogW "ERRRCV UV F3:Abort_fullauto",NSET FULL_BREAK 1 , NSET RECHANF 4 , MENU $ERRSDF
+^*56,%%0 LogW "ERRRCV UV StartStop",NSET START_STOP 1
+
+^B01,=^*01
+^B02,=^*02
+^B03,=^*03
+^B11,=^*56
+
+@END

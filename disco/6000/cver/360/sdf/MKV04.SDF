@@ -1,0 +1,233 @@
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=MKVIEW.SDM
+%%6 SetMinPanel
+SSET UNIT $UNIT_MODE
+@MAIN
+DISABLE *01,*02,*03,*04,*05,*06,*07,*08,*09,*10,*55,*56,*80,*81,*96,ENT
+ENABLE *54,*01,*02,*03,*04,*05,*06,*07,*08,*10
+?if SCMP $OP_DBG YES
+ENABLE *09
+?else
+DISABLE *09
+?endif
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"Maker Data 4 (Maker NCS Data)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F03,    ,100, 50,490,510,"NCS setup correction value setup",
+^L02,^F01,120, 90,125, 20,"INPUT volt (V)",
+^L03,^L02,270, 90,150, 20,"Q volt (V)",
+
+^L04,^L02,120,300,200, 20,"NCS check volt",
+
+^L05,^L04,120,350,200, 20,"C/T-SETUP Q volt",
+
+^L06,^L05,120,400,210, 20,"C/T-NCS Sensor dist"
+
+^L07,^L06,120,450,280, 20,"NCS Setup volt difference limit",
+
+^L08,^L07,120,500,280, 20,"Wait time after NCS blow off",
+
+!-------------------- 2çsñ⁄ --------------------------
+!âpåÍÇµÇ©ñ≥Ç¢ÇÃÇ≈ÅA@FIELD.COMMON
+^LOF,,5,0,1260,40,"OFFLINE NCSData READ ONLY - VIEW ONLY",FONT4,1,$TITLE_C,5,$TITLE_BACK_CÇ…Ç†ÇËÇ‹Ç∑
+^F04,^F03,600, 50,490,300,"Temperature correction value setup",
+
+!>>>_NCS_BLD_CNDTN
+?if SCMP $OP_FASTNCS YES
+^F05,^F03,600,360,490,200,"NCS BBD",
+^LQ01,^F05,620,385,270,20,"ÉJÉPåüèo",FONT2
+^TK01,,620,405,100,20,NCS_CHIP_OFF,N,12,*,2,,RYL
+^L28,^F05,620,420,270, 25,"à⁄ìÆïΩãœÉåÉìÉW"
+^L29,^F05,620,470,270, 25,"ÉJÉPåüèoäÓèÄíl"
+^L30,^F05,620,520,270, 25,"ÉIÉtÉZÉbÉgó "  
+?endif
+!<<<_NCS_BLD_CNDTN
+
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"Maker Data 4 (Maker NCS Data)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^F03,    ,100, 50,490,510,"NCS setup correction value setup",
+^L02,^F01,120, 90,125, 20," ‰»ÎµÁ—π(V)",
+^L03,^L02,270, 90,150, 20,"∏–”¶÷µ(V)",
+
+^L04,^L02,120,300,200, 20,"Õ∏π˝ºÏ≤‚µÁ—π",
+
+^L05,^L04,120,350,200, 20,"C/T≤‚∏ﬂ∏–”¶÷µµÁ—π",
+
+^L06,^L05,120,400,210, 20,"C/T-NCS Sensor dist"
+
+^L07,^L06,120,450,280, 20,"NCS Setup volt difference limit",
+
+^L08,^L07,120,500,280, 20,"Wait time after NCS blow off",
+
+!40/61/6240ópÇÕ2çsñ⁄ÇÃíÜçëåÍëŒâûÇµÇƒÇ‹ÇπÇÒ
+^F04,^F03,600, 50,490,300,"Temperature correction value setup",
+
+
+!>>>_NCS_BLD_CNDTN
+?if SCMP $OP_FASTNCS YES
+^F05,^F03,600,360,490,200,"NCS BBD",
+^LQ01,^F05,620,385,270,20," Enable",FONT2
+^TK01,,620,405,100,20,NCS_CHIP_OFF,N,12,*,2,,RYL
+^L28,^F05,620,420,270, 25,"Range of MA?"
+^L29,^F05,620,470,270, 25,"Chipping threshold"	
+^L30,^F05,620,520,270, 25,"Offset"
+?endif
+!<<<_NCS_BLD_CNDTN
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"Maker Data 4 (Maker NCS Data)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^F03,    ,100, 50,490,510,"NCS setup correction value setup",
+^L02,^F01,120, 90,125, 20,"øÈ§Jπq¿£(V)",
+^L03,^L02,270, 90,150, 20,"∑P¿≥≠»(V)",
+
+^L04,^L02,120,300,200, 20,"≥zπL¿À¥˙πq¿£",
+
+^L05,^L04,120,350,200, 20,"C/T¥˙∞™∑P¿≥≠»πq¿£",
+
+^L06,^L05,120,400,210, 20,"C/T-NCS Sensor dist"
+
+^L07,^L06,120,450,280, 20,"NCS Setup volt difference limit",
+
+^L08,^L07,120,500,280, 20,"Wait time after NCS blow off",
+
+!40/61/6240ópÇÕ2çsñ⁄ÇÃíÜçëåÍëŒâûÇµÇƒÇ‹ÇπÇÒ
+^F04,^F03,600, 50,490,300,"Temperature correction value setup",
+
+!>>>_NCS_BLD_CNDTN
+?if SCMP $OP_FASTNCS YES
+^F05,^F03,600,360,490,200,"NCS BBD",
+^LQ01,^F05,620,385,270,20," Enable",FONT2
+^TK01,,620,405,100,20,NCS_CHIP_OFF,N,12,*,2,,RYL
+^L28,^F05,620,420,270, 25,"Range of MA?"
+^L29,^F05,620,470,270, 25,"Chipping threshold"	
+^L30,^F05,620,520,270, 25,"Offset"
+?endif
+!<<<_NCS_BLD_CNDTN
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Maker Data 4 (Maker NCS Data)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^F03,    ,100, 50,490,510,"NCS setup correction value setup",
+^L02,^F01,120, 90,125, 20,"INPUT volt (V)",
+^L03,^L02,270, 90,150, 20,"Q volt (V)",
+
+^L04,^L02,120,300,200, 20,"NCS check volt",
+
+^L05,^L04,120,350,200, 20,"C/T-SETUP Q volt",
+
+^L06,^L05,120,400,210, 20,"C/T-NCS Sensor dist"
+
+^L07,^L06,120,450,280, 20,"NCS Setup volt difference limit",
+
+^L08,^L07,120,500,280, 20,"Wait time after NCS blow off",
+
+!-------------------- 2çsñ⁄ --------------------------
+!âpåÍÇµÇ©ñ≥Ç¢ÇÃÇ≈ÅA@FIELD.COMMON
+^LOF,,5,0,1260,40,"OFFLINE NCSData READ ONLY - VIEW ONLY",FONT4,1,$TITLE_C,5,$TITLE_BACK_CÇ…Ç†ÇËÇ‹Ç∑
+^F04,^F03,600, 50,490,300,"Temperature correction value setup",
+
+!>>>_NCS_BLD_CNDTN
+?if SCMP $OP_FASTNCS YES
+^F05,^F03,600,360,490,200,"NCS BBD",
+^LQ01,^F05,620,385,270,20," Enable",FONT2
+^TK01,,620,405,100,20,NCS_CHIP_OFF,N,12,*,2,,RYL
+^L28,^F05,620,420,270, 25,"Range of MAﬁ"
+^L29,^F05,620,470,270, 25,"Chipping threshold"	
+^L30,^F05,620,520,270, 25,"Offset"
+?endif
+!<<<_NCS_BLD_CNDTN
+
+@FIELD.COMMON
+^LOF,,5,0,1260,40,"OFFLINE NCSData READ ONLY - VIEW ONLY",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!NEXT
+^B11,^F02,1118, 50, 134,  70,"",FONT7,20720
+!^B12,^F02,872,100,134, 70,"Stop",FONT7
+!^B13,^F02,872,180,134, 70,"",FONT7
+!^B14,^F02,872,260,134, 70,"",FONT7
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+
+
+!^L01,^F01, 25, 30,400, 20,"NCS setup correction value input screen",
+!^L02,^F01, 25, 60,125, 20,"INPUT volt(V)",
+!^L03,^F01,150, 60,150, 20,"Q volt(V)",
+
+^T01,^L02,120,115, 80, 25,NCS_CNVTBL[ 0],N,5.3,UM,2,,RYL,,,
+^T02,^L03,270,115, 80, 25,NCS_CNVTBL[ 1],N,5.3,UM,2,,RYL,,,
+^T03,^L02,120,140, 80, 25,NCS_CNVTBL[ 2],N,5.3,UM,2,,RYL,,,
+^T04,^L03,270,140, 80, 25,NCS_CNVTBL[ 3],N,5.3,UM,2,,RYL,,,
+^T05,^L02,120,165, 80, 25,NCS_CNVTBL[ 4],N,5.3,UM,2,,RYL,,,
+^T06,^L03,270,165, 80, 25,NCS_CNVTBL[ 5],N,5.3,UM,2,,RYL,,,
+^T07,^L02,120,190, 80, 25,NCS_CNVTBL[ 6],N,5.3,UM,2,,RYL,,,
+^T08,^L03,270,190, 80, 25,NCS_CNVTBL[ 7],N,5.3,UM,2,,RYL,,,
+^T09,^L02,120,215, 80, 25,NCS_CNVTBL[ 8],N,5.3,UM,2,,RYL,,,
+^T10,^L03,270,215, 80, 25,NCS_CNVTBL[ 9],N,5.3,UM,2,,RYL,,,
+^T11,^L02,120,240, 80, 25,NCS_CNVTBL[10],N,5.3,UM,2,,RYL,,,
+^T12,^L03,270,240, 80, 25,NCS_CNVTBL[11],N,5.3,UM,2,,RYL,,,
+^T13,^L02,120,265, 80, 25,NCS_CNVTBL[12],N,5.3,UM,2,,RYL,,,
+^T14,^L03,270,265, 80, 25,NCS_CNVTBL[13],N,5.3,UM,2,,RYL,,,
+
+!^L04,^L03,   ,+210,200, 20,"NCS check volt",
+^T15,^L04,270,320, 80, 25,NCS_SERR,N,5.3,UM,2,,RYL,,,
+^L35,^T15,355,325, 20, 20,"V",
+
+!^L05,^L04,   , +50,200, 20,"C/T-SETUP Q volt",
+^T16,^L05,270,370, 80, 25,CTS_NSCHK,N,5.3,UM,2,,RYL,,,
+^L36,^T16,355,375, 20, 20,"V",
+
+!^L06,^L05,   , +50,210, 20,"C/T-NCS Sensor dist"
+^T17,^L06,270,420,100, 25,CT_NCS_DIST,N,8.3,MM,2,,RYL
+^L37,^T17,375,425, 55, 20,MM[0],
+
+!^L07,^L06,   , +50,280, 20,"NCS Setup volt difference limit",
+^T18,^L07,270,470, 80, 25,NCS_TOUKA_DIFFMAX,N,5.3,UM,2,,RYL,,,
+^L38,^T18,355,475, 20, 20,"V",
+
+!^L08,^L07,   , +50,280, 20,"Wait time after NCS blow off",
+^T19,^L08,270,520, 80, 25,NCS_T_AFT_BLOW,N,4,*,2,,RYL,GE=0,LE=5000,
+^L39,^T19,355,525, 50, 20,"msec",
+
+!-------------------- 2çsñ⁄ --------------------------
+!-------------------- â∑ìxï‚ê≥ílê›íË --------------------------
+^L11,^F04,620, 80,270, 20,"Theta base",
+^L12,^L11,620,110,270, 20,"Table base",
+^L13,^L12,620,140,270, 20,"Spindle holder (Upper)",
+^L14,^L13,620,170,270, 20,"Spindle holder (Lower)",
+^L15,^L14,620,200,270, 20,"Column",
+^L16,^L15,620,230,270, 20,"NCS stand Z1",
+^L17,^L16,620,260,270, 20,"NCS stand Z2",
+^L18,^L17,620,290,270, 20,"Theta base + Table base / 2",
+
+^T21,^L11,890, 75, 80, 25,TP_CORR_CT    ,N,5.3,UM,2,,RYL,,,
+^T22,^L12,890,105, 80, 25,TP_CORR_BASE  ,N,5.3,UM,2,,RYL,,,
+^T23,^L13,890,135, 80, 25,TP_CORR_HUP   ,N,5.3,UM,2,,RYL,,,
+^T24,^L14,890,165, 80, 25,TP_CORR_HLOW  ,N,5.3,UM,2,,RYL,,,
+^T25,^L15,890,195, 80, 25,TP_CORR_COL   ,N,5.3,UM,2,,RYL,,,
+^T26,^L16,890,225, 80, 25,TP_CORR_NCS1  ,N,5.3,UM,2,,RYL,,,
+^T27,^L17,890,255, 80, 25,TP_CORR_NCS2  ,N,5.3,UM,2,,RYL,,,
+^T28,^L18,890,285, 80, 25,TP_CORR_CTBASE,N,5.3,UM,2,,RYL,,,
+
+?if SCMP $OP_FASTNCS YES
+^L23,^F01,1115,160,150, 25,"NCS Func"
+^TQ01,^L23,1115,180,140,25,FNCS_FUNC,S,20,*,2,,RYL
+?endif
+
+!>>>_NCS_BLD_CNDTN
+?if SCMP $OP_FASTNCS YES
+^T29,^L28,890,415, 90, 25,NCS_CNDCHCK_RNG ,N,2,*,2,,RYL,GE=1,LE=20
+^T30,^L29,890,465, 90, 25,NCS_CRACK_DIFF  ,N,3,*,2,,RYL,GE=1,
+^T31,^L30,890,515, 90, 25,NCS_CRACK_OFFSET,N,3,*,2,,RYL,,
+?endif
+!<<<_NCS_BLD_CNDTN
+
+
+
+^B16,,1118,596,134,70,"",FONT7,1216
+@FKEY
+^*54,MENU ENGOF.SDF
+^B16,=^*54
+@END

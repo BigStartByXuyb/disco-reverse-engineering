@@ -1,0 +1,15 @@
+@JAPANESE       MemoRichでMemoに記載するコメントを管理するファイルです。                            
+@ENGLISH        文中に「\n」を挿入すると改行されます。                                              
+@T_CHINESE                                                                                          
+@S_CHINESE                                                                                          
+@KOREAN                                                                                             
+0001  システムイニシャルして下さい。                                                                
+0001  Initialize system.                                                                            
+0001  系統初始化                                                                                    
+0001  系统初始化                                                                                    
+0001  시스템 이니셜을 해 주십시오.                                                                  
+0002  システムイニシャルの完了後に\n軸トルク診断を実行します。                                      
+0002  Axis torque diagnosis will be performed \nafter the system is initialized.                    
+0002  系統初始化後執行主軸扭矩診斷                                                                  
+0002  系统初始化后执行主轴扭矩诊断                                                                  
+0002  시스템 이니셜 후 각 축 \n토르크 값 진단을 실행합니다.                                         

@@ -1,0 +1,146 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=J_MAIN.SDM
+INCLUDE=$INC_INDEX_DIS:1
+INCLUDE=$INC_SDS_ENA:1
+INCLUDE=$INC_DIR_ALL_ENA:1
+
+!_OP_IR >>>
+?if SCMP $OP_IR YES
+%%0 WMAuto "DISP IR STD"
+?endif
+!_OP_IR <<<
+
+@MAIN
+ENABLE	*0B
+DISABLE *0A
+ENABLE	*01,*02,*03,*04,*05,*06,*07,*08,*09,*10
+DISABLE	*51,*52,*53,*55,*56,*57
+ENABLE  *54
+DISABLE ENT
+
+@FIELD.JAPANESE
+^L00,    ,  5,  0,1260,  40,"検査用メイン画面    "          ,FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+?if %%0 WifiSSIDExists R
+^L01,^F01,100, 60, 980,  30,"WiFi接続設定有り"              ,FONT4,0,"RGB",5,"RGB",0,255,255,255,255,0,0
+?elseif SCMP $PASS_AUTOCONNECT YES
+^L01,^F01,100, 60, 980,  30,"パスワードサーバー自動接続有効",FONT4,0,"RGB",5,"RGB",0,255,255,255,255,0,0
+?endif
+
+^B01,^F01,100,110, 140, 70,"NonStop\nFullauto"        ,FONT1
+^B02,^F01,270,110, 140, 70,"水抜き"                   ,FONT1
+^B03,^F01,440,110, 140, 70,"位置合わせsetup"          ,FONT1
+^B04,^F01,610,110, 140, 70,""                         ,FONT1
+^B05,^F01,780,110, 140, 70,"可動部ランニング"         ,FONT1
+
+^B06,^F01,100,200, 140, 70,"展示会モード"             ,FONT1
+^B07,^F01,270,200, 140, 70,"通信チェック"             ,FONT1
+^B08,^F01,440,200, 140, 70,"Axis Operation"           ,FONT1
+^B09,^F01,610,200, 140, 70,"画像調整"                 ,FONT1
+^B10,^F01,780,200, 140, 70,"特殊データの復元"         ,FONT1
+
+^B11,^F01,100,290, 140, 70,"工場管理"                 ,FONT1
+^B12,^F01,270,290, 140, 70,"パスワード\nサーバー設定" ,FONT1
+^B13,^F01,440,290, 140, 70,"軸パラメータ設定"         ,FONT1
+^B14,^F01,610,290, 140, 70,"バージョン情報"           ,FONT1
+^B15,^F01,780,290, 140, 70,"θ軸動作チェック"         ,FONT1
+
+^B17,^F01,100,380, 140, 70,"セットアップ評価"         ,FONT1
+^B18,^F01,270,380, 140, 70,"バックアップ"             ,FONT1
+^B19,^F01,440,380, 140, 70,"自動画像保存"             ,FONT1
+^B20,^F01,610,380, 140, 70,"装置ログ管理"             ,FONT1
+^B21,^F01,780,380, 140, 70,"Tools"                    ,FONT1
+
+! _SPINNER_TRQ_CHK >>>
+^B22,^F01,100,470, 140, 70,"スピンナトルク"           ,FONT1
+! _SPINNER_TRQ_CHK <<<
+          
+@FIELD
+^L00,    ,  5,  0,1260,  40,"Diag Main    ",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+?if %%0 WifiSSIDExists R
+^L01,^F01,100, 60, 980,  30,"WiFi connection settings exists"                 ,FONT4,0,"RGB",5,"RGB",0,255,255,255,255,0,0
+?elseif SCMP $PASS_AUTOCONNECT YES
+^L01,^F01,100, 60, 980,  30,"Password server auto connect function is enabled",FONT4,0,"RGB",5,"RGB",0,255,255,255,255,0,0
+?endif
+
+
+^B01,^F01,100,110, 140, 70,"NonStop\nFullauto"  ,FONT1	! Nonstop Full Auto
+^B02,^F01,270,110, 140, 70,"Valve Check"        ,FONT1	! 水抜き
+^B03,^F01,440,110, 140, 70,"Calibration\nSetup" ,FONT1	! 位置合わせsetup
+^B04,^F01,610,110, 140, 70,""                   ,FONT1	!
+^B05,^F01,780,110, 140, 70,"Axis Running"       ,FONT1	! 可動部ランニング
+
+^B06,^F01,100,200, 140, 70,"Exhibition Mode"    ,FONT1	! 展示会モード
+^B07,^F01,270,200, 140, 70,"Comm. Check"        ,FONT1	! 通信チェック
+^B08,^F01,440,200, 140, 70,"Axis Operation"     ,FONT1	! Axis Operation
+^B09,^F01,610,200, 140, 70,"Screen\nMaintenance",FONT1	! 画像調整
+^B10,^F01,780,200, 140, 70,"SP Data\nRecovery"  ,FONT1	! 特殊データの復元
+
+^B11,^F01,100,290, 140, 70,"Factory\nManagement",FONT1	! 工場管理
+^B12,^F01,270,290, 140, 70,"Password\nserver"   ,FONT1	! パスワード\nサーバー設定
+^B13,^F01,440,290, 140, 70,"Axis Parameter"     ,FONT1	! 軸パラメータ設定
+^B14,^F01,610,290, 140, 70,"Version Info"       ,FONT1	! バージョン情報
+^B15,^F01,780,290, 140, 70,"Theta Check"        ,FONT1	! θ軸動作チェック
+
+^B17,^F01,100,380, 140, 70,"SETUP Check"        ,FONT1	! セットアップ評価
+^B18,^F01,270,380, 140, 70,"Backup"             ,FONT1	! バックアップ
+^B19,^F01,440,380, 140, 70,"Auto Image Save"    ,FONT1	! 自動画像保存
+^B20,^F01,610,380, 140, 70,"Machine Log"        ,FONT1	! 装置ログ管理
+^B21,^F01,780,380, 140, 70,"Tools"              ,FONT1	! Tools
+
+! _SPINNER_TRQ_CHK >>>
+^B22,^F01,100,470, 140, 70,"SPINNER Torque"     ,FONT1	! スピンナトルク
+! _SPINNER_TRQ_CHK <<<
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!^B12,^F02,872,100,134, 70,"Stop",FONT7
+!^B13,^F02,872,180,134, 70,""    ,FONT7
+!^B14,^F02,872,260,134, 70,""    ,FONT7
+!Enter
+!^B15,^F02,872,340,134, 70,""    ,FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"" ,FONT7,1216
+
+
+@FKEY
+
+^B01,NSET FULL_MUGEN 1,NSET COMMENT 84,%%0 LogW "DEBUG Set_endless_mode(fullauto)"
+^B02,EXEC "DateSet.EXE",MENU J_MIZU.SDF
+^B03,MENU J_CALIB.SDF
+^B04,
+^B05,%%0 Initial,MENU J_AXRN.SDF
+^B06,%%0 OP_Check OP_EXHIBITION_MODE, MENU J_EXHIBITION.SDF
+^B07,%%0 RunCmd "AxisParamJig MC_NAME_GET",%%0 RunCmd "AECHKSH BINFO",%%0 RunCmd "RTEXCHKSH BINFO",MENU AECHECK.SDF
+^B08,SSET MAKERPRE_SDF $PRESENT_SDF ,MENU AXISADJ.SDF
+^B09,MENU J_IPU.SDF
+^B10,DLLRTN RecDprDataDll ChkCond,MENU J_RECDAT.SDF
+! _HEIGHT_ORDER_MAINT >>>>>
+!^B11,%%0 ComClr,MENU J_DGS.SDF
+^B11,%%0 ComClr,%%0 WMAuto "SYOKI ZW CLR_ZW" && MENU J_DGS.SDF
+! _HEIGHT_ORDER_MAINT <<<<<
+^B12,MENU J_PASS.SDF
+^B13,NSET COMMENT 158,NSET JDAT_VMH 0,NSET JDEF_VMH 1,%%0 RunCmd "AxisParamJig MC_NAME_GET",%%0 AxisParamWR "READ $J_AXIS_ALL",%%0 AxisDrvInfoSet "$J_AXIS_ALL",%%1 DmWrite "$ENV_DATA AXIS_PARA DAT $ENV_DDF AXIS_PARA DDF",%%0 AxisDefParaRead "1 $ENV_CST $MC_NAME DAT $J_AXIS_ALL",%%2 RunBat $ENV_DDF AXPR_UTY.BAT "TAIHI $ENV_DATA",%%0 ComClr,MENU J_AXISPARAM.SDF || NSET COMMENT 1662
+! _HEIGHT_ORDER >>>>>
+!^B14,%%0 RunCmd "VERINF DeEtAeSuFp", MENU VERINF.SDF
+^B14,%%0 RunCmd "VERINF DeEtAeSuFpRt", MENU VERINF.SDF
+! _HEIGHT_ORDER <<<<<
+^B15,MENU J_THETA.SDF
+^B17,%%0 RunCmd "VERINF DeEtAeSuFp", MENU SETCHECK.SDF
+^B18,DLLRTN RecDprDataDll Backup
+^B19,MENU KerfImgSave.SDF
+^B20,MENU LOG_TOOLS.SDF
+^B21,MENU TOOLS.SDF
+! _SPINNER_TRQ_CHK >>>
+^B22, MENU TorqueMesS.SDF
+! _SPINNER_TRQ_CHK <<<
+
+^*54,MENU MAKER2.SDF
+^B16, =^*54
+
+@END

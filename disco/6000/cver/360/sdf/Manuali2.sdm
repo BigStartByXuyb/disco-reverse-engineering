@@ -1,0 +1,79 @@
+! Created with toSDsfm(ver.1.00)
+! _ALI_CSP 追加
+@INIT
+SCRNTYPE=MENUKEY
+!
+!ボタンのみ記述する事
+!
+!	＜制限＞
+!	ボタン  ：１０
+!	フレーム：１
+!
+@FIELD
+^L1,,   5,  1, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L2,,   5,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L3,,1105,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L4,,1265,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L5,,   5,170, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+
+!Auto Align,F1
+^B01,^F01,  58,  15, 134,  70,"",FONT7,20080,1001
+!F2
+^B02,^F01, 228,  15, 134,  70,"",FONT7,
+!F3
+^B03,^F01, 398,  15, 134,  70,"",FONT7,
+!Narrow Hair,F4
+^B04,^F01, 568,  15, 134,  70,"",FONT7,20670,1004
+!Align Theta,F5
+^B05,^F01, 738,  15, 134,  70,"",FONT7,20060,1005
+!SP1
+^B101,^F1, 908,  15, 134,  70,"",FONT7
+!F6
+^B06,^F01,  58,  90, 134,  70,"",FONT7,
+!Light,F7
+^B07,^F01, 228,  90, 134,  70,"",FONT7,20560,1007
+!Focus,F8
+^B08,^F01, 398,  90, 134,  70,"",FONT7,20460,1008
+!Widen Hair,F9
+^B09,^F01, 568,  90, 134,  70,"",FONT7,21070,1009
+!Change Magnif,F10
+^B10,^F01, 738,  90, 134,  70,"",FONT7,20190,1010
+!SP2
+^B102,^F1, 908,  90, 134,  70,"",FONT7
+
+! ここに追加ボタン
+
+!
+!  該当ボタンの処理を記述
+!
+@FKEY
+! ＾B101,^B102ボタンは　^B101,=^*0A,^B102,=^*0B で定義
+
+! MENU23.SDMからここだけ変更
+!^*01,NCMP #CSP_MANU 1 && NSET CSP_MANU -1, MENU MENU231.SDF || %%0 CAuto "AUTO1 ALI",MENU MENU231.SDF
+^*01,%%0 Initial,%%0 ManuFlag,NCMP #CT_PAUSE 1,NSET CSP_MANU -1
+!^*02,
+!^*03,
+^*04,%%5 Hair_Line_Key "-"
+^*05,%%0 KeepDown "TEACH AUTO_THETA" "THETA THETA" "M=556 W=2"
+!^*06,
+!普通に押すとLIGHT.SDFへ 長押しで自動光量 自動光量中に押すと自動光量モード切替
+^*07,NCMP #AUTO_L_FLAG 0 && %%0 KeepDown "" "LIGHT AUTO" "W=2", MENU LIGHT.SDF || NSET AUTO_L_FLAG 2
+^*08,%%0 KeepDown "" "FOCUS SUPER 50000 #FOCUS_LONG" "W=0", MENU FOCUS.SDF
+^*09,%%5 Hair_Line_Key "+"
+^*10,%%0 WMAuto "DISP MAG TGL"
+
+^B01,=^*01
+!^B02,=^*02
+!^B03,=^*03
+^B04D,=^*04
+^B05D,=^*05
+!^B06,=^*06
+^B07D,=^*07
+^B08D,=^*08
+^B09D,=^*09
+^B10,=^*10
+
+
+@END
+

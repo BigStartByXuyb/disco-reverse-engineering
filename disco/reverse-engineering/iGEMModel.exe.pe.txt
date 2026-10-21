@@ -1,0 +1,457 @@
+
+Dump of file 6000\cver\360\bin\iGEMModel.exe
+
+PE signature found
+
+File Type: EXECUTABLE IMAGE
+
+FILE HEADER VALUES
+             14C machine (x86)
+               6 number of sections
+        60D18A37 time date stamp Tue Jun 22 14:59:03 2021
+               0 file pointer to symbol table
+               0 number of symbols
+              E0 size of optional header
+             102 characteristics
+                   Executable
+                   32 bit word machine
+
+OPTIONAL HEADER VALUES
+             10B magic # (PE32)
+           14.00 linker version
+          110A00 size of code
+           49000 size of initialized data
+               0 size of uninitialized data
+           C7E01 entry point (004C7E01)
+            1000 base of code
+          112000 base of data
+          400000 image base (00400000 to 0055DFFF)
+            1000 section alignment
+             200 file alignment
+            6.00 operating system version
+            0.00 image version
+            6.00 subsystem version
+               0 Win32 version
+          15E000 size of image
+             400 size of headers
+               0 checksum
+               2 subsystem (Windows GUI)
+            8140 DLL characteristics
+                   Dynamic base
+                   NX compatible
+                   Terminal Server Aware
+          100000 size of stack reserve
+            1000 size of stack commit
+          100000 size of heap reserve
+            1000 size of heap commit
+               0 loader flags
+              10 number of directories
+               0 [       0] RVA [size] of Export Directory
+          146018 [     154] RVA [size] of Import Directory
+          14E000 [     548] RVA [size] of Resource Directory
+               0 [       0] RVA [size] of Exception Directory
+               0 [       0] RVA [size] of Certificates Directory
+          14F000 [    EFFC] RVA [size] of Base Relocation Directory
+          11AF10 [      54] RVA [size] of Debug Directory
+               0 [       0] RVA [size] of Architecture Directory
+               0 [       0] RVA [size] of Global Pointer Directory
+               0 [       0] RVA [size] of Thread Storage Directory
+          11AF68 [      40] RVA [size] of Load Configuration Directory
+               0 [       0] RVA [size] of Bound Import Directory
+          112000 [     300] RVA [size] of Import Address Table Directory
+               0 [       0] RVA [size] of Delay Import Directory
+               0 [       0] RVA [size] of COM Descriptor Directory
+               0 [       0] RVA [size] of Reserved Directory
+
+
+SECTION HEADER #1
+   .text name
+  11086A virtual size
+    1000 virtual address (00401000 to 00511869)
+  110A00 size of raw data
+     400 file pointer to raw data (00000400 to 00110DFF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+60000020 flags
+         Code
+         Execute Read
+
+SECTION HEADER #2
+  .rdata name
+   35040 virtual size
+  112000 virtual address (00512000 to 0054703F)
+   35200 size of raw data
+  110E00 file pointer to raw data (00110E00 to 00145FFF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+40000040 flags
+         Initialized Data
+         Read Only
+
+  Debug Directories
+
+        Time Type        Size      RVA  Pointer
+    -------- ------- -------- -------- --------
+    60D18A37 cv            59 00123C08   122A08    Format: RSDS, {8354A9CF-B69A-4490-8A75-5AFE99F07524}, 3, C:\DISCO\iGEMModule\iGEMModel\vc1x_x86\Release_dll\iGEMModel.pdb
+    60D18A37 feat          14 00123C64   122A64    Counts: Pre-VC++ 11.00=0, C/C++=228, /GS=228, /sdl=0, guardN=44
+    60D18A37 coffgrp      2D8 00123C78   122A78
+
+  Section contains the following imports:
+
+    KERNEL32.dll
+                512018 Import Address Table
+                546184 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                  48C ReleaseMutex
+                   CE CreateMutexA
+                  552 Sleep
+                  209 GetCurrentProcess
+                  20E GetCurrentThreadId
+                  2D4 GetSystemTime
+                  251 GetLocalTime
+                  50E SetLocalTime
+                  526 SetSystemTime
+                  15D FileTimeToSystemTime
+                  55D SystemTimeToFileTime
+                  490 ReleaseSemaphore
+                   DE CreateSemaphoreA
+                   A0 CopyFileA
+                  450 ReadFile
+                  5E1 WriteFile
+                  287 GetOverlappedResult
+                   6A CancelIo
+                  4A2 ResetEvent
+                  250 GetLastError
+                   B3 CreateEventA
+                  19E FreeLibrary
+                  29D GetProcAddress
+                  3A5 LoadLibraryA
+                   94 ConnectNamedPipe
+                  5A9 WaitForMultipleObjects
+                   D2 CreateNamedPipeA
+                  543 SetUnhandledExceptionFilter
+                  561 TerminateProcess
+                  36D IsProcessorFeaturePresent
+                  367 IsDebuggerPresent
+                  2BE GetStartupInfoW
+                  267 GetModuleHandleW
+                  42D QueryPerformanceCounter
+                  20A GetCurrentProcessId
+                  2D6 GetSystemTimeAsFileTime
+                  34B InitializeSListHead
+                  562 TerminateThread
+                  3C0 MapViewOfFile
+                  219 GetDiskFreeSpaceExA
+                   7F CloseHandle
+                  17D FindNextFileA
+                  16C FindFirstFileA
+                  5AB WaitForSingleObject
+                  168 FindClose
+                  585 UnmapViewOfFile
+                   BB CreateFileMappingA
+                  582 UnhandledExceptionFilter
+                  3E5 OpenFileMappingA
+
+    USER32.dll
+                5120F0 Import Address Table
+                54625C Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                  26F PostMessageA
+                   FF EnumWindows
+                  1CF GetWindowTextA
+                  246 MessageBoxA
+                   AD DestroyWindow
+                   70 CreateWindowExA
+                  288 RegisterClassExA
+                  271 PostQuitMessage
+                   A0 DefWindowProcA
+                  16F GetMessageA
+                   B4 DispatchMessageA
+
+    GDI32.dll
+                512010 Import Address Table
+                54617C Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                  239 GetStockObject
+
+    ADVAPI32.dll
+                512000 Import Address Table
+                54616C Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                   1F AdjustTokenPrivileges
+                  212 OpenProcessToken
+                  1AC LookupPrivilegeValueA
+
+    MSVCP140.dll
+                5120E0 Import Address Table
+                54624C Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                  28F ?_Xout_of_range@std@@YAXPBD@Z
+                  28E ?_Xlength_error@std@@YAXPBD@Z
+                  28B ?_Xbad_alloc@std@@YAXXZ
+
+    VCRUNTIME140.dll
+                512120 Import Address Table
+                54628C Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                   10 __CxxFrameHandler3
+                   25 __std_type_info_destroy_list
+                   35 _except_handler4_common
+                   22 __std_exception_destroy
+                   21 __std_exception_copy
+                   24 __std_type_info_compare
+                   4B strrchr
+                   4A strchr
+                   3D _purecall
+                   23 __std_terminate
+                   44 memchr
+                   48 memset
+                    1 _CxxThrowException
+                   47 memmove
+                   46 memcpy
+
+    api-ms-win-crt-runtime-l1-1-0.dll
+                512228 Import Address Table
+                546394 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                   1D _controlfp_s
+                   2D _get_narrow_winmain_command_line
+                   3B _invalid_parameter_noinfo_noreturn
+                   39 _initterm_e
+                   44 _set_app_type
+                   42 _seh_filter_exe
+                   58 exit
+                   22 _endthreadex
+                   23 _errno
+                   6A terminate
+                   3F _register_thread_local_exe_atexit_callback
+                   15 _beginthreadex
+                   16 _c_exit
+                   25 _exit
+                   17 _cexit
+                   1E _crt_at_quick_exit
+                   1F _crt_atexit
+                   24 _execute_onexit_table
+                   3E _register_onexit_function
+                   36 _initialize_onexit_table
+                   35 _initialize_narrow_environment
+                   19 _configure_narrow_argv
+                   41 _seh_filter_dll
+                   38 _initterm
+
+    api-ms-win-crt-string-l1-1-0.dll
+                5122C8 Import Address Table
+                546434 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                   76 iswdigit
+                   9B towupper
+                   9A towlower
+                   68 isdigit
+                   97 tolower
+                   2A _stricmp
+                   65 isalpha
+                   64 isalnum
+                   98 toupper
+
+    api-ms-win-crt-stdio-l1-1-0.dll
+                51228C Import Address Table
+                5463F8 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                   76 ferror
+                   75 feof
+                   83 fread
+                   54 _set_fmode
+                   8A fwrite
+                   87 fseek
+                   88 fsetpos
+                   7D fopen
+                   79 fgetpos
+                   74 fclose
+                    D __stdio_common_vsprintf
+                    1 __p__commode
+                   77 fflush
+                   46 _lseeki64
+
+    api-ms-win-crt-time-l1-1-0.dll
+                5122F0 Import Address Table
+                54645C Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                   1D _gmtime32
+                   27 _mktime32
+                   21 _localtime32
+
+    api-ms-win-crt-convert-l1-1-0.dll
+                5121B4 Import Address Table
+                546320 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                   13 _i64toa
+                   71 wcstombs
+                   64 strtoul
+                   61 strtol
+                   5E strtod
+                   5B mbstowcs
+                   2C _ui64toa
+                   27 _strtoui64
+                   21 _strtoi64
+
+    api-ms-win-crt-locale-l1-1-0.dll
+                512210 Import Address Table
+                54637C Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                   13 setlocale
+                    8 _configthreadlocale
+
+    api-ms-win-crt-filesystem-l1-1-0.dll
+                5121DC Import Address Table
+                546348 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                   3F remove
+                   1E _stat32i64
+                   40 rename
+                    4 _chmod
+                   1A _rmdir
+                   19 _mkdir
+                   23 _unlink
+
+    api-ms-win-crt-heap-l1-1-0.dll
+                5121FC Import Address Table
+                546368 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                    8 _callnewh
+                   19 malloc
+                   18 free
+                   16 _set_new_mode
+
+    api-ms-win-crt-math-l1-1-0.dll
+                51221C Import Address Table
+                546388 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                   2E __setusermatherr
+                   40 _except1
+
+    WS2_32.dll
+                512160 Import Address Table
+                5462CC Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                      Ordinal     4
+                      Ordinal     3
+                      Ordinal     2
+                      Ordinal     1
+                      Ordinal    10
+                      Ordinal     7
+                      Ordinal     9
+                      Ordinal    11
+                      Ordinal    13
+                      Ordinal    18
+                      Ordinal    19
+                      Ordinal    21
+                      Ordinal    22
+                      Ordinal    23
+                      Ordinal    52
+                      Ordinal   115
+                      Ordinal   116
+                      Ordinal   111
+                   3A WSAIoctl
+                      Ordinal    16
+
+SECTION HEADER #3
+   .data name
+    4428 virtual size
+  148000 virtual address (00548000 to 0054C427)
+    4000 size of raw data
+  146000 file pointer to raw data (00146000 to 00149FFF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+C0000040 flags
+         Initialized Data
+         Read Write
+
+SECTION HEADER #4
+  .gfids name
+      54 virtual size
+  14D000 virtual address (0054D000 to 0054D053)
+     200 size of raw data
+  14A000 file pointer to raw data (0014A000 to 0014A1FF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+40000040 flags
+         Initialized Data
+         Read Only
+
+SECTION HEADER #5
+   .rsrc name
+     548 virtual size
+  14E000 virtual address (0054E000 to 0054E547)
+     600 size of raw data
+  14A200 file pointer to raw data (0014A200 to 0014A7FF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+40000040 flags
+         Initialized Data
+         Read Only
+
+SECTION HEADER #6
+  .reloc name
+    EFFC virtual size
+  14F000 virtual address (0054F000 to 0055DFFB)
+    F000 size of raw data
+  14A800 file pointer to raw data (0014A800 to 001597FF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+42000040 flags
+         Initialized Data
+         Discardable
+         Read Only
+
+  Summary
+
+        5000 .data
+        1000 .gfids
+       36000 .rdata
+        F000 .reloc
+        1000 .rsrc
+      111000 .text

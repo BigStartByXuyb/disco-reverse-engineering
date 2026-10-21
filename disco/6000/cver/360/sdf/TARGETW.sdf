@@ -1,0 +1,102 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=TARGETW.SDM
+INCLUDE=$INC_INDEX_JOG_ENA:1
+INCLUDE=$INC_INDEX_THETA_ENA:1
+INCLUDE=$INC_INDEX_CST_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+
+SSET GURI_TAWAKU_SDF $PRESENT_SDF
+NCMP #SET_TARGETW_SDF:1 0 && NSET SET_TARGETW_SDF:1 1 , SSET PREV_TARGETW_SDF:1 $PRIV_SDF
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE	*01,*02,*03,*04,*06,*07,*08,*09,*10
+DISABLE	*05
+ENABLE	*13,*16
+DISABLE	*11,*12,*14,*15,*17,*18,*19,*20
+
+ENABLE	*54,*55
+DISABLE *56
+DISABLE	ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"É^Å[ÉQÉbÉgÅEÉEÉBÉìÉhÉEí≤êÆ",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L02,^F01,660, 60, 135,  20,"å∞î˜ãæî{ó¶",
+^L03,^L02,660,120, 225,  20,"ÉEÉBÉìÉhÉE ÉTÉCÉY",
+^L04,^L03,805,155,  80,  20,"ÉsÉNÉZÉã",
+^L05,^L04,805,190,  80,  20,"ÉsÉNÉZÉã",
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"ƒø±Í ”¥∞µ˜’˚",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L02,^F01,660, 60, 135,  20,"œ‘Œ¢æµ±∂ ˝",
+^L03,^L02,660,120, 225,  20," ”¥∞≥ﬂ¥Á",
+^L04,^L03,805,155,  80,  20,"œÒÀÿ",
+^L05,^L04,805,190,  80,  20,"œÒÀÿ",
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"•ÿº–µ¯µ°Ω’æ„",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L02,^F01,660, 60, 135,  20,"≈„∑L√Ë≠øº∆",
+^L03,^L02,660,120, 225,  20,"µ¯µ°§ÿ§o",
+^L04,^L03,805,155,  80,  20,"π≥Ø¿",
+^L05,^L04,805,190,  80,  20,"π≥Ø¿",
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"≈∏∞Ÿ/¿©µµøÏ ¡∂¿˝",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L02,^F01,660, 60, 135,  20,"«ˆπÃ∞Ê πË¿≤",
+^L03,^L02,660,120, 225,  20,"¿©µµøÏ ªÁ¿Ã¡Ó",
+^L04,^L03,805,155,  80,  20,"«»ºø",
+^L05,^L04,805,190,  80,  20,"«»ºø",
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Target Window Adjustment",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L02,^F01,660, 60, 135,  20,"Magnification",
+^L03,^L02,660,120, 225,  20,"Target window size",
+^L04,^L03,805,155,  80,  20,"pixel",
+^L05,^L04,805,190,  80,  20,"pixel",
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!IPUògè„ï”,ç∂ï”,â∫ï”,âEï”
+^L70,, 91, 50,  562,    9,"",,0,,,"NBK"
+^L71,^L70, 91, 50,   25,  498,"",,0,,,"NBK"
+^L72,^L70, 91,539,  562,    9,"",,0,,,"NBK"
+^L73,^L70,628, 50,   25,  498,"",,0,,,"NBK"
+
+!^B11,^F02,872, 20,134, 70,"Start",
+!^B12,^F02,872,100,134, 70,"Stop",
+!^B13,^F02,872,180,134, 70,"",
+!^B14,^F02,872,260,134, 70,"",
+!Enter
+!^B15,^F02,872,340,134, 70,"",,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",,1216
+
+
+!^L02,^F01,560, 65,120,20 ,"Magnification",
+^T01,^L02,795, 55,  55,  25,ALU_MAG_NOW,S,2,*,2,,,
+
+!^L03,^F01,560,120,200,20 ,"Target window size",
+
+^T02,^L04,740,150,  55,  25,ALU_TW[2],N,4,*,2,,,
+^L06,^T02,685,155, 45,  20,"X  : ",
+
+!^L05,^F01,760,160, 50,20 ,"pixel",
+
+^T03,^L05,740,185,  55,  25,ALU_TW[3],N,4,*,2,,,
+^L07,^T03,685,190,  45,  20,"Y  : ",
+!^L07,^F01,760,200, 50,20 ,"pixel",
+
+!DEBUG
+!^B01,    , 15, 15,512,480,"512Å~480",FONT2,
+
+@FKEY
+^*54,NSET SET_TARGETW_SDF:1 0, MENU $PREV_TARGETW_SDF:1
+!^ENT,
+^B16,=^*54
+!^B15,
+
+@END

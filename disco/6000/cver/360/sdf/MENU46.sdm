@@ -1,0 +1,114 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=MENUKEY
+!
+!ボタンのみ記述する事
+!
+!	＜制限＞
+!	ボタン  ：１０
+!	フレーム：１
+!
+@FIELD
+^L1,,   5,  1, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L2,,   5,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L3,,1105,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L4,,1265,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L5,,   5,170, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+
+!F1
+^B01,^F01,  58,  15, 134,  70,"",FONT7,25126,1001
+?if NCMP #CPU_TYPE 4
+!F2
+^B02,^F01, 228,  15, 134,  70,"",FONT7,32149,1002
+?else
+^B02,^F01, 228,  15, 134,  70,"",FONT7,,
+?endif
+!Counter Clr1,F3
+^B03,^F01, 398,  15, 134,  70,"",FONT7,20230,1003
+!Z1 Pre Cut OFF,F4
+^B04,^F01, 568,  15, 134,  70,"",FONT7,21210,1104
+!F5
+^B05,^F01, 738,  15, 134,  70,"",FONT7,,
+!SP1
+^B101,^F1, 908,  15, 134,  70,"",FONT7,,
+!F6
+^B06,^F01,  58,  90, 134,  70,"",FONT7,,
+!F7
+^B07,^F01, 228,  90, 134,  70,"",FONT7,,
+!Counter Clr2,F8
+^B08,^F01, 398,  90, 134,  70,"",FONT7,20240,1008
+!Z2 Pre Cut OFF,F9
+^B09,^F01, 568,  90, 134,  70,"",FONT7,21240,1109
+!F10
+!_ABC_ >>>>>
+?if SCMP $OP_ABC YES
+?if NCMP #IS_FULLAUTO 1
+^B10,^F01,738, 90,134, 70,"",FONT1,32722,1010
+?else
+^B10,^F01,738, 90,134, 70,"",FONT7,,
+?endif
+?else
+^B10,^F01, 738,  90, 134,  70,"",FONT7,,
+?endif
+!_ABC_ <<<<<
+!SP2
+^B102,^F1, 908,  90, 134,  70,"",FONT7,,
+
+! ここに追加ボタン
+!
+!  該当ボタンの処理を記述
+!
+@FKEY
+! ＾B101,^B102ボタンは　^B101,=^*0A,^B102,=^*0B で定義
+
+^*01,SCMP $UNIT MM && SSET UNIT INCH,READ_VMTEXT || SSET UNIT MM,READ_VMTEXT
+?if NCMP #CPU_TYPE 4
+^*02,SSET SDFBBDLOG $PRESENT_SDF,MENU BLADELOG.SDF
+?else
+^*02,
+?endif
+^*03,%%0 RunProc "COMMON BLDCLR 1"
+
+?if %%0 ChkCndBdCheck "ALL"
+! コンディショニング中は使えません
+^*04,%%0 ComClr,%%0 CheckConditioning "PRECUT" && KEYSIM ^B89
+^B89,SSET PASS_GO $PRESENT_SDF,SSET PASS_GO_NG $PRESENT_SDF,SSET OPE_COMMAND "COMMON PRECUT OFF1",%%0 PassChk CHECK OPE && %%0 RunProc "COMMON PRECUT OFF1" || MENU $PASS_SDF
+?else
+^*04,SSET PASS_GO $PRESENT_SDF,SSET PASS_GO_NG $PRESENT_SDF,SSET OPE_COMMAND "COMMON PRECUT OFF1",%%0 PassChk CHECK OPE && %%0 RunProc "COMMON PRECUT OFF1" || MENU $PASS_SDF
+?endif
+^*05,
+^*06,
+^*07,
+^*08,%%0 RunProc "COMMON BLDCLR 2"
+
+?if %%0 ChkCndBdCheck "ALL"
+! コンディショニング中は使えません
+^*09,%%0 ComClr,%%0 CheckConditioning "PRECUT" && KEYSIM ^B90
+^B90,SSET PASS_GO $PRESENT_SDF,SSET PASS_GO_NG $PRESENT_SDF,SSET OPE_COMMAND "COMMON PRECUT OFF2",%%0 PassChk CHECK OPE && %%0 RunProc "COMMON PRECUT OFF2" || MENU $PASS_SDF
+?else
+^*09,SSET PASS_GO $PRESENT_SDF,SSET PASS_GO_NG $PRESENT_SDF,SSET OPE_COMMAND "COMMON PRECUT OFF2",%%0 PassChk CHECK OPE && %%0 RunProc "COMMON PRECUT OFF2" || MENU $PASS_SDF
+?endif
+! _ABC_ >>>
+?if SCMP $OP_ABC YES
+?if NCMP #IS_FULLAUTO 1
+! _ABC_BLADE_READ_ERROR
+^*10,NCMP #ABC_HAITA 0 && SSET $ABCPRE_SDF $PRESENT_SDF,MENU ABCSTKSP.SDF || NSET COMMENT 3208
+?endif
+?else
+^*10,
+?endif
+! _ABC_ <<<
+
+^B01,=^*01
+^B02,=^*02
+^B03,=^*03
+^B04,=^*04
+^B05,=^*05
+^B06,=^*06
+^B07,=^*07
+^B08,=^*08
+^B09,=^*09
+^B10,=^*10
+
+
+@END

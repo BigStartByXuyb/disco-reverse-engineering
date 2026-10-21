@@ -1,0 +1,14 @@
+[MSGM_NAME]
+APPCRASH
+[SAVE_LIMIT]
+10
+[TARGET_DIR]
+VmBackup
+[TARGET_DIR_LV]
+O_OR_D
+[OUT_DIR]
+VmBackup
+[OUT_DIR_LV]
+O_OR_D
+[LOG_GRP]
+OpeLog,DecoLog,Event

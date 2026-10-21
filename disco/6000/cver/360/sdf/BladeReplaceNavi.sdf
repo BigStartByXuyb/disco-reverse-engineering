@@ -1,0 +1,458 @@
+! Created with toSDsfm(ver.1.00)
+!_BLD_REPLACE_NAVI
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+INCLUDE=$INC_AUX_INIT_ENA:1
+
+%%6 SetMinPanel
+
+NSET LCL_BLDNV_SETUP 0
+! >>やピンク枠はInitBldRlcNvをうまく利用したいけどちょっと難しかったので後々の改善時にやります
+%%0 InitBldRlcNv "MENU"
+SSET BLDNV_SDF $PRESENT_SDF
+
+@MAIN
+ENABLE *16
+DISABLE	*01,*02,*03,*04,*05,*06,*07,*08,*09,*10
+
+ENABLE  *54,*55
+DISABLE *56
+
+@FIELD.JAPANESE
+!■軸選択によりタイトル表示可変（含初期）
+!軸（未）□ブレード…、かつ中央揃えにしたかたので軸別にパターン分け
+?if SCMP $TMP_CHG_BLADE "Z1"
+^L00,,  5,  0,1260,  40,"Z1 ブレード交換ナビゲーション",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?elseif SCMP $TMP_CHG_BLADE "Z2"
+^L00,,  5,  0,1260,  40,"Z2 ブレード交換ナビゲーション",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?elseif SCMP $TMP_CHG_BLADE "Z1Z2"
+^L00,,  5,  0,1260,  40,"Z1/Z2 ブレード交換ナビゲーション",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?else
+^L00,,  5,  0,1260,  40,"ブレード交換ナビゲーション",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+
+!■軸未選択（初期）時のみの軸選択エリアを真ん中にデカ表示
+?if SCMP $TMP_CHG_BLADE ""
+!③ダークブルーで凸エリア枠作成(1回表示(0)､文字中央(5)､凸枠(4))
+^L11,^F01,270,170, 300, 400,"",FONT0,0,"RGB",5,"RGB",4,0,0,100,110,109,109
+!④ホワイト文字、ダークブルー背景で中古ブレード保存タイトル
+^L12,^F01,295,190, 245 , 40,"【 中古ブレード保存 】",FONT4,0,"NWH",5,"RGB",0,,,,110,109,109
+!⑤ダークグリーンで凸エリア枠作成(1回表示(0)､文字中央(5)､凸枠(4))
+^L13,^F01,640,170, 300, 400,"",FONT0,0,"RGB",5,"RGB",4,0,50,0,110,109,109
+!⑥ホワイト文字、グリーン背景でブレード交換タイトル
+^L14,^F01,675,190, 230 , 40,"【 ブレード交換 】",FONT4,0,"NWH",5,"RGB",0,,,,110,109,109
+?else
+!濃色でエリア枠作成(1回表示(0)､文字中央(5)､凸枠(4))
+^L10,^F01,#DSP_NAV_FRM_X,160,#DSP_NAV_FRM_W,400,"",FONT0,0,,5,"RGB",4,,,,110,109,109
+?endif
+
+!軸別に機能無効表示｡但しキー有効／無効は従来通り。
+!単軸指定時は「Disable」のみ
+?if SCMP $TMP_CHG_BLADE "Z1" {AND} SNCP $DETCT_PASS YES
+^L16,^F01,#KEY_BBD_ADJ_X,450, 160,  40,"機能未選択",,0,"NWH",5,"RGB",,,,,110,109,109
+?elseif SCMP $TMP_CHG_BLADE "Z2" {AND} SNCP $DETCT2_PASS YES
+^L16,^F01,#KEY_BBD_ADJ_X,450, 160,  40,"機能未選択",,0,"NWH",5,"RGB",,,,,110,109,109
+!両軸指定は軸名表示
+?elseif SCMP $TMP_CHG_BLADE "Z1Z2"
+?if SNCP $DETCT_PASS YES  {AND} SNCP $DETCT2_PASS YES
+^L16,^F01,#KEY_BBD_ADJ_X,450,160,40,"Z1Z2機能未選択",,0,"NWH",5,"RGB",,,,,110,109,109
+?elseif SNCP $DETCT_PASS YES
+^L16,^F01,#KEY_BBD_ADJ_X,450,160,40,"Z1機能未選択",,0,"NWH",5,"RGB",,,,,110,109,109
+?elseif SNCP $DETCT2_PASS YES
+^L16,^F01,#KEY_BBD_ADJ_X,450,160,40,"Z2機能未選択",,0,"NWH",5,"RGB",,,,,110,109,109
+?endif
+!初期(NULL)時や不定時は何もしません｡
+?endif
+
+@FIELD.S_CHINESE
+!■軸選択によりタイトル表示可変（含初期）
+!軸（未）□ブレード…、かつ中央揃えにしたかたので軸別にパターン分け
+?if SCMP $TMP_CHG_BLADE "Z1"
+^L00,,  5,  0,1260,  40,"Z1 Blade Replacement Navigation",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?elseif SCMP $TMP_CHG_BLADE "Z2"
+^L00,,  5,  0,1260,  40,"Z2 Blade Replacement Navigation",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?elseif SCMP $TMP_CHG_BLADE "Z1Z2"
+^L00,,  5,  0,1260,  40,"Z1/Z2 Blade Replacement Navigation",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?else
+^L00,,  5,  0,1260,  40,"Blade Replacement Navigation",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+
+!■軸未選択（初期）時のみの軸選択エリアを真ん中にデカ表示
+?if SCMP $TMP_CHG_BLADE ""
+^L11,^F01,270,170, 300, 400,"",FONT0,0,"RGB",5,"RGB",4,0,0,100,110,109,109
+^L12,^F01,295,190, 245 , 40,"｡ｾ Save Used Blade ｡ｿ",FONT4,0,"NWH",5,"RGB",0,,,,110,109,109
+^L13,^F01,640,170, 300, 400,"",FONT0,0,"RGB",5,"RGB",4,0,50,0,110,109,109
+^L14,^F01,675,190, 230 , 40,"｡ｾ Replace Blade ｡ｿ",FONT4,0,"NWH",5,"RGB",0,,,,110,109,109
+?else
+^L10,^F01,#DSP_NAV_FRM_X,160,#DSP_NAV_FRM_W,400,"",FONT0,0,,5,"RGB",4,,,,110,109,109
+?endif
+
+!軸別に機能無効表示｡但しキー有効／無効は従来通り。
+!単軸指定時は「Disable」のみ
+?if SCMP $TMP_CHG_BLADE "Z1" {AND} SNCP $DETCT_PASS YES
+^L16,^F01,#KEY_BBD_ADJ_X,450, 160,  40,"FUNC PASS",,0,"NWH",5,"RGB",,,,,110,109,109
+?elseif SCMP $TMP_CHG_BLADE "Z2" {AND} SNCP $DETCT2_PASS YES
+^L16,^F01,#KEY_BBD_ADJ_X,450, 160,  40,"FUNC PASS",,0,"NWH",5,"RGB",,,,,110,109,109
+!両軸指定は軸名表示
+?elseif SCMP $TMP_CHG_BLADE "Z1Z2"
+?if SNCP $DETCT_PASS YES  {AND} SNCP $DETCT2_PASS YES
+^L16,^F01,#KEY_BBD_ADJ_X,450, 160,  40,"Z1Z2 FUNC PASS",,0,"NWH",5,"RGB",,,,,110,109,109
+?elseif SNCP $DETCT_PASS YES
+^L16,^F01,#KEY_BBD_ADJ_X,450, 160,  40,"Z1 FUNC PASS",,0,"NWH",5,"RGB",,,,,110,109,109
+?elseif SNCP $DETCT2_PASS YES
+^L16,^F01,#KEY_BBD_ADJ_X,450, 160,  40,"Z2 FUNC PASS",,0,"NWH",5,"RGB",,,,,110,109,109
+?endif
+!初期(NULL)時や不定時は何もしません｡
+?endif
+
+
+@FIELD.T_CHINESE
+!■軸選択によりタイトル表示可変（含初期）
+!軸（未）□ブレード…、かつ中央揃えにしたかたので軸別にパターン分け
+?if SCMP $TMP_CHG_BLADE "Z1"
+^L00,,  5,  0,1260,  40,"Z1 Blade Replacement Navigation",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?elseif SCMP $TMP_CHG_BLADE "Z2"
+^L00,,  5,  0,1260,  40,"Z2 Blade Replacement Navigation",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?elseif SCMP $TMP_CHG_BLADE "Z1Z2"
+^L00,,  5,  0,1260,  40,"Z1/Z2 Blade Replacement Navigation",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?else
+^L00,,  5,  0,1260,  40,"Blade Replacement Navigation",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+
+!■軸未選択（初期）時のみの軸選択エリアを真ん中にデカ表示
+?if SCMP $TMP_CHG_BLADE ""
+^L11,^F01,270,170, 300, 400,"",FONT0,0,"RGB",5,"RGB",4,0,0,100,110,109,109
+^L12,^F01,295,190, 245 , 40,"｡i Save Used Blade ｡j",FONT4,0,"NWH",5,"RGB",0,,,,110,109,109
+^L13,^F01,640,170, 300, 400,"",FONT0,0,"RGB",5,"RGB",4,0,50,0,110,109,109
+^L14,^F01,675,190, 230 , 40,"｡i Replace Blade ｡j",FONT4,0,"NWH",5,"RGB",0,,,,110,109,109
+?else
+^L10,^F01,#DSP_NAV_FRM_X,160,#DSP_NAV_FRM_W,400,"",FONT0,0,,5,"RGB",4,,,,110,109,109
+?endif
+
+!軸別に機能無効表示｡但しキー有効／無効は従来通り。
+!単軸指定時は「Disable」のみ
+?if SCMP $TMP_CHG_BLADE "Z1" {AND} SNCP $DETCT_PASS YES
+^L16,^F01,#KEY_BBD_ADJ_X,450, 160,  40,"FUNC PASS",,0,"NWH",5,"RGB",,,,,110,109,109
+?elseif SCMP $TMP_CHG_BLADE "Z2" {AND} SNCP $DETCT2_PASS YES
+^L16,^F01,#KEY_BBD_ADJ_X,450, 160,  40,"FUNC PASS",,0,"NWH",5,"RGB",,,,,110,109,109
+!両軸指定は軸名表示
+?elseif SCMP $TMP_CHG_BLADE "Z1Z2"
+?if SNCP $DETCT_PASS YES  {AND} SNCP $DETCT2_PASS YES
+^L16,^F01,#KEY_BBD_ADJ_X,450, 160,  40,"Z1Z2 FUNC PASS",,0,"NWH",5,"RGB",,,,,110,109,109
+?elseif SNCP $DETCT_PASS YES
+^L16,^F01,#KEY_BBD_ADJ_X,450, 160,  40,"Z1 FUNC PASS",,0,"NWH",5,"RGB",,,,,110,109,109
+?elseif SNCP $DETCT2_PASS YES
+^L16,^F01,#KEY_BBD_ADJ_X,450, 160,  40,"Z2 FUNC PASS",,0,"NWH",5,"RGB",,,,,110,109,109
+?endif
+!初期(NULL)時や不定時は何もしません｡
+?endif
+
+
+@FIELD.KOREAN
+!■軸選択によりタイトル表示可変（含初期）
+!軸（未）□ブレード…、かつ中央揃えにしたかたので軸別にパターン分け
+?if SCMP $TMP_CHG_BLADE "Z1"
+^L00,,  5,  0,1260,  40,"Z1 Blade Replacement Navigation",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?elseif SCMP $TMP_CHG_BLADE "Z2"
+^L00,,  5,  0,1260,  40,"Z2 Blade Replacement Navigation",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?elseif SCMP $TMP_CHG_BLADE "Z1Z2"
+^L00,,  5,  0,1260,  40,"Z1/Z2 Blade Replacement Navigation",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?else
+^L00,,  5,  0,1260,  40,"Blade Replacement Navigation",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+
+!■軸未選択（初期）時のみの軸選択エリアを真ん中にデカ表示
+?if SCMP $TMP_CHG_BLADE ""
+^L11,^F01,270,170, 300, 400,"",FONT0,0,"RGB",5,"RGB",4,0,0,100,110,109,109
+^L12,^F01,295,190, 245 , 40,"｡ｼ Save Used Blade ｡ｽ",FONT4,0,"NWH",5,"RGB",0,,,,110,109,109
+^L13,^F01,640,170, 300, 400,"",FONT0,0,"RGB",5,"RGB",4,0,50,0,110,109,109
+^L14,^F01,675,190, 230 , 40,"｡ｼ Replace Blade ｡ｽ",FONT4,0,"NWH",5,"RGB",0,,,,110,109,109
+?else
+^L10,^F01,#DSP_NAV_FRM_X,160,#DSP_NAV_FRM_W,400,"",FONT0,0,,5,"RGB",4,,,,110,109,109
+?endif
+
+!軸別に機能無効表示｡但しキー有効／無効は従来通り。
+!単軸指定時は「Disable」のみ
+?if SCMP $TMP_CHG_BLADE "Z1" {AND} SNCP $DETCT_PASS YES
+^L16,^F01,#KEY_BBD_ADJ_X,450, 160,  40,"FUNC PASS",,0,"NWH",5,"RGB",,,,,110,109,109
+?elseif SCMP $TMP_CHG_BLADE "Z2" {AND} SNCP $DETCT2_PASS YES
+^L16,^F01,#KEY_BBD_ADJ_X,450, 160,  40,"FUNC PASS",,0,"NWH",5,"RGB",,,,,110,109,109
+!両軸指定は軸名表示
+?elseif SCMP $TMP_CHG_BLADE "Z1Z2"
+?if SNCP $DETCT_PASS YES  {AND} SNCP $DETCT2_PASS YES
+^L16,^F01,#KEY_BBD_ADJ_X,450, 160,  40,"Z1Z2 FUNC PASS",,0,"NWH",5,"RGB",,,,,110,109,109
+?elseif SNCP $DETCT_PASS YES
+^L16,^F01,#KEY_BBD_ADJ_X,450, 160,  40,"Z1 FUNC PASS",,0,"NWH",5,"RGB",,,,,110,109,109
+?elseif SNCP $DETCT2_PASS YES
+^L16,^F01,#KEY_BBD_ADJ_X,450, 160,  40,"Z2 FUNC PASS",,0,"NWH",5,"RGB",,,,,110,109,109
+?endif
+!初期(NULL)時や不定時は何もしません｡
+?endif
+
+@FIELD
+!■軸選択によりタイトル表示可変（含初期）
+!軸（未）□ブレード…、かつ中央揃えにしたかたので軸別にパターン分け
+?if SCMP $TMP_CHG_BLADE "Z1"
+^L00,,  5,  0,1260,  40,"Z1 Blade Replacement Navigation",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?elseif SCMP $TMP_CHG_BLADE "Z2"
+^L00,,  5,  0,1260,  40,"Z2 Blade Replacement Navigation",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?elseif SCMP $TMP_CHG_BLADE "Z1Z2"
+^L00,,  5,  0,1260,  40,"Z1/Z2 Blade Replacement Navigation",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?else
+^L00,,  5,  0,1260,  40,"Blade Replacement Navigation",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+
+!■軸未選択（初期）時のみの軸選択エリアを真ん中にデカ表示
+?if SCMP $TMP_CHG_BLADE ""
+^L11,^F01,270,170, 300, 400,"",FONT0,0,"RGB",5,"RGB",4,0,0,100,110,109,109
+^L12,^F01,295,190, 245 , 40,"【 Save Used Blade 】",FONT4,0,"NWH",5,"RGB",0,,,,110,109,109
+^L13,^F01,640,170, 300, 400,"",FONT0,0,"RGB",5,"RGB",4,0,50,0,110,109,109
+^L14,^F01,675,190, 230 , 40,"【 Replace Blade 】",FONT4,0,"NWH",5,"RGB",0,,,,110,109,109
+?else
+^L10,^F01,#DSP_NAV_FRM_X,160,#DSP_NAV_FRM_W,400,"",FONT0,0,,5,"RGB",4,,,,110,109,109
+?endif
+
+!軸別に機能無効表示｡但しキー有効／無効は従来通り。
+!単軸指定時は「Disable」のみ
+?if SCMP $TMP_CHG_BLADE "Z1" {AND} SNCP $DETCT_PASS YES
+^L16,^F01,#KEY_BBD_ADJ_X,450, 160,  40,"FUNC PASS",,0,"NWH",5,"RGB",,,,,110,109,109
+?elseif SCMP $TMP_CHG_BLADE "Z2" {AND} SNCP $DETCT2_PASS YES
+^L16,^F01,#KEY_BBD_ADJ_X,450, 160,  40,"FUNC PASS",,0,"NWH",5,"RGB",,,,,110,109,109
+!両軸指定は軸名表示
+?elseif SCMP $TMP_CHG_BLADE "Z1Z2"
+?if SNCP $DETCT_PASS YES  {AND} SNCP $DETCT2_PASS YES
+^L16,^F01,#KEY_BBD_ADJ_X,450, 160,  40,"Z1Z2 FUNC PASS",,0,"NWH",5,"RGB",,,,,110,109,109
+?elseif SNCP $DETCT_PASS YES
+^L16,^F01,#KEY_BBD_ADJ_X,450, 160,  40,"Z1 FUNC PASS",,0,"NWH",5,"RGB",,,,,110,109,109
+?elseif SNCP $DETCT2_PASS YES
+^L16,^F01,#KEY_BBD_ADJ_X,450, 160,  40,"Z2 FUNC PASS",,0,"NWH",5,"RGB",,,,,110,109,109
+?endif
+!初期(NULL)時や不定時は何もしません｡
+?endif
+
+
+@FIELD.COMMON
+^L01,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+!■軸未選択（初期）時のみの軸選択ボタン表示：各言語共通
+?if SCMP $TMP_CHG_BLADE ""
+!中古ブレード保存：選択軸
+?if NCMP #BLD_RPLC_NV_DUAL 1
+^B21,^F01,340,250, 160,  60,"Z1",FONT7,,
+^B22,^F01,340,350, 160,  60,"Z2",FONT7,,
+^B23,^F01,340,450, 160,  60,"Z1/Z2",FONT7,,
+?else
+!ボタンサイズを少し縦長
+^B21,^F01,340,250, 160, 100,"Z1",FONT7,,
+^B22,^F01,340,400, 160, 100,"Z2",FONT7,,
+?endif
+
+!ブレード交換：選択軸
+?if NCMP #BLD_RPLC_NV_DUAL 1
+^B24,^F01,710,250, 160,  60,"Z1",FONT7,,
+^B25,^F01,710,350, 160,  60,"Z2",FONT7,,
+^B26,^F01,710,450, 160,  60,"Z1/Z2",FONT7,,
+?else
+!ボタンサイズを少し縦長
+^B24,^F01,710,250, 160, 100,"Z1",FONT7,,
+^B25,^F01,710,400, 160, 100,"Z2",FONT7,,
+?endif
+!■軸選択後の４個ボタンを一列表示:ビットマップのあるボタン
+?else
+!(1)中古ブレードデータ保存
+!中古ブレードデータ保存からモードのみの対応
+?if NCMP #FROM_USED_BLADE 1
+!ブレード交換実施済ならNoOperate
+?if NCMP #LCL_BLD_RPLC 1
+^L04,^F01,#DSP_USED_BLD_X,340,  60,  25,">>",FONT0,0,"NBK",5,"RGB",,183,135,139,110,109,109
+?else
+!中古ブレードデータ保存済ならOK表示でキーは無効
+?if NCMP #LCL_UBLD_SAVE 1
+!中古ブレードデータ未実施ならピンク囲い
+^L04,^F01,#DSP_USED_BLD_X,340,  60,  25,">>",FONT0,0,"NBK",5,"RGB",,183,135,139,110,109,109
+?else
+^L04,^F01,#DSP_USED_BLD_X,340,  60,  25,">>",FONT0,0,"RGB",5,"RGB",,183,135,139,110,109,109
+^L15,^F01,#PNK_USED_BLD_X,270, 180, 180,"",,0,,1,"RGB",0,0,0,0,183,135,139
+?endif
+?endif
+?if SCMP $OP_ABC "YES" {AND} SCMP $ABC_PASS "YES"
+!%%0 CutAftSetUpChkAxis
+!セットアップを表示する
+!セットアップは完了済みとして表示する(どこかでKEY_USED_BLD_D_Eと、保存済みのステータスに変える必要がありそう)
+^B07,^F01,#KEY_USED_BLD_X,280, 160, 160,"",,#KEY_CN_SETUP_KIND,#KEY_CN_SETUP_OK_NO,,#KEY_CN_SETUP_D_E
+?else
+^B07,^F01,#KEY_USED_BLD_X,280, 160, 160,"",,32234,#KEY_USED_BLD_OK_NO,,#KEY_USED_BLD_D_E
+?endif
+?endif
+
+!(2)ブレード交換
+?if NCMP #LCL_BLD_RPLC 1
+^L05,^F01,#DSP_BLD_RPLC_X,340,  60,  25,">>",FONT0,0,"NBK",5,"RGB",,183,135,139,110,109,109
+?else
+!中古ブレードからモード
+?if NCMP #FROM_USED_BLADE 1
+!中古ブレードデータ保存済ならピンク囲い
+?if NCMP #LCL_UBLD_SAVE 1
+^L05,^F01,#DSP_BLD_RPLC_X,340,  60,  25,">>",FONT0,0,"RGB",5,"RGB",,183,135,139,110,109,109
+^L07,^F01,#PNK_BLD_RPLC_X,270, 180, 180,"",,0,,1,"RGB",0,0,0,0,183,135,139
+?else
+^L05,^F01,#DSP_BLD_RPLC_X,340,  60,  25,">>",FONT0,0,"NBK",5,"RGB",,183,135,139,110,109,109
+?endif
+!ブレード交換からモード
+?else
+!ブレード交換未実施ならピンク囲い
+^L05,^F01,#DSP_BLD_RPLC_X,340,  60,  25,">>",FONT0,0,"RGB",5,"RGB",,183,135,139,110,109,109
+^L07,^F01,#PNK_BLD_RPLC_X,270, 180, 180,"",,0,,1,"RGB",0,0,0,0,183,135,139
+?endif
+?endif
+^B08,^F01,#KEY_BLD_RPLC_X,280, 160, 160,"",,31270,#KEY_BLD_RPLC_OK_NO,,#KEY_BLD_RPLC_D_E
+
+!(3)ＢＢＤ破損器調整
+!*ﾌﾞﾚｰﾄﾞ交換済⇒OK or ﾋﾟﾝｸ囲い
+?if NCMP #LCL_BLD_RPLC 1
+?if NCMP #LCL_BBD_ADJ 1
+^L06,^F01,#DSP_BBD_ADJ_X,340,  60,  25,">>",FONT0,0,"NBK",5,"RGB",,183,135,139,110,109,109
+?else
+!BBD調整未実施ならピンク囲い
+^L06,^F01,#DSP_BBD_ADJ_X,340,  60,  25,">>",FONT0,0,"RGB",5,"RGB",,183,135,139,110,109,109
+^L08,^F01,#PNK_BBD_ADJ_X,270, 180, 180,"",,0,,1,"RGB",0,0,0,0,183,135,139
+?endif
+?else
+^L06,^F01,#DSP_BBD_ADJ_X,340,  60,  25,">>",FONT0,0,"RGB",5,"RGB",,183,135,139,110,109,109
+?endif
+!いつでも押せるようにしたのでキー有効／無効は無し。
+!但し、ﾌﾞﾚｰﾄﾞ交換したらBBD破損器調整ボタンへ通常ボタン表示で誘導。
+^B09,^F01,#KEY_BBD_ADJ_X,280, 160, 160,"",,30080,#KEY_BBD_ADJ_OK_NO
+
+!(4)ブレードセットアップ
+!*BBD調整実施済
+?if NCMP #LCL_BBD_ADJ 1
+!選択軸別にブレードセットアップ実施済判断
+?if %%0 ChkFinBldRplcSetup
+!			?if NCMP #FIN_RPLC_SETUP 1
+?else
+!*ﾌﾞﾚｰﾄﾞ交換済ならピンク囲い
+?if NCMP #LCL_BLD_RPLC 1
+^L09,^F01,#PNK_BLD_STP_X,270, 180, 180,"",,0,,1,"RGB",0,0,0,0,183,135,139
+?endif
+?endif
+?endif
+!いつでも押せるようにしたのでキー有効／無効は無し。
+^B10,^F01,#KEY_BLD_STP_X,280, 160, 160,"",,30120,#KEY_BLD_SETUP_OK_NO
+?endif
+
+@FKEY
+?if %%0 ChkFinBldRplcSetup
+^*54,%%0 ComClr,NSET LCL_BLDNV_WORK_ON 0,KEYSIM ^B69
+?else
+!G3300  ブレード交換作業が完了していません。強行するには…
+^*54,%%0 FunctionConfirm "2 BLD_NV_COMF 3300",%%0 ComClr,NSET LCL_BLDNV_WORK_ON 0,KEYSIM ^B69
+?endif
+
+?if SCMP $OP_ABC "YES" {AND} SCMP $ABC_PASS "YES"
+^B07,%%0 ComClr,UPDATE_VM,SSET SETUP_SDF $PRESENT_SDF,NSET LCL_BLDNV_SETUP 1,KEYSIM ^B71
+?else
+!セットアップ後にカット済
+?if %%0 CutAftSetUpChkAxis
+!なるべくセットアップして欲しい為、中古ブレードデータ保存ナビ画面へ
+^B07,NSET LCL_UBLD_SAVE 0,MENU BldRplcNv_SaveUsedBlade.SDF
+!セットアップ後に未カット
+?else
+!直接中古ブレードデータ保存(MENU411)画面へ
+!セットアップ後に未カットなので強行突破チェック等は不要になります。
+!(↑COMMON SETUP_DATA_CHK REGIST_Z*)(共通処理をなるべく纏めました。)
+^B07,NSET LCL_UBLD_SAVE 0,%%1 DmRead "$ENV_DATA BLADEINF DAT",NSET FROM_BSEL 1,KEYSIM ^B79
+?endif
+?endif
+^B08,%%0 ComClr,%%0 S_CLASS_CHK MENU41.SDF,%%0 CWAuto "WATER OFF WFUCP CTWCTN OFF",%%0 CWAuto "COMMON BLDCHGPOS",%%0 CWAuto "SPNDL OFF LOCKON $TMP_CHG_BLADE",%%1 DmRead "$ENV_DATA SETUP DAT",KEYSIM ^B68
+!｢ブレード交換｣前にも入れるので安全考慮でスピンドル及び切削水停止させる｡
+!スピンドルは普通に両軸止めます。画面別に分けます。
+^B09,%%0 ComClr,%%0 S_CLASS_CHK MENU42.SDF,%%0 OP_Check OP_BLBRAKE,%%0 CWAuto "WATER OFF WFUCP CTWCTN OFF",%%0 CWAuto "SPNDL OFF",KEYSIM ^B74
+^B10,%%0 ComClr,%%0 S_CLASS_CHK MENU43.SDF,%%0 Initial,NSET LCL_BLDNV_SETUP 1,MENU MENU43.SDF
+
+!NCS実行ボタン:各ｾｯﾄｱｯﾌﾟが正常終了すると自動的に本画面に戻る様にする｡
+?if SCMP $OP_UNSETUP YES
+!NON Contact
+?if SCMP $TMP_CHG_BLADE "Z1"
+^B71,MENU MENU431Z1.SDF
+?elseif SCMP $TMP_CHG_BLADE "Z2"
+^B71,MENU MENU431Z2.SDF
+?elseif SCMP $TMP_CHG_BLADE "Z1Z2"
+^B71,MENU MENU431.SDF
+?endif
+?else
+!Contact
+?if SCMP $TMP_CHG_BLADE "Z1"
+^B71,MENU MENU432Z1.SDF
+?elseif SCMP $TMP_CHG_BLADE "Z2"
+^B71,MENU MENU432Z2.SDF
+?elseif SCMP $TMP_CHG_BLADE "Z1Z2"
+^B71,MENU MENU432.SDF
+?endif
+?endif
+
+!軸別処理
+?if SCMP $TMP_CHG_BLADE "Z1"
+^B74,MENU MENU42BN_Z1.SDF
+?elseif SCMP $TMP_CHG_BLADE "Z2"
+^B74,MENU MENU42BN_Z2.SDF
+?elseif SCMP $TMP_CHG_BLADE "Z1Z2"
+^B74,MENU MENU42BN_Z1Z2.SDF
+?endif
+
+!「中古ブレード保存」からモード。
+^B21,SSET TMP_CHG_BLADE "Z1",NSET DSP_CHG_BLADE1 1,NSET DSP_CHG_BLADE2 0,NSET FROM_USED_BLADE 1,%%0 CheckAbcReused,MENU $PRESENT_SDF
+^B22,SSET TMP_CHG_BLADE "Z2",NSET DSP_CHG_BLADE1 0,NSET DSP_CHG_BLADE2 1,NSET FROM_USED_BLADE 1,%%0 CheckAbcReused,MENU $PRESENT_SDF
+^B23,SSET TMP_CHG_BLADE "Z1Z2",NSET DSP_CHG_BLADE1 1,NSET DSP_CHG_BLADE2 1,NSET FROM_USED_BLADE 1,%%0 CheckAbcReused,MENU $PRESENT_SDF
+!「ブレード交換」からモード。
+^B24,SSET TMP_CHG_BLADE "Z1",NSET DSP_CHG_BLADE1 1,NSET DSP_CHG_BLADE2 0,NSET FROM_USED_BLADE 0,%%0 CheckAbcReused,MENU $PRESENT_SDF
+^B25,SSET TMP_CHG_BLADE "Z2",NSET DSP_CHG_BLADE1 0,NSET DSP_CHG_BLADE2 1,NSET FROM_USED_BLADE 0,%%0 CheckAbcReused,MENU $PRESENT_SDF
+^B26,SSET TMP_CHG_BLADE "Z1Z2",NSET DSP_CHG_BLADE1 1,NSET DSP_CHG_BLADE2 1,NSET FROM_USED_BLADE 0,%%0 CheckAbcReused,MENU $PRESENT_SDF
+
+!ここはMENU41へは初めて入る為､｢FROM_BSEL｣変数(一度MENU41に入ってるか否か
+!フラグ)は｢0｣で良いのでクリアします｡
+^B68,NSET #FROM_BSEL 0,NCMP #BLDCHG_DISP_TYPE 2 && %%1 DmRead "$ENV_DATA BLADEINF DAT",NSET #LCL_COL #SPC_BLDCHG_COL, NSET #LCL_COL2 #SPC_BLDCHG_COL2,MENU MENU41.SDF || NSET #LCL_COL #AXS_BLDCHG_COL, NSET #LCL_COL2 #AXS_BLDCHG_COL2,MENU MENU41.SDF
+^B69,MENU $SDFBLD
+
+^B16,=^*54
+
+!^B76,NCMP #BLD_SEL_BLINK 0 && KEYSIM ^B77 || KEYSIM ^B78
+!^B77,SSET BLD_SELCOL "NWH",NSET BLD_SEL_BLINK 1
+!^B78,SSET BLD_SELCOL "NYL",NSET BLD_SEL_BLINK 0
+
+!軸別MENU411画面遷移準備処理
+?if SCMP $TMP_CHG_BLADE "Z1"
+!Z1データ保存へ
+^B79,DLLNORTN BldSel BladeInfoToTemp "Z1",SSET LCL_MENU411 MENU411BNZ1.SDF,KEYSIM ^B80
+?elseif SCMP $TMP_CHG_BLADE "Z2"
+!Z2データ保存へ
+^B79,DLLNORTN BldSel BladeInfoToTemp "Z2",SSET LCL_MENU411 MENU411BNZ2.SDF,KEYSIM ^B80
+?elseif SCMP $TMP_CHG_BLADE "Z1Z2"
+!Z1Z2データ保存へ
+^B79,DLLNORTN BldSel BladeInfoToTemp "Z1Z2",SSET LCL_MENU411 MENU411BNZ1Z2.SDF,KEYSIM ^B80
+?endif
+
+!品種に色がつくときにBladeInf読み出したらLCL_COL*を変える
+^B80,SSET SDFUBLDSAVE $PRESENT_SDF,NCMP #BLDCHG_DISP_TYPE 2 && NSET #LCL_COL #SPC_BLDCHG_COL,NSET #LCL_COL2 #SPC_BLDCHG_COL2,MENU $LCL_MENU411 || MENU $LCL_MENU411
+
+@LOOP
+!SCMP $TMP_CHG_BLADE "" && KEYSIM ^B76
+
+!ブレード交換ナビ6363版補足説明
+!	LCL_BLDNV_SETUPについて
+!	用途
+!		MENU431/432/433にてナビ処理有無判断フラグ
+!	仕様
+!		1
+!			・	本画面の「ブレードセットアップ」ボタン(^B10)押し時にセット
+!			・	中古ブレードデータ保存画面の「非接触セットアップ」ボタン
+!				(^B08)押し時にセット
+!		0
+!			・	本画面の@INITでクリア
+!			・	中古ブレードデータ保存画面の@INITでクリア
+
+@END

@@ -1,0 +1,49 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>V1267: Upper arm vacuum error. Press &lt;Alarm/Clr&gt; and remove workpiece.<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>What was detected</h4></th>
+				<td width="500">The vacuum sensor detects that a workpiece has dropped while the upper arm is transporting it.</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>During what operation it occurred</h4></th>
+				<td width="500">Anytime during transport operation of the upper arm</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>State after detection</h4></th>
+				<td width="500">The Z-axis retreats to the upper end and the spindle stops.<br/>The other axis drive systems come to an immediate stop.</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>What to do</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">Phenomenon</th>
+							<th width="150">Probable causes</th>
+							<th width="150">Remedy</th>
+						</tr>
+						<tr>
+							<td rowspan="2">The error occurs even when no workpiece has dropped.</td>
+							<td>The vacuum lower limit value is improper.</td>
+							<td>Correct the value of [Lower limit] of [Upper arm vacuum].</td>
+						</tr>
+						<tr>
+							<td>The sensor is defective.</td>
+							<td>Replace the sensor.</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>Recovery</h4></th>
+				<td width="500">(1) Cancel the alarm.<br/>(2) Remove the dropped workpiece.<br/>(3) Effect system initialization.</td>
+			</tr>
+		</table>
+	</body>
+</html>

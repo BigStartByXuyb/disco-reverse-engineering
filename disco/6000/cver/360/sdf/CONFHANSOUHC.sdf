@@ -1,0 +1,163 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=ConfHansouHC.SDM
+INCLUDE=$INC_INDEX_THETA_DIS:1
+INCLUDE=$INC_INDEX_JOG_DIS:1
+INCLUDE=$INC_INDEX_CST_ENA:1
+INCLUDE=$INC_SDS_ENA:1
+
+SSET BACKSDF $PRESENT_SDF
+%%0 RunProc "WATER OFF cm"
+%%6 SetMinPanel		! Opepaneè¡Ç∑
+
+! ÉtÉåÅ[ÉÄÉTÉCÉYïœçX
+SSET LCL_SLCT_DEV_NO $SELECT_DEV_NO, SSET SELECT_DEV_NO "", SSET SELECT_DEV_ID "", SSET SELECT_DEV_ICON "",SSET DISP_CUT_TYPE ""
+NSET FRAME_SIZE #FRAME_SIZE_HC
+%%2 SetFoupPass
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE	*01,*02,*03,*04,*05,*06,*07,*08,*09,*10
+
+ENABLE	*12,*13,*14,*15,*16,*17,*18,*20
+DISABLE	*11,*19
+
+ENABLE  *54,*55
+DISABLE *56
+DISABLE	ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"ÉèÅ[ÉNî¿ëóämîF",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L12,^F01,110,110, 180, 160,""                 ,FONT0,0,"NBK",5,"RGB",0,0,0,0,110,109,109
+^L13,^L12,110,160, 180,  20,"ÉeÅ[ÉuÉãÉTÉCÉY"   ,FONT6,0,"NBK",5,"RGB",0,0,0,0,110,109,109
+
+^L40,^L12,110,350, 180, 160,""                 ,FONT0,0,"NBK",5,"RGB",0,0,0,0,110,109,109
+^L41,^L40,120,360, 160, 140,""
+^L42,^L41,120,390, 160,  20,"ÉJÉZÉbÉgÉTÉCÉY"   ,FONT6,,,5
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"∞·ÀÕ»∑»œ (workpiece)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L12,^F01,110,110, 180, 160,"",FONT0,0,"NBK",5,"RGB",0,0,0,0,110,109,109
+^L13,^L12,110,160, 180,  20,"π§◊˜Ã®≥ﬂ¥Á",FONT6,0,"NBK",5,"RGB",0,0,0,0,110,109,109
+
+^L40,^L12,110,350, 180, 160,"",FONT0,0,"NBK",5,"RGB",0,0,0,0,110,109,109
+^L41,^L40,120,360, 160, 140,""
+^L42,^L41,120,390, 160,  20,"øÚº‹≥ﬂ¥Á",FONT6,,,5
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"∑h∞eΩTª{ (workpiece)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L12,^F01,110,110, 180, 160,""	,FONT0,0,"NBK",5,"RGB",0,0,0,0,110,109,109
+^L13,^L12,110,160, 180,  20,"§uß@•x§ÿ§o",FONT6,0,"NBK",5,"RGB",0,0,0,0,110,109,109
+
+^L40,^L12,110,350, 180, 160,"",FONT0,0,"NBK",5,"RGB",0,0,0,0,110,109,109
+^L41,^L40,120,360, 160, 140,""
+^L42,^L41,120,390, 160,  20,"≈KÆÿ§ÿ§o",FONT6,,,5
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"π›º€ »Æ¿Œ (workpiece)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L12,^F01,110,110, 180, 160,""	,FONT0,0,"NBK",5,"RGB",0,0,0,0,110,109,109
+^L13,^L12,110,160, 180,  20,"≈◊¿Ã∫Ì ªÁ¿Ã¡Ó",FONT6,0,"NBK",5,"RGB",0,0,0,0,110,109,109
+
+^L40,^L12,110,350, 180, 160,"",FONT0,0,"NBK",5,"RGB",0,0,0,0,110,109,109
+^L41,^L40,120,360, 160, 140,""
+^L42,^L41,120,390, 160,  20,"ƒ´ºº∆Æ ªÁ¿Ã¡Ó",FONT6,,,5
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Workpiece Transfer Check",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L12,^F01,110,110, 180, 160,""	,FONT0,0,"NBK",5,"RGB",0,0,0,0,110,109,109
+^L13,^L12,110,160, 180,  20,"Table size",FONT6,0,"NBK",5,"RGB",0,0,0,0,110,109,109
+
+^L40,^L12,110,350, 180, 160,"",FONT0,0,"NBK",5,"RGB",0,0,0,0,110,109,109
+^L41,^L40,120,360, 160, 140,""
+^L42,^L41,120,390, 160,  20,"Cassette size",FONT6,,,5
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!^B11,^F02,872, 20,134, 70,"Start",FONT7
+!^B12,^F02,872,100,134, 70,"Stop",FONT7
+!^B13,^F02,872,180,134, 70,"",FONT7
+!^B14,^F02,872,260,134, 70,"",FONT7
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+!ÉeÅ[ÉuÉãÉTÉCÉY
+^L22,^L13,110,180, 180,  40,CT_KIND[#LCL_CT_SZ],FONT6,0,"NBK",5,"RGB",0,0,0,0,110,109,109
+!ÉJÉZÉbÉgÉTÉCÉY
+^L43,^L42,120,410, 160,  40,FSIZE[#FRAME_SIZE_HC],FONT6,,,5
+
+! UpperArm C/T <-> S/T,F1
+^B01,^F01,310, 80, 160, 160,"",FONT6,32466,
+!,F2
+!	^B02,^F01, 510,  80, 160, 160,"",FONT6,,
+! UpperArm Up/Down,F3
+^B03,^F01,710, 80, 160, 160,"",FONT6,32471,
+! UpperArm -> Center,F4
+^B04,^F01,910, 80, 160, 160,"",FONT6,32470,
+! LowerArm C/T <-> S/T,F5
+^B05,^F01,310,280, 160, 160,"",FONT6,32467,
+! LowerArm -> W/T,F6
+^B06,^F01,510,280, 160, 160,"",FONT6,32472,
+! LowerArm Up/Down,F7
+^B07,^F01,710,280, 160, 160,"",FONT6,32473,
+! NDEX 45 S/T, F8
+^B08,^F01,910,280, 160, 160,"",FONT6,30890,
+! Upper/Lower Arm -> C/T
+^B09,^F01,310,480, 160, 160,"",FONT6,32468,
+! Upper/Lower Arm -> S/T
+^B10,^F01,510,480, 160, 160,"",FONT6,32469,
+
+!î¿ëóämîF
+^B15,^F02,1118,518, 134, 70,"",,32451
+
+@FKEY
+^*54,%%0 AutoFlag,%%0 ManuFlag,%%0 ComClr,MENU MENU61.SDF
+
+! UpperArm C/T <-> S/T
+^*01,%%0 Initial,%%0 Err,%%0 CvopenChk,%%0 CAuto "FULLAUTO MOVE_UARM"
+!^*02,
+! UpperArm Up/Down
+^*03,%%0 Initial,%%0 Err,%%0 CvopenChk,%%0 CAuto "FULLAUTO MOVE_UARM UPDOWN"
+! UpperArm -> Center
+^*04,%%0 Initial,%%0 Err,%%0 CvopenChk,%%0 CAuto "FULLAUTO MOVE_UARM WTDOWN"
+! LowerArm C/T <-> S/T
+^*05,%%0 Initial,%%0 Err,%%0 CvopenChk,%%0 CAuto "FULLAUTO MOVE_LARM"
+! LowerArm -> W/T(HalfCut Only)
+^*06,%%0 Initial,%%0 Err,%%0 CvopenChk,%%0 CAuto "FULLAUTO MOVE_LARM WT"
+! LowerArm Up/Down
+^*07,%%0 Initial,%%0 Err,%%0 CvopenChk,%%0 CAuto "FULLAUTO MOVE_LARM UPDOWN"
+! S/T Index45
+^*08,%%0 Initial,%%0 Err,%%0 CvopenChk,%%0 WMAuto "COMMON INDS"
+! Upper/Lower Arm -> C/T
+^*09,%%0 Initial,%%0 Err,%%0 CvopenChk,%%0 Err,%%0 WMAuto "FULLAUTO MOVE_ARM_CT"
+! Upper/Lower Arm -> S/T
+^*10,%%0 Initial,%%0 Err,%%0 CvopenChk,%%0 Err,%%0 WMAuto "FULLAUTO MOVE_ARM_ST"
+
+^B01,=^*01
+^B02,=^*02
+^B03,=^*03
+^B04,=^*04
+^B05,=^*05
+^B06,=^*06
+^B07,=^*07
+^B08,=^*08
+^B09,=^*09
+^B10,=^*10
+^B11,
+^B12,
+^B13,
+^B14,
+!E3943  ëïíuì‡Ç…ÉnÅ[ÉtÉJÉbÉgÇÃÉèÅ[ÉNÇ™écÇ¡ÇƒÇ¢Ç‹Ç∑ÅBÉtÉãÉJÉbÉgÇ…êÿÇËë÷Ç¶ÇÁÇÍÇ‹ÇπÇÒ
+^B15,%%0 WMAuto "FULLAUTO CHECK_TWOWAY FC" && %%0 WMAuto "FULLAUTO CHANGE_TWOWAY FC",MENU CONFHANSOU.SDF || NSET COMMENT 3943
+^B16,=^*54
+
+@CLOSE
+SNCP $LCL_SLCT_DEV_NO "", SSET DEV_NO $LCL_SLCT_DEV_NO, %%2 R
+
+@END

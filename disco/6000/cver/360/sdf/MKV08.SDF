@@ -1,0 +1,240 @@
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=MKVIEW.SDM
+%%6 SetMinPanel
+SSET UNIT $UNIT_MODE
+@MAIN
+DISABLE *01,*02,*03,*04,*05,*06,*07,*08,*09,*10,*55,*56,*80,*81,*96,ENT
+ENABLE *54,*01,*02,*03,*04,*05,*06,*07,*08,*10
+?if SCMP $OP_DBG YES
+ENABLE *09
+?else
+DISABLE *09
+?endif
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"斃憲傾乕儉 娭楢僨乕僞",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+! UpperArm
+^F03,    ,100, 50, 490, 400," 傾僢僷乕傾乕儉(斃憲埵抲)",
+!^L01,^F03,+250, +30, 100,  20,"Y[               ]",
+^L01,^F03,350, 80, 100,  20,"",
+!^L02,^L01, +25,  +0,  50,  20,MM[0],
+^L02,^L01,375, 80,  50,  20,,
+^L03,^L01,470, 80, 100,  20,"Z[               ]",
+^L04,^L03,495, 80,  50,  20,MM[0],
+
+^L21,^F03,110,110, 250,  20,"CT儚乕僋埵抲",
+^L22,^L21,110,140, 250,  20,"ST儚乕僋埵抲",
+?if %%0 DBGCheck "OPTION"	! 傾僢僷乕傾乕儉傪僋儕乕儞卑褌艓g偄偨偄応崌偼偙偺僨乕僞偱偡偑丄尰忬偼摿庩僀儞僗儁僋僔儑儞偱偟偐巊偭偰側偄偱偡
+^L23,^L22,110,170, 250,  20,"僼儗乕儉僙儞僞儕儞僌埵抲",
+?endif
+
+! LowerArm
+^F04,    ,600, 50, 490, 400," 儘傾傾乕儉(斃憲埵抲)"
+^L05,^F04,870, 80, 100,  20,"Y[               ]",
+^L06,^L05,895, 80,  50,  20,MM[0],
+^L07,^L05,970, 80, 100,  20,"Z[               ]",
+^L08,^L07,995, 80,  50,  20,MM[0],
+
+^L41,^F04,610,110, 250,  20,"CT儚乕僋埵抲",
+^L42,^L41,610,140, 250,  20,"ST儚乕僋埵抲",
+^L43,^L42,610,170, 250,  20,"僼儗乕儉僙儞僞儕儞僌埵抲",
+!P/P幉
+^L44,^L43,610,200, 250,  20,"僾僢僔儏僾儖懸婡埵抲",
+^L45,^L44,610,230, 250,  20,"拞怱埵抲 (->C/T)",
+^L46,^L45,610,260, 250,  20,"儚乕僋堷弌僆僼僙僢僩",
+?if %%0 DBGCheck "OPTION" {OR} SCMP $OP_LOAD_SHUTTER YES
+^L47,^L46,610,290, 250,  20,"僾僢僔儏僾儖壱摦埵抲",
+?endif
+
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"Transfer arm Data",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^F03,    ,100, 50, 490, 400," Upper Arm(Position)",
+^L01,^F03,350, 80, 100,  20,"",
+^L02,^L01,375, 80,  50,  20,"",
+^L03,^L01,470, 80, 100,  20,"Z[               ]",
+^L04,^L03,495, 80,  50,  20,MM[0],
+
+^L21,^F03,110,110, 250,  20,"CT WORK POS.",
+^L22,^L21,110,140, 250,  20,"ST WORK POS.",
+?if %%0 DBGCheck "OPTION"
+^L23,^L22,110,170, 250,  20,"Frame Centering POS.",
+?endif
+
+^F04,    ,600, 50, 490, 400," Lower Arm(Position)"
+^L05,^F04,870, 80, 100,  20,"Y[               ]",
+^L06,^L05,895, 80,  50,  20,MM[0],
+^L07,^L05,970, 80, 100,  20,"Z[               ]",
+^L08,^L07,995, 80,  50,  20,MM[0],
+^L41,^F04,610,110, 250,  20,"CT WORK POS.",
+^L42,^L41,610,140, 250,  20,"ST WORK POS.",
+^L43,^L42,610,170, 250,  20,"Frame Centering POS.",
+!PP
+^L44,^L43,610,200, 250,  20,"等待",
+^L45,^L44,610,230, 250,  20,"中心位置  (->工作盘)",
+^L46,^L45,610,260, 250,  20,"Work Pull Offset",
+?if %%0 DBGCheck "OPTION" {OR} SCMP $OP_LOAD_SHUTTER YES
+^L47,^L46,610,290, 250,  20,"Pushpull up/down pos.",
+?endif
+
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"Transfer arm Data",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^F03,    ,100, 50, 490, 400," Upper Arm(Position)",
+^L01,^F03,350, 80, 100,  20,"",
+^L02,^L01,375, 80,  50,  20,"",
+^L03,^L01,470, 80, 100,  20,"Z[               ]",
+^L04,^L03,495, 80,  50,  20,MM[0],
+
+^L21,^F03,110,110, 250,  20,"CT WORK POS.",
+^L22,^L21,110,140, 250,  20,"ST WORK POS.",
+?if %%0 DBGCheck "OPTION"
+^L23,^L22,110,170, 250,  20,"Frame Centering POS.",
+?endif
+
+^F04,    ,600, 50, 490, 400," Lower Arm(Position)"
+^L05,^F04,870, 80, 100,  20,"Y[               ]",
+^L06,^L05,895, 80,  50,  20,MM[0],
+^L07,^L05,970, 80, 100,  20,"Z[               ]",
+^L08,^L07,995, 80,  50,  20,MM[0],
+^L41,^F04,610,110, 250,  20,"CT WORK POS.",
+^L42,^L41,610,140, 250,  20,"ST WORK POS.",
+^L43,^L42,610,170, 250,  20,"Frame Centering POS.",
+!PP
+^L44,^L43,610,200, 250,  20,"单",
+^L45,^L44,610,230, 250,  20,"いみ竚  (->絃)",
+^L46,^L45,610,260, 250,  20,"Work Pull Offset",
+?if %%0 DBGCheck "OPTION" {OR} SCMP $OP_LOAD_SHUTTER YES
+^L47,^L46,610,290, 250,  20,"Pushpull up/down pos.",
+?endif
+
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"Transfer arm Data",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^F03,    ,100, 50, 490, 400," Upper Arm(Position)",
+^L01,^F03,350, 80, 100,  20,"",
+^L02,^L01,375, 80,  50,  20,"",
+^L03,^L01,470, 80, 100,  20,"Z[               ]",
+^L04,^L03,495, 80,  50,  20,MM[0],
+
+^L21,^F03,110,110, 250,  20,"C/T困摹",
+^L22,^L21,110,140, 250,  20,"S/T困摹",
+?if %%0 DBGCheck "OPTION"
+^L23,^L22,110,170, 250,  20,"Frame Centering POS.",
+?endif
+
+^F04,    ,600, 50, 490, 400," Lower Arm(Position)"
+^L05,^F04,870, 80, 100,  20,"Y[               ]",
+^L06,^L05,895, 80,  50,  20,MM[0],
+^L07,^L05,970, 80, 100,  20,"Z[               ]",
+^L08,^L07,995, 80,  50,  20,MM[0],
+^L41,^F04,610,110, 250,  20,"C/T困摹",
+^L42,^L41,610,140, 250,  20,"S/T困摹",
+^L43,^L42,610,170, 250,  20,"Frame Centering POS.",
+!PP
+^L44,^L43,610,200, 250,  20,"措扁困摹",
+^L45,^L44,610,230, 250,  20,"吝缴困摹　(->C/T)",
+^L46,^L45,610,260, 250,  20,"况农 牢免 绢橇悸",
+?if %%0 DBGCheck "OPTION" {OR} SCMP $OP_LOAD_SHUTTER YES
+^L47,^L46,610,290, 250,  20,"Pushpull up/down pos.",
+?endif
+
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Transfer arm Data",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^F03,    ,100, 50, 490, 400," Upper Arm(Position)",
+^L01,^F03,350, 80, 100,  20,"",
+^L02,^L01,375, 80,  50,  20,"",
+^L03,^L01,470, 80, 100,  20,"Z[               ]",
+^L04,^L03,495, 80,  50,  20,MM[0],
+
+^L21,^F03,110,110, 250,  20,"CT WORK POS.",
+^L22,^L21,110,140, 250,  20,"ST WORK POS.",
+?if %%0 DBGCheck "OPTION"
+^L23,^L22,110,170, 250,  20,"Frame Centering POS.",
+?endif
+
+^F04,    ,600, 50, 490, 400," Lower Arm(Position)"
+^L05,^F04,870, 80, 100,  20,"Y[               ]",
+^L06,^L05,895, 80,  50,  20,MM[0],
+^L07,^L05,970, 80, 100,  20,"Z[               ]",
+^L08,^L07,995, 80,  50,  20,MM[0],
+^L41,^F04,610,110, 250,  20,"CT WORK POS.",
+^L42,^L41,610,140, 250,  20,"ST WORK POS.",
+^L43,^L42,610,170, 250,  20,"Frame Centering POS.",
+!PP
+^L44,^L43,610,200, 250,  20,"Pushpull Standby Pos.",
+^L45,^L44,610,230, 250,  20,"Center (-> C/T)",
+^L46,^L45,610,260, 250,  20,"Work Pull Offset",
+?if %%0 DBGCheck "OPTION" {OR} SCMP $OP_LOAD_SHUTTER YES
+^L47,^L46,610,290, 250,  20,"Pushpull up/down pos.",
+?endif
+
+
+@FIELD.COMMON
+^LOF,,5,0,1260,40,"OFFLINE ArmData READ ONLY - VIEW ONLY",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!^B11,^F02,872, 20,134, 70,"Start",FONT7
+!^B12,^F02,872,100,134, 70,"Stop",FONT7
+!^B13,^F02,872,180,134, 70,"",FONT7
+!^B14,^F02,872,260,134, 70,"",FONT7
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+
+
+! UpperArm
+!^L21,^F03, +10, +60, 250,  20,"CT儚乕僋埵抲",
+!^T21,^L21,+250,  -5, 100,  25,
+^T31,^L21,465,105, 100,  25,CT_WORK_POSP,N, 8.3 ,MM,2,,RYL,GE=#SOFTLIMIT_MINUS[#AXIS_DOKO_P],LE=#SOFTLIMIT_PULS[#AXIS_DOKO_P],
+
+!^L22,^L21,  +0, +30, 250,  20,"ST儚乕僋埵抲",
+!^T22,^L22,+250,  -5, 100,  25,
+^T32,^L22,465,135, 100,  25,ST_WORK_POSP,N, 8.3 ,MM,2,,RYL,GE=#SOFTLIMIT_MINUS[#AXIS_DOKO_P],LE=#SOFTLIMIT_PULS[#AXIS_DOKO_P],
+
+?if %%0 DBGCheck "OPTION"
+!^L23,^L22,  +0, +30, 250,  20,"僼儗乕儉僙儞僞儕儞僌埵抲",
+!^T23,^L23,+250,  -5, 100,  25,
+^T33,^L23,465,165, 100,  25,FLAMEC_POSP ,N, 8.3 ,MM,2,,RYL,GE=#SOFTLIMIT_MINUS[#AXIS_DOKO_P],LE=#SOFTLIMIT_PULS[#AXIS_DOKO_P],
+?endif
+
+! LowerrArm
+!^L41,^F04, +10, +60, 250,  20,"CT儚乕僋埵抲",
+^T41,^L41,860,105, 100,  25,CT_VAC_POSC ,N, 8.3 ,MM,2,,RYL,GE=#SOFTLIMIT_MINUS[#AXIS_DOKO_B],LE=#SOFTLIMIT_PULS[#AXIS_DOKO_B],
+^T51,^L41,965,105, 100,  25,CT_WORK_POSO,N, 8.3 ,MM,2,,RYL,GE=#SOFTLIMIT_MINUS[#AXIS_DOKO_O],LE=#SOFTLIMIT_PULS[#AXIS_DOKO_O],
+
+!^L42,^L41,  +0, +30, 250,  20,"ST儚乕僋埵抲",
+^T42,^L42,860,135, 100,  25,ST_VAC_POSC ,N, 8.3 ,MM,2,,RYL,GE=#SOFTLIMIT_MINUS[#AXIS_DOKO_B],LE=#SOFTLIMIT_PULS[#AXIS_DOKO_B],
+^T52,^L42,965,135, 100,  25,ST_WORK_POSO,N, 8.3 ,MM,2,,RYL,GE=#SOFTLIMIT_MINUS[#AXIS_DOKO_O],LE=#SOFTLIMIT_PULS[#AXIS_DOKO_O],
+
+!^L43,^L42,  +0, +30, 250,  20,"僼儗乕儉僙儞僞儕儞僌埵抲",
+^T53,^L43,965,165, 100,  25,FLAMEC_POSO ,N, 8.3 ,MM,2,,RYL,GE=#SOFTLIMIT_MINUS[#AXIS_DOKO_O],LE=#SOFTLIMIT_PULS[#AXIS_DOKO_O],
+
+!P/P幉
+!^L44,^L43,  +0, +30, 250,  20,"儘乕僪懸婡埵抲",
+^T44,^L44,860,195, 100,  25,WAIT_POSC  ,N,8.3,MM,2,,RYL
+!^T54,^L44,+355,  -5, 100,  25,
+
+!^L45,^L44,  +0, +30, 250,  20,"拞怱埵抲 (->C/T)",
+^T45,^L45,860,225, 100,  25,CENTER_POSC,N,8.3,MM,2,,RYL
+!^T55,^L45,+355,  -5, 100,  25,
+
+!^L46,^L45,  +0, +30, 250,  20,"儚乕僋堷弌僆僼僙僢僩",
+^T46,^L46,860,255, 100,  25,WORK_PULL_OFFSET,N,8.3,MM,2,,RYL
+!^T56,^L46,+355,  -5, 100,  25,
+
+?if %%0 DBGCheck "OPTION" {OR} SCMP $OP_LOAD_SHUTTER YES
+! 6363偺僼儖僴乕僼寭梡婡偺傒偱偡 or 儘乕僪晹僔儍僢僞乕偑偮偔応崌偼昁梫偵側傝傑偡
+!^L47,^L46,  +0, +30, 250,  20,"僾僢僔儏僾儖壱摦埵抲",
+^T47,^L47,860,285, 100,  25,PP_MOVE_POSC,N,8.3,MM,2,,RYL
+!^T57,^L47,+355,  -5, 100,  25,
+?endif
+
+
+
+^B16,,1118,596,134,70,"",FONT7,1216
+@FKEY
+^*54,MENU ENGOF.SDF
+^B16,=^*54
+@END

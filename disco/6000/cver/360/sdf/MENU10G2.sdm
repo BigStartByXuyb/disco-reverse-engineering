@@ -1,0 +1,83 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=MENUKEY
+!
+!ボタンのみ記述する事
+!
+!	＜制限＞
+!	ボタン  ：１０
+!	フレーム：１
+!
+@FIELD
+^L1,,   5,  1, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L2,,   5,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L3,,1105,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L4,,1265,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L5,,   5,170, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+
+!F1
+^B01,^F01,  58,  15, 134,  70,""            ,FONT7,
+!Defocus ADJ,F2
+!_GEM300_DELETE_B02_B07_ON_MENU10
+!^B02,^F01, 195, 515, 134,  70,""           ,FONT7,32001,1102
+^B02,^F01, 228,  15, 134,  70,""            ,FONT7,
+!F3
+^B03,^F01, 398,  15, 134,  70,""            ,FONT7,
+!CST Status,F4
+^B04,^F01, 568,  15, 134,  70,""            ,FONT7,20260,1004
+!F5
+!_ControlModeをF5に移動
+!^B05,^F01, 705, 515, 134,  70,"",FONT7,
+^B05,^F01, 738,  15, 134,  70,"ControlMode" ,FONT1,21560,1005
+^B0A,^F1 , 908,  15, 134,  70,""            ,FONT7,
+!Multiple,F6
+!^B06,^F01,  25, 590, 134,  70,"",FONT7,1813,1006
+^B06,^F01,  58,  90, 134,  70,""            ,FONT7,
+!Speed Change,F7
+!_GEM300_DELETE_B02_B07_ON_MENU10
+!^B07,^F01, 195, 590, 134,  70,"",FONT7,20960,1107
+^B07,^F01, 228,  90, 134,  70,""            ,FONT7,
+!F8
+^B08,^F01, 398,  90, 134,  70,""            ,FONT7,
+!Pre Cut ON,F9
+^B09,^F01, 568,  90, 134,  70,""            ,FONT7,
+!F10
+!_ControlModeをF5に移動
+!^B10,^F01, 705, 590, 134,  70,"ControlMode",FONT1,21560
+^B10,^F01, 738,  90, 134,  70,""            ,FONT7,
+^B0B,^F1 , 908,  90, 134,  70,""            ,FONT7,
+
+! ここに追加ボタン
+
+!
+!  該当ボタンの処理を記述
+!
+@FKEY
+^*01,
+!_GEM300_DELETE_B02_B07_ON_MENU10
+!^*02,%%0 ComClr,%%0 F_CLASS_CHK HEIGHT_ADJ,UPDATE_VM,%%0 RunProc "COMMON CUT_HEIGHT"
+^*03,
+^*04,SSET WVIEWSDF $PRESENT_SDF,MENU W_VIEW_G.SDF
+!_ControlModeをF5に移動
+^*05,SSET $GEMMODE_PRIV MENU10G2.SDF, MENU SECSMODE.SDF
+^*06,
+!^*07,%%0 ComClr,%%0 F_CLASS_CHK SPEED_CHG,UPDATE_VM,%%0 RunProc "COMMON CUT_SPEED"
+^*08,
+^*09,
+!^*10,SSET $GEMMODE_PRIV MENU10G2.SDF, MENU SECSMODE.SDF
+^*10,
+
+^B01,=^*01
+^B02,=^*02
+^B03,=^*03
+^B04,=^*04
+^B05,=^*05
+^B06,=^*06
+^B07,=^*07
+^B08,=^*08
+^B09,=^*09
+^B10,=^*10
+
+
+@END
+

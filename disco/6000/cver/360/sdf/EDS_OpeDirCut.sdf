@@ -1,0 +1,9 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+@MAIN
+ENABLE	*12,*13,*16
+DISABLE	*11,*14,*15,*17,*18,*19,*20
+DISABLE	*B1,*B2,*B3,*B4,*B5,*B6,*B7,*B8,*B9,*BA
+ENABLE	*87,*88
+@CLOSE
+@END

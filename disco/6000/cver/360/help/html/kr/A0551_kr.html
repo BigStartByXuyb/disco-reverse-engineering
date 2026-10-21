@@ -1,0 +1,53 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>A0551: 워크두께가 데이터와 다릅니다.<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>검출내용</h4></th>
+				<td width="500">오토얼라이먼트 시의 오토포커스로 워크 두께를 측정했을 때 워크 두께의 허용값을 넘는다</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>검출 타이밍</h4></th>
+				<td width="500">오토얼라이먼트 시의 첫 오토포커스 종료 시</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>검출 후 기계동작</h4></th>
+				<td width="500">오토얼라이먼트 동작 중단</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>이상 내용이나<br/>확인 사항</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">이럴 때는</th>
+							<th width="150">이런 이유로</th>
+							<th width="150">이렇게 합니다</th>
+						</tr>
+						<tr>
+							<td rowspan="3">에러가 자주 발생한다</td>
+							<td>워크 두께가 너무 불규칙하다</td>
+							<td>동작 데이터 메인터넌스 화면 [5.3.1]의『THICKNESS CHECK BY FOCUS LIMIT』을 검토한다</td>
+						</tr>
+						<tr>
+							<td>워크 두께의 입력값 미스 및 허용값이 너무 작다</td>
+							<td>디바이스 데이터 의 워크 두께값을 확인한다.동작 데이터 메인터넌스 화면 [5.3.1]의 오토 포 커스에 의한 워크 두께 체크 리밋값 을 확인한다</td>
+						</tr>
+						<tr>
+							<td>포커스가 맞지 않는다</td>
+							<td>포커스 메인터넌스 실행</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>에러 발생 후<br/>복귀 순서</h4></th>
+				<td width="500">(1)알람 캔슬 후, 에러리커버리（얼라이먼트）화면을 표시한다<br/>(2)리커버리 화면에 따라 작업한다</td>
+			</tr>
+		</table>
+	</body>
+</html>

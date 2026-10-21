@@ -1,0 +1,375 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=KERF2-2.SDM
+INCLUDE=$INC_KERFC:1
+INCLUDE=KERF_Panel.sdf
+
+?if SCMP $INSTANT_KC_USE YES
+?if SCMP $INSTANT_UPDATE_USE YES
+INSTANT_UPDATE 0 INSTANT_UPDATE_FLAG
+?endif
+NSET #INSTANT_KC_ENABLE 1
+%%5 CmdToIPU "wndset SHOW",%%5 CmdToIPU "wndsize -1"
+%%5 CmdToIPU "DISPLAY 0 0 1",%%5 drawHairLine "2 C"
+?else
+%%5 CmdToIPU "wndset SHOW_NOTGRI",%%5 CmdToIPU "wndsize -1"
+NCMP #KC_LIVESTOP 0 && %%4 Disp "M2" || %%5 CmdToIPU "livestop hide"
+!	%%5 CmdToIPU "DISPLAY 0 0 1",%%5 drawHairLine "2 C"
+?endif
+
+NCMP #TMP_CT_W_CURTAIN_OK 1 && %%0 RunProc "WATER ON m" || %%0 RunProc "WATER ON cm"
+
+?if NCMP #KC_READ_ONLY 1
+!ReadOnly偺偨傔Easy,Advanced偵尷傜偢Disable
+NSET #KC_HYOUJI[3] 1 
+?else
+!擣幆
+NCMP #KC_KANTAN[3] 0 && NSET #KC_HYOUJI[3] 0 ,NSET COMMENT 102 || NSET #KC_HYOUJI[3] 1 
+?endif
+
+!_OP_IR >>>
+?if SCMP $OP_IR YES
+?if NCMP #LCL_KCG_FROM 1
+?else
+%%0 KerfGamma LW
+NSET LCL_KCG_FROM 1
+?endif
+?endif
+!_OP_IR <<<
+
+@MAIN
+ENABLE	*0A,*0B
+ENABLE	*01,*02,*03,*04,*05,*06,*07,*08,*09,*10
+ENABLE	*11,*13,*16,*17,*18
+DISABLE	*12,*14,*15,*19,*20
+
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"僇乕僼僠僃僢僋僨乕僞2-2",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!-----	尰岝検	-----
+^L01,^F01,1115,135, 160,  20,"尰岝検(%)",FONT1
+^L02,^L01,1120,160,  40,  20,"棊幩",FONT1,,,4
+^L03,^L02,1120,190,  40,  20,"幬岝",FONT1,,,4
+?if NCMP #OBL_XY 1
+^L04,^L03,1170,220,  90,  20,"曽岦",FONT1,,,4
+?else
+?endif
+
+!----攚宨-------
+^L90,^F01,660, 50, 430, 610,"",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,251,211
+
+^F02,^L90,665, 55, 420, 500,"僇乕僼僠僃僢僋傾儖僑儕僘儉",FONT0,"RGB","RGB","RGB",0,0,0,254,251,211,0,0,0
+^L05,^F02,680, 80, 110,  20,"Z1幉",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,251,211
+^L06,^F02,680,110, 110,  20,"Z2幉",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,251,211
+
+^F03,^F02,670,175, 410, 140,"僽儗乕僪暆忣曬",FONT0,"RGB","RGB","RGB",0,0,0,254,251,211,0,0,0
+^L07,^F03,715,200,  55,  20,"桳岠",FONT0,0,"RGB",4,"RGB",0,0,0,0,254,251,211
+^L08,^L07,705,230, 170,  20,"尰嵼偺恘岤",FONT1,0,"RGB",2,"RGB",0,0,0,0,254,251,211
+^L09,^L08,890,230, 170,  20,"屄暿愝掕",FONT1,0,"RGB",2,"RGB",0,0,0,0,254,251,211
+
+^F04,^F03,670,320, 410, 230,"TEG儅僗僋",FONT0,"RGB","RGB","RGB",0,0,0,254,251,211,0,0,0
+^L10,^F04,715,345,  55,  20,"桳岠",Font0,0,"RGB",4,"RGB",0,0,0,0,254,251,211
+^L11,^F04,675,395, 170,  20,"儅僗僋嵟戝暆",Font1,0,"RGB",1,"RGB",0,0,0,0,254,251,211
+^L12,^F04,675,445, 225,  20,"僗僩儕乕僩暆尷奅",Font1,0,"RGB",1,"RGB",0,0,0,0,254,251,211
+^L13,^F04,675,500, 345,  20,"儅僗僋姶搙(1晀姶 - 9撦姶)",Font1,0,"RGB",1,"RGB",0,0,0,0,254,251,211
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"刀痕检测参数2-2",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!-----	尰岝検	-----
+^L01,^F01,1115,135, 160,  20,"目前光量(%)",FONT1
+^L02,^L01,1120,160,  40,  20,"直射",FONT1,,,4
+^L03,^L02,1120,190,  40,  20,"斜射",FONT1,,,4
+?if NCMP #OBL_XY 1
+^L04,^L03,1170,220,  90,  20,"Direction ",FONT1,,,4
+?else
+?endif
+
+!----攚宨-------
+^L90,^F01,660, 50, 430, 610,"",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,251,211
+
+^F02,^L90,665, 55, 420, 500,"刀痕检测算法",FONT0,"RGB","RGB","RGB",0,0,0,254,251,211,0,0,0
+^L05,^F02,680, 80, 110,  20,"Z1轴",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,251,211
+^L06,^F02,680,110, 110,  20,"Z2轴",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,251,211
+
+^F03,^F02,670,175, 410, 140,"Blade Width Information",FONT0,"RGB","RGB","RGB",0,0,0,254,251,211,0,0,0
+^L07,^F03,715,200,  55,  20,"有效",FONT0,0,"RGB",4,"RGB",0,0,0,0,254,251,211
+^L08,^L07,705,230, 170,  20,"当前 刀刃厚度",FONT1,0,"RGB",2,"RGB",0,0,0,0,254,251,211
+^L09,^L08,890,230, 170,  20,"individual setting",FONT1,0,"RGB",2,"RGB",0,0,0,0,254,251,211
+
+^F04,^F03,670,320, 410, 230,"TEG屏蔽功能",FONT0,"RGB","RGB","RGB",0,0,0,254,251,211,0,0,0
+^L10,^F04,715,345,  55,  20,"有效",Font0,0,"RGB",4,"RGB",0,0,0,0,254,251,211
+^L11,^F04,675,395, 170,  20,"屏蔽最大宽度",Font1,0,"RGB",1,"RGB",0,0,0,0,254,251,211
+^L12,^F04,675,445, 225,  20,"切割道宽度极限",Font1,0,"RGB",1,"RGB",0,0,0,0,254,251,211
+^L13,^F04,675,500, 345,  20,"屏蔽感度(1敏感 - 9迟钝)",Font1,0,"RGB",1,"RGB",0,0,0,0,254,251,211
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"勃浪代把计2-2",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!-----	尰岝検	-----
+^L01,^F01,1115,135, 160,  20,"ヘ玡秖(%)",FONT1
+^L02,^L01,1120,160,  40,  20,"甮",FONT1,,,4
+^L03,^L02,1120,190,  40,  20,"弊甮",FONT1,,,4
+?if NCMP #OBL_XY 1
+^L04,^L03,1170,220,  90,  20,"Direction ",FONT1,,,4
+?else
+?endif
+
+!----攚宨-------
+^L90,^F01,660, 50, 430, 610,"",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,251,211
+
+^F02,^L90,665, 55, 420, 500,"勃浪代衡猭",FONT0,"RGB","RGB","RGB",0,0,0,254,251,211,0,0,0
+^L05,^F02,680, 80, 110,  20,"Z1禸",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,251,211
+^L06,^F02,680,110, 110,  20,"Z2禸",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,251,211
+
+^F03,^F02,670,175, 410, 140,"Blade Width Information",FONT0,"RGB","RGB","RGB",0,0,0,254,251,211,0,0,0
+^L07,^F03,715,200,  55,  20,"Τ",FONT0,0,"RGB",4,"RGB",0,0,0,0,254,251,211
+^L08,^L07,705,230, 170,  20,"讽玡 玴",FONT1,0,"RGB",2,"RGB",0,0,0,0,254,251,211
+^L09,^L08,890,230, 170,  20,"individual setting",FONT1,0,"RGB",2,"RGB",0,0,0,0,254,251,211
+
+^F04,^F03,670,320, 410, 230,"TEG姜",FONT0,"RGB","RGB","RGB",0,0,0,254,251,211,0,0,0
+^L10,^F04,715,345,  55,  20,"Τ",Font0,0,"RGB",4,"RGB",0,0,0,0,254,251,211
+^L11,^F04,675,395, 170,  20,"姜程糴",Font1,0,"RGB",1,"RGB",0,0,0,0,254,251,211
+^L12,^F04,675,445, 225,  20,"ち澄笵糴伐",Font1,0,"RGB",1,"RGB",0,0,0,0,254,251,211
+^L13,^F04,675,500, 345,  20,"姜稰(1庇稰 - 9筐秝)",Font1,0,"RGB",1,"RGB",0,0,0,0,254,251,211
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"目橇 眉农 单捞磐2-2",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!-----	?? ??	-----
+^L01,^F01,1115,135, 160,  20,"泅犁 堡樊(%)",FONT1
+^L02,^L01,1120,160,  40,  20,"倡荤",FONT1,,,4
+^L03,^L02,1120,190,  40,  20,"荤堡",FONT1,,,4
+?if NCMP #OBL_XY 1
+^L04,^L03,1170,220,  90,  20,"Direction ",FONT1,,,4
+?else
+?endif
+
+!----??-------
+^L90,^F01,660, 50, 430, 610,"",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,251,211
+
+^F02,^L90,665, 55, 420, 500,"目橇 眉农 舅绊府硫",FONT0,"RGB","RGB","RGB",0,0,0,254,251,211,0,0,0
+^L05,^F02,680, 80, 110,  20,"Z1绵",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,251,211
+^L06,^F02,680,110, 110,  20,"Z2绵",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,251,211
+
+^F03,^F02,670,175, 410, 140,"Blade Width Information",FONT0,"RGB","RGB","RGB",0,0,0,254,251,211,0,0,0
+^L07,^F03,715,200,  55,  20,"蜡瓤",FONT0,0,"RGB",4,"RGB",0,0,0,0,254,251,211
+^L08,^L07,705,230, 170,  20,"泅犁狼 朝 滴膊",FONT1,0,"RGB",2,"RGB",0,0,0,0,254,251,211
+^L09,^L08,890,230, 170,  20,"individual setting",FONT1,0,"RGB",2,"RGB",0,0,0,0,254,251,211
+
+^F04,^F03,670,320, 410, 230,"TEG付胶农",FONT0,"RGB","RGB","RGB",0,0,0,254,251,211,0,0,0
+^L10,^F04,715,345,  55,  20,"蜡瓤",Font0,0,"RGB",4,"RGB",0,0,0,0,254,251,211
+^L11,^F04,675,395, 170,  20,"付胶农 弥措 气",Font1,0,"RGB",1,"RGB",0,0,0,0,254,251,211
+^L12,^F04,675,445, 225,  20,"胶飘府飘 气 茄拌",Font1,0,"RGB",1,"RGB",0,0,0,0,254,251,211
+^L13,^F04,675,500, 345,  20,"付胶农 皑档(1刮皑 - 9敌皑)",Font1,0,"RGB",1,"RGB",0,0,0,0,254,251,211
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Kerf Check Data2-2",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!-----	尰岝検	-----
+^L01,^F01,1115,135, 160,  20,"Current light(%)",FONT1
+^L02,^L01,1120,160,  40,  20,"Dir",FONT1,,,4
+^L03,^L02,1120,190,  40,  20,"Obl",FONT1,,,4
+?if NCMP #OBL_XY 1
+^L04,^L03,1170,220,  90,  20,"Direction ",FONT1,,,4
+?else
+?endif
+
+!----攚宨-------
+^L90,^F01,660, 50, 430, 610,"",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,251,211
+
+^F02,^L90,665, 55, 420, 500,"Kerf Check Algorithm",FONT0,"RGB","RGB","RGB",0,0,0,254,251,211,0,0,0
+^L05,^F02,680, 80, 110,  20,"Z1 axis",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,251,211
+^L06,^F02,680,110, 110,  20,"Z2 axis",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,251,211
+
+^F03,^F02,670,175, 410, 140,"Blade Width Information",FONT0,"RGB","RGB","RGB",0,0,0,254,251,211,0,0,0
+^L07,^F03,715,200,  55,  20,"Apply",FONT0,0,"RGB",4,"RGB",0,0,0,0,254,251,211
+^L08,^L07,705,230, 170,  20,"Present thickness",FONT1,0,"RGB",2,"RGB",0,0,0,0,254,251,211
+^L09,^L08,890,230, 170,  20,"individual setting",FONT1,0,"RGB",2,"RGB",0,0,0,0,254,251,211
+
+^F04,^F03,670,320, 410, 230,"TEG mask",FONT0,"RGB","RGB","RGB",0,0,0,254,251,211,0,0,0
+^L10,^F04,715,345,  55,  20,"Apply",Font0,0,"RGB",4,"RGB",0,0,0,0,254,251,211
+^L11,^F04,675,395, 170,  20,"Max. mask width",Font1,0,"RGB",1,"RGB",0,0,0,0,254,251,211
+^L12,^F04,675,445, 225,  20,"Street width limit",Font1,0,"RGB",1,"RGB",0,0,0,0,254,251,211
+^L13,^F04,675,500, 345,  20,"Mask sensitivity (1 most - 9 least)",Font1,0,"RGB",1,"RGB",0,0,0,0,254,251,211
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!IPU榞忋曈,嵍曈,壓曈,塃曈
+^L70,, 91, 50,  562,    9,"",,0,,,"NBK"
+^L71,^L70, 91, 50,   25,  498,"",,0,,,"NBK"
+^L72,^L70, 91,539,  562,    9,"",,0,,,"NBK"
+^L73,^L70,628, 50,   25,  498,"",,0,,,"NBK"
+
+!Start
+^B11,^F02,1118, 50, 134,  70,"",FONT7,1211
+!Enter
+?if NCMP #KC_READ_ONLY 1
+?else
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+?endif
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+!-----	尰岝検	-----
+^T01,^L02,1165,160,  40,  25,ALU_DIR_NOW, N ,3,*,2,,RYL,,,FONT1
+^T02,^L03,1165,190,  40,  25,ALU_OBL_NOW, N ,3,*,2,,RYL,,,FONT1
+?if NCMP #OBL_XY 1
+^T03,^L04,1125,220,  40,  25,S_OBL_LED_XY,S,3,*,22,,,,,FONT1
+?else
+?endif
+
+?if SCMP $INSTANT_KC_USE YES
+^B29,^F02,1118,440, 134,  70,"InstantKC",,21560,
+?endif
+
+!-----------------------------------------------------------------------
+!^L05,"Z1幉"
+^C05,^L05,790, 75, 225, 320,OP_KERFC[0],N,3,*,,20,,,,#KC_HYOUJI[3]
+^D01,^C05,"Basic","1"
+^D02,^C05,"Reflection","2"
+^D03,^C05,"Reflection+TEG","3"
+^D04,^C05,"Reflection+RCC","5"
+?if SCMP $OP_LGKERFC YES
+^D05,^C05,"Laser Groove","4"
+?endif
+
+!^L06,"Z2幉"
+^C06,^L06,790,105, 225, 320,OP_KERFC[1],N,3,*,,20,,,,#KC_HYOUJI[3]
+^D01,^C06,"Z1","0"
+^D02,^C06,"Basic","1"
+^D03,^C06,"Reflection","2"
+^D04,^C06,"Reflection+TEG","3"
+^D05,^C06,"Reflection+RCC","5"
+?if SCMP $OP_LGKERFC YES
+^D06,^C06,"Laser Groove","4"
+?endif
+
+?if NCMP #KC_READ_ONLY 1
+^K01,^F02,790,135, 110,  40,"",KC_ZOOM[0],N,2,0,,2
+?else	
+?if NCMP #KC_KANTAN[3] 0
+^K01,^F02,790,135, 110,  40,"",KC_ZOOM[0],N,2,0,,0
+?else
+^K01,^F02,790,135, 110,  40,"",KC_ZOOM[0],N,2,0,,2
+?endif
+?endif
+
+?if NCMP #KC_READ_ONLY 1
+^K02,^F02,880,135, 110,  40,"",KC_ZOOM[1],N,2,0,,2
+?else	
+?if NCMP #KC_KANTAN[3] 0
+^K02,^F02,880,135, 110,  40,"",KC_ZOOM[1],N,2,0,,0
+?else
+^K02,^F02,880,135, 110,  40,"",KC_ZOOM[1],N,2,0,,2
+?endif
+^L14,^F02,680,145, 110,  20,"Zoom x2",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,251,211
+^L15,^K01,830,145,  45,  20,"Z1",FONT0,0,"RGB",4,"RGB",0,0,0,0,254,251,211
+^L16,^K02,920,145,  45,  20,"Z2",FONT0,0,"RGB",4,"RGB",0,0,0,0,254,251,211
+
+!^F03,"僽儗乕僪暆忣曬",
+?if NCMP #KC_HYOUJI[3]:0 0 
+^K03,^F03,675,190,  55,  40,"",KC_BLADE_WIDTH_INFO[0],N,1,0,,0
+?else
+^K03,^F03,675,190,  55,  40,"",KC_BLADE_WIDTH_INFO[0],N,1,0,,2
+?endif
+
+^T04,^L08,745,250,  90,  25,BLADE_THICK,N,7.3,MM,1,,RYL,
+^T05,^T04,745,280,  90,  25,BLADE_THIC2,N,7.3,MM,1,,RYL,
+^L17,^T05,840,285,  45,  20,MM[0]:0,FONT0,0,"RGB",1,"RGB",0,0,0,0,254,251,211
+
+^T06,^L09,930,250,  90,  25,KC_BLADE_THICK,N,7.3,MM,#KC_HYOUJI[3],,RYL,
+^T07,^T06,930,280,  90,  25,KC_BLADE_THIC2,N,7.3,MM,#KC_HYOUJI[3],,RYL,
+^L19,^T07,1025,285,  45,  20,MM[0]:0,FONT0,0,"RGB",1,"RGB",0,0,0,0,254,251,211
+^L18,^T04,695,255,  30,  20,"Z1",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,251,211
+^L20,^T05,695,285,  30,  20,"Z2",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,251,211
+
+!^F04,"TEG儅僗僋",
+?if NCMP #KC_READ_ONLY 1
+^K04,^F04,675,335,  55,  40,"",KC_CHIPMASK,S,"YES","NO",,2
+?else	
+?if NCMP #KC_KANTAN[3] 0
+^K04,^F04,675,335,  55,  40,"",KC_CHIPMASK,S,"YES","NO",,0
+?else
+^K04,^F04,675,335,  55,  40,"",KC_CHIPMASK,S,"YES","NO",,2
+?endif
+?endif
+
+!^L11,"儅僗僋嵟戝暆",Font1
+^T08,^L11,700,415,  80,  25,KC_PWIDTH[0],N,6.3,MM,#KC_HYOUJI[3],,RYL,GE=0,LE=1000000,FONT1
+^T09,^T08,785,415,  80,  25,KC_PWIDTH[1],N,6.3,MM,#KC_HYOUJI[3],,RYL,GE=0,LE=1000000,FONT1
+^T10,^T09,870,415,  80,  25,KC_PWIDTH[2],N,6.3,MM,#KC_HYOUJI[3],,RYL,GE=0,LE=1000000,FONT1
+^T11,^T10,955,415,  80,  25,KC_PWIDTH[3],N,6.3,MM,#KC_HYOUJI[3],,RYL,GE=0,LE=1000000,FONT1
+^L21,^T11,1040,420,  45,  20,MM[0],FONT1,0,"RGB",1,"RGB",0,0,0,0,254,251,211
+
+^L22,^T08,700,375,  80,  20,"Ch1",Font1,0,"RGB",5,"RGB",0,0,0,0,254,251,211
+^L23,^T09,785,375,  80,  20,"Ch2",Font1,0,"RGB",5,"RGB",0,0,0,0,254,251,211
+^L24,^T10,870,375,  80,  20,"Ch3",Font1,0,"RGB",5,"RGB",0,0,0,0,254,251,211
+^L25,^T11,955,375,  80,  20,"Ch4",Font1,0,"RGB",5,"RGB",0,0,0,0,254,251,211
+
+!^L12,"僗僩儕乕僩暆尷奅",Font1
+^T12,^L12,700,465,  80,  25,KC_STR_LIM[0],N,6.3,MM,#KC_HYOUJI[3],,RYL,GE=0,LE=1000000,FONT1
+^T13,^T12,785,465,  80,  25,KC_STR_LIM[1],N,6.3,MM,#KC_HYOUJI[3],,RYL,GE=0,LE=1000000,FONT1
+^T14,^T13,870,465,  80,  25,KC_STR_LIM[2],N,6.3,MM,#KC_HYOUJI[3],,RYL,GE=0,LE=1000000,FONT1
+^T15,^T14,955,465,  80,  25,KC_STR_LIM[3],N,6.3,MM,#KC_HYOUJI[3],,RYL,GE=0,LE=1000000,FONT1
+^L26,^T15,1040,470,  45,  20,MM[0],FONT1,0,"RGB",1,"RGB",0,0,0,0,254,251,211
+
+!^L13,"儅僗僋姶搙(1晀姶 - 9撦姶)",Font1
+^T16,^L13,700,520,  40,  25,KC_MSENSE[0],N,1,*,#KC_HYOUJI[3],,RYL,GE=1,LE=9,FONT1
+^T17,^T16,785,520,  40,  25,KC_MSENSE[1],N,1,*,#KC_HYOUJI[3],,RYL,GE=1,LE=9,FONT1
+^T18,^T17,870,520,  40,  25,KC_MSENSE[2],N,1,*,#KC_HYOUJI[3],,RYL,GE=1,LE=9,FONT1
+^T19,^T18,955,520,  40,  25,KC_MSENSE[3],N,1,*,#KC_HYOUJI[3],,RYL,GE=1,LE=9,FONT1
+
+
+@FKEY
+!_OP_IR >>>
+! _OP_IR_KCTEACH >>>>>
+! KERFC NOERROR/POINT偟偨傜偡偖KerfGamma R偟偰栠偡傛偆偵偟偨仌
+! 僨僶僀僗僨乕僞傊偺曐懚偼岝検挷惍夋柺偱傗傞傛偆偵偟偨偺偱偙偙偺張棟偑偄傜側偔側傝傑偟偨
+!?if SCMP $OP_IR YES
+!!KerfGamma傪捛壛
+!^*54,%%0 KerfGamma R,%%5 CmdToIPU "DISPLAY 0 0 1",%%5 drawHairLine "2 C",NSET DTWICE_COM 0,MENU STOP.SDF
+!^*56,%%0 KerfGamma R,%%0 Err,%%0 Initial,%%0 OnStartChk "STOP",%%0 RunCmd "DISP CAMERA HI" , NSET DTWICE_COM 0 , NSET START_STOP 1
+!?if NCMP #KC_READ_ONLY 1
+!^ENT,
+!?else
+!!^ENT,UPDATE_VM,%%2 DevWriteCut 0,%%0 RunCmd "KERFC SET_KC_POINT",SECSEVT 72
+!^ENT,UPDATE_VM,%%0 KerfGamma SW,%%2 DevWriteCut 0,%%0 RunCmd "KERFC SET_KC_POINT",NSET #INSTANT_KC_CHANGE 1,SECSEVT 72
+!?endif
+!?else
+^*54,%%5 CmdToIPU "DISPLAY 0 0 1",%%5 drawHairLine "2 C",NSET DTWICE_COM 0,MENU STOP.SDF
+^*56,%%0 Err,%%0 Initial,%%0 OnStartChk "STOP",%%0 RunCmd "DISP CAMERA HI" , NSET DTWICE_COM 0 , NSET START_STOP 1
+?if NCMP #KC_READ_ONLY 1
+^ENT,
+?else
+!^ENT,UPDATE_VM,%%2 DevWriteCut 0,%%0 RunCmd "KERFC SET_KC_POINT",SECSEVT 72
+^ENT,UPDATE_VM,%%2 DevWriteCut 0,%%0 RunCmd "KERFC SET_KC_POINT",NSET #INSTANT_KC_CHANGE 1,SECSEVT 72
+?endif
+!?endif
+! _OP_IR_KCTEACH <<<<<
+!_OP_IR <<<
+
+?if NCMP #KC_READ_ONLY 1
+?else
+^B15,=^ENT
+?endif
+^B16,=^*54
+^B11,=^*56
+
+?if SCMP $INSTANT_KC_USE YES
+^B29,NCMP #INSTANT_KC_ENABLE 0 && NSET #INSTANT_KC_ENABLE 1, %%5 CmdToIPU "DISPLAY 0 0 1",%%5 drawHairLine "2 C",NSET #INSTANT_KC_CHANGE 1 || NSET #INSTANT_KC_ENABLE 0
+?endif
+
+@LOOP
+NCMP #AUTO_FLAG 0 ,NCMP #AUTO_CT_FLAG 0 && MENU $BACKSDF
+NNCP #CT_STAT 3 && MENU $STOPBAK
+
+@CLOSE
+NSET #INSTANT_KC_ENABLE 0
+SCMP $INSTANT_UPDATE_USE YES, %%2 RDfdOnly
+
+@END

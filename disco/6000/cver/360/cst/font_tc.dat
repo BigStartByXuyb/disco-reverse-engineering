@@ -1,0 +1,78 @@
+;繁体字中国語用　FONT設定ﾌｧｲﾙ
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;FontCSet(多言語対応で使用)
+FONTCSET[0] = 136
+FONTCSET[1] = 136
+FONTCSET[2] = 136
+FONTCSET[3] = 136
+FONTCSET[4] = 136
+FONTCSET[5] = 136
+FONTCSET[6] = 136
+FONTCSET[7] = 136
+FONTCSET[8] = 136
+FONTCSET[9] = 136
+FONTCSET[10] = 136
+FONTCSET[11] = 136
+;;FONT12-15はSDSのアルファベット・数値や段取り替えナビの記号のみ対応。他言語文字使用不可です。
+FONTCSET[12] = 128
+FONTCSET[13] = 128
+FONTCSET[14] = 128
+FONTCSET[15] = 128
+FONTCSET[16] = 128
+;;FONT19は等幅用です。アルファベットのみ対応。繁体には使用不可です
+FONTCSET[19] = 128
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;DefFontCSet(多言語対応で使用)
+DEFFONTCSET = 136
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;FONT名
+FONTNAME[0] = "Microsoft JhengHei"
+FONTNAME[1] = "Microsoft JhengHei"
+FONTNAME[2] = "Microsoft JhengHei"
+FONTNAME[3] = "Microsoft JhengHei"
+FONTNAME[4] = "Microsoft JhengHei"
+FONTNAME[5] = "Microsoft JhengHei"
+FONTNAME[6] = "Microsoft JhengHei"
+FONTNAME[7] = "Microsoft JhengHei"
+FONTNAME[8] = "Microsoft JhengHei"
+FONTNAME[9] = "Microsoft JhengHei"
+FONTNAME[10] = "Microsoft JhengHei"
+FONTNAME[11] = "Microsoft JhengHei"
+;;FONT12-15はSDSのアルファベット・数値や段取り替えナビの記号のみ対応。他言語文字使用不可です。
+FONTNAME[12] = "Meiryo"
+FONTNAME[13] = "Meiryo"
+FONTNAME[14] = "Meiryo"
+FONTNAME[15] = "Meiryo"
+FONTNAME[16] = "Meiryo"
+;;FONT19は等幅用です。アルファベットのみ対応。繁体には使用不可です
+FONTNAME[19] = "MS Gothic"
+;
+;基本的に言語によって変更するのはここまでです。
+;ここから下はなるべく変更しないでください。
+;
+;;;;;;;;;;;;;;;;;;     0,   1,   2,   3,   4,   5,   6,  7,   8,    9,  10,  11,  12,  13,  14,  15,  16, 17, 18, 19
+;;FONT SIZE
+FONTSIZE[20]	= {   10,   9,   8,  14,  16,  10,  12,  16,  14,  12,   7,  32,  11,   9,  12,  10,   8,  0,  0,  9 }
+;;FONT 文字の太さ
+FONTWEIGHT[20]	= { 1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,  0,  0,1000 }
+;;FONT ｲﾀﾘｯｸを使うかどうか　1で使用
+FONTITARIC[20]	= {     0,   0,   0,  0,   0,   1,   0,   1,   1,   1,   0,   0,   0,   0,   0,   0,   0,  0,  0,  0 }
+
+DEFFONTNAME = "Microsoft JhengHei"
+DEFFONTSIZE[0]	= { 10 }
+DEFFONTWEIGHT[0]= { 500 }
+DEFFONTITARIC[0]= { 0}
+
+;;;;;;;;;;;;;;;;;
+;; FONT自動計算名
+;;;;;;;;;;;;;;;;;
+
+FONT_AUTO_NAME[0] = "FONT_AUTO"
+FONT_AUTO_NAME[1] = "FONT_AUTO_SDS_DEV"
+
+;;;;;;;;;;;;;;;;;
+;; FONT使用INDEX設定
+;;;;;;;;;;;;;;;;;
+
+;； 優先順でならべる 
+FONT_AUTO[4] = { 3, 0, 1, 2 }
+FONT_AUTO_SDS_DEV[4] = { 12, 15, 13 ,16 }
+

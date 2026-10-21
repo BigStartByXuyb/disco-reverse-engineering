@@ -1,0 +1,49 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>E1135: カット部リアカバーが開きました。<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>検出内容</h4></th>
+				<td width="500">カット部リアカバーのセーフティスイッチに入力があった</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>検出のタイミング</h4></th>
+				<td width="500">X、Y、Z、θ、スピンナ軸、ロアアーム、アッパーアーム動作中に検知。</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>検出後の機械動作</h4></th>
+				<td width="500">Z軸はアップエンドまで退避。スピンドルは停止。<br/>X、Y、θ、スピンナ軸、ロアアームの駆動は即停止。<br/>アッパーアームは1サイクル動作後停止。切削水は停止。</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>異常内容や<br/>確認箇所</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">こんなときは</th>
+							<th width="150">こんな理由で</th>
+							<th width="150">こうします</th>
+						</tr>
+						<tr>
+							<td rowspan="2">カバーを閉じた状態でもエラーが発生する</td>
+							<td>セーフティスイッチの不良</td>
+							<td>セーフティスイッチを交換する。<br/>弊社サービス部門に連絡</td>
+						</tr>
+						<tr>
+							<td>センサラインの断線</td>
+							<td>弊社サービス部門に連絡</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>エラー発生後の<br/>復帰手順</h4></th>
+				<td width="500">（1）カット部リアカバーを閉める<br/>（2）アラームキャンセル<br/>（3）『START』ボタンで続行、または『EXIT』ボタンで作業を中止する</td>
+			</tr>
+		</table>
+	</body>
+</html>

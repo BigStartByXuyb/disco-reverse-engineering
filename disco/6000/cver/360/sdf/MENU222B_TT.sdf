@@ -1,0 +1,248 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=MENU222B_TT.SDM
+?if NCMP #CP_ENTRY_FLAG 0
+INCLUDE=$INC_INDEX_JOG_ENA:1
+?else
+INCLUDE=$INC_INDEX_JOG_DIS:1
+?endif
+INCLUDE=$INC_INDEX_THETA_DIS:1
+INCLUDE=$INC_INDEX_CST_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+!_OP_IR >>>
+?if SCMP $OP_IR YES
+INCLUDE=SP_Panel.sdf
+?endif
+!_OP_IR <<<
+
+%%6 SetMinPanel
+
+SCMP $ALI_PATRN AB && NSET CLICK_NO_Y 1
+SCMP $ALI_PATRN ABM && NSET CLICK_NO_Y 1
+SCMP $ALI_PATRN ABMacro && NSET CLICK_NO_Y 1
+NSET XIS_LIGHT_DISABLE 1
+
+?if NCMP #TRACING_TEACH_FLAG 0
+ 	SSET GURI_TAWAKU_SDF $PRESENT_SDF
+ 	SSET GURI_TNOMOVE_SDF NULL
+%%5 CmdToIPU "wndset show",%%5 CmdToIPU "wndsize -1",%%5 CmdToIPU "DISPLAY 0 0 1"
+%%0 WMAuto "ENTRY TRACING_TEACH CLEAR"
+ 	?else
+ 	SSET GURI_TAWAKU_SDF NULL
+ 	SSET GURI_TNOMOVE_SDF $PRESENT_SDF
+%%5 CmdToIPU "wndset show",%%5 CmdToIPU "wndsize -1",%%5 CmdToIPU "LIVESTOP HIDE"
+ 	?endif
+
+%%0 RunProc "WATER ON cm"
+NSET ALI_READY 1
+
+ 	%%0 GetContourParamH "0 ALU_CH_ENT"
+!XISÇ…åªç›ÇÃÉEÉFÅ[ÉnÇÉZÉbÉgÇ∑ÇÈ
+%%0 RunProc "COMMON XIS_NOW_WAFER NEWSET"
+!targetview
+DLLNORTN TargetViewDll ViewTeach "1119 386 132 132 MICB" 0
+
+@MAIN
+DISABLE *0A,*0B
+?if NCMP #TRACING_TEACH_FLAG 0
+ENABLE	*01,*02,*04,*05,*06,*07,*08,*10
+DISABLE	*03,*09
+ENABLE	*90
+?else
+ENABLE	*01
+DISABLE	*02,*03,*04,*05,*06,*07,*08,*09,*10
+?endif
+
+ENABLE	*13,*16,*18
+DISABLE	*11,*12,*14,*15,*17,*19,*20
+
+ENABLE	*54,*55,*56
+ENABLE	ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"É~ÉNÉçBÉ^Å[ÉQÉbÉgÉGÉìÉgÉäÅ[ (ÉtÉäÅ[ÉnÉìÉh)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+?if NCMP #TRACING_TEACH_FLAG 0
+^L03,^F01,660, 60, 170,  20,"å∞î˜ãæî{ó¶",
+
+^L04,^F01,675,340, 400,  20,"É^Å[ÉQÉbÉgå`èÛÇ…çáÇÌÇπÇΩé©óRÇ»",,,,2,
+^L05,^L04,675,365, 400,  20,"å`Ç≈É^Å[ÉQÉbÉgÇìoò^Ç≈Ç´Ç‹Ç∑ÅB",,,,3,
+^L06,^L05,675,395, 400,  20,"ìoò^Ç∑ÇÈà íuÇâÊñ íÜêSÇ…çáÇÌÇπÇƒ",,,,2,
+^L07,^L06,675,420, 400,  20,"ÅuäJénÅvÇâüÇµÇƒÇ≠ÇæÇ≥Ç¢ÅB",,,,3,
+
+?else
+
+^L08,^F01,675,115, 400,  20,"å`èÛÇÉhÉâÉbÉOëÄçÏÇ≈éwíËÇµÇΩå„",,,,2,
+^L09,^L08,675,140, 400,  20,"ENTERÇâüÇµÇƒÇ≠ÇæÇ≥Ç¢ÅB",,,,3,
+
+^L10,^L09,675,170, 400,  20,"å`èÛÇÕÉ^Å[ÉQÉbÉgÇÃäOå`Ç¨ÇËÇ¨ÇËÇ…",,,,2,
+^L11,^L10,675,195, 400,  20,"éwíËÇµÇ»Ç¢Ç≈Ç≠ÇæÇ≥Ç¢ÅB",,,,3,
+
+^L12,^L11,675,225, 400,  20,"(å`èÛÉTÉCÉY 16x16 Å` 320x320)",FONT1,,,2,
+
+?endif
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"∏ﬂ±∂Bƒø±Í ∂± (◊‘”…–Œ)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+?if NCMP #TRACING_TEACH_FLAG 0
+^L03,^F01,660, 60, 170,  20,"œ‘Œ¢æµ±∂¬ ",
+
+^L04,^F01,675,340, 400,  20,"ƒ‹πª◊‘”…µÿ—ÿ◊≈ƒø±ÍŒÔ–Œ◊¥Ω¯––µ«¬º",,,,2,
+^L05,^L04,675,365, 400,  20,"",,,,3,
+     
+^L06,^L05,675,395, 400,  20,"«ÎΩ´µ«¬ºŒª÷√“∆∂Ø÷¡ª≠√Ê÷––ƒ∞¥œ¬[ø™ º]",,,,2,
+^L07,^L06,675,420, 400,  20,"",,,,3,
+
+?else
+^L08,^F01,675,115, 400,  20,"Õ®ﬂ^Õœ∂Ø≤Ÿ◊˜÷∏∂®–Œ†Ó∫Û∞¥œ¬ENTERº¸°£,,,,2,
+^L09,^L08,675,140, 400,  20,"",,,,3,
+
+^L10,^L09,675,170, 400,  20,"≤ª“™øø‘⁄ƒø±Í¬÷¿™Õ‚÷∏∂®–Œ†Ó°£",,,,2,
+^L11,^L10,675,195, 400,  20,"",,,,3,
+
+^L12,^L11,675,225, 400,  20,"(Size 16x16 °´ 320x320)",FONT1,,,2,
+
+?endif
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"∞™≠øB•ÿº–√—ßO (¶€•—ßŒ)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+?if NCMP #TRACING_TEACH_FLAG 0
+^L03,^F01,660, 60, 170,  20,"≈„∑L√Ë≠ø≤v",
+
+^L04,^F01,675,340, 400,  20,"Ø‡∞˜¶€•—¶a™uµ€•ÿº–™´ßŒ™¨∂i¶Êµnø˝",,,,2,
+^L05,^L04,675,365, 400,  20,"",,,,3,
+^L06,^L05,675,395, 400,  20,"Ω–±Nµnø˝¶Ï∏m≤æ∞ ¶‹µe≠±§§§ﬂ´ˆ§U[∂}©l]",,,,2,
+^L07,^L06,675,420, 400,  20,"",,,,3,
+
+?else
+^L08,^F01,675,115, 400,  20,"±NßŒ™¨∂i¶Ê©Ï∞ æﬁß@´·´ˆ§UENTER¡‰",,,,2,
+^L09,^L08,675,140, 400,  20,"",,,,3,
+
+^L10,^L09,675,170, 400,  20,"§£≠næa¶b•ÿº–Ω¸π¯•~´¸©wßŒ™¨",,,,2,
+^L11,^L10,675,195, 400,  20,"",,,,3,
+
+^L12,^L11,675,225, 400,  20,"(Size 16x16 °„ 320x320)",FONT1,,,2,
+
+?endif
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"∏∂¿Ã≈©∑Œ B≈∏∞Ÿ ø£∆Æ∏Æ(«¡∏Æ«⁄µÂ)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+?if NCMP #TRACING_TEACH_FLAG 0
+^L03,^F01,660, 60, 170,  20,"«ˆπÃ∞Ê πË¿≤",
+
+^L04,^F01,675,340, 400,  20,"≈∏∞Ÿ «¸≈¬ø° ∏¬√ﬂæÓ ¥ŸæÁ«— ∏æÁ¿∏∑Œ",,,,1,
+^L05,^L04,675,365, 400,  20,"≈∏∞Ÿ¿ª ¡ˆ¡§«“ ºˆ ¿÷Ω¿¥œ¥Ÿ.",,,,3,
+     
+^L06,^L05,675,395, 400,  20,"µÓ∑œ«“ ¿ßƒ°∏¶ »≠∏È ¡ﬂΩ…ø° ∏¬√· »ƒ",,,,2,
+^L07,^L06,675,420, 400,  20,"<Start>πˆ∆∞¿ª ¥≠∑Ø¡÷Ω Ω√ø¿.",,,,3,
+
+?else
+^L08,^F01,675,115, 400,  20,"µÂ∑°±◊«œø© ≈∏∞Ÿ ∏æÁ¿ª ¡ˆ¡§ «— »ƒ",,,,1,
+^L09,^L08,675,140, 400,  20,"ENTERπˆ∆∞¿ª ¥≠∑Ø¡÷Ω Ω√ø¿.",,,,3,
+
+^L10,^L09,675,170, 400,  20,"µÓ∑œ Ω√ µÓ∑œ«œ¥¬ ≈∏∞Ÿ ∏æÁ¿∫",,,,2,
+^L11,^L10,675,195, 400,  20,"Ω«¡¶ ∏æÁ∫∏¥Ÿ ø©¿Ø¿÷∞‘ ¡ˆ¡§«ÿ¡÷Ω Ω√ø¿.",,,,3,
+
+^L12,^L11,675,225, 400,  20,"(Size 16x16 ¢¶ 320x320)",FONT1,,,2,
+
+?endif
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Micro B Target Teach (Freehand)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+?if NCMP #TRACING_TEACH_FLAG 0
+^L03,^F01,660, 60, 170,  20,"Magnification",
+
+^L04,^F01,675,340, 400,  20,"You can register the target ",,,,2,
+^L05,^L04,675,365, 400,  20,"with any shapes.",,,,3,
+     
+^L06,^L05,675,395, 400,  20,"Press "Start" button after",,,,1,
+^L07,^L06,675,420, 400,  20,"bringing the target to the screen center.",,,,3,
+
+?else
+^L08,^F01,675,115, 400,  20,"Press ENTER after specifying ",,,,2,
+^L09,^L08,675,140, 400,  20,"the shapes by drag operation.",,,,3,
+
+^L10,^L09,675,170, 400,  20,"Be sure to leave some room and",,,,1,
+^L11,^L10,675,195, 400,  20,"include the outer shape of ",,,,3,
+
+^L12,^L11,675,225, 400,  20,"the target.(Size 16x16 Å` 320x320)",FONT1,,,2,
+
+?endif
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!IPUògè„ï”,ç∂ï”,â∫ï”,âEï”
+^L70,, 91, 50,  562,    9,"",,0,,,"NBK"
+^L71,^L70, 91, 50,   25,  498,"",,0,,,"NBK"
+^L72,^L70, 91,539,  562,    9,"",,0,,,"NBK"
+^L73,^L70,628, 50,   25,  498,"",,0,,,"NBK"
+
+!^B11,^F02,872, 20,134, 70,"Start",FONT7
+^B12,^F02,1118,128, 134,  70,"",FONT7,1212
+!^B13,^F02,872,180,134, 70,"",FONT7
+!^B14,^F02,872,260,134, 70,"",FONT7
+?if NCMP #TRACING_TEACH_FLAG 0
+?else
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+?endif
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+?if NCMP #TRACING_TEACH_FLAG 0
+^T01,^L03,830, 55,  45,  25,ALU_MAG_NOW,S,2,*,2,,,
+
+^I01,^F01,775,135, 200,  180,"..\img\TracingTeach01.bmp"
+
+^B40,^L07,1118,440, 134,  70,"",FONT1,25422,
+?else
+^I02,^F01,750,250, 250,  200,"..\img\TracingTeach04.bmp"
+
+^B50,^F02,1118,362, 134,  70,"",FONT1,25424,
+^B51,^F02,1118,440, 134,  70,"",FONT1,25423,
+?endif
+@FKEY
+! ±◊≤“›ƒ ﬂ¿∞›Ç™ABÇ»ÇÁÅAYé≤à⁄ìÆã÷é~Ç≈Ç∑ÅB
+^*27,SNCP #CLICK_NO_Y 1 && %%0 ScanKey "INDEX Y- 1000 #SCAN_SPDY" "INDEX Y+S SLOW"
+^*28,SNCP #CLICK_NO_Y 1 && %%0 ScanKey "INDEX Y+ 1000 #SCAN_SPDY" "INDEX Y+S SLOW"
+^*35,SNCP #CLICK_NO_Y 1 && %%0 JogKey "INDEX Y-I"
+^*36,SNCP #CLICK_NO_Y 1 && %%0 JogKey "INDEX Y+I"
+^*43,SNCP #CLICK_NO_Y 1 && %%0 JogKey "INDEX Y-M 480000 #MAX_SPEED"
+^*44,SNCP #CLICK_NO_Y 1 && %%0 JogKey "INDEX Y+M 480000 #MAX_SPEED"
+
+^*54,%%0 ManuFlag,%%0 WMAuto "TEACH RET_B",MENU MENU222B.SDF
+^*56,NSET START_STOP 1
+?if NCMP #TRACING_TEACH_FLAG 0
+^ENT,
+?else
+^ENT,NNCP #ENTRY_FLAG 0 && KEYSIM ^*82 || DLLNORTN TargetViewDll ExitTargetView, %%0 WMAuto "ENTRY TRACING_TEACH END", %%0 MAuto "ENTRY MIC_B MENU223.SDF MENU223.SDF"
+^*82,%%0 WMAuto "ENTRY MIC_B MENU223.SDF MENU223.SDF" || MENU MENU222B_TT.SDF
+?endif
+
+^B16,=^*54
+^B12,=^*56
+^B15,=^ENT
+
+?if NCMP #TRACING_TEACH_FLAG 0
+^B40,NCMP #WORK_THETA 0 && NSET #COMMENT 535 || KEYSIM ^*90
+^*90,NCMP #WORK_THETA 1 && NSET #COMMENT 101 || %%0 WMAuto "ENTRY TRACING_TEACH START", NSET #TRACING_TEACH_FLAG 1, MENU MENU222B_TT.SDF
+?else
+^B50,NCMP #ENTRY_FLAG 0 && %%0 WMAuto "ENTRY TRACING_TEACH CLEAR" || NSET #COMMENT 73
+^B51,%%0 WMAuto "TEACH RET_B", MENU MENU222B_TT.SDF
+?endif
+
+@LOOP
+!targetview
+NCMP #ENTRY_FLAG 3 && %%7 EqWait "MANU_FLAG 0", NSET ENTRY_FLAG 0, NSET CLICK_NO_Y 0,NSET XIS_LIGHT_DISABLE 0,MENU $TEACH_SDF	
+
+@CLOSE
+DLLNORTN TargetViewDll ExitTargetView
+
+@END

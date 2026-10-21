@@ -1,0 +1,243 @@
+! Created with toSDsfm(ver.1.00)
+!>>> _PB_FOCUS
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=J_CNDSUBCT.SDM
+
+%%6 SetMinPanel
+
+%%5 CmdToIPU "wndset show",%%5 CmdToIPU "wndsize -1"
+%%5 CmdToIPU "DISPLAY 0 0 1 0"	! スルー画像表示
+%%5 CmdToIPU "CLEAR 2" ! ヘアラインと田枠を消す
+
+%%0 ComClr
+?if NCMP #LCL_IN6111 0
+NSET ALU_DIR_NOW 25
+NSET ALU_OBL_NOW 0
+%%0 RunCmd "DISP CAMERA HI_Z1"
+%%0 WMAuto "LIGHT NOW"
+%%0 WMAuto "SubCtMeasure /V4S"
+%%0 WMAuto "SubCtMeasure /VM"
+NSET LCL_IN6111 1
+?endif
+
+!ボードがサブC/Tに乗っていても外せるように交換画面ボタン追加
+SSET EP_CHGSDF $PRESENT_SDF
+
+
+@MAIN
+DISABLE	*01,*02,*03,*04,*05,*06,*10
+ENABLE	*07,*08,*09
+ENABLE  *11,*12,*16
+DISABLE	*13,*14,*15,*17,*18,*19,*20
+
+!オペパネボタンが動くように
+ENABLE *23,*24,*25,*26,*27,*28
+ENABLE *31,*32,*33,*34,*35,*36
+ENABLE *39,*40,*41,*42,*43,*44
+
+DISABLE *21,*22,*29,*30
+DISABLE *37,*38,
+
+ENABLE  *54,*55
+ENABLE	*56
+ENABLE	ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"コンディショニング サブC/Tメジャー（フォーカス）",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^L00,660, 45, 480,  25,"顕微鏡フォーカスでC/TとサブC/Tの４隅を測定します",FONT6
+
+^F01,^L01,665, 65, 430, 250,"Z1サブチャックテーブル基準点からの上面差分",FONT0
+^L31,^F01,675, 90, 215, 220,"４隅の上面位置(mm)と差分",FONT0,1,"NBK",2,"RGB",,192,192,192,192,192,192
+
+^L32,^L31,685,165, 120, 20,"*基準点",FONT2,,,5,"RGB",,192,192,192,192,192,192
+
+^L88,^L31,895, 90, 190,115,"C/T 上面位置と差分",FONT0,1,"NBK",2,"RGB",,192,192,192,192,192,192
+^L61,^L88,905,125,  45, 20,"CT上面",FONT1,1,"NBK",1,"RGB",,192,192,192,192,192,192
+^L62,^L61,905,150,  45, 20,"差分",FONT0,1,"NBK",1,"RGB",,192,192,192,192,192,192
+^L63,^L62,905,180,  45, 20,"角度",FONT0,1,"NBK",1,"RGB",,192,192,192,192,192,192
+
+
+^F02,^F01,665,320, 430, 250,"Z2サブチャックテーブル基準点からの上面差分"
+^L35,^F02,675,345, 215, 220,"4隅の上面位置(mm)と差分",FONT0,1,"NBK",2,"RGB",,192,192,192,192,192,192
+
+^L36,^L35,680,495, 120,  20,"*基準点",FONT2,,,8,"RGB",,192,192,192,192,192,192
+
+^L66,^L35,895,345, 190,115, "C/T 上面位置と差分",FONT0,1,"NBK",2,"RGB",,192,192,192,192,192,192
+^L67,^L66,905,380,  45, 20,"CT上面",FONT1,1,"NBK",1,"RGB",,192,192,192,192,192,192
+^L68,^L67,905,405,  45, 20,"差分",FONT0,1,"NBK",1,"RGB",,192,192,192,192,192,192
+^L69,^L68,905,435,  45, 20,"角度",FONT0,1,"NBK",1,"RGB",,192,192,192,192,192,192
+
+
+^L80,^F01,1118,285,124,20,"モード",
+^C01,^L80,1118,305,134,300,SUBCT_MEASURE_MODE,N,,*,,25,,1,,,,UPDATE_VM
+^D01,^C01,"測定",0
+!工場で間違える可能性があるので選択不可にします。（サブCTポン付け可能となるまで）
+!	^D02,^C01,"補正確認",1
+
+
+^L100,^L03, 90,555, 562, 100,"進捗"
+^L101,^L100,100,580, 552, 50,$LCL_SUBCTMES_STAT,FONT0,1,,1
+
+
+@FIELD
+!^F01,"Conditioning Sub C/T Setup by focus",FONT4
+^L00,,  5,  0,1260,  40,"Conditioning Sub C/T Measure (Focus)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^L00,660, 45, 480,  25,"To measure C/T and sub C/T with microscope focus",FONT6
+
+^F01,^L01,665, 65, 430, 250,"Upper surface difference from Z1 sub C/T reference point",FONT0
+^L31,^F01,675, 90, 215, 220,"Sub C/T upper surface position",FONT2,1,"NBK",1,"RGB",,192,192,192,192,192,192
+^L41,^L31,675,105,215, 20,"at 4 corners (mm) and difference ",FONT2,1,"NBK",1,"RGB",,192,192,192,192,192,192
+
+^L32,^L31,685,165, 120, 20,"*Reference point",FONT2,,,3,"RGB",,192,192,192,192,192,192
+
+^L88,^L31,895, 90, 190,115,"C/T upper surface position",FONT2,1,"NBK",1,"RGB",,192,192,192,192,192,192
+^L48,^L88,895,105,190, 20,"and difference",FONT2,1,"NBK",1,"RGB",,192,192,192,192,192,192
+
+^L50,^L88,900,120,  45, 18,"Upper",FONT2,1,"NBK",7,"RGB",,192,192,192,192,192,192
+^L51,^L50,920,133,  30, 20,"surfc",FONT2,1,"NBK",3,"RGB",,192,192,192,192,192,192
+
+^L62,^L61,905,150,  45, 20,"Diff",FONT2,1,"NBK",3,"RGB",,192,192,192,192,192,192
+^L63,^L62,905,180,  45, 20,"Angle",FONT2,1,"NBK",3,"RGB",,192,192,192,192,192,192
+
+
+^F02,^F01,665,320, 430, 250,"Upper surface difference from Z2 sub C/T reference point"
+^L35,^F02,675,345, 215, 220,"Sub C/T upper surface position",FONT2,1,"NBK",1,"RGB",,192,192,192,192,192,192
+^L45,^L35,675,360,215, 20,"at 4 corners (mm) and difference ",FONT2,1,"NBK",1,"RGB",,192,192,192,192,192,192
+
+^L36,^L35,680,495, 120,  20,"*Reference point",FONT2,,,9,"RGB",,192,192,192,192,192,192
+
+^L66,^L35,895,345, 190,115,"C/T upper surface position",FONT2,1,"NBK",1,"RGB",,192,192,192,192,192,192
+^L46,^L66,895,360,190, 20,"and difference",FONT2,1,"NBK",1,"RGB",,192,192,192,192,192,192
+
+^L52,^L66,905,375,  45, 18,"Upper",FONT2,1,"NBK",7,"RGB",,192,192,192,192,192,192
+^L53,^L52,920,388,  30, 20,"surfc",FONT2,1,"NBK",3,"RGB",,192,192,192,192,192,192
+
+^L68,^L67,905,405,  45, 20,"Diff",FONT2,1,"NBK",3,"RGB",,192,192,192,192,192,192
+^L69,^L68,905,435,  45, 20,"Angle",FONT2,1,"NBK",3,"RGB",,192,192,192,192,192,192
+
+^L80,^F01,1118,285,124,20,"Measure mode",
+^C01,^L80,1118,305,134,300,SUBCT_MEASURE_MODE,N,,*,,25,,1,,,,UPDATE_VM
+^D01,^C01,"Measure",0
+!工場で間違える可能性があるので選択不可にします。（サブCTポン付け可能となるまで）
+!	^D02,^C01,"Check",1
+
+
+
+^L100,^L03, 90,555, 562, 100,"Progress"
+^L101,^L100,100,580, 552, 50,$LCL_SUBCTMES_STAT,FONT0,1,,1
+
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+
+^L11,^L31,680,120,  85, 45,$PB_FOCUS_Z1_OFF[0],FONT0,1,"NWH",9,"NBK",,,,,110,109,109
+^T01,^L11,680,120,  85, 25,PB_FOCUS_Z1[0],N,7.3,MM,2,
+!	^L32, ^L11,  +0, +45,  85, 20,"*基準点",FONT2,,,3,"RGB",,192,192,192,192,192,192
+^L12,^L11,800,120,  85, 45,$PB_FOCUS_Z1_OFF[1],FONT0,1,"NWH",9,"RGB",,,,,110,109,109
+^T02,^L12,800,120,  85, 25,PB_FOCUS_Z1[1],N,7.3,MM,2,
+
+^L13,^T01,680,260,  85, 45,$PB_FOCUS_Z1_OFF[3],FONT0,1,"NWH",3,"RGB",,,,,110,109,109
+^T03,^L13,680,280,  85, 25,PB_FOCUS_Z1[3],N,7.3,MM,2,
+^L14,^L13,800,260,  85, 45,$PB_FOCUS_Z1_OFF[2],FONT0,1,"NWH",3,"RGB",,,,,110,109,109
+^T04,^T03,800,280,  85, 25,PB_FOCUS_Z1[2],N,7.3,MM,2,
+
+^L51,^T01,731,190, 100,  2,"",,,,,"NBK"
+^L52,^L51,731,198, 100,  2,"",,,,,"NBK"
+^L53,^L52,731,206, 100,  2,"",,,,,"NBK"
+^L54,^L53,731,214, 100,  2,"",,,,,"NBK"
+^L55,^L54,731,222, 100,  2,"",,,,,"NBK"
+^L56,^L55,731,230, 100,  2,"",,,,,"NBK"
+^L57,^L56,731,238, 100,  2,"",,,,,"NBK"
+
+^B50,^T01,747,180, 70, 70,"",FONT2,"C:\DISCO\6000\Cver\360\img\Z1_1234.bmp"
+
+^T60,^L61,955,120,  85, 25,FOCUS_CTSETUP[0],N,7.3,MM,2,,,
+^L64,^T60,1045,125,  40, 20,MM[0],FONT2,1,"NBK",1,"RGB",,192,192,192,192,192,192
+^T62,^L62,955,145,  85, 25,LCL_PBFOCUS_POS[0],N,7.3,MM,2,,,
+^L64,^T62,1045,150,  40, 20,MM[0],FONT2,1,"NBK",1,"RGB",,192,192,192,192,192,192
+
+^T63,^L63,955,175,  85, 25,FOCUS_CTSETUP_T[0],N,7.3,DEG,2,
+^L64,^T63,1045,180,  40, 20,"°",FONT2,1,"NBK",1,"RGB",,192,192,192,192,192,192
+
+
+
+^L21,^L35,680,375,  85, 45,$PB_FOCUS_Z2_OFF[0],FONT0,1,"NWH",9,"RGB",,,,,110,109,109
+^T11,^L21,680,375,  85, 25,PB_FOCUS_Z2[0],N,7.3,MM,2,
+^L22,^L21,800,375,  85, 45,$PB_FOCUS_Z2_OFF[1],FONT0,1,"NWH",9,"RGB",,,,,110,109,109
+^T12,^L22,800,375,  85, 25,PB_FOCUS_Z2[1],N,7.3,MM,2,
+
+^L23,^T11,680,515,  85, 45,$PB_FOCUS_Z2_OFF[3],FONT0,1,"NWH",3,"NBK",,,,,110,109,109
+^T13,^L23,680,535,  85, 25,PB_FOCUS_Z2[3],N,7.3,MM,2,
+!	^L36, ^L23,  +0, -20,  85, 20,"*基準点",FONT2,,,9,"RGB",,192,192,192,192,192,192
+
+^L24,^L23,800,515,  85, 45,$PB_FOCUS_Z2_OFF[2],FONT0,1,"NWH",3,"RGB",,,,,110,109,109
+^T14,^T13,800,535,  85, 25,PB_FOCUS_Z2[2],N,7.3,MM,2,
+
+^L91,^T11,731,440, 100,  2,"",,,,,"NBK"
+^L92,^L91,731,448, 100,  2,"",,,,,"NBK"
+^L93,^L92,731,456, 100,  2,"",,,,,"NBK"
+^L94,^L93,731,464, 100,  2,"",,,,,"NBK"
+^L95,^L94,731,472, 100,  2,"",,,,,"NBK"
+^L96,^L95,731,480, 100,  2,"",,,,,"NBK"
+^L97,^L96,731,488, 100,  2,"",,,,,"NBK"
+
+^B51,^T11,747,430, 70, 70,"",FONT2,"C:\DISCO\6000\Cver\360\img\Z2_1234.bmp"
+
+^T65,^L67,955,375,  85, 25,FOCUS_CTSETUP[1],N,7.3,MM,2,,,
+^L64,^T65,1045,380,  40, 20,MM[0],FONT2,1,"NBK",1,"RGB",,192,192,192,192,192,192
+^T68,^L68,955,400,  85, 25,LCL_PBFOCUS_POS[1],N,7.3,MM,2,,,
+^L64,^T68,1045,405,  40, 20,MM[0],FONT2,1,"NBK",1,"RGB",,192,192,192,192,192,192
+^T69,^L69,955,430,  85, 25,FOCUS_CTSETUP_T[1],N,7.3,DEG,2,,,
+^L64,^T69,1045,435,  40, 20,"°",FONT2,1,"NBK",1,"RGB",,192,192,192,192,192,192
+
+!ボードがサブC/Tに乗っていても外せるように交換画面ボタン追加
+!SubC/T Board Change
+^B13,^F02,1118,206, 134,  70,"",,32222,
+
+
+!Start
+?if NCMP #MANU_AUTO 0
+^B11,^F02,1118, 50, 134,  70,"",FONT7,1211
+?endif
+!STOP
+^B12,^F02,1118,128,134, 70,"",FONT7,1212
+
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+!IPU枠上辺,左辺,下辺,右辺
+^L70,, 91, 50,  562,    9,"",,0,,,"NBK"
+^L71,^L70, 91, 50,   25,  498,"",,0,,,"NBK"
+^L72,^L70, 91,539,  562,    9,"",,0,,,"NBK"
+^L73,^L70,628, 50,   25,  498,"",,0,,,"NBK"
+
+@FKEY
+^ENT,%%0 ComClr, NCMP #SUBCT_MEASURE_MODE 0 && %%0 WMAuto "SubCtMeasure /V4E",%%1 DmWrite "$ENV_DATA FSDSUBCT DAT $ENV_DDF FSDSUBCT DDF" || NSET COMMENT 73
+!画面から抜けるときはLCL_IN6111落としてください。他の画面で低倍に切り替えられちゃうと元に戻せなくなります。
+^*56,%%0 ManuFlag %%0 Err,%%0 WMAuto "SPNDL OFF", %%0 MAuto "FsdSubct MEASURE 3"
+^*54, %%0 ComClr, %%7 EqWait "MANU_FLAG 0" && %%0 WMAuto "SubCtMeasure /VH", NSET LCL_IN6111 0, %%5 CmdToIPU "wndset hide", %%5 livestop, %%0 RunProc "WATER OFF cm", MENU J_MAINOP.SDF
+
+!ボードがサブC/Tに乗っていても外せるように交換画面ボタン追加
+!画面から抜けるときはLCL_IN6111落としてください。他の画面で低倍に切り替えられちゃうと元に戻せなくなります。
+?if SCMP $PB_BARCODE YES
+^B13,%%0 ComClr ,%%0 S_CLASS_CHK CHGDRS.SDF,%%0 Err,%%0 Initial,%%0 WMAuto "Water OFF WFU", %%0 WMAuto "Spndl OFF",%%0 WMAuto "PBCOMMON STORE_POS",%%0 WMAuto "PBCOMMON MOVE_CHG_POS", NSET LCL_IN6111 0,MENU CHGDRS_PB_BC.SDF
+?else
+^B13,%%0 ComClr ,%%0 S_CLASS_CHK CHGDRS.SDF,%%0 Err,%%0 Initial,%%0 WMAuto "Water OFF WFU", %%0 WMAuto "Spndl OFF",%%0 WMAuto "PBCOMMON STORE_POS",%%0 WMAuto "PBCOMMON MOVE_CHG_POS", NSET LCL_IN6111 0,MENU CHGDRS.SDF
+?endif
+
+
+^B11,=^*56
+^B12,NSET START_STOP 1,
+^B15,=^ENT
+^B16,=^*54
+
+^B50,%%0 ManuFlag, %%0 Err,%%0 WMAuto "SPNDL OFF", %%0 MAuto "FsdSubct MEASURE 1"
+^B51,%%0 ManuFlag, %%0 Err,%%0 WMAuto "SPNDL OFF", %%0 MAuto "FsdSubct MEASURE 2"
+
+
+@END

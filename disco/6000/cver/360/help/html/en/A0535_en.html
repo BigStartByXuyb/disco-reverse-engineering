@@ -1,0 +1,45 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>A0535: Index check Y position error. (Y)<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>What was detected</h4></th>
+				<td width="500">In searching a pattern during Y-direction movement in index checkout, the Y-coordinate exceeded the preset value in the column &lt;INDEX CHECK: PERMISSION&gt; on the ALIGNMENT DATA screen [3.1.3].</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>During what operation it occurred</h4></th>
+				<td width="500">During Y-direction movement in index checkout of auto alignment operation.</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>State after detection</h4></th>
+				<td width="500">Auto alignment operation is temporarily halted.</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>What to do</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">Phenomenon</th>
+							<th width="150">Probable causes</th>
+							<th width="150">Remedy</th>
+						</tr>
+						<tr>
+							<td>The error occurs frequently.</td>
+							<td>The value specified in the column &lt;INDEX CHECK:PERMISSION&gt; on the ALIGNMENT DATA screen [3.1.3] is too small.</td>
+							<td>Correct the value specified in the column &lt;INDEX CHECK: PERMISSION&gt; on the ALIGNMENT DATA screen [3.1.3].</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>Recovery</h4></th>
+				<td width="500">(1) Cancel the alarm, then the ERROR RECOVERY (ALIGNMENT) screen is displayed.<br/>(2) Perform the error recovery steps indicated on the screen.</td>
+			</tr>
+		</table>
+	</body>
+</html>

@@ -1,0 +1,53 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>E1191: 温度補正値が許容値を超えました。<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>検出内容</h4></th>
+				<td width="500">温度補正機能によるワーク切り込み量の自動補正量が、動作データメンテナンス画面［5.3.1］の『温度補正量リミット値』を超えた</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>検出のタイミング</h4></th>
+				<td width="500">カット動作中に検知</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>検出後の機械動作</h4></th>
+				<td width="500">カット動作を一時停止</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>異常内容や<br/>確認箇所</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">こんなときは</th>
+							<th width="150">こんな理由で</th>
+							<th width="150">こうします</th>
+						</tr>
+						<tr>
+							<td rowspan="3">エラーが頻繁に発生する</td>
+							<td>切削水、および冷却水の温度が15°C～30°Cの範囲にない</td>
+							<td>切削水、および冷却水の温度を調整する</td>
+						</tr>
+						<tr>
+							<td>室温が安定していない</td>
+							<td>室温を調整する</td>
+						</tr>
+						<tr>
+							<td>温度センサの故障</td>
+							<td>弊社サービス部門に連絡</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>エラー発生後の<br/>復帰手順</h4></th>
+				<td width="500">（1）アラームキャンセル<br/>（2）一時停止画面から、作業の続行</td>
+			</tr>
+		</table>
+	</body>
+</html>

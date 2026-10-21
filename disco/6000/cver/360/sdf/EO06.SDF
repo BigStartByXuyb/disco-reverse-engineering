@@ -1,0 +1,130 @@
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+%%6 SetMinPanel
+SSET UNIT $UNIT_MODE
+@MAIN
+DISABLE *01,*02,*03,*04,*05,*06,*07,*08,*09,*10,*55,*56,*80,*81,*96,ENT
+ENABLE *54
+@FIELD.JAPANESE
+^L00,,  5,  0, 1260,  40,"DWR捠怣愝掕",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^K01,^F01,100, 50, 225,  50," 桳岠",ENABLE_DWR_COMM,N,1,0
+
+^F02,^K01,100,120, 435, 110,"僱僢僩儚乕僋",
+^L01,^F02,110,155, 160,  50,"(*) Remote host",
+^L02,^L01,110,195, 160,  50,"(*) Port number",
+
+^F03,^F02,100,240, 975, 300,"僄儔乕僠僃僢僋",
+^K02,^F03,110,270, 285,  50," 捠怣僄儔乕",DWR_COMM_ERR,N,1,0
+^O01,^K02,110,320, 285,  50," DWR掆巭",DWR_STOP_ERR,N,1,,,
+^K03,^O01,110,370, 285,  50," 悈幙NG",DWR_WQ_ERR,N,1,0
+
+^L03,^K03,110,440, 225,  50,"掆巭僞僀儈儞僌",
+
+^L04,^L03,630,510, 410,  30,"(*) 抣傪曄峏偡傞応崌偼丄嵞婲摦偑昁梫偱偡丅",
+
+@FIELD.S_CHINESE
+^L00,,  5,  0, 1260,  40,"DWR通讯设定",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^K01,^F01,100, 50, 225,  50," 有效",ENABLE_DWR_COMM,N,1,0
+
+^F02,^K01,100,120, 435, 110,"网络",
+^L01,^F02,110,155, 160,  50,"(*) Remote host",
+^L02,^L01,110,195, 160,  50,"(*) Port number",
+
+^F03,^F02,100,240, 975, 300,"错误检查",
+^K02,^F03,110,270, 285,  50," 通信错误",DWR_COMM_ERR,N,1,0
+^O01,^K02,110,320, 285,  50," DWR停止",DWR_STOP_ERR,N,1,,,
+^K03,^O01,110,370, 285,  50," 水质NG",DWR_WQ_ERR,N,1,0
+
+^L03,^K03,110,440, 225,  50,"停止时间",
+
+^L04,^L03,630,510, 410,  30,"(*) 如果更改该值则需要重新启动",
+
+@FIELD.T_CHINESE
+^L00,,  5,  0, 1260,  40,"DWR硄癟砞﹚",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^K01,^F01,100, 50, 225,  50," Τ",ENABLE_DWR_COMM,N,1,0
+
+^F02,^K01,100,120, 435, 110,"呼蹈",
+^L01,^F02,110,155, 160,  50,"(*) Remote host",
+^L02,^L01,110,195, 160,  50,"(*) Port number",
+
+^F03,^F02,100,240, 975, 300,"岿粇浪琩",
+^K02,^F03,110,270, 285,  50," 硄獺岿粇",DWR_COMM_ERR,N,1,0
+^O01,^K02,110,320, 285,  50," DWR氨ゎ",DWR_STOP_ERR,N,1,,,
+^K03,^O01,110,370, 285,  50," 借NG",DWR_WQ_ERR,N,1,0
+
+^L03,^K03,110,440, 225,  50,"氨ゎ丁",
+
+^L04,^L03,630,510, 410,  30,"(*) 狦э赣玥惠璶穝币笆",
+
+@FIELD.KOREAN
+^L00,,  5,  0, 1260,  40,"DWR 烹脚 汲沥",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^K01,^F01,100, 50, 225,  50," 蜡瓤",ENABLE_DWR_COMM,N,1,0
+
+^F02,^K01,100,120, 435, 110,"匙飘况农",
+^L01,^F02,110,155, 160,  50,"(*) Remote host",
+^L02,^L01,110,195, 160,  50,"(*) Port number",
+
+^F03,^F02,100,240, 975, 300,"俊矾 眉农",
+^K02,^F03,110,270, 285,  50," 烹脚 俊矾",DWR_COMM_ERR,N,1,0
+^O01,^K02,110,320, 285,  50," DWR 沥瘤",DWR_STOP_ERR,N,1,,,
+^K03,^O01,110,370, 285,  50," 荐龙 NG",DWR_WQ_ERR,N,1,0
+
+^L03,^K03,110,440, 225,  50,"沥瘤 鸥捞怪",
+
+^L04,^L03,630,510, 410,  30,"(*) 蔼阑 函版窍绰 版快 犁何泼捞 鞘夸钦聪促.",
+
+@FIELD
+^L00,,  5,  0, 1260,  40,"DWR Communication Setting",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^K01,^F01,100, 50, 225,  50," Enable",ENABLE_DWR_COMM,N,1,0
+
+^F02,^K01,100,120, 435, 110,"Network",
+^L01,^F02,110,155, 160,  50,"(*) Remote host",
+^L02,^L01,110,195, 160,  50,"(*) Port number",
+
+^F03,^F02,100,240, 975, 300,"Error Check",
+^K02,^F03,110,270, 285,  50," Communication error",DWR_COMM_ERR,N,1,0
+^O01,^K02,110,320, 285,  50," DWR stop",DWR_STOP_ERR,N,1,,,
+^K03,^O01,110,370, 285,  50," Water Quality NG",DWR_WQ_ERR,N,1,0
+
+^L03,^K03,110,440, 225,  50,"Stop timing",
+
+^L04,^L03,630,510, 410,  30,"(*) A reboot is required after change.",
+
+@FIELD.COMMON
+^LOF,,5,0,1260,40,"OFFLINE OPTION F6 - VIEW ONLY",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^B14,^F08,1118,284, 134,  70,"",,31630
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+
+!^L01,"(*) Remote host",
+^T01,^L01,285,150,  45,  25,DWR_RemoteNode_IP[0],N,4,,0,,RYL,GE=0,LE=255,
+^L05,^T01,335,160,  20,  25,".",
+^T02,^L05,345,150,  45,  25,DWR_RemoteNode_IP[1],N,4,,0,,RYL,GE=0,LE=255,
+^L06,^T02,395,160,  20,  25,".",
+^T03,^L06,405,150,  45,  25,DWR_RemoteNode_IP[2],N,4,,0,,RYL,GE=0,LE=255,
+^L07,^T03,455,160,  20,  25,".",
+^T04,^L07,465,150,  45,  25,DWR_RemoteNode_IP[3],N,4,,0,,RYL,GE=0,LE=255,
+!^L02,"(*) Port number",	
+^T05,^L02,285,190, 225,  25,DWR_PortNo[0],N,6,,0,,RYL,GE=0,LE=65535,
+
+!^L03,"Stop timing",
+^C01,^L03,260,430, 170, 200,DWR_STOP_TIMING,N,,*,,30
+^D01,^C01,"STOP",1
+^D02,^C01,"CYCLESTOP",2
+
+
+^B16,^F02,1118,596,134,70,"",FONT7,1216
+@FKEY
+^*54,MENU ER10.SDF
+^B16,=^*54
+@END

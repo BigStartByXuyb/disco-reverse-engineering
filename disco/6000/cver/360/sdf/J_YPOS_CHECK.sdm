@@ -1,0 +1,44 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=MENUKEY
+!
+!ボタンのみ記述する事
+!
+!	＜制限＞
+!	ボタン  ：１０
+!	フレーム：１
+!
+@FIELD.COMMON
+^B01,^F1, 58, 15, 134,  70,"",FONT7
+^B02,^F1,228, 15, 134,  70,"",FONT7
+^B03,^F1,398, 15, 134,  70,"",FONT7
+^B04,^F1,568, 15, 134,  70,"",FONT7
+^B05,^F1,738, 15, 134,  70,"",FONT7
+^B101,^F1,908, 15, 134,  70,"",FONT7
+^B06,^F1, 58, 90, 134,  70,"",FONT7
+^B07,^F1,228, 90, 134,  70,"",FONT7
+^B08,^F1,398, 90, 134,  70,"",FONT7
+^B09,^F1,568, 90, 134,  70,"Save-all-data",,21560,1009
+^B10,^F1,738, 90, 134,  70,"",FONT7
+^B102,^F1,908, 90, 134,  70,"",FONT7
+
+^L1,,  5,  1, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L2,,  5,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L3,,1105,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L4,,1265,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L5,,  5,170, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+
+! ここに追加ボタン
+!
+!  該当ボタンの処理を記述
+!
+@FKEY
+?if DLLRTN GCK IsVer1Soft
+^*09, UPDATE_VM, %%2 FDCheck "W", SSET TEMP_ENV_DRIVE $ENV_FDD, DLLRTN GCK YJigSaveAllPast
+?else
+^*09, UPDATE_VM, %%2 DriveSelect "WRITE", DLLRTN GCK YJigSaveAllPast
+?endif
+
+^B09, =^*09
+
+@END

@@ -1,0 +1,63 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>K1854: カーフ幅がブレード幅より太すぎます。［カーフチェックティーチを参照］<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>検出内容</h4></th>
+				<td width="500">カーフ幅がブレード刃厚より広く、かつカーフ幅とブレード刃厚の差がカーフチェックデータ Easy設定画面［3.1.8］の『刃厚±』よりも大きいと認識した</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>検出のタイミング</h4></th>
+				<td width="500">カーフチェック実行時</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>検出後の機械動作</h4></th>
+				<td width="500">カーフチェック停止。X軸は顕微鏡下で待機（一時停止状態）</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>異常内容や<br/>確認箇所</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">こんなときは</th>
+							<th width="150">こんな理由で</th>
+							<th width="150">こうします</th>
+						</tr>
+						<tr>
+							<td rowspan="3">画面を確認するとカーフラインが広い</td>
+							<td>ブレードが欠けている</td>
+							<td>ブレードを交換する</td>
+						</tr>
+						<tr>
+							<td>ハブマウント、またはフランジの端面の状態が悪い</td>
+							<td>端面修正作業を行う</td>
+						</tr>
+						<tr>
+							<td>光量が暗くカーフが広く見える</td>
+							<td>ストップ補正画面で『F4』ボタンを押し、カーフチェックEasy設定1画面を呼び出す。『F7』ボタンで光量調整画面を呼び出し、光量の調整を行う</td>
+						</tr>
+						<tr>
+							<td>チッピングが連続的に大きく発生している</td>
+							<td>ブレード先端、および側面状態が悪い</td>
+							<td>再プリカットを行う</td>
+						</tr>
+						<tr>
+							<td>エラーが頻繁に発生する</td>
+							<td>カーフチェックデータ Easy設定画面［3.1.8］の『刃厚±』の値が小さい</td>
+							<td>カーフチェックデータ Easy設定画面［3.1.8］の『刃厚±』の値を修正する</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>エラー発生後の<br/>復帰手順</h4></th>
+				<td width="500">（1）アラームキャンセル後、エラーリカバリ（カーフチェック）画面を表示する<br/>（2）リカバリ画面に従い、作業を行う</td>
+			</tr>
+		</table>
+	</body>
+</html>

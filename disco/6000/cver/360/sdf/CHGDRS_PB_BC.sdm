@@ -1,0 +1,76 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=MENUKEY
+!
+!ボタンのみ記述する事
+!
+!	＜制限＞
+!	ボタン  ：１０
+!	フレーム：１
+!
+@FIELD
+^L1,,   5,  1, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L2,,   5,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L3,,1105,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L4,,1265,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L5,,   5,170, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+
+!F1
+^B01,^F01,  58,  15, 134,  70,"Move_X_ChgPos",,21560,1001
+!F2
+!Vacuum ON/OFF<Z1>
+^B02,^F01, 228,  15, 134,  70,"",,32191,1002
+!F3
+^B03,^F01, 398,  15, 134,  70,"",,
+!F4
+!Vacuum ON/OFF<Z2>
+^B04,^F01, 568,  15, 134,  70,"",,32192,1004
+!Camera
+^B05,^F01, 738,  15, 134,  70,"",,20170,1005
+^B101,^F01, 908,  15, 134,  70,"",FONT7
+!F6
+^B06,^F01,  58,  90, 134,  70,"",,
+!F7,Light
+^B07,^F01, 228,  90, 134,  70,"",,20560,1007
+!F8,Focus
+^B08,^F01, 398,  90, 134,  70,"",,20460,1008
+!F9,Board_Info
+^B09,^F01, 568,  90, 134,  70,"Board_Info",,21560,1009
+!F10,HELP
+^B10,^F01, 738,  90, 134,  70,"",,31700,1010
+^B102,^F01, 908,  90, 134,  70,"",FONT7
+
+@FKEY
+^*01,%%0 Err,%%0 WMAuto "PBCOMMON MOVE_CHG_POS"
+^*02,%%0 Err,KEYSIM ^*81
+^*03,
+^*04,%%0 Err,KEYSIM ^*82
+^*05,%%5 CmdToIPU "wndset show",%%5 CmdToIPU "wndsize -1",%%5 CmdToIPU "DISPLAY 0 0 1",%%5 CmdToIPU "CLEAR 2"
+^*06,
+!普通に押すとLIGHT.SDFへ 長押しで自動光量 自動光量中に押すと自動光量モード切替
+?if NCMP #IS_FULLAUTO[0] 0
+^*07,NCMP #AUTO_L_FLAG 0 && %%0 KeepDown "" "LIGHT AUTO" "W=2", MENU LIGHT.SDF || NSET AUTO_L_FLAG 2
+?else
+^*07,NCMP #AUTO_L_FLAG 0 && %%0 KeepDown "" "LIGHT AUTO" "W=0", MENU LIGHT.SDF || NSET AUTO_L_FLAG 2
+?endif
+^*08,%%0 KeepDown "" "FOCUS SUPER 50000 #FOCUS_LONG" "W=0", MENU FOCUS.SDF
+^*09,SSET PREV_PBBC_SDF $PRESENT_SDF,MENU PBBC_INFO.SDF
+^*10,MENU CHGDRS_PB_BC_HELP.SDF
+
+^*81,%%0 ComClr,UPDATE_VM,NSET PB_ENFORCE 0, %%0 WMAuto "PBCOMMON BOARD1_VAC"
+^*82,%%0 ComClr,UPDATE_VM,NSET PB_ENFORCE 0, %%0 WMAuto "PBCOMMON BOARD2_VAC"
+
+^B01,=^*01
+^B02,=^*02
+^B03,=^*03
+^B04,=^*04
+^B05,=^*05
+^B06,=^*06
+^B07D,=^*07
+^B08D,=^*08
+^B09,=^*09
+^B10,=^*10
+
+
+@END
+

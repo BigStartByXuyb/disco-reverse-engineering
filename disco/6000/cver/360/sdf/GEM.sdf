@@ -1,0 +1,158 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=GEM.SDM
+
+%%6 SetMinPanel
+SSET UPER_MENU_SDF MENU00.SDF
+SSET GEMMODE_PRIV GEM.SDF
+
+@MAIN
+DISABLE *01
+ENABLE  *02,*03,*04,*05,*06,*07,*08,*09,*10
+!?if SCMP $OP_GEM300 YES
+!ENABLE *10
+!?else
+DISABLE *10
+!?endif
+ENABLE *0B
+DISABLE *0A
+
+ENABLE	*13,*16
+DISABLE	*11,*12,*14,*15,*17,*18,*19,*20
+
+ENABLE  *54
+DISABLE *55,*56
+ENABLE ENT
+@FIELD
+!
+!	c•ûŒüF1005
+!	‰¡•ûŒüF508
+!
+^L00,,  5,  0, 1260,  40,"GEM parameter",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F02,,100, 60, 480, 100,"Communication state",
+^L01,^F02,115, 90, 230,  20,"Function",
+^C01,^L01,345, 80, 210, 200,InitCommState[0],N,,*,,25
+^D01,^C01,"ENABLE",1
+^D02,^C01,"DISABLE",2
+
+^L02,^L01,115,130, 280,  20,"Establish communication timeout",
+^T01,^L02,435,125,  70, 25,GEM_ESTTM[0],N,2,,0,,RYL,GE=1,LE=99,
+^L03,^T01,510,130,  20,  20,"s",
+
+^F03,,100,165, 480,  95,"Transaction",
+
+^L04,^F03,115,195, 180,  20,"Send open max",
+^T02,^L04,345,190, 70, 25,GEM_OTSMAX[0],N,3,,0,,RYL,GE=0,LE=100,
+^L05,^L04,115,230, 180,  20,"Receive open max",
+^T03,^L05,345,225, 70, 25,GEM_OTSRMAX[0],N,3,,0,,RYL,GE=0,LE=100,
+
+^F04,,100,265, 480, 180,"Control state",
+
+^L06,^F04,115,295, 230,  20,"Initial state",
+^C02,^L06,345,285, 210, 200,InitControlState[0],N,,*,,25
+^D01,^C02,"Offline",2
+^D02,^C02,"Online",1
+
+^L07,^L06,115,335, 230,  20,"Online substate",
+^C03,^L07,345,325, 210, 200,OnlineSubState[0],N,,*,,25
+^D01,^C03,"Online/Local",4
+^D02,^C03,"Online/Remote",5
+
+^L08,^L07,115,375, 230,  20,"Offline substate",
+^C04,^L08,345,365, 210, 200,OfflineSubState[0],N,,*,,25
+^D01,^C04,"Equipment Offline",1
+^D02,^C04,"Attempt Online",2
+^D03,^C04,"Host Offline",3
+
+^L09,^L08,115,415, 230,  20,"Online failure",
+^C05,^L09,345,405, 210, 210,OnlineFailure[0],N,,*,,25
+^D01,^C05,"Equipment Offline",1
+^D02,^C05,"Host Offline",3
+
+^F05,,100,450, 480,  60,"TimeOut",
+^L10,^F05,115,480, 180, 20,"Conversation",
+^T05,^L10,345,475,  70, 25,GEM_TO_TC[0],N,3,,0,,RYL,GE=1,LE=120,
+^L11,^T05,420,480,  20, 20,"s",
+
+!-------------------------------------------------------
+^F06,,610, 60, 480,  65,"Communication protocol type",
+^C06,^F06,855, 85, 210, 200,Protocol[0],S,,*,,25
+^D01,^C06,"SECS-I"
+^D02,^C06,"HSMS-SS"
+
+^F07,,610,130, 480, 260,"Option",
+^L12,^F07,625,160, 230,  20,"S1F13/S1F14 Senario",
+^C07,^L12,855,150, 210, 200,COMM_SCENARIO[0],S,,*,,25
+^D01,^C07,"USE"
+^D02,^C07,"PASS"
+
+^L13,^L12,625,200, 160,  20,"Time format",
+^C08,^L13,785,190, 280, 200,TimeFormat[0],N,,*,,25
+^D01,^C08,"12Byte:YYMMDDHHmmss",0
+^D02,^C08,"16byte:YYYYMMDDHHmmsscc",1
+
+^L14,^L13,625,240, 230,  20,"Time set(S2F17)",
+^C09,^L14,855,230, 210, 200,TimeSet[0],S,,*,,25
+^D01,^C09,"ENABLE"
+^D02,^C09,"DISABLE"
+
+^L15,^L14,625,280, 150,  20,"Heart beat",
+^T06,^L15,855,275,  70,  25,HeartBeat[0],N,3,,0,,RYL,GE=0,LE=65535,
+^L16,^T06,930,280,  20,  20,"s",
+
+^L17,^L15,625,320, 230,  20,"S1F13 send at online",
+^C10,^L17,855,310, 210, 200,OnlineS1F13[0],S,,*,,25
+^D01,^C10,"TRUE"
+^D02,^C10,"FALSE"
+
+^L18,^L17,625,360, 230,  20,"AlarmID Offset",
+^C11,^L18,855,350, 210, 200,AlarmIDOffset[0],N,,*,,25
+^D01,^C11,"ENABLE",1
+^D02,^C11,"DISABLE",0
+
+! _GEM300 >>
+!^F08,, 610, 355, 480, 180,"E87 option",
+!^L18,^F08, +15, +30, 230,  20,"E87 function use",
+!^C11,^L18,    , -10, 210, 200,E87_PASS[0],S,,*,,25
+!^D01,^C11,"YES"
+!^D02,^C11,"NO"
+
+!^L19,^L18,  +0, +40, 230,  20,"ID READ HW READY",
+!^C12,^L19,    , -10, 210, 200,IDREAD_PASS[0],S,,*,,25
+!^D01,^C12,"YES"
+!^D02,^C12,"NO"
+
+!^L20,^L19,  +0, +40, 230,  30,"Bypass ID READ",
+!^C13,^L20,    , -10, 210, 200,Bypass_ReadID[0],N,,*,,25
+!^D01,^C13,"TRUE",1
+!^D02,^C13,"FALSE",0
+
+!^L21,^L20,  +0, +40, 230,  30,"SLOTMap HW READY",
+!^C14,^L21,    , -10, 210, 200,SlotMap_PASS[0],S,,*,,25
+!^D01,^C14,"YES"
+!^D02,^C14,"NO"
+! _GEM300 <<
+
+
+!	^F09,, 867,   0, 143, 508,"",FONT4
+^B02,^F11,1118,518, 134,  70,"",,1215
+^B03,^F11,1118,596, 134,  70,"",,1216
+
+@FKEY
+^*54,MENU $GEM_PRIV
+?if SCMP $OP_IGEM YES
+^ENT,DLLNORTN GemFunc BackupGem300State,%%0 SecsParaSet,UPDATE_VM,%%1 DmWrite "$ENV_DATA GEM DAT $ENV_DDF GEM DDF", DLLNORTN GEMini GEMini W COMM, SECS CONFIG, NCMP #InitCommState 1 && DLLNORTN GemFunc Gem300PortInit, MENU GEM2.SDF || DLLNORTN GemFunc GEM300Operation Disable
+?else
+! _GEM300 >>
+^ENT,DLLNORTN GemFunc BackupGem300State,%%0 SecsParaSet,UPDATE_VM,%%1 DmWrite "$ENV_DATA GEM DAT $ENV_DDF GEM DDF", DLLNORTN GEMini GEMini W COMM, NCMP #InitCommState 1 && DLLNORTN GemFunc Gem300PortInit, MENU GEM2.SDF || DLLNORTN GemFunc GEM300Operation Disable
+!^ENT,%%0 SecsParaSet,UPDATE_VM,%%1 DmWrite "$ENV_DATA GEM DAT $ENV_DDF GEM DDF",  DLLNORTN GEMini GEMini W COMM, NCMP #InitCommState 1 && MENU GEM2.SDF 
+! _GEM300 <<
+?endif
+
+^B02,=^ENT
+^B03,=^*54
+@END

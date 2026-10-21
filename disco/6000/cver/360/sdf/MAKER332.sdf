@@ -1,0 +1,238 @@
+! Created with toSDsfm(ver.1.00)
+! >>>>>>>>>> _HEIGHT_ORDER (New File)
+
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=MAKER332.SDM
+SSET UNIT MM
+%%0 ComClr
+%%0 getLaserSensor
+
+!SI-Navigator実行パス
+SSET PATH_CMD_SI_EXE "C:\Program Files\KEYENCE\SI-Navigator\SI-Navigator.exe"
+SSET PATH_CMD_SIT_EXE "C:\Program Files\KEYENCE\SI-NavigatorT\SI-NavigatorT.exe"
+SSET PATH_CMD_SI3_EXE "C:\Program Files\KEYENCE\SI-Navigator3\SI-Navigator3.exe"
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE	*01,*02,*03,*05,*04,*06,*07,*08
+DISABLE	*09,*10
+
+ENABLE *DEV_OPEN
+ENABLE  *11,*12,*13
+DISABLE	*14,*15,*16,*17,*18,*19,*20
+
+DISABLE *21,*22,*23,*24,*25,*26,*27,*28,*29,*30
+DISABLE *31,*32,*33,*34,*35,*36,*37,*38,*39,*40
+DISABLE	*41,*42,*43,*44
+
+ENABLE  *54,*55
+DISABLE *56
+ENABLE	ENT
+
+@FIELD.JAPANESE
+^F01,    ,100, 70, 435, 290,"レーザー変位計データ",
+
+^L01,^F01,110,100, 160,  20,"測定モード"
+^L02,^F01,110,150, 160,  20,"ターゲット変位"
+
+^L03,^F01,110,190, 160,  20,"シリンダレス"
+!MaskSetting
+^L04,^F01,110,240, 160,  20,"マスク位置"
+
+^F02,    ,100,370, 435, 150,"レーザー変位計選択",
+^L05,^F02,110,400, 160,  20,"変位計タイプ"
+
+^L06,^F02,110,460, 455,  20,"・SEC:輸出規制該当品"
+^L07,^F02,110,490, 455,  20,"・NSEC:輸出規制非該当品"
+
+^K01,,570, 70, 455,  40,"イニシャル時通信チェック",INIT_CHK,S,"YES","NO",
+
+^L20,^F01,570,150, 205,  20,"CCSウォータ時間",
+
+?if SCMP $OP_PB_SUBCT YES
+^F03,^F01,550,170, 525, 165,"サブC/T 測定値",
+^L09,^F03,690,200, 250,  20,"Z1側:"
+^L10,^F03,690,235, 250,  20,"Z2側:"
+^L11,^F03,600,270, 250,  20,"中央(F/C CCS):"
+
+^L12,^F03,690,305, 110,  20,"傾き:"
+?endif
+
+^F04,^F01,550,355, 525, 195,"RTEX設定",
+^L13,^F03,570,400, 250,  20,"RTEXハイト補正"
+^L14,^F03,595,435, 250,  20,"X時間ずれ補正(＋でカット遅延):"
+^L15,^F03,595,465, 250,  20,"X位置ずれ補正(＋でカット遅延):"
+
+@FIELD
+^F01,    ,100, 70, 435, 290,"Laser Displacement Gauge Data",
+
+^L01,^F01,110,100, 160,  20,"Measurement mode"
+^L02,^F01,110,150, 160,  20,"Target distance"
+
+^L03,^F01,110,190, 160,  20,"Cylinderless"
+
+!MaskSetting
+^L04,^F01,110,240, 160,  20,"Mask position"
+
+^F02,    ,100,370, 435, 150,"Laser displacement gauge select",
+^L05,^F02,110,400, 160,  20,"Laser gauge type"
+
+?if SCMP $LANG JAPANESE
+^L06,^F02,110,460, 455,  20,"(*)SEC: Subject to Export Control"
+^L07,^F02,110,490, 455,  20,"(*)NSEC: Not Subject to Export Control"
+?elseif SCMP $LANG S_CHINESE
+^L06,^F02,110,460, 455,  20,"(*)SEC: Subject to Export Control"
+^L07,^F02,110,490, 455,  20,"(*)NSEC: Not Subject to Export Control"
+?elseif SCMP $LANG T_CHINESE
+^L06,^F02,110,460, 455,  20,"(*)SEC: Subject to Export Control"
+^L07,^F02,110,490, 455,  20,"(*)NSEC: Not Subject to Export Control"
+?elseif SCMP $LANG KOREAN
+^L06,^F02,110,460, 455,  20,"(*)SEC: Subject to Export Control"
+^L07,^F02,110,490, 455,  20,"(*)NSEC: Not Subject to Export Control"
+?elseif SCMP $LANG ENGLISH
+^L06,^F02,110,460, 455,  20,"(*)SEC: Subject to Export Control"
+^L07,^F02,110,490, 455,  20,"(*)NSEC: Not Subject to Export Control"
+?endif
+
+^K01,,570, 70, 455,  40,"Connection Check",INIT_CHK,S,"YES","NO",
+
+^L20,^F01,570,150, 205,  20,"CCS water time",
+
+?if SCMP $OP_PB_SUBCT YES
+^F03,^F01,550,170, 525, 165,"SUB C/T Measurement Results",
+^L09,^F03,690,200, 250,  20,"Z1 side:"
+^L10,^F03,690,235, 250,  20,"Z2 side:"
+^L11,^F03,600,270, 250,  20,"Center(F/C CCS):"
+
+^L12,^F03,690,305, 110,  20,"Tilt:"
+?endif
+
+^F04,^F01,550,355, 525, 195,"RTEX Settings",
+^L13,^F03,570,400, 250,  20,"Height correction"
+^L14,^F03,595,435, 250,  20,"X time offset(+ ... cut delay)"
+^L15,^F03,595,465, 250,  20,"X pos. offset(+ ... cut delay)"
+
+
+@FIELD.COMMON
+^L00,,  5,  0, 1100,  40,"Maker Data LSD2",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L3,^L99,1105,  0, 160, 40,"",FONT4,0,$TITLE_C,5,$TITLE_BACK_C
+!^B11,^F02,872, 20,134, 70,"Start",FONT7
+!^B12,^F02,872,100,134, 70,"Stop",FONT7
+!^B13,^F02,872,180,134, 70,"",FONT7
+!^B14,^F02,872,260,134, 70,"",FONT7
+!SI-Navigator
+^B11,^F01,1118, 50, 134,  70,"SI-Navigator",,21560
+!SI-NavigatorT
+^B12,^F01,1118,128, 134,  70,"SI-NavigatorT",,21560
+!SI-Navigator3
+^B13,^F01,1118,206, 134,  70,"SI-Navigator3",,21560
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+!laserMeasureで起動されるセンサインスタンスを表示
+^L13,^F01,1118,305,  80,  20,"TYPE:"
+^T12,^F01,1173,303,  80,  20,LSD_INSTANCE,S,10,*,20031,,RYL
+
+!^L01,^F01, 20, 60,140, 20,"測定モード"
+!^L01,^F01, 20, 90,140, 20,"屈折率"
+!^T10,^F01,220, 50,100, 25,LASER_MNT_START,N,8.3,MM,0,,RYL
+^C01,^F01,340, 90, 160, 110,LSD_KIND,S,9,*,FONT0,35,,1,,0,
+^D01,^C01,"SURFACE","SURFACE"
+?if SCMP $OP_LSD_THICK YES
+^D02,^C01,"THICK","THICK"
+?endif
+
+^T10,^F01,340,140, 110,  25,LASER_TARPOS,N,8.3,MM,0,,RYL
+^L11,^F01,460,150,  45,  20,"mm",
+
+!^L02,^F02, 20, 150,140,20,"シリンダレス"
+^C02,^F01,340,180, 110, 110,LSD_CYLLESS,S,9,*,FONT0,35,,1,,0,
+^D01,^C02,"YES","YES"
+^D02,^C02,"NO","NO"
+!MaskSetting
+^L01,^F01,305,240, 160,  20,"LO"
+^L01,^F01,305,270, 160,  20,"HI"
+
+^T10,^F01,350,230, 110,  25,LMASK_LO,N,8.3,MM,0,,RYL,,
+^L11,^F01,480,240,  45,  20,MM[0],
+^T10,^F01,350,260, 110,  25,LMASK_HI,N,8.3,MM,0,,RYL,,
+^L11,^F01,480,270,  45,  20,MM[0],
+
+^C03,^F02,340,390, 160, 110,LSD_SENSOR_KIND,S,9,*,FONT0,35,,1,,0,
+^D01,^C03,"SI-F SEC","SIF"
+^D03,^C03,"SI-F NSEC","SI3"
+^D02,^C03,"SI-T","SIT"
+! _LSD_MULTI_LAYER >>>>> [多層膜モード]
+^D04,^C03,"SI-T MULTI","SIT_MULTI"
+! _LSD_MULTI_LAYER <<<<<
+
+^T41,^F01,765,145, 100,  25,CCS_WATER_TIME,N,5,*,0,,RYL,GE=0,LE=99999
+^L61,^F01,875,150,  55,  30,"ms",
+
+?if SCMP $OP_PB_SUBCT YES
+!サブC/T(Z1側)の測定値
+^T15,^F05,755,190, 110,  25,LSD_SUB1_POS,N,8.3,MM,2,,,,
+^L20,^F05,880,200,  45,  20,MM[0],
+
+!サブC/T(Z2側)の測定値
+^T16,^F05,755,225, 110,  25,LSD_SUB2_POS,N,8.3,MM,2,,,,
+^L21,^F05,880,235,  45,  20,MM[0],
+
+!CCS サブC/T(中央)の測定値
+^T17,^F05,755,260, 110,  25,LSD_SUB_POSW,N,8.3,MM,2,,,,
+^L22,^F05,880,270,  45,  20,MM[0],
+
+!サブC/T(Z1側、Z2側、中央)の傾き
+^T23,^F05,755,295, 110,  25,LSD_SUB_TILT,N,8.3,DEG,2,,,,
+
+?if SCMP $LANG JAPANESE
+^L19,^F05,880,300,  20,  20,"°",
+?elseif SCMP $LANG S_CHINESE
+^L19,^F05,880,300,  20,  20,"｡・,
+?elseif SCMP $LANG T_CHINESE
+^L19,^F05,880,300,  20,  20,"｢X",
+?elseif SCMP $LANG KOREAN
+^L19,^F05,880,300,  20,  20,"｡ﾆ",
+?elseif SCMP $LANG ENGLISH
+^L19,^F05,880,300,  20,  20,"°",
+?endif
+?endif
+
+!^L19,^F05,480,350,220,20,"RTEXハイト補正"
+^C04,^F01,805,385, 110, 110,LSD_RTEX_CORRECT,S,9,*,FONT0,35,,1,,0,
+^D01,^C04,"YES","YES"
+^D02,^C04,"NO","NO"	
+^T25,^F05,805,430, 110,  25,HIC_XTIME_OFFSET,N,4,*,0,,RYL,GE=-999,LE=999
+^L23,^F05,930,435,  45,  20,"ms",
+^T36,^F05,805,460, 110,  25,HIC_XPOS_OFFSET,N,8.3,MM,0,,RYL,,,
+^L33,^F05,930,465,  45,  20,"mm",
+^B47,^F01,570,490, 140,  40,"DUMP",,
+
+@FKEY
+!SI-Navigator
+^*11,PROCESS $PATH_CMD_SI_EXE
+!SI-NavigatorT
+^*12,PROCESS $PATH_CMD_SIT_EXE
+!SI-Navigator3
+^*13,PROCESS $PATH_CMD_SI3_EXE
+
+^*54,MENU Maker33.SDF
+! _LSD_MULTI_LAYER >>>>>
+!^ENT,NSET INITIALF 0,UPDATE_VM,%%1 DmWrite "$ENV_DATA MAKER DAT $ENV_DDF MAKER DDF",%%0 RunProc "Syoki XYZTNFCESVWU"
+!^ENT,NSET INITIALF 0,UPDATE_VM,%%1 DmWrite "$ENV_DATA MAKER DAT $ENV_DDF MAKER DDF",%%0 RunProc "Syoki XYZTNFCESVWU", %%0 setLaserSensor && MENU MAKER3321
+^ENT,NSET INITIALF 0,UPDATE_VM,%%1 DmWrite "$ENV_DATA MAKER DAT $ENV_DDF MAKER DDF",%%0 RunProc "Syoki XYZTNFCESVWU",%%0 RunProc "ALI_LSD CHANGEPEAKMODE", %%0 setLaserSensor && MENU MAKER3321
+! _LSD_MULTI_LAYER <<<<<
+
+^B11,=^*11
+^B12,=^*12
+^B13,=^*13
+^B16,=^*54
+^B15,=^ENT
+
+^B47,UPDATE_VM,%%0 RunProc "Common DUMP"
+
+@END

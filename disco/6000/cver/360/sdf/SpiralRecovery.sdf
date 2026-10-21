@@ -1,0 +1,70 @@
+! Created with toSDsfm(ver.1.00)
+! _ALI_CSP 追加
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+
+%%6 SetMinPanel
+NSET EXIT 0
+%%5 CmdToIPU "wndset show",%%5 CmdToIPU "livestop hide",%%5 CmdToIPU "show 2"
+%%5 CmdToIPU "SPIRAL_RECOVERY_OPERATION 2 1",
+DLLNORTN TargetViewDll ViewTeach "1119 386 132 132 MACA" 0
+
+@MAIN
+DISABLE *0A,*0B
+
+DISABLE	*01,*02,*03,*04,*05,*06,*07,*08,*09,*10
+ENABLE *DEV_OPEN
+DISABLE	*11,*12,*14,*15,*17,*18,*19,*20
+
+ENABLE	*23,*24,*25,*26,*27,*28
+ENABLE	*39,*40
+ENABLE	*41,*42,*43,*44
+DISABLE *21,*22,*29,*30,*37,*38
+DISABLE *31,*32,*33,*34,*35,*36
+ENABLE	*54,*55,*56
+ENABLE	ENT
+
+@FIELD.JAPANESE
+^L01,^F01,730, 55, 345,  30,"エラーポイント選択",FONT4
+
+^L02,^F01,730,140, 345,  30,"マクロターゲットの",FONT9
+^L03,^F01,730,165, 345,  30,"位置をクリックしてください。",FONT9
+^L04,^F01,730,195, 345,  30,"クリックした位置に",FONT9
+^L05,^F01,730,220, 345,  30,"移動します。",FONT9
+
+
+@FIELD
+^L01,^F01,730, 55, 345,  30,"Select Error Point",FONT4
+
+^L02,^F01,730,140, 345,  30,"Please click the position of",FONT9
+^L03,^F01,730,165, 345,  30,"the macro target.",FONT9
+^L04,^F01,730,195, 345,  30,"The microscope will move to",FONT9
+^L05,^F01,730,220, 345,  30,"the clicked position.",FONT9
+
+@FIELD.COMMON
+
+!^B11,^F02,872, 20,134, 70,"Start",FONT7
+!Stop
+!^B12,^F02,872,100,134, 70,"",FONT7,1212
+!^B13,^F02,872,180,134, 70,"",FONT7
+!^B14,^F02,872,260,134, 70,"",FONT7
+!Enter
+!^B15,^F02,872,340,134, 70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+@FKEY
+^*54,%%0 Initial,MENU $RECALI_SDF
+
+^B16,=^*54
+
+@LOOP
+NCMP #SPIRAL_REC_SEQ 2,NSET #SPIRAL_REC_SEQ 3, NSET RECVERF 7 , MENU MANUALI3.SDF
+
+@CLOSE
+%%5 CmdToIPU "SPIRAL_RECOVERY_OPERATION 2 0",
+DLLNORTN TargetViewDll ExitTargetView
+
+@END

@@ -1,0 +1,315 @@
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=BASIC.SDM
+%%6 SetMinPanel
+@MAIN
+DISABLE *01,*02,*03,*04,*05,*06,*07,*08,*09,*10,*11,*12,*13,*14,*31,*32,*51,*52,*53,*55,*56,*57,*70,*71,*72,*73,*74,*75,ENT
+ENABLE *54
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"儅僯儏傾儖丂僆儁儗乕僔儑儞     (2.0)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+?if SCMP $OP_DBG YES	
+^L30,^L00,100,  1,  100,  20,"",FONT0,1,$TITLE_C,5,$TITLE_BACK_C
+^L31,^L30,100, 11,  100,  20,"僼儗乕儉斃憲",FONT0,1,$TITLE_C,2,$TITLE_BACK_C
+^L32,^L30,200,  1,  100,  20,"",FONT0,1,$TITLE_C,5,$TITLE_BACK_C
+^L33,^L32,200, 11,  100,  20,"儚乕僋斃憲",FONT0,1,$TITLE_C,2,$TITLE_BACK_C
+?endif
+
+?if SCMP $OP_GEM300 "YES"
+?if NNCP #LP_GEM300_USE 0
+^L01,^F01,1110, 90, 165,  20,"儘乕僪億乕僩No.",
+?else
+?if NCMP #OP_DC 1
+^L01,^F01,1110, 90, 165,  20,"僇僙僢僩",
+?else
+^L01,^F01,1110, 90, 165,  20,"僙僢僩 僇僙僢僩悢",
+?endif
+?endif
+?else
+^L01,^F01,1110, 90, 165,  20,"僙僢僩 僇僙僢僩悢",
+?endif
+^L02,^L01,1110,160, 165,  20,"奐巒僇僙僢僩抜悢",
+
+
+! Cassette
+^L40,^L02,1110,230,  180,  20,"尰嵼偺僇僙僢僩",
+
+?if SCMP $OP_ALICSP YES
+! _ALI_CSP 捛壛
+^L05,^L40,1110,300, 165,  20,"張棟偡傞儚乕僋No."
+?endif
+
+! CT_W_CURTAIN
+?if SCMP $OP_CT_W_CURTAIN YES
+?if SCMP $CT_W_CURTAIN_PASS YES
+^B12,^F01,310,480,160,160,"儚乕僋姡憞杊巭",,31560,1012
+?endif
+?endif
+
+! Idle
+^B13,^F01,510,480,160,160,"傾僀僪儕儞僌",,31560,1013
+
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"手动操作   (2.0)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+?if SCMP $OP_DBG YES	
+^L30,^L00,100,  1,  100,  20,"框架",FONT0,1,$TITLE_C,5,$TITLE_BACK_C
+^L31,^L30,100, 16,  100,  20,"搬送",FONT0,1,$TITLE_C,5,$TITLE_BACK_C
+^L32,^L30,200,  1,  100,  20,"加工物 ",FONT0,1,$TITLE_C,5,$TITLE_BACK_C
+^L33,^L32,200, 16,  100,  20,"搬送",FONT0,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+
+?if SCMP $OP_GEM300 "YES"
+?if NNCP #LP_GEM300_USE 0
+^L01,^F01,1110, 90, 165,  20,"装载口序号.",
+?else
+?if NCMP #OP_DC 1
+^L01,^F01,1110, 90, 165,  20,"晶片盒",
+?else
+^L01,^F01,1110, 90, 165,  20,"晶片盒设置数",
+?endif
+?endif
+?else
+^L01,^F01,1110, 90, 165,  20,"晶片盒设置数",
+?endif
+^L02,^L01,1110,160, 165,  20,"加工开始层数",
+
+^L40,^L02,1110,230,  180,  20,"目前的晶片盒",
+
+?if SCMP $OP_ALICSP YES
+! _ALI_CSP 捛壛
+^L05,^L40,1110,300, 165,  20,"加工物No."
+?endif
+
+! CT_W_CURTAIN
+?if SCMP $OP_CT_W_CURTAIN YES
+?if SCMP $CT_W_CURTAIN_PASS YES
+^B12,^F01,310,480,160,160,"加工物防止干燥",,31560,1012
+?endif
+?endif
+! Idle
+^B13,^F01,510,480,160,160,"空转",,31560,1013
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"も笆巨   (2.0)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+?if SCMP $OP_DBG YES	
+^L30,^L00,100,  1,  100,  20,"臟",FONT0,1,$TITLE_C,5,$TITLE_BACK_C
+^L31,^L30,100, 16,  100,  20,"穐癳",FONT0,1,$TITLE_C,5,$TITLE_BACK_C
+^L32,^L30,200,  1,  100,  20," ",FONT0,1,$TITLE_C,5,$TITLE_BACK_C
+^L33,^L32,200, 16,  100,  20,"穐癳",FONT0,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+
+?if SCMP $OP_GEM300 "YES"
+?if NNCP #LP_GEM300_USE 0
+^L01,^F01,1110, 90, 165,  20,"杆更腹.",
+?else
+?if NCMP #OP_DC 1
+^L01,^F01,1110, 90, 165,  20,"垂舶",
+?else
+^L01,^F01,1110, 90, 165,  20,"垂舶砞竚计",
+?endif
+?endif
+?else
+^L01,^F01,1110, 90, 165,  20,"垂舶砞竚计",
+?endif
+^L02,^L01,1110,160, 165,  20,"秨﹍糷计",
+
+^L40,^L02,1110,230,  180,  20,"ヘ玡垂舶",
+
+?if SCMP $OP_ALICSP YES
+! _ALI_CSP 捛壛
+^L05,^L40,1110,300, 165,  20,"No."
+?endif
+
+! CT_W_CURTAIN
+?if SCMP $OP_CT_W_CURTAIN YES
+?if SCMP $CT_W_CURTAIN_PASS YES
+^B12,^F01,310,480,160,160,"ňゎ爱狸",,31560,1012
+?endif
+?endif
+! Idle
+^B13,^F01,510,480,160,160,"锣",,31560,1013
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"概春倔 坷欺饭捞记     (2.0)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+?if SCMP $OP_DBG YES	
+^L30,^L00,100,  1,  100,  20,"橇饭烙",FONT0,1,$TITLE_C,5,$TITLE_BACK_C
+^L31,^L30,100, 16,  100,  20,"橇饭烙 馆价",FONT0,1,$TITLE_C,5,$TITLE_BACK_C
+^L32,^L30,200,  1,  100,  20,"况农",FONT0,1,$TITLE_C,5,$TITLE_BACK_C
+^L33,^L32,200, 16,  100,  20,"况农 馆价",FONT0,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+
+?if SCMP $OP_GEM300 "YES"
+?if NNCP #LP_GEM300_USE 0
+^L01,^F01,1110, 90, 165,  20,"肺靛 器飘 No.",
+?else
+?if NCMP #OP_DC 1
+^L01,^F01,1110, 90, 165,  20,"墨技飘",
+?else
+^L01,^F01,1110, 90, 165,  20,"技飘 墨技飘 荐",
+?endif
+?endif
+?else
+^L01,^F01,1110, 90, 165,  20,"技飘 墨技飘 荐",
+?endif
+^L02,^L01,1110,160, 165,  20,"矫累 墨技飘 浇吩荐",
+
+^L40,^L02,1110,230,  180,  20,"泅犁 墨技飘",
+
+?if SCMP $OP_ALICSP YES
+! _ALI_CSP ??
+^L05,^L40,1110,300, 165,  20,"贸府且 况农 No."
+?endif
+
+! CT_W_CURTAIN
+?if SCMP $OP_CT_W_CURTAIN YES
+?if SCMP $CT_W_CURTAIN_PASS YES
+^B12,^F01,310,480,160,160,"F12 况农 扒炼 规瘤 悼累",FONT2,31560,
+?endif
+?endif
+
+^B13,^F01,510,480,160,160,"酒捞甸傅",,31560,1013
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Manual Operation     (2.0)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+?if SCMP $OP_DBG YES	
+^L30,^L00,100,  1,  100,  20,"Frame",FONT0,1,$TITLE_C,5,$TITLE_BACK_C
+^L31,^L30,100, 16,  100,  20,"Transfer",FONT0,1,$TITLE_C,5,$TITLE_BACK_C
+^L32,^L30,200,  1,  100,  20,"Workpiece ",FONT0,1,$TITLE_C,5,$TITLE_BACK_C
+^L33,^L32,200, 16,  100,  20,"Transfer",FONT0,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+
+?if SCMP $OP_GEM300 "YES"
+?if NNCP #LP_GEM300_USE 0
+^L01,^F01,1110, 90, 165,  20,"Lord Port No.",
+?else
+?if NCMP #OP_DC 1
+^L01,^F01,1110, 90, 165,  20,"Cassette",
+?else
+^L01,^F01,1110, 90, 165,  20,"# of cassette set",
+?endif
+?endif
+?else
+^L01,^F01,1110, 90, 165,  20,"# of cassette set",
+?endif
+^L02,^L01,1110,160, 165,  20,"Starting cst slot",
+
+^L40,^L02,1110,230,  180,  20,"Detected Cassette",
+
+?if SCMP $OP_ALICSP YES
+! _ALI_CSP 捛壛
+^L05,^L40,1110,300, 165,  20,"Workpiece No."
+?endif
+
+! CT_W_CURTAIN
+?if SCMP $OP_CT_W_CURTAIN YES
+?if SCMP $CT_W_CURTAIN_PASS YES
+^B12,^F01,310,480,160,160,"KeepWorkWet",,31560,1012
+?endif
+?endif
+! Idle
+^B13,^F01,510,480,160,160,"Idling",,31560,1013
+
+@FIELD.COMMON
+^LOF,,5,0,1260,40,"OFFLINE MANUAL PREVIEW (2.0)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+?if SCMP $OP_DBG YES	
+^L34,^L30,105, 34,   90,   2,"",,4,,,$FSIZE_FC_BACK_C
+^L35,^L32,205, 34,   90,   2,"",,4,,,$FSIZE_HC_BACK_C
+?endif
+
+
+! Cassette
+^L41,^L40,1110,250, 150, 25,S_CST_STAT,FONT2,1,,5,$CST_STAT_BACK_C,1,
+
+!Load,F1
+^B01,^F01,110, 80, 160, 160,"",FONT7,30480,1001
+?if %%0 FOUPCheck "OPTION"
+^K01,^L00,1110, 50, 130,  25,"FOUP Opener"     ,FOUP_PASS  ,S,"YES","NO",,2,,
+!	^K01,^B01, +20,+163 , 205,  25,"FOUP Opener"     ,FOUP_PASS  ,S,"YES","NO",,2,,
+?endif
+
+!Teach,F2
+^B02,^F01,310, 80, 160, 160,"",FONT7,30910,1002
+!Alignment,F3
+^B03,^F01,510, 80, 160, 160,"",FONT7,30010,1003
+!Cutting Auto,F4
+^B04,^F01,710, 80, 160, 160,"",FONT7,30280,1004
+!Cutting semi Auto,F5
+^B05,^F01,910, 80, 160, 160,"",FONT7,30290,1005
+
+!Move Work C/T S/T,F6
+^B06,^F01,110,280, 160, 160,"",FONT7,30580,1006
+!Clean,F7
+^B07,^F01,310,280, 160, 160,"",FONT7,30190,1007
+!Unload,F8
+^B08,^F01,510,280, 160, 160,"",FONT7,30920,1008
+!Unload ALL,F9
+^B09,^F01,710,280, 160, 160,"",FONT7,30930,1009
+!Run Process,F10
+^B10,^F01,910,280, 160, 160,"",FONT7,30820,1010
+
+! --- 掀賃V  ---
+?if SCMP $OP_UV YES {AND} SCMP $OP_MANU_UV YES {AND} SCMP $UV_PASS YES
+!Manual UV,F11
+^B11,^F01,110,480, 160, 160,"",FONT7,25130,1011
+?endif
+
+?if SCMP $OP_GEM300 "YES"
+?if NNCP #LP_GEM300_USE 0
+^C03,^L01,1125,110, 110, 100,AT_LP_NO,N,1,*,,25
+^D01,^C03,1
+?if NCMP #OP_GEM300_PORTNUM 2
+^D02,^C03,2
+?endif
+^C02,^L02,1125,180, 110, 400,CASSET_STAR,B,2,*,,25
+^D01,^C02,#CST_SELECT_NO[0],,26
+?else
+?if NCMP #OP_DC 1
+^C01,^L01,1125,110, 110, 100,M_CASSET_NO,N,1,*,,25
+^D01,^C01,"Upper",1
+^D02,^C01,"Lower",2
+
+^C02,^L02,1125,180, 110, 400,CASSET_STAR,B,2,*,,25
+^D01,^C02,#CST_SELECT_NO[0],,26
+?else
+^C01,^L01,1125,110, 110, 100,CASSET_NO,N,1,*,,25
+^D01,^C01,1
+^D01,^C01,2
+
+^C02,^L02,1125,180, 110, 400,CASSET_STAR,B,2,*,,25
+^D01,^C02,#CST_SELECT_NO[0],,51
+?endif
+?endif
+?else
+^C01,^L01,1125,110, 110, 100,CASSET_NO,N,1,*,,25
+^D01,^C01,1
+^D01,^C01,2
+
+^C02,^L02,1125,180, 110, 400,CASSET_STAR,B,2,*,,25
+^D01,^C02,#CST_SELECT_NO[0],,51
+?endif
+
+?if SCMP $OP_ALICSP YES
+! _ALI_CSP 捛壛
+^T05,^L05,1190,325,  45,  25,CSP_WORK,S,1,*,0,,RYL,
+?endif
+
+!^B11,^F02,872, 20,134, 70,"",FONT7,1211
+!^B12,^F02,872,100,134, 70,"",FONT7,1212
+!^B13,^F02,872,180,134, 70,"",FONT7
+^B14,^F01,710,480, 160, 160,"",FONT7,30931,1014
+!^B15,^F02,872,340,134, 70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+@FKEY
+^*54,MENU MENUOF.SDF
+^B16,=^*54
+@END

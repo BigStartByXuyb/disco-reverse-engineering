@@ -1,0 +1,399 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=PB_STOP.SDM
+
+!_OP_IR >>>
+?if SCMP $OP_IR YES
+%%0 WMAuto "DISP IR STD"
+?endif
+!_OP_IR <<<
+%%0 RunCmd "DISP MAG HI_CUR",%%5 CmdToIPU "wndset show",%%5 CmdToIPU "wndsize -1"
+%%0 WMAuto "PBCOMMON LIGHT INIT"
+! FN_INTVL_IDLING >>>>>
+?if NCMP #IDLINGF 1
+%%5 CmdToIPU "CLEAR 2",%%5 CmdToIPU "DISPLAY 0 0 1 0",%%5 drawHairLine "2 C"
+?else
+%%5 CmdToIPU "CLEAR 2",%%5 CmdToIPU "DISPLAY 0 0 1",%%5 drawHairLine "2 C"
+?endif
+! FN_INTVL_IDLING <<<<<
+! _CT_W_CURTAIN
+?if %%0 DBGCheck "MCM"
+NSET TMP_CT_W_CURTAIN_OK 0
+?else
+SCMP $OP_CT_W_CURTAIN YES, SCMP $CT_W_CURTAIN_PASS YES, SCMP $WATER_PAUSE[3] ON && NSET TMP_CT_W_CURTAIN_OK 1 || NSET TMP_CT_W_CURTAIN_OK 0
+?endif
+NCMP #TMP_CT_W_CURTAIN_OK 1 && %%0 RunProc "WATER ON m" || %%0 RunProc "WATER ON cm"
+%%0 WMAuto "COMMON PB_MOVE_DISPAXIS INIT"
+SSET EP_CHGSDF $PRESENT_SDF
+NSET ABORT_SUBCT_CUT 0
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE  *04,*05,*06,*07,*08,*09,*10
+DISABLE *01,*02,*03
+ENABLE	*DEV_OPEN
+
+! FN_INTVL_IDLING >>>>>
+?if NCMP #IDLINGF 1
+ENABLE	*12,*13,*16,*17,*18
+DISABLE *11,*14,*15,*19,*20
+
+DISABLE	*21,*22,*23,*24,*25,*26,*27,*28,*29,*30
+DISABLE	*31,*32,*33,*34,*35,*36,*37,*38,*39,*40
+DISABLE	*41,*42,*43,*44
+?else
+ENABLE	*11,*12,*13,*16,*17,*18
+DISABLE *14,*15,*19,*20
+
+ENABLE	*21,*22,*23,*24,*25,*26,*27,*28,*29,*30
+ENABLE	*31,*32,*33,*34,*35,*36,*37,*38,*39,*40
+ENABLE	*41,*42,*43,*44
+?endif
+! FN_INTVL_IDLING <<<<<
+
+ENABLE  *60
+ENABLE  *55,*56
+DISABLE *54
+DISABLE ENT
+
+ENABLE	*80,*81
+
+@FIELD.JAPANESE
+!^L01,^F01, 725,  55, 365,  70,"ƒXƒgƒbƒv•â³ (ƒTƒuC/T)",FONT4
+^L00,,  5,  0,1260,  40,"ƒXƒgƒbƒv•â³ (ƒTƒuC/T)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!_PB_DBG
+?if NCMP #EP_FLATDF 1 ! _PB_SUBCT_FLAT
+^L02,^F01,725,120, 170,  25,"Ø‚èž‚Ý—Ê",
+?elseif SCMP $OP_DBG YES {AND} SCMP $DEV_KIND_H_F YES
+^L02,^F01,725,120, 170,  25,"Ø‚èž‚Ý—Ê",
+?else
+^L02,^F01,725,120, 170,  25,"ƒuƒŒ[ƒhƒnƒCƒg",
+?endif
+
+^L03,^F01,925,148,  45,  25,MM[0],
+^L04,^F01,780,145,  30,  25,"Z1",
+^L05,^F01,780,170,  30,  25,"Z2",
+^L06,^F01,925,173,  45,  25,MM[0],
+
+^L07,^F01,725,200, 125,  25,"‘—‚è‘¬“x",
+^L08,^F01,925,228,  65,  25,MMS[0],
+
+^L09,^F01,725,255, 135,  25,"ƒJƒbƒgˆÊ’u",
+^L10,^F01,750,280,  20,  25,"Z1",
+^L11,^F01,830,280,  20,  25,"/",
+
+^L12,^F01,920,280,  20,  25,"Z2",
+^L13,^F01,1000,280,  20,  25,"/",
+
+^L14,^F01,725,310, 145,  25,"ƒuƒŒ[ƒh”j‘¹ó‘Ô",
+^L15,^F01,880,338,  20,  25,"%",
+^L16,^F01,780,335,  30,  25,"Z1",
+^L17,^F01,780,360,  30,  25,"Z2",
+^L18,^F01,880,363,  20,  25,"%",
+
+^L19,^F01,725,390, 225,  25,"ƒwƒAƒ‰ƒCƒ“•",
+^L20,^F01,925,423,  45,  20,MM[0],
+
+
+^L23,^F01,725,450, 345,  25,"ƒTƒuC/Tƒ{[ƒhó‘Ô",
+^L24,^F01,745,480,  70,  25,"Z1‘¤",
+^L25,^F01,925,480,  45,  20,MM[0],
+^L26,^F01,745,505,  70,  25,"Z2‘¤",
+^L27,^F01,925,505,  45,  20,MM[0],
+
+
+^L21,^F01,1110,130, 150,  20,"Œ»Ý‚Ì•\Ž¦",
+^L22,^F01,1175,170,  45,  20,"Ž²",
+!^B14,^F02,1118,206, 134,  70,"",,22001
+
+^L28,^F01,1110,300, 170,  25,"Œ»Œõ—Ê(%)",FONT1
+^L29,^L28,1110,330,  45,  20,"—ŽŽË"     ,FONT1
+^L30,^L29,1190,330,  45,  20,"ŽÎŒõ"     ,FONT1
+
+?if SCMP $PB_ERR_WET YES
+^B18,^F02,1118,440, 135,  70,"\n\n ƒ[ƒNŠ£‘‡–hŽ~",FONT0,
+?endif
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"Í£Ö¹Ð£Õý (¸±¹¤×÷Ì¨)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!^L31,^F01, 730,  40, 320,  70,"(SubC/T)",FONT4
+
+!_PB_DBG
+?if NCMP #EP_FLATDF 1 ! _PB_SUBCT_FLAT
+^L02,^F01,725,120, 170,  25,"ÇÐÈëÁ¿",
+?elseif SCMP $OP_DBG YES {AND} SCMP $DEV_KIND_H_F YES
+^L02,^F01,725,120, 170,  25,"ÇÐÈëÁ¿",
+?else
+^L02,^F01,725,120, 170,  25,"µ¶Æ¬¸ß¶È",
+?endif
+
+^L03,^F01,925,148,  45,  25,MM[0],
+^L04,^F01,780,145,  30,  25,"Z1",
+^L05,^F01,780,170,  30,  25,"Z2",
+^L06,^F01,925,173,  45,  25,MM[0],
+
+^L07,^F01,725,200, 125,  25,"½øµ¶ËÙ¶È",
+^L08,^F01,925,228,  65,  25,MMS[0],
+
+^L09,^F01,725,255, 135,  25,"ÇÐ¸îÎ»ÖÃ",
+^L10,^F01,750,280,  20,  25,"Z1",
+^L11,^F01,830,280,  20,  25,"/",
+
+^L12,^F01,920,280,  20,  25,"Z2",
+^L13,^F01,1000,280,  20,  25,"/",
+
+^L14,^F01,725,310, 145,  25,"µ¶Æ¬ÆÆËð×´Ì¬",
+^L15,^F01,880,338,  20,  25,"%",
+^L16,^F01,780,335,  30,  25,"Z1",
+^L17,^F01,780,360,  30,  25,"Z2",
+^L18,^F01,880,363,  20,  25,"%",
+
+^L19,^F01,725,390, 225,  25,"»ù×¼Ïß¿í¶È",
+^L20,^F01,925,423,  45,  20,MM[0],
+
+^L21,^F01,1110,130, 150,  20,"µ±Ç°ÏÔÊ¾",
+^L22,^F01,1175,170,  45,  20,"Öá",
+^L23,^F01,725,450, 345,  25,"¸±¹¤×÷Ì¨Ä¥µ¶°å×´Ì¬",
+^L24,^F01,745,480,  70,  25,"Z1 ²à"    ,FONT1
+^L25,^F01,925,480,  45,  20,MM[0],
+^L26,^F01,745,505,  70,  25,"Z2 ²à"    ,FONT1
+^L27,^F01,925,505,  45,  20,MM[0],
+^L28,^F01,1110,300, 170,  25,"Ä¿Ç°¹âÁ¿(%)",FONT1
+^L29,^L28,1110,330,  45,  20,"Ö±Éä"       ,FONT1
+^L30,^L29,1190,330,  45,  20,"Ð±Éä"       ,FONT1
+
+?if SCMP $PB_ERR_WET YES
+^B18,^F02,1118,440, 135,  70,"\n\n Keep work wet",FONT0,
+?endif
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"°±¤î®Õ¥¿ (°Æ¤u§@¥x)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!^L34,^F01, 730,  40, 320,  70,"(SubC/T)",FONT4
+
+!_PB_DBG
+?if NCMP #EP_FLATDF 1 ! _PB_SUBCT_FLAT
+^L02,^F01,725,120, 170,  25,"¤Á¤J¶q",
+?elseif SCMP $OP_DBG YES {AND} SCMP $DEV_KIND_H_F YES
+^L02,^F01,725,120, 170,  25,"¤Á¤J¶q",
+?else
+^L02,^F01,725,120, 170,  25,"¤M¤ù°ª«×",
+?endif
+
+^L03,^F01,925,148,  45,  25,MM[0],
+^L04,^F01,780,145,  30,  25,"Z1",
+^L05,^F01,780,170,  30,  25,"Z2",
+^L06,^F01,925,173,  45,  25,MM[0],
+
+^L07,^F01,725,200, 125,  25,"¶i¤M³t«×",
+^L08,^F01,925,228,  65,  25,MMS[0],
+
+^L09,^F01,725,255, 135,  25,"¤Á³Î¦ì¸m",
+^L10,^F01,750,280,  20,  25,"Z1",
+^L11,^F01,830,280,  20,  25,"/",
+
+^L12,^F01,920,280,  20,  25,"Z2",
+^L13,^F01,1000,280,  20,  25,"/",
+
+^L14,^F01,725,310, 145,  25,"¤M¤ù¯}·lª¬ºA",
+^L15,^F01,880,338,  20,  25,"%",
+^L16,^F01,780,335,  30,  25,"Z1",
+^L17,^F01,780,360,  30,  25,"Z2",
+^L18,^F01,880,363,  20,  25,"%",
+
+^L19,^F01,725,390, 225,  25,"°ò·Ç½u¼e«×",
+^L20,^F01,925,423,  45,  20,MM[0],
+
+^L21,^F01,1110,130, 150,  20,"·í«eÅã¥Ü",
+^L22,^F01,1175,170,  45,  20,"¶b",
+^L23,^F01,725,450, 345,  25,"°Æ¤u§@¥x¿i¤MªOª¬ºA",
+^L24,^F01,745,480,  70,  25,"Z1 °¼"    ,FONT1
+^L25,^F01,925,480,  45,  20,MM[0],
+^L26,^F01,745,505,  70,  25,"Z2 °¼"    ,FONT1
+^L27,^F01,925,505,  45,  20,MM[0],
+^L28,^F01,1110,300, 170,  25,"¥Ø«e¥ú¶q(%)",FONT1
+^L29,^L28,1110,330,  45,  20,"ª½®g"       ,FONT1
+^L30,^L29,1190,330,  45,  20,"±×®g"       ,FONT1
+
+?if SCMP $PB_ERR_WET YES
+^B18,^F02,1118,440, 135,  70,"\n\n Keep work wet",FONT0,
+?endif
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"½ºÅé º¸Á¤(¼­ºêC/T)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!^L37,^F01, 730,  40, 320,  70,"(¼­ºêC/T)",FONT4
+
+!_PB_DBG
+?if NCMP #EP_FLATDF 1 ! _PB_SUBCT_FLAT
+^L02,^F01,725,120, 170,  25,"Ä¿ÆÃ ±íÀÌ",
+?elseif SCMP $OP_DBG YES {AND} SCMP $DEV_KIND_H_F YES
+^L02,^F01,725,120, 170,  25,"Ä¿ÆÃ ±íÀÌ",
+?else
+^L02,^F01,725,120, 170,  25,"ºí·¹ÀÌµå ÇÏÀÌÆ®",
+?endif
+
+^L03,^F01,925,148,  45,  25,MM[0],
+^L04,^F01,780,145,  30,  25,"Z1",
+^L05,^F01,780,170,  30,  25,"Z2",
+^L06,^F01,925,173,  45,  25,MM[0],
+
+^L07,^F01,725,200, 125,  25,"Ä¿ÆÃ ¼Óµµ",
+^L08,^F01,925,228,  65,  25,MMS[0],
+
+^L09,^F01,725,255, 135,  25,"Ä¿Æ® À§Ä¡",
+
+^L10,^F01,750,280,  20,  25,"Z1",
+^L11,^F01,830,280,  20,  25,"/",
+
+^L12,^F01,920,280,  20,  25,"Z2",
+^L13,^F01,1000,280,  20,  25,"/",
+
+^L14,^F01,725,310, 145,  25,"ºí·¹ÀÌµå ÆÄ¼Õ»óÅÂ",
+^L15,^F01,880,338,  20,  25,"%",
+^L16,^F01,780,335,  30,  25,"Z1",
+^L17,^F01,780,360,  30,  25,"Z2",
+^L18,^F01,880,363,  20,  25,"%",
+
+^L19,^F01,725,390, 225,  25,"Çì¾î¶óÀÎ Æø",
+^L20,^F01,925,423,  45,  20,MM[0],
+
+^L21,^F01,1110,130, 150,  20,"ÇöÀç Ç¥½Ã",
+^L22,^F01,1175,170,  45,  20,"Ãà",
+^L23,^F01,725,450, 345,  25,"¼­ºêC/T º¸µå »óÅÂ",
+^L24,^F01,745,480,  70,  25,"Z1 Ãø"         ,FONT1
+^L25,^F01,925,480,  45,  20,MM[0],
+^L26,^F01,745,505,  70,  25,"Z2 Ãø"         ,FONT1
+^L27,^F01,925,505,  45,  20,MM[0],
+^L28,^F01,1110,300, 170,  25,"ÇöÀç ±¤·®(%)",FONT1
+^L29,^L28,1110,330,  45,  20,"³«»ç"             ,FONT1
+^L30,^L29,1190,330,  45,  20,"»ç±¤"             ,FONT1
+
+?if SCMP $PB_ERR_WET YES
+^B18,^F02,1118,440, 135,  70,"\n\n ¿öÅ© °ÇÁ¶ ¹æÁö",FONT0,
+?endif
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Stop Correction (SubC/T)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!^L42,^F01, 730,  40, 320,  70,"(SubC/T)",FONT4
+
+!_PB_DBG
+?if NCMP #EP_FLATDF 1 ! _PB_SUBCT_FLAT
+^L02,^F01,725,120, 170,  25,"Cutting depth",
+?elseif SCMP $OP_DBG YES {AND} SCMP $DEV_KIND_H_F YES
+^L02,^F01,725,120, 170,  25,"Cutting depth",
+?else
+^L02,^F01,725,120, 170,  25,"Blade Height",
+?endif
+^L03,^F01,925,148,  45,  25,MM[0],
+^L04,^F01,780,145,  30,  25,"Z1",
+^L05,^F01,780,170,  30,  25,"Z2",
+^L06,^F01,925,173,  45,  25,MM[0],
+
+^L07,^F01,725,200, 125,  25,"Feed Speed",
+^L08,^F01,925,228,  65,  25,MMS[0],
+
+^L09,^F01,725,255, 135,  25,"Cut Position",
+^L10,^F01,750,280,  20,  25,"Z1",
+^L11,^F01,830,280,  20,  25,"/",
+
+^L12,^F01,920,280,  20,  25,"Z2",
+^L13,^F01,1000,280,  20,  25,"/",
+
+^L14,^F01,725,310, 145,  25,"Blade Breakage",
+^L15,^F01,880,338,  20,  25,"%",
+^L16,^F01,780,335,  30,  25,"Z1",
+^L17,^F01,780,360,  30,  25,"Z2",
+^L18,^F01,880,363,  20,  25,"%",
+
+^L19,^F01,725,390, 225,  25,"Hairline Width",
+^L20,^F01,925,423,  45,  20,MM[0],
+
+^L21,^F01,1110,130, 150,  20,"Now",
+^L22,^F01,1175,170,  45,  20,"Axis",
+^L23,^F01,725,450, 345,  25,"SubC/T Board Status",
+^L24,^F01,745,480,  70,  25,"Z1 side"         ,FONT1
+^L25,^F01,925,480,  45,  20,MM[0],
+^L26,^F01,745,505,  70,  25,"Z2 side"         ,FONT1
+^L27,^F01,925,505,  45,  20,MM[0],
+^L28,^F01,1110,300, 170,  25,"Current light(%)",FONT1
+^L29,^L28,1110,330,  45,  20,"Dir"             ,FONT1
+^L30,^L29,1190,330,  45,  20,"Obl"             ,FONT1
+
+?if SCMP $PB_ERR_WET YES
+^B18,^F02,1118,440, 135,  70,"\n\n Keep work wet",FONT0,
+?endif
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!IPU˜gã•Ó,¶•Ó,‰º•Ó,‰E•Ó
+^L70,, 91, 50,  562,    9,"",,0,,,"NBK"
+^L71,^L70, 91, 50,   25,  498,"",,0,,,"NBK"
+^L72,^L70, 91,539,  562,    9,"",,0,,,"NBK"
+^L73,^L70,628, 50,   25,  498,"",,0,,,"NBK"
+
+!Start
+^B11,^F02,1118, 50, 134,  70,"",FONT7,1211
+!^B12,^F02,872,100,134, 70,"",FONT7,1212
+!^B13,^F02,872,180,134, 70,"",FONT7
+^B14,^F02,1118,206, 134,  70,"",,22001
+! SubC/T Board Change
+^B15,^F02,1118,518, 134,  70,"",,32196
+!^B14,^F02,872,260,134, 70,"",FONT7
+!Enter
+!^B15,^F02,872,340,134, 70,"",FONT7,1215
+!Exit
+!^B16,^F02,872,420,134, 70,"",FONT7,1216
+
+^T01,^F01,810,140, 100,  25,NOW_HEIGHT       ,N,7.3,MM,2,,RYL,,,FONT0
+^T02,^F01,810,165, 100,  25,NOW_HEIGHT2      ,N,7.3,MM,2,,RYL,,,FONT0
+^T03,^F01,810,220, 100,  25,NOW_SPEED        ,N,7.3,MM,2,,RYL,,,FONT0
+^T04,^F01,780,275,  45,  25,EP_NOW_CUT_L[0]  ,N,3  ,* ,2,,RYL,,,FONT0
+^T05,^F01,845,275,  45,  25,EP_TOTAL_CUT_L[0],N,3  ,* ,2,,RYL,,,FONT0
+^T04,^F01,950,275,  45,  25,EP_NOW_CUT_L[1]  ,N,3  ,* ,2,,RYL,,,FONT0
+^T05,^F01,1020,275,  45,  25,EP_TOTAL_CUT_L[1],N,3  ,* ,2,,RYL,,,FONT0
+^T06,^F01,810,330,  45,  25,BBD_TOUKA1       ,N,3  ,* ,2,,RYL,,,FONT0
+^T07,^F01,810,355,  45,  25,BBD_TOUKA2       ,N,3  ,* ,2,,RYL,,,FONT0
+^T08,^F01,810,415, 100,  25,HAIR_W_NM        ,N,7.4,MM,2,,RYL
+
+!DEBUG
+!^B01,    , 15, 15,512,480,"512~480",FONT2,
+
+^T27,^F02,810,475, 100,  25,PB_CUT_AREA      ,N,7.3,MM,2,,RYL,
+!Œ»Ý•\Ž¦Ž²
+^T29,^F02,1120,160,  45,  35,DISP_AXIS        ,S,2  ,* ,32,,RYL,,,FONT4
+^T28,^F02,810,500, 100,  25,PB_CUT_AREA2     ,N,7.3,MM,2,,RYL,
+!^L02,^F01,880, 95,150, 25,"Œ»Œõ—Ê(%)",FONT1
+!^L03,^F01,869,120, 40, 20,"—ŽŽË",FONT1
+^T30,^L29,1130,350,  40,  20,ALU_DIR_NOW      ,N,3  ,* ,2,,RYL,,,FONT1
+!^L05,^F01,938,120, 40, 20,"ŽÎŒõ",FONT1
+^T31,^L30,1210,350,  40,  20,ALU_OBL_NOW      ,N,3  ,* ,2,,RYL,,,FONT1
+
+@FKEY
+^*56,%%0 ComClr,NSET ABORT_SUBCT_CUT 0,NNCP #PAUSE_H 1,%%0 Err,%%0 Initial,NSET HAIRLINF 0,%%0 RunCmd "DISP CAMERA HI",%%0 RunCmd "WATER OFF cm",NSET START_STOP 1
+! FN_INTVL_IDLING >>>>>
+?if NCMP #IDLINGF 1
+^B14,NSET ABORT_SUBCT_CUT 0,%%0 Err,NSET COMMENT 74
+^B15,NSET ABORT_SUBCT_CUT 0,%%0 Err,NSET COMMENT 74
+?else
+^B14,%%0 ComClr, NSET ABORT_SUBCT_CUT 0,%%0 Err,%%0 WMAuto "COMMON PB_MOVE_DISPAXIS CHANGE",%%0 WMAuto "PBCOMMON LIGHT CHANGE",%%0 MAuto "PBCOMMON IDXLINE"
+! _PB_BC
+?if SCMP $PB_BARCODE YES
+^B15,%%0 ComClr ,%%0 S_CLASS_CHK CHGDRS.SDF,%%0 ComClr, NSET ABORT_SUBCT_CUT 0,%%0 Err,%%0 Initial,%%0 StIdle,%%0 WMAuto "Water OFF WFU", %%0 WMAuto "Spndl OFF",%%0 WMAuto "PBCOMMON STORE_POS",%%0 WMAuto "PBCOMMON MOVE_CHG_POS",MENU CHGDRS_PB_BC.SDF
+?else
+^B15,%%0 ComClr ,%%0 S_CLASS_CHK CHGDRS.SDF,%%0 ComClr, NSET ABORT_SUBCT_CUT 0,%%0 Err,%%0 Initial,%%0 StIdle,%%0 WMAuto "Water OFF WFU", %%0 WMAuto "Spndl OFF",%%0 WMAuto "PBCOMMON STORE_POS",%%0 WMAuto "PBCOMMON MOVE_CHG_POS",MENU CHGDRS.SDF
+?endif
+?endif
+! FN_INTVL_IDLING <<<<<
+
+?if SCMP $PB_ERR_WET YES
+^B18,%%0 ComClr,NSET ABORT_SUBCT_CUT 0,%%0 Err,%%0 Initial,NSET #CT_W_CTN_KEEP_WET 0,%%0 ComClr,%%0 WMAuto "PBCOMMON STORE_POS",MENU KEEPWKWET_PB.SDF
+?endif
+
+^B11,=^*56
+@LOOP
+NNCP #SUB_CT_STAT 3 && MENU $DRS_STOPBAK
+
+@END

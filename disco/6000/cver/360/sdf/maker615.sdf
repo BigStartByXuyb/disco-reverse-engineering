@@ -1,0 +1,210 @@
+! Created with toSDsfm(ver.1.00)
+! _ZURE_SCOPE
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=MAKER615.SDM
+INCLUDE=$INC_INDEX_THETA_ENA:1
+INCLUDE=$INC_INDEX_JOG_ENA:1
+INCLUDE=$INC_INDEX_CST_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+
+%%6 SetMinPanel
+%%5 CmdToIPU "wndset show",%%5 CmdToIPU "wndsize -1"
+%%5 CmdToIPU "DISPLAY -1"
+%%5 CmdToIPU "CLEAR 2"
+%%5 drawHairLine "2 C"
+!%%0 WMAuto "DISP MAG HI"
+%%0 WMAuto "INDEX READ XY"
+%%0 RunProc "WATER ON cm"
+%%2 R
+SSET UNIT $UNIT_MODE
+NCMP #WORK_THETA 1 && NSET COMMENT 101
+%%5 CmdToIPU "DISPLAY 0 0 1"
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE	*02,*06,*07,*08,*10,*05
+DISABLE	*01,*03,*04,*09
+ENABLE	*13,*16,*17
+DISABLE	*11,*12,*14,*15,*18,*19,*20
+
+ENABLE	*54,*55,*56
+DISABLE	ENT
+
+@FIELD.JAPANESE
+!^F01, ,530,0,255,380,"",FONT4
+^L00,,  5,  0,1260,  40,"儊僕儍乕 (M 6.1.5)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L02,^F01,725, 75, 170,  15,"僨僶僀僗 僨乕僞 No",
+
+^L03,^F01,725,130,  90,  25,"儐僯僢僩",
+^L04,^F01,725,160, 160,  25,"僠儍儞僱儖",
+
+^L05,^F01,725,190, 160,  15,"尠旝嬀攞棪",
+^L06,^F01,725,220, 170,  15,"崅攞 幉",
+
+
+^L07,^F01,720,265, 170,  25," X幉僀儞僨僢僋僗",
+^L08,^F01,910,265, 170,  25," Y幉僀儞僨僢僋僗",
+
+^L09,^F01,720,345, 170,  25,"幉尰嵼埵抲",
+^L10,^F01,910,345, 170,  25,"ABS",
+
+^L11,^F01,720,475, 300,  25,"應掕儚乕僋+僥乕僾岤偝"
+
+@FIELD.S_CHINESE
+!^F01, ,530,0,255,380,"",FONT4
+
+^L00,,  5,  0,1260,  40,"测量 (M 6.1.5)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L02,^F01,725, 75, 170,  15,"切割参数No.",
+
+^L03,^F01,725,130,  90,  25,"Unit",
+^L04,^F01,725,160, 160,  25,"Channel",
+
+^L05,^F01,725,190, 160,  15,"显微镜倍率",
+^L06,^F01,725,220, 170,  15,"HI AXIS",
+
+^L07,^F01,720,265, 170,  25,"X Index",
+^L08,^F01,910,265, 170,  25,"Y Index",
+
+^L09,^F01,720,345, 170,  25,"轴现在位置",
+^L10,^F01,910,345, 170,  25,"ABS",
+
+^L11,^F01,720,475, 300,  25,"测定加工物+胶片厚度"
+
+@FIELD.T_CHINESE
+!^F01, ,530,0,255,380,"",FONT4
+
+^L00,,  5,  0,1260,  40,"代秖 (M 6.1.5)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L02,^F01,725, 75, 170,  15,"ち澄把计No.",
+
+^L03,^F01,725,130,  90,  25,"Unit",
+^L04,^F01,725,160, 160,  25,"Channel",
+
+^L05,^F01,725,190, 160,  15,"陪稬描瞯",
+^L06,^F01,725,220, 170,  15,"HI AXIS",
+
+^L07,^F01,720,265, 170,  25,"X禸˙秈",
+^L08,^F01,910,265, 170,  25,"Y禸˙秈",
+
+^L09,^F01,720,345, 170,  25,"禸瞷竚",
+^L10,^F01,910,345, 170,  25,"ABS",
+
+^L11,^F01,720,475, 300,  25,"代﹚+溅玴"
+
+@FIELD
+!^F01, ,530,0,255,380,"",FONT4
+
+^L00,,  5,  0,1260,  40,"Measure (M 6.1.5)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L02,^F01,725, 75, 170,  15,"Device data No",
+
+^L03,^F01,725,130,  90,  25,"Unit",
+^L04,^F01,725,160, 160,  25,"Channel",
+
+^L05,^F01,725,190, 160,  15,"Magnification",
+^L06,^F01,725,220, 170,  15,"HI AXIS",
+
+^L07,^F01,720,265, 170,  25," X-Axis Index",
+^L08,^F01,910,265, 170,  25," Y-Axis Index",
+
+^L09,^F01,720,345, 170,  25," Position",
+^L10,^F01,910,345, 170,  25,"ABS",
+
+^L11,^F01,720,475, 300,  25,"Measured work+tape thickness"
+
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!IPU榞忋曈,嵍曈,壓曈,塃曈
+^L70,, 91, 50,  562,    9,"",,0,,,"NBK"
+^L71,^L70, 91, 50,   25,  498,"",,0,,,"NBK"
+^L72,^L70, 91,539,  562,    9,"",,0,,,"NBK"
+^L73,^L70,628, 50,   25,  498,"",,0,,,"NBK"
+
+!Start/Stop
+!^B11,^F02,872, 20,134, 70,"",FONT7,1217
+!Stop
+^B12,^F02,1118,128, 134,  70,"",FONT7,1212
+!Narrow Hair
+^B13,^F02,1118,206, 134,  70,"",FONT7,20670
+!Widen Hair
+^B14,^F02,1118,284, 134,  70,"",FONT7,21070
+!^B15,^F02,872,340,134, 70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+?if SCMP $ALU_MAG_NOW LO
+^B17,^F02,1118,518, 134,  70,"ChangeCameraAxis",FONT2,21560,
+?endif
+
+! Device Data Name
+^T01,^F01,735, 95, 135,  25,DEV_DIR,S,8,*,1,,RYL,,,
+^L03,^F01,875, 95,  30,  25,"/",FONT4
+^T02,^F01,890, 95, 135,  25,TMP_DEV_NO,S,8,*,1,,RYL
+
+! Channel & Unit
+^T04,^F01,805,125,  55,  25,UNIT, S ,5,*,2,,RYL
+^O01,^F01,900,125,  65,  25,"mm",UNIT,S,"MM",,SSET UNIT MM,READ_VMTEXT
+^O02,^F01,1000,125,  65,  25,"inch",UNIT,S,"INCH",,SSET UNIT INCH,READ_VMTEXT
+^T03,^F01,890,155,  55,  25,ALU_CH_NOW, S ,5,*,2,,RYL
+
+! 僇儊儔丂LO/HI
+^T03,^F01,890,185,  55,  25,ALU_MAG_NOW, S ,5,*,2,,RYL
+! 僇儊儔 Z1/Z2
+^T03,^F01,890,215,  55,  25,CUR_HI_SCOPE, S ,5,*,2,,RYL
+
+! Index
+^T05,^F01,720,290, 125,  25,INDEX_X,N ,10.6,MM,0,,RYL,,
+^T08,^F01,910,290, 125,  25,INDEX_Y[0],N,10.6,MM,0,,RYL,,
+^L07,^F01,850,300,  45,  20,MM[0],
+^L12,^F01,1035,300,  45,  20,MM[0],
+
+! 倃幉
+^L09,^F01,695,380,  20,  25,"X",
+^T06,^F01,720,370, 125,  25,COUNTER_X,N,10.6,MM,2,,RYL,,
+^L07,^F01,850,380,  45,  20,MM[0],
+
+! 倄侾幉
+^L11,^F01,695,410,  30,  25,"Y1",
+^T07,^F01,720,400, 125,  25,COUNTER_Y,N,10.6,MM,2,,RYL,,
+^T07,^F01,910,400, 125,  25,COUNTABS_Y,N,10.6,MM,2,,RYL,,
+^L07,^F01,850,410,  45,  20,MM[0],
+^L12,^F01,1035,410,  45,  20,MM[0],
+
+! 倄俀幉
+^L11,^F01,695,440,  30,  25,"Y2",
+^T07,^F01,720,430, 125,  25,COUNTER_V,N,10.6,MM,2,,RYL,,
+^T07,^F01,910,430, 125,  25,COUNTABS_V,N,10.6,MM,2,,RYL,,
+^L07,^F01,850,440,  45,  20,MM[0],
+^L12,^F01,1035,440,  45,  20,MM[0],
+
+! 岤傒 僼僅乕僇僗埵抲偩偹
+^T16,^F01,720,500, 125,  25,MEAS_THICK,N,6.3,MM,2,,RYL,,,
+^L07,^F01,850,510,  45,  20,MM[0],
+
+!DEBUG
+!^B01,    , 15, 15,512,480,"512亊480",FONT2,
+
+@FKEY
+
+^B13D, %%5 Hair_Line_Key "-"
+^B14D, %%5 Hair_Line_Key "+"
+?if SCMP $ALU_MAG_NOW LO
+^B17,SCMP $SCOPE_Z2_PASS "YES", SNCP $CUR_HI_SCOPE Z2 && SSET CUR_HI_SCOPE Z2, MENU MAKER615.SDF || SSET CUR_HI_SCOPE Z1, MENU MAKER615.SDF
+?endif
+
+^*54,%%5 CmdToIPU "wndset hide",%%5 livestop,NSET MEASUREF 0,%%0 RunProc "WATER OFF cm",MENU $ME_SDF
+^*56,NSET START_STOP 1
+
+^B16,=^*54
+^B12,=^*56
+
+@LOOP
+NCMP #AUTO_MES 1, NNCP #INDEX_Y[0] 0 && READ_VM, NSET AUTO_MES 0
+
+@END

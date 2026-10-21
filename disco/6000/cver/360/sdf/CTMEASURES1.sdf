@@ -1,0 +1,152 @@
+! Created with toSDsfm(ver.1.00)
+! >>>>>>>>>> _HEIGHT_ORDER (New File)
+! >>>>>>>>>  _CT_MEASURE
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=CTMEASURES1.SDM
+
+!%%0 ComClr
+!%%6 SetMinPanel		! Opepane消す
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE  *01,*03
+DISABLE *02,*04,*05,*06,*07,*08,*09,*10
+ENABLE *DEV_OPEN
+DISABLE	*11,*12,*13,*16,*14,*15,*17,*18,*19,*20
+DISABLE *21,*22,*23,*24,*25,*26,*27,*28,*29,*30
+DISABLE *31,*32,*33,*34,*35,*36,*37,*38,*39,*40
+DISABLE	*41,*42,*43,*44
+ENABLE *54
+
+@FIELD.JAPANESE
+^L00,,  5,  0, 1100,  40,"Ｃ/Ｔ上面測定　データ 2  (6.10.10.5.2)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,^F01,115, 90, 145,  20,"光量閾値",
+^L02,^F01,115,130, 205,  40,"CT上面位置"
+^L03,^F01,145,170, 225,  25,"    有効領域 (±)",
+
+^L04,^F01,115,210, 225,  20,"測定点数誤差許容値",
+
+^L05,^F01,115,250, 225,  20,"測定時X軸速度",
+^L06,^F01,115,290, 225,  50,"CT測定時ﾀｰｹﾞｯﾄ変位量",
+
+^L07,^F01,115,340, 225,  20,"CT径",
+
+^L08,^F01,115,470, 225,  20,"median点数",
+
+@FIELD.S_CHINESE
+^L00,,  5,  0, 1100,  40,"C/T Surface Measurement Data 2   (6.10.10.5.2)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,^F01,115, 90, 145,  20,"Light Level Threshold",
+^L02,^F01,115,130, 205,  40,"CT Surface"
+^L03,^F01,145,170, 225,  25,"    EnableArea (+-)",
+
+^L04,^F01,115,210, 225,  20,"Measurement score",
+
+^L05,^F01,115,250, 225,  20,"Measure Speed",
+^L06,^F01,115,290, 225,  50,"Target Distance (CT)",
+
+^L07,^F01,115,340, 225,  20,"CT Size",
+
+^L08,^F01,115,470, 225,  20,"median Points",
+
+
+@FIELD.T_CHINESE
+^L00,,  5,  0, 1100,  40,"C/T Surface Measurement Data 2   (6.10.10.5.2)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,^F01,115, 90, 145,  20,"Light Level Threshold",
+^L02,^F01,115,130, 205,  40,"CT Surface"
+^L03,^F01,145,170, 225,  25,"    EnableArea (+-)",
+
+^L04,^F01,115,210, 225,  20,"Measurement score",
+
+^L05,^F01,115,250, 225,  20,"Measure Speed",
+^L06,^F01,115,290, 225,  50,"Target Distance (CT)",
+
+^L07,^F01,115,340, 225,  20,"CT Size",
+
+^L08,^F01,115,470, 225,  20,"median Points",
+
+@FIELD.KOREAN
+^L00,,  5,  0, 1100,  40,"C/T Surface Measurement Data 2   (6.10.10.5.2)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,^F01,115, 90, 145,  20,"Light Level Threshold",
+^L02,^F01,115,130, 205,  40,"CT Surface"
+^L03,^F01,145,170, 225,  25,"    EnableArea (+-)",
+
+^L04,^F01,115,210, 225,  20,"Measurement score",
+
+^L05,^F01,115,250, 225,  20,"Measure Speed",
+^L06,^F01,115,290, 225,  50,"Target Distance (CT)",
+
+^L07,^F01,115,340, 225,  20,"CT Size",
+
+^L08,^F01,115,470, 225,  20,"median Points",
+
+@FIELD
+^L00,,  5,  0, 1100,  40,"C/T Surface Measurement Data 2   (6.10.10.5.2)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,^F01,115, 90, 145,  20,"Light Level Threshold",
+^L02,^F01,115,130, 205,  40,"CT Surface"
+^L03,^F01,145,170, 225,  25,"    EnableArea (±)",
+
+^L04,^F01,115,210, 225,  20,"Measurement score",
+
+^L05,^F01,115,250, 225,  20,"Measure Speed",
+^L06,^F01,115,290, 225,  50,"Target Distance (CT)",
+
+^L07,^F01,115,340, 225,  20,"CT Size",
+
+^L08,^F01,115,470, 225,  20,"median Points",
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,0,$TITLE_C,5,$TITLE_BACK_C
+!ENT
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F01,1118,596, 134,  70,"",FONT7,1216
+
+^T31,^F01,365, 80,  90,  25,L_CTMES_LIGHT[0],N,3,*,,,RYL,GE=0,LE=255,
+
+^T37,^F01,365,160, 100,  25,L_CTMES_MASK,N,9.3,MM,,,RYL,,,
+^L57,^F01,490,170,  40,  20,MM[0]
+
+^T35,^F01,365,200,  90,  25,CTLSD_ERROR_MES,N,8,*,,,RYL,GE=0,,
+^L55,^F01,460,210,  45,  20,"%",FONT1
+
+^T01,^F01,365,245, 100,  25,CT_SCAN_XSPEED,N,8.3,MM,0,,RYL,GE=0,LE=300000000
+^L04,^F01,490,250,  55,  20,MMS[0],
+
+^T01,^F01,365,285, 100,  25,L_CTMES_HENNI,N,8.3,MM,0,,RYL
+^L04,^F01,490,290,  55,  20,MM[0],
+
+!共通なので
+^L07,^F01,145,370, 225,  20,"    12inch",
+^L07,^F01,145,400, 225,  20,"     8inch",
+^L07,^F01,145,430, 225,  20,"     6inch",
+^T01,^F01,365,360, 100,  25,CTSIZE_POR[0],N,8.3,MM,0,,RYL
+^L04,^F01,490,370,  55,  20,MM[0],
+^T01,^F01,365,390, 100,  25,CTSIZE_POR[1],N,8.3,MM,0,,RYL
+^L04,^F01,490,400,  55,  20,MM[0],
+^T01,^F01,365,420, 100,  25,CTSIZE_POR[2],N,8.3,MM,0,,RYL
+^L04,^F01,490,430,  55,  20,MM[0],
+
+^T13,^F01,365,470,  90,  25,CT_BREAK_COUNTS,N,8,*,,,RYL,GE=1,,
+
+!debug CTVacする、しない。
+!^K01,^F01, 50,470, 130, 25,"CT Work Vac",MES_DO_VAC,N,1,0,,0,,UPDATE_VM:0
+
+@FKEY
+^ENT,UPDATE_VM,%%1 DmWrite "$ENV_DATA MACHINE DAT $ENV_DDF MACHINE DDF"
+^B15,=^ENT
+!^*54, %%0 WMAuto "ALI_LSD MENT END", MENU MENU611.SDF
+^*54, %%0 WMAuto "ALI_LSD MENT END", %%0 WMAuto "PBCOMMON STORE_POS", %%0 WMAuto "PBCOMMON MOVE_CHG_POS", MENU MENU611.SDF
+^B16,=^*54
+
+@LOOP
+
+
+@END
+

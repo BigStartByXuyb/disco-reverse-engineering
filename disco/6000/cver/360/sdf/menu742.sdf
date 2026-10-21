@@ -1,0 +1,367 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=MENU742.SDM
+INCLUDE=$INC_INDEX_JOG_DIS:1
+INCLUDE=$INC_INDEX_THETA_DIS:1
+INCLUDE=$INC_INDEX_CST_ENA:1
+INCLUDE=$INC_SDS_DIS:1
+
+%%6 SetMinPanel
+SSET UNIT $UNIT_MODE
+
+!OPÉtÉâÉOÇå©ÇƒÉOÉåÅ[ÉAÉEÉgï\é¶Ç…ÇµÇ‹Ç∑
+SCMP $OP_CDU YES,          NSET LCL_OP_DISP[0] 0 || NSET LCL_OP_DISP[0] 2	!CDU_PASS
+SCMP $OP_VNOZZLE YES,      NSET LCL_OP_DISP[1] 0 || NSET LCL_OP_DISP[1] 2	!SP_V_NOZZLE
+SCMP $OP_SCI YES,          NSET LCL_OP_DISP[2] 0 || NSET LCL_OP_DISP[2] 2	!SCI_PASS
+SCMP $OP_LENS_SHUTTER YES, NSET LCL_OP_DISP[3] 0 || NSET LCL_OP_DISP[3] 2	!KC_SHUT_OFF_MV_PASS
+
+@MAIN
+ENABLE	*0A,*0B
+ENABLE	*01,*03,*05,*07
+DISABLE *04,*06,*08,*09,*10
+ENABLE	*13,*16
+DISABLE	*11,*12,*14,*15,*17,*18,*19,*20
+
+ENABLE *02
+
+ENABLE  *54,*55
+DISABLE *56
+ENABLE	ENT
+
+@FIELD.JAPANESE
+!^F01ÇÊÇËè„Ç…èëÇ≠Ç±Ç∆-------
+^F90,^F01,100, 50, 490, 600,""
+^F92,^F01,600, 50, 490, 600,""
+!---------------------------
+^L00,,  5,  0,1260,  40,"ÉÜÅ[ÉUÅ[ê›íËÉfÅ[É^(ÉvÉçÉZÉXä«óù)    (7.4.2)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,^F90,110, 80, 300,  20,"ÉfÉoÉCÉXïœçXéûë¨ìxÉNÉäÉA",
+^L02,^L01,110,130, 300,  20,"ÉJÉbÉgíÜÇÃë¨ìxïœçX",
+^L03,^L02,110,180, 300,  20,"BBDìÆçÏÉ^ÉCÉ~ÉìÉO",
+^L04,^L03,110,230, 300,  20,"ÉAÉâÉCÉÅÉìÉgéûÇÃÉJÉbÉgçœÇ›É`ÉFÉbÉN",
+^L05,^L04,110,280, 300,  20,"ÉuÉåÅ[Éhégópå¿äEå„ÇÃìÆçÏ",
+
+^L11,^L05,110,330, 300,  20,"ÉwÉAÉâÉCÉìçáÇÌÇπ        åxçêó ",
+^L12,^L11,110,360, 300,  20,"Å@Å@Å@Å@Å@Å@Å@Å@        å¿äEó ",
+^L13,^L12,110,395, 300,  20,"ÉJÉbÉgà íuï‚ê≥Å@        åxçêó ",
+^L14,^L13,110,430, 300,  20,"É∆é≤90ÅKéûÇÃï‚ê≥íl",
+
+! _HEIGHT_ORDER >>>
+?if SCMP $OP_HEIGHT_ORDER YES
+^L15,^L14,110,465, 300,  20,"ï‚ê≥ã÷é~îÕàÕ"
+?endif
+! _HEIGHT_ORDER <<<
+
+^F03,^F90,110,490, 470, 150,"ÉäÉJÉoÉäÅ["
+^K30,^F03,120,515, 430,  40,"ÉIÅ[ÉgÉZÉbÉgÉAÉbÉvÉpÉX ã÷é~"                 ,AUTO_STUP_PASS_BAN ,S,"YES","NO",FONT1
+^K31,^K30,120,555, 430,  40,"ÉJÅ[ÉtÉ`ÉFÉbÉNÉeÉBÅ[É`éûÇÃÉpÉXÉèÅ[ÉhóvãÅÇ†ÇË",KERF_TEACH_PW_USE  ,S,"YES","NO",FONT1
+^K32,^K31,120,595, 430,  40,"ÉJÉbÉgë±çs(ÉJÅ[ÉtÉ`ÉFÉbÉN) ã÷é~"             ,REC_START_CUT_BAN  ,S,"YES","NO",FONT1
+
+! îºï™(ëSÇƒK01äÓèÄÇ≈èëÇ´Ç‹Ç∑ÅBóùóRÇÕifdefÇ≈Ç»Ç¢KnnÇ™Ç†Ç¡ÇƒÇ‡ëSëÃÇÃï\é¶Ç™é~Ç‹ÇÁÇ»Ç¢ÇÊÇ§Ç…Ç∑ÇÈÇΩÇﬂÇ≈Ç∑)
+^K01,^F92,610, 65, 470,  40,"CO2ÉCÉìÉWÉFÉNÉ^"                             ,CDU_PASS           ,S,"YES","NO",FONT1,,#LCL_OP_DISP[0]
+^K02,^K01,610,105, 470,  40,"ÉJÉbÉgíÜÉnÉCÉgïœçX"                          ,H_CHG              ,S,"YES","NO",FONT1
+^K03,^K01,610,145, 470,  40,"BBDåüèoéûÉXÉsÉìÉhÉãí‚é~"                     ,BBD_SPD_OFF        ,S,"YES","NO",FONT1
+^K04,^K01,610,185, 470,  40,"Z2é≤íPì∆ÉJÉbÉgà íuçáÇÌÇπ"                    ,OP_INDIVI_CUTADJ   ,S,"YES","NO",FONT1
+^K05,^K01,610,225, 470,  40,"ÉvÉäÉJÉbÉgÉfÅ[É^óLñ≥É`ÉFÉbÉN"                ,PRE_DEVCHK         ,S,"YES","NO",FONT1
+^K06,^K01,610,265, 470,  40,"çÇë¨ÉtÉHÅ[ÉJÉX"                              ,FAST_FOCUS         ,S,"YES","NO",FONT1
+^K07,^K01,610,305, 470,  40,"ÉJÅ[ÉtÉ`ÉFÉbÉNéûÇÃÉtÉäÅ[ÉY"                  ,KC_ALU_FRE         ,S,"YES","NO",FONT1
+^K08,^K01,610,345, 470,  40,"ëΩÉ|ÉCÉìÉgÉJÅ[ÉtÉ`ÉFÉbÉNè⁄ç◊ÉçÉO"            ,MUL_KC_DETAIL_LOG  ,S,"YES","NO",FONT1
+^K09,^K01,610,385, 470,  40,"ñÅñ’ÉåÉxÉãé©ìÆì¸óÕ"                          ,AUTO_ABRASION_CHG  ,S,"YES","NO",FONT1
+^K10,^K01,610,425, 470,  40,"VÉmÉYÉãíÖíEäƒéã"                             ,SP_V_NOZZLE        ,N,1    ,0   ,FONT1,,#LCL_OP_DISP[1]
+^K11,^K01,610,465, 470,  40,"ÉXÉeÉCÉNÉäÉì ÉCÉìÉWÉFÉNÉ^"                   ,SCI_PASS           ,S,"YES","NO",FONT1,,#LCL_OP_DISP[2]
+
+^K12,^K01,610,505, 470,  40,"å∞î˜ãæêÖîÇØ(ÉJÅ[ÉtÉ`ÉFÉbÉN)"               ,KC_SHUT_OFF_MV_PASS,S,"YES","NO",FONT1,,#LCL_OP_DISP[3]
+^K13,^K01,610,545, 470,  40,"ÉJÅ[ÉtÉ`ÉFÉbÉNÉGÉâÅ[éûÇÃÉ}ÉNÉçâÊëúï\é¶"     ,OP_KCERR_MACRO_VIEW,S,"YES","NO",FONT1
+^K14,^K01,610,585, 470,  40,"ÉXÉsÉìÉhÉãÉçÉbÉNÇé≤ñàÇ…ì∆óß"               ,SPNDL_LOCK_BY_AXIS ,S,"YES","NO",FONT1
+!	^K15,^K01,  +0, +560, 470,  40,"",,"YES","NO",FONT1
+
+^L53,^L14,510,430,  55,  20,"Åã",
+
+! _HEIGHT_ORDER >>>
+?if SCMP $OP_HEIGHT_ORDER YES
+^K16,^K01,860, 65, 470,  40,"ÉJÉbÉgäJénXà íué©ìÆï‚ê≥(CSP)",CUTXPOS_ADJ,S,"YES","NO",FONT1
+?endif
+! _HEIGHT_ORDER <<<
+
+@FIELD.S_CHINESE
+!^F01§Ë§Í…œ§Àï¯§Ø§≥§»-------
+^F90,^F01,100, 50, 490, 600,""
+^F92,^F01,600, 50, 490, 600,""
+!---------------------------
+^L00,,  5,  0,1260,  40,"”√ªß…Ë∂® ˝æ›(π§“’π‹¿Ì) (7.4.2)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,^F90,110, 80, 300,  20,"∏¸ªª«–∏Ó ˝æ› ±µƒÀŸ∂»∏¸–¬",
+^L02,^L01,110,130, 300,  20,"«–∏Ó ±µƒÀŸ∂»±‰∏¸",
+^L03,^L02,110,180, 300,  20,"µ∂∆¨∆∆ÀºÏ≤‚◊∞÷√∂Ø◊˜ ±ª˙",
+^L04,^L03,110,230, 300,  20,"∂‘◊º ±µƒ“—«–∏ÓºÏ≤‚",
+^L05,^L04,110,280, 300,  20,"µΩ¥Ôµ∂∆¨ π”√º´œﬁ∫Ûµƒ∂Ø◊˜",
+
+^F03,^F90,110,490, 470, 150,"ª÷∏¥"
+^K30,^F03,120,515, 430,  40,"Ω˚÷πÃ¯π˝◊‘∂Ø≤‚∏ﬂ"                 ,AUTO_STUP_PASS_BAN ,S,"YES","NO",FONT1
+^K31,^K30,120,555, 430,  40,"µ∂∫€ºÏ≤‚ ∂± ±–Ë“™√‹¬Î"    ,KERF_TEACH_PW_USE  ,S,"YES","NO",FONT1
+^K32,^K31,120,595, 430,  40,"Ω˚÷πºÃ–¯«–∏Ó(µ∂∫€ºÏ≤‚)",REC_START_CUT_BAN  ,S,"YES","NO",FONT1
+
+^L11,^L05,110,330, 300,  20,"ª˘◊ºœﬂ–£’˝            æØ∏Ê÷µ",
+^L12,^L11,110,360, 300,  20,"                     º´œﬁ÷µ",
+^L13,^L12,110,395, 300,  20,"«–∏ÓŒª÷√–£’˝          æØ∏Ê÷µ",
+^L14,^L13,110,430, 300,  20,"¶»÷·◊™90∂» ±µƒ–£’˝÷µ",
+
+! _HEIGHT_ORDER >>>
+?if SCMP $OP_HEIGHT_ORDER YES
+^L15,^L14,110,465, 300,  20,"Non Correction Area"
+?endif
+! _HEIGHT_ORDER <<<
+
+^K01,^F92,610, 65, 470,  40,"∂˛—ıªØÃº≈Á…‰∆˜"                           ,CDU_PASS           ,S,"YES","NO",FONT1,,#LCL_OP_DISP[0]
+^K02,^K01,610,105, 470,  40,"«–∏Ó ±µ∂∆¨∏ﬂ∂»–£’˝"                       ,H_CHG              ,S,"YES","NO",FONT1
+^K03,^K01,610,145, 470,  40,"µ∂∆¨∆∆À≤‚≥ˆ ±÷˜÷·Õ£÷π"                   ,BBD_SPD_OFF        ,S,"YES","NO",FONT1
+^K04,^K01,610,185, 470,  40,"µ•∂¿«–∏ÓŒª÷√–£’˝(Z2)"                     ,OP_INDIVI_CUTADJ   ,S,"YES","NO",FONT1
+^K05,^K01,610,225, 470,  40,"ºÏ≤‚”–Œﬁ‘§«–∏Ó≥Ã–Ú"                       ,PRE_DEVCHK         ,S,"YES","NO",FONT1
+^K06,^K01,610,265, 470,  40,"∏ﬂÀŸΩπæ‡"                                 ,FAST_FOCUS         ,S,"YES","NO",FONT1
+^K07,^K01,610,305, 470,  40,"µ∂∫€ºÏ≤‚ ±µƒÕ£∂Ÿ"                         ,KC_ALU_FRE         ,S,"YES","NO",FONT1
+^K08,^K01,610,345, 470,  40,"∂‡µ„µ∂∫€ºÏ≤‚œÍœ∏»’’I"                     ,MUL_KC_DETAIL_LOG  ,S,"YES","NO",FONT1
+! _AUTO_ABRASION_CHG >>>>>
+^K09,^K01,610,385, 470,  40,"ƒ•∫ƒµ»º∂◊‘∂Ø ‰»Î"        ,AUTO_ABRASION_CHG  ,S,"YES","NO",FONT1
+! _AUTO_ABRASION_CHG <<<<<
+^K10,^K01,610,425, 470,  40,"V–Õ≈Á◊Ï◊∞–∂º‡ ”"                          ,SP_V_NOZZLE        ,N,1    ,0   ,FONT1,,#LCL_OP_DISP[1]
+^K11,^K01,610,465, 470,  40,"Stay Clean Injector"                      ,SCI_PASS           ,S,"YES","NO",FONT1,,#LCL_OP_DISP[2]
+
+^K12,^K01,610,505, 470,  40,"œ‘Œ¢æµ±‹ÀÆ£®µ∂∫€ºÏ≤‚£©"           ,KC_SHUT_OFF_MV_PASS,S,"YES","NO",FONT1,,#LCL_OP_DISP[3]
+^K13,^K01,610,545, 470,  40,"µ∂∫€ºÏ≤‚¥ÌŒÛ ±µƒµÕ±∂ÕºœÒœ‘ æ"  ,OP_KCERR_MACRO_VIEW,S,"YES","NO",FONT1
+^K14,^K01,610,585, 470,  40,"√ø∏ˆ÷·∂¿¡¢÷¥––÷·…œÀ¯"  ,SPNDL_LOCK_BY_AXIS ,S,"YES","NO",FONT1
+
+^L53,^L14,510,430,  55,  20,"°„",
+
+! _HEIGHT_ORDER >>>
+?if SCMP $OP_HEIGHT_ORDER YES
+^K16,^K01,860, 65, 470,  40,"CUT START POS-X ADJ(CSP)",CUTXPOS_ADJ,S,"YES","NO",FONT1
+?endif
+! _HEIGHT_ORDER <<<
+
+@FIELD.T_CHINESE
+!^F01??§W?Æ—???-------
+^F90,^F01,100, 50, 490, 600,""
+^F92,^F01,600, 50, 490, 600,""
+!---------------------------
+^L00,,  5,  0,1260,  40,"•Œ§·≥]©wº∆æ⁄(•[§uµ{ß«∫ﬁ≤z) (7.4.2)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,^F90,110, 80, 300,  20,"ßÛ¥´§¡≥Œ∞—º∆Æ…™∫≥t´◊ßÛ∑s",
+^L02,^L01,110,130, 300,  20,"§¡≥ŒÆ…™∫≥t´◊≈‹ßÛ",
+^L03,^L02,110,180, 300,  20,"§M§˘Ø}∑l¿À¥˙∏À∏m∞ ß@Æ…æ˜",
+^L04,^L03,110,230, 300,  20,"πÔ∑«Æ…™∫§w§¡≥Œ¿À¥˙",
+^L05,^L04,110,280, 300,  20,"®ÏπF§M§˘®œ•Œ∑•≠≠´·™∫∞ ß@",
+
+^F03,^F90,110,490, 470, 150,"¶^¥_"
+^K30,^F03,120,515, 430,  40,"∏T§Ó∏ıπL¶€∞ ¥˙∞™"                ,AUTO_STUP_PASS_BAN ,S,"YES","NO",FONT1
+^K31,^K30,120,555, 430,  40,"§M≤™¿À¥˙√—ßOÆ…ª›≠n±KΩX"   ,KERF_TEACH_PW_USE  ,S,"YES","NO",FONT1
+^K32,^K31,120,595, 430,  40,"∏T§Óƒ~ƒÚ§¡≥Œ(§M≤™¿À¥˙)"  ,REC_START_CUT_BAN  ,S,"YES","NO",FONT1
+
+^L11,^L05,110,330, 300,  20,"∞Ú∑«ΩuÆ’•ø            ƒµßi≠»",
+^L12,^L11,110,360, 300,  20,"                              ∑•≠≠≠»",
+^L13,^L12,110,395, 300,  20,"§¡≥Œ¶Ï∏mÆ’•ø          ƒµßi≠»",
+^L14,^L13,110,430, 300,  20,"£c∂b¬‡90´◊Æ…™∫Æ’•ø≠»",
+! _HEIGHT_ORDER >>>
+?if SCMP $OP_HEIGHT_ORDER YES
+^L15,^L14,110,465, 300,  20,"Non Correction Area"
+?endif
+! _HEIGHT_ORDER <<<
+
+^K01,^F92,610, 65, 470,  40,"§GÆÒ§∆∫“ºQÆgæπ"                          ,CDU_PASS           ,S,"YES","NO",FONT1,,#LCL_OP_DISP[0]
+^K02,^K01,610,105, 470,  40,"§¡≥ŒÆ…§M§˘∞™´◊Æ’•ø"                      ,H_CHG              ,S,"YES","NO",FONT1
+^K03,^K01,610,145, 470,  40,"§M§˘Ø}∑l¥˙•XÆ…•D∂b∞±§Ó"                  ,BBD_SPD_OFF        ,S,"YES","NO",FONT1
+^K04,^K01,610,185, 470,  40,"≥ÊøW§¡≥Œ¶Ï∏mÆ’•ø(Z2)"                    ,OP_INDIVI_CUTADJ   ,S,"YES","NO",FONT1
+^K05,^K01,610,225, 470,  40,"¿À¥˙¶≥µLπw§¡≥Œµ{ß«"                      ,PRE_DEVCHK         ,S,"YES","NO",FONT1
+^K06,^K01,610,265, 470,  40,"ß÷≥tπÔµJ"                                ,FAST_FOCUS         ,S,"YES","NO",FONT1
+^K07,^K01,610,305, 470,  40,"§M≤™¿À¥˙Æ…™∫∞±πy"                        ,KC_ALU_FRE         ,S,"YES","NO",FONT1
+^K08,^K01,610,345, 470,  40,"¶h¬I§M≤™¿À¥˙∏‘≤”¨ˆø˝"                    ,MUL_KC_DETAIL_LOG  ,S,"YES","NO",FONT1
+! _AUTO_ABRASION_CHG >>>>>
+^K09,^K01,610,385, 470,  40,"øiØ”µ•Ø≈¶€∞ øÈ§J"       ,AUTO_ABRASION_CHG  ,S,"YES","NO",FONT1
+! _AUTO_ABRASION_CHG <<<<<
+^K10,^K01,610,425, 470,  40,"V´¨ºQºL∏À®¯∫ µ¯"                         ,SP_V_NOZZLE        ,N,1    ,0   ,FONT1,,#LCL_OP_DISP[1]
+^K11,^K01,610,465, 470,  40,"Stay Clean Injector"                     ,SCI_PASS           ,S,"YES","NO",FONT1,,#LCL_OP_DISP[2]
+^K12,^K01,610,505, 470,  40,"≈„∑L√Ë¡◊§Ù°]§M≤™¿À¥˙°^"          ,KC_SHUT_OFF_MV_PASS,S,"YES","NO",FONT1,,#LCL_OP_DISP[3]
+^K13,^K01,610,545, 470,  40,"§M≤™¿À¥˙ø˘ª~Æ…™∫ßC≠øπœπ≥≈„•‹" ,OP_KCERR_MACRO_VIEW,S,"YES","NO",FONT1
+^K14,^K01,610,585, 470,  40,"®C≠”∂bøW•ﬂ∞ı¶Ê∂b§W¬Í" ,SPNDL_LOCK_BY_AXIS ,S,"YES","NO",FONT1
+
+^L53,^L14,510,430,  55,  20,"¢X",
+
+! _HEIGHT_ORDER >>>
+?if SCMP $OP_HEIGHT_ORDER YES
+^K16,^K01,860, 65, 470,  40,"CUT START POS-X ADJ(CSP)",CUTXPOS_ADJ,S,"YES","NO",FONT1
+?endif
+! _HEIGHT_ORDER <<<
+
+@FIELD.KOREAN
+!^F01™Ë™Íﬂæ™Àﬂˆ™Ø™≥™»-------
+^F90,^F01,100, 50, 490, 600,""
+^F92,^F01,600, 50, 490, 600,""
+!---------------------------
+^L00,,  5,  0,1260,  40,"¿Ø¿˙ º≥¡§µ•¿Ã≈Õ(«¡∑ŒººΩ∫ ∞¸∏Æ)    (7.4.2)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,^F90,110, 80, 300,  20,"µπŸ¿ÃΩ∫ ∫Ø∞ÊΩ√ º”µµ ≈¨∏ÆæÓ",
+^L02,^L01,110,130, 300,  20,"ƒø∆√ ¡ﬂ¿« º”µµ∫Ø∞Ê",
+^L03,^L02,110,180, 300,  20,"BBDµø¿€ ≈∏¿Ãπ÷",
+^L04,^L03,110,230, 300,  20,"æÛ∂Û¿Œ∏’∆ÆΩ√¿« ƒø∆Æøœ∑· √º≈©",
+^L05,^L04,110,280, 300,  20,"∫Ì∑π¿ÃµÂ ªÁøÎ «—∞Ë »ƒ¿« µø¿€",
+
+^F03,^F90,110,490, 470, 150,"∏Æƒøπˆ∏Æ"
+^K30,^F03,120,515, 430,  40,"ø¿≈‰ º¬æ˜ ∆–Ω∫ ±›¡ˆ"              ,AUTO_STUP_PASS_BAN  ,S,"YES","NO",FONT1
+^K31,^K30,120,555, 430,  40,"ƒø«¡ √º≈© ∆ºƒ° Ω√¿« ∆–Ω∫øˆµÂ ø‰±∏" ,KERF_TEACH_PW_USE   ,S,"YES","NO",FONT1
+^K32,^K31,120,595, 430,  40,"ƒø∆√ ∞Ëº”(ƒø«¡ √º≈©)±›¡ˆ",REC_START_CUT_BAN   ,S,"YES","NO",FONT1
+
+^L11,^L05,110,330, 300,  20,"«ÏæÓ∂Û¿Œ ∏¬√„            ∞Ê∞Ì∑Æ",
+^L12,^L11,110,360, 300,  20,"°°°°°°°° °°°°            «—∞Ë∑Æ",
+^L13,^L12,110,395, 300,  20,"ƒø∆Æ¿ßƒ° ∫∏¡§            ∞Ê∞Ì∑Æ",
+^L14,^L13,110,430, 300,  20,"•Ë√‡ 90°∆Ω√¿« ∫∏¡§ƒ°",
+
+! _HEIGHT_ORDER >>>
+?if SCMP $OP_HEIGHT_ORDER YES
+^L15,^L14,110,465, 300,  20,"Non Correction Area"
+?endif
+! _HEIGHT_ORDER <<<
+^K01,^F92,610, 65, 470,  40,"CO2¿Œ¡ß∆Æ"                              ,CDU_PASS           ,S,"YES","NO",FONT2,,#LCL_OP_DISP[0]
+^K02,^K01,610,105, 470,  40,"ƒø∆√ ¡ﬂ «œ¿Ã∆Æ ∫Ø∞Ê"                     ,H_CHG              ,S,"YES","NO",FONT2
+^K03,^K01,610,145, 470,  40,"BBD ∞À√‚Ω√ Ω∫«…µÈ ¡§¡ˆ"                  ,BBD_SPD_OFF        ,S,"YES","NO",FONT2
+^K04,^K01,610,185, 470,  40,"Z2√‡ ¥‹µ∂ ƒø∆Æ ¿ßƒ° ∏¬√„"                ,OP_INDIVI_CUTADJ   ,S,"YES","NO",FONT2
+^K05,^K01,610,225, 470,  40,"«¡∏Æƒ∆ µ•¿Ã≈Õ ¿Øπ´√º≈©"                 ,PRE_DEVCHK         ,S,"YES","NO",FONT2
+^K06,^K01,610,265, 470,  40,"∞Ìº” ∆˜ƒøΩ∫"                          ,FAST_FOCUS         ,S,"YES","NO",FONT2
+^K07,^K01,610,305, 470,  40,"ƒø«¡ √º≈©Ω√¿« »≠∏È∏ÿ√„"                   ,KC_ALU_FRE         ,S,"YES","NO",FONT2
+^K08,^K01,610,345, 470,  40,"¥Ÿ∆˜¿Œ∆Æ ƒø«¡√º≈© ªÛºº∑Œ±◊"             ,MUL_KC_DETAIL_LOG  ,S,"YES","NO",FONT2
+! _AUTO_ABRASION_CHG >>>>>
+^K09,^K01,610,385, 470,  40,"∏∂∏ ∑π∫ß ¿⁄µø ¿‘∑¬"      ,AUTO_ABRASION_CHG  ,S,"YES","NO",FONT1
+! _AUTO_ABRASION_CHG <<<<<
+^K10,^K01,610,425, 470,  40,"V≥Î¡Ò ≈ª¬¯ ∞®Ω√"                         ,SP_V_NOZZLE        ,N,1    ,0   ,FONT2,,#LCL_OP_DISP[1]
+^K11,^K01,610,465, 470,  40,"Ω∫≈◊¿Ã≈¨∏∞ ¿Œ¡ß∆Æ"                      ,SCI_PASS           ,S,"YES","NO",FONT2,,#LCL_OP_DISP[2]
+^K12,^K01,610,505, 470,  40,"«ˆπÃ∞Ê ∑ª¡Ó º≈≈Õ ¥›¿Ω(ƒø«¡ √º≈©)"         ,KC_SHUT_OFF_MV_PASS,S,"YES","NO",FONT1,,#LCL_OP_DISP[3]
+^K13,^K01,610,545, 470,  40,"ƒø«¡ √º≈© ø°∑Ø Ω√ ∏≈≈©∑Œ »≠∏È «•Ω√",OP_KCERR_MACRO_VIEW,S,"YES","NO",FONT1
+^K14,^K01,610,585, 470,  40,"Ω∫«…µÈ ∑œ¿ª √‡ ∫∞∑Œ µ∂∏≥",SPNDL_LOCK_BY_AXIS ,S,"YES","NO",FONT1
+
+
+^L53,^L14,510,430,  55,  20,"°∆",
+
+! _HEIGHT_ORDER >>>
+?if SCMP $OP_HEIGHT_ORDER YES
+^K16,^K01,860, 65, 470,  40,"CUT START POS-X ADJ(CSP)",CUTXPOS_ADJ,S,"YES","NO",FONT1
+?endif
+! _HEIGHT_ORDER <<<
+
+@FIELD
+!^F01ÇÊÇËè„Ç…èëÇ≠Ç±Ç∆-------
+^F90,^F01,100, 50, 490, 600,""
+^F92,^F01,600, 50, 490, 600,""
+!---------------------------
+^L00,,  5,  0,1260,  40,"User Define Data(Process Setting)   (7.4.2)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,^F90,110, 80, 300,  20,"Device change cut speed",
+^L02,^L01,110,130, 300,  20,"Cutting speed change",
+^L03,^L02,110,180, 300,  20,"B.B.D timing",
+^L04,^L03,110,230, 300,  20,"Cut work check when alignment",
+^L05,^L04,110,280, 300,  20,"Operation after blade limit",
+
+^F03,^F90,110,490, 470, 150,"Recovery"
+^K30,^F03,120,515, 430,  40,"Prohibit auto setup pass"               ,AUTO_STUP_PASS_BAN ,S,"YES","NO",FONT1
+^K31,^K30,120,555, 430,  40,"Require password for kerf check teach"  ,KERF_TEACH_PW_USE  ,S,"YES","NO",FONT1
+^K32,^K31,120,595, 430,  40,"Prohibit Continue Cutting (kerf check)" ,REC_START_CUT_BAN  ,S,"YES","NO",FONT1
+
+^L11,^L05,110,330, 300,  20,"Hairline Alignment      Warning",
+^L12,^L11,110,360, 300,  20,"                                      limit",
+^L13,^L12,110,395, 300,  20,"Cut Pos. Adjust           Warning",
+^L14,^L13,110,430, 300,  20,"É∆-axis adjust to 90ﬂ",
+
+! _HEIGHT_ORDER >>>
+?if SCMP $OP_HEIGHT_ORDER YES
+^L15,^L14,110,465, 300,  20,"Non Correction Area"
+?endif
+! _HEIGHT_ORDER <<<
+
+^K01,^F92,610, 65, 470,  40,"CO2 Injector"                           ,CDU_PASS           ,S,"YES","NO",FONT1,,#LCL_OP_DISP[0]
+^K02,^K01,610,105, 470,  40,"Cutting height change"                  ,H_CHG              ,S,"YES","NO",FONT1
+^K03,^K01,610,145, 470,  40,"Stop spindle by B.B.D."                 ,BBD_SPD_OFF        ,S,"YES","NO",FONT1
+^K04,^K01,610,185, 470,  40,"Individual CutAdj(Z2)"                  ,OP_INDIVI_CUTADJ   ,S,"YES","NO",FONT1
+^K05,^K01,610,225, 470,  40,"Check Precut Data"                      ,PRE_DEVCHK         ,S,"YES","NO",FONT1
+^K06,^K01,610,265, 470,  40,"Fast Focus"                             ,FAST_FOCUS         ,S,"YES","NO",FONT1
+^K07,^K01,610,305, 470,  40,"Freeze to kerf check"                   ,KC_ALU_FRE         ,S,"YES","NO",FONT1
+^K08,^K01,610,345, 470,  40,"Multi point kerf check detailed log"    ,MUL_KC_DETAIL_LOG  ,S,"YES","NO",FONT1
+! _AUTO_ABRASION_CHG >>>>>
+^K09,^K01,610,385, 470,  40,"Automatic input of abrasion level"      ,AUTO_ABRASION_CHG  ,S,"YES","NO",FONT1
+! _AUTO_ABRASION_CHG <<<<<
+^K10,^K01,610,425, 470,  40,"Monitoring V-Nozzle detachment"         ,SP_V_NOZZLE        ,N,1    ,0   ,FONT1,,#LCL_OP_DISP[1]
+^K11,^K01,610,465, 470,  40,"Stay Clean Injector"                    ,SCI_PASS           ,S,"YES","NO",FONT1,,#LCL_OP_DISP[2]
+^K12,^K01,610,505, 470,  40,"Lens shutter OFF at Kerf Check"         ,KC_SHUT_OFF_MV_PASS,S,"YES","NO",FONT1,,#LCL_OP_DISP[3]
+^K13,^K01,610,545, 470,  40,"Macro Image Display at Kerf Check Error",OP_KCERR_MACRO_VIEW,S,"YES","NO",FONT1
+^K14,^K01,610,585, 470,  40,"Independent shaft lock for each spindle",SPNDL_LOCK_BY_AXIS ,S,"YES","NO",FONT1
+
+
+^L53,^L14,510,430,  55,  20,"Åã",
+
+! _HEIGHT_ORDER >>>
+?if SCMP $OP_HEIGHT_ORDER YES
+^K16,^K01,860, 65, 470,  40,"CUT START POS-X ADJ(CSP)",CUTXPOS_ADJ,S,"YES","NO",FONT1
+?endif
+! _HEIGHT_ORDER <<<
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!^B11,^F02,872, 20,134, 70,"Start",
+!^B12,^F02,872,100,134, 70,"Stop",
+!^B13,^F02,872,180,134, 70,"",
+!^B14,^F02,872,260,134, 70,"",
+!Enter
+^B15,^F02,1118,518, 134,  70,"",,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",,1216
+
+!^L01,^F01, 25, 65,200, 40,"√ﬁ ﬁ≤ΩïœçXéûë¨ìx∏ÿ±",
+^C01,^L01,410, 70, 170, 200,S_CLR,S, 10,*,,35
+^D03,^C01,"KEEP" 
+^D04,^C01,"CLEAR"
+
+!^L02,^F01, 25, 95,200, 40,"∂ØƒíÜÇÃë¨ìxïœçX",
+^C02,^L02,410,120, 170, 200,S_CHG,S, 10,*,,35
+^D05,^C02,"YES"  
+^D06,^C02,"NO"   
+^D07,^C02,"SPEED"
+
+!^L03,^F01, 25,140,200, 40,"BBDìÆçÏ¿≤–›∏ﬁ",
+^C03,^L03,410,170, 170, 200,BBD_TIMING,S, 7 ,*,,35
+^D08,^C03,"Z-EM"   
+^D09,^C03,"RECHECK"
+
+!^L05,^F01, 25,230,200, 40,"±◊≤“›ƒéûÇÃ∂ØƒçœÇ›¡™Ø∏",
+^C05,^L04,410,220, 170, 200,CHKCUT_MODE,S, 10,*,,35
+^D10,^C05,"ALWAYS"
+^D11,^C05,"FIRST" 
+^D12,^C05,"NO"    
+
+!^L06,^F01, 25,275,200, 40,"Ãﬁ⁄∞ƒﬁégópå¿äEéûìÆçÏ",
+^C06,^L05,410,270, 170, 200,BLD_LIFE_ACT,S, 10,*,,35
+^D10,^C06,"CONTINUE"
+^D11,^C06,"STOP"    
+
+! Warning level / Hairline Adjust
+^T01,^L11,410,325, 110,  25,HAIR_WARN  ,N,8.3,MM,0,,RYL,GE=0      ,LE=#B_S_LIMIT
+^T02,^L12,410,355, 110,  25,HAIR_LIMIT ,N,8.3,MM,0,,RYL,GE=10000  ,LE=#B_S_LIMIT
+^T03,^L13,410,390, 110,  25,CUTPOS_WARN,N,8.3,MM,0,,RYL,GE=0      ,LE=10000000  
+^T04,^L14,410,425, 110,  25,ALI_T_ADJ  ,N,6.3,MM,0,,RYL,GE=-100000,LE=100000    
+^L50,^T01,525,330,  55,  25,MM[0]
+^L51,^T02,525,360,  55,  25,MM[0]
+^L52,^T03,525,395,  55,  25,MM[0]
+
+! _HEIGHT_ORDER >>>
+?if SCMP $OP_HEIGHT_ORDER YES
+^K17,^L15,410,455, 470,  40,"Calculate edges",INVALIDATE_CAL,N,1,0
+?endif
+! _HEIGHT_ORDER <<<
+
+@FKEY
+^*54,MENU MENU70.SDF
+^ENT,UPDATE_VM,%%1 DmWrite "$ENV_DATA MACHINE DAT $ENV_DDF MACHINE DDF"
+
+^B21,=^*21
+^B22,=^*22
+^B16,=^*54
+^B15,=^ENT
+
+@END

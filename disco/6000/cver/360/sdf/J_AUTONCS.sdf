@@ -1,0 +1,112 @@
+!-------------------------------------------------------------------------
+! J_AUTOAXADJ.SDF
+!	自動測定システム用軸動作・調整画面
+!	6000\cver\360\sdf\J_NCS.SDF を参照
+!-------------------------------------------------------------------------
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+%%0 ComClr
+SSET UNIT MM
+
+!SSET JIG_MSG ""
+SSET JATM_MSG ""
+
+NCMP #INITIALF 0 && NSET COMMENT 5
+
+!初期値
+SNCP $JIG_NAXIS "W" && SSET JIG_NAXIS "Z"
+NCMP #JIG_REP_N 0 && NSET JIG_REP_N 50
+
+@MAIN
+DISABLE *0A,*0B
+DISABLE	*01,*02,*03,*04,*05,*06,*07,*08,*09,*10
+DISABLE *DEV_OPEN
+ENABLE  *11,*12
+DISABLE	*13,*14,*15,*16,*17,*18,*19,*20
+
+DISABLE *21,*22,*23,*24,*25,*26,*27,*28,*29,*30
+DISABLE *31,*32,*33,*34,*35,*36,*37,*38,*39,*40
+DISABLE	*41,*42,*43,*44
+
+ENABLE  *54,*55
+DISABLE	*56
+ENABLE	ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0, 1100,  40,"治具 NCS繰り返し   (J_AUTONCS)",FONT4,0,$TITLE_C,5,$TITLE_BACK_C
+^F02,^F01,110, 75, 250,  50,"NCSを実行する軸"
+^L01,^F01,130,155,  90,  20,"繰り返し"
+^L02,^L01,225,180,  65,  20,"回"
+^L03,^L02,225,215, 180,  20,"回実行済"
+^F03,^F01,110,415, 180, 120,"ブレード摩耗量"
+^L04,^F02,385, 80, 110,  20,"状態"
+
+@FIELD
+^L00,,  5,  0, 1100,  40,"JIG CONTINUOUS NCS (J_AUTONCS)",FONT4,0,$TITLE_C,5,$TITLE_BACK_C
+^F02,^F01,110, 75, 250,  50,"Axis to do NCS"
+^L01,^F01,130,155,  90,  20,"Repeat"
+^L02,^L01,225,180,  65,  20,"times"
+^L03,^L02,225,215, 180,  20,"trials completed"
+^F03,^F01,110,415, 180, 120,"Blade wear"
+^L04,^F02,385, 80, 110,  20,"Status"
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,0,$TITLE_C,5,$TITLE_BACK_C
+! X = 0 
+! Y = 1 
+! Z = 2 
+! T = 3 
+! N = 4 
+! F = 5 
+! C = 6 
+! E = 7 
+! S = 8 
+! V = 10
+! W = 11
+
+!^F01,    , 5, 0,1005,508,"治具 NCS繰り返し   (J.NCS)",FONT4
+!Start
+^B11,^F01,1118, 50, 134,  70,"",FONT7,1211
+!Stop
+^B12,^F01,1118,128, 134,  70,"",FONT7,1212
+!Enter
+!^B15,^F02,872,340,134, 70,"",FONT7,1215
+!Exit
+^B16,^F01,1118,596, 134,  70,"",FONT7,1216
+
+!^F03,^F01, 20, 35,220, 50,"NCSを実行する軸"
+^O01,^F02,135, 95, 100,  25,"Z1",JIG_NAXIS,S,"Z",,,
+^O02,^F02,250, 95, 100,  25,"Z2",JIG_NAXIS,S,"W",,,
+
+!^L03,^F01, 35,115, 80, 20,"繰り返し"
+^T03,^L01,130,175,  90,  25,JIG_REP_N,N,7,*,3,,RYL,,
+!^L13,^F01,120,140, 60, 20,"回"
+
+^T04,^T03,130,210,  90,  25,JIG_REP_NNOW,N,7,*,2,,RYL,,
+!^L14,^F01,120,175,160, 20,"回実行済"
+
+!^F04,^F01, 20,375,160,120,"ﾌﾞﾚｰﾄﾞ摩耗量"
+^L05,^F03,130,435,  30,  20,"Z1"
+^T05,^L05,130,455, 110,  25,BLADE_LAST,N,7.3,MM,2
+^L15,^T05,245,460,  30,  20,MM[0]
+^L06,^L05,130,480,  30,  20,"Z2"
+^T06,^L06,130,500, 110,  25,BLADE_LAST2,N,7.3,MM,2
+^L16,^T06,245,505,  30,  20,MM[0]
+
+!^L20,^F01,260, 45,100, 20,"状態"
+^T10,^L04,385,100, 665,  25,JIG_MSG,S,50,*,2
+
+@FKEY
+^*11,UPDATE_VM, %%0 MAuto "J_NCS"
+^*12,NSET EXIT 1
+!^*54,NSET EXIT 1,%%0 EqWait "MANU_FLAG 0" && MENU $PRIV_SDF
+^*54,NSET EXIT 1,%%0 EqWait "MANU_FLAG 0" && MENU $JATM_PREJ_SDF
+
+^B11,=^*11
+^B12,=^*12
+^B16,=^*54
+
+@END
+

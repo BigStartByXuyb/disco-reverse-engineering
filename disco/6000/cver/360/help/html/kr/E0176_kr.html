@@ -1,0 +1,49 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>E0176: 커버가 열렸습니다<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>검출내용</h4></th>
+				<td width="500">이하 커버의 안전스위치에 신호가 입력되었다<br/>［6361/6362/6240］스플래쉬 커버, 및 암부 커버<br/>［6340］암부 슬라이드 커버</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>검출 타이밍</h4></th>
+				<td width="500">커버를 연 후의 축 이니셜 중에,커버를 열었을 때 검지</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>검출 후 기계동작</h4></th>
+				<td width="500">Z축은 업 엔드까지 물러난다. 스핀들 정지.X,Y,θ,스피너축의 구동은 즉시 정지.어퍼 암,로어 암은 1사이클 동작 후 정지.</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>이상 내용이나<br/>확인 사항</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">이럴 때는</th>
+							<th width="150">이런 이유로</th>
+							<th width="150">이렇게 합니다</th>
+						</tr>
+						<tr>
+							<td rowspan="2">커버을 닫은 상태에서도 에러가 발생한다</td>
+							<td>안전스위치 불량</td>
+							<td>안전스위치를 교환한다.<br/>폐사 서비스 부문에 연락</td>
+						</tr>
+						<tr>
+							<td>센서라인 단선</td>
+							<td>폐사 서비스 부문에 연락.</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>에러 발생 후<br/>복귀 순서</h4></th>
+				<td width="500">(1)커버를 닫는다<br/>(2)알람 캔슬<br/>(3)시스템 초기화를 실행한다</td>
+			</tr>
+		</table>
+	</body>
+</html>

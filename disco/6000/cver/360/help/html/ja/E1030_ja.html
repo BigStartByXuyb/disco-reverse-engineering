@@ -1,0 +1,53 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>E1030: PGVアーム異常検出<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>検出内容</h4></th>
+				<td width="500">PGVアームセンサに入力があった<br/>
+				PGV:Person Guided Vehicle<br/>
+				<img src="../image/E1030_PGV1.jpg">
+				<img src="../image/E1030_PGV2.jpg">
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>検出のタイミング</h4></th>
+				<td width="500">エレベータ軸の上下動作時、搬送軸の動作時に検知</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>検出後の機械動作</h4></th>
+				<td width="500">エレベータ軸の即停止</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>異常内容や<br/>確認箇所</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">こんなときは</th>
+							<th width="150">こんな理由で</th>
+							<th width="150">こうします</th>
+						</tr>
+						<tr>
+							<td rowspan="2">PGVアームセンサに反応するものを取り除いてもエラーが発生する</td>
+							<td>PGVアームセンサの不良</td>
+							<td>センサを交換する。<br/>弊社サービス部門に連絡</td>
+						</tr>
+						<tr>
+							<td>センサラインの断線</td>
+							<td>弊社サービス部門に連絡</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>エラー発生後の<br/>復帰手順</h4></th>
+				<td width="500">（1）アラームキャンセル後、エラーリカバリ（搬送）画面を表示する<br/>（2）PGVアームセンサに反応するものを取り除く<br/>（3）リカバリ画面の「続行」を選択する</td>
+			</tr>
+		</table>
+	</body>
+</html>

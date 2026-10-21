@@ -1,0 +1,49 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>B0585: Z1축 셋업 에러입니다. （센서입력없음）<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>검출내용</h4></th>
+				<td width="500">소프트웨어가 정의한 Z1축 방향의 하한에 도달해도 셋업이 완료되지 않으면 에러가 발생한다.</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>검출 타이밍</h4></th>
+				<td width="500">Z1축의 셋업 동작 중에 발생</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>검출 후 기계동작</h4></th>
+				<td width="500">Z1축 원점 위치로 돌아가서 셋업동작을 완료.<br/>・셋업 데이터값은 등록하지 않는다</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>이상 내용이나<br/>확인 사항</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">이럴 때는</th>
+							<th width="150">이런 이유로</th>
+							<th width="150">이렇게 합니다</th>
+						</tr>
+						<tr>
+							<td rowspan="2">재셋업 동작에서 에러가 발생한다</td>
+							<td>Z1축 블레이드 직경의 입력값이 잘못되었다</td>
+							<td>블레이드 교환 화면의 Z1축 블레이드 직경값 수정</td>
+						</tr>
+						<tr>
+							<td>서비스용 메이커 데이터의 상태 불량</td>
+							<td>폐사 서비스 부문에 연락</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>에러 발생 후<br/>복귀 순서</h4></th>
+				<td width="500">(1)알람 캔슬<br/>(2)다시 셋업 동작을 선택한다<br/><br/>오토셋업 중<br/>(1)알람 캔슬 후 에러 리커버리（오토셋업）화면을 표시한다<br/>(2)리커버리 화면에 따라 작업을 실행한다</td>
+			</tr>
+		</table>
+	</body>
+</html>

@@ -1,0 +1,246 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=MENUKEY
+!
+!ボタンのみ記述する事
+!
+!	＜制限＞
+!	ボタン  ：１０
+!	フレーム：１
+!
+@FIELD
+^L1,,   5,  1, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L2,,   5,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L3,,1105,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L4,,1265,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L5,,   5,170, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+
+?if NCMP #TEACH_MENU2_FLAG 0
+
+!Reentry,F1
+^B01,^F01,  58,  15, 134,  70,"",FONT7,20860,1001
+!F2
+?if NCMP #CP_ENTRY_FLAG 0
+?if %%0 EdgeAliCheck
+^B02,^F01,228, 15,134, 70,"",FONT1,25391,1002
+?else
+^B02,^F01,228, 15,134, 70,"",FONT7,,
+?endif
+?else
+^B02,^F01,228, 15,134, 70,"",FONT7,,
+?endif
+?if NCMP #CP_ENTRY_FLAG 0
+?if SCMP $OP_ALICSP YES
+!F3
+^B03,^F01, 398,  15, 134,  70,"",FONT7,25380,1003
+?else
+!F3
+^B03,^F01, 398,  15, 134,  70,"",FONT7,,
+?endif
+!ADJ Window,F4
+^B04,^F01, 568,  15, 134,  70,"",FONT7,20020,1004
+!Align Theta,F5
+^B05,^F01, 738,  15, 134,  70,"",FONT7,20060,1005
+!SP1
+^B101,^F1, 908,  15, 134,  70,"",FONT7
+?else
+!F3
+^B03,^F01, 398,  15, 134,  70,"",FONT7,,
+!,F4 Set Mask Screen
+^B04,^F01, 568,  15, 134,  70,"",FONT1,25375,1004
+?if SCMP $OP_ALICSP YES
+!F5
+^B05,^F01, 738,  15, 134,  70,"",FONT7,25362,1005
+!SP1
+^B101,^F1, 908,  15, 134,  70,"",FONT7
+?else
+!F5
+^B05,^F01, 738,  15, 134,  70,"",FONT7,,
+!SP1
+^B101,^F1, 908,  15, 134,  70,"",FONT7
+?endif
+?endif
+?if NCMP #CP_ENTRY_FLAG 0
+!Auto Teach,F6
+^B06,^F01,  58,  90, 134,  70,"",FONT7,20090,1006
+!Light,F7
+^B07,^F01, 228,  90, 134,  70,"",FONT7,20560,1007
+!Focus,F8
+^B08,^F01, 398,  90, 134,  70,"",FONT7,20460,1008
+!Self Entry,F9
+^B09,^F01, 568,  90, 134,  70,"",FONT7,20930,1009
+!Change Magnif,F10
+^B10,^F01, 738,  90, 134,  70,"",FONT7,20190,1010
+!SP2
+^B102,^F1, 908,  90, 134,  70,"",FONT7
+?else
+!F6
+^B06,^F01,  58,  90, 134,  70,"",FONT7,,
+!,F7
+^B07,^F01, 228,  90, 134,  70,"",FONT7,,1007
+!,F8
+^B08,^F01, 398,  90, 134,  70,"",FONT7,,1008
+!,F9 Show/Hide Mask Area
+^B09,^F01, 568,  90, 134,  70,"",FONT7,25365,1009
+!,F10 処理前/処理後画像
+^B10,^F01, 738,  90, 134,  70,"",FONT7,25363,1010
+!SP2
+^B102,^F1, 908,  90, 134,  70,"",FONT7
+?endif
+
+?else
+
+!F1
+^B01,^F01,  58,  15, 134,  70,"",FONT7,,1001
+!F2
+^B02,^F01, 228,  15, 134,  70,"",FONT7,,
+!F3
+^B03,^F01, 398,  15, 134,  70,"",FONT7,25379,1003
+?if SCMP $OP_ALICSP YES
+?if NCMP #TEACH_STRF 0
+!F4
+^B04,^F01, 568,  15, 134,  70,"",FONT7,25373,1004
+?else
+!F4
+^B04,^F01, 568,  15, 134,  70,"",FONT7,25371,1004
+?endif
+!F5
+^B05,^F01, 738,  15, 134,  70,"",FONT7,25362,1005
+!SP1
+^B101,^F1, 908,  15, 134,  70,"",FONT7
+?else
+!F4
+^B04,^F01, 568,  15, 134,  70,"",FONT7,,
+!F5
+^B05,^F01, 738,  15, 134,  70,"",FONT7,,
+!SP1
+^B101,^F1, 908,  15, 134,  70,"",FONT7
+?endif
+!F6
+^B06,^F01,  58,  90, 134,  70,"",FONT7,,
+!F7
+^B07,^F01, 228,  90, 134,  70,"",FONT7,,
+!F8
+^B08,^F01, 398,  90, 134,  70,"",FONT7,,
+!F9
+^B09,^F01, 568,  90, 134,  70,"",FONT7,,
+!F10
+^B10,^F01, 738,  90, 134,  70,"",FONT7,,
+!SP2
+^B102,^F1, 908,  90, 134,  70,"",FONT7
+
+?endif
+
+
+! ここに追加ボタン
+
+!
+!  該当ボタンの処理を記述
+!
+@FKEY
+! ＾B101,^B102ボタンは　^B101,=^*0A,^B102,=^*0B で定義
+
+?if NCMP #TEACH_MENU2_FLAG 0
+
+^*01,NSET AUTO_T_FLAG 0,%%0 WMAuto "TEACH CH",DLLNORTN TargetViewDll ExitTargetView,MENU $PRESENT_SDF
+?if NCMP #CP_ENTRY_FLAG 0
+?if %%0 MultiEdgeAliCheck
+^*02,%%0 WMAuto "TEACH DI_READY",NSET DI_FLAG 4,NSET EDGE_PNO 1,%%0 WMAuto "TEACH CH_E",DLLNORTN TargetViewDll ExitTargetView, MENU MENU221MultiE.SDF
+?elseif %%0 BinEdgeAliCheck
+^*02,%%0 WMAuto "TEACH DI_READY",NSET DI_FLAG 4,NSET EDGE_PNO 1,%%0 WMAuto "TEACH CH_E",DLLNORTN TargetViewDll ExitTargetView, MENU MENU221E.SDF
+?else
+^*02,
+?endif
+^*03,%%0 ManuFlag, NSET #TEACH_MENU2_FLAG 1, DLLNORTN TargetViewDll ExitTargetView, MENU $PRESENT_SDF
+^*04,DLLNORTN TargetViewDll ExitTargetView,MENU TARGETW.SDF
+!W=2によって、TEACHはWMAutoで、THETAはMAutoで起動します。
+^*05,DLLNORTN CMN KeepDown "TEACH AUTO_THETA" "THETA THETA" "M=556 W=2"
+?else
+^*02,
+^*03,
+^*04,NCMP #ENTRY_FLAG 0,%%0 ManuFlag, SSET PREV_MASKSET_SDF $PRESENT_SDF, MENU CPMaskSet.SDF
+^*05,NCMP #ENTRY_FLAG 0,%%0 RunCmd "TEACH ISALISP 0 73",SSET PREV_QCHECK_SDF $PRESENT_SDF,%%0 WMAuto "ENTRY CONTOUR_QLEVEL INIT",DLLNORTN TargetViewDll ExitTargetView,MENU CPMatchCheck.SDF
+?endif
+?if NCMP #CP_ENTRY_FLAG 0
+?if SCMP $OP_CP_ALI YES
+^*06,%%1 DmRead "$ENV_DATA AUTOSELF DAT", NCMP #WORK_THETA 1 && %%0 WMAuto "ENTRY CONTOUR_CHECK UNSUPPORTED", NSET WORK_THETA 0,DLLNORTN TargetViewDll ExitTargetView, MENU MENU226.SDF || %%0 WMAuto "ENTRY CONTOUR_CHECK UNSUPPORTED", DLLNORTN TargetViewDll ExitTargetView, MENU MENU226.SDF
+?else
+^*06,%%1 DmRead "$ENV_DATA AUTOSELF DAT", NCMP #WORK_THETA 1 && NSET WORK_THETA 0,DLLNORTN TargetViewDll ExitTargetView, MENU MENU226.SDF || DLLNORTN TargetViewDll ExitTargetView, MENU MENU226.SDF
+?endif
+!普通に押すとLIGHT.SDFへ 長押しで自動光量 自動光量中に押すと自動光量モード切替
+^*07,NCMP #AUTO_L_FLAG 0 && %%0 KeepDown "" "LIGHT AUTO" "W=2",DLLNORTN TargetViewDll ExitTargetView, MENU LIGHT.SDF || DLLNORTN TargetViewDll ExitTargetView, NSET AUTO_L_FLAG 2
+^*08,%%0 KeepDown "" "FOCUS SUPER 50000 #FOCUS_LONG" "W=0",DLLNORTN TargetViewDll ExitTargetView, MENU FOCUS.SDF
+?if SCMP $OP_CP_ALI YES
+^*09,%%0 WMAuto "ENTRY CONTOUR_CHECK UNSUPPORTED", NNCP #WORK_THETA 1 && %%0 MAuto "SELF MACRO"
+?else
+^*09,NNCP #WORK_THETA 1 && %%0 MAuto "SELF MACRO"
+?endif
+^*10,DLLNORTN CMN WMAuto "DISP MAG TGL"
+?else
+^*06,
+^*07,
+^*08,
+^*09,NCMP #CPA_MASKED 0 && %%0 WMAuto "ENTRY CONTOUR_DISP SHOW", %%0 WMAuto "ENTRY CONTOUR_MASK SHOW" || %%0 WMAuto "ENTRY CONTOUR_DISP SHOW", NSET #CPA_MASKED 0
+^*10,NCMP #CPA_FILTERED 1 && %%0 WMAuto "ENTRY CONTOUR_DISP ORG" ,%%0 WMAuto "ENTRY CONTOUR_DISP SHOW" || %%0 WMAuto "ENTRY CONTOUR_DISP FIL" ,%%0 WMAuto "ENTRY CONTOUR_DISP SHOW"
+?endif
+
+?else
+
+^*01,
+^*02,
+^*03,%%0 ManuFlag, NSET #TEACH_MENU2_FLAG 0, DLLNORTN TargetViewDll ExitTargetView, MENU $PRESENT_SDF
+^*04,NCMP #TEACH_STRF 1 && NCMP #ENTRY_FLAG 0, %%0 WMAuto "TEACH START_POS", DLLNORTN TargetViewDll ExitTargetView, MENU $PRESENT_SDF || NCMP #ENTRY_FLAG 0, %%0 WMAuto "TEACH ISALISP 0 73",SSET PREV_CPA_SDF $PRESENT_SDF, DLLNORTN TargetViewDll ExitTargetView, MENU CPChgEntryPos.SDF
+^*05,NCMP #ENTRY_FLAG 0,%%0 WMAuto "TEACH ISALISP 0 73",SSET PREV_QCHECK_SDF $PRESENT_SDF,%%0 WMAuto "ENTRY CONTOUR_QLEVEL INIT", DLLNORTN TargetViewDll ExitTargetView,MENU CPMatchCheck.SDF
+^*06,
+^*07,
+^*08,
+^*09,
+^*10,
+
+?endif
+
+
+?if NCMP #TEACH_MENU2_FLAG 0
+^B01,=^*01
+^B02,=^*02
+?if NCMP #CP_ENTRY_FLAG 0
+^B03,=^*03
+^B04,=^*04
+^B05D,=^*05
+?else
+^B03,=^*03
+^B04,=^*04
+^B05,=^*05
+?endif
+?if NCMP #CP_ENTRY_FLAG 0
+^B06,=^*06
+^B07D,=^*07
+^B08D,=^*08
+^B09,=^*09
+^B10,=^*10
+?else
+^B06,=^*06
+^B07,=^*07
+^B08,=^*08
+^B09,=^*09
+^B10,=^*10
+?endif
+
+?else
+
+^B01,=^*01
+^B02,=^*02
+^B03,=^*03
+^B04,=^*04
+^B05,=^*05
+^B06,=^*06
+^B07,=^*07
+^B08,=^*08
+^B09,=^*09
+^B10,=^*10
+
+?endif
+
+
+@END
+

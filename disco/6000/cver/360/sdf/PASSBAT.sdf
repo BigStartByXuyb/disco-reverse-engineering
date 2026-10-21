@@ -1,0 +1,87 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+INCLUDE=$INC_ALL_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+
+!ï\é¶ÇLOCKÇ…Ç∑ÇÈ
+DLLNORTN LoginLogoutDll TempLockPasswordLevel "TRUE"
+
+%%5 CmdToIPU "DISPLAY -1",%%5 CmdToIPU "wndset hide"
+
+%%6 SetNumPanel		! Opepane êîíl
+
+SSET AUTOBAT_OK NO	!ÉIÅ[ÉgÉoÉbÉ`ñ≥èåèé¿çsãñâ¬(É\ÉtÉgÉ`Å[ÉÄópÅBì˙ñ{åÍÇ∆âpåÍÇÃÇ›ëŒâûÅB)
+NCMP #SET_PASS_SDF:1 0 && NSET SET_PASS_SDF:1 1 , SSET PREV_PASS_SDF:1 $PRIV_SDF
+
+@MAIN
+DISABLE *0A,*0B
+DISABLE *01,*02,*03,*04,*05,*06,*07,*08,*09,*10
+
+ENABLE  *54
+DISABLE *56
+ENABLE  *83
+ENABLE 	ENT
+! ÉAÉâÅ[ÉÄÉNÉäÉAÇ∆É^Å[É~ÉiÉã
+DISABLE *55,*60
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"ÉpÉXÉèÅ[Éh",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,320,140, 400,  30,"ÉpÉXÉèÅ[ÉhÇì¸óÕÇµÇƒâ∫Ç≥Ç¢",FONT8
+^N01,^F01,665,140,  20,  30,"ÅB",1,0,,0,,,,,0,,,FONT8
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"√‹¬Î",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,320,140, 400,  30,"«Î ‰»Î√‹¬Î",FONT8
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"±KΩX",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,320,140, 400,  30,"Ω–øÈ§J±KΩX",FONT8
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"∆–Ω∫øˆµÂ",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,320,140, 400,  30,"∆–Ω∫øˆµÂ∏¶ ¿‘∑¬«ÿ¡÷ººø‰.",FONT8
+^N01,^F01,500,100, 20,30,"",1,0,,0,,,,,0,,,FONT8
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Password",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,320,140, 400,  30,"Enter the password",FONT8
+^N01,^F01,420,100, 20,30,".",1,0,,0,,,,,0,,,FONT8
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!^B11,^F02,872, 20,134, 70,"Start",
+!^B12,^F02,872,100,134, 70,"Stop",
+!^B13,^F02,872,180,134, 70,"",
+!^B14,^F02,872,260,134, 70,"",
+!Enter
+^B15,^F02,1118,518, 134,  70,"",,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",,1216
+
+
+!^L01,^F01,200,100,250, 20,"Enter the password",FONT8
+^T01,^F01,320,240, 575,  30,CODE_WORD,S,30,*,,RYL,,,
+
+
+
+@FKEY
+^*54,%%6 SetMinPanel, NSET SET_PASS_SDF:1 0, MENU $PREV_PASS_SDF:1
+^ENT,UPDATE_VM,%%0 PassChk ENTER "" && KEYSIM ^*83 || READ_VMTEXT,NSET COMMENT 79
+^*83,DLLRTN DiskChkDll DiskChk $TEMP_ENV_DRIVE,%%2 RunBat $TEMP_ENV_DRIVE autobat.bat $TEMP_ENV_DRIVE,%%0 InstallLogWrite
+
+^B16,=^*54
+^B15,=^ENT
+
+^N01,SSET AUTOBAT_OK YES
+
+@LOOP
+%%2 AutobatWait,NSET SET_PASS_SDF:1 0,MENU MENU50.SDF
+
+@CLOSE
+!ï\é¶ÇLOCKÇ©ÇÁå≥Ç…ñﬂÇ∑
+DLLNORTN LoginLogoutDll TempLockPasswordLevel "FALSE"
+
+@END

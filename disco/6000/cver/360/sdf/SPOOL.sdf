@@ -1,0 +1,202 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=GEM.SDM
+SSET UPER_MENU_SDF MENU00.SDF
+!SSET DATEFORMAT[0] MM/dd/yyyy
+SSET GEMMODE_PRIV SPOOL.SDF
+
+!NSET SpoolStatus 1
+!NSET SpoolFull 1
+
+NCMP #SpoolStatus[0] 1 && SSET tmpSTAT ACTIVE || SSET tmpSTAT "Not ACTIVE"
+NCMP #SpoolFull[0] 1 && SSET tmpFULL FULL || SSET tmpFULL "Not FULL"
+
+NCMP #SpoolStatus[0] 0 && SSET SpoolStartTime "" , NSET SpoolCountActual 0,  NSET SpoolCountTotal 0  || SSET SpoolStartTimex ""
+NCMP #SpoolFull[0] 0 && SSET SpoolFullTime " " || SSET SpoolStartTimex ""
+
+@MAIN
+DISABLE *04
+ENABLE  *01,*03,*04,*05,*06,*07,*08,*09,*10
+?if SCMP $OP_GEM300 YES
+ENABLE *10
+?else
+DISABLE *10
+?endif
+ENABLE *0B
+DISABLE *0A
+
+ENABLE	*13,*16
+DISABLE	*11,*12,*14,*15,*17,*18,*19,*20
+
+ENABLE  *54
+DISABLE *55,*56
+ENABLE ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"Spooling",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,^L00,100, 60, 225,  20,"Spool function",
+^L02,^L01,100,100, 225,  20,"Max spool transmit",
+^L03,^L02,430,100,  80,  20,"Messages",
+^L04,^L02,100,135, 225,  20,"Over write spool",
+^L05,^L04,100,175, 225,  20,"Spool max storage",
+^L06,^L05,430,175,  80,  20,"kbyte",
+
+^F01,    ,100,210, 450, 190,"Current status",
+^L07,^F01,115,245, 250,  20,"Status",
+^L08,^L07,115,280, 150,  20,"Actual count",
+^L09,^L08,240,280, 150,  20,"Total count",
+^L10,^L09,365,280, 150,  20,"Spool startTime",
+^L11,^L08,115,340, 150,  20,"Spool full",
+^L12,^L11,365,340, 150,  20,"Spool fullTime",
+
+^F02,    ,600, 60, 390, 340,"Set spool Stream/Function",
+^L13,^F02,615, 90,  30,  20,"S2",
+^L14,^L13,615,125,  30,  20,"S3",
+^L15,^L14,615,160,  30,  20,"S4",
+^L16,^L15,615,195,  30,  20,"S5",
+^L17,^L16,615,230,  30,  20,"S6",
+^L18,^L17,615,265,  30,  20,"S7",
+^L19,^L18,615,300,  30,  20,"S8",
+^L20,^L19,615,335,  30,  20,"S9",
+^L21,^L20,615,370,  30,  20,"S10",
+
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"SPOOLING",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^L00,100, 60, 225,  20,"SPOOL功能",
+^L02,^L01,100,100, 225,  20,"SPOOL最大传送",
+^L03,^L02,430,100,  80,  20,"信息单位",
+^L04,^L02,100,135, 225,  20,"更新SPOOL",
+^L05,^L04,100,175, 225,  20,"SPOOL最大储存",
+^L06,^L05,430,175,  80,  20,"kbyte",
+
+^F01,    ,100,210, 450, 190,"目前状态",
+^L07,^F01,115,245, 250,  20,"状态",
+^L08,^L07,115,280, 150,  20,"实际计数",
+^L09,^L08,240,280, 150,  20,"总计数",
+^L10,^L09,365,280, 150,  20,"SPOOL开始时间",
+^L11,^L08,115,340, 150,  20,"SPOOL存满",
+^L12,^L11,365,340, 150,  20,"SPOOL存满时间",
+
+^F02,    ,600, 60, 390, 340,"设定SPOOL stream功能",
+^L13,^F02,615, 90,  30,  20,"S2",
+^L14,^L13,615,125,  30,  20,"S3",
+^L15,^L14,615,160,  30,  20,"S4",
+^L16,^L15,615,195,  30,  20,"S5",
+^L17,^L16,615,230,  30,  20,"S6",
+^L18,^L17,615,265,  30,  20,"S7",
+^L19,^L18,615,300,  30,  20,"S8",
+^L20,^L19,615,335,  30,  20,"S9",
+^L21,^L20,615,370,  30,  20,"S10",
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"SPOOLING",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^L00,100, 60, 225,  20,"SPOOL",
+^L02,^L01,100,100, 225,  20,"SPOOL程肚癳",
+^L03,^L02,430,100,  80,  20,"獺虫",
+^L04,^L02,100,135, 225,  20,"穝SPOOL",
+^L05,^L04,100,175, 225,  20,"SPOOL程纗",
+^L06,^L05,430,175,  80,  20,"kbyte",
+
+^F01,    ,100,210, 450, 190,"ヘ玡篈",
+^L07,^F01,115,245, 250,  20,"篈",
+^L08,^L07,115,280, 150,  20,"龟悔璸计",
+^L09,^L08,240,280, 150,  20,"羆璸计",
+^L10,^L09,365,280, 150,  20,"SPOOL秨﹍丁",
+^L11,^L08,115,340, 150,  20,"SPOOL骸",
+^L12,^L11,365,340, 150,  20,"SPOOL骸丁",
+
+^F02,    ,600, 60, 390, 340,"砞﹚SPOOL stream",
+^L13,^F02,615, 90,  30,  20,"S2",
+^L14,^L13,615,125,  30,  20,"S3",
+^L15,^L14,615,160,  30,  20,"S4",
+^L16,^L15,615,195,  30,  20,"S5",
+^L17,^L16,615,230,  30,  20,"S6",
+^L18,^L17,615,265,  30,  20,"S7",
+^L19,^L18,615,300,  30,  20,"S8",
+^L20,^L19,615,335,  30,  20,"S9",
+^L21,^L20,615,370,  30,  20,"S10",
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Spooling",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,^L00,100, 60, 225,  20,"Spool function",
+^L02,^L01,100,100, 225,  20,"Max spool transmit",
+^L03,^L02,430,100,  80,  20,"Messages",
+^L04,^L02,100,135, 225,  20,"Over write spool",
+^L05,^L04,100,175, 225,  20,"Spool max storage",
+^L06,^L05,430,175,  80,  20,"kbyte",
+
+^F01,    ,100,210, 450, 190,"Current status",
+^L07,^F01,115,245, 250,  20,"Status",
+^L08,^L07,115,280, 150,  20,"Actual count",
+^L09,^L08,240,280, 150,  20,"Total count",
+^L10,^L09,365,280, 150,  20,"Spool startTime",
+^L11,^L08,115,340, 150,  20,"Spool full",
+^L12,^L11,365,340, 150,  20,"Spool fullTime",
+
+^F02,    ,600, 60, 390, 340,"Set spool Stream/Function",
+^L13,^F02,615, 90,  30,  20,"S2",
+^L14,^L13,615,125,  30,  20,"S3",
+^L15,^L14,615,160,  30,  20,"S4",
+^L16,^L15,615,195,  30,  20,"S5",
+^L17,^L16,615,230,  30,  20,"S6",
+^L18,^L17,615,265,  30,  20,"S7",
+^L19,^L18,615,300,  30,  20,"S8",
+^L20,^L19,615,335,  30,  20,"S9",
+^L21,^L20,615,370,  30,  20,"S10",
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^C05,^L01,325, 55, 210, 200,Spool[0],N,,*,,25
+^D01,^C05,"USE",1
+^D02,^C05,"PASS",0
+
+^T01,^L02,325, 95, 100, 25,MaxSpoolTransmit[0],N,3,,0,,RYL,GE=1,LE=999,
+
+^C06,^L04,325,130, 210, 200,OverWriteSpool[0],N,,*,,25
+^D01,^C06,"TRUE",0
+^D02,^C06,"FALSE",1
+
+^T02,^L05,325,170,100, 25,SpoolMax[0],N,5,,0,,RYL,GE=100,LE=99999,
+
+^T03,^L07,365,240,170, 25,tmpSTAT[0],S,,,2,,,,,
+
+^T04,^L08,115,300,115,25,SpoolCountActual[0],N,,,2,,,,,
+^T05,^L09,240,300,115,25,SpoolCountTotal[0],N,,,2,,,,,
+^T06,^L10,365,300,170,25,SpoolStartTime[0],S,,,2,,,,,
+^T07,^L11,115,360,240,25,tmpFULL,S,,,2,,,,,
+^T08,^L12,365,360,170,25,SpoolFullTime[0],S,,,2,,,,,
+
+
+!----------------------------------------------
+
+^T10,^L13,650, 85,320,25,SpoolSF[0],S,,,0,,,,
+^T11,^L14,650,120,320,25,SpoolSF[1],S,,,0,,,,
+^T12,^L15,650,155,320,25,SpoolSF[2],S,,,0,,,,
+^T13,^L16,650,190,320,25,SpoolSF[3],S,,,0,,,,
+^T14,^L17,650,225,320,25,SpoolSF[4],S,,,0,,,,
+^T15,^L18,650,260,320,25,SpoolSF[5],S,,,0,,,,
+^T16,^L19,650,295,320,25,SpoolSF[6],S,,,0,,,,
+^T17,^L20,650,330,320,25,SpoolSF[7],S,,,0,,,,
+^T18,^L21,650,365,320,25,SpoolSF[8],S,,,0,,,,
+
+^B15,^F04,1118,518,134, 70,"",,1215
+^B16,^F08,1118,596,134, 70,"",,1216
+!^B16,^F08,872,420,134, 70,"",,"TO-GEM.bmp"
+
+@FKEY
+^*54, NCMP #InitCommState 1 && MENU GEM2.SDF || MENU GEM.SDF
+?if SCMP $OP_IGEM YES
+^ENT,UPDATE_VM,%%1 DmWrite "$ENV_DATA GEM DAT $ENV_DDF GEM DDF", DLLNORTN GEMini GEMini W SPOOL, SECS CONFIG
+?else
+^ENT,UPDATE_VM,%%1 DmWrite "$ENV_DATA GEM DAT $ENV_DDF GEM DDF", DLLNORTN GEMini GEMini W SPOOL
+?endif
+
+^B16,=^*54
+^B15,=^ENT
+@END

@@ -1,0 +1,58 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+INCLUDE=$INC_ALL_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+
+NSET RECSCI 0
+NSET RECVERF 0
+NSET CT_PAUSE 0
+!XISÇ…åªç›ÇÃÉEÉFÅ[ÉnÇÉZÉbÉgÇ∑ÇÈ
+%%0 RunProc "COMMON XIS_NOW_WAFER NEWSET"
+
+%%5 CmdToIPU "wndset hide" , %%5 livestop
+DLLNORTN TargetViewDll ExitTargetView
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE	*01,*02,*03,*04,*05,*06,*07,*08
+DISABLE *09,*10
+
+ENABLE	*13,*16
+DISABLE	*11,*12,*14,*15,*17,*18,*19,*20
+
+DISABLE *54,*55,*56
+DISABLE ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"ÉGÉâÅ[ÉäÉJÉoÉäÅ[   (ÉXÉeÉCÉNÉäÉì)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"π ’œ≈≈≥˝   (StayClean)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"¨GªŸ±∆∞£   (StayClean)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"ø°∑Ø ∏Æƒøπˆ∏Æ   (Ω∫≈◊¿Ã ≈¨∏∞)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Error Recovery   (StayClean)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!Retry SstayClean,F1
+^B01,^F01,110, 80, 160, 160,"",,25074,1001
+!Abort Full Auto,F6
+^B02,^F01,310, 80, 160, 160,"",,31240,1002
+
+@FKEY
+^*01,%%0 Initial,%%0 LogW "ERRRCV SCIAuto F1:Retry", NSET RECSCI 1,MENU $ERRSDF
+^*02,%%0 Initial,%%0 LogW "ERRRCV Alignment F2:Abort_fullauto",NSET FULL_BREAK 1,MENU $ERRSDF
+
+^B01,=^*01
+^B02,=^*02
+
+@END

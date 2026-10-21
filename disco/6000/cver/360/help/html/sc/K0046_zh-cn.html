@@ -1,0 +1,63 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>K0046: 刀痕检测 : （基准线中心到最大崩边位置）太大。<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>检出内容</h4></th>
+				<td width="500">识别为刀痕中心位置到最大崩边的距离大于刀痕检测参数画面[3.1.8.2]中设定的『刀痕宽度（中心-崩边）』值</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>检测时机</h4></th>
+				<td width="500">执行刀痕检测时</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>检出后机器的动作</h4></th>
+				<td width="500">刀痕检测停止。<br/>X轴在显微镜下待机（暂停状态）</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>异常内容及<br/>确认部位</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">异常情况</th>
+							<th width="150">原因</th>
+							<th width="150">处理</th>
+						</tr>
+						<tr>
+							<td rowspan="3">对画面进行确认后发现崩边宽度较大</td>
+							<td>刀片崩碎</td>
+							<td>更换刀片</td>
+						</tr>
+						<tr>
+							<td>硬刀座或法兰盘的端面状态较差</td>
+							<td>进行整面研磨作业</td>
+						</tr>
+						<tr>
+							<td>刀片尖端及侧面状态较差</td>
+							<td>重新进行预切割</td>
+						</tr>
+						<tr>
+							<td>对画面进行确认后发现，刀痕线旁存在测试图案</td>
+							<td>将测试图案识别为崩边</td>
+							<td>变更检测位置，避开测试图案</td>
+						</tr>
+						<tr>
+							<td>故障频繁发生</td>
+							<td>刀痕检测参数画面[3.1.8.2]中『刀痕宽度（中心-崩边）』值过小</td>
+							<td>修改刀痕检测参数画面[3.1.8.2]的『刀痕宽度（中心-崩边）』值</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>错误发生后的<br/>恢复步骤</h4></th>
+				<td width="500">（1）取消警报后显示故障排除（刀痕检测）画面<br/>（2）依照故障排除画面的指示进行作业</td>
+			</tr>
+		</table>
+	</body>
+</html>

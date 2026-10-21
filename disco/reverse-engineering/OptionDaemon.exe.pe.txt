@@ -1,0 +1,721 @@
+
+Dump of file 6000\cver\360\bin\OptionDaemon.exe
+
+PE signature found
+
+File Type: EXECUTABLE IMAGE
+
+FILE HEADER VALUES
+             14C machine (x86)
+               7 number of sections
+        62F30977 time date stamp Wed Aug 10 09:27:19 2022
+               0 file pointer to symbol table
+               0 number of symbols
+              E0 size of optional header
+             102 characteristics
+                   Executable
+                   32 bit word machine
+
+OPTIONAL HEADER VALUES
+             10B magic # (PE32)
+           14.00 linker version
+           12600 size of code
+           1D400 size of initialized data
+               0 size of uninitialized data
+           113D8 entry point (004113D8)
+            1000 base of code
+           14000 base of data
+          400000 image base (00400000 to 00434FFF)
+            1000 section alignment
+             200 file alignment
+            6.00 operating system version
+            0.00 image version
+            6.00 subsystem version
+               0 Win32 version
+           35000 size of image
+             400 size of headers
+               0 checksum
+               2 subsystem (Windows GUI)
+            8140 DLL characteristics
+                   Dynamic base
+                   NX compatible
+                   Terminal Server Aware
+          100000 size of stack reserve
+            1000 size of stack commit
+          100000 size of heap reserve
+            1000 size of heap commit
+               0 loader flags
+              10 number of directories
+           1A1B0 [      BC] RVA [size] of Export Directory
+           1A26C [     168] RVA [size] of Import Directory
+           20000 [   11498] RVA [size] of Resource Directory
+               0 [       0] RVA [size] of Exception Directory
+               0 [       0] RVA [size] of Certificates Directory
+           32000 [    2610] RVA [size] of Base Relocation Directory
+           17AD0 [      70] RVA [size] of Debug Directory
+               0 [       0] RVA [size] of Architecture Directory
+               0 [       0] RVA [size] of Global Pointer Directory
+           17B9C [      18] RVA [size] of Thread Storage Directory
+           17B40 [      40] RVA [size] of Load Configuration Directory
+               0 [       0] RVA [size] of Bound Import Directory
+           14000 [     68C] RVA [size] of Import Address Table Directory
+               0 [       0] RVA [size] of Delay Import Directory
+               0 [       0] RVA [size] of COM Descriptor Directory
+               0 [       0] RVA [size] of Reserved Directory
+
+
+SECTION HEADER #1
+   .text name
+   125DF virtual size
+    1000 virtual address (00401000 to 004135DE)
+   12600 size of raw data
+     400 file pointer to raw data (00000400 to 000129FF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+60000020 flags
+         Code
+         Execute Read
+
+SECTION HEADER #2
+  .rdata name
+    7D00 virtual size
+   14000 virtual address (00414000 to 0041BCFF)
+    7E00 size of raw data
+   12A00 file pointer to raw data (00012A00 to 0001A7FF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+40000040 flags
+         Initialized Data
+         Read Only
+
+  Debug Directories
+
+        Time Type        Size      RVA  Pointer
+    -------- ------- -------- -------- --------
+    62F30977 cv            4F 00018714    17114    Format: RSDS, {C381823C-CC93-44AB-888C-19C4A9899832}, 3, C:\DISCO\6000\63_SONY_MDD_301\360\bin\OptionDaemon.pdb
+    62F30977 feat          14 00018764    17164    Counts: Pre-VC++ 11.00=0, C/C++=61, /GS=61, /sdl=8, guardN=44
+    62F30977 coffgrp      380 00018778    17178    4C544347 (LTCG)
+    62F30977 iltcg          0 00000000        0
+
+  Section contains the following exports for OptionDaemon.exe
+
+    00000000 characteristics
+    62F30976 time date stamp Wed Aug 10 09:27:18 2022
+        0.00 version
+           1 ordinal base
+           3 number of functions
+           3 number of names
+
+    ordinal hint RVA      name
+
+          1    0 000011D0 ??0CMemMapFile@@QAE@ABV0@@Z
+          2    1 00001220 ??4CMemMapFile@@QAEAAV0@ABV0@@Z
+          3    2 00001270 ?__autoclassinit2@CMemMapFile@@QAEXI@Z
+
+  Section contains the following imports:
+
+    VMDLL.dll
+                4141C4 Import Address Table
+                41A598 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                   14 VM_BRead
+                   1F VM_SRead
+                   18 VM_NRead
+                   16 VM_BWriteValue
+                   1B VM_NWriteValue
+                   21 VM_SReadValue
+                   22 VM_SWriteValue
+
+    mfc140.dll
+                4142F8 Import Address Table
+                41A6CC Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                      Ordinal  6195
+                      Ordinal 13681
+                      Ordinal  3298
+                      Ordinal  3295
+                      Ordinal  8173
+                      Ordinal  2759
+                      Ordinal 14699
+                      Ordinal 10237
+                      Ordinal 10239
+                      Ordinal 10238
+                      Ordinal 10236
+                      Ordinal 10240
+                      Ordinal  5631
+                      Ordinal 11671
+                      Ordinal 11672
+                      Ordinal  9096
+                      Ordinal 12032
+                      Ordinal  3830
+                      Ordinal 11881
+                      Ordinal 14502
+                      Ordinal  8922
+                      Ordinal 12163
+                      Ordinal  6947
+                      Ordinal 10950
+                      Ordinal  9213
+                      Ordinal  3259
+                      Ordinal 13798
+                      Ordinal 12205
+                      Ordinal 12201
+                      Ordinal  1717
+                      Ordinal  1739
+                      Ordinal  1765
+                      Ordinal  1751
+                      Ordinal  1772
+                      Ordinal  4920
+                      Ordinal  4987
+                      Ordinal  4932
+                      Ordinal  4950
+                      Ordinal  4944
+                      Ordinal  4938
+                      Ordinal  4997
+                      Ordinal  4981
+                      Ordinal  4926
+                      Ordinal  5003
+                      Ordinal  4958
+                      Ordinal  4896
+                      Ordinal  4911
+                      Ordinal  4972
+                      Ordinal  4493
+                      Ordinal  9647
+                      Ordinal  4485
+                      Ordinal  3050
+                      Ordinal 14510
+                      Ordinal  7887
+                      Ordinal 14508
+                      Ordinal  6848
+                      Ordinal 11663
+                      Ordinal 13628
+                      Ordinal  5911
+                      Ordinal  2680
+                      Ordinal 12067
+                      Ordinal  3364
+                      Ordinal  3363
+                      Ordinal  3258
+                      Ordinal 12111
+                      Ordinal  5769
+                      Ordinal 10207
+                      Ordinal  6836
+                      Ordinal  3933
+                      Ordinal  2166
+                      Ordinal  3627
+                      Ordinal  7619
+                      Ordinal  8322
+                      Ordinal  4656
+                      Ordinal  8847
+                      Ordinal 10979
+                      Ordinal 10330
+                      Ordinal  6454
+                      Ordinal   954
+                      Ordinal   948
+                      Ordinal   998
+                      Ordinal 14509
+                      Ordinal 11145
+                      Ordinal  9129
+                      Ordinal  9225
+                      Ordinal 14365
+                      Ordinal  8441
+                      Ordinal  1060
+                      Ordinal   351
+                      Ordinal 13038
+                      Ordinal  7961
+                      Ordinal  2871
+                      Ordinal  1468
+                      Ordinal  7618
+                      Ordinal  3007
+                      Ordinal  3139
+                      Ordinal 13055
+                      Ordinal 12432
+                      Ordinal  3011
+                      Ordinal  3844
+                      Ordinal  5894
+                      Ordinal 12182
+                      Ordinal 12191
+                      Ordinal  8180
+                      Ordinal 10384
+                      Ordinal 12194
+                      Ordinal 12162
+                      Ordinal 12870
+                      Ordinal  5228
+                      Ordinal  5528
+                      Ordinal  5739
+                      Ordinal  9305
+                      Ordinal  5504
+                      Ordinal  5742
+                      Ordinal  5231
+                      Ordinal  5390
+                      Ordinal  5210
+                      Ordinal  7687
+                      Ordinal  7688
+                      Ordinal  7677
+                      Ordinal  5388
+                      Ordinal  8182
+                      Ordinal 10202
+                      Ordinal  9166
+                      Ordinal  2986
+                      Ordinal  5095
+                      Ordinal  7452
+                      Ordinal  4582
+                      Ordinal  1471
+                      Ordinal   997
+                      Ordinal  7406
+                      Ordinal  1507
+                      Ordinal  5096
+                      Ordinal 12695
+                      Ordinal   305
+                      Ordinal  5898
+                      Ordinal  3005
+                      Ordinal  1693
+                      Ordinal  4807
+                      Ordinal  2880
+                      Ordinal 12294
+                      Ordinal 11907
+                      Ordinal   494
+                      Ordinal  6529
+                      Ordinal  5491
+                      Ordinal  5493
+                      Ordinal 12725
+                      Ordinal   316
+                      Ordinal  1140
+                      Ordinal  7886
+                      Ordinal 14507
+                      Ordinal  9353
+                      Ordinal  4143
+                      Ordinal   993
+                      Ordinal  1720
+                      Ordinal   500
+                      Ordinal  1661
+                      Ordinal  1696
+                      Ordinal  1529
+                      Ordinal   310
+                      Ordinal  4315
+                      Ordinal  5861
+                      Ordinal  1526
+                      Ordinal  1044
+                      Ordinal  2383
+                      Ordinal   300
+                      Ordinal  2200
+                      Ordinal  6831
+                      Ordinal 12869
+                      Ordinal  4082
+                      Ordinal 12888
+                      Ordinal  7905
+                      Ordinal  2027
+                      Ordinal 11927
+                      Ordinal 11928
+                      Ordinal 14380
+                      Ordinal  1692
+                      Ordinal  8718
+                      Ordinal  8717
+                      Ordinal  4655
+                      Ordinal 12474
+                      Ordinal  7964
+                      Ordinal  5059
+                      Ordinal  1650
+                      Ordinal 14514
+                      Ordinal 14581
+                      Ordinal  2298
+                      Ordinal  2344
+                      Ordinal  6322
+                      Ordinal  6104
+                      Ordinal  1472
+                      Ordinal 14149
+                      Ordinal 14048
+                      Ordinal  1000
+                      Ordinal   358
+                      Ordinal  6463
+                      Ordinal  3874
+                      Ordinal  6540
+                      Ordinal   262
+                      Ordinal 14571
+                      Ordinal 12348
+                      Ordinal  6724
+                      Ordinal  2381
+                      Ordinal   266
+                      Ordinal   265
+                      Ordinal  7962
+                      Ordinal  5937
+                      Ordinal  6835
+                      Ordinal  8429
+                      Ordinal 14583
+                      Ordinal  6324
+                      Ordinal  8347
+                      Ordinal 12806
+                      Ordinal 14582
+                      Ordinal  8285
+                      Ordinal  5336
+                      Ordinal  6323
+                      Ordinal  2484
+                      Ordinal 12484
+                      Ordinal 12190
+                      Ordinal 12429
+                      Ordinal  4580
+                      Ordinal 12485
+                      Ordinal 11257
+                      Ordinal  1509
+                      Ordinal 10383
+                      Ordinal  2241
+                      Ordinal  2407
+
+    KERNEL32.dll
+                414008 Import Address Table
+                41A3DC Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                  3A2 LeaveCriticalSection
+                  5AB WaitForSingleObject
+                  4A2 ResetEvent
+                  3A5 LoadLibraryA
+                  3FA OutputDebugStringW
+                  29D GetProcAddress
+                  152 ExitThread
+                  3F9 OutputDebugStringA
+                   BA CreateFileA
+                  1C6 GetCommState
+                  4BA SetCommState
+                  4BB SetCommTimeouts
+                   B3 CreateEventA
+                  4B9 SetCommMask
+                  552 Sleep
+                  5E2 WriteFileEx
+                  555 SleepEx
+                  5A7 WaitCommEvent
+                  250 GetLastError
+                   7D ClearCommError
+                  451 ReadFileEx
+                   6A CancelIo
+                  251 GetLocalTime
+                  4A8 ResumeThread
+                   E8 CreateThread
+                  349 InitializeCriticalSectionEx
+                  125 EnterCriticalSection
+                  3D1 MultiByteToWideChar
+                  5CD WideCharToMultiByte
+                  267 GetModuleHandleW
+                  582 UnhandledExceptionFilter
+                  543 SetUnhandledExceptionFilter
+                  209 GetCurrentProcess
+                  561 TerminateProcess
+                  36D IsProcessorFeaturePresent
+                   B6 CreateEventW
+                  367 IsDebuggerPresent
+                  2BE GetStartupInfoW
+                  42D QueryPerformanceCounter
+                  20A GetCurrentProcessId
+                  20E GetCurrentThreadId
+                  2D6 GetSystemTimeAsFileTime
+                  34B InitializeSListHead
+                   7F CloseHandle
+                  105 DeleteCriticalSection
+                  19E FreeLibrary
+                  347 InitializeCriticalSection
+
+    USER32.dll
+                41415C Import Address Table
+                41A530 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                  246 MessageBoxA
+                  219 KillTimer
+                  301 SetTimer
+                  272 PostThreadMessageA
+                   E4 EnableWindow
+                  134 GetDC
+                  2A5 ReleaseDC
+                  1EF InvalidateRect
+                  125 GetClientRect
+                  1CB GetWindowRect
+                  1C4 GetWindowLongA
+                  30C SetWindowLongA
+
+    COMCTL32.dll
+                414000 Import Address Table
+                41A3D4 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                   7B InitCommonControlsEx
+
+    MSVCP140.dll
+                4140C8 Import Address Table
+                41A49C Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                   7D ??1?$basic_ios@DU?$char_traits@D@std@@@std@@UAE@XZ
+                  433 ?out@?$codecvt@DDU_Mbstatet@@@std@@QBEHAAU_Mbstatet@@PBD1AAPBDPAD3AAPAD@Z
+                  3FA ?in@?$codecvt@DDU_Mbstatet@@@std@@QBEHAAU_Mbstatet@@PBD1AAPBDPAD3AAPAD@Z
+                   25 ??0?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@PAV?$basic_streambuf@DU?$char_traits@D@std@@@1@_N@Z
+                  28B ?_Xbad_alloc@std@@YAXXZ
+                  28F ?_Xout_of_range@std@@YAXPBD@Z
+                  131 ??Bid@locale@std@@QAEIXZ
+                  29D ?always_noconv@codecvt_base@std@@QBE_NXZ
+                  106 ??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QAEAAV01@P6AAAV01@AAV01@@Z@Z
+                   86 ??1?$basic_ostream@DU?$char_traits@D@std@@@std@@UAE@XZ
+                  546 ?xsputn@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MAE_JPBD_J@Z
+                  543 ?xsgetn@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MAE_JPAD_J@Z
+                  4D5 ?showmanyc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MAE_JXZ
+                  28E ?_Xlength_error@std@@YAXPBD@Z
+                   6D ??0_Lockit@std@@QAE@H@Z
+                   A5 ??1_Lockit@std@@QAE@XZ
+                  1D5 ?_Getgloballocale@locale@std@@CAPAV_Locimp@12@XZ
+                  196 ?_BADOFF@std@@3_JB
+                  1AB ?_Fiopen@std@@YAPAU_iobuf@@PBDHH@Z
+                  3C9 ?id@?$codecvt@DDU_Mbstatet@@@std@@2V0locale@2@A
+                  51E ?uncaught_exception@std@@YA_NXZ
+                  244 ?_Osfx@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAEXXZ
+                  4E1 ?sputn@?$basic_streambuf@DU?$char_traits@D@std@@@std@@QAE_JPBD_J@Z
+                  461 ?put@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAEAAV12@D@Z
+                  368 ?flush@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAEAAV12@XZ
+                  1B1 ?_Getcat@?$codecvt@DDU_Mbstatet@@@std@@SAIPAPBVfacet@locale@2@PBV42@@Z
+                  534 ?widen@?$basic_ios@DU?$char_traits@D@std@@@std@@QBEDD@Z
+                  4DE ?sputc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@QAEHD@Z
+                   2F ??0?$basic_streambuf@DU?$char_traits@D@std@@@std@@IAE@XZ
+                  3C0 ?getloc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@QBE?AVlocale@2@XZ
+                  1F5 ?_Init@?$basic_streambuf@DU?$char_traits@D@std@@@std@@IAEXXZ
+                  527 ?unshift@?$codecvt@DDU_Mbstatet@@@std@@QBEHAAU_Mbstatet@@PAD1AAPAD@Z
+                  2A6 ?clear@?$basic_ios@DU?$char_traits@D@std@@@std@@QAEXH_N@Z
+                  4C5 ?setstate@?$basic_ios@DU?$char_traits@D@std@@@std@@QAEXH_N@Z
+                    C ??0?$basic_ios@DU?$char_traits@D@std@@@std@@IAE@XZ
+                   89 ??1?$basic_streambuf@DU?$char_traits@D@std@@@std@@UAE@XZ
+
+    WS2_32.dll
+                4141E4 Import Address Table
+                41A5B8 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                      Ordinal    10
+                      Ordinal    22
+                      Ordinal   111
+
+    VCRUNTIME140.dll
+                414190 Import Address Table
+                41A564 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                   47 memmove
+                   4A strchr
+                   21 __std_exception_copy
+                   22 __std_exception_destroy
+                   23 __std_terminate
+                    1 _CxxThrowException
+                   10 __CxxFrameHandler3
+                   46 memcpy
+                   48 memset
+                   30 __vcrt_InitializeCriticalSectionEx
+                   35 _except_handler4_common
+                   4C strstr
+
+    api-ms-win-crt-time-l1-1-0.dll
+                4142E0 Import Address Table
+                41A6B4 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                   2D _strtime
+                   24 _localtime64_s
+                   30 _time64
+                   2A _strdate
+                   11 _difftime64
+
+    api-ms-win-crt-filesystem-l1-1-0.dll
+                414204 Import Address Table
+                41A5D8 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                   16 _lock_file
+                   24 _unlock_file
+                    5 _findclose
+                    9 _findfirst64i32
+                   17 _makepath
+                   1B _splitpath
+
+    api-ms-win-crt-stdio-l1-1-0.dll
+                414294 Import Address Table
+                41A668 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                   54 _set_fmode
+                    1 __p__commode
+                   74 fclose
+                   39 _get_stream_buffer_pointers
+                   8A fwrite
+                   79 fgetpos
+                   2F _fseeki64
+                   88 fsetpos
+                   98 setvbuf
+                   77 fflush
+                   9D ungetc
+                   7F fputc
+                   78 fgetc
+                    D __stdio_common_vsprintf
+
+    api-ms-win-crt-runtime-l1-1-0.dll
+                414240 Import Address Table
+                41A614 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                   3B _invalid_parameter_noinfo_noreturn
+                   3A _invalid_parameter_noinfo
+                   23 _errno
+                   1D _controlfp_s
+                   58 exit
+                   16 _c_exit
+                   25 _exit
+                   39 _initterm_e
+                   38 _initterm
+                   2D _get_narrow_winmain_command_line
+                   3F _register_thread_local_exe_atexit_callback
+                   44 _set_app_type
+                   42 _seh_filter_exe
+                   6A terminate
+                   17 _cexit
+                   1F _crt_atexit
+                   3E _register_onexit_function
+                   36 _initialize_onexit_table
+                   35 _initialize_narrow_environment
+                   19 _configure_narrow_argv
+
+    api-ms-win-crt-convert-l1-1-0.dll
+                4141F4 Import Address Table
+                41A5C8 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                   4F atof
+                   1B _ltoa
+                   50 atoi
+
+    api-ms-win-crt-string-l1-1-0.dll
+                4142D0 Import Address Table
+                41A6A4 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                   8F strncpy
+                   34 _strnicmp
+                   2A _stricmp
+
+    api-ms-win-crt-heap-l1-1-0.dll
+                414220 Import Address Table
+                41A5F4 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                   16 _set_new_mode
+                   18 free
+
+    api-ms-win-crt-math-l1-1-0.dll
+                414238 Import Address Table
+                41A60C Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                   2E __setusermatherr
+
+    api-ms-win-crt-locale-l1-1-0.dll
+                41422C Import Address Table
+                41A600 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                    E _setmbcp
+                    8 _configthreadlocale
+
+SECTION HEADER #3
+   .data name
+    1218 virtual size
+   1C000 virtual address (0041C000 to 0041D217)
+     600 size of raw data
+   1A800 file pointer to raw data (0001A800 to 0001ADFF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+C0000040 flags
+         Initialized Data
+         Read Write
+
+SECTION HEADER #4
+  .gfids name
+      38 virtual size
+   1E000 virtual address (0041E000 to 0041E037)
+     200 size of raw data
+   1AE00 file pointer to raw data (0001AE00 to 0001AFFF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+40000040 flags
+         Initialized Data
+         Read Only
+
+SECTION HEADER #5
+    .tls name
+       9 virtual size
+   1F000 virtual address (0041F000 to 0041F008)
+     200 size of raw data
+   1B000 file pointer to raw data (0001B000 to 0001B1FF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+C0000040 flags
+         Initialized Data
+         Read Write
+
+SECTION HEADER #6
+   .rsrc name
+   11498 virtual size
+   20000 virtual address (00420000 to 00431497)
+   11600 size of raw data
+   1B200 file pointer to raw data (0001B200 to 0002C7FF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+40000040 flags
+         Initialized Data
+         Read Only
+
+SECTION HEADER #7
+  .reloc name
+    2610 virtual size
+   32000 virtual address (00432000 to 0043460F)
+    2800 size of raw data
+   2C800 file pointer to raw data (0002C800 to 0002EFFF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+42000040 flags
+         Initialized Data
+         Discardable
+         Read Only
+
+  Summary
+
+        2000 .data
+        1000 .gfids
+        8000 .rdata
+        3000 .reloc
+       12000 .rsrc
+       13000 .text
+        1000 .tls

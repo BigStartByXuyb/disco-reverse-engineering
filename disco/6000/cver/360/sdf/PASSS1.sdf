@@ -1,0 +1,71 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+INCLUDE=$INC_ALL_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+
+!ï\é¶ÇLOCKÇ…Ç∑ÇÈ
+DLLNORTN LoginLogoutDll TempLockPasswordLevel "TRUE"
+
+%%5 CmdToIPU "DISPLAY -1",%%5 CmdToIPU "wndset hide"
+%%6 SetNumPanel		! Opepane êîíl
+
+NCMP #SET_PASS_SDF:1 0 && NSET SET_PASS_SDF:1 1 , SSET PREV_PASS_SDF:1 $PRIV_SDF
+@MAIN
+DISABLE *0A,*0B
+DISABLE *01,*02,*03,*04,*05,*06,*07,*08,*09,*10
+
+ENABLE  *54
+DISABLE *56
+ENABLE 	ENT
+! ÉAÉâÅ[ÉÄÉNÉäÉAÇ∆É^Å[É~ÉiÉã
+DISABLE *55,*60
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"ÉpÉXÉèÅ[Éh",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,320,140, 400,  20,"ÉpÉXÉèÅ[ÉhÇì¸óÕÇµÇƒâ∫Ç≥Ç¢ÅB",FONT8
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"√‹¬Î",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,320,140, 400,  20,"«Î ‰»Î√‹¬Î",FONT8
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"±KΩX",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,320,140, 400,  20,"Ω–øÈ§J±KΩX",FONT8
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"∆–Ω∫øˆµÂ",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,320,140, 400,  20,"∆–Ω∫øˆµÂ∏¶ ¿‘∑¬«ÿ¡÷ººø‰",FONT8
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Password",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,320,140, 400,  20,"Enter the password.",FONT8
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!^B11,^F02,872, 20,134, 70,"Start",
+!^B12,^F02,872,100,134, 70,"Stop",
+!^B13,^F02,872,180,134, 70,"",
+!^B14,^F02,872,260,134, 70,"",
+!Enter
+^B15,^F02,1118,518, 134,  70,"",,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",,1216
+
+
+!^L01,^F01,200,100,250, 30,"Enter the password",FONT8
+^T01,^F01,320,240, 575,  30,TEMP_SP_PASS,S,30,*,100,RYL,,,
+
+@FKEY
+^*54,%%6 SetMinPanel,NSET SET_PASS_SDF:1 0, MENU $PREV_PASS_SDF:1
+^ENT,UPDATE_VM,%%0 PassChk ENTER && %%6 SetMinPanel,NSET SET_PASS_SDF:1 0,MENU $PASS_GO || READ_VMTEXT
+^B16,=^*54
+^B15,=^ENT
+
+@CLOSE
+!ï\é¶ÇLOCKÇ©ÇÁå≥Ç…ñﬂÇ∑
+DLLNORTN LoginLogoutDll TempLockPasswordLevel "FALSE"
+
+@END

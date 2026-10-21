@@ -1,0 +1,359 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=MENU222.SDM
+?if NCMP #CP_ENTRY_FLAG 0
+INCLUDE=$INC_INDEX_THETA_ENA:1
+INCLUDE=$INC_INDEX_JOG_ENA:1
+?else
+INCLUDE=$INC_INDEX_THETA_DIS:1
+INCLUDE=$INC_INDEX_JOG_DIS:1
+?endif
+INCLUDE=$INC_INDEX_CST_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+!_OP_IR >>>
+?if SCMP $OP_IR YES
+INCLUDE=SP_Panel.sdf
+?endif
+!_OP_IR <<<
+
+SSET $CP_TARGET_TYPE MICRO
+NSET #CP_B_TARGET 0
+SSET $CP_ALI_DATA_CH $ALU_CH_ENT, %%0 GetContourParamH "0 ALU_CH_ENT"
+?if NCMP #CP_ENTRY_FLAG 0
+ 	SSET GURI_TAWAKU_SDF $PRESENT_SDF
+ 	SSET GURI_TNOMOVE_SDF NULL
+%%5 CmdToIPU "wndset show",%%5 CmdToIPU "wndsize -1",%%5 CmdToIPU "DISPLAY 0 0 1"
+NSET #CPA_MASKED 0
+NSET #CPA_FILTERED 0
+ 	?else
+ 	SSET GURI_TAWAKU_SDF NULL
+ 	SSET GURI_TNOMOVE_SDF $PRESENT_SDF
+%%5 CmdToIPU "wndset show",%%5 CmdToIPU "wndsize -1",%%5 CmdToIPU "LIVESTOP HIDE"
+NCMP #CPA_FILTERED 1 && %%0 RunCmd "ENTRY CONTOUR_DISP FIL" || %%0 RunCmd "ENTRY CONTOUR_DISP ORG"
+%%0 RunCmd "ENTRY CONTOUR_DISP SHOW"
+NCMP #CPA_MASKED 1 && %%0 RunCmd "ENTRY CONTOUR_MASK SHOW"
+ 	?endif
+ 	%%0 GetContourParamH "0 ALU_CH_ENT"
+!targetview
+DLLNORTN TargetViewDll ViewTeach "1119 386 132 132 MICA" 0
+NCMP #CP_ENTRY_FLAG 0 && SSET $CP_ALI_DONE_CHECK NO || SSET $CP_ALI_DONE_CHECK YES
+
+!Tracing Teach
+NSET #TRACING_TEACH_FLAG 0
+%%0 WMAuto "ENTRY TRACING_TEACH CLEAR"
+
+! PATP—p‚Ì•\Ž¦ƒAƒCƒRƒ“Žæ“¾
+DLLRTN PATENT SetPatImgVmN TRACE_TEACH ICON PATPICON
+
+@MAIN
+DISABLE *0A,*0B
+?if SCMP $OP_ALICSP YES
+!Menu2
+ENABLE	*03
+?else
+DISABLE *03
+?endif
+?if NCMP #CP_ENTRY_FLAG 0
+?if NCMP #TEACH_MENU2_FLAG 0
+ENABLE	*01,*04,*05,*06,*07,*08,*09,*10
+DISABLE	*02
+?else
+ENABLE	*04,*05
+DISABLE	*01,*02,*06,*07,*08,*09,*10
+?endif
+?else
+?if SCMP $OP_ALICSP YES
+!Q’lŠm”F
+ENABLE	*05
+?else
+DISABLE	*05
+?endif
+ENABLE	*01,*04,*06,*09,*10
+DISABLE	*02,*07,*08
+?endif
+ENABLE	*13,*16,*18
+DISABLE	*11,*12,*14,*15,*17,*19,*20
+
+ENABLE	*54,*55,*56
+ENABLE	ENT
+!_flexibleTeach
+ENABLE	*58
+!_flexibleTeach
+
+?if SCMP $OP_CP_ALI YES
+ENABLE  *82,*83,*84,*85,*86,*87,*88
+?endif
+
+@FIELD.JAPANESE
+?if NCMP #CP_ENTRY_FLAG 0
+^L00,,  5,  0,1260,  40,"ƒ~ƒNƒƒ^[ƒQƒbƒgƒGƒ“ƒgƒŠ[ (2.2.2)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?else
+^L00,,  5,  0,1260,  40,"ƒ~ƒNƒƒ^[ƒQƒbƒgƒGƒ“ƒgƒŠ[ (CPAŠm”FÏ‚Ý)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+^L03,^L00,660, 60, 170,  20,"Œ°”÷‹¾”{—¦",
+^L14,^L03,660, 90, 170,  20,"ƒ`ƒƒƒ“ƒlƒ‹",
+
+?if SCMP $OP_CP_ALI YES
+^F01,^L03,660,120, 430, 200,"CPƒAƒ‰ƒCƒƒ“ƒg",
+?if NCMP #CP_ENTRY_FLAG 0
+^K01,^F01,665,145, 420,  35,"CPƒAƒ‰ƒCƒƒ“ƒgŽg—p",USE_CONT_ALN[#CONT_DATA_CH],S,"YES","NO",FONT0,3,,KEYSIM ^*85
+?else
+^K01,^F01,665,145, 420,  35,"CPƒAƒ‰ƒCƒƒ“ƒgŽg—p",USE_CONT_ALN[#CONT_DATA_CH],S,"YES","NO",FONT0,3,,KEYSIM ^*85
+?endif
+
+?if NCMP #CP_ENTRY_FLAG 0
+^L04,^K01,670,185, 410,  20,"CPƒAƒ‰ƒCƒƒ“ƒg‚ðŽg—p‚·‚éê‡‚Íƒ`ƒFƒbƒNƒ{ƒbƒNƒX‚É",FONT1
+^L05,^L04,670,205, 410,  20,"ƒ`ƒFƒbƒN‚µ‚ÄENTERƒ{ƒ^ƒ“‚ð‰Ÿ‚µ‚Ä‚­‚¾‚³‚¢",FONT1
+?else
+^L04,^K01,670,185, 410,  20,"”FŽ¯Œ‹‰Ê‚ª—Ç‚¯‚ê‚Î",FONT1
+^L05,^L04,670,205, 410,  20,"ENTERƒ{ƒ^ƒ“‚ð‰Ÿ‚µ‚ÄƒGƒ“ƒgƒŠ[‚µ‚Ä‚­‚¾‚³‚¢B",FONT1
+?endif
+
+?if SCMP $CPA_EXT_FUNC YES
+^K02,^L04,670,235, 410,  35,"ƒGƒbƒW‹­’²",CONT_ALN_ENHANCE[#CONT_DATA_CH],S,"YES","NO",FONT0,3,,KEYSIM ^*88
+?endif
+
+?endif
+
+?if NCMP #CP_ENTRY_FLAG 0
+!Tracing Teach
+^B40,^F02,1118,440, 134,  70,"",FONT1,25421,#PATPICON
+?endif
+
+@FIELD.S_CHINESE
+?if NCMP #CP_ENTRY_FLAG 0
+^L00,,  5,  0,1260,  40,"¸ß±¶Ä¿±êÊ¶±ð (2.2.2)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?else
+^L00,,  5,  0,1260,  40,"¸ß±¶Ä¿±êÊ¶±ð (CP¶Ô×¼ÒÑÈ·ÈÏ)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+^L03,^L00,660, 60, 170,  20,"ÏÔÎ¢¾µ±¶ÂÊ",
+^L14,^L03,660, 90, 170,  20,"ÇÐ¸î·½Ïò",
+
+?if SCMP $OP_CP_ALI YES
+^F01,^L03,660,120, 430, 200,"CP¶Ô×¼",
+?if NCMP #CP_ENTRY_FLAG 0
+^K01,^F01,665,145, 420,  35,"Ê¹ÓÃCP¶Ô×¼",USE_CONT_ALN[#CONT_DATA_CH],S,"YES","NO",FONT0,3,,KEYSIM ^*85
+?else
+^K01,^F01,665,145, 420,  35,"Ê¹ÓÃCP¶Ô×¼",USE_CONT_ALN[#CONT_DATA_CH],S,"YES","NO",FONT0,3,,KEYSIM ^*85
+?endif
+
+?if NCMP #CP_ENTRY_FLAG 0
+^L04,^K01,670,185, 410,  20,"ÈçÊ¹ÓÃCP¶Ô×¼¹¦ÄÜ£¬ÇëÔÚ¸´Ñ¡¿òÉÏ",FONT1
+^L05,^L04,670,205, 410,  20,"´ò¹³²¢°´Enter¼ü",FONT1
+?else
+^L04,^K01,670,185, 410,  20,"Èç¹ûÊ¶±ð½á¹ûÊÊµ±",FONT1
+^L05,^L04,670,205, 410,  20,"Çë°´Enter¼ü½øÈë¡£",FONT1
+?endif
+
+?if SCMP $CPA_EXT_FUNC YES
+^K02,^L04,670,235, 410,  35,"±ßÔµÇ¿µ÷",CONT_ALN_ENHANCE[#CONT_DATA_CH],S,"YES","NO",FONT0,3,,KEYSIM ^*88
+?endif
+
+?endif
+
+?if NCMP #CP_ENTRY_FLAG 0
+!Tracing Teach
+^B40,^F02,1118,440, 134,  70,"",FONT1,25421,#PATPICON
+?endif
+
+@FIELD.T_CHINESE
+?if NCMP #CP_ENTRY_FLAG 0
+^L00,,  5,  0,1260,  40,"°ª­¿¥Ø¼ÐÃÑ§O (2.2.2)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?else
+^L00,,  5,  0,1260,  40,"°ª­¿¥Ø¼ÐÃÑ§O (CP¹ï­ã¤w½T»{)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+^L03,^L00,660, 60, 170,  20,"Åã·LÃè­¿²v",
+^L14,^L03,660, 90, 170,  20,"¤Á³Î¤è¦V",
+
+?if SCMP $OP_CP_ALI YES
+^F01,^L03,660,120, 430, 200,"CP¹ï­ã",
+?if NCMP #CP_ENTRY_FLAG 0
+^K01,^F01,665,145, 420,  35,"¨Ï¥ÎCP¹ï­ã",USE_CONT_ALN[#CONT_DATA_CH],S,"YES","NO",FONT0,3,,KEYSIM ^*85
+?else
+^K01,^F01,665,145, 420,  35,"¨Ï¥ÎCP¹ï­ã",USE_CONT_ALN[#CONT_DATA_CH],S,"YES","NO",FONT0,3,,KEYSIM ^*85
+?endif
+
+?if NCMP #CP_ENTRY_FLAG 0
+^L04,^K01,670,185, 410,  20,"¦p¨Ï¥ÎCP¹ï­ã¥\¯à¡A½Ð¦b½Æ¿ï®Ø¤W",FONT1
+^L05,^L04,670,205, 410,  20,"¥´¤Ä¨Ã«öEnterÁä",FONT1
+?else
+^L04,^K01,670,185, 410,  20,"¦pªGÃÑ§Oµ²ªG¾A·í",FONT1
+^L05,^L04,670,205, 410,  20,"½Ð«öEnterÁä¶i¤J¡C",FONT1
+?endif
+
+?if SCMP $CPA_EXT_FUNC YES
+^K02,^L04,670,235, 410,  35,"Ãä½t?½Õ",CONT_ALN_ENHANCE[#CONT_DATA_CH],S,"YES","NO",FONT0,3,,KEYSIM ^*88
+?endif
+
+?endif
+
+?if NCMP #CP_ENTRY_FLAG 0
+!Tracing Teach
+^B40,^F02,1118,440, 134,  70,"",FONT1,25421,#PATPICON
+?endif
+
+@FIELD.KOREAN
+?if NCMP #CP_ENTRY_FLAG 0
+^L00,,  5,  0,1260,  40,"¸¶ÀÌÅ©·Î Å¸°Ù ¿£Æ®¸® (2.2.2)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?else
+^L00,,  5,  0,1260,  40,"¸¶ÀÌÅ©·Î Å¸°Ù ¿£Æ®¸® (CPAÈ®ÀÎ È¯·á)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+^L03,^L00,660, 60, 170,  20,"Çö¹Ì°æ¹èÀ²",
+^L14,^L03,660, 90, 170,  20,"Ã¤³Î",
+
+?if SCMP $OP_CP_ALI YES
+^F01,^L03,660,120, 430, 200,"CP¾ó¶óÀÎ¸ÕÆ®",
+?if NCMP #CP_ENTRY_FLAG 0
+^K01,^F01,665,145, 420,  35,"CPA »ç¿ë",USE_CONT_ALN[#CONT_DATA_CH],S,"YES","NO",FONT0,3,,KEYSIM ^*85
+?else
+^K01,^F01,665,145, 420,  35,"CPA »ç¿ë",USE_CONT_ALN[#CONT_DATA_CH],S,"YES","NO",FONT0,3,,KEYSIM ^*85
+?endif
+
+?if NCMP #CP_ENTRY_FLAG 0
+^L04,^K01,670,185, 410,  20,"CP¾ó¶óÀÎ¸ÕÆ®¸¦ »ç¿ëÇÒ °æ¿ì¿¡´Â Ã¼Å© ¹Ú½º¸¦",FONT1
+^L05,^L04,670,205, 410,  20,"Ã¼Å©ÇÑ ÈÄ ENTER ¹öÆ°À» ´­·¯ÁÖ¼¼¿ä.",FONT1
+?else
+^L04,^K01,670,185, 410,  20,"ÀÎ½Ä°á°ú°¡ ÁÁÀ¸¸é",FONT1
+^L05,^L04,670,205, 410,  20,"ENTER¹öÆ°À» ´­·¯ ¿£Æ®¸®ÇØÁÖ¼¼¿ä.",FONT1
+?endif
+
+?if SCMP $CPA_EXT_FUNC YES
+^K02,^L04,670,235, 410,  35,"¿§Áö °­Á¶",CONT_ALN_ENHANCE[#CONT_DATA_CH],S,"YES","NO",FONT0,3,,KEYSIM ^*88
+?endif
+
+?endif
+
+?if NCMP #CP_ENTRY_FLAG 0
+!Tracing Teach
+^B40,^F02,1118,440, 134,  70,"",FONT1,25421,#PATPICON
+?endif
+
+@FIELD
+?if NCMP #CP_ENTRY_FLAG 0
+^L00,,  5,  0,1260,  40,"Micro Target Teach (2.2.2)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?else
+^L00,,  5,  0,1260,  40,"Micro Target Teach (CPA Confirmed)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+^L03,^L00,660, 60, 170,  20,"Magnification",
+^L14,^L03,660, 90, 170,  20,"Channel",
+
+?if SCMP $OP_CP_ALI YES
+^F01,^L03,660,120, 430, 200,"CP alignment",
+?if NCMP #CP_ENTRY_FLAG 0
+^K01,^F01,665,145, 420,  35,"Use CP alignment",USE_CONT_ALN[#CONT_DATA_CH],S,"YES","NO",FONT0,3,,KEYSIM ^*85
+?else
+^K01,^F01,665,145, 420,  35,"Use CP alignment",USE_CONT_ALN[#CONT_DATA_CH],S,"YES","NO",FONT0,3,,KEYSIM ^*85
+?endif
+
+?if NCMP #CP_ENTRY_FLAG 0
+^L04,^K01,670,185, 410,  20,"Please select the checkbox",FONT1
+^L05,^L04,670,205, 410,  20,"and press [ENTER] to use CP alignment.",FONT1
+?else
+^L04,^K01,670,185, 410,  20,"If confirmation results are good\,",FONT1
+^L05,^L04,670,205, 410,  20,"press [ENTER] to register target.",FONT1
+?endif
+
+?if SCMP $CPA_EXT_FUNC YES
+^K02,^L04,670,235, 410,  35,"Edge enhancement",CONT_ALN_ENHANCE[#CONT_DATA_CH],S,"YES","NO",FONT0,3,,KEYSIM ^*88
+?endif
+
+?endif
+
+?if NCMP #CP_ENTRY_FLAG 0
+!Tracing Teach
+^B40,^F02,1118,440, 134,  70,"",FONT1,25421,#PATPICON
+?endif
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!IPU˜gã•Ó,¶•Ó,‰º•Ó,‰E•Ó
+^L70,, 91, 50,  562,    9,"",,0,,,"NBK"
+^L71,^L70, 91, 50,   25,  498,"",,0,,,"NBK"
+^L72,^L70, 91,539,  562,    9,"",,0,,,"NBK"
+^L73,^L70,628, 50,   25,  498,"",,0,,,"NBK"
+
+!^B11,^F02,872, 20,134, 70,"Start",FONT7
+^B12,^F02,1118,128, 134,  70,"",FONT7,1212
+!^B13,^F02,872,180,134, 70,"",FONT7
+!^B14,^F02,872,260,134, 70,"",FONT7
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+^T01,^L03,830, 55,  45,  25,ALU_MAG_NOW,S,2,*,2,,,
+^T02,^L14,830, 85,  45,  25,ALU_CH_NOW,S,3,*,2,,,
+
+?if NNCP #CP_ENTRY_FLAG 0
+!Retry Confirmation
+^B30,^F02,1118,362, 134,  70,,FONT1,25376,
+?endif
+
+!DEBUG
+!^B01,    , 15, 15,512,480,"512~480",FONT2,
+
+! _flexibleTeach
+?if NCMP #IS_FULLAUTO 1 {OR} NNCP #CP_ENTRY_FLAG 0 !ƒŠƒJƒoƒŠ‰æ–Ê‚©‚ç‘JˆÚ‚µ‚½‚Æ‚«
+?else
+^B22,^F02,1118, 50, 134,  70,"",FONT1,20420
+?endif
+
+! _flexibleTeach
+@FKEY
+!^*54,MENU MENU221.SDF
+!^ENT,MENU MENU223.SDF
+
+! MENU222B‚©‚ç–ß‚Á‚Ä‚«‚½Žž‘Îô
+^*27,%%0 ScanKey "INDEX Y- 1000 #SCAN_SPDY" "INDEX Y+S SLOW"
+^*28,%%0 ScanKey "INDEX Y+ 1000 #SCAN_SPDY" "INDEX Y+S SLOW"
+^*35,%%0 JogKey "INDEX Y-I"
+^*36,%%0 JogKey "INDEX Y+I"
+^*43,%%0 JogKey "INDEX Y-M 480000 #MAX_SPEED"
+^*44,%%0 JogKey "INDEX Y+M 480000 #MAX_SPEED"
+! MENU221E‚©‚ç–ß‚Á‚Ä‚«‚½Žž‘Îô
+^*31,%%0 JogKey "INDEX T+I"
+^*32,%%0 JogKey "INDEX T-I"
+
+!targetview
+^*54,%%0 ManuFlag,%%5 CmdToIPU "wndset hide",%%5 livestop,DLLNORTN TargetViewDll ExitTargetView, MENU TEACHEX.SDF	
+^*56,NSET START_STOP 1
+?if SCMP $OP_CP_ALI YES
+^ENT, SCMP $USE_CONT_ALN[#CONT_DATA_CH] YES && KEYSIM ^*82 || KEYSIM ^*83
+^*82, NNCP #CP_ENTRY_FLAG 0 && KEYSIM ^*83 || KEYSIM ^*84
+^*83, DLLNORTN TargetViewDll ExitTargetView, NNCP #WORK_THETA 1 && %%0 MAuto "ENTRY MICRO MENU223.SDF MENU222B.SDF"
+^*84, %%0 ManuFlag, SSET $CP_ALI_DATA_CH $ALU_CH_ENT, %%0 GetContourParamH "0 ALU_CH_ENT", SSET PREV_CPA_SDF $PRESENT_SDF, DLLNORTN TargetViewDll ExitTargetView, MENU CPDataSet.SDF
+?else
+^ENT, DLLNORTN TargetViewDll ExitTargetView, NNCP #WORK_THETA 1 && %%0 MAuto "ENTRY MICRO MENU223.SDF MENU222B.SDF"
+?endif
+
+! _flexibleTeach
+^*58,%%0 ManuFlag,SSET $TEACHDEVSDF $PRESENT_SDF,MENU TEACHDEV1.SDF
+^B22,=^*58
+! _flexibleTeach
+^B16,=^*54
+^B12,=^*56
+^B15,=^ENT
+
+?if SCMP $OP_CP_ALI YES
+^*85, %%0 ManuFlag && NSET #CP_CONFIRM_FLAG 0, NSET #CP_ENTRY_FLAG 0, NSET #ENTRY_FLAG 0, DLLNORTN TargetViewDll ExitTargetView,MENU $PRESENT_SDF || NSET START_STOP 1, NSET #CP_CONFIRM_FLAG 0, NSET #CP_ENTRY_FLAG 0, NSET #ENTRY_FLAG 0, DLLNORTN TargetViewDll ExitTargetView,MENU $PRESENT_SDF
+^B30, %%0 ManuFlag, NCMP #ENTRY_FLAG 2 && NSET #ENTRY_FLAG 1, KEYSIM ^*86 || KEYSIM ^*86
+^*86, NCMP #ENTRY_FLAG 1 && %%0 MAuto "ENTRY MICRO", %%7 EqWait "MANU_FLAG 0", KEYSIM ^*87 || KEYSIM ^*87
+^*87, NSET #CP_ENTRY_FLAG 0, SSET PREV_CPA_SDF $PRESENT_SDF, DLLNORTN TargetViewDll ExitTargetView, MENU CPDataSet.SDF
+^*88, UPDATE_VM
+?endif
+
+?if NCMP #CP_ENTRY_FLAG 0
+!Tracing Teach
+^B40,SCMP $USE_CONT_ALN[#CONT_DATA_CH] YES && NSET #COMMENT 3081 || %%0 ManuFlag,KEYSIM ^*FREEHAND
+^*FREEHAND,NCMP #ENTRY_FLAG 2 && NSET #COMMENT 540 || MENU MENU222_TT.SDF
+?endif
+
+@LOOP
+!targetview
+!NCMP #ENTRY_FLAG 3 && %%7 EqWait "MANU_FLAG 0", NSET ENTRY_FLAG 0, DLLNORTN TargetViewDll ExitTargetView, MENU $TEACH_SDF
+NCMP #ENTRY_FLAG 3 && %%7 EqWait "MANU_FLAG 0", NSET ENTRY_FLAG 0, DLLNORTN TargetViewDll ExitTargetView,%%5 CmdToGURIIPU "EDGE_ASSIST OFF",MENU $TEACH_SDF
+
+@END

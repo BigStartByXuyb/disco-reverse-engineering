@@ -1,0 +1,75 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=MENUKEY
+!
+!ボタンのみ記述する事
+!
+!	＜制限＞
+!	ボタン  ：１０
+!	フレーム：１
+!
+@FIELD
+^L1,,   5,  1, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L2,,   5,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L3,,1105,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L4,,1265,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L5,,   5,170, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+
+!Reentry,F1
+^B01,^F01,  58,  15, 134,  70,"",FONT7,20860,1001
+!NowPosChk,F2
+^B02,^F01, 228,  15, 134,  70,"",FONT7,20730,1002
+!Recognoze,F3
+^B03,^F01, 398,  15, 134,  70,"",FONT7,21970,1003
+!Narrow Hair,F4
+^B04,^F01, 568,  15, 134,  70,"",FONT7,20670,1004
+!Camera,F5
+^B05,^F01, 738,  15, 134,  70,"",FONT7,20170,1005
+!SP1
+^B101,^F1, 908,  15, 134,  70,"",FONT7
+!Pre-CH Reentry,F6
+^B06,^F01,  58,  90, 134,  70,"",FONT7,20800,1006
+!Light,F7
+^B07,^F01, 228,  90, 134,  70,"",FONT7,20560,1007
+!Focus,F8
+^B08,^F01, 398,  90, 134,  70,"",FONT7,20460,1008
+!Widen Hair,F9
+^B09,^F01, 568,  90, 134,  70,"",FONT7,21070,1009
+!Change Magnif,F10
+^B10,^F01, 738,  90, 134,  70,"",FONT7,20190,1010
+!SP2
+^B102,^F1, 908,  90, 134,  70,"",FONT7
+
+! ここに追加ボタン
+
+!
+!  該当ボタンの処理を記述
+!
+@FKEY
+^*01,UPDATE_VM, NSET ENTRY_FLAG 0, MENU $PRESENT_SDF
+^*02,UPDATE_VM,%%0 WMAuto "FINDEDGE MANUAL"
+^*03,UPDATE_VM,%%0 MAuto "FINDEDGE MANUALI"
+^*04,%%5 Hair_Line_Key "-"
+^*05,%%5 CmdToIPU "wndset show",%%5 CmdToIPU "wndsize -1",%%5 CmdToIPU "DISPLAY 0 0 1",%%5 CmdToIPU "CLEAR 2", %%5 drawHairLine "2 C"
+! (ﾏﾆｭｱﾙｱﾗｲﾒﾝﾄ中||ｴｯｼﾞ単独ﾃｨｰﾁ)&&ｴｯｼﾞ番号==1 → F6とEXITは同等
+^*06,NNCP #DI_FLAG 2, NCMP #EDGE_PNO 1 && KEYSIM ^*54 || KEYSIM ^*80
+! 自動光量はやりません。LIGHT.SDFではできますが。
+^*07,UPDATE_VM, MENU LIGHT.SDF
+^*08,UPDATE_VM,%%0 KeepDown "" "FOCUS SUPER 50000 #FOCUS_LONG" "W=0", MENU FOCUS.SDF
+^*09,%%5 Hair_Line_Key "+"
+^*10,%%0 WMAuto "DISP MAG TGL"
+
+^*80,UPDATE_VM,%%0 WMAuto "TEACH CH-" && MENU $PRESENT_SDF || MENU MENU221.SDF
+
+^B01,=^*01
+^B02,=^*02
+^B03,=^*03
+^B04D,=^*04
+^B05,=^*05
+^B06,=^*06
+^B07,=^*07
+^B08D,=^*08
+^B09D,=^*09
+^B10,=^*10
+
+@END

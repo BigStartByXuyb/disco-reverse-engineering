@@ -1,0 +1,95 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=MENU228.SDM
+INCLUDE=$INC_INDEX_JOG_ENA:1
+INCLUDE=$INC_INDEX_THETA_ENA:1
+INCLUDE=$INC_INDEX_CST_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+!_OP_IR >>>
+?if SCMP $OP_IR YES
+INCLUDE=SP_Panel.sdf
+?endif
+!_OP_IR <<<
+
+%%5 CmdToIPU "wndset show",%%5 CmdToIPU "DISPLAY 0 0 1",%%5 CmdToIPU "CLEAR 2",%%5 drawHairLine "2 C"
+!	;ƒZƒ“ƒ^[o‚µ—p•Ï”‚ÌƒŠƒZƒbƒg
+NSET PNT_CNT 0
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE	*04,*05,*06,*07,*08,*09,*10
+DISABLE	*01,*02,*03
+ENABLE	*13,*16,*18
+DISABLE	*11,*12,*14,*15,*17,*19,*20
+
+ENABLE	*54,*55
+DISABLE *56
+ENABLE	ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"ƒI[ƒg ƒeƒB[ƒ` ƒXƒgƒŠ[ƒgƒAƒWƒƒƒXƒg (2.2.8)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L02,^F01,660, 60, 170,  20,"Œ°”÷‹¾”{—¦",
+^L03,^L02,660, 90, 170,  20,"ƒ`ƒƒƒ“ƒlƒ‹",
+^L04,^L03,660,125, 170,  20,"ƒwƒAƒ‰ƒCƒ“•",
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"Ä¿±ê×Ô¶¯Ê¶±ðµÄÇÐ¸îµÀµ÷Õû(2.2.8)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L02,^F01,660, 60, 170,  20,"ÏÔÎ¢¾µ±¶ÂÊ",
+^L03,^L02,660, 90, 170,  20,"ÇÐ¸î·½Ïò",
+^L04,^L03,660,125, 170,  20,"»ù×¼Ïß¿í¶È",
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"¥Ø¼Ð¦Û°ÊÃÑ§Oªº¤Á³Î¹D½Õ¾ã(2.2.8)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L02,^F01,660, 60, 170,  20,"Åã·LÃè­¿²v",
+^L03,^L02,660, 90, 170,  20,"¤Á³Î¤è¦V",
+^L04,^L03,660,125, 170,  20,"°ò·Ç½u¼e«×",
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"¿ÀÅäÆ¼Ä¡ ½ºÆ®¸®Æ® ¾îÁ®½ºÆ® (2.2.8)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L02,^F01,660, 60, 170,  20,"Çö¹Ì°æ ¹èÀ²",
+^L03,^L02,660, 90, 170,  20,"Ã¤³Î",
+^L04,^L03,660,125, 170,  20,"Çì¾î¶óÀÎ Æø",
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Auto Teach Street Adjust (2.2.8)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L02,^F01,660, 60, 170,  20,"Magnification",
+^L03,^L02,660, 90, 170,  20,"Channel",
+^L04,^L03,660,125, 170,  20,"Hairline width",
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!IPU˜gã•Ó,¶•Ó,‰º•Ó,‰E•Ó
+^L70,, 91, 50,  562,    9,"",,0,,,"NBK"
+^L71,^L70, 91, 50,   25,  498,"",,0,,,"NBK"
+^L72,^L70, 91,539,  562,    9,"",,0,,,"NBK"
+^L73,^L70,628, 50,   25,  498,"",,0,,,"NBK"
+
+!^B11,^F02,872, 20,134, 70,"Start",FONT7
+!^B12,^F02,872,100,134, 70,"Stop",FONT7
+!^B13,^F02,872,180,134, 70,"",FONT7
+!^B14,^F02,872,260,134, 70,"",FONT7
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+^T01,^L02,830, 55,  45,  25,ALU_MAG_NOW,S,2,*,2,,,
+
+^T02,^L03,830, 85,  45,  25,ALU_CH_NOW,S,3,*,2,,,
+^T03,^L04,830,120, 100,  25,HAIR_W_NM,N,7.4,MM,2,,,
+^L05,^T03,935,125,  45,  20,MM[0],
+
+@FKEY
+!^*54,MENU MENU222.SDF
+!^ENT,MENU MENU224.SDF
+
+^*54,%%5 CmdToIPU "wndset hide",%%5 livestop,MENU TEACHEX.SDF
+^ENT,%%0 WMAuto "AUTOSELF STREET" && MENU MENU224.SDF || MENU MENU228.SDF
+
+^B16,=^*54
+^B15,=^ENT
+
+@END

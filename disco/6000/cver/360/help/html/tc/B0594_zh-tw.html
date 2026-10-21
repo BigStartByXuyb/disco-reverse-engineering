@@ -1,0 +1,56 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>B0594: Z2軸刀片磨耗量異常。<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>檢出內容</h4></th>
+				<td width="500">此次的Z2軸測高值與上一次的Z2軸測高值之差超過測高參數1畫面［4.7］的『測高時磨耗量檢測』的數值</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>檢測時機</h4></th>
+				<td width="500">在Z2軸測高動作後檢測</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>檢出後機器的動作</h4></th>
+				<td width="500">測高參數值不登錄</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>異常內容及<br/>確認部位</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">異常情況</th>
+							<th width="150">原因</th>
+							<th width="150">處理</th>
+						</tr>
+						<tr>
+							<td rowspan="4">再次進行測高後，故障仍然發生</td>
+							<td rowspan="2">測高動作中，滴落到測高位置的水滴造成誤檢</td>
+							<td>將測高參數1畫面［4.7］的『刀片吹氣時間』以及『非接觸測高部吹氣時間』延長</td>
+						</tr>
+						<tr>
+							<td>用氣槍除去工作台表面以及主軸上的水滴</td>
+						</tr>
+						<tr>
+							<td>非接觸測高傳感器有污垢</td>
+							<td>清掃非接觸測高傳感器</td>
+						</tr>
+						<tr>
+							<td>測高參數1畫面［4.7］的『測高時磨耗量檢測』的數值過小</td>
+							<td>修改為與Z2軸刀片磨耗量相匹配的極限值</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>故障發生後的<br/>恢復步驟</h4></th>
+				<td width="500">（1）取消警報<br/>（2）開展由客戶決定的針對刀片異常磨耗的作業<br/>（3）再次進行測高動作<br/>自動測高期間<br/>（1）取消警報後顯示故障排除（自動測高）畫面<br/>（2）依照故障排除畫面的指示進行作業</td>
+			</tr>
+		</table>
+	</body>
+</html>

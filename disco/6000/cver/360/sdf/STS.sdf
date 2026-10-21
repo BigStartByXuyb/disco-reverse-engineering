@@ -1,0 +1,96 @@
+! Created with toSDsfm(ver.1.00)
+!*******************************************************************************
+!*
+!* FILE NAME : STS.SDF
+!*
+!*	■[コントロールジョブ／プロセスジョブ 関連画面] STS表示画面
+!*
+!*		◎更新履歴◎
+!*		 [日付]				[名前]				[理由]
+!*		------------------------------------------------------------------------
+!*		　2009/10/27		 j.yanagisawa		 新規作成
+!*		------------------------------------------------------------------------
+!*
+!*******************************************************************************
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+
+INCLUDE=CJPJMENU.inc
+
+!SSET BACKSDF $PRESENT_SDF
+
+@MAIN
+DISABLE *01,*02,*03,*04,*05,*06,*07,*08,*09,*10
+DISABLE	*11,*12,*13,*14,*15,*16,*17,*18,*19,*20
+
+ENABLE  *21,*22,*29,*30
+DISABLE *23,*24,*25,*26,*27,*28
+ENABLE  *37,*38
+DISABLE *31,*32,*33,*34,*35,*36,*39,*40
+DISABLE	*41,*42,*43,*44
+
+DISABLE  *54,*55,*56
+DISABLE ENT
+
+@FIELD.JAPANESE
+!-------------------------!
+!  ｻﾌﾞｽﾄﾚｰﾄ表示部分		  !
+!-------------------------!
+^F02,    ,100, 55, 895, 300,"Substrate",FONT6
+^L21,^F02,110, 85, 268,  25," SubstID"		,FONT1,0,"NWH",4,"RGB",0,,,,0,0,160
+^L22,^L21,380, 85, 178,  25," SubstSubstLocID",FONT1,0,"NWH",4,"RGB",0,,,,0,0,160
+^L23,^L22,560, 85, 103,  25," SubstState"		,FONT1,0,"NWH",4,"RGB",0,,,,0,0,160
+^L24,^L23,665, 85, 123,  25," SubstProcState"	,FONT1,0,"NWH",4,"RGB",0,,,,0,0,160
+^L25,^L24,790, 85,  43,  25," Type"			,FONT1,0,"NWH",4,"RGB",0,,,,0,0,160
+^L26,^L25,835, 85, 150,  25," Usage"			,FONT1,0,"NWH",4,"RGB",0,,,,0,0,160
+^A01,^F02,110,110, 875, 233,$CJPJEDITFOLDER:5,$LISTFILE_SUBST:5,6,$L_SubstID:5,3,FONT19,25,1,10,25,00100,UPDATE_VM
+
+!-------------------------!
+!  ｻﾌﾞｽﾄﾛｹｰｼｮﾝ表示部分	  !
+!-------------------------!
+^F03,^F02,100,365, 770, 290,"SubstLocation"	,FONT6
+^L31,^F03,110,395, 268,  25," SubstLocID"		,FONT1,0,"NWH",4,"RGB",0,,,,0,0,160
+^L32,^L31,380,395, 118,  25," SubstLocState"	,FONT1,0,"NWH",4,"RGB",0,,,,0,0,160
+^L33,^L32,500,395, 360,  25," SubstLocSubstID",FONT1,0,"NWH",4,"RGB",0,,,,0,0,160
+^A02,^F03,110,420, 750, 225,$CJPJEDITFOLDER:5,$LISTFILE_SUBSTLOC:5,6,$L_SubstLocID:5,3,FONT19,25,1,10,25,01100,UPDATE_VM
+
+@FIELD
+!-------------------------!
+!  ｻﾌﾞｽﾄﾚｰﾄ表示部分		  !
+!-------------------------!
+^F02,    ,100, 55, 895, 300,"Substrate",FONT6
+^L21,^F02,110, 85, 268,  25," SubstID"			,FONT1,0,"NWH",4,"RGB",0,,,,0,0,160
+^L22,^L21,380, 85, 178,  25," SubstSubstLocID"	,FONT1,0,"NWH",4,"RGB",0,,,,0,0,160
+^L23,^L22,560, 85, 103,  25," SubstState"		,FONT1,0,"NWH",4,"RGB",0,,,,0,0,160
+^L24,^L23,665, 85, 123,  25," SubstProcState"	,FONT1,0,"NWH",4,"RGB",0,,,,0,0,160
+^L25,^L24,790, 85,  43,  25," Type"			,FONT1,0,"NWH",4,"RGB",0,,,,0,0,160
+^L26,^L25,835, 85, 150,  25," Usage"			,FONT1,0,"NWH",4,"RGB",0,,,,0,0,160
+^A01,^F02,110,110, 875, 233,$CJPJEDITFOLDER:5,$LISTFILE_SUBST:5,6,$L_SubstID:5,3,FONT19,25,1,10,25,00100,UPDATE_VM
+
+!-------------------------!
+!  ｻﾌﾞｽﾄﾛｹｰｼｮﾝ表示部分	  !
+!-------------------------!
+^F03,^F02,100,365, 770, 290,"SubstLocation"	,FONT6
+^L31,^F03,110,395, 268,  25," SubstLocID"		,FONT1,0,"NWH",4,"RGB",0,,,,0,0,160
+^L32,^L31,380,395, 118,  25," SubstLocState"	,FONT1,0,"NWH",4,"RGB",0,,,,0,0,160
+^L33,^L32,500,395, 360,  25," SubstLocSubstID"	,FONT1,0,"NWH",4,"RGB",0,,,,0,0,160
+^A02,^F03,110,420, 750, 225,$CJPJEDITFOLDER:5,$LISTFILE_SUBSTLOC:5,6,$L_SubstLocID:5,3,FONT19,25,1,10,25,01100,UPDATE_VM
+
+@FIELD.COMMON
+!****************************
+!* Frame
+!****************************
+^L00,,  5,  0,1260,  40,"STS View",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!****************************
+!* Button
+!****************************
+!Refresh
+!^B20,,745,455,110,35 ,"Refresh"							,FONT1,,,,
+
+@FKEY
+!^B20,UPDATE_VM, %10 CreateSubstFile $CJPJEDITFOLDER:5 $LISTFILE_SUBST:5 ,%%10 CreateSubstLocFile $CJPJEDITFOLDER:5 $LISTFILE_SUBSTLOC:5, MENU STS.SDF
+
+@END

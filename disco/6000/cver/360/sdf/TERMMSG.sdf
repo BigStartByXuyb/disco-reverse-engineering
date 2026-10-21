@@ -1,0 +1,116 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+INCLUDE=$INC_ALL_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+SSET UPER_MENU_SDF MENU00.SDF
+
+SCMP $PRIV_SDF MENU41.SDF && NSET FROM_BSEL 1
+%%5 CmdToIPU "DISPLAY -1",%%5 CmdToIPU "wndset hide"
+DLLNORTN TargetViewDll ExitTargetView
+
+NCMP #SET_TERMMSG_SDF:1 0 && NSET SET_TERMMSG_SDF:1 1 , SSET PREV_TERMMSG_SDF:1 $PRIV_SDF
+
+@MAIN
+DISABLE *0A,*0B
+DISABLE *01,*02,*03,*04,*05,*06,*07,*08,*09,*10
+
+ENABLE *54, ENT
+DISABLE *55,*56
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"僞乕儈僫儖 僒乕價僗",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,100, 55, 455,  20,"僞乕儈僫儖 僈僀僪 儊僢僙乕僕"
+^F02,^L01,100, 85, 455, 400,"僞乕儈僫儖 僒乕價僗",
+^L02,^F02,130,115, 125,  20,"庴怣"
+^L03,^L02,130,265, 345,  20,"憲怣:    嵟戝 240 暥帤(ASCII)"
+
+^F03,^F02,580, 85, 455, 400,"儖乕僾僶僢僋 僥僗僩",
+^L04,^F03,610,115, 345,  20,"憲怣儊僢僙乕僕 :  嵟戝 40 暥帤(ASCII乯"
+^L05,^L04,610,265, 345,  20,"庴怣儖乕僾僶僢僋 儊僢僙乕僕"
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"终端服务",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,100, 55, 455,  20,"终端引导信息"
+^F02,^L01,100, 85, 455, 400,"终端服务",
+^L02,^F02,130,115, 125,  20,"收信"
+^L03,^L02,130,265, 345,  20,"发送信息：最大240字(ASCII)"
+
+^F03,^F02,580, 85, 455, 400,"回送测试",
+^L04,^F03,610,115, 345,  20,"发送信息：最大40字(ASCII)"
+^L05,^L04,610,265, 345,  20,"收到的回送信息"
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"沧狠狝叭",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,100, 55, 455,  20,"沧狠ま旧獺"
+^F02,^L01,100, 85, 455, 400,"沧狠狝叭",
+^L02,^F02,130,115, 125,  20,"Μ獺"
+^L03,^L02,130,265, 345,  20,"祇癳獺程240(ASCII)"
+
+^F03,^F02,580, 85, 455, 400,"癳代刚",
+^L04,^F03,610,115, 345,  20,"祇癳獺程40(ASCII)"
+^L05,^L04,610,265, 345,  20,"Μ癳獺"
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"磐固澄 辑厚胶",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,100, 55, 455,  20,"磐固澄 啊捞靛 皋矫瘤"
+^F02,^L01,100, 85, 455, 400,"磐固澄 辑厚胶",
+^L02,^F02,130,115, 125,  20,"荐脚"
+^L03,^L02,130,265, 345,  20,"价脚:    弥措 240 磊(ASCII)"
+
+^F03,^F02,580, 85, 455, 400,"风橇归 抛胶飘",
+^L04,^F03,610,115, 345,  20,"价脚 皋矫瘤 :  弥措 40 磊(ASCII）"
+^L05,^L04,610,265, 345,  20,"荐脚 风橇归 皋矫瘤"
+
+@FIELD
+!	廲曽岦丗1005
+!	墶曽岦丗508
+!
+^L00,,  5,  0,1260,  40,"Terminal Service",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,100, 55, 455,  20,"Terminal guide message"
+^F02,^L01,100, 85, 455, 400,"Terminal service",
+^L02,^F02,130,115, 125,  20,"Arrived"
+^L03,^L02,130,265, 345,  20,"Message to:    Max 240 characters"
+
+^F03,^F02,580, 85, 455, 400,"LoopBack test",
+^L04,^F03,610,115, 345,  20,"Send message :  Max 40 characters"
+^L05,^L04,610,265, 345,  20,"Receive loopBack message"
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!^L05,^F01,100,50,200,20,"Terminal guide message"
+^T05,^L01,400, 50, 455,  25,TERMGUIDE_MES,S,,,2,,RYL,,,
+
+!^F02,^F01, 40, 80,400,400,"Terminal service",
+!^L01,^F02, 70,110,110, 20,"Arrived"
+^T01,^L02,130,140, 400, 100,ReceivedTermMessage[1],S,,,2,,RYL,,,FONT1
+!^L02,^F02, 70,260,300,20,"Message to:    Max 240 characters"
+^T02,^L03,130,290, 400, 100,SendTermMessage[0],S,,,0,,RYL,,,FONT1
+!Message Send,
+^B04,^T02,255,400, 134,  70,"",,21740
+
+
+!^F04,^F01,460, 80,400,400,"LoopBack test",
+!^L03,^F04,490,110,300, 20,"Send message :  Max 40 characters"
+^T03,^L04,610,140, 400, 100,SendABS[0],S,,,0,,RYL,,,FONT1
+!^L04,^F04,490,260,300, 20,"Receive loopBack message"
+^T04,^L05,610,290, 400, 100,ReceivedABS[0],S,,,2,,RYL,,,FONT1
+!LoopBack Send,
+^B06,^T04,735,400, 134,  70,"",,21730
+
+
+^B02,^F11,1118,518, 134,  70,"",,1215
+^B03,^F11,1118,596, 134,  70,"",,1216
+
+@FKEY
+^*54,NSET SET_TERMMSG_SDF:1 0, MENU $PREV_TERMMSG_SDF:1
+^ENT,UPDATE_VM
+
+^B02,=^ENT
+^B03,=^*54
+
+^B04, UPDATE_VM, NSET COMMENT 288, SECS S10F1
+^B06, UPDATE_VM, NSET COMMENT 291, SECS LOOPBACK
+@END

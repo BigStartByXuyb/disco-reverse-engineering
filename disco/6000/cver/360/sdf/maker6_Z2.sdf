@@ -1,0 +1,81 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=MAKER6_Z2.SDM
+INCLUDE=$INC_AUX_ONLY:1
+SSET UNIT MM
+%%0 ComClr
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE	*01,*02,*03    ,*09
+DISABLE             *04
+DISABLE *05,*06,*07,*08,*10
+
+ENABLE  *54,*55
+DISABLE *56
+ENABLE	ENT
+
+@FIELD.JAPANESE
+^L00,    ,  5,  0,1260,  40,"Z2 - 幉丂曗惓僨乕僞擖椡 ",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD.S_CHINESE
+^L00,    ,  5,  0,1260,  40,"Z2 - 轴修正参数输入画面 ",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD.T_CHINESE
+^L00,    ,  5,  0,1260,  40,"Z2 - 禸タ把计计礶 ",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD.KOREAN
+
+^L00,    ,  5,  0,1260,  40,"Z2 - 绵　焊沥单捞磐 涝仿 ",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD
+
+^L00,    ,  5,  0,1260,  40,"Z2 - Axis Data Adjust Input ",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD.COMMON
+^L3 ,^L99,1105,  0, 160,  40,""                        ,FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+
+!僌儕僢僪偺愝掕
+^G01,^F01,100, 50,588,610,100, 2,COL,150,
+!昞戣偺愝掕
+^X01,^G01,ROW,"No   1","No   2","No   3","No   4","No   5","No   6","No   7","No   8","No   9","No  10"
+^X02,^G01,ROW,"No  11","No  12","No  13","No  14","No  15","No  16","No  17","No  18","No  19","No  20"
+^X03,^G01,ROW,"No  21","No  22","No  23","No  24","No  25","No  26","No  27","No  28","No  29","No  30"
+^X04,^G01,ROW,"No  31","No  32","No  33","No  34","No  35","No  36","No  37","No  38","No  39","No  40"
+^X05,^G01,ROW,"No  41","No  42","No  43","No  44","No  45","No  46","No  47","No  48","No  49","No  50"
+^X06,^G01,ROW,"No  51","No  52","No  53","No  54","No  55","No  56","No  57","No  58","No  59","No  60"
+^X07,^G01,ROW,"No  61","No  62","No  63","No  64","No  65","No  66","No  67","No  68","No  69","No  70"
+^X08,^G01,ROW,"No  71","No  72","No  73","No  74","No  75","No  76","No  77","No  78","No  79","No  80"
+^X09,^G01,ROW,"No  81","No  82","No  83","No  84","No  85","No  86","No  87","No  88","No  89","No  90"
+^X10,^G01,ROW,"No  91","No  92","No  93","No  94","No  95","No  96","No  97","No  98","No  99","No 100"
+
+^X11,^G01,COL,"Standard Position  (Y2)","Adjust Amount  (Z2)"
+^X12,^G01,WIDTH,2000,3000,3000
+^X13,^G01,HIGH,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400
+
+^B11,^F02,1118, 50, 134,  70,"Data Clear\n(Adj. amount only)",FONT1,
+!	^B12,^F02,1118, 128, 134,  70,"Stop" ,FONT7
+!	^B13,^F02,1118, 206, 134,  70,""     ,FONT7
+!	^B14,^F02,1118, 284, 134,  70,""     ,FONT7
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+!擖椡僨乕僞
+^R01,^G01,Z_ADJ_POS_V,N,10.6,MM,
+^R02,^G01,Z_ADJ_REV_W,N,10.6,MM,GE=-30000,LE=30000
+
+
+@FKEY
+^*54,MENU MAKER6.SDF
+^ENT,NSET INITIALF 0,UPDATE_VM,%%1 DmWrite "$ENV_DATA MAKER DAT $ENV_DDF MAKER DDF",%%0 RunProc "AxisCmd ALLSYOKI"
+^B11,%%0 HoseiClrD "W",MENU $PRESENT_SDF
+
+^B16,=^*54
+^B15,=^ENT
+
+@END

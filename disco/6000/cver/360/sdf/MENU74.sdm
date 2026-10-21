@@ -1,0 +1,88 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=MENUKEY
+!
+!ボタンのみ記述する事
+!
+!	＜制限＞
+!	ボタン  ：１０
+!	フレーム：１
+!
+@FIELD
+^L1,,   5,  1, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L2,,   5,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L3,,1105,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L4,,1265,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L5,,   5,170, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+
+!F1
+^B01 ,^F1,  58,  15, 134,  70,"",,
+!F2 Data2
+^B02 ,^F1, 228,  15, 134,  70,"",,20360,1002
+!F3
+^B03 ,^F1, 398,  15, 134,  70,"",,20370,1003
+!F4
+^B04 ,^F1, 568,  15, 134,  70,"",,
+!F5:日時設定
+^B05 ,^F1, 738,  15, 134,  70,"",,21800,1005
+!SP1
+^B101,^F1, 908,  15, 134,  70,"",,25151,32425
+!F6
+^B06 ,^F1,  58,  90, 134,  70,"SPECIAL_PASS",,
+!F7
+^B07 ,^F1, 228,  90, 134,  70,"Data7" ,,21560,1007
+!F8
+^B08 ,^F1, 398,  90, 134,  70,"Rotation\nCheck",,,1008
+!F9
+^B09 ,^F1, 568,  90, 134,  70,"",,25426,1009
+!F10
+! _WATER_ES >>>>>
+!^B10 ,^F1, 738,  90, 134,  70,"",,
+^B10 ,^F1, 738,  90, 134,  70,"WATER_DRAIN",,21560,1010
+! _WATER_ES <<<<<
+!SP2
+^B102,^F1, 908,  90, 134,  70,"",,21490,32426
+
+! ここに追加ボタン
+!
+!  該当ボタンの処理を記述
+!
+@FKEY
+! ＾B101,^B102ボタンは　^B101,=^*0A,^B102,=^*0B で定義
+
+^*01,
+^*02,MENU MENU742.SDF
+^*03,MENU MENU743.SDF
+^*04,
+^*05,DLLNORTN CMN SetMachineDateTime
+?if SCMP $PASSWORD_ID "YES"
+^*06,%%0 ComClr,%%0 S_CLASS_CHK MENU746.SDF,MENU MENU746.SDF
+?else
+^*06,NSET COMMENT 1146
+?endif
+^*07,MENU MENU747.SDF
+^*08,MENU ROTCHK.SDF
+^*09,MENU MENU749.SDF
+! _WATER_ES >>>>>
+^*10,MENU MENU74_WATERES.SDF
+! _WATER_ES <<<<<
+^*0A,%%0 SwitchSdfSearch "MENU74_OP" "NEXT_SDF" "OPSP_RETURN_SDF", MENU $NEXT_SDF
+^*0B,%%0 SwitchSdfSearch "MENU74_SP" "NEXT_SDF" "OPSP_RETURN_SDF", MENU $NEXT_SDF
+
+^B01, =^*01
+^B02, =^*02
+^B03, =^*03
+^B04, =^*04
+^B05, =^*05
+^B101, =^*0A
+^B06, =^*06
+^B07, =^*07
+^B08, =^*08
+^B09, =^*09
+^B10, =^*10
+^B101, =^*0A
+^B102, =^*0B
+
+
+@END
+

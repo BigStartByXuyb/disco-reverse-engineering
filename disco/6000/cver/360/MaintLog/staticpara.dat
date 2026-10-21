@@ -1,0 +1,25 @@
+[TAG]:J_COMMENT
+M0001 電源を落として下さい
+M0002 EXITで抜けて下さい
+M0003 ﾄﾞﾗｲﾌﾞが見つかりません｡
+M0004 ログデータの保存が終了しました。
+M0005 ログデータの保存に失敗しました。
+M0006 メンテナンスを開始します。
+M0007 メンテナンスを完了しました。
+M0008 メンテナンスを中断しました。
+M0009 メンテナンス設定ファイルにエラーがあります。
+M0010 メンテナンスモジュール設定ファイルにエラーがあります。
+
+[TAG]:COMMENT
+M0001 Please OFF Machine.
+M0002 Push button to EXIT.
+M0003 External Unit not found.
+M0004 Completed Saving Log Data.
+M0005 Failed to save Log Data.
+M0006 Start maintenance.
+M0007 Completed maintenance.
+M0008 Aborted the maintenance.
+M0009 Maintenance settings file is the error.
+M0010 Maintenance module conf file is the error.
+
+[TAG]:END

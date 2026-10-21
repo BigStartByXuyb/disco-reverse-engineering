@@ -1,0 +1,59 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>V0512: Workpiece vacuum error.<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>What was detected</h4></th>
+				<td width="500">The vacuum pressure measured by the vacuum sensor cannot reach the predefined value when the chuck table vacuum is turned ON.<br/>The criterion of vacuum ON/OFF is the lower limit of [C/T work vacuum] of the SENSOR THRESHOLD DATA screen [6.6].</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>During what operation it occurred</h4></th>
+				<td width="500">Any time while the chuck table workpiece vacuum is ON.</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>State after detection</h4></th>
+				<td width="500">If the error occurs during transporting, transportation stops.<br/>If during cutting, the Z-axis retreats to the upper end, the spindle stops rotation and the X-, Y- and θ-axis drive systems come to an immediate stop.</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>What to do</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">Phenomenon</th>
+							<th width="150">Probable causes</th>
+							<th width="150">Remedy</th>
+						</tr>
+						<tr>
+							<td>The error occurs even when the pressure of the C/T workpiece vacuum is sufficient.</td>
+							<td>The vacuum lower limit value is improper.</td>
+							<td>Correct the value of [Lower limit] of [C/T work vacuum].</td>
+						</tr>
+						<tr>
+							<td rowspan="2">The vacuum pressure does not increase.</td>
+							<td>A bend in the vacuum line piping.</td>
+							<td>Contact your nearest DISCO Service Office.</td>
+						</tr>
+						<tr>
+							<td>Clogging of the vacuum ejector.</td>
+							<td>Replace the vacuum ejector.</td>
+						</tr>
+						<tr>
+							<td>The vacuum leaks.</td>
+							<td>The attaching tape is loose.</td>
+							<td>Replace the tape.</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>Recovery</h4></th>
+				<td width="500">(1) Cancel the alarm, and then the ERROR RECOVERY (HANDLING) screen is displayed.<br/>(2) Perform the error recovery steps indicated on the screen.</td>
+			</tr>
+		</table>
+	</body>
+</html>

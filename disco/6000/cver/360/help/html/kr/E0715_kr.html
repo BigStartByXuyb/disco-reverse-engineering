@@ -1,0 +1,62 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>E0715: Z1축 절삭수 유량（SP） 하한 한계치 에러<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>검출내용</h4></th>
+				<td width="500">Z1축의 절삭수 유량（SPRAY） 이 설정 유량 미만이면 에러가 발생한다.유량 설정은 디바이스 데이터에 의한 설정과 워터 프로그램 메인터넌스 화면［5.3.5］내에서의 설정이 있다.</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>검출 타이밍</h4></th>
+				<td width="500">Z1축 절삭수가 ON 일 때</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>검출 후 기계동작</h4></th>
+				<td width="500">Z1,Z2축이 업 엔드까지 물러나고,X축은 현미경 밑에까지 돌아간다.Y,θ축은 감속 정지. 절삭수는 정지.</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>이상 내용이나<br/>확인 사항</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">이럴 때는</th>
+							<th width="150">이런 이유로</th>
+							<th width="150">이렇게 합니다</th>
+						</tr>
+						<tr>
+							<td rowspan="3">절삭수 유량이 설정값으로 올라가지 않는다</td>
+							<td>유량컨트롤러 고장</td>
+							<td>유량컨트롤러 교환</td>
+						</tr>
+						<tr>
+							<td>공급수의 압력 저하</td>
+							<td>공급수의 배관이 꺾였는지 또는 막혔는지 확인한다</td>
+						</tr>
+						<tr>
+							<td>인라인 필터에 이물질 혼입</td>
+							<td>인라인 필터 내의 메시 필터를 교환한다（F장5-7항 참조）</td>
+						</tr>
+						<tr>
+							<td rowspan="2">절삭수 유량이 설정값으로 올라가도 에러가 발생한다</td>
+							<td>유량컨트롤러 내의 유량센서 고장</td>
+							<td>유량컨트롤러 교환</td>
+						</tr>
+						<tr>
+							<td>유량센서의 라인 단선</td>
+							<td>폐사 서비스 부문에 연락</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>에러 발생 후<br/>복귀 순서</h4></th>
+				<td width="500">(1)경보 취소<br/>(2)화면의 &lt;Sensor&gt;버튼을 눌러 센서 상태화면을 표시한다<br/>(3) &lt;WATER&gt;페이지에서 &lt;SPRAY Z1&gt; 및 &lt;SPRAY Z2&gt; 유량을 확인한다<br/>(4)절삭수를 ON하고 다시 작업을 한다</td>
+			</tr>
+		</table>
+	</body>
+</html>

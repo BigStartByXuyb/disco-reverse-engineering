@@ -1,0 +1,381 @@
+! Created with toSDsfm(ver.1.00)
+! (_GEM300)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=MENU10G2.SDM
+
+INCLUDE=$INC_INDEX_THETA_DIS:1
+INCLUDE=$INC_INDEX_JOG_DIS:1
+INCLUDE=$INC_INDEX_CST_ENA:1
+INCLUDE=$INC_DIR_ALL_ENA:1
+INCLUDE=$INC_SDS_ENA:1
+
+%%6 SetMinPanel
+!メンテチェックの前にやります
+DLLNORTN MScheDll MentCheck
+SSET UNIT $UNIT_DEV
+SSET BACKSDF $PRESENT_SDF
+%%0 RunProc "WATER PROG IDLE"
+%%4 CmdToIPU "DISPLAY -1",%%4 CmdToIPU "wndset hide"
+
+%%0 CassetteClear
+%%0 GemStatusStringSet								! 表示文字列の作成
+
+DLLNORTN KTypeSim FullAutoSimEnd
+NSET FUNC_CHK 1
+!SSET FULLAUTO_MODE "SINGLE"
+!%%0 BtlCapaRw "WRITE"
+
+?if NCMP #SDF_PORT 1
+?if NCMP #DEV_SELECTED 1
+SSET $DEV_DIR1 $DEV_DIR,SSET $TMP_DEV_NO1 $TMP_DEV_NO,SSET $DEV_NO1 $DEV_NO
+NSET #DEV_SELECTED 0
+?endif
+?elseif NCMP #SDF_PORT 2
+?if NCMP #DEV_SELECTED 1
+SSET $DEV_DIR2 $DEV_DIR,SSET $TMP_DEV_NO2 $TMP_DEV_NO,SSET $DEV_NO2 $DEV_NO
+NSET #DEV_SELECTED 0
+?endif
+?endif
+
+NSET CST_SELECT_MAX #LP_SLOT_CNT+1
+TMMODE 1500
+
+! ProcessStateChgを2回送っちゃわない対策
+NSET LCL_PSTS_CHG 0
+
+@MAIN
+!_GEM300_DELETE_B02_B07_ON_MENU10
+!ENABLE  *02,*04,*05,*06,*07,*10
+DISABLE *01,*02,*03,*07,*08,*09,*10
+ENABLE  *04,*05,*06
+ENABLE  *54,*55,*56,*57,*83
+DISABLE ENT
+
+@FIELD.JAPANESE
+! ━━━━━━━━━━ JAPANESE ━━━━━━━━━━
+^L00,,  5,  0, 1260,  40,"ロードポート対応 フルオートメーション (1.0)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+! ----------------------------------------------------------------------------------------------------------------- !
+!												ﾎﾟｰﾄ1 (Lower)														!
+! ----------------------------------------------------------------------------------------------------------------- !
+^F02,^F01,110,310, 965, 300,"ポート１ (ロアカセット)"
+!多品種使う
+?if NCMP #PORT1_MULTI_DEV 0
+^L01,^F02,120,340, 120,  20,"ディレクトリ",
+^L02,^L01,120,365, 120,  20,"デバイスNo.",
+?else
+^L03,^F02,120,340, 275,  20,"多品種デバイスデータ選択中",
+?endif
+
+?if NCMP #DATA_SETTING 0
+^L04,^F02,120,415, 100,  20,"クランプ"
+^L05,^L04,120,440, 100,  20,"ドック"
+^L06,^L05,120,465, 100,  20,"キャリア"
+^L07,^L06,120,490, 100,  20,"アクセスモード",
+
+! CMS
+^L08,^L04,460,415, 100,  20,"ステータス",
+^L09,^L08,460,440, 100,  20,"キャリア関連",
+^L10,^L09,460,465, 100,  20,"予約状態",
+^L11,^L10,460,490, 100,  20,"キャリアID",
+^L12,^L08,800,415, 160,  20,"CMSステータス",
+^L13,^L12,770,440,  80,  20,"ID",
+^L14,^L13,770,465,  80,  20,"MAP",
+^L15,^L14,770,490,  80,  20,"CAS",
+?else
+^L21,^F02,120,415, 120,  20,"ハイト補正",
+^L22,^L21,195,440,  45,  20,"Z1:",
+^L23,^L21,195,465,  45,  20,"Z2:",
+^L24,^L21,120,490, 120,  20,"送り速度: 変更",
+^L124,^L24,140,510, 100,  20,""
+
+^L25,^L24,120,535, 120,  20,"キャリア段数",
+^L26,^L25,195,555,  45,  20,"開始",
+^L27,^L25,380,555,  45,  20,"終了",
+
+^F03,^F02,690,430, 365,  95,"インスペクション段数",
+^L28,^F03,710,460, 110,  20,"初回",
+^L29,^L28,850,460, 110,  20,"以降",
+^L30,^L28,975,490,  55,  20,"段毎",
+
+!_スタートボタンの上にあるラベル
+^L36,^F01,1118,140, 225,  20,"ポート１",FONT3
+?endif
+
+^F05,^F04,1118,435, 140, 150,"表示切替"
+^B18,^F05,1128,460, 120,  50,"SETTING"	,FONT1,,,,#DATA_SETTING
+^B19,^F05,1128,525, 120,  50,"STATUS"	,FONT1,,,,#STATUS_DISP
+
+
+@FIELD
+! ━━━━━━━━━━ ENGLISH  ━━━━━━━━━━
+^L00,,  5,  0, 1260,  40,"Full Automation by Using Load Port (1.0)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+! ----------------------------------------------------------------------------------------------------------------- !
+!												ﾎﾟｰﾄ1																!
+! ----------------------------------------------------------------------------------------------------------------- !
+^F02,^F01,110,310, 965, 300,"Port #1 (Lower Cassette)"
+!多品種使う
+?if NCMP #PORT1_MULTI_DEV 0
+^L01,^F02,120,340, 120,  20,"Directory",
+^L02,^L01,120,365, 120,  20,"Device No.",
+?else
+^L03,^F02,120,340, 275,  20,"Multi Device Selected",
+?endif
+
+?if NCMP #DATA_SETTING 0
+! STATUS表示画面
+^L04,^F02,120,415, 100,  20,"Clamp"
+^L05,^L04,120,440, 100,  20,"Dock"
+^L06,^L05,120,465, 100,  20,"Carrier"
+^L07,^L06,120,490, 100,  20,"Access Mode",
+! CMS
+^L08,^L04,460,415, 100,  20,"Status",
+^L09,^L08,460,440, 100,  20,"Association",
+^L10,^L09,460,465, 100,  20,"Reservation",
+^L11,^L10,460,490, 100,  20,"CarrierID",
+^L12,^L08,800,415, 160,  20,"CMS Status",
+^L13,^L12,770,440,  80,  20,"ID",
+^L14,^L13,770,465,  80,  20,"MAP",
+^L15,^L14,770,490,  80,  20,"CAS",
+?else
+^L21,^F02,120,415, 120,  20,"Height adj.",
+^L22,^L21,195,440,  45,  20,"Z1:",
+^L23,^L21,195,465,  45,  20,"Z2:",
+^L24,^L21,120,490, 120,  20,"Feed speed:",
+^L124,^L24,140,510, 100,  20,"   change"
+
+^L25,^L24,120,535, 120,  20,"Cassette：",
+^L26,^L25,195,555,  45,  20,"Start",
+^L27,^L25,380,555,  45,  20,"End",
+
+^F03,^F02,690,430, 365,  95,"Inspection slot no",
+^L28,^F03,710,460, 110,  20,"First",
+^L29,^L28,850,460, 110,  20,"Every",
+^L30,^L28,975,490,  55,  20,"Slot",
+
+!_OPE_SW_POSITION_CHANGE
+!_スタートボタンの上にあるラベル
+^L36,^F01,1118,140, 225,  20,"PORT 1",FONT3
+?endif
+
+^F05,^F04,1118,435, 140, 150,"Change Disp."
+^B18,^F05,1128,460, 120,  50,"SETTING"	,FONT1,,,,#DATA_SETTING
+^B19,^F05,1128,525, 120,  50,"STATUS"	,FONT1,,,,#STATUS_DISP
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+! ━━━━━━━━━━ COMMON   ━━━━━━━━━━
+! ----------------------------------------------------------------------------------------------------------------- !
+!												ﾎﾟｰﾄ1  (Lower)														!
+! ----------------------------------------------------------------------------------------------------------------- !
+?if NCMP #PORT1_MULTI_DEV 0
+^T01,,240,335, 225,  25,DEV_DIR1   ,S,25,*,#STATUS_DISP,,RYL,,,
+^T02,,240,360, 225,  25,TMP_DEV_NO1,S,25,*,#STATUS_DISP,,RYL,,,
+?endif
+
+?if NCMP #DATA_SETTING 0
+^T04,,220,410, 225,  25,LCL_LP_CLAMP[#LP_CLAMP_SH[1]],S,20,*,2,,RYL,,,
+^T05,,220,435, 225,  25,LCL_LP_DOCK[ #LP_DOCK_SH[ 1]],S,20,*,2,,RYL,,,
+^T06,,220,460, 225,  25,LCL_LP_CST[  #LP_CST_SH[  1]],S,20,*,2,,RYL,,,
+^T07,,220,485, 225,  25,LCL_LP_MODE[1]:2             ,S,20,*,2,,RYL,,,
+!_ACCESS_NO_CHANGE禁止機能
+?if NCMP #OP_ACCESS_NO_CHANGE 1
+?else	
+^B35,^T07,240,515, 180,  25,"AUTO<->MANUAL"
+?endif
+
+! CMS
+^T08,,560,410, 195,  25,LCL_LP_STAT[  1]:2,S,20,*,2,,RYL,,,
+^T09,,560,435, 195,  25,LCL_A_STAT[   1]:2,S,20,*,2,,RYL,,,
+^T10,,560,460, 195,  25,LCL_R_STAT[   1]:2,S,20,*,2,,RYL,,,
+^T11,,560,485, 195,  25,PortCarrierID[0]:2,S,32,*,2,,RYL,,,
+^B36,^T11,580,515, 180,  25,"RESERVE<->CANCEL"
+^T13,,850,435, 195,  25,LCL_CID_STAT[ 1]:2,S,20,*,2,,RYL,,,
+^T14,,850,460, 195,  25,LCL_SM_STAT[  1]:2,S,20,*,2,,RYL,,,
+^T15,,850,485, 195,  25,LCL_CA_STAT[  1]:2,S,20,*,2,,RYL,,,
+?else
+^T22,,240,435, 100,  25,LCL_TMP_HEIGHT[ 1],N,7.3,MM,0,,RYL,GE=-100000,LE=100000,
+^L32,^T22,345,440,  45,  20,MM[0],
+^T23,,240,460, 100,  25,LCL_TMP_HEIGHT2[1],N,7.3,MM,0,,RYL,GE=-100000,LE=100000,
+^L33,^T23,345,465,  45,  20,MM[0],
+^T24,,240,485, 100,  25,LCL_TMP_SPEED[  1],N,7.3,MM,0,,RYL,GE=0,LE=#MAX_SPEED[0],
+^L34,^T24,345,490,  65,  20,MMS[0],
+
+^C01,^L26,250,550, 110, 400,CASSET_STAR_PORT1,B,2,*,,25
+^D01,^C01,#CST_SELECT_NO[0],,26
+
+^C02,^L27,435,550, 110, 400,CASSET_END_PORT1 ,B,2,*,,25
+^D01,^C02,#CST_SELECT_NO[0],,26
+
+! ｷｬﾘｱ搬入
+?if SCMP $CST_TYPE[0] SMIF 
+^B29,^F04,720,420, 134,  70,"CarrierDock",FONT1,21560
+?endif
+^B14,^F04,535,325, 134,  70,"",FONT7,20420,		!Device Data(Port #1)
+!_OPE_SW_POSITION_CHANGE
+!^B20,^F08,710,285,134, 70,"",FONT7,1211			!Start
+^B20,^F08,1118,170, 134,  70,"",FONT7,1211			!Start
+!対応しない
+!^B26,^F1,540,285,134, 70,"",FONT7,1813,        	!multi device
+
+!Carrier Out
+^B23,^F04,720,325, 134,  70,"",,32486,
+?endif
+
+! ---------------------------------------------------------------------------------------------------------------- 	!
+!												インスペクション															!
+! ----------------------------------------------------------------------------------------------------------------- !
+! ================================================ ポート1  (Lower)================================================== !
+?if NCMP #DATA_SETTING 1
+!First
+!_1ST_INDPECTION_ON
+?if NCMP #INSPECT_ON 1
+^L08,^F06,730,495, 110,  30,"Set 1st work",FONT01,0,"NBL",5,,3,
+?else
+^C03,^L28,710,485, 110, 350,B_ICHK_FIRST_PORT1,B,2,*,,25
+?endif
+^D01,^C03,#CST_SELECT_NO[0],,26
+
+!Every
+^C04,^L29,850,485, 110, 350,B_ICHK_NEXT_PORT1,B,2,*,,25
+^D01,^C04,#CST_SELECT_NO[0],,26
+?endif
+! ---------------------------------------------------------------------------------------------------------------- 	!
+!												ボタン定義															!
+! ----------------------------------------------------------------------------------------------------------------- !
+!Exit
+^B16,^F08,1118,596, 134,  70,"",FONT7,1216
+
+!LED_OPE_ACS_STAT
+?if NCMP #DATA_SETTING 0
+!==========port 2 upper==============
+!_GEM300_2_PORTS
+!^L16,^F01,872, 20,134, 25, LED_OPE_ACS_STAT   ,FONT6,3,,5,,3
+!^L16,^F01,872, 20,134, 25, LED_OPE_ACS_STAT[1],FONT6,3,,5,,3
+?if NNCP #OP_GEM300_PORTNUM 1
+!_OPE_SW_POSITION_CHANGE
+!^L30,^F01,872, 20,134, 25, LED_OPE_ACS_STAT[1],FONT6,3,,5,,3
+!^D01,^L30,"ENABLE","ENABLE"
+!^D02,^L30,"DISABLE","DISABLE"
+!^D03,^L30,"ENABLE","OPERATION"
+!^D04,^L30,"DISABLE",""
+!Port2 Operator Access SW
+!^B33,^F02,872, 50,134, 70,"",,32485,
+?endif
+
+!==========port 1 lower==============
+!_OPE_SW_POSITION_CHANGE
+!_GEM300_2_PORTS
+!^L31,^F01,872, 140,134, 25, LED_OPE_ACS_STAT[0],FONT6,3,,5,,3
+!^D01,^L31,"ENABLE","ENABLE"
+!^D02,^L31,"DISABLE","DISABLE"
+!^D03,^L31,"ENABLE","OPERATION"
+!^D04,^L31,"DISABLE",""
+!Port1 Operator Access SW
+!^B34,^F02,872, 170,134, 70,"",,32484,
+?else
+!_OPE_SW_POSITION_CHANGE
+!Port #2
+!^L30,^F01,710,120,134, 25, LED_OPE_ACS_STAT[1],FONT6,3,,5,,3
+!^D01,^L30,"ENABLE","ENABLE"
+!^D02,^L30,"DISABLE","DISABLE"
+!^D03,^L30,"ENABLE","OPERATION"
+!^D04,^L30,"DISABLE",""
+!Port2 Operator Access SW
+!^B33,^F02,710, 45,134, 70,"",,32485,
+!Port #1
+^L31,^F01,905,400, 150,  25, LED_OPE_ACS_STAT[0],FONT6,3,,5,,3
+^D01,^L31,"ENABLE","ENABLE"
+^D02,^L31,"DISABLE","DISABLE"
+^D03,^L31,"ENABLE","OPERATION"
+^D04,^L31,"DISABLE",""
+!Port1 Operator Access SW
+^B34,^F02,905,325, 134,  70,"",,32484,
+?endif
+! <--- (_GEM300_OPE_ACS)
+
+
+@FKEY
+! ━━━━━━━━━━ FKEY     ━━━━━━━━━━
+! 搬出＝蓋閉 ＆ アンドック&アンクランプ
+^B23,%%0 Err,%%0 CAuto "CASSET_1 UNLOAD"
+
+
+!_DONT_CHEKC_ONLINEREMOTE_WHEN_E87
+!^B33,NCMP #OPE_ACS_SW[1] 0, %%0 WMAuto "COMMON ISONLINEREMOTE", %%0 RunProc "COMMON OPE_ACS 2",
+!^B34,NCMP #OPE_ACS_SW[0] 0, %%0 WMAuto "COMMON ISONLINEREMOTE", %%0 RunProc "COMMON OPE_ACS 1",
+^B34,NCMP #OPE_ACS_SW[0] 0, %%0 RunProc "COMMON OPE_ACS 1",
+
+!_ACCESS_NO_CHANGE禁止機能
+?if NCMP #OP_ACCESS_NO_CHANGE 1
+?else	
+!ロードポートのアクセスモードを変更する
+^B35,DLLNORTN GemFunc GEM300Operation ChangeAccess1
+?endif	
+
+!ロードポートを予約/予約解除する
+^B36,DLLNORTN GemFunc GEM300Operation ChangeReserve1
+
+! ポート毎にデバイスデータ選択
+^*81,%%0 ComClr ,%%0 AutoFlagChk && NSET #SDF_PORT 1, SSET DEVSDF $PRESENT_SDF, MENU MENU30.SDF
+^*82,%%0 ComClr ,%%0 AutoFlagChk && NSET #SDF_PORT 2, SSET DEVSDF $PRESENT_SDF, MENU MENU30.SDF
+
+! ----------------------------------------------------------------------------------------------------------------- !
+!												ﾌﾙｵｰﾄｽﾀｰﾄ時の処理													!
+! ----------------------------------------------------------------------------------------------------------------- !
+! ﾌｰﾌﾟ1のﾌﾙｵｰﾄ
+^B20,UPDATE_VM, NSET #PORT 1, %%0 GEM300StartCheckSingle "NORMAL",MENU $START_SDF
+
+! ---------------------------------------------------------------------------------------------------------------- 	!
+!												画面右側の記述														!
+! ----------------------------------------------------------------------------------------------------------------- !
+! Controlmodeﾎﾞﾀﾝ
+!^B17,SSET $GEMMODE_PRIV MENU10G2.SDF, MENU SECSMODE.SDF
+! ---> (_GEM300_OPE_ACS)
+^B17,NCMP #OPE_ACS_SW 0, %%0 RunProc "COMMON OPE_ACS",
+! <--- (_GEM300_OPE_ACS)
+
+! 表示切り替えﾎﾞﾀﾝ
+^B18,UPDATE_VM, NSET #DATA_SETTING 1, NSET #STATUS_DISP 0 ,MENU MENU10G2.SDF
+^B19,UPDATE_VM, NSET #STATUS_DISP 1 , NSET #DATA_SETTING 0,MENU MENU10G2.SDF
+
+! ---------------------------------------------------------------------------------------------------------------- 	!
+!												ボタン定義															!
+! ----------------------------------------------------------------------------------------------------------------- !
+!^B10,SSET $GEMMODE_PRIV MENU10G2.SDF, MENU SECSMODE.SDF
+
+!対応しない
+!^B26,NSET AT_LP_NO 1, %%0 ComClr ,%%1 DmRead "$ENV_DATA ROT DAT", MENU MENU16G2.SDF
+!^B27,NSET AT_LP_NO 2, %%0 ComClr ,%%1 DmRead "$ENV_DATA ROT DAT", MENU MENU16G2.SDF
+
+! EXIT
+^*54,DLLRTN GemFunc EnableExit, NSET SDF_PORT 0, SSET TMP_DEV_NO1 "", SSET DEV_DIR1 "", SSET TMP_DEV_NO2 "", SSET DEV_DIR2 "", SECSEVT 77, NSET PORT_CST_DISP 0, MENU MENU00.SDF
+
+! 無限
+^*87,%%0 Err,%%0 Initial,UPDATE_VM,%%0 DevSet,%%2 R,%%0 CstDevSet SINGLE,%%0 CAuto "FULLAUTO FULLAUTO" ,%%5 CmdToIPU "CLEAR 1",%%5 CmdToIPU "FILL 0",DLLNORTN KTypeSim FullAutoTimeSim "MONITOR",MENU MENU13.SDF
+
+^B16,=^*54
+^B14,=^*81
+^B15,=^*82
+
+@LOOP
+!スタート予約がされているので、フルオート開始
+NNCP #RSV_PORT 0, KEYSIM *84
+DLLNORTN GemFunc MakeStateString
+
+!無限ﾌﾙｵｰﾄ用の記述です
+NCMP #FULL_MUGEN 1, SCMP $PRIV_MENU MENU13.SDF, NCMP #AT_LP_NO 1, SSET DEV_NO $DEV_NO2, SSET TMP_DEV_NO $TMP_DEV_NO2, NSET MUGEN_PORT 2
+NCMP #FULL_MUGEN 1, SCMP $PRIV_MENU MENU13.SDF, NCMP #AT_LP_NO 2, SSET DEV_NO $DEV_NO1, SSET TMP_DEV_NO $TMP_DEV_NO1, NSET MUGEN_PORT 1
+NCMP #MUGEN_PORT 1, NSET AT_LP_NO 1, KEYSIM *87
+NCMP #MUGEN_PORT 2, NSET AT_LP_NO 2, KEYSIM *87
+
+NNCP #PORT_CST_DISP 0, %%0 CassetteClearPort
+%%0 SetCassetStatus
+!DLLNORTN GemFunc DispLoadPortStat 
+
+! Alarm等は元に戻ってくるはずなのであくまでIDLEのみを監視します
+%%0 Initial, %%0 Err, NCMP #ProcessState 1, NCMP #LCL_PSTS_CHG 0, NSET LCL_PSTS_CHG 1, SECSEVT 41, SECSEVT 42
+NCMP #LCL_PSTS_CHG 1, NCMP #ProcessState 3, NSET LCL_PSTS_CHG 0
+
+@END

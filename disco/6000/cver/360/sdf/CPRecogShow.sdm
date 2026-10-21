@@ -1,0 +1,78 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=MENUKEY
+!
+!ボタンのみ記述する事
+!
+!	＜制限＞
+!	ボタン  ：１０
+!	フレーム：１
+!
+@FIELD
+^L1,,   5,  1, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L2,,   5,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L3,,1105,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L4,,1265,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L5,,   5,170, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+
+!,F1
+^B01,^F01,  58,  15, 134,  70,"",FONT1,,1001
+!F2 
+^B02,^F01, 228,  15, 134,  70,"",FONT1,25293,1002
+!F3
+^B03,^F01, 398,  15, 134,  70,"",FONT7,,1003
+!,F4 Set Mask Screen
+^B04,^F01, 568,  15, 134,  70,"",FONT1,25375,1004
+?if SCMP $OP_ALICSP YES
+!,F5 Confirm Q-level Screen
+^B05,^F01, 738,  15, 134,  70,"",FONT1,25362,1005
+?else
+!,F5
+^B05,^F01, 738,  15, 134,  70,"",FONT1,,
+?endif
+!SP1
+^B101,^F01, 908,  15, 134,  70,"",FONT7
+!,F6
+^B06,^F01,  58,  90, 134,  70,"",FONT7,,1006
+!,F7 
+^B07,^F01, 228,  90, 134,  70,"",FONT7,,1007
+!,F8
+^B08,^F01, 398,  90, 134,  70,"",FONT7,,1008
+!,F9 Show/Hide Mask Area
+^B09,^F01, 568,  90, 134,  70,"",FONT7,25365,1009
+!,F10 処理前/処理後画像
+^B10,^F01, 738,  90, 134,  70,"",FONT7,25363,1010
+!SP2
+^B102,^F01, 908,  90, 134,  70,"",FONT7
+
+! ここに追加ボタン
+
+!
+!  該当ボタンの処理を記述
+!
+@FKEY
+! ＾B101,^B102ボタンは　^B101,=^*0A,^B102,=^*0B で定義
+
+^*01,
+^*02,UPDATE_VM, %%0 SetContourParamH "0 CP_ALI_DATA_CH", MENU CPDataSet.SDF
+^*03,
+^*04,UPDATE_VM, %%0 SetContourParamH "0 CP_ALI_DATA_CH", SSET PREV_MASKSET_SDF $PRESENT_SDF, MENU CPMaskSet.SDF
+^*05,UPDATE_VM, %%0 SetContourParamH "0 CP_ALI_DATA_CH", %%0 RunCmd "TEACH ISALISP 0 73", SSET PREV_QCHECK_SDF $PRESENT_SDF,%%0 WMAuto "ENTRY CONTOUR_QLEVEL INIT",MENU CPMatchCheck.SDF
+^*06,
+^*07,
+^*08,
+^*09,NCMP #CPA_MASKED 0 && %%0 WMAuto "ENTRY CONTOUR_DISP SHOW", %%0 WMAuto "ENTRY CONTOUR_MASK SHOW" || %%0 WMAuto "ENTRY CONTOUR_DISP SHOW", NSET #CPA_MASKED 0
+^*10,NCMP #CPA_FILTERED 1 && %%0 WMAuto "ENTRY CONTOUR_DISP ORG" ,%%0 WMAuto "ENTRY CONTOUR_DISP SHOW" || %%0 WMAuto "ENTRY CONTOUR_DISP FIL" ,%%0 WMAuto "ENTRY CONTOUR_DISP SHOW"
+
+^B01,=^*01
+^B02,=^*02
+^B03,=^*03
+^B04,=^*04
+^B05,=^*05
+^B06,=^*06
+^B07,=^*07
+^B08,=^*08
+^B09,=^*09
+^B10,=^*10
+@END
+

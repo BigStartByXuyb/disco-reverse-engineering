@@ -1,0 +1,45 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>E1207: Z1軸ブレードが破損しています。DUALカットはZ2軸のみで処理しています。<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>検出内容</h4></th>
+				<td width="500">DUALカット実行時、Z1軸ブレードが破損し、Z2軸のみでカットを続行した</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>検出のタイミング</h4></th>
+				<td width="500">ワークのカット終了時、およびフルオートメーション終了時</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>検出後の機械動作</h4></th>
+				<td width="500">ブレード交換せずにカットを実行しようとした場合、メッセージ「G1164  注:DUALカットは Z2軸のみで動作します。STARTで開始 EXITでキャンセルします」が表示される</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>異常内容や<br/>確認箇所</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">こんなときは</th>
+							<th width="150">こんな理由で</th>
+							<th width="150">こうします</th>
+						</tr>
+						<tr>
+							<td>-</td>
+							<td>-</td>
+							<td>-</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>エラー発生後の<br/>復帰手順</h4></th>
+				<td width="500">（1）アラームキャンセル<br/>（2）ブレード交換</td>
+			</tr>
+		</table>
+	</body>
+</html>

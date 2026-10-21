@@ -1,0 +1,87 @@
+! Created with toSDsfm(ver.1.00)
+! >>>>>>>>>> _HEIGHT_ORDER (New File)
+
+@INIT
+SCRNTYPE=MENUKEY
+!
+!ボタンのみ記述する事
+!
+!	＜制限＞
+!	ボタン  ：１０
+!	フレーム：１
+!
+@FIELD
+^F1,,   5,   0,1260, 174,,FONT1
+^F02,,1105,   0, 160, 174,,FONT1
+
+! ここに追加ボタン
+!F1: X START POS
+^B01,^F01,  58,  15, 134,  70,"",,35035,1001
+!F2: X END POS
+^B02,^F01, 228,  15, 134,  70,"",,35037,1002
+!F3: X ADJ SCAN
+^B03,^F01, 398,  15, 134,  70,"",,35033,1003
+!F4: 光量
+^B04,^F01, 568,  15, 134,  70,"",,20560,1004
+!F5: θ合わせ
+^B05,^F01, 738,  15, 134,  70,"",,20060,1005
+^B101,^F1, 908,  15, 134,  70,"",FONT7
+!F6: Y START POS
+^B06,^F01,  58,  90, 134,  70,"",,35036,1006
+!F7: Y END POS
+^B07,^F01, 228,  90, 134,  70,"",,35038,1007
+!F8: Y ADJ SCAN
+^B08,^F01, 398,  90, 134,  70,"",,35034,1008
+!F9: Focus
+^B09,^F01, 568,  90, 134,  70,"",,20460,1009
+!F10 倍率変更
+^B10,^F01, 738,  90, 134,  70,"",,20190,1010
+^B102,^F1, 908,  90, 134,  70,"",FONT7
+
+!
+!  該当ボタンの処理を記述
+!
+@FKEY
+! X START POS
+^*01,%%0 WMAuto "COMMON GO_SNS_SEARCH_X_ST"
+! X END POS
+^*02,%%0 WMAuto "COMMON GO_SNS_SEARCH_X_ED"
+! X ADJ SCAN
+^*03,%%0 MAuto "ALI_LSD POSADJX"
+! 光量
+^*04,NCMP #AUTO_L_FLAG 0 && %%0 KeepDown "" "LIGHT AUTO" "W=2", MENU LIGHT.SDF || NSET AUTO_L_FLAG 2
+! θ合わせ
+^*05,%%0 ManuFlag,%%0 KeepDown "TEACH AUTO_THETA" "THETA THETA" "M=556 W=2"
+! Y START POS
+^*06,%%0 WMAuto "COMMON GO_SNS_SEARCH_Y_ST"
+! Y END POS
+^*07,%%0 WMAuto "COMMON GO_SNS_SEARCH_Y_ED"
+! Y ADJ SCAN
+^*08,%%0 MAuto "ALI_LSD POSADJY"
+! フォーカス
+^*09,%%0 KeepDown "" "FOCUS SUPER 50000 #FOCUS_LONG" "W=0", MENU FOCUS.SDF
+! 倍率変更
+^*10,%%0 WMAuto "DISP MAG TGL"
+
+^B01,=^*01
+^B02,=^*02
+^B03,=^*03
+^B04D,=^*04
+^B05,=^*05
+^B06,=^*06
+^B07,=^*07
+^B08,=^*08
+^B09D,=^*09
+^B10,=^*10
+
+! 軸のIndex動作は画面上のIndexで動きます
+^*31,UPDATE_VM,%%0 JogKey "INDEX T+I",%%0 WMAuto "INDEX SYOKI",READ_VMTEXT
+^*32,UPDATE_VM,%%0 JogKey "INDEX T-I",%%0 WMAuto "INDEX SYOKI",READ_VMTEXT
+^*33,UPDATE_VM,%%0 JogKey "INDEX X+I"
+^*34,UPDATE_VM,%%0 JogKey "INDEX X-I"
+^*35,UPDATE_VM,%%0 JogKey "INDEX Y-I"
+^*36,UPDATE_VM,%%0 JogKey "INDEX Y+I"
+
+
+@END
+

@@ -1,0 +1,14 @@
+PARAMETER.MaxSpoolTransmit = #MaxSpoolTransmit
+PARAMETER.OverWriteSpool = #OverWriteSpool
+PARAMETER.SpoolMax = #SpoolMax
+PARAMETER.Spool = #Spool
+
+SPOOL.S2 = $SpoolSF[0]
+SPOOL.S3 = $SpoolSF[1]
+SPOOL.S4 = $SpoolSF[2]
+SPOOL.S5 = $SpoolSF[3]
+SPOOL.S6 = $SpoolSF[4]
+SPOOL.S7 = $SpoolSF[5]
+SPOOL.S8 = $SpoolSF[6]
+SPOOL.S9 = $SpoolSF[7]
+SPOOL.S10 = $SpoolSF[8]

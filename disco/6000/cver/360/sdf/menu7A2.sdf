@@ -1,0 +1,161 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+%%6 SetMinPanel
+MENUKEY=MENU7A2.SDM
+%%0 DriverWarningDisp SERVO
+! _UVLED >>>
+INCLUDE_SCROLL=MENU7A2_SUB.SDF  420 60 670 470 1426 0
+! _UVLED <<<
+INCLUDE=$INC_AUX_ONLY:1
+NSET COMMENT -1
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE	*02,
+DISABLE *01
+ENABLE  *05,*06
+DISABLE *03,*04,*07,*08,*09,*10
+ENABLE  *54,*55
+DISABLE *56
+DISABLE	ENT
+
+@FIELD.JAPANESE
+!	^L00,^F01,  15, 30,280, 40,"",,,,6,,3
+^L00,,  5,  0,1260,  40,"サーボモータドライバ警告   (7.10.2)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,100,103, 320,  25,"E0 スケール診断警告 "      ,,,,6,,3
+^L02,^L01,100,128, 320,  25,"A0 オーバーロード "             ,,,,6,,3
+^L03,^L02,100,153, 320,  25,"A1 回生エネルギー過大 "         ,,,,6,,3
+^L04,^L03,100,178, 320,  25,"A2 バッテリ警告 "               ,,,,6,,3
+^L05,^L04,100,203, 320,  25,"A3 ファン警告 "                 ,,,,6,,3
+^L06,^L05,100,228, 320,  25,"A4 エンコーダ通信警告 "         ,,,,6,,3
+^L07,^L06,100,253, 320,  25,"A5 エンコーダ過熱 "             ,,,,6,,3
+^L08,^L07,100,278, 320,  25,"A6 発振検出 "                   ,,,,6,,3
+^L09,^L08,100,303, 320,  25,"A7 寿命検出 "                   ,,,,6,,3
+^L10,^L09,100,328, 320,  25,"A8 外部スケール異常警告 "       ,,,,6,,3
+^L11,^L10,100,353, 320,  25,"A9 外部スケール通信警告 "       ,,,,6,,3
+^L12,^L11,100,378, 320,  25,"C3 主電源オフ警告 "             ,,,,6,,3
+^L13,^L12,100,403, 320,  25,""                               ,,,,6,,3
+^L14,^L13,100,428, 320,  25,""                               ,,,,6,,3
+^L15,^L14,100,453, 320,  25,""                               ,,,,6,,3
+
+^L30,^F02,200,560, 900,  20,"「On」が表示されている場合: DISCOに連絡。使い続けると軸が動かなくなるおそれあり。",
+^L31,^L30,200,590, 900,  20,"「F5」ボタン：全てのデータをリセット。",
+^L32,^L31,200,640, 900,  20," DISCO CE作業：「On」表示のあるドライバを確認すること",
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"Servo motor driver warning   (7.10.2)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,100,103, 320,  25,"E0 Scale diagnostic "             ,FONT1,,,6,,3
+^L02,^L01,100,128, 320,  25,"A0 Overload "                     ,FONT1,,,6,,3
+^L03,^L02,100,153, 320,  25,"A1 Regenerative energy excessive ",FONT1,,,6,,3
+^L04,^L03,100,178, 320,  25,"A2 Battery "                      ,FONT1,,,6,,3
+^L05,^L04,100,203, 320,  25,"A3 Fan "                          ,FONT1,,,6,,3
+^L06,^L05,100,228, 320,  25,"A4 Encoder communication "        ,FONT1,,,6,,3
+^L07,^L06,100,253, 320,  25,"A5 Enoder heating "               ,FONT1,,,6,,3
+^L08,^L07,100,278, 320,  25,"A6 Oscillation detection "        ,FONT1,,,6,,3
+^L09,^L08,100,303, 320,  25,"A7 Life detection "               ,FONT1,,,6,,3
+^L10,^L09,100,328, 320,  25,"A8 External scale anomaly "       ,FONT1,,,6,,3
+^L11,^L10,100,353, 320,  25,"A9 External scale communication " ,FONT1,,,6,,3
+^L12,^L11,100,378, 320,  25,"C3 Main power off "               ,FONT1,,,6,,3
+^L13,^L12,100,403, 320,  25,""                                 ,FONT1,,,6,,3
+^L14,^L13,100,428, 320,  25,""                                 ,FONT1,,,6,,3
+^L15,^L14,100,453, 320,  25,""                                 ,FONT1,,,6,,3
+
+^L30,^F02,200,560, 900,  20,"When "On" is displayed: Contact DISCO. The axes may seize up if continued to be used.",
+^L31,^L30,200,590, 900,  20,"The <F5> button: Resets all data.",
+^L32,^L31,200,640, 900,  20,"Task to be handled by DISCO CE: Check the driver with "On" indicated.",
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"Servo motor driver warning   (7.10.2)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,100,103, 320,  25,"E0 Scale diagnostic "             ,FONT1,,,6,,3
+^L02,^L01,100,128, 320,  25,"A0 Overload "                     ,FONT1,,,6,,3
+^L03,^L02,100,153, 320,  25,"A1 Regenerative energy excessive ",FONT1,,,6,,3
+^L04,^L03,100,178, 320,  25,"A2 Battery "                      ,FONT1,,,6,,3
+^L05,^L04,100,203, 320,  25,"A3 Fan "                          ,FONT1,,,6,,3
+^L06,^L05,100,228, 320,  25,"A4 Encoder communication "        ,FONT1,,,6,,3
+^L07,^L06,100,253, 320,  25,"A5 Enoder heating "               ,FONT1,,,6,,3
+^L08,^L07,100,278, 320,  25,"A6 Oscillation detection "        ,FONT1,,,6,,3
+^L09,^L08,100,303, 320,  25,"A7 Life detection "               ,FONT1,,,6,,3
+^L10,^L09,100,328, 320,  25,"A8 External scale anomaly "       ,FONT1,,,6,,3
+^L11,^L10,100,353, 320,  25,"A9 External scale communication " ,FONT1,,,6,,3
+^L12,^L11,100,378, 320,  25,"C3 Main power off "               ,FONT1,,,6,,3
+^L13,^L12,100,403, 320,  25,""                                 ,FONT1,,,6,,3
+^L14,^L13,100,428, 320,  25,""                                 ,FONT1,,,6,,3
+^L15,^L14,100,453, 320,  25,""                                 ,FONT1,,,6,,3
+
+^L30,^F02,200,560, 900,  20,"When "On" is displayed: Contact DISCO. The axes may seize up if continued to be used.",
+^L31,^L30,200,590, 900,  20,"The <F5> button: Resets all data.",
+^L32,^L31,200,640, 900,  20,"Task to be handled by DISCO CE: Check the driver with "On" indicated.",
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"Servo motor driver warning   (7.10.2)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,100,103, 320,  25,"E0 Scale diagnostic "             ,FONT1,,,6,,3
+^L02,^L01,100,128, 320,  25,"A0 Overload "                     ,FONT1,,,6,,3
+^L03,^L02,100,153, 320,  25,"A1 Regenerative energy excessive ",FONT1,,,6,,3
+^L04,^L03,100,178, 320,  25,"A2 Battery "                      ,FONT1,,,6,,3
+^L05,^L04,100,203, 320,  25,"A3 Fan "                          ,FONT1,,,6,,3
+^L06,^L05,100,228, 320,  25,"A4 Encoder communication "        ,FONT1,,,6,,3
+^L07,^L06,100,253, 320,  25,"A5 Enoder heating "               ,FONT1,,,6,,3
+^L08,^L07,100,278, 320,  25,"A6 Oscillation detection "        ,FONT1,,,6,,3
+^L09,^L08,100,303, 320,  25,"A7 Life detection "               ,FONT1,,,6,,3
+^L10,^L09,100,328, 320,  25,"A8 External scale anomaly "       ,FONT1,,,6,,3
+^L11,^L10,100,353, 320,  25,"A9 External scale communication " ,FONT1,,,6,,3
+^L12,^L11,100,378, 320,  25,"C3 Main power off "               ,FONT1,,,6,,3
+^L13,^L12,100,403, 320,  25,""                                 ,FONT1,,,6,,3
+^L14,^L13,100,428, 320,  25,""                                 ,FONT1,,,6,,3
+^L15,^L14,100,453, 320,  25,""                                 ,FONT1,,,6,,3
+
+^L30,^F02,200,560, 900,  20,"When "On" is displayed: Contact DISCO. The axes may seize up if continued to be used.",
+^L31,^L30,200,590, 900,  20,"The <F5> button: Resets all data.",
+^L32,^L31,200,640, 900,  20,"Task to be handled by DISCO CE: Check the driver with "On" indicated.",
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Servo motor driver warning   (7.10.2)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,100,103, 320,  25,"E0 Scale diagnostic "             ,FONT1,,,6,,3
+^L02,^L01,100,128, 320,  25,"A0 Overload "                     ,FONT1,,,6,,3
+^L03,^L02,100,153, 320,  25,"A1 Regenerative energy excessive ",FONT1,,,6,,3
+^L04,^L03,100,178, 320,  25,"A2 Battery "                      ,FONT1,,,6,,3
+^L05,^L04,100,203, 320,  25,"A3 Fan "                          ,FONT1,,,6,,3
+^L06,^L05,100,228, 320,  25,"A4 Encoder communication "        ,FONT1,,,6,,3
+^L07,^L06,100,253, 320,  25,"A5 Enoder heating "               ,FONT1,,,6,,3
+^L08,^L07,100,278, 320,  25,"A6 Oscillation detection "        ,FONT1,,,6,,3
+^L09,^L08,100,303, 320,  25,"A7 Life detection "               ,FONT1,,,6,,3
+^L10,^L09,100,328, 320,  25,"A8 External scale anomaly "       ,FONT1,,,6,,3
+^L11,^L10,100,353, 320,  25,"A9 External scale communication " ,FONT1,,,6,,3
+^L12,^L11,100,378, 320,  25,"C3 Main power off "               ,FONT1,,,6,,3
+^L13,^L12,100,403, 320,  25,""                                 ,FONT1,,,6,,3
+^L14,^L13,100,428, 320,  25,""                                 ,FONT1,,,6,,3
+^L15,^L14,100,453, 320,  25,""                                 ,FONT1,,,6,,3
+
+^L30,^F02,200,560, 900,  20,"When "On" is displayed: Contact DISCO. The axes may seize up if continued to be used.",
+^L31,^L30,200,590, 900,  20,"The <F5> button: Resets all data.",
+^L32,^L31,200,640, 900,  20,"Task to be handled by DISCO CE: Check the driver with "On" indicated.",
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!^B11,^F02,872, 20,134, 70,"Start",FONT7
+!^B12,^F02,872,100,134, 70,"Stop",FONT7
+!^B13,^F02,872,180,134, 70,"",FONT7
+!^B14,^F02,872,260,134, 70,"",FONT7
+!Enter
+!	^B15,^F02,872,340,134, 70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+
+
+@FKEY
+^*02,MENU MENU7A22.SDF
+^B02,=^*02
+^*05,%%0 RunCmd "AXISCMD"
+^*06,
+^*54,MENU MENU7A.SDF
+!	^ENT,
+
+
+^B16,=^*54
+!	^B15,=^ENT
+
+@END

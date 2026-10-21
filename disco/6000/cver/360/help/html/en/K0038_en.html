@@ -1,0 +1,58 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>K0038: Kerf check: Not found.<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>What was detected</h4></th>
+				<td width="500">For easy kerf check<br/>This error occurs if the kerf score is lower than 30 points after the kerf check, and the machine therefore recognizes that there is no kerf on the screen.<br/>For advanced kerf check<br/>This error occurs if the kerf score is lower than the permissible value specified in the column &lt;Kerf score&gt; on the KERF CHECK DATA screen [3.1.8.2] after the kerf check, and the machine therefore recognizes that there is no kerf on the screen.</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>During what operation it occurred</h4></th>
+				<td width="500">During kerf check execution.</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>State after detection</h4></th>
+				<td width="500">The kerf check process stops.<br/>The X-axis waits below the microscope (comes to a temporary halt).</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>What to do</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">Phenomenon</th>
+							<th width="150">Probable causes</th>
+							<th width="150">Remedy</th>
+						</tr>
+						<tr>
+							<td rowspan="2">The error occurs frequently.</td>
+							<td>The light intensity for the kerf check is improper.</td>
+							<td>For easy kerf check<br/>Call up the KERF CHECK EASY SETTING 1 screen by pressing the &lt;F4&gt; button on the STOP CORRECTION screen. Check the light intensity and position, execute the kerf check by pressing &lt;F5&gt; button.<br/>For advanced kerf check<br/>Call up the KERF CHECK PARAMETER 1 screen by pressing the &lt;F4&gt; button on the STOP CORRECTION screen. Check the light intensity and position, execute the kerf check by pressing &lt;F5&gt; button.</td>
+						</tr>
+						<tr>
+							<td>Only for advanced kerf check<br/>The value specified in the column &lt;Kerf score&gt; on the KERF CHECK DATA screen [3.1.8.2] is too large.</td>
+							<td>Only for advanced kerf check<br/>Correct the value of the column &lt;Kerf score&gt; on the KERF CHECK DATA screen [3.1.8.2].</td>
+						</tr>
+						<tr>
+							<td rowspan="2">No kerf line is found on the screen.</td>
+							<td>The blade does not cut into the workpiece.</td>
+							<td>Check the blade height setting in the device data.</td>
+						</tr>
+						<tr>
+							<td>The blade is broken.</td>
+							<td>Replace the blade.</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>Recovery</h4></th>
+				<td width="500">For easy kerf check<br/>(1) Cancel the alarm, then the ERROR RECOVERY (KERF CHECK LIGHT LEVEL ADJUSTMENT (EASY SETTING) screen is displayed.<br/>(2) Perform the error recovery steps indicated on the screen.<br/>For advanced kerf check<br/>(1) Cancel the alarm, then the ERROR RECOVERY (KERF CHECK) screen is displayed.<br/>(2) Perform the error recovery steps indicated on the screen.</td>
+			</tr>
+		</table>
+	</body>
+</html>

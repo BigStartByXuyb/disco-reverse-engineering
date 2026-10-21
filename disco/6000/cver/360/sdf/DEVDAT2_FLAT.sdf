@@ -1,0 +1,740 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=DEVDAT2_FLAT.SDM
+!ÉfÉoÉbÉNóp
+
+!âÊñ çƒì«Ç›çûÇ›Ç≥ÇÍÇÈÇ©Ç‡ÇµÇÍÇ»Ç¢ÇÃÇ≈énÇﬂÇ…ÉZÉbÉg
+SSET MENU312_SDF $PRESENT_SDF
+
+SSET UNIT:0 $UNIT_DEV:0
+
+!%%0 ComClr
+
+%%5 CmdToIPU "DISPLAY -1",%%5 CmdToIPU "wndset hide"
+
+! Å´Ç±Ç±Ç©ÇÁè¡ÇµÇΩÇ¢:çÌèúÇ∑ÇÈÇ∆Ç´ÇÕêªïiÇÃÉJÅ[ÉtÉ`ÉFÉbÉNâÊñ Ç©ÇÁÇ‡ìØéûÇ…çÌèúïKóvÇ≈Ç∑Å´
+NSET #LCL_KC_PB_NOTSUBCT:0 1 
+! Å™Ç±Ç±Ç‹Ç≈è¡ÇµÇΩÇ¢Å™
+NSET #PB_Z1_DISP:0 1 {AND} NSET #PB_Z2_DISP:0 1
+NSET ALI_READY 0
+
+!ã§í êÿçÌêÖÉfÅ[É^
+SSET TMP_COM_WATER $COM_WATER:0
+%%0 UpdateStayClnFunc "0" "TMP_COM_WATER"
+
+@MAIN
+!ÉfÉoÉCÉXÉAÉCÉRÉìÉ{É^ÉìÇ≈ÇÃÉIÅ[ÉvÉìNGÇ≈ÉNÉçÅ[ÉYOK
+DISABLE	*DEV_OPEN
+ENABLE	*DEV_CLOSE
+
+ENABLE	*0B
+
+?if SNCP $PB_MODE:0 PRODUCT {AND} SNCP $PB_MODE:0 ""
+ENABLE *100,*101,*102
+?if SCMP $PB_MODE:0 CST_FLAT {OR} SCMP $PB_MODE:0 SPCST_FLAT
+ENABLE *0A
+?else
+DISABLE *0A
+?endif
+?else
+DISABLE *100,*101,*102
+DISABLE *0A
+?endif
+
+DISABLE *09
+
+?if SCMP $PB_MODE:0 CST_FLAT {OR} SCMP $PB_MODE:0 SPCST_FLAT
+! PC_TABLEÇÕCSTÅASPCSTÇÃÇ›égóp
+ENABLE  *02,*06
+?else
+DISABLE *02,*06
+?endif
+ENABLE  *04
+DISABLE *03,*07,*08
+
+! MENU314ÇÃF6Ç≈ï\é¶ÇµÇƒÇ¢ÇΩSCIÇì¸ÇÍÇ‹Ç∑
+?if SCMP $OP_SCI YES
+ENABLE	*05
+?else
+DISABLE *05
+?endif
+
+DISABLE *10
+
+ENABLE	*13,*16
+DISABLE	*11,*12,*14,*15,*17,*18,*19,*20
+
+DISABLE *21,*22,*23,*24,*25,*26,*27,*28,*29,*30
+DISABLE *31,*32,*33,*34,*35,*36,*37,*38,*39,*40
+DISABLE	*41,*42,*43,*44
+
+ENABLE  *54
+DISABLE *55,*56
+DISABLE	ENT
+
+!! ==============================================================================================
+!!	MENU312_PB(ÉRÉìÉfÉBÉVÉáÉjÉìÉOÉ{Å[Éhóp MENU312) Ç…Ç¬Ç¢Çƒ
+!!
+!!	ñ{âÊñ è„Ç≈ÇÕîÒï\é¶ÇÃçÄñ⁄Ç™Ç†ÇËÇ‹Ç∑Ç™ÅAí èÌÇÃÉfÉoÉCÉXÉfÅ[É^Ç∆ìØólÇ…äeÉfÅ[É^ÇÕë∂ç›ÇµÇ‹Ç∑ÅB
+!!
+!!	Ç‹ÇΩÅAÉRÉìÉfÉBÉVÉáÉjÉìÉOÉ{Å[Éh(PB_MODE="CST" or "SPCST" or "SUBCT")Ç≈ÇÕÅA
+!!	à»â∫ÇÃílÇégópÇ∑ÇÈÇ‡ÇÃÇ∆ÇµÇ‹Ç∑ÅB
+!!
+!!	!^L52,^F01, 25,175,100, 20,"∂Øƒ”∞ƒﬁ"
+!!	CUT_MODE[0]:0="SUB_INDEX"
+!!
+!!	D_CH_N=1
+!!
+!!	!^L10,^F01,620, 30,170, 20,"∂Øƒèáèò(¡¨›»Ÿ)",
+!!	CUT_CH="1"
+!!
+!!	!^F05,^F01, 20,245,410,155,"‹∞∏å`èÛ(ROUND=â~å` SQUARE=ï˚å`)Ç∆ª≤Ωﬁ",
+!!	CUT_PAT:0="SQUARE"
+!!
+!! ==============================================================================================
+
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"ÉIÅ[ÉgÉtÉâÉbÉgÉhÉåÉX ÉfÉoÉCÉXÉfÅ[É^",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!>>>>--- MENU312 --->>>	
+^L01,^L00,100, 55, 165,  20,"ÉfÉoÉCÉXÉfÅ[É^ No.",
+^L02,^L01,100,140,  60,  20,"íPà ",
+^L03,^L02,100,170, 140,  20,"ÉXÉsÉìÉhÉãâÒì]êî",
+
+^L07,^L03,100,200, 140,  20,"ï˚å`ÉèÅ[ÉNÉTÉCÉY",
+^L08,^L07,100,230, 100,  20,"å˙Ç≥",
+^L09,^L08,225,230,  60,  20,"   ÉèÅ[ÉN",
+?if %%0 ChkCndBdDevSelectH CST_FLAT 0 {OR} %%0 ChkCndBdDevSelectH SPCST_FLAT 0
+^L10,^L08,420,230,  60,  20,"  ÉeÅ[Év",
+?else
+^L10,^L08,420,230,  60,  20,"",
+?endif
+
+?if SCMP $PB_MODE:0 CST_FLAT {OR} SCMP $PB_MODE:0 SPCST_FLAT
+^K01,^L08,100,260, 240,  40,"ã§í êÙèÚÉfÅ[É^",COM_CLN:0,S,"YES","NO",,2,,
+?endif
+^K02,^K01,340,260, 240,  40,"ã§í êÿçÌêÖÉfÅ[É^",COM_WATER:0,S,"YES","NO",,2,,
+
+?if SCMP $PB_MODE:0 CST_FLAT {OR} SCMP $PB_MODE:0 SPCST_FLAT
+?if SCMP $OP_FRAME_JUMP YES
+^K03,^K01,100,305, 240,  40,"ÉtÉåÅ[ÉÄîÚÇ—âzÇµ",FRAME_JUMP[0]:0,S,"YES","NO",,2,,
+?endif
+?endif
+
+?if SCMP $OP_DBG YES
+^L25,^F02,1110, 60, 140,  20,"",FONT2
+?endif	! OP_DBG
+! É{Å[ÉhïiéÌ
+?if SCMP $PB_BARCODE YES {AND} SCMP $PB_MODE:0 SUBCT_FLAT
+?if SCMP $PB_CHKTYPE_PASS YES
+^L28,^L25,1110,240, 140, 20,"É{Å[ÉhïiéÌ",FONT1
+?endif
+?endif
+
+! PB_MODE
+^L26,^L28,1110,290, 140,  20,"ÉfÉoÉCÉXéÌï ",FONT1
+
+!<<<--- MENU312 ---<<<
+
+!>>>--- MENU313 --->>>
+?if SCMP $OP_PB_SUBCT_FLAT YES {AND} SCMP $PB_MODE:0 SUBCT_FLAT
+^F01,^K03,100,350, 510, 210,"ÉtÉHÅ[ÉJÉXÉfÅ[É^",
+^L30,^F01,110,380, 320,  20,"ÉtÉHÅ[ÉJÉXÉÇÅ[Éh"
+^L31,^L30,110,430, 320,  20,"ÉtÉHÅ[ÉJÉXÉXÉgÉçÅ[ÉN"
+^L32,^L31,110,480, 320,  20,"ÉtÉHÅ[ÉJÉXÉXÉeÉbÉv"
+^L33,^L32,110,530, 320,  20,"ÉtÉHÅ[ÉJÉXäJénà íuÉIÉtÉZÉbÉg"
+^L34,^L33,340,530, 120,  20,"â∫Ç÷",
+?endif
+!<<<--- MENU313 ---<<<
+
+!>>>--- MENU315 --->>>
+!^L40,^L01, +540, +45, 200,  20,"ÉJÉbÉgÉÇÅ[Éh"
+^L40,^L01,640,100, 200,  20,""	! ÉJÉbÉgÉÇÅ[ÉhégÇ¡ÇƒÇ¢Ç»Ç¢ÇÃÇ≈ï\é¶ÇµÇ»Ç¢ÇÊÇ§Ç…ÇµÇ‹Ç∑(ëäëŒç¿ïWÇÃà◊ãÛîíï\é¶)
+^L41,^L40,640,150,200, 20,"ÉJÉbÉgï˚ñ@",
+^L42,^L41,640,200, 200,  20,"ÉhÉåÉXÉÇÅ[Éh"
+^L43,^L42,640,250, 200,  20,"Z Axis Speed",
+^L45,^L43,640,290, 200,  20,"X-index"
+
+?if SCMP $PB_MODE:0 CST_FLAT {OR} SCMP $PB_MODE:0 SPCST_FLAT
+^L47,^L45,640,320, 135,  20,"ÉJÉbÉgã÷é~îÕàÕ",
+?else
+^L47,^L45,640,320, 135,  20,"",
+?endif
+
+^L70,^L47,690,350, 150,  20,"êÿÇËçûÇ›ó  ",
+^L71,^L70,840,350,  80,  20,"ëóÇËë¨ìx",
+^L72,^L71,920,350, 100,  20,"ÉXÉpÅ[ÉNÉAÉEÉg"
+^L73,^L72,940,370,  60,  20,"âÒêî"
+^L74,^L72,1020,350,  80,  20,"Zé≤ëóÇË"
+^L75,^L74,1040,370,  60,  20,"âÒêî"
+
+!<<<--- MENU315 ---<<<
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"◊‘∂Ø∆Ω’˚ƒ•µ∂ «–∏Ó≤Œ ˝",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+
+!>>>--- MENU312 --->>>
+
+^L01,^L00,100, 55, 165,  20,"«–∏Ó≤Œ ˝No.",
+^L02,^L01,100,140,  60,  20,"µ•Œª",
+^L03,^L02,100,170, 140,  20,"÷˜÷·◊™ÀŸ",
+
+^L07,^L03,100,200, 140,  20,"∑Ω–Œº”π§ŒÔ≥ﬂ¥Á",
+^L08,^L07,100,230, 100,  20,"∫Ò∂»",
+^L09,^L08,225,230,  60,  20,"º”π§ŒÔ",
+?if %%0 ChkCndBdDevSelectH CST_FLAT 0 {OR} %%0 ChkCndBdDevSelectH SPCST_FLAT 0
+^L10,^L08,420,230,  60,  20,"  Ω∫∆¨",
+?else
+^L10,^L08,420,230,  60,  20,"",
+?endif
+
+?if SCMP $PB_MODE:0 CST_FLAT {OR} SCMP $PB_MODE:0 SPCST_FLAT
+^K01,^L08,100,260, 240,  40,"π≤Õ®«Âœ¥≤Œ ˝",COM_CLN:0,S,"YES","NO",,2,,
+?endif
+^K02,^K01,340,260, 240,  40,"π≤Õ®«–∏ÓÀÆ≤Œ ˝",COM_WATER:0,S,"YES","NO",,2,,
+?if SCMP $PB_MODE:0 CST_FLAT {OR} SCMP $PB_MODE:0 SPCST_FLAT
+?if SCMP $OP_FRAME_JUMP YES
+^K03,^K01,100,305, 240,  40,"øÚº‹‘Ωπ˝",FRAME_JUMP[0]:0,S,"YES","NO",,2,,
+?endif
+?endif
+
+?if SCMP $OP_DBG YES
+^L25,^F02,1110, 60, 140,  20,"",FONT2
+?endif	! OP_DBG
+
+! É{Å[ÉhïiéÌ
+?if SCMP $PB_BARCODE YES {AND} SCMP $PB_MODE:0 SUBCT_FLAT
+?if SCMP $PB_CHKTYPE_PASS YES
+^L28,^L25,1110,240, 140, 20,"ƒ•µ∂∞Â¿‡–Õ",FONT1
+?endif
+?endif
+
+! PB_MODE
+^L26,^L28,1110,290, 140,  20,"≤˙∆∑¿‡–Õ",FONT1
+
+!<<<--- MENU312 ---<<<
+
+!>>>--- MENU313 --->>>
+?if SCMP $OP_PB_SUBCT_FLAT YES {AND} SCMP $PB_MODE:0 SUBCT_FLAT
+^F01,^K03,100,350, 510, 210,"Ωπæ‡≤Œ ˝",
+^L30,^F01,110,380, 320,  20,"Ωπæ‡ƒ£ Ω"
+^L31,^L30,110,430, 320,  20,"Ωπæ‡––≥Ã"
+^L32,^L31,110,480, 320,  20,"Ωπæ‡≤ΩΩ¯¡ø"
+^L33,^L32,110,530, 320,  20,"Ωπæ‡ø™ ºŒª÷√≤π≥•¡ø"
+^L34,^L33,340,530, 120,  20,"œÚœ¬",
+?endif
+!<<<--- MENU313 ---<<<
+
+!>>>--- MENU315 --->>>
+!^L40,"«–∏Óƒ£ Ω"
+^L40,^L01,640,100, 200,  20,""
+^L41,^L40,640,150,200, 20,"«–∏Ó∑Ω∑®",
+^L42,^L41,640,200, 200,  20,"ƒ•µ∂ƒ£ Ω"
+^L43,^L42,640,250, 200,  20,"Z÷·ÀŸ∂»",
+^L45,^L43,640,290, 200,  20,"X÷·≤ΩΩ¯"
+
+?if SCMP $PB_MODE:0 CST_FLAT {OR} SCMP $PB_MODE:0 SPCST_FLAT
+^L47,^L45,640,320, 135,  20,"«–∏ÓΩ˚÷π∑∂Œß",
+?else
+^L47,^L45,640,320, 135,  20,"",
+?endif
+
+^L70,^L47,690,350, 150,  20,"«–»Î¡ø",
+^L71,^L70,840,350,  80,  20,"Ω¯µ∂ÀŸ∂»",
+^L72,^L71,920,350, 100,  20,"SparkOut"
+^L73,^L72,940,370,  60,  20,"¥Œ ˝"
+^L74,^L72,1020,350,  80,  20,"Z÷·≤ΩΩ¯"
+^L75,^L74,1040,370,  60,  20,"¥Œ ˝"
+
+!<<<--- MENU315 ---<<<
+
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"¶€∞ •≠©Z§∆øi§M §¡≥Œ∞—º∆",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+
+!>>>--- MENU312 --->>>
+
+^L01,^L00,100, 55, 165,  20,"§¡≥Œ∞—º∆No.",
+^L02,^L01,100,140,  60,  20,"≥Ê¶Ï",
+^L03,^L02,100,170, 140,  20,"•D∂b¬‡≥t",
+
+^L07,^L03,100,200, 140,  20,"§ËßŒ•[§u™´§ÿ§o",
+^L08,^L07,100,230, 100,  20,"´p´◊",
+^L09,^L08,225,230,  60,  20,"•[§u™´",
+?if %%0 ChkCndBdDevSelectH CST_FLAT 0 {OR} %%0 ChkCndBdDevSelectH SPCST_FLAT 0
+^L10,^L08,420,230,  60,  20,"  Ω¶§˘",
+?else
+^L10,^L08,420,230,  60,  20,"",
+?endif
+
+?if SCMP $PB_MODE:0 CST_FLAT {OR} SCMP $PB_MODE:0 SPCST_FLAT
+^K01,^L08,100,260, 240,  40,"¶@≥q≤M¨~∞—º∆",COM_CLN:0,S,"YES","NO",,2,,
+?endif
+^K02,^K01,340,260, 240,  40,"¶@≥q§¡≥Œ§Ù∞—º∆",COM_WATER:0,S,"YES","NO",,2,,
+?if SCMP $PB_MODE:0 CST_FLAT {OR} SCMP $PB_MODE:0 SPCST_FLAT
+?if SCMP $OP_FRAME_JUMP YES
+^K03,^K01,100,305, 240,  40,"Æÿ¨[∂VπL",FRAME_JUMP[0]:0,S,"YES","NO",,2,,
+?endif
+?endif
+
+?if SCMP $OP_DBG YES
+^L25,^F02,1110, 60, 140,  20,"",FONT2
+?endif	! OP_DBG
+
+
+! É{Å[ÉhïiéÌ
+?if SCMP $PB_BARCODE YES {AND} SCMP $PB_MODE:0 SUBCT_FLAT
+?if SCMP $PB_CHKTYPE_PASS YES
+^L28,^L25,1110,240, 140, 20,"øi§M™O√˛´¨",FONT1
+?endif
+?endif
+
+! PB_MODE
+^L26,^L28,1110,290, 140,  20,"≤£´~√˛´¨",FONT1
+
+!<<<--- MENU312 ---<<<
+
+!>>>--- MENU313 --->>>
+?if SCMP $OP_PB_SUBCT_FLAT YES {AND} SCMP $PB_MODE:0 SUBCT_FLAT
+^F01,^K03,100,350, 510, 210,"µJ∂Z∞—º∆",
+^L30,^F01,110,380, 320,  20,"µJ∂Zº“¶°"
+^L31,^L30,110,430, 320,  20,"µJ∂Z¶Êµ{"
+^L32,^L31,110,480, 320,  20,"µJ∂Z®B∂i∂q"
+^L33,^L32,110,530, 320,  20,"µJ∂Z∂}©l¶Ï∏m∏…¿v∂q"
+^L34,^L33,340,530, 120,  20,"¶V§U",
+?endif
+!<<<--- MENU313 ---<<<
+
+!>>>--- MENU315 --->>>
+!^L40,"§¡≥Œº“¶°"
+^L40,^L01,640,100, 200,  20,""
+^L41,^L40,640,150,200, 20,"§¡≥Œ§Ë™k",
+^L42,^L41,640,200, 200,  20,"øi§Mº“¶°"
+^L43,^L42,640,250, 200,  20,"Z∂b≥t´◊",
+^L45,^L43,640,290, 200,  20,"X∂b®B∂i"
+
+?if SCMP $PB_MODE:0 CST_FLAT {OR} SCMP $PB_MODE:0 SPCST_FLAT
+^L47,^L45,640,320, 135,  20,"§¡≥Œ∏T§ÓΩd≥Ú",
+?else
+^L47,^L45,640,320, 135,  20,"",
+?endif
+
+^L70,^L47,690,350, 150,  20,"§¡§J∂q",
+^L71,^L70,840,350,  80,  20,"∂i§M≥t´◊",
+^L72,^L71,920,350, 100,  20,"SparkOut"
+^L73,^L72,940,370,  60,  20,"¶∏º∆"
+^L74,^L72,1020,350,  80,  20,"Z∂b®B∂i"
+^L75,^L74,1040,370,  60,  20,"¶∏º∆"
+
+!<<<--- MENU315 ---<<<
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"ø¿≈‰ «√∑ß µÂ∑πΩ∫ µπŸ¿ÃΩ∫ µ•¿Ã≈Õ",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+
+!>>>--- MENU312 --->>>
+
+^L01,^L00,100, 55, 165,  20,"µπŸ¿ÃΩ∫ µ•¿Ã≈Õ No.",FONT2
+^L02,^L01,100,140,  60,  20,"¿Ø¥÷",
+^L03,^L02,100,170, 140,  20,"Ω∫«…µÈ »∏¿¸ºˆ",
+
+
+^L07,^L03,100,200, 140,  20,"πÊ«¸ øˆ≈© ªÁ¿Ã¡Ó",
+^L08,^L07,100,230, 100,  20,"µŒ≤≤",
+^L09,^L08,225,230,  60,  20,"  øˆ≈©",
+?if %%0 ChkCndBdDevSelectH CST_FLAT 0 {OR} %%0 ChkCndBdDevSelectH SPCST_FLAT 0
+^L10,^L08,420,230,  60,  20,"≈◊¿Ã«¡",
+?else
+^L10,^L08,420,230,  60,  20,"",
+?endif
+
+?if SCMP $PB_MODE:0 CST_FLAT {OR} SCMP $PB_MODE:0 SPCST_FLAT
+^K01,^L08,100,260, 240,  40,"∞¯≈Î ¿˝ªËºˆ µ•¿Ã≈Õ",COM_CLN:0,S,"YES","NO",,2,,
+?endif
+^K02,^K01,340,260, 240,  40,"∞¯≈Î ¿˝ªËºˆ µ•¿Ã≈Õ",COM_WATER:0,S,"YES","NO",,2,,
+?if SCMP $PB_MODE:0 CST_FLAT {OR} SCMP $PB_MODE:0 SPCST_FLAT
+?if SCMP $OP_FRAME_JUMP YES
+^K03,^K01,100,305, 240,  40,"«¡∑π¿” ¡°«¡",FRAME_JUMP[0]:0,S,"YES","NO",,2,,
+?endif
+?endif
+
+?if SCMP $OP_DBG YES
+^L25,^F02,1110, 60, 140,  20,"",FONT2
+?endif	! OP_DBG
+
+! É{Å[ÉhïiéÌ
+?if SCMP $PB_BARCODE YES {AND} SCMP $PB_MODE:0 SUBCT_FLAT
+?if SCMP $PB_CHKTYPE_PASS YES
+^L28,^L25,1110,240, 140, 20,"∫∏∆Æ ≈∏¿‘",FONT1
+?endif
+?endif
+
+! PB_MODE
+^L26,^L28,1110,290, 140,  20,"µπŸ¿ÃΩ∫ ¡æ∑˘",FONT1
+
+!<<<--- MENU312 ---<<<
+
+!>>>--- MENU313 --->>>
+?if SCMP $OP_PB_SUBCT_FLAT YES {AND} SCMP $PB_MODE:0 SUBCT_FLAT
+^F01,^K03,100,350, 510, 210,"∆˜ƒøΩ∫ µ•¿Ã≈Õ",
+^L30,^F01,110,380, 320,  20,"∆˜ƒøΩ∫ ∏µÂ"
+^L31,^L30,110,430, 320,  20,"∆˜ƒøΩ∫ Ω∫∆Æ∑Œ≈©"
+^L32,^L31,110,480, 320,  20,"∆˜ƒøΩ∫ Ω∫≈‹"
+^L33,^L32,110,530, 320,  20,"∆˜ƒøΩ∫ Ω√¿€¿ßƒ° ø¿«¡º¬"
+^L34,^L33,340,530, 120,  20,"æ∆∑°∑Œ",
+?endif
+!<<<--- MENU313 ---<<<
+
+
+!>>>--- MENU315 --->>>
+!^L40,"ƒø∆√∏µÂ"
+^L40,^L01,640,100, 200,  20,""
+^L41,^L40,640,150,200, 20,"ƒø∆√πÊπ˝",
+^L42,^L41,640,200, 200,  20,"µÂ∑πΩ∫ ∏µÂ"
+^L43,^L42,640,250, 200,  20,"Z√‡ º”µµ",
+^L45,^L43,640,290, 200,  20,"X√‡ ¿Œµ¶Ω∫"
+
+?if SCMP $PB_MODE:0 CST_FLAT {OR} SCMP $PB_MODE:0 SPCST_FLAT
+^L47,^L45,640,320, 135,  20,"ƒø∆Æ±›¡ˆ π¸¿ß",
+?else
+^L47,^L45,640,320, 135,  20,"",
+?endif
+
+^L70,^L47,690,350, 150,  20,"ƒø∆√ ±Ì¿Ã",
+^L71,^L70,840,350,  80,  20,"ƒø∆√º”µµ",
+^L72,^L71,920,350, 100,  20,"Ω∫∆ƒ≈©æ∆øÙ"
+^L73,^L72,940,370,  60,  20,"»Ωºˆ"
+^L74,^L72,1020,350,  80,  20,"Z√‡¿Œµ¶Ω∫"
+^L75,^L74,1040,370,  60,  20,"»Ωºˆ"
+
+!<<<--- MENU315 ---<<<
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Auto Flat Dress Device Data",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+
+!>>>--- MENU312 --->>>
+
+^L01,^L00,100, 55, 165,  20,"Device data No.",
+^L02,^L01,100,140,  60,  20,"Unit",
+^L03,^L02,100,170, 140,  20,"Spindle rev.",
+
+^L07,^L03,100,200, 140,  20,"Square Work size",
+^L08,^L07,100,230, 100,  20,"Thickness",
+^L09,^L08,225,230,  60,  20,"    Work",
+?if %%0 ChkCndBdDevSelectH CST_FLAT 0 {OR} %%0 ChkCndBdDevSelectH SPCST_FLAT 0
+^L10,^L08,420,230,  60,  20,"   Tape",
+?else
+^L10,^L08,420,230,  60,  20,"",
+?endif
+
+?if SCMP $PB_MODE:0 CST_FLAT {OR} SCMP $PB_MODE:0 SPCST_FLAT
+^K01,^L08,100,260, 240,  40,"Common clean data",COM_CLN:0,S,"YES","NO",,2,,
+?endif
+^K02,^K01,340,260, 240,  40,"Common water data",COM_WATER:0,S,"YES","NO",,2,,
+?if SCMP $PB_MODE:0 CST_FLAT {OR} SCMP $PB_MODE:0 SPCST_FLAT
+?if SCMP $OP_FRAME_JUMP YES
+^K03,^K01,100,305, 240,  40,"Frame jump",FRAME_JUMP[0]:0,S,"YES","NO",,2,,
+?endif
+?endif
+
+?if SCMP $OP_DBG YES
+^L25,^F02,1110, 60, 140,  20,"",FONT2
+?endif	! OP_DBG
+! É{Å[ÉhïiéÌ
+?if SCMP $PB_BARCODE YES {AND} SCMP $PB_MODE:0 SUBCT_FLAT
+?if SCMP $PB_CHKTYPE_PASS YES
+^L28,^L25,1110,240, 140, 20,"Board type",FONT1
+?endif
+?endif
+  
+! PB_MODE
+^L26,^L28,1110,290, 140,  20,"Kind of Device",FONT1
+
+!<<<--- MENU312 ---<<<
+
+!>>>--- MENU313 --->>>
+?if SCMP $OP_PB_SUBCT_FLAT YES {AND} SCMP $PB_MODE:0 SUBCT_FLAT
+^F01,^K03,100,350, 510, 210,"Focus data",
+^L30,^F01,110,380, 320,  20,"Focus mode"
+^L31,^L30,110,430, 320,  20,"Focus stroke"
+^L32,^L31,110,480, 320,  20,"Focus step"
+^L33,^L32,110,530, 320,  20,"Offset start position"
+^L34,^L33,340,530, 120,  20,"down- ward",
+?endif
+!<<<--- MENU313 ---<<<
+
+!>>>--- MENU315 --->>>
+!^L40,"Cut mode"
+^L40,^L01,640,100, 200,  20,""
+^L41,^L40,640,150,200, 20,"Cut method",
+^L42,^L41,640,200, 200,  20,"Dress Mode"
+^L43,^L42,640,250, 200,  20,"Z Axis Speed",
+^L45,^L43,640,290, 200,  20,"X-index"
+
+?if SCMP $PB_MODE:0 CST_FLAT {OR} SCMP $PB_MODE:0 SPCST_FLAT
+^L47,^L45,640,320, 135,  20,"Noncut area",
+?else
+^L47,^L45,640,320, 135,  20,"",
+?endif
+
+^L70,^L47,690,350, 150,  20,"Cutting depth",
+^L71,^L70,840,350,  80,  20,"Feed spd",
+^L72,^L71,920,350, 100,  20,"  SparkOut"
+^L73,^L72,940,370,  60,  20,"Times"
+^L74,^L72,1020,350,  80,  20,"Z Index"
+^L75,^L74,1040,370,  60,  20,"Times"
+
+!<<<--- MENU315 ---<<<
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!^B11,^F02,872, 20,134, 70,"",FONT7,1211
+!^B12,^F02,872,100,134, 70,"",FONT7,1212
+!^B13,^F02,872,180,134, 70,"",FONT7,1213
+!^B14,^F02,872,260,134, 70,"",FONT7,1214
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+!>>>--- MENU312 --->>>
+
+
+!^L26,^F01,1115, 150, 180,  20,"Kind of data (cond.)",FONT2
+! MENU312_FLATÇ≈ÇÕÉtÉâÉbÉgà»äOÇÃPB_MODEÇ…ÇÕïœçXïsâ¬Ç≈Ç∑
+! PB_MODEÇïœçXÇ≈Ç´ÇÈÇÃÇÕMENU312(PB_MODEÇ™É{Å[Éhà»äOÇÃèÍçá)Ç©MENU312_PB(ÉtÉâÉbÉgà»äOÇÃÉvÉäÉ{)ÇÃÇ›Ç≈Ç∑
+^C50,^L26,1106,310, 158, 180,PB_MODE:0,S,7,*,,35,,,,1
+! ÉIÅ[ÉgÉtÉâÉbÉgÉhÉåÉX(V301Ç≈ÇÕSUBCT_FLATÇÃÇ›ÅBCSTÇ‚SPCSTédólí«â¡ÇÃç€ÇÕèCê≥ïKóv)
+?if SCMP $OP_PB_SUBCT_FLAT YES
+^D53,^C50,"SubCT(Flat)","SUBCT_FLAT"
+?endif
+?if SCMP $OP_PB_CST_FLAT YES
+^D53,^C50,"Cst(Flat)","CST_FLAT"
+?endif
+?if SCMP $OP_PB_SPCST_FLAT YES
+^D53,^C50,"SpCst(Flat)","SPCST_FLAT"
+?endif
+
+! >>>>> _PB_BC
+?if SCMP $PB_BARCODE YES {AND} SCMP $PB_MODE:0 SUBCT_FLAT
+?if SCMP $PB_CHKTYPE_PASS YES
+^T98,^L28,1106,260, 158, 25,PBBC_RGST_TYPE:0,S,8,*,1,,RYL,
+?endif
+?endif
+! <<<<< _PB_BC
+
+^T01,^L01,265, 50, 120,  25,DEV_DIR:0,S,30,*,1,,RYL,,,FONT0
+^L04,^T01,390, 55,  30,  25,"/ ",
+^T02,^L01,405, 50, 470,  25,TMP_DEV_NO:0,S,50,*,1,,RYL,,,FONT0
+^T03,^L01,150, 95, 430,  25,DEV_ID:0,S,40,*,1,,RYL,,,FONT0
+^L51,^T03,100,100,  40,  20,"ID",
+
+!^L04,^F01, 25,105, 55, 20,"íPà ",
+^O01,^L02,185,135,  65,  25,"mm",UNIT_DEV:0,S,"MM",,10,SSET UNIT:0 MM,READ_VMTEXT:0
+^O02,^L02,280,135,  65,  25,"inch",UNIT_DEV:0,S,"INCH",,10,SSET UNIT:0 INCH,READ_VMTEXT:0
+
+!^L05,^F01, 25,145,120, 20,"ΩÀﬂ›ƒﬁŸâÒì]êî",
+^T04,^L03,285,165,  90,  25,SPNDL_REV:0,N,5,*,#PB_Z1_DISP:0,,RYL,GE=#SPNDL_REV_MIN,LE=#SPNDL_MAX[0],
+^L11,^T04,260,170,  30,  20,"Z1",
+!	^L07,^T04,    ,    ,  40,  20,"/min",
+^L12,^T04,380,170,  40,  20,"/min",
+^T05,^L03,475,165,  90,  25,SPNDL_REV2:0,N,5,*,#PB_Z2_DISP:0,,RYL,GE=#SPNDL_REV_MIN,LE=#SPNDL_MAX[0],
+^L13,^T05,450,170,  30,  20,"Z2",
+!	^L09,^T05,    ,    ,  40,  20,"/min",
+^L14,^T05,570,170,  40,  20,"/min",
+
+!"ï˚å`‹∞∏",
+^T07,^L07,285,195,  90,  25,WORK_SIZE1[0]:0,N,7.3,MM,1,,RYL,GE=1,LE=#WORK_MAX,
+^L15,^T07,260,200,  40,  20,"X",
+^L16,^T07,380,200,  35,  20,MM[0]:0,
+^T08,^L07,475,195,  90,  25,WORK_SIZE2[0]:0,N,7.3,MM,1,,RYL,GE=1,LE=#WORK_MAX,
+^L17,^T08,450,200,  40,  20,"Y",
+!	^T08,^L17,    ,    ,  90,  25,WORK_SIZE2[0]:0,N,7.3,MM,1,,RYL,GE=0,LE=#WORK_MAX,
+^L18,^T08,570,200,  35,  20,MM[0]:0,
+
+!^L15,^F01, 30,415, 90, 20,"å˙Ç≥",
+!^L16,^F01, 60,445, 50, 20,"‹∞∏",
+!	^T09,^L09,    ,    , 110,  25,WORK_THICK:0,N,6.3,MM,1,,RYL,,,
+^T09,^L08,285,225,  90,  25,WORK_THICK:0,N,6.3,MM,1,,RYL,,,
+^L19,^T09,380,230,  35,  20,MM[0]:0,
+
+?if %%0 ChkCndBdDevSelectH CST_FLAT 0 {OR} %%0 ChkCndBdDevSelectH SPCST_FLAT 0
+!^L18,^F01,250,445, 50, 20,"√∞Ãﬂ",
+^T10,^L08,475,225,  90,  25,TAPE_THICK:0,N,6.3,MM,1,,RYL,,,
+^L20,^T10,570,230,  35,  20,MM[0]:0,
+?endif
+
+!<<<--- MENU312 ---<<<
+
+!>>>--- MENU313 --->>>
+?if SCMP $OP_PB_SUBCT_FLAT YES {AND} SCMP $PB_MODE:0 SUBCT_FLAT
+!^F05, ,630,20,200,340,"Ã´∞∂Ω√ﬁ∞¿",
+
+!^L37,^F05,640,115,140, 20,"Ã´∞∂Ω”∞ƒﬁ"
+^C01,^L30,430,370, 160, 140,FOCUS_MODE:0,S, 5 ,*,,35,,,,1
+^D06,^C01,"WORK"
+^D07,^C01,"SHORT"
+^D08,^C01,"FULL"
+
+!^L38,^F05,640,190,130, 15,"Ã´∞∂ΩΩƒ€∞∏"
+^T12,^L31,430,425,  95,  25,FOCUS_STROK:0,N,6.3,MM,1,,RYL,GE=-5000000,LE=5000000,
+^L36,^T12,530,430,  40,  20,MM[0]:0,
+
+!^L40,^F05,640,245,130, 15,"Ã´∞∂ΩΩ√ØÃﬂ"
+^T13,^L32,430,475,  95,  25,FOCUS_STEP:0,N,6.3,MM,1,,RYL,GE=0,LE=5000000,
+^L37,^T13,530,480,  40,  20,MM[0]:0,
+
+!^L44,^F05,640,355,180, 15,"Ã´∞∂ΩäJénà íuµÃæØƒ
+^T15,^L33,430,525,  95,  25,FOCUS_OFFSET[0]:0,N,6.3,MM,1,,RYL,GE=-5000000,LE=5000000
+^L38,^T15,530,530,  55,  20,MM[0]:0
+?endif
+!<<<--- MENU313 ---<<<
+
+
+
+!>>>--- MENU315 --->>>
+!^L40,^F01, 640, 100, 110,  20,"ÉJÉbÉgÉÇÅ[Éh"
+!^C03,^L40,    , -10, 160, 210,D_CUT_MODE[#D_CH_N]:0,S,8,*,,35,,,,1
+!^D01,^C03,"A","A"
+!^D02,^C03,"B","B"
+!^D03,^C03,"A_UP","A_UP"
+!^D04,^C03,"B_ZKEEP","B_ZKEEP"
+
+!ÉRÉìÉfÉBÉVÉáÉjÉìÉOÉJÉbÉgÇ≈ÇÕï–é≤ÉJÉbÉgÇÃÇ›
+!Åi6240ÇÕé≤ëIëïsóvÅj
+!^L41,^L40,    , +30,100, 20,"ÉJÉbÉgï˚ñ@",
+^C04,^L41,840,140, 160,210,D_CUT_PROC[#D_CH_N]:0,S,5,*,,35,,,,1
+^D05,^C04,"Z1","Z1"
+^D06,^C04,"Z2","Z2"
+!^D07,^C04,"DUAL","DUAL"
+!^D08,^C04,"STEP","STEP"
+!?if SCMP $OP_DUALNJ YES
+!^D09,^C04,"DUAL_NJ","DUAL_NJ"
+!?endif
+
+!^L42,^L41,    , +50, 200,  20,"ÉhÉåÉXÉÇÅ[Éh"
+! >>>>_AFD_UNITY
+! ÉIÅ[ÉgÉtÉâÉbÉgÉhÉåÉXìùàÍédól
+^C05,^L42,840,190, 160, 210,D_DIR_CH[#D_CH_N]:0,S,6,*,,30,,,,1
+^D11,^C05,"FRONT","FRONT"
+^D12,^C05,"REAR","REAR"
+! <<<<_AFD_UNITY
+!	ìùàÍÇ∂Ç·Ç»Ç¢édólÇÕÉRÉÅÉìÉgÉAÉEÉg(àÍâûécÇµÇƒÇ®Ç≠)
+!	?if %%0 ChkCndBdDevSelectH CST_FLAT 0 {OR} %%0 ChkCndBdDevSelectH SPCST_FLAT 0
+!	! CST or SPCST (CUT_FLATÇégÇ§ëg)
+!	^C05,^L42,    , -10, 160, 210,D_DIR_CH[#D_CH_N]:0,S,6,*,,30,,,,1
+!	^D11,^C05,"FRONT","FRONT"
+!	^D12,^C05,"REAR","REAR"
+!	?else
+!	! SubC/T
+!	^C05,^L42,    , -10, 160, 210,AFD_DIR_CH:0,S,6,*,,30,,,,1
+!	^D11,^C05,"FR","FR"
+!	^D12,^C05,"RF","RF"
+!	^D13,^C05,"FR_RF","FR_RF"
+!	^D14,^C05,"RF_FR","RF_FR"
+!	?endif
+
+!^L43,"Z Axis Speed",
+^T16,^L43,840,245, 130,  25,D_Z_SPD[#D_CH_N]:0 ,N,8.3,MM,1,,RYL,GE=0,LE=1000000,
+^L44,^T16,975,250,  55,  20,MMS[0]:0,
+!^L45,"X-index",
+^T17,^L45,840,285, 130,  25,D_X_IDX[#D_CH_N]:0 ,N,8.3,MM,1,,RYL,GE=0,LE=#PB_BOARD_SIZE_X,
+^L46,^T17,975,290,  55,  20,MM[0]:0,
+
+?if SCMP $PB_MODE:0 CST_FLAT {OR} SCMP $PB_MODE:0 SPCST_FLAT
+!^L47,^L45,    , +30, 135,  20,"ÉJÉbÉgã÷é~îÕàÕ",
+^T19,^L47,795,315, 100,  25,D_SKIP_F_CH[#D_CH_N]:0,N,4.1,MM,1,,RYL,GE=-99999999,LE=99999999,
+^L48,^T19,775,320,  20,  20,"F",
+^L52,^T19,900,320,  45,  20,MM[0]:0,
+
+^T20,^L47,960,315, 100,  25,D_SKIP_R_CH[#D_CH_N]:0,N,4.1,MM,1,,RYL,GE=-99999999,LE=99999999
+^L49,^T20,940,320,  20,  20,"R",
+^L53,^T20,1065,320,  45,  20,MM[0]:0,
+?endif
+
+!L52,53,54,55
+^L60,^L70,640,380,  30,  20,"No.",
+^L61,^L60,640,410,  40,  20,"1",
+^L62,^L61,640,440,  40,  20,"2",
+^L63,^L62,640,470,  40,  20,"3",
+^L64,^L63,640,500,  40,  20,"4",
+^L65,^L64,640,530,  40,  20,"5",
+^L66,^L65,640,560,  40,  20,"6",
+^L67,^L66,640,590,  40,  20,"7",
+^L68,^L67,640,620,  40,  20,"8",
+
+
+^L76,^L60,750,380,  20,  20,"[",
+^L77,^L76,770,380,  45,  20,MM[0]:0,
+
+^L78,^L77,820,380, 100,  20,"]  [",
+^L79,^L78,855,380,  60,  20,MMS[0]:0,
+
+^L80,^L79,915,380,  15,  20,"]",
+
+
+^T61,^L61,680,405, 150,  25,D_CHX_HEI[0]:0,N,8.3,MM,1,,RYL,GE=-9999999,LE=5000000,
+^T71,^T61,830,405, 100,  25,D_CHX_SPD[0]:0,N,8.3,MM,1,,RYL,GE=0,LE=#MAX_SPEED[#AXIS_DOKO_X],
+^T81,^T71,930,405,  80,  25,D_CHX_ZREP[0]:0,N,3 ,* ,1,,RYL,GE=0,LE=999,
+^T91,^T81,1010,405,  80,  25,D_CHX_REP[0]:0,N,3  ,* ,1,,RYL,GE=0,LE=999,
+
+^T62,^L62,680,435, 150,  25,D_CHX_HEI[1]:0,N,8.3,MM,1,,RYL,GE=-9999999,LE=5000000,
+^T72,^T62,830,435, 100,  25,D_CHX_SPD[1]:0,N,8.3,MM,1,,RYL,GE=0,LE=#MAX_SPEED[#AXIS_DOKO_X],
+^T82,^T72,930,435,  80,  25,D_CHX_ZREP[1]:0,N,3 ,* ,1,,RYL,GE=0,LE=999,
+^T92,^T82,1010,435,  80,  25,D_CHX_REP[1]:0,N,3  ,* ,1,,RYL,GE=0,LE=999,
+
+^T63,^L63,680,465, 150,  25,D_CHX_HEI[2]:0,N,8.3,MM,1,,RYL,GE=-9999999,LE=5000000,
+^T73,^T63,830,465, 100,  25,D_CHX_SPD[2]:0,N,8.3,MM,1,,RYL,GE=0,LE=#MAX_SPEED[#AXIS_DOKO_X],
+^T83,^T73,930,465,  80,  25,D_CHX_ZREP[2]:0,N,3 ,* ,1,,RYL,GE=0,LE=999,
+^T93,^T83,1010,465,  80,  25,D_CHX_REP[2]:0,N,3  ,* ,1,,RYL,GE=0,LE=999,
+
+^T64,^L64,680,495, 150,  25,D_CHX_HEI[3]:0,N,8.3,MM,1,,RYL,GE=-9999999,LE=5000000,
+^T74,^T64,830,495, 100,  25,D_CHX_SPD[3]:0,N,8.3,MM,1,,RYL,GE=0,LE=#MAX_SPEED[#AXIS_DOKO_X],
+^T84,^T74,930,495,  80,  25,D_CHX_ZREP[3]:0,N,3 ,* ,1,,RYL,GE=0,LE=999,
+^T94,^T84,1010,495,  80,  25,D_CHX_REP[3]:0,N,3  ,* ,1,,RYL,GE=0,LE=999,
+
+^T65,^L65,680,525, 150,  25,D_CHX_HEI[4]:0,N,8.3,MM,1,,RYL,GE=-9999999,LE=5000000,
+^T75,^T65,830,525, 100,  25,D_CHX_SPD[4]:0,N,8.3,MM,1,,RYL,GE=0,LE=#MAX_SPEED[#AXIS_DOKO_X],
+^T85,^T75,930,525,  80,  25,D_CHX_ZREP[4]:0,N,3 ,* ,1,,RYL,GE=0,LE=999,
+^T95,^T85,1010,525,  80,  25,D_CHX_REP[4]:0,N,3  ,* ,1,,RYL,GE=0,LE=999,
+
+^T66,^L66,680,555, 150,  25,D_CHX_HEI[5]:0,N,8.3,MM,1,,RYL,GE=-9999999,LE=5000000,
+^T76,^T66,830,555, 100,  25,D_CHX_SPD[5]:0,N,8.3,MM,1,,RYL,GE=0,LE=#MAX_SPEED[#AXIS_DOKO_X],
+^T86,^T76,930,555,  80,  25,D_CHX_ZREP[5]:0,N,3 ,* ,1,,RYL,GE=0,LE=999,
+^T96,^T86,1010,555,  80,  25,D_CHX_REP[5]:0,N,3  ,* ,1,,RYL,GE=0,LE=999,
+
+^T67,^L67,680,585, 150,  25,D_CHX_HEI[6]:0,N,8.3,MM,1,,RYL,GE=-9999999,LE=5000000,
+^T77,^T67,830,585, 100,  25,D_CHX_SPD[6]:0,N,8.3,MM,1,,RYL,GE=0,LE=#MAX_SPEED[#AXIS_DOKO_X],
+^T87,^T77,930,585,  80,  25,D_CHX_ZREP[6]:0,N,3 ,* ,1,,RYL,GE=0,LE=999,
+^T97,^T87,1010,585,  80,  25,D_CHX_REP[6]:0,N,3  ,* ,1,,RYL,GE=0,LE=999,
+
+^T68,^L68,680,615, 150,  25,D_CHX_HEI[7]:0,N,8.3,MM,1,,RYL,GE=-9999999,LE=5000000,
+^T78,^T68,830,615, 100,  25,D_CHX_SPD[7]:0,N,8.3,MM,1,,RYL,GE=0,LE=#MAX_SPEED[#AXIS_DOKO_X],
+^T88,^T78,930,615,  80,  25,D_CHX_ZREP[7]:0,N,3 ,* ,1,,RYL,GE=0,LE=999,
+^T98,^T88,1010,615,  80,  25,D_CHX_REP[7]:0,N,3  ,* ,1,,RYL,GE=0,LE=999,
+
+!<<<--- MENU315 ---<<<
+?if SCMP $OP_SCI YES
+^N01,^K01,373,283,200, 40,$LCL_STAYCLN_FUNC,4,0,10,0,"NBL","NBK",,,0,,"C:\DISCO\6000\Cver\360\img\LinkBlack.bmp",FONT0
+?endif
+
+@CLOSE
+
+@FKEY
+!ÉfÉoÉCÉXÉfÅ[É^âÊñ ÇÃEXITÇ≈èàóùÇ™Ç†ÇÈèÍçáÇÕ@CLOSEãLì¸ÅAEXITÇ≈Ç´Ç»Ç¢îªíËÇ™Ç†ÇÈÇ»ÇÁÉfÉoÉCÉXÉAÉCÉRÉìÇ≈ÉNÉçÅ[ÉY(*DEV_CLOS)ÇDISABLEÇ…ÇµÇƒÇ≠ÇæÇ≥Ç¢
+!DEVDAT2/READDEV2
+^*54,MENU $DEVSDF2
+
+?if SCMP $OP_SCI YES
+^N01,SSET TMP_COM_WATER $COM_WATER:0,MENU DEVDAT46_PB.SDF
+?endif 
+
+^B16,=^*54
+^B15,=^ENT
+
+
+@END

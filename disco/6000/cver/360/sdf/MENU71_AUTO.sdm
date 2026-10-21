@@ -1,0 +1,77 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=MENUKEY
+!
+!ボタンのみ記述する事
+!
+!	＜制限＞
+!	ボタン  ：１０
+!	フレーム：１
+!
+@FIELD
+^L1,,   5,  1, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L2,,   5,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L3,,1105,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L4,,1265,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L5,,   5,170, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+
+!#if defined(_DFD6340) || defined(_DFD6341)
+! 6560の対応ももれてると思う。
+!X Slow Left,F1
+^B01 ,^F1, 58, 15,134, 70,"",,21120,1101
+!Y Slow Rear,F2
+^B02 ,^F1,228, 15,134, 70,"",,21880,1102
+!Z Up,F3 
+^B03 ,^F1,398, 15,134, 70,"",,21220,1103
+!Y2 Slow Rear,F4
+^B04 ,^F1,568, 15,134, 70,"",,21900,1104
+!Z2 Up,F5
+^B05 ,^F1,738, 15,134, 70,"",,21250,1105
+!SP1
+^B101,^F1,908, 15,134, 70,"",,
+!X Slow Right,F6
+^B06 ,^F1, 58, 90,134, 70,"",,21130,1106
+!Y Slow Front,F7
+^B07 ,^F1,228, 90,134, 70,"",,21870,1107
+!Z Down,F8
+^B08 ,^F1,398, 90,134, 70,"",,21200,1108
+!Y2 Slow Front,F9
+^B09 ,^F1,568, 90,134, 70,"",,21890,1109
+!Z2 Down,F10
+^B10 ,^F1,738, 90,134, 70,"",,21230,1110
+!SP2
+^B102,^F1,908, 90,134, 70,"",,
+
+! ここに追加ボタン
+!
+!  該当ボタンの処理を記述
+!
+@FKEY
+! OPEPANE を押したときのｺﾏﾝﾄﾞ
+! その後の状態はCMN.DLLで見張ります
+^*01,%%0 ScanKey "INDEX FDRS X+J #FLANGE_SPDX" "INDEX FDRS X SLOW"
+^*02,%%0 ScanKey "INDEX FDRS Y-J #FLANGE_SPDY" "INDEX FDRS Y SLOW"
+^*03,%%0 ScanKey "INDEX FDRS Z-J #SCAN_SPDZ" "INDEX FDRS Z SLOW"
+^*04,%%0 ScanKey "INDEX FDRS V+J #FLANGE_SPDY" "INDEX FDRS V SLOW"
+^*05,%%0 ScanKey "INDEX FDRS W-J #SCAN_SPDW" "INDEX FDRS W SLOW"
+^*06,%%0 ScanKey "INDEX FDRS X-J #FLANGE_SPDX" "INDEX FDRS X SLOW"
+^*07,%%0 ScanKey "INDEX FDRS Y+J #FLANGE_SPDY" "INDEX FDRS Y SLOW"
+^*08,%%0 ScanKey "INDEX FDRS Z+J #SCAN_SPDZ" "INDEX FDRS Z SLOW"
+^*09,%%0 ScanKey "INDEX FDRS V-J #FLANGE_SPDY" "INDEX FDRS V SLOW"
+^*10,%%0 ScanKey "INDEX FDRS W+J #SCAN_SPDW" "INDEX FDRS W SLOW"
+
+! 画面のボタンを押したときのｺﾏﾝﾄﾞ
+^B01D,=^*01
+^B02D,=^*02
+^B03D,=^*03
+^B04D,=^*04
+^B05D,=^*05
+^B06D,=^*06
+^B07D,=^*07
+^B08D,=^*08
+^B09D,=^*09
+^B10D,=^*10
+
+@END
+
+

@@ -1,0 +1,171 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+
+%%5 CmdToIPU "DISPLAY -1",%%5 CmdToIPU "wndset hide"
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE	*01,*02,*03,*04,*05,*06,*07,*08,*09,*10
+
+ENABLE	*13,*16
+ENABLE *DEV_OPEN
+DISABLE	*11,*12,*14,*15,*17,*18,*19,*20
+
+DISABLE *21,*22,*23,*24,*25,*26,*27,*28,*29,*30
+DISABLE *31,*32,*33,*34,*35,*36,*37,*38,*39,*40
+DISABLE	*41,*42,*43,*44
+
+ENABLE  *54,*55
+DISABLE *56
+ENABLE	ENT
+ENABLE *102
+
+
+@FIELD.JAPANESE
+^L00,,  5,  0, 1100,  40," UV-LED 詳細設定     (3.1.4.5)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!UV照射
+^F10,    ,120, 80, 315, 205,"UV照射設定"
+
+^L10,^F10,140,125, 180,  25,"積算光量"
+^L11,^L10,160,142, 180,  25,""        
+^L12,^L10,140,170, 180,  25,"照度"    
+^L13,^L12,140,215, 180,  25,"照射時間"
+
+^L14,^L10,355,125, 180,  25,"mJ/cm2"
+^L15,^L12,355,170, 180,  25,"mW/cm2"
+^L16,^L13,355,215, 180,  25,"sec"   
+
+^K17,^L10,140,240, 170,  40,"UV時 N2ブロー",UV_BLOW:1    ,S,"ON","OFF",,0,,
+
+!カット前UV照射
+?if SCMP $OP_PREUV YES
+^F20,^F10,120,300, 315, 205,"カット前UV照射設定"
+
+^L20,^F20,140,345, 180,  25,"積算光量"
+^L21,^L20,160,362, 180,  25,""        
+^L22,^L20,140,390, 180,  25,"照度"    
+^L23,^L22,140,435, 180,  25,"照射時間"
+
+^L24,^L20,355,345, 180,  25,"mJ/cm2"
+^L25,^L22,355,390, 180,  25,"mW/cm2"
+^L26,^L23,355,435, 180,  25,"sec"   
+
+^K27,^L20,140,460, 170,  40,"UV時 N2ブロー",PRE_UV_BLOW:1,S,"ON","OFF",,0,,
+?endif
+
+!参考表
+^L30,^F01,590, 50, 120,  20,"      参考表"                  ,FONT6
+^L31,^L30,550, 70, 225,  20,"    ブラックライト・UV-LED比較",FONT2
+
+^T40,^L30,465, 90, 130,  25,"ブラックライト時間",S,,,00021,,,,,FONT2
+^T50,^T40,595, 90, 100,  25,"UV-LED時間"        ,S,,,00021,,,,,FONT2
+^T60,^T50,695, 90, 130,  25,"積算光量"          ,S,,,00021,,,,,FONT2
+
+^L32,^L30,470,250, 915,  20,"※UV-LEDはブラックライトとは波長が異なる為、テープによっては、",FONT2
+^L33,^L32,470,268, 915,  20,"   設定値は参考表から大きく異なる可能性があります。"           ,FONT2
+^L34,^L33,470,286, 915,  20,""                                                              ,FONT2
+
+!	@FIELD.S_CHINESE
+!	@FIELD.T_CHINESE
+!	@FIELD.KOREAN
+@FIELD
+^L00,,  5,  0, 1100,  40," UV-LED Advanced Settings     (3.1.4.5)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!UV照射
+^F10,    ,120, 80, 315, 205,"UV Setting"
+
+^L10,^F10,140,125, 180,  25,"Total light"  
+^L11,^L10,160,142, 180,  25,"intensity"    
+^L12,^L10,140,170, 180,  25,"Illuminance"  
+^L13,^L12,140,215, 180,  25,"Exposure time"
+
+^L14,^L10,355,125, 180,  25,"mJ/cm2"
+^L15,^L12,355,170, 180,  25,"mW/cm2"
+^L16,^L13,355,215, 180,  25,"sec"   
+
+^K17,^L10,140,240, 170,  40,"UV N2 blow",UV_BLOW:1    ,S,"ON","OFF",,0,,
+
+!カット前UV照射
+?if SCMP $OP_PREUV YES
+^F20,^F10,120,300, 315, 205,"Pre-Cut UV Setting"
+
+^L20,^F20,140,345, 180,  25,"Total light"  
+^L21,^L20,160,362, 180,  25,"intensity"    
+^L22,^L20,140,390, 180,  25,"Illuminance"  
+^L23,^L22,140,435, 180,  25,"Exposure time"
+
+^L24,^L20,355,345, 180,  25,"mJ/cm2"
+^L25,^L22,355,390, 180,  25,"mW/cm2"
+^L26,^L23,355,435, 180,  25,"sec"   
+
+^K27,^L20,140,460, 170,  40,"UV N2 blow",PRE_UV_BLOW:1,S,"ON","OFF",,0,,
+?endif
+
+!参考表
+^L30,^F01,590, 50, 120,  20,"Reference table",FONT6
+^L31,^L30,550, 70, 225,  20,"Blacklight/UV-LED comparison",FONT2
+
+^T40,^L30,465, 90, 130,  25,"Blacklight time",S,,,00021,,,,,FONT2
+^T50,^T40,595, 90, 100,  25,"UV-LED time"    ,S,,,00021,,,,,FONT2
+^T60,^T50,695, 90, 130,  25,"Light intensity",S,,,00021,,,,,FONT2
+^L32,^L30,470,250, 915,  20,"*Due to the difference in the wavelengths of the blacklight and UV-LED\,",FONT1
+^L33,^L32,470,268, 915,  20," the setting value may differ signifcantly from the reference table"     ,FONT1
+^L34,^L33,470,286, 915,  20," depending on the tape."                                                 ,FONT1
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,0,$TITLE_C,5,$TITLE_BACK_C
+
+!^B11,^F02, 872,  20, 134, 70,"Start",FONT7
+!^B12,^F02, 872, 100, 134, 70,"Stop" ,FONT7
+!^B13,^F02, 872, 180, 134, 70,""     ,FONT7
+!^B14,^F02, 872, 260, 134, 70,""     ,FONT7
+!Enter
+^B15,^F02,1118,518, 134,  70,""     ,FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,""     ,FONT7,1216
+
+!積算光量,照度,送り速度,照射時間
+!※積算光量の最小値を入力不可にすると、0が入力出来なくなるため、ENTER時にエラーを出す必要がある
+!UV照射
+^T10,^L10,260,120,  90,  25,TOTAL_UV:1    ,N, 5,*   ,0,,RYL,GE=#TMP_MIN_UV[0],LE=#MAX_TOTAL_UV,
+^T12,^L12,260,165,  90,  25,ILLUMINANCE:0          ,N, 5,*   ,1           ,,RYL,    ,                ,
+^T13,^L13,260,210,  90,  25,UVL_TIME:0             ,N,10,1000,2           ,,RYL,    ,                ,
+
+!カット前UV照射
+?if SCMP $OP_PREUV YES
+^T20,^L20,260,340,  90,  25,PRE_TOTAL_UV:1,N, 5,*   ,0,,RYL,GE=#TMP_MIN_UV[1],LE=#MAX_TOTAL_UV,
+^T22,^L22,260,385,  90,  25,ILLUMINANCE:0          ,N, 5,*   ,1           ,,RYL,    ,                ,
+^T23,^L23,260,430,  90,  25,PRE_UVL_TIME:0         ,N,10,1000,2           ,,RYL,    ,                ,
+?endif
+
+!参考表
+^T41,^T40,465,115, 130,  25," 10 sec"    ,S,,,00021,,,,,FONT2
+^T42,^T41,465,140, 130,  25," 20 sec"    ,S,,,00021,,,,,FONT2
+^T43,^T42,465,165, 130,  25," 60 sec"    ,S,,,00021,,,,,FONT2
+^T44,^T43,465,190, 130,  25,"100 sec"    ,S,,,00021,,,,,FONT2
+^T45,^T44,465,215, 130,  25,"200 sec"    ,S,,,00021,,,,,FONT2
+
+^T51,^T50,595,115, 100,  25," 4 sec"     ,S,,,00021,,,,,FONT2
+^T52,^T51,595,140, 100,  25," 8 sec"     ,S,,,00021,,,,,FONT2
+^T53,^T52,595,165, 100,  25,"25 sec"     ,S,,,00021,,,,,FONT2
+^T54,^T53,595,190, 100,  25,"42 sec"     ,S,,,00021,,,,,FONT2
+^T55,^T54,595,215, 100,  25,"85 sec"     ,S,,,00021,,,,,FONT2
+
+^T61,^T60,695,115, 130,  25," 100 mJ/cm2",S,,,00021,,,,,FONT2
+^T62,^T61,695,140, 130,  25," 200 mJ/cm2",S,,,00021,,,,,FONT2
+^T63,^T62,695,165, 130,  25," 600 mJ/cm2",S,,,00021,,,,,FONT2
+^T64,^T63,695,190, 130,  25,"1000 mJ/cm2",S,,,00021,,,,,FONT2
+^T65,^T64,695,215, 130,  25,"2000 mJ/cm2",S,,,00021,,,,,FONT2
+
+@FKEY
+^*54,%%0 ComClr, MENU OPEDEV4.SDF
+^ENT,NCMP #UVLED_FLAG 0, %%0 UpdUv,UPDATE_VM:1,%%2 DevMoveChkH 1 && KEYSIM ^*102 || NSET COMMENT 73
+^*102,%%0 DevUvChkH 1 && %%0 RunCmd "UVSTAT CALC 0",%%0 RunCmd "UVSTAT CALC 1",%%2 WH 1, SECSEVT 72 || UPDATE_VM:1,
+^B16,=^*54
+^B15,=^ENT
+
+@END

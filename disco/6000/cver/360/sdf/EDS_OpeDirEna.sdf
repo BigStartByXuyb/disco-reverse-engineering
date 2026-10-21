@@ -1,0 +1,9 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+INCLUDE=EDS_OpeDirLogEna.SDF
+@MAIN
+ENABLE	*11,*12,*13,*14,*15,*16,*17,*18,*19,*20
+ENABLE	*B1,*B2,*B3,*B4,*B5,*B6,*B7,*B8,*B9,*BA
+ENABLE	*87,*88
+@CLOSE
+@END

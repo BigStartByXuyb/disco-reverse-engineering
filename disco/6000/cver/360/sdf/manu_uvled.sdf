@@ -1,0 +1,188 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=MANU_UV.SDM
+NSET UV_SENSDISP 1
+
+%%6 SetMinPanel		! DirectÉ{É^Éì
+
+! ∂ØƒëOUVè∆éÀópÃ◊∏ﬁÇÃèâä˙ílê›íË
+?if SCMP $OP_PREUV YES
+SCMP $PRE_UV_GO "",SSET PRE_UV_GO "NO"
+NSET PRE_UVCHKF 0
+?endif
+%%0 RunProc "UVLED TIME_READ"
+
+@MAIN
+DISABLE *0A,*0B
+DISABLE *02,*03,*05,*06,*07,*08,*09,*10
+ENABLE  *01,*04,*13,*14,*16
+ENABLE *DEV_OPEN
+DISABLE	*11,*12,*15,*17,*18,*19,*20
+
+DISABLE *21,*22,*23,*24,*25,*26,*27,*28,*29,*30
+DISABLE *31,*32,*33,*34,*35,*36,*37,*38,*39,*40
+DISABLE	*41,*42,*43,*44
+
+ENABLE  *54,*55
+DISABLE *56
+DISABLE	ENT
+
+@FIELD.JAPANESE
+^L00,    ,  5,  0,1100, 40,"É}ÉjÉÖÉAÉã UV LED (2.11)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!	^L01,^F01,  30,  55, 180, 25,"UVì_ìîèÛë‘",
+!	^L02,^F01,  30,  85, 180, 25,"ÉZÉìÉTè∆ìxíl",
+!	^L03,^F01, 310,  85, 180, 25,"%",
+
+^F02,    ,780, 60, 295, 70,"UVè∆éÀó›êœéûä‘",
+^L01,^F02,855, 95,  45, 25,"éûä‘",
+
+^L02,^F02,790,150, 200, 20,"ÉZÉbÉgÉJÉZÉbÉgêî",
+
+^F03,^F02,780,180, 295, 110,"ÉJÉZÉbÉgíiêî",
+^L03,^F03,795,210,  80,  20,"äJén",
+^L04,^F03,795,250,  80,  20,"èIóπ",
+
+?if SCMP $OP_PREUV YES
+^F04,^F02,780,295, 295, 100,"UVè∆éÀ",
+^O01,^F04,790,325, 225,  25," ÉJÉbÉgëO UV",PRE_UV_GO,S,"YES",
+^O02,^F04,790,355, 225,  25," ÉJÉbÉgå„ UV",PRE_UV_GO,S,"NO" ,
+?endif
+
+@FIELD.S_CHINESE
+^L00,    ,  5,  0,1100, 40," ÷∂Ø UV (2.11)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!	^L01,^F01,  30,  55, 180,  25,"UVµ∆ON ±ª˙",	!Œ¥–ﬁ’˝
+!	^L01,^F01,  30,  85, 180,  25,"•ª•Û•µ’’∂»Çé",
+!	^L03,^F01, 310,  85, 180,  25,"%",
+
+^F02,    ,780, 60, 295, 70,"UV’’…‰¿€º∆ ±º‰",
+^L01,^F02,855, 95,  45, 25,"–° ±",
+
+^L02,^F02,790,150, 200, 20,"æß∆¨∫–…Ë÷√ ˝",
+^F03,^F02,780,180, 295, 110,"æß∆¨∫–≤„ ˝",
+^L03,^F03,795,210,  80,  20,"ø™ º",
+^L04,^F03,795,250,  80,  20,"Ω· ¯",
+
+?if SCMP $OP_PREUV YES
+^F04,^F02,780,295, 295, 100,"UV’’…‰",
+^O01,^F04,790,325, 225,  25,"«–∏Ó«∞UV",PRE_UV_GO,S,"YES",
+^O02,^F04,790,355, 225,  25,"«–∏Ó∫ÛUV",PRE_UV_GO,S,"NO" ,
+?endif
+
+@FIELD.T_CHINESE
+^L00,    ,  5,  0,1100, 40,"§‚∞ UV (2.11)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!	^L01,^F01,  30,  55, 180,  25,"UVøOONÆ…æ˜", !•º≠◊•ø
+!	^L01,^F01,  30,  85, 180,  25,"???∑”´◊?",
+!	^L03,^F01, 310,  85, 180,  25,"%",
+
+^F02,    ,780, 60, 295, 70,"UV∑”Æg≤÷≠pÆ…∂°",
+^L01,^F02,855, 95,  45, 25,"§pÆ…",
+
+^L02,^F02,790,150, 200, 20,"¥π§˘≤∞≥]∏mº∆,
+^F03,^F02,780,180, 295, 110,"¥π§˘≤∞ºhº∆",
+^L03,^F03,795,210,  80,  20,"∂}©l",
+^L04,^F03,795,250,  80,  20,"µ≤ßÙ",
+
+?if SCMP $OP_PREUV YES
+^F04,^F02,780,295, 295, 100,"UV∑”Æg",
+^O01,^F04,790,325, 225,  25,"§¡≥Œ´eUV",PRE_UV_GO,S,"YES",
+^O02,^F04,790,355, 225,  25,"§¡≥Œ´·UV",PRE_UV_GO,S,"NO" ,
+?endif
+
+@FIELD.KOREAN
+^L00,    ,  5,  0,1100, 40,"∏≈¥∫æÛ UV (2.11)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!	^L01,^F01,  30,  55, 180,  25,"UV ∑•«¡ ON ≈∏¿Ãπ÷", !⁄±·ÛÔ·
+!	^L01,^F01,  30,  85, 180,  25,"´ª´Û´µŒ”¯ˆ∑",
+!	^L03,^F01, 310,  85, 180,  25,"%",
+
+^F02,    ,780, 60, 295, 70,"UV¡∂ªÁ ¥©¿˚ Ω√∞£",
+
+^L01,^F02,855, 95,  45, 25,"Ω√∞£",
+
+^L02,^F02,790,150, 200, 20,"ºº∆Æ ƒ´ºº∆Æ ºˆ",
+^F03,^F02,780,180, 295, 110,"ƒ´ºº∆Æ ΩΩ∑‘ ºˆ",
+^L03,^F03,795,210,  80,  20,"Ω√¿€",
+^L04,^F03,795,250,  80,  20,"¡æ∑·",
+
+?if SCMP $OP_PREUV YES
+^F04,^F02,780,295, 295, 100,"UV¡∂ªÁ",
+^O01,^F04,790,325, 225,  25," ƒø∆√ ¿¸ UV",PRE_UV_GO,S,"YES",
+^O02,^F04,790,355, 225,  25," ƒø∆√ »ƒ UV",PRE_UV_GO,S,"NO" ,
+?endif
+
+@FIELD
+^L00,    ,  5,  0,1100, 40,"Manual UV LED (2.11)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!	^L01,^F01,  30,  55, 200,  25,"UV illumination status",
+!	^L02,^F01,  30,  85, 180,  25,"Sensor illuminance",	
+!	^L03,^F01, 310,  85, 180,  25,"%",
+
+^F02,    ,780, 60, 295, 70,"Total UV-LED exposure time",
+^L01,^F02,855, 95,  45, 25,"hours",
+
+^L02,^F02,790,150, 200, 20,"# of cassette set",
+^F03,^F02,780,180, 295, 110,"Cassette slot",
+^L03,^F03,795,210,  80,  20,"Start",
+^L04,^F03,795,250,  80,  20,"End",
+
+?if SCMP $OP_PREUV YES
+^F04,^F02,780,295, 295, 100,"UV Lighting",
+^O01,^F04,790,325, 225,  25," Before Cut UV",PRE_UV_GO,S,"YES",
+^O02,^F04,790,355, 225,  25," UV"           ,PRE_UV_GO,S,"NO" ,
+?endif
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160,  40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!	^T01,^F01, 240,  50,  40,  25,UVLED_STAT[0],S,,1000,2,,RYL,,,
+!	^T02,^F01, 240,  80,  60,  25,UVLED_NOW_ILLUMI[2],N,,*,2,,RYL,,,
+
+!---------------------- 3íiñ⁄ -----------------------------------
+! UVè∆éÀó›êœéûä‘
+^T03,^F02,795, 90,  55,  25,UVLED_SPEND_TIME,N,4,*,2,,RYL,,,
+
+! ÅúæØƒ∂æØƒêî
+^C01,^L02,950,145, 110, 100,CASSET_NO,N,1,*,,25
+^D01,^C01,1
+^D01,^C01,2
+
+! Åú∂æØƒíiêî äJén
+^C02,^L03,950,205, 110, 400,CASSET_STAR,B,2,*,,25
+^D01,^C02,#CST_SELECT_NO[0],,51
+
+! Åú∂æØƒíiêî èIóπ
+^C03,^L04,950,245, 110, 400,CASSET_END,B,2,*,,25
+^D01,^C03,#CST_SELECT_NO[0],,51
+
+! Start
+^B11,^F02,1118, 50, 134,  70,"",FONT7,1211
+!New Cst
+^B12,^B11,1118,128, 134,  70,"",FONT7,20710,
+!^B13,^F02, 872, 180, 134,  70,"",FONT7
+!^B14,^F02, 872, 260, 134,  70,"",FONT7
+!^B15,^F02, 872, 340, 134,  70,"",FONT7,1215
+!Exit
+^B16,^B11,1118,596, 134,  70,"",FONT7,1216
+
+@FKEY
+^*54,%%0 AutoFlag,NSET UV_SENSDISP 0,MENU MENU20.SDF
+
+?if SCMP $OP_PREUV YES
+^B11,%%0 Initial,%%0 Err,UPDATE_VM,%%0 DevSet,%%0 PreUvChk,%%2 R,%%0 CstDevSet SINGLE,%%0 CAuto "FULLAUTO UV_FULLAUTO",READ_VMWK,SSET WVIEWSDF $PRESENT_SDF,MENU MANUAL_UV_CASSET_VIEW.SDF
+?else
+^B11,%%0 Initial,%%0 Err,UPDATE_VM,%%0 DevSet,%%2 R,%%0 CstDevSet SINGLE,%%0 CAuto "FULLAUTO UV_FULLAUTO",READ_VMWK,SSET WVIEWSDF $PRESENT_SDF,MENU MANUAL_UV_CASSET_VIEW.SDF
+?endif
+^B12,=^*14
+^B16,=^*54
+
+@LOOP
+!	UPDATE_VM
+%%0 RunCmd "UVSTAT CHK"
+
+@END
+

@@ -1,0 +1,69 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+INCLUDE=$INC_ALL_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE	*01,*03,*04
+DISABLE	*02,*05,*06,*07,*08,*09,*10
+DISABLE	*51,*52,*53,*55,*56,*57
+ENABLE	*54
+DISABLE	ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"ログ用ツール",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+?if %%0 WifiSSIDExists R
+^B01,^F01,110, 80, 160, 160,"WiFi / ログ\n消去実行",FONT1,,
+?else
+^B01,^F01,110, 80, 160, 160,"ログ消去実行",FONT1,,
+?endif
+!^B02,^F01,195, 80,140,70,"ログバックアップ",FONT1,,
+^B03,^F01,310, 80, 160, 160,"MTBAログ消去実行",FONT1,,
+^B04,^F01,510, 80, 160, 160,"ログ保存設定",FONT1,,
+@FIELD
+^L00,,  5,  0,1260,  40,"Tool for Machine Log",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+?if %%0 WifiSSIDExists R
+^B01,^F01,110, 80, 160, 160,"WiFi / Log\nErase",FONT1,,
+?else
+^B01,^F01,110, 80, 160, 160,"Log Erase",FONT1,,
+?endif
+!^B02,^F01,195, 80,140,70,"Log Backup",FONT1,,
+^B03,^F01,310, 80, 160, 160,"MTBA Log Erase",FONT1,,
+^B04,^F01,510, 80, 160, 160,"Log Save Setting",FONT1,,
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+
+?if %%0 WifiSSIDExists C
+^L90,^F01,100, 70, 180, 180,"",FONT1,0,"RGB",1,"RGB",0,0,0,0,255,0,255
+?endif
+
+
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+@FKEY
+
+!WiFi接続情報があったら一緒に削除します
+?if %%0 WifiSSIDExists R
+^*01, %%0 ComClr, EXEC "Disconnect.exe", %%0 WifiSSIDExists D, SSET PASS_AUTOCONNECT NO, %%1 DmWrite "$ENV_DATA MAKER DAT $ENV_DDF MAKER DDF" && EXEC "RMLogFile.exe" || NSET COMMENT 1717
+?else
+^*01, %%0 ComClr, SSET PASS_AUTOCONNECT NO, %%1 DmWrite "$ENV_DATA MAKER DAT $ENV_DDF MAKER DDF", EXEC "RMLogFile.exe"
+?endif
+
+^*03, %%0 SendMSGMMsg "K6_MTBA" "LOG_MTBA_ERASE"
+^*04, MENU OPERATION_LOG.SDF
+^*54,MENU J_MAIN.SDF
+
+^B01,=^*01
+^B03,=^*03
+^B04,=^*04
+^B16,=^*54
+
+@END

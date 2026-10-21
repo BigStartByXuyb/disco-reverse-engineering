@@ -1,0 +1,68 @@
+! Created with toSDsfm(ver.1.00)
+! >>> _ERROR_STATE
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+
+
+@MAIN
+DISABLE *0A,*0B
+DISABLE	*01,*02,*03,*04*,05,*06,*07,*08,*09,*10
+ENABLE *DEV_OPEN
+DISABLE	*11,*12,*13,*14,*15,*16,*17,*18,*19,*20
+DISABLE *21,*22,*23,*24,*25,*26,*27,*28,*29,*30
+DISABLE *31,*32,*33,*34,*35,*36,*37,*38,*39,*40
+DISABLE	*41,*42,*43,*44
+DISABLE *55,*56
+ENABLE	ENT,*54
+
+@FIELD.JAPANESE
+^L00,,  5,  0, 1100,  40,"エラーリカバリー   (レーザー測定)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,^F01,135, 85, 455,  20,"以下の項目設定を見直してください。",FONT0,
+^L02,^F01,135,125, 135,  20,"(1) 補間点数",FONT0,0,"RGB",1,"RGB",0,0,0,0,249,211,236
+^L03,^F01,335,127, 225,  20,"測定不能時に補間する点数",FONT1,0,"RGB",1,"RGB",0,0,0,0,249,211,236
+^L04,^F01,180,160, 225,  20,"※センサーに関する設定です。",FONT1,0,"RGB",1,"RGB",0,0,0,0,249,211,236
+^L05,^F01,195,180, 370,  20,"変更の場合はデバイスデータで設定してください。",FONT1,0,"RGB",1,"RGB",0,0,0,0,249,211,236
+
+^L06,^F01,135,335, 180,  20,"(2) ワーク上面閾値",FONT0,0,"RGB",1,"RGB",0,0,0,0,235,255,229
+^L07,^F01,335,337, 225,  20,"ワークとして認識する変位量",FONT1,0,"RGB",1,"RGB",0,0,0,0,235,255,229
+^L22,^F01,340,440,  30,  30,"→",FONT0,0,"RGB",1,"RGB",0,0,0,0,235,255,229
+
+@FIELD
+^L01,^F01,135, 85, 455,  20,"Please reconfigure the following settings",FONT0,
+^L00,,  5,  0, 1100,  40,"Error Recovery   (Laser Measure)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L02,^F01,135,125, 135,  20,"(1) Completion",FONT1,0,"RGB",1,"RGB",0,0,0,0,249,211,236
+^L03,^F01,335,127, 225,  20,"Unmeasurable data completion",FONT1,0,"RGB",1,"RGB",0,0,0,0,249,211,236
+^L04,^F01,180,160, 225,  20,"(*)Laser sensor settings:",FONT1,0,"RGB",1,"RGB",0,0,0,0,249,211,236
+^L05,^F01,195,180, 370,  20,"Please reconfigure the device data.",FONT1,0,"RGB",1,"RGB",0,0,0,0,249,211,236
+
+^L06,^F01,135,335, 180,  20,"(2) Surface Limit",FONT1,0,"RGB",1,"RGB",0,0,0,0,235,255,229
+^L07,^F01,335,337, 225,  20,"Displacement range of work.",FONT1,0,"RGB",1,"RGB",0,0,0,0,235,255,229
+^L22,^F01,340,440,  30,  30,"->",FONT0,0,"RGB",1,"RGB",0,0,0,0,235,255,229
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,0,$TITLE_C,5,$TITLE_BACK_C
+^I01,^F01,115,110, 690, 200,"..\img\Laser_pink.bmp"
+^I02,^F01,115,320, 690, 200,"..\img\Laser_green.bmp"
+^I05,^F01,130,400, 285, 250,"..\img\displ.bmp"
+^I06,^F01,360,400, 285, 250,"..\img\displ2.bmp"
+^T01,^L01,265,122,  45,  25,SENSOR_HOLD,N,4,*,1,,RYL,GE=0,LE=255,
+^T02,^L04,190,357,  80,  25,MES_RSV,N,7.3,MM,#PEAK_MODE,,RYL,,,
+^L20,^L04,275,360,  40,  20,MM[0],FONT0,0,"RGB",1,"RGB",0,0,0,0,235,255,229
+
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+@FKEY
+^*54,MENU RECLASER.SDF
+^ENT,UPDATE_VM, %%2 W,SECSEVT 72
+
+^B16,=^*54
+^B15,=^ENT
+
+@END

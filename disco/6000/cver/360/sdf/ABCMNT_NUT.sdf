@@ -1,0 +1,137 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=ABCMNT_NUTTOR.SDM	
+
+NCMP #IDX_INDEXSPEED[#AXIS_DOKO_A] 0 && NSET IDX_INDEXSPEED[#AXIS_DOKO_A] 500000	
+NCMP #IDX_INDEXSPEED[#AXIS_DOKO_H] 0 && NSET IDX_INDEXSPEED[#AXIS_DOKO_H] 500000
+
+%%0 RunProc "WATER WHLCOVER OPEN3"
+
+@MAIN
+ENABLE	*01,*02,*03,*04,*05,*06,*07,*08,*09,*10
+!DISABLE	*11,*12,*13,*14,*15,*16,*17,*18,*19,*20
+DISABLE	*11,*12,*13,*14,*15,*17,*18,*19,*20
+
+DISABLE *21,*22
+ENABLE *23,*24,*25,*26,*27,*28
+DISABLE *29,*30
+DISABLE *31,*32,*33,*34,*35,*36,*37,*38
+ENABLE *39,*40,*41,*42,*43,*44
+
+ENABLE  *54,*55
+DISABLE	*56
+ENABLE	ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0, 1260,  40,"ABC NUT TORQUE  (7.8.15)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,^F01,715,375, 320, 260,"é°ãÔÇéÊÇËïtÇØÇΩÇ‹Ç‹ÇÃé≤à⁄ìÆÇÕ",FONT1
+^L02,^F01,715,393, 320, 260,"ëïíuåÃè·ÇÃå¥àˆÇ∆Ç»ÇËÇ‹Ç∑ÅB",FONT1
+^L03,^F01,715,413, 320, 260,"à⁄ìÆëOÇ…é°ãÔÇ™éÊÇËäOÇ≥ÇÍÇƒÇ¢ÇÈÇ±Ç∆ÇïKÇ∏Ç≤ämîFÇ≠ÇæÇ≥Ç¢",FONT1
+
+^F03,,115, 70, 925, 108,"ABC-Nut-Z1",FONT4
+^F04,,115,185, 925, 108,"ABC-Nut-Z2",FONT4
+^F05,,115,340, 925, 158,"",FONT4	
+
+@FIELD.S_CHINESE
+^L00,,  5,  0, 1260,  40,"ABCµ∂º–≈§æÿ  (7.8.15)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^F03,,115, 70, 925, 108,"ABC-Nut-Z1",FONT4
+^F04,,115,185, 925, 108,"ABC-Nut-Z2",FONT4
+^F05,,115,340, 925, 158,"",FONT4
+
+^L04,^F01,715,375, 320, 260,"‘⁄◊∞”–º–æﬂµƒ«Èøˆœ¬“∆∂Ø÷˜÷·",FONT1
+^L05,^F01,715,393, 320, 260,"ø…ƒ‹ª·µº÷¬…Ë±∏π ’œ",FONT1
+^L06,^F01,715,413, 320, 260,"‘⁄“∆∂Ø÷Æ«∞«ÎºÏ≤Èº–æﬂ «∑Ò“—–∂œ¬",FONT1
+
+@FIELD.T_CHINESE
+^L00,,  5,  0, 1260,  40,"ABC§Mß®ß·Øx  (7.8.15)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^F03,,115, 70, 925, 108,"ABC-Nut-Z1",FONT4
+^F04,,115,185, 925, 108,"ABC-Nut-Z2",FONT4
+^F05,,115,340, 925, 158,"",FONT4
+
+^L04,^F01,715,375, 320, 260,"¶b∏À¶≥ß®®„™∫±°™p§U≤æ∞ •D∂b",FONT1
+^L05,^F01,715,393, 320, 260,"•iØ‡∑|æ…≠P≥]≥∆¨GªŸ",FONT1
+^L06,^F01,715,413, 320, 260,"¶b≤æ∞ §ß´eΩ–¿À¨dß®®„¨Oß_§w®¯§U",FONT1
+
+@FIELD.KOREAN
+^L00,,  5,  0, 1260,  40,"ABC ≥ ∆Æ ≈‰≈©  (7.8.15)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^F03,,115, 70, 925, 108,"ABC-Nut-Z1",FONT4
+^F04,,115,185, 925, 108,"ABC-Nut-Z2",FONT4
+^F05,,115,340, 925, 158,"",FONT4
+
+^L04,^F01,715,375, 320, 260,"¡ˆ±◊∏¶ ¿Â¬¯«— √§∑Œ √‡¿ª ¿ÃµøΩ√≈∞¥¬ ∞Õ¿∫",FONT1
+^L05,^F01,715,393, 320, 260,"¿Âƒ° ∞Ì¿Â¿« ø¯¿Œ¿Ã µÀ¥œ¥Ÿ.",FONT1
+^L06,^F01,715,413, 320, 260,"¿Ãµø ¿¸ø° ¡ˆ±◊∏¶ ¡¶∞≈«ﬂ¥¬¡ˆ π›µÂΩ√ »Æ¿Œ«ÿ¡÷Ω Ω√ø¿.",FONT1
+
+@FIELD
+^L00,,  5,  0, 1260,  40,"ABC NUT TORQUE  (7.8.15)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^F03,,115, 70, 925, 108,"ABC-Nut-Z1",FONT4
+^F04,,115,185, 925, 108,"ABC-Nut-Z2",FONT4
+^F05,,115,340, 925, 158,"",FONT4
+
+^L04,^F01,715,375, 320, 260,"Axis movement which has attached the JIG.",FONT1
+^L05,^F01,715,393, 320, 260,"It becomes a cause of device failure.",FONT1
+^L06,^F01,715,413, 320, 260,"Please be sure to confirm that the JIG is removed before Axis movement.",FONT1
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!Enter
+!^B15,^F01,872,340,134, 70,"",,1215
+!Exit
+^B16,^F01,1118,596, 134,  70,"",,1216
+!
+! _ABC_
+^T03,^F01,170,419, 105,  25,ABC_NUTTORQUE_X,N,5.1,MM,2,,RYL,,,
+^T04,^F01,360,417, 105,  25,ABC_NUTTORQUE_Z,N,5.1,MM,2,,RYL,,,
+
+^L04,^F01,175,385, 110,  20,"ABC-X",
+^L05,^F01,365,384, 110,  20,"ABC-Z",
+
+! _ABC_
+^B17,^F02,180,110, 130,  40,"SlowScan",FONT1
+^B18,^F02,380,110, 130,  40,"Measurement",FONT1
+^B19,^F02,575,110, 130,  40,"Stop/Reset",FONT1
+
+^B20,^F03,180,225, 130,  40,"SlowScan",FONT1
+^B21,^F03,380,225, 130,  40,"Measurement",FONT1
+^B22,^F03,575,225, 130,  40,"Stop/Reset",FONT1
+
+^B24,^F02,845,110, 140,  40,"NutSld Free/Back",FONT1
+^B25,^F03,845,225, 140,  40,"NutSld Free/Back",FONT1
+
+^B23,^F04,535,410, 130,  40,"Go Position",FONT1
+
+@FKEY
+^*01,UPDATE_VM ,%%0 ScanKey "INDEX FDRS A JOG L-" "INDEX FDRS A SLOW"
+^*02,UPDATE_VM ,%%0 MAuto "ABC NUT_LIMMOVE Z1"
+^*03,%%0 RunProc "Syoki LDAH"
+^*04,UPDATE_VM ,%%0 ScanKey "INDEX FDRS H JOG L-" "INDEX FDRS H SLOW"
+^*05,UPDATE_VM ,%%0 MAuto "ABC NUT_LIMMOVE Z2"
+^*06,%%0 RunProc "Syoki LDAH"
+^*07,UPDATE_VM, %%0 MAuto "ABC NUTTORQPOS_MOVE"
+
+^*08,%%0 MAuto "ABCSUB NUTTGR Z1"
+^*09,%%0 MAuto "ABCSUB NUTTGR Z2"
+
+^*54, MENU ABCMNT_MAIN.SDF
+^ENT,
+
+^B16,=^*54
+^B15,=^ENT
+
+^B17D,=^*01
+^B18D,=^*02
+^B19,=^*03
+^B20D,=^*04
+^B21D,=^*05
+^B22,=^*06
+
+^B24,=^*08
+^B25,=^*09
+
+^B23,=^*07
+
+@LOOP
+@END

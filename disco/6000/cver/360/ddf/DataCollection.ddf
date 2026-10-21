@@ -1,0 +1,78 @@
+;データコレクション（DC）に関するデータ
+
+DC_XML_PATH = "" $Now											;DC	パラメータXMLパス
+
+;不要		DC_ENABLE = "" $Now									;DC	データコレクション有効/無効
+;不要		DC_ERRSTOP = "" $Now									;DC	データ異常時フルオート停止有効/無効
+;不要		DC_WARN_LOG = "" $Now									;DC	データ転送異常時ログ出力機能
+;不要		DC_OUTTYPE = "DC_LOCAL" $Now								;DC	データ出力先（DC_LOCAL,DC_FTP,DC_NDRIVE,DC_DNETのいずれか）
+;不要		DC_FTPMODE = "" $Now									;DC	FTPモード(Active/Passive)
+;不要		DC_FTPHOST = "" $Now									;DC	FTP出力先ホスト名
+;不要		DC_FTPPORT = 0 $Now										;DC	FTPポート
+;不要		DC_FTPROOT = "" $Now									;DC	FTP入力フォルダ名
+;不要		DC_FTPLOGIN = "" $Now									;DC	FTPアカウントログイン名
+;不要		DC_FTPPW = "" $Now										;DC	FTPアカウントパスワード
+;不要		DC_NDRIVEPATH = "" $Now									;DC	ネットワークドライブパス
+;不要		DC_NDRIVELOGIN = "" $Now								;DC	ネットワークドライブログイン名
+;不要		DC_NDRIVEPW = "" $Now									;DC	ネットワークドライブパスワード
+;不要		DC_ESHOST = "" $Now										;DC	EquipmentSentinelホスト名
+;不要		DC_ESPORT = "" $Now										;DC	EquipmentSentinelポート
+;不要		DC_ESSRVNAME = "" $Now									;DC	EquipmentSentinelサーバ名
+;不要		DC_ESINTERFACE = "" $Now								;DC	EquipmentSentinelインターフェース名
+;不要		DC_LOCAL_PATH = "" $Now									;DC	ローカル保存先ディレクトリ
+;不要		DC_LOCAL_DATA_CAP = 0 $Now								;DC	ローカル保存先残容量
+;不要		OP_M_CSV_ONESEC="NO" $Now								;DC	ファイル出力周期 (OneSec)
+;不要		OP_M_CSV_ONELINE="NO" $Now								;DC	ファイル出力周期 (OneLine)
+;不要		;監視機能に関するデータ _MONITOR
+;不要		;>>>_MONITOR
+;不要		ENV_RULE  = "" $Now 									;ルール保存先ディレクトリ
+;不要		DC_TEMPER_PATH = "" $Now								;温度監視データ保存先ディレクトリパス
+;不要		DC_SPNDLAIR_PATH = "" $Now								;スピンドルエア監視データ保存先ディレクトリパス
+;不要		DC_SPNDLCUR_PATH = "" $Now								;スピンドル電流値温度監視データ保存先ディレクトリパス
+;不要		DC_AXIS_X_PATH = "" $Now								;X軸監視データ保存先ディレクトリパス
+;不要		DC_AXIS_Y_PATH = "" $Now								;Y軸監視データ保存先ディレクトリパス
+;不要		DC_AXIS_T_PATH = "" $Now								;T軸監視データ保存先ディレクトリパス
+;不要		DC_EASY_PATH = "" $Now									;EASY監視データ保存先ディレクトリパス
+;不要		DC_TEMPER_LIMIT = 0 $Now								;温度監視データ保存先ディレクトリ最大使用容量
+;不要		DC_SPNDLAIR_LIMIT = 0 $Now								;スピンドルエア監視データ保存先ディレクトリ最大使用容量
+;不要		DC_SPNDLCUR_LIMIT = 0 $Now								;スピンドル電流値温度監視データ保存先ディレクトリ最大使用容量
+;不要		DC_AXIS_LIMIT = 0 $Now									;軸監視データ保存先ディレクトリ最大使用容量
+;不要		DC_EASY_LIMIT = 0 $Now									;EASY監視データ保存先ディレクトリ最大使用容量
+;不要		DC_EASY_ENABLE = "" $Now								;EASY監視有効/無効
+;不要		DC_EASY_RULECOUNT = 0 $Now								;EASY監視のルール数
+;不要		DC_EASY_NO[10] = {0,0,0,0,0,0,0,0,0,0} $Now									;EASY監視のルール番号
+;不要		DC_EASY_SEVENT[10] = {"","","","","","","","","",""} $Now					;EASY監視の監視対象区間
+;不要		DC_EASY_EEVENT[10] = {"","","","","","","","","",""} $Now					;EASY監視の監視対象区間
+;不要		DC_EASY_STAT[10] = {"","","","","","","","","",""} $Now						;EASY監視の統計方法
+;不要		DC_EASY_STATUNIT[10] = {"","","","","","","","","",""} $Now					;EASY監視の統計方法
+;不要		DC_EASY_PARAM[10] = {"","","","","","","","","",""} $Now					;EASY監視の監視対象ﾊﾟﾗﾒｰﾀ
+;不要		DC_EASY_OP[10] = {"","","","","","","","","",""} $Now						;EASY監視の判定ルール
+;不要		DC_EASY_THRES[10] = {0,0,0,0,0,0,0,0,0,0} $Now								;EASY監視のしきいち
+;不要		DC_EASY_ACTION[10] = {"","","","","","","","","",""} $Now					;EASY監視の動作
+;不要		DC_EASY_FILEOUT[10] = {"","","","","","","","","",""} $Now					;EASY監視ファイル出力ありかどうか
+;不要		;<<<_MONITOR
+;不要		;AE及びVibration Monitorに関するデータ _AE_MONITOR _VIBRATION_MONITOR
+;不要		;基板信号処理設定
+;不要		HFAI_SAMPLING_FREQ[3] = {1,10,0} $Now									;HFAI	サンプリング周波数
+;不要		HFAI_SAMPLING_CNT[3] = {1,0,0} $Now										;HFAI	サンプリング回数
+;不要		HFAI_SAMPLING_TMG[3] = {0,0,0} $Now										;HFAI	サンプリングタイミング
+;不要		HFAI_MEASURE_PERIOD[3] = {10,10000,0} $Now								;HFAI	計測周期
+;不要		HFAI_AVG_COUNT[3] = {1,1,0} $Now										;HFAI	平均回数
+;不要		HFAI_AVG_PERIOD[3] = {10,10000,0} $Now									;HFAI	平均周期
+;不要		HFAI_WAVE_TYPE[3] = {1,1,0} $Now										;HFAI	波形種別
+;不要		HFAI_LOCAL_PATH[3] = {"D:\Temp\APC\AE\","D:\Temp\APC\VIB\","D:\Temp\APC\NULL\"} $Now	;HFAI	ローカル保存先ディレクトリ
+;不要		HFAI_LOCAL_DATA_CAP[3] = {400,400,100} $Now								;HFAI	ローカル保存先容量
+;不要		;基板接続設定
+;不要		HFAI_SERVER_IP[3] = { "192.168.22.2", "192.168.23.2", "" } $Now			;HFAI	接続先IPアドレス
+;不要		HFAI_SERVER_PORT[3] = {2121, 2122, 0} $Now								;HFAI	接続先ポート番号
+;不要		HFAI_CLIENT_IP[3] = { "192.168.22.1", "192.168.23.1", "" } $Now			;HFAI	基盤IPアドレス
+;不要		HFAI_CLIENT_SUBNET[3] = {"255.255.255.0","255.255.255.0",""} $Now		;HFAI	基盤サブネット
+;不要		HFAI_CLIENT_GATEWAY[3] = { "192.168.22.2", "192.168.23.2", "" } $Now	;HFAI	基盤ゲートウェイ
+;不要		HFAI_CLIENT_PORT[3] = {2121, 2122, 0} $Now								;HFAI	基盤ポート番号
+;不要		HFAI_SENSOR_TYPE[3] = {"AE","VIB",""} $Now								;HFAI	センサタイプ
+;不要		; AEセンサ用
+;不要		HFAI_CALI_LF = 300 $Now													;HFAI	キャリブレーション下限周波数
+;不要		HFAI_CALI_HF = 600 $Now													;HFAI	キャリブレーション上限周波数
+;不要		; 振動センサ用
+;不要		VIB_RESET_PERIOD = 0 $Now												;HFAI	1秒毎出力時のリセット間隔
+;不要		VIB_OUTPUT_MODE = 0 $Now												;HFAI	出力区間

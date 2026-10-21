@@ -1,0 +1,50 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>K0039: 刀痕檢測 : 偏心錯誤<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>檢出內容</h4></th>
+				<td width="500">為Easy刀痕檢測時<br/>基準線的中心與進行檢測的刀痕中心之間的偏心量大於刀痕檢測Easy設定畫面［3.1.8］中設定的『基準線校正』的允許值<br/>為Advanced刀痕檢測時<br/>基準線的中心與進行檢測的刀痕中心之間的偏心量大於刀痕檢測參數畫面［3.1.8.2］中設定的『偏心量極限值（呼叫操作員時）』的允許值</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>檢測時機</h4></th>
+				<td width="500">在執行刀痕檢測時檢測</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>檢出後機器的動作</h4></th>
+				<td width="500">刀痕檢測停止。X軸在顯微鏡下待機（暫停狀態）</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>異常內容及<br/>確認部位</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">異常情況</th>
+							<th width="150">原因</th>
+							<th width="150">處理</th>
+						</tr>
+						<tr>
+							<td>對畫面進行確認後發現誤識別刀痕線</td>
+							<td>刀痕線的槽底較亮，因此將槽底識別為刀痕邊緣</td>
+							<td>為Easy刀痕檢測時<br/>在暫停校正畫面中按下『F4』按鈕，調出刀痕檢測Easy設定1畫面。按下『F7』按鈕調出光量調整畫面，調整光量<br/>為Advanced刀痕檢測時<br/>在暫停校正畫面中按下『F4』按鈕，調出刀痕檢測參數1畫面。按下『F7』按鈕調出光量調整畫面，調整光量</td>
+						</tr>
+						<tr>
+							<td>故障頻繁發生</td>
+							<td>為Easy刀痕檢測時<br/>刀痕檢測Easy設定畫面［3.1.8］中設定的『基準線校正』的允許值過小<br/>為Advanced刀痕檢測時<br/>刀痕檢測參數畫面［3.1.8.2］中設定的『偏心量極限值（呼叫操作員時）』的允許值過小</td>
+							<td>為Easy刀痕檢測時<br/>修改刀痕檢測Easy設定畫面［3.1.8］中『基準線校正』的數值<br/>為Advanced刀痕檢測時<br/>修改刀痕檢測參數畫面［3.1.8.2］中『偏心量極限值（呼叫操作員時）』的數值</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>故障發生後的<br/>恢復步驟</h4></th>
+				<td width="500">（1）取消警報後顯示故障排除（刀痕檢測）畫面<br/>（2）在故障排除畫面中調出暫停校正畫面，實施基準線調準<br/>（3）按下『START』按鈕繼續切割</td>
+			</tr>
+		</table>
+	</body>
+</html>

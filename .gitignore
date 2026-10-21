@@ -1,21 +1,13 @@
-# OS / 编辑器垃圾
-Thumbs.db
-Desktop.ini
+# 运行时产物（不是程序本体，不该进仓）
 *.log
+socklog.txt
+*.laccdb
 *.tmp
 ~$*
 
-# 万一有人把软件本体拷进来，挡住
-6000/
-stdcd/
-bin/
-sdf/
-cst/
-data/
-ddf/
-dsbin/
-dev/
-*.exe
-*.dll
-*.dmb
-*.zip
+# 系统垃圾
+Thumbs.db
+Desktop.ini
+
+# 我的工作截图（有用的两张已裁进 docs/img）
+shots/

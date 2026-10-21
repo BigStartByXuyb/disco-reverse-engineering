@@ -1,0 +1,458 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=HANSOUCHOUSEI.SDM
+INCLUDE=$INC_ALL_ENA:1
+INCLUDE=$INC_SDS_ENA:1
+
+%%6 SetMinPanel
+NSET COVER_PASS 1
+SSET UNIT $UNIT_MODE
+
+NSET F_BTN_F1:1 20830
+
+%%0 BmpJikuDosa
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE	*01,*02,*03,*04,*05,*06,*07,*08,*09,*10 
+
+ENABLE  *54,*55
+DISABLE	*56
+ENABLE	ENT
+DISABLE *60
+ENABLE *63,*64
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"搬送調整 ハーフカット (2/2)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L60,    , 95, 60, 505, 245,"",,,,,"RGB",,,,,204,255,255 ! LowerArm(Z方向)/mizuiro
+^L61,    ,600, 60, 505, 225,"",,,,,"RGB",,,,,204,255,204 ! UpperArm(Z方向)/midori
+^L62,    , 95,305, 505, 225,"",,,,,"RGB",,,,,204,204,245 ! LowerArm(Y方向)/murasaki
+!^L63,   , 605, 225, 500, 165,"",,,,,"RGB",,,,,204,255,204 ! /midori
+^L65,    ,600,285, 505, 385,"",,,,,"RGB",,,,,255,255,204 ! kiiro
+^L64,    , 95,530, 605, 140,"",,,,,"RGB",,,,,255,204,200 ! pink
+
+! LowerArm
+^L01,^F01,110, 50, 255,  20,"--- Lower Arm (Z方向) ---" ,     ,,,,"RGB",,,,,204,255,255 !mizu
+^L02,^L01,100, 80, 225,  20,"原点位置"                  ,FONT1,,,,"RGB",,,,,204,255,255 !mizu
+^L03,^L01,100,110, 225,  20,"CTワーク位置"              ,FONT1,,,,"RGB",,,,,204,255,255 !mizu
+^L04,^L01,100,140, 225,  20,"STワーク位置"              ,FONT1,,,,"RGB",,,,,204,255,255 !mizu
+^L07,^L01,100,230, 225,  20,"PTワーク位置"              ,FONT1,,,,"RGB",,,,,204,255,255 !mizu		! 6363：LZ/その他：エレベータ
+^L08,^L01,100,260, 225,  20,"   -> PT抜け量"            ,FONT1,,,,"RGB",,,,,204,255,255 !mizu		!
+!^L09/^L10
+
+! UpperArm
+^L11,^F01,620, 70, 255,  20,"--- UpperArm (Z方向) ---"  ,     ,,,,"RGB",,,,,204,255,204 !midori
+^L12,^L11,610,100, 225,  20,"原点位置"                  ,FONT1,,,,"RGB",,,,,204,255,204 !midori
+^L13,^L11,610,130, 225,  20,"CTワーク位置"              ,FONT1,,,,"RGB",,,,,204,255,204 !midori
+^L14,^L11,610,160, 225,  20,"STワーク位置"              ,FONT1,,,,"RGB",,,,,204,255,204 !midori
+^L15,^L11,610,190, 225,  20,"PICK上位置"                ,FONT1,,,,"RGB",,,,,204,255,204 !midori
+^L16,^L11,610,220, 225,  20,"STワークブロー位置"        ,FONT1,,,,"RGB",,,,,204,255,204 !midori
+^L17,^L11,610,250, 225,  20,"FC(インスペクショントレー)",FONT1,,,,"RGB",,,,,204,255,204 !midori
+
+! LowerArm Y
+^L21,^F01,110,295, 255,  20,"--- LowerArm (Y方向) ---"  ,     ,,,,"RGB",,,,,204,204,245
+^L22,^L21,100,325, 225,  20,"原点位置"                  ,FONT1,,,,"RGB",,,,,204,204,245
+^L23,^L21,100,355, 225,  20,"CT位置"                    ,FONT1,,,,"RGB",,,,,204,204,245
+^L24,^L21,100,385, 225,  20,"ST位置"                    ,FONT1,,,,"RGB",,,,,204,204,245
+^L25,^L21,100,415, 225,  20,"PICK受け渡し位置"          ,FONT1,,,,"RGB",,,,,204,204,245
+^L26,^L21,100,445, 225,  20,"待機位置"                  ,FONT1,,,,"RGB",,,,,204,204,245
+^L27,^L21,100,475, 225,  20,"PT位置"                    ,FONT1,,,,"RGB",,,,,204,204,245
+^L28,^L21,100,505, 225,  20,"中心位置(インスペクション)",FONT1,,,,"RGB",,,,,204,204,245
+
+! 軸動作系
+^L70,^L64,130,535,  95,  25,"軸選択"                    ,     ,,,,"RGB",,,,,255,204,200
+^L71,^L70,235,535, 100,  25,"速度"                      ,     ,,,,"RGB",,,,,255,204,200
+^L72,^L71,400,535, 100,  25,"インデックス"              ,     ,,,,"RGB",,,,,255,204,200
+^L73,^L72,565,535, 100,  25,"現在位置"                  ,     ,,,,"RGB",,,,,255,204,200
+
+! 各種ボタン
+! B101 B102 B103 B104		! Manual Sequence
+! B111 B112 B113 B114 B115	! LowerArm関連
+! B116 B117 B118 B119 B120	! UpperArm関連
+! B121 B122 B123 B124 B125	! 
+!      B127 B128 B129 B130	! 
+!      B132 B133 B134 B135	! 
+
+^B101, ^L65,606,292, 120,  70,"ロード"                     ,FONT10,
+^B102,^B101,730,292, 120,  70,"C/T->S/T"                   ,FONT10,
+^B103,^B102,854,292, 120,  70,"アンロード"                 ,FONT10,
+^B104,^B103,978,292, 120,  70,"全ワークの\nアンロード"     ,FONT10,
+
+^B111,^B101,606,367,  90,  45,"ロアアーム\nL <-> R"        ,FONT10,
+^B112,^B111,704,367,  90,  45,"ロアアーム\nBer. ON/OFF"    ,FONT10,
+^B113,^B112,802,367,  90,  45,"ロアアーム\nクランプ"       ,FONT10,
+^B114,^B113,897,367,  90,  95,"Insp.->Loader"              ,FONT10,
+^B115,^B114,997,367,  90,  95,"Loader->Insp."              ,FONT10,
+
+^B116,^B111,606,417,  90,  45,"アッパーアーム\nL<->R"      ,FONT10,
+^B117,^B116,704,417,  90,  45,"アッパーアーム\nBer. ON/OFF",FONT10,
+^B118,^B117,802,417,  90,  45,"アッパーアーム\nクランプ"   ,FONT10,
+!^B119,^B118, +98,  +0,  90,  45,""                          ,FONT10,
+!^B120,^B119, +98,  +0,  90,  45,""                          ,FONT10,
+
+^B121,^B116,606,467,  90,  45,"P.Pクランプ\nUP/DOWN"       ,FONT10,
+^B122,^B121,704,467,  90,  45,"P.Pクランプ\nON/OFF"        ,FONT10,
+^B123,^B122,802,467,  90,  45,"C/T\nバキューム\n(ON/OFF)"  ,FONT10,
+^B124,^B123,900,467,  90,  45,"C/T\nブロー\n(ON/OFF)"      ,FONT10,
+^B125,^B124,998,467,  90,  45,"C/Tクランプ\n(ON/OFF)"      ,FONT10,
+
+^B127,^B122,704,517,  90,  45,"S/Tカバー\nOPEN/CLOSE"      ,FONT10,
+^B128,^B127,802,517,  90,  45,"S/T\n(UP/DOWN)"             ,FONT10,
+^B129,^B128,900,517,  90,  45,"S/T\nバキューム\n(ON/OFF)"  ,FONT10,
+^B130,^B129,998,517,  90,  45,"S/T\nブロー\n(ON/OFF)"      ,FONT10,
+
+^B132,^B127,704,567,  90,  45,"裏面ブロー\nON/OFF"         ,FONT10,
+^B133,^B132,802,567,  90,  45,"ロボット\nピック移動"       ,FONT10,
+^B134,^B133,900,567,  90,  45,"ロボット\nピックVAC\nON/OFF",FONT10,
+^B135,^B134,998,567,  90,  45,"P/T\nVac. ON/OFF"           ,FONT10,
+
+?if NCMP #INTRNAL_ADJ 1
+^F07,^F05,1110,285, 150,  80,"アンロード動作",
+^L90,^F07,1115,305, 140,  30,"カセット内ワーク有無確認",FONT2,,,4
+^K01,^L90,1113,335, 345,  30,"自動制御",CHK_UNLOAD_CST,N,1,0,FONT1,3,,
+?endif
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Carrier Adjust for HalfCut (2/2)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L60,    , 95, 60, 505, 245,"",,,,,"RGB",,,,,204,255,255 ! LowerArm(Z方向)/mizuiro
+^L61,    ,600, 60, 505, 225,"",,,,,"RGB",,,,,204,255,204 ! UpperArm(Z方向)/midori
+^L62,    , 95,305, 505, 225,"",,,,,"RGB",,,,,204,204,245 ! LowerArm(Y方向)/murasaki
+^L65,    ,600,285, 505, 385,"",,,,,"RGB",,,,,255,255,204 ! kiiro
+^L64,    , 95,530, 605, 140,"",,,,,"RGB",,,,,255,204,200 ! pink
+
+! LowerArm
+^L01,^F01,110, 50, 255,  20,"--- Lower Arm (Z) ---"   ,,,,,"RGB",,,,,204,255,255 !mizu
+^L02,^L01,100, 80, 225,  20,"Zero point"              ,,,,,"RGB",,,,,204,255,255 !mizu
+^L03,^L01,100,110, 225,  20,"C/T workpiece position"  ,,,,,"RGB",,,,,204,255,255 !mizu
+^L04,^L01,100,140, 225,  20,"S/T workpiece position"  ,,,,,"RGB",,,,,204,255,255 !mizu
+^L07,^L01,100,230, 225,  20,"P/T workpiece position"  ,,,,,"RGB",,,,,204,255,255 !mizu
+^L08,^L01,100,260, 225,  20,"  -> escape rate"        ,,,,,"RGB",,,,,204,255,255 !mizu
+
+^L11,^F01,620, 70, 255,  20,"--- UpperArm (Z) ---"    ,,,,,"RGB",,,,,204,255,204 !midori
+^L12,^L11,610,100, 225,  20,"Zero point"              ,,,,,"RGB",,,,,204,255,204 !midori
+^L13,^L11,610,130, 225,  20,"C/T workpiece position"  ,,,,,"RGB",,,,,204,255,204 !midori
+^L14,^L11,610,160, 225,  20,"S/T workpiece position"  ,,,,,"RGB",,,,,204,255,204 !midori
+^L15,^L11,610,190, 225,  20,"PICK up position"        ,,,,,"RGB",,,,,204,255,204 !midori
+^L16,^L11,610,220, 225,  20,"back side blow pos.(ST)" ,,,,,"RGB",,,,,204,255,204 !midori
+^L17,^L11,610,250, 225,  20,"FC pos.(for Inspection)" ,,,,,"RGB",,,,,204,255,204 !midori
+
+^L21,^F01,110,295, 255,  20,"--- LowerArm (Y) ---"    ,,,,,"RGB",,,,,204,204,245
+^L22,^L21,100,325, 225,  20,"Zero point"              ,,,,,"RGB",,,,,204,204,245
+^L23,^L21,100,355, 225,  20,"C/T workpiece position"  ,,,,,"RGB",,,,,204,204,245
+^L24,^L21,100,385, 225,  20,"S/T workpiece position"  ,,,,,"RGB",,,,,204,204,245
+^L25,^L21,100,415, 225,  20,"to PICK up position"     ,,,,,"RGB",,,,,204,204,245
+^L26,^L21,100,445, 225,  20,"Wait pos.(PICK can move)",,,,,"RGB",,,,,204,204,245
+^L27,^L21,100,475, 225,  20,"P/T workpiece position"  ,,,,,"RGB",,,,,204,204,245
+^L28,^L21,100,505, 225,  20,"Center (Inspection)"     ,,,,,"RGB",,,,,204,204,245
+
+! 軸動作系
+^L70,^L64,130,535,  95,  25,"Axis Name"               ,,,,,"RGB",,,,,255,204,200
+^L71,^L70,235,535, 100,  25,"Speed"                   ,,,,,"RGB",,,,,255,204,200
+^L72,^L71,400,535, 100,  25,"Index"                   ,,,,,"RGB",,,,,255,204,200
+^L73,^L72,565,535, 100,  25,"Current"                 ,,,,,"RGB",,,,,255,204,200
+
+! 各種ボタン
+^B101, ^L65,606,292, 120,  70,"Load"                   ,FONT10,
+^B102,^B101,730,292, 120,  70,"C/T→S/T"               ,FONT10,
+^B103,^B102,854,292, 120,  70,"Unload"                 ,FONT10,
+^B104,^B103,978,292, 120,  70,"Unload All\n workpieces",FONT10,
+
+^B111,^B101,606,367,  90,  45,"LowerArm\nL <-> R"      ,FONT10,
+^B112,^B111,704,367,  90,  45,"LowerArm\nBer. ON/OFF"  ,FONT10,
+^B113,^B112,802,367,  90,  45,"LowerArm\nClamp"        ,FONT10,
+^B114,^B113,897,367,  90,  95,"Insp.->Loader"          ,FONT10,
+^B115,^B114,997,367,  90,  95,"Loader->Insp."          ,FONT10,
+
+^B116,^B111,606,417,  90,  45,"UpperArm\nL<->R"        ,FONT10,
+^B117,^B116,704,417,  90,  45,"UpperArm\nBer. ON/OFF"  ,FONT10,
+^B118,^B117,802,417,  90,  45,"UpperArm\nClamp"        ,FONT10,
+!^B119,
+!^B120,
+
+^B121,^B116,606,467,  90,  45,"P.PClamp\nUP/DOWN"      ,FONT10
+^B122,^B121,704,467,  90,  45,"P.PClamp\nON/OFF"       ,FONT10
+^B123,^B122,802,467,  90,  45,"C/T Vacuum\n(ON/OFF)"   ,FONT10,
+^B124,^B123,900,467,  90,  45,"C/T Blow\n(ON/OFF)"     ,FONT10,
+^B125,^B124,998,467,  90,  45,"C/T Clamp\n(ON/OFF)"    ,FONT10,
+
+^B127,^B122,704,517,  90,  45,"S/T Cover\nOPEN/CLOSE"  ,FONT10
+^B128,^B127,802,517,  90,  45,"S/T\n(UP/DOWN)"         ,FONT10,
+^B129,^B128,900,517,  90,  45,"S/T Vacuum\n(ON/OFF)"   ,FONT10,
+^B130,^B129,998,517,  90,  45,"S/T Blow\n(ON/OFF)"     ,FONT10,
+
+^B132,^B127,704,567,  90,  45,"Back side blow\nON/OFF" ,FONT10
+^B133,^B132,802,567,  90,  45,"RobotPick\nFront/Rear"  ,FONT10
+^B134,^B133,900,567,  90,  45,"RobotPick\nVAC ON/OFF"  ,FONT10
+^B135,^B134,998,567,  90,  45,"P/T\nVAC ON/OFF"        ,FONT10
+
+?if NCMP #INTRNAL_ADJ 1
+^F07,^F05,1110,285, 150,  80,"Unload operation",
+^L90,^F07,1115,305, 140,  30,"Check for presence of work in cassette",FONT2
+^K01,^L90,1113,335, 345,  30,"Automatic control",CHK_UNLOAD_CST,N,1,0,FONT1,3,,
+?endif
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!^B11,^F02,872, 20,134, 70,"Start",
+!^B12,^F02,872,100,134, 70,"Stop",
+!^B13,^F02,872,180,134, 70,"",
+!new cassett
+^B14,^F02,1118,440, 134,  70,"",FONT7,20710
+!Enter
+^B15,^F02,1118,518, 134,  70,"",,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",,1216
+
+! 縦の間隔：40*9=360
+
+! 軸動作系
+^B20,^L64,100,561,  95,  25,"LowerArm(Z)",FONT2,#BMP_JIKUDOSA[#AXIS_DOKO_O]
+^T30,^B20,205,561, 110,  25,IDX_INDEXSPEED[#AXIS_DOKO_O],N,8.3,MM,0,,RYL,GE=0,LE=#MAX_SPEED[#AXIS_DOKO_O],
+^T31,^T30,370,561, 110,  25,IDX_INDEXSIZE[ #AXIS_DOKO_O],N,7.3,MM,0,,RYL,,,
+^T32,^T31,535,561, 110,  25,IDX_CURRENTPOS[#AXIS_DOKO_O],N,7.3,MM,2,,RYL,,,
+^L30,^T30,320,566,  50,  20,MMS[0],,,,,"RGB",,,,,255,204,200
+^L31,^T31,485,566,  50,  20,MM[ 0],,,,,"RGB",,,,,255,204,200
+^L32,^T32,650,566,  50,  20,MM[ 0],,,,,"RGB",,,,,255,204,200
+
+^B21,^B20,100,589,  95,  25,"UpperArm(Z)",FONT2,#BMP_JIKUDOSA[#AXIS_DOKO_P]
+^T33,^B21,205,589, 110,  25,IDX_INDEXSPEED[#AXIS_DOKO_P],N,8.3,MM,0,,RYL,GE=0,LE=#MAX_SPEED[#AXIS_DOKO_P],
+^T34,^T33,370,589, 110,  25,IDX_INDEXSIZE[ #AXIS_DOKO_P],N,7.3,MM,0,,RYL,,,
+^T35,^T34,535,589, 110,  25,IDX_CURRENTPOS[#AXIS_DOKO_P],N,7.3,MM,2,,RYL,,,
+^L33,^T33,320,594,  50,  20,MMS[0],,,,,"RGB",,,,,255,204,200
+^L34,^T34,485,594,  50,  20,MM[ 0],,,,,"RGB",,,,,255,204,200
+^L35,^T35,650,594,  50,  20,MM[ 0],,,,,"RGB",,,,,255,204,200
+
+^B22,^B21,100,617,  95,  25,"LowerArm(Y)",FONT2,#BMP_JIKUDOSA[#AXIS_DOKO_B]
+^T36,^B22,205,617, 110,  25,IDX_INDEXSPEED[#AXIS_DOKO_B],N,8.3,MM,0,,RYL,GE=0,LE=#MAX_SPEED[#AXIS_DOKO_B],
+^T37,^T36,370,617, 110,  25,IDX_INDEXSIZE[ #AXIS_DOKO_B],N,7.3,MM,0,,RYL,,,
+^T38,^T37,535,617, 110,  25,IDX_CURRENTPOS[#AXIS_DOKO_B],N,7.3,MM,2,,RYL,,,
+^L36,^T36,320,622,  50,  20,MMS[0],,,,,"RGB",,,,,255,204,200
+^L37,^T37,485,622,  50,  20,MM[ 0],,,,,"RGB",,,,,255,204,200
+^L38,^T38,650,622,  50,  20,MM[ 0],,,,,"RGB",,,,,255,204,200
+
+!LowerArm(Z)-Data
+!^L02,"原点位置"
+^T02,^L02,325, 80, 100,  23,HOME_POS_HC[#AXIS_DOKO_O],N, 8.3 ,MM,0,,RYL,,,
+^L52,^T02,430, 80, 45,  20, MM[ 0],,,,,"RGB",,,,,204,255,255 !mizu
+
+!^L03,"CTワーク位置"
+^T03,^L03,325,110, 100,  25,CT_WORK_POSO_HC,N, 8.3 ,MM,0,,RYL,,,
+^L53,^T03,430,110, 45,  20, MM[ 0],,,,,"RGB",,,,,204,255,255 !mizu
+
+!^L04,"STワーク位置"
+^T04,^L04,325,140, 100,  25,ST_WORK_POSO_HC,N, 8.3 ,MM,0,,RYL,,,
+^L54,^T04,430,140, 45,  20, MM[ 0],,,,,"RGB",,,,,204,255,255 !mizu
+
+!^L05,"フレームセンタリング位置"
+!^L07,"PTワーク位置"
+^T07,^L07,325,230, 100,  25,PT_WORK_POSO_HC,N, 8.3 ,MM,0,,RYL,,,
+^L57,^T07,430,230,  45,  20,MM[ 0],,,,,"RGB",,,,,204,255,255 !mizu
+^T08,^L08,325,260, 100,  25,PT_RELEASE_POSO_HC,N, 8.3 ,MM,0,,RYL,GE=0,LE=5000000	!でかすぎると衝突します
+^L58,^T08,430,260,  45,  20,MM[ 0],,,,,"RGB",,,,,204,255,255 !mizu
+
+!Set Button & Move Button
+^B42,^L52,525, 75,  48,  25,"MOVE",FONT2,,,,  !LZ C/T Pos Move
+^B33,^L53,475,105,  48,  25,""    ,FONT2,3210	!LZ C/T Pos Set
+^B43,^B33,525,105,  48,  25,"MOVE",FONT2,,,,  !LZ C/T Pos Move
+^B34,^L54,475,135,  48,  25,""    ,FONT2,3210 !LZ S/T Pos Set
+^B44,^B34,525,135,  48,  25,"MOVE",FONT2,,,,  !LZ S/T Pos Move
+^B37,^L57,475,225,  45,  25,""    ,FONT2,3210 !LZ P/T Pos Set
+^B47,^B37,525,225,  48,  25,"MOVE",FONT2,,,,  !LZ P/T Pos Move
+^B38,^L58,475,255,  45,  25,""    ,FONT2,3210 !LZ P/T Release Pos Set
+^B48,^B38,525,255,  48,  25,"MOVE",FONT2,,,,  !LZ P/T Release Pos Move
+
+!UpperArm(Z)-Data
+!^L12,"原点位置"
+^T12,^L12,835,100, 100,  25,HOME_POS[#AXIS_DOKO_P],N, 8.3,MM,,,RYL,,,
+^L82,^T12,940,100,  45,  20,MM[0],,,,,"RGB",,,,,204,255,204 !midori
+
+!^L13,"CTワーク位置"
+^T13,^L13,835,130, 100,  25,CT_WORK_POSP_HC       ,N, 8.3,MM,0,,RYL,,,
+^L83,^T13,940,130,  45,  20,MM[0],,,,,"RGB",,,,,204,255,204 !midori
+
+!^L14,"STワーク位置"
+^T14,^L14,835,160, 100,  25,ST_WORK_POSP_HC       ,N, 8.3,MM,0,,RYL,,,
+^L84,^T14,940,160,  45,  20,MM[0],,,,,"RGB",,,,,204,255,204 !midori
+
+!^L15,"PICK受け渡し位置",
+^T15,^L15,835,190, 100,  25,CENTER_POSP_HC        ,N, 8.3,MM,0,,RYL,,,
+^L85,^T15,940,190,  45,  20,MM[0],,,,,"RGB",,,,,204,255,204 !midori
+
+!^L16,"ST上裏面ブロー位置"
+^T16,^L16,835,220, 100,  25,ST_BLOW_POSP_HC       ,N, 8.3,MM,0,,RYL,,,
+^L86,^T16,940,220,  45,  20,MM[0],,,,,"RGB",,,,,204,255,204 !midori
+
+!^L17,"FC(インスペクショントレー)",
+^T17,^L17,835,250, 100,  25,FLAMEC_POSP_HC        ,N, 8.3,MM,0,,RYL,,,
+^L87,^T17,940,250,  45,  20,MM[0],,,,,"RGB",,,,,204,255,204 !midori
+
+!Set Button & Move Button
+^B82,^L82,1035, 95,  48,  25,"MOVE",FONT2,,,,  !UZ UPEND Move
+^B73,^L83,985,125,  48,  25,""    ,FONT2,3210 !UZ C/T Pos Set
+^B83,^B73,1035,125,  48,  25,"MOVE",FONT2,,,,  !UZ C/T Pos Move
+^B74,^L84,985,155,  48,  25,""    ,FONT2,3210 !UZ S/T Pos Set
+^B84,^B74,1035,155,  48,  25,"MOVE",FONT2,,,,  !UZ S/T Pos Move
+
+^B75,^L85,985,185,  48,  25,""    ,FONT2,3210 !UZ To Pick Pos Set
+^B85,^B75,1035,185,  48,  25,"MOVE",FONT2,,,,  !UZ To Pick Pos Move
+^B76,^L86,985,215,  48,  25,""    ,FONT2,3210 !UZ Back Side Blow On S/T Set
+^B86,^B76,1035,215,  48,  25,"MOVE",FONT2,,,,  !UZ Back Side Blow On S/T Move
+^B77,^L87,985,245,  48,  25,""    ,FONT2,3210 !UZ Inspection Set
+^B87,^B77,1035,245,  48,  25,"MOVE",FONT2,,,,  !UZ Inspection Move
+
+!LowerY
+^T22,^L22,325,325, 100,  25,HOME_POS[#AXIS_DOKO_B],N, 8.3,MM,0,,RYL,,,
+^L92,^T22,430,325,  45,  20,MM[0],,,,,"RGB",,,,,204,204,245
+
+!^L23,"CT位置"
+^T23,^L23,325,355, 100,  25,CT_VAC_POSC_HC        ,N, 8.3,MM,0,,RYL,,,
+^L93,^T23,430,355,  45,  20,MM[0],,,,,"RGB",,,,,204,204,245
+
+!^L24,"ST位置"
+^T24,^L24,325,385, 100,  25,ST_VAC_POSC_HC        ,N, 8.3,MM,0,,RYL,,,
+^L94,^T24,430,385,  45,  20,MM[0],,,,,"RGB",,,,,204,204,245
+
+!^L25,"フレームセンタリング位置"
+^T25,^L25,325,415, 100,  25,CENTER_POSC_HC        ,N, 8.3,MM,0,,RYL,,,
+^L95,^T25,430,415,  45,  20,MM[0],,,,,"RGB",,,,,204,204,245
+
+!^L26,"待機位置(フレーム検出位置)"
+^T26,^L26,325,445, 100,  25,WAIT_POSC_HC          ,N, 8.3,MM,0,,RYL,,,
+^L96,^T26,430,445,  45,  20,MM[0],,,,,"RGB",,,,,204,204,245
+
+!^L27,"PT位置",
+^T27,^L27,325,475, 100,  25,PT_POSC_HC            ,N, 8.3,MM,0,,RYL,,,
+^L97,^T27,430,475,  45,  20,MM[0],,,,,"RGB",,,,,204,204,245
+
+!^L28,"中心位置(インスペクション)"
+^T28,^L28,325,505, 100,  25,CENTER_POSC[1]        ,N, 8.3,MM,0,,RYL,,,
+^L98,^T28,430,505,  45,  20,MM[0],,,,,"RGB",,,,,204,204,245
+
+!^B47,^F01,360, 215, 50, 25,"",FONT2,3210
+^B62,^L92,525,320,  48,  25,"MOVE",FONT2,,,,
+^B53,^L93,475,350,  48,  25,""    ,FONT2,3210
+^B63,^B53,525,350,  48,  25,"MOVE",FONT2,,,,
+^B54,^L94,475,380,  48,  25,""    ,FONT2,3210
+^B64,^B54,525,380,  48,  25,"MOVE",FONT2,,,,
+^B55,^L95,475,410,  48,  25,""    ,FONT2,3210
+^B65,^B55,525,410,  48,  25,"MOVE",FONT2,,,,
+^B56,^L96,475,440,  48,  25,""    ,FONT2,3210
+^B66,^B56,525,440,  48,  25,"MOVE",FONT2,,,,
+^B57,^L97,475,470,  48,  25,""    ,FONT2,3210
+^B67,^B57,525,470,  48,  25,"MOVE",FONT2,,,,
+^B58,^L98,475,500,  48,  25,""    ,FONT2,3210
+^B68,^B58,525,500,  48,  25,"MOVE",FONT2,,,,
+
+?if %%0 FOUPCheck "OPTION"
+^K01,^L00,1120,410, 130,  25,"FOUP Opener"     ,FOUP_PASS  ,S,"YES","NO",,2,,
+?endif
+
+
+@FKEY
+^*54,DLLNORTN IODll ExitIOView ,NSET FRAME_SIZE #LCL_BK_FRAME_SIZE,%%2 SetFoupPass,%%0 RunCmd "HANSOUCHOUSEI INTERNAL_OPERATION END", MENU J_MAINHC.SDF
+^ENT,UPDATE_VM,%%1 DmWrite "$ENV_DATA JIKU DAT $ENV_DDF JIKU DDF",%%1 DmWrite "$ENV_DATA MAKER DAT $ENV_DDF MAKER DDF",%%1 DmWrite "$ENV_DATA MACHINE DAT $ENV_DDF MACHINE DDF"
+
+^B14,=^*14
+^B16,=^*54
+^B15,=^ENT
+
+^B20,SSET JIKUNAME O,%%0 BmpJikuDosa,DISP_BTN
+^B21,SSET JIKUNAME P,%%0 BmpJikuDosa,DISP_BTN
+^B22,SSET JIKUNAME B,%%0 BmpJikuDosa,DISP_BTN
+
+! Lower Z
+^B33, %%0 WMAuto "HANSOUCHOUSEI SET_LOWER_Z CT_HC",%%1 DmWrite "$ENV_DATA MAKER DAT $ENV_DDF MAKER DDF",READ_VMTEXT
+^B34, %%0 WMAuto "HANSOUCHOUSEI SET_LOWER_Z ST_HC",%%1 DmWrite "$ENV_DATA MAKER DAT $ENV_DDF MAKER DDF",READ_VMTEXT
+^B42, %%0 WMAuto "FULLAUTO MOVE_LARM UP SPDCHG=MANUAL"
+^B43, %%0 WMAuto "FULLAUTO MOVE_LARM DOWN SPDCHG=MANUAL"
+^B44, %%0 WMAuto "FULLAUTO MOVE_LARM DOWN SPDCHG=MANUAL"
+^B45, %%0 WMAuto "FULLAUTO MOVE_LARM FCDOWN SPDCHG=MANUAL"
+^B36,SVTEXT ^T44,%%1 DmWrite "$ENV_DATA MAKER DAT $ENV_DDF MAKER DDF",READ_VMTEXT
+
+^B37, %%0 WMAuto "HANSOUCHOUSEI SET_LOWER_Z PT_HC",%%1 DmWrite "$ENV_DATA MAKER DAT $ENV_DDF MAKER DDF",READ_VMTEXT
+^B38, %%0 WMAuto "HANSOUCHOUSEI SET_LOWER_Z PT_ESC_HC",%%1 DmWrite "$ENV_DATA MAKER DAT $ENV_DDF MAKER DDF",READ_VMTEXT
+^B47, %%0 WMAuto "FULLAUTO MOVE_LARM PTDOWN SPDCHG=MANUAL"
+^B48, %%0 WMAuto "FULLAUTO MOVE_LARM PT_RLS SPDCHG=MANUAL"
+
+! Upper Z
+^B73, %%0 WMAuto "HANSOUCHOUSEI SET_UPPER_Z CT_HC",%%1 DmWrite "$ENV_DATA MAKER DAT $ENV_DDF MAKER DDF",READ_VMTEXT
+^B74, %%0 WMAuto "HANSOUCHOUSEI SET_UPPER_Z ST_HC",%%1 DmWrite "$ENV_DATA MAKER DAT $ENV_DDF MAKER DDF",READ_VMTEXT
+^B75, %%0 WMAuto "HANSOUCHOUSEI SET_UPPER_Z WT_HC",%%1 DmWrite "$ENV_DATA MAKER DAT $ENV_DDF MAKER DDF",READ_VMTEXT
+^B76, %%0 WMAuto "HANSOUCHOUSEI SET_UPPER_Z ST_BLOW_HC",%%1 DmWrite "$ENV_DATA MAKER DAT $ENV_DDF MAKER DDF",READ_VMTEXT
+^B77, %%0 WMAuto "HANSOUCHOUSEI SET_UPPER_Z FC_HC",%%1 DmWrite "$ENV_DATA MAKER DAT $ENV_DDF MAKER DDF",READ_VMTEXT
+
+^B82,%%0 WMAuto "FULLAUTO MOVE_UARM UP SPDCHG=MANUAL"
+^B83,%%0 WMAuto "FULLAUTO MOVE_UARM DOWN SPDCHG=MANUAL"
+^B84,%%0 WMAuto "FULLAUTO MOVE_UARM DOWN SPDCHG=MANUAL"
+^B85,%%0 WMAuto "FULLAUTO MOVE_UARM WTDOWN SPDCHG=MANUAL"
+^B86,%%0 WMAuto "FULLAUTO MOVE_UARM ST_BLOW SPDCHG=MANUAL"
+^B87,%%0 WMAuto "FULLAUTO MOVE_UARM FCDOWN SPDCHG=MANUAL"
+
+^B53, %%0 WMAuto "HANSOUCHOUSEI SET_LOWER_Y CT_HC",%%1 DmWrite "$ENV_DATA MAKER DAT $ENV_DDF MAKER DDF",READ_VMTEXT
+^B54, %%0 WMAuto "HANSOUCHOUSEI SET_LOWER_Y ST_HC",%%1 DmWrite "$ENV_DATA MAKER DAT $ENV_DDF MAKER DDF",READ_VMTEXT
+^B55, %%0 WMAuto "HANSOUCHOUSEI SET_LOWER_Y WT_HC",%%1 DmWrite "$ENV_DATA MAKER DAT $ENV_DDF MAKER DDF",READ_VMTEXT
+^B56, %%0 WMAuto "HANSOUCHOUSEI SET_LOWER_Y WAIT_HC",%%1 DmWrite "$ENV_DATA MAKER DAT $ENV_DDF MAKER DDF",READ_VMTEXT
+^B57, %%0 WMAuto "HANSOUCHOUSEI SET_LOWER_Y PT_HC",%%1 DmWrite "$ENV_DATA MAKER DAT $ENV_DDF MAKER DDF",READ_VMTEXT
+^B58, %%0 WMAuto "HANSOUCHOUSEI SET_LOWER_Y CENTER_HC",%%1 DmWrite "$ENV_DATA MAKER DAT $ENV_DDF MAKER DDF",READ_VMTEXT
+
+^B62,%%0 WMAuto "FULLAUTO MOVE_LARM ORG SPDCHG=MANUAL"
+^B63,%%0 WMAuto "FULLAUTO MOVE_LARM CT SPDCHG=MANUAL"
+^B64,%%0 WMAuto "FULLAUTO MOVE_LARM ST SPDCHG=MANUAL"
+^B65,%%0 WMAuto "FULLAUTO MOVE_LARM WT SPDCHG=MANUAL"
+^B66,%%0 WMAuto "FULLAUTO MOVE_LARM WAIT SPDCHG=MANUAL"
+^B67,%%0 WMAuto "FULLAUTO MOVE_LARM PT SPDCHG=MANUAL"
+^B68,%%0 WMAuto "FULLAUTO MOVE_LARM FC SPDCHG=MANUAL"
+
+!各種ボタン
+! 1段目
+?if NCMP #INTRNAL_ADJ 0
+^B101,NSET INITIALF 1,%%0 Initial,%%0 Err,UPDATE_VM,%%0 FrameSizeCheck,%%0 CAuto "FULLAUTO LOAD SPDCHG=MANUAL"
+^B103,NSET INITIALF 1,%%0 Initial,%%0 Err,UPDATE_VM,%%0 FrameSizeCheck,%%0 CAuto "FULLAUTO UNLOAD SPDCHG=MANUAL"
+^B104,NSET INITIALF 1,%%0 Initial,%%0 Err,UPDATE_VM,%%0 FrameSizeCheck,%%0 CAuto "FULLAUTO ALLUNLOAD SPDCHG=MANUAL"
+?else
+^B101,NSET INITIALF 1,%%0 Initial,%%0 Err,UPDATE_VM,%%0 FrameSizeCheck,%%0 CAuto "FULLINTERNAL LOAD SPDCHG=MANUAL"
+^B103,NSET INITIALF 1,%%0 Initial,%%0 Err,UPDATE_VM,%%0 FrameSizeCheck,%%0 CAuto "FULLINTERNAL UNLOAD SPDCHG=MANUAL"
+^B104,NSET INITIALF 1,%%0 Initial,%%0 Err,UPDATE_VM,%%0 FrameSizeCheck,%%0 CAuto "FULLINTERNAL ALLUNLOAD SPDCHG=MANUAL"
+?endif	
+^B102,NSET INITIALF 1,%%0 Initial,%%0 Err,UPDATE_VM,%%0 CWAuto "CTVAC ON",%%0 CWAuto "COMMON CTINIT",%%0 CAuto "FULLAUTO TOCLN SPDCHG=MANUAL"
+
+! 2段目
+^B111,%%0 CAuto "FULLAUTO MOVE_LARM SPDCHG=MANUAL"
+^B112,%%0 WMAuto "HANSOUCHOUSEI L_BEL"
+ 	^B113,%%0 WMAuto "HANSOUCHOUSEI L_CLMP"
+^B114,NSET INITIALF 1,%%0 Initial,%%0 Err,UPDATE_VM,%%0 FrameSizeCheck,%%0 CAuto "FULLAUTO LOAD_INSP SPDCHG=MANUAL"
+^B115,NSET INITIALF 1,%%0 Initial,%%0 Err,UPDATE_VM,%%0 FrameSizeCheck,%%0 CAuto "FULLAUTO UNLOAD_INSP SPDCHG=MANUAL"
+
+! 3段目
+^B116,%%0 CAuto "FULLAUTO MOVE_UARM SPDCHG=MANUAL"
+^B117,%%0 WMAuto "HANSOUCHOUSEI U_BEL"
+^B118, %%0 WMAuto "HANSOUCHOUSEI U_CLMP"
+
+! 4段目
+^B121,%%0 WMAuto "HANSOUCHOUSEI CLAMP_UPDOWN"
+^B122,%%0 WMAuto "HANSOUCHOUSEI CLAMP_ONOFF"
+^B123,%%0 CAuto "HANSOUCHOUSEI CT_VAC"		! Dataの更新やX移動してほしくないのでCtVacは使いません
+^B124,%%0 CAuto "HANSOUCHOUSEI CT_BLOW"		! 同上
+^B125,%%0 WMAuto "HANSOUCHOUSEI CT_CLAMP_ONOFF"
+
+! 5段目
+^B127,%%0 WMAuto "HANSOUCHOUSEI SP_COVER"
+^B128,%%0 WMAuto "HANSOUCHOUSEI MOVE_ST"
+^B129,%%0 CAuto "HANSOUCHOUSEI ST_VAC"		! Dataの更新やX移動してほしくないのでCtVacは使いません
+^B130,%%0 CAuto "HANSOUCHOUSEI ST_BLOW"		! 同上
+
+! 6段目
+^B132,%%0 WMAuto "HANSOUCHOUSEI SP_BACK_BLOW"
+^B133,%%0 WMAuto "HANSOUCHOUSEI ROBOTPIC_MOVE"
+^B134,%%0 WMAuto "HANSOUCHOUSEI ROBOTPIC_VAC"
+^B135,%%0 WMAuto "HANSOUCHOUSEI PT_VAC"
+
+@LOOP
+%%0 RunProc "CNTREAD AXIS"
+
+@END
+

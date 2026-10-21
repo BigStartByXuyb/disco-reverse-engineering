@@ -1,0 +1,145 @@
+!-------------------------------------------------------------------------
+!	Z軸繰り返し精度測定画面
+!		自動測定システム用です。J_ZREP.SSR を参照
+!-------------------------------------------------------------------------
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+%%0 ComClr
+SSET UNIT MM
+
+@MAIN
+DISABLE *0A,*0B
+DISABLE	*01,*02,*03,*04,*05,*06,*07,*08,*09,*10
+DISABLE *DEV_OPEN
+DISABLE	*11,*12,*13,*14,*15,*16,*17,*18,*19,*20
+DISABLE *21,*22,*23,*24,*25,*26,*27,*28,*29,*30
+DISABLE *31,*32,*33,*34,*35,*36,*37,*38,*39,*40
+DISABLE	*41,*42,*43,*44
+DISABLE	*54,*56,ENT
+ENABLE	*55
+
+@FIELD.JAPANESE
+! ﾒｲﾝ
+^L00,,  5,  0, 1100,  40,"治具  自動Ｚ軸繰り返し (J_AUTOZ)",FONT4,0,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,130, 90, 180,  20,"軸名称"
+^L02,^L01,130,120, 180,  20,"Zインデックス"
+^L03,^L02,130,150, 180,  20,"Z速度"
+^L04,^L03,130,180, 180,  20,"待ち時間(アップ側)"
+^L05,^L04,130,210, 180,  20,"待ち時間(ダウン側)"
+^L06,^L05,130,240, 180,  20,"繰り返し"
+^L07,^L06,405,240,  65,  20,"回"
+^L08,^F01,110,600, 110,  20,"状態"
+^L09,^L06,550,240,  65,  20,"現在"
+^L10,^L09,710,240, 135,  20,"回"
+! ｽｹｰﾙ
+^F02,^F01,130,415, 200, 120,"スケール"
+^L11,^F02,140,450,  30,  20,"Z1"
+^L12,^L11,140,490,  30,  20,"Z2"
+! ﾄﾞﾗｲﾊﾞのｶｳﾝﾄ
+^F03,^F02,340,415, 200, 120,"ドライバのカウント"
+^L13,^F03,350,450,  30,  20,"Z1"
+^L14,^L13,350,490,  30,  20,"Z2"
+
+@FIELD
+! ﾒｲﾝ
+^L00,,  5,  0, 1100,  40,"JIG  Z-REPEAT  (J_AUTOZ)",FONT4,0,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,130, 90, 180,  20,"Axis name"
+^L02,^L01,130,120, 180,  20,"Index"
+^L03,^L02,130,150, 180,  20,"Speed"
+^L04,^L03,130,180, 180,  20,"Wait time(up)"
+^L05,^L04,130,210, 180,  20,"Wait time(down)"
+^L06,^L05,130,240, 180,  20,"Repeat"
+^L07,^L06,405,240,  65,  20,"times"
+^L08,^F01,110,600, 110,  20,"Status"
+^L09,^L06,550,240,  65,  20,"Now"
+^L10,^L09,710,240, 135,  20,"times"
+! ｽｹｰﾙ
+^F02,^F01,130,415, 200, 120,"Scales"
+^L11,^F02,140,450,  30,  20,"Z1"
+^L12,^L11,140,490,  30,  20,"Z2"
+! ﾄﾞﾗｲﾊﾞのｶｳﾝﾄ
+^F03,^F02,340,415, 200, 120,"Driver counts"
+^L13,^F03,350,450,  30,  20,"Z1"
+^L14,^L13,350,490,  30,  20,"Z2"
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,0,$TITLE_C,5,$TITLE_BACK_C
+! X = 0 
+! Y = 1 
+! Z = 2 
+! T = 3 
+! N = 4 
+! F = 5 
+! C = 6 
+! E = 7 
+! S = 8 
+! V = 10
+! W = 11
+! 右側ﾌﾚｰﾑ
+!Exit
+^B16,^F01,1118,596, 134,  70,"",FONT7,1216
+
+!Start
+!	^B11,^F02,872, 20,134, 70,"",FONT7,1211
+!	!Stop
+!	^B12,^F02,872,100,134, 70,"",FONT7,1212
+!	!Enter
+!	^B15,^F02,872,340,134, 70,"",FONT7,1215
+
+! ﾒｲﾝ
+!^T01,^F01,195, 45, 80, 25,JIG_ZREP_AX,S,80,*,2
+^T01,,310, 85,   90,  25,JATM_ZREP_AX,S,80,*,2
+
+!^T02,^L01,    ,    ,  80, 25,JIG_INDEX_Z,N,7.3,MM,2
+^T02,,310,115,   90,  25,JATM_INDEX_Z,N,7.3,MM,2
+^L11,^T02,405,120,   30,  20,MM[0]
+
+!^T03,^L01,    ,    ,  80, 25,JIG_SPD_Z,N,7.3,MM,2
+^T03,,310,145,   90,  25,JATM_SPD_Z,N,7.3,MM,2
+^L12,^T03,405,150,   55,  20,MMS[0]
+
+!^T04,^L01,    ,    ,  80, 25,JIG_WAIT_ZUP,N,7,*,2
+^T04,,310,175,   90,  25,JATM_WAIT_ZUP,N,7,*,2
+^L13,^T04,405,180,   90,  20,"ms"
+
+!^T05,^L01,    ,    ,  80, 25,JIG_WAIT_Z,N,7,*,2
+^T05,,310,205,   90,  25,JATM_WAIT_Z,N,7,*,2
+^L14,^T05,405,210,   90,  20,"ms"
+
+!^T06,^L01,    ,    ,  80, 25,JIG_REP_Z,N,7,*,2
+^T06,,310,235,   90,  25,JATM_REP_Z,N,7,*,2
+
+!^T08,^L01,    ,    , 582, 25,JIG_MSG,S,50,*,2
+^T08,,110,625,  665,  25,JATM_MSG,S,50,*,2
+
+!^T09,^L01,    ,    ,  80, 25,JIG_ZREPCNT,N,3,*,2
+^T09,,615,235,   90,  25,JATM_ZREPCNT,N,3,*,2
+
+! ｽｹｰﾙ
+^T11,,170,445,  110,  25,IDX_CURRENTPOS[2],N,10.6,MM,2
+^L15,^T11,285,450,   30,  20,MM[0]
+^T12,,170,485,  110,  25,IDX_CURRENTPOS[11],N,10.6,MM,2
+^L16,^T12,285,490,   30,  20,MM[0]
+! ﾄﾞﾗｲﾊﾞのｶｳﾝﾄ
+^T13,,380,445,  110,  25,IDX_CURRENTPOS2[2],N,10.6,MM,2
+^L17,^T13,495,450,   30,  20,MM[0]
+^T14,,380,485,  110,  25,IDX_CURRENTPOS2[11],N,10.6,MM,2
+^L18,^T14,495,490,   30,  20,MM[0]
+
+@FKEY
+!^B16,SSET J_EXITSDF $PRESENT_SDF,NSET JIG_EXIT 1,%%0 EqWait "MANU_FLAG 0" && MENU $PREJ_SDF
+^B16,SSET JATM_EXITSDF $PRESENT_SDF,NSET JATM_EXIT 1,%%0 EqWait "MANU_FLAG 0" && MENU $JATM_PREJ_SDF
+
+@LOOP
+!%%0 RunProc "CNTREAD ZW",NCMP #J_AUTOF 1,NSET J_AUTOF 0,MENU $J_AUTOMES
+!%%0 RunProc "CNTREAD ZW",NCMP #JATM_AUTOF 1,NSET JATM_AUTOF 0,MENU $JATM_AUTOMES
+?if NCMP #JATM_F_CNTREAD 1
+%%0 RunProc "CNTREAD AXIS ZW",NCMP #JATM_AUTOF 1,NSET JATM_AUTOF 0,MENU $JATM_AUTOMES
+?else
+%%0 RunProc "CNTREAD ZW",NCMP #JATM_AUTOF 1,NSET JATM_AUTOF 0,MENU $JATM_AUTOMES
+?endif
+
+@END
+

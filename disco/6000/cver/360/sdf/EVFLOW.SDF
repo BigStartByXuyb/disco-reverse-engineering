@@ -1,0 +1,1336 @@
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+%%6 SetMinPanel
+SSET UNIT $UNIT_MODE
+@MAIN
+DISABLE *01,*02,*03,*04,*05,*06,*07,*08,*09,*10,*55,*56,*80,*81,*96,ENT
+ENABLE *54
+@FIELD.JAPANESE
+
+^L00,,  5,  0,1260,  40,"愗嶍悈挷惍 棳検    (6.7)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!曽朄:奐搙/棳検
+^F05,^F02,1110, 55, 150, 100,"Type",
+^O01,^F05,1115, 85, 140,  25,"奐搙愝掕",FLOW_CTRL_TYPE,N,0,,NSET FLOW_CTRL_TYPE 0,%%0 CWAuto1 "WATER SETVPOS",MENU MENU67.SDF
+^O02,^F05,1115,120, 140,  25,"棳検愝掕",FLOW_CTRL_TYPE,N,1,,NSET FLOW_CTRL_TYPE 1,%%0 CWAuto1 "WATER SETPARAM",MENU WATER_FLOW_CTRL.SDF
+
+?if #MONITOR_OPEN == 0
+!--------------------------------------------------------------------------------------------------
+!	儌僯僞乕僋儘乕僘乮捠忢埵抲乯忋壓昞帵
+!--------------------------------------------------------------------------------------------------
+!-----------------  Z1 ------------------------------
+^F02,,100, 50, #LCL_WIDTH, #LCL_HEIGHT,"Z1",FONT6
+^L40,^F02,110, 80,175,  40,"挷惍僲僘儖"
+?if #FLOW_CTRL_TYPE == 0
+^C00,^L40,265, 70, 160, 150,SELECT_NOZZLE[0],N,20,*,FONT0,30,,1,#SELECT_NOZZLE[0],,UPDATE_VM,%%0 CWAuto1 "WATER SETVPOS",RENEWAL
+^L80,^L40,110,110, 480,  30,"僶儖僽奐搙愝掕(%)",FONT0
+^L01,^L40,110,230,  70,  25,"尰嵼偺奐搙",FONT1
+?else
+^C00,^L40,265, 70, 160, 150,SELECT_NOZZLE[0],N,20,*,FONT0,30,,1,#SELECT_NOZZLE[0],,UPDATE_VM,%%0 CWAuto1 "WATER SETPARAM",RENEWAL
+^L80,^L40,110,110, 480,  30,"棳検愝掕(L/Min)",FONT0
+^L01,^L40,110,230,  70,  25,"尰嵼偺棳検",FONT1
+^L32,^L01,110,190,  70,  25,"栚昗棳検",FONT1
+^L30,^L01,110,270,  70,  25,"壓尷愝掕",FONT1
+?endif
+!攝楍斣崋偲摨偠抣偺帪偲-1偺帪偵悈傪弌偡傛偆偵偡傞
+^D11,^C00,"慡偰",-1
+^D12,^C00,"僽儗乕僪僋乕儔乕",0
+^D13,^C00,"僔儍儚乕",2
+^D14,^C00,"僗僾儗乕",3
+
+! _FLOW_INDEP_CTRL >>>>>
+!^L02,^L80, +85, +30, 110,  25," 僽儗乕僪",FONT1
+!^L03,^L02,  -5, +20,  70,  25,"  僋乕儔乕",FONT1
+!^L04,^L03, +70,    ,  70,  25,"僔儍儚乕",FONT1
+?if SCMP $OP_FLOW_INDEP_CTRL YES
+^L02,^L80,195,140,  70,  25,"僽儗乕僪",FONT1
+^L03,^L02,190,160,  80,  25,"僋乕儔乕 慜",FONT1
+^L21,^L02,265,140,  70,  25,"僽儗乕僪",FONT1
+^L22,^L21,260,160,  80,  25,"僋乕儔乕 屻",FONT1
+?else
+^L02,^L80,195,140,  70,  25," 僽儗乕僪",FONT1
+^L03,^L02,190,160,  80,  25,"  僋乕儔乕",FONT1
+?endif
+^L04,^L03,260+#LCL_FLOWCTRL_OFS,160,  70,  25,"僔儍儚乕",FONT1
+! _FLOW_INDEP_CTRL <<<<<
+^L05,^L04,330+#LCL_FLOWCTRL_OFS,160,  70,  25,"僗僾儗乕",FONT1
+
+^L06,^L05,410+#LCL_FLOWCTRL_OFS,160,  90,  30,"儂僀乕儖僇僶乕",FONT1,,,2
+^L07,^L06,500+#LCL_FLOWCTRL_OFS,140,  90,  30,"",FONT1,,,2
+^L16,^L07,500+#LCL_FLOWCTRL_OFS,160,  90,  30,"愗嶍悈",FONT1,,,2
+
+?if SCMP $OP_2FLUIDS YES
+^L50,^L06,610+#LCL_FLOWCTRL_OFS,140, 180, 180,"僇僢僩晹擇棳懱僲僘儖",FONT0,,,2
+?endif
+!-----------------  Z2 ------------------------------
+^F03,^F02,100,350, #LCL_WIDTH, #LCL_HEIGHT,"Z2",FONT6
+
+^L41,^F03,110,380, 175,  20,"挷惍僲僘儖"
+?if #FLOW_CTRL_TYPE == 0
+^C01,^L41,265,370, 160, 150,SELECT_NOZZLE[1],N,20,*,FONT0,30,,1,#SELECT_NOZZLE[1],,UPDATE_VM,%%0 CWAuto1 "WATER SETVPOS",RENEWAL
+^L81,^L41,110,410, 480,  30,"僶儖僽奐搙愝掕 (%)",FONT0
+^L08,^L41,110,530,  70,  25,"尰嵼偺奐搙",FONT1
+?else
+^C01,^L41,265,370, 160, 150,SELECT_NOZZLE[1],N,20,*,FONT0,30,,1,#SELECT_NOZZLE[1],,UPDATE_VM,%%0 CWAuto1 "WATER SETPARAM",RENEWAL
+^L81,^L41,110,410, 480,  30,"棳検愝掕(L/Min)",FONT0
+^L08,^L41,110,530,  70,  25,"尰嵼偺棳検",FONT1
+^L33,^L08,110,490,  70,  25,"栚昗棳検",FONT1
+^L31,^L08,110,570,  70,  25,"壓尷愝掕",FONT1
+?endif
+^D11,^C01,"慡偰",-1
+^D12,^C01,"僽儗乕僪僋乕儔乕",4
+^D13,^C01,"僔儍儚乕",6
+^D14,^C01,"僗僾儗乕",7
+
+! _FLOW_INDEP_CTRL >>>>>
+!^L09,^L81, +85, +30, 110,  25," 僽儗乕僪",FONT1
+!^L10,^L09,  -5, +20,  70,  25,"  僋乕儔乕",FONT1
+!^L11,^L10, +70,    ,  70,  25,"僔儍儚乕",FONT1
+?if SCMP $OP_FLOW_INDEP_CTRL YES
+^L09,^L81,195,440,  70,  25,"僽儗乕僪",FONT1
+^L10,^L09,190,460,  80,  25,"僋乕儔乕 慜",FONT1
+^L23,^L09,265,440,  70,  25,"僽儗乕僪",FONT1
+^L24,^L23,260,460,  80,  25,"僋乕儔乕 屻",FONT1
+?else
+^L09,^L81,195,440,  70,  25," 僽儗乕僪",FONT1
+^L10,^L09,190,460,  80,  25,"  僋乕儔乕",FONT1
+?endif
+^L11,^L10,260+#LCL_FLOWCTRL_OFS,460,  70,  25,"僔儍儚乕",FONT1
+! _FLOW_INDEP_CTRL <<<<<
+^L12,^L11,330+#LCL_FLOWCTRL_OFS,460,  70,  25,"僗僾儗乕",FONT1
+          
+^L13,^L12,410+#LCL_FLOWCTRL_OFS,460,  90,  30,"儂僀乕儖僇僶乕",FONT1,,,2
+^L14,^L13,500+#LCL_FLOWCTRL_OFS,440,  90,  30,"",FONT1,,,2
+^L17,^L14,500+#LCL_FLOWCTRL_OFS,460,  90,  30,"愗嶍悈",FONT1,,,2
+
+?if SCMP $OP_2FLUIDS YES
+^L55,^L13,610+#LCL_FLOWCTRL_OFS,440, 180, 180,"僇僢僩晹擇棳懱僲僘儖",FONT0,,,2
+?endif
+
+?else	! #MONITOR_OPEN	
+!--------------------------------------------------------------------------------------------------
+!	儌僯僞乕僆乕僾儞 嵍塃昞帵乮儌僯僞僋儘乕僘偺丄^?偺斣崋偵100傪懌偟偰傑偡丅^L00->^L100偺僀儊乕僕乯
+!--------------------------------------------------------------------------------------------------
+!-----------------  Z1 ------------------------------
+^F102,,100, 50, 490, #LCL_HEIGHT,"Z1",FONT6
+
+^L140,^F102,110, 80, 240, 20,"挷惍僲僘儖"
+?if #FLOW_CTRL_TYPE == 0
+^C100,^L140,265, 70, 160, 150,SELECT_NOZZLE[0],N,20,*,FONT0,30,,1,#SELECT_NOZZLE[0],,UPDATE_VM,%%0 CWAuto1 "WATER SETVPOS",RENEWAL
+^L180,^L140,110,110, 480,  30,"僶儖僽奐搙愝掕(%)",FONT0
+^L101,^L140,110,230,  70,  25,"尰嵼偺奐搙",FONT1
+?else
+^C100,^L140,265, 70, 160, 150,SELECT_NOZZLE[0],N,20,*,FONT0,30,,1,#SELECT_NOZZLE[0],,UPDATE_VM,%%0 CWAuto1 "WATER SETPARAM",RENEWAL
+^L180,^L140,110,110, 480,  30,"棳検愝掕(L/Min)",FONT0
+^L101,^L140,110,230,  70,  25,"尰嵼偺棳検",FONT1
+^L132,^L101,110,190,  70,  25,"栚昗棳検",FONT1
+^L130,^L101,110,270,  70,  25,"壓尷愝掕",FONT1
+?endif
+^D11,^C100,"慡偰",-1
+^D12,^C100,"僽儗乕僪僋乕儔乕",0
+^D13,^C100,"僔儍儚乕",2
+^D14,^C100,"僗僾儗乕",3
+
+! _FLOW_INDEP_CTRL >>>>>
+!^L102,^L180, +85, +30, 110,  25," 僽儗乕僪",FONT1
+!^L103,^L102,  -5, +20,  70,  25,"  僋乕儔乕",FONT1
+!^L104,^L103, +70,    ,  70,  25,"僔儍儚乕",FONT1
+?if SCMP $OP_FLOW_INDEP_CTRL YES
+^L102,^L180,195,140,  70,  25,"僽儗乕僪",FONT1
+^L103,^L102,190,160,  80,  25,"僋乕儔乕 慜",FONT1
+^L121,^L102,265,140,  70,  25,"僽儗乕僪",FONT1
+^L122,^L121,260,160,  80,  25,"僋乕儔乕 屻",FONT1
+?else
+^L102,^L180,195,140,  70,  25," 僽儗乕僪",FONT1
+^L103,^L102,190,160,  80,  25,"  僋乕儔乕",FONT1
+?endif
+^L104,^L103,260+#LCL_FLOWCTRL_OFS,160,  70,  25,"僔儍儚乕",FONT1
+! _FLOW_INDEP_CTRL <<<<<
+^L105,^L104,330+#LCL_FLOWCTRL_OFS,160,  70,  25,"僗僾儗乕",FONT1
+
+! _FLOW_INDEP_CTRL 儃僞儞攝抲曄峏 >>>>>
+!^L106,^L105, +80,    ,  90,  30,"儂僀乕儖僇僶乕",FONT1,,,2
+^L106,^L101,190,340,  90,  30,"儂僀乕儖僇僶乕",FONT1,,,2
+! _FLOW_INDEP_CTRL 儃僞儞攝抲曄峏 <<<<<
+^L107,^L106,280,320,  90,  30,"",FONT1,,,2
+^L116,^L107,280,340,  90,  30,"愗嶍悈",FONT1,,,2
+
+
+?if SCMP $OP_2FLUIDS YES
+! _FLOW_INDEP_CTRL 儃僞儞攝抲曄峏 >>>>>
+!^L150,^L106,  +0,+120, 180, 180,"僇僢僩晹擇棳懱僲僘儖",FONT0,,,2
+^L150,^L106,390,320, 180, 180,"僇僢僩晹擇棳懱僲僘儖",FONT0,,,2
+! _FLOW_INDEP_CTRL 儃僞儞攝抲曄峏 <<<<<
+?endif
+
+!-----------------  Z2 ------------------------------
+^F103,^F02,600, 50,  490, #LCL_HEIGHT,"Z2",FONT6
+
+^L141,^F103,610, 80, 240, 20,"挷惍僲僘儖"
+?if #FLOW_CTRL_TYPE == 0
+^C101,^L141,765, 70, 160, 150,SELECT_NOZZLE[1],N,20,*,FONT0,30,,1,#SELECT_NOZZLE[1],,UPDATE_VM,%%0 CWAuto1 "WATER SETVPOS",RENEWAL
+^L181,^L141,610,110, 480,  30,"僶儖僽奐搙愝掕 (%)",FONT0
+^L108,^L141,610,230,  70,  25,"尰嵼偺奐搙",FONT1
+?else
+^C101,^L141,765, 70, 160, 150,SELECT_NOZZLE[1],N,20,*,FONT0,30,,1,#SELECT_NOZZLE[1],,UPDATE_VM,%%0 CWAuto1 "WATER SETPARAM",RENEWAL
+^L181,^L141,610,110, 480,  30,"棳検愝掕(L/Min)",FONT0
+^L108,^L141,610,230,  70,  25,"尰嵼偺棳検",FONT1
+^L133,^L108,610,190,  70,  25,"栚昗棳検",FONT1
+^L131,^L108,610,270,  70,  25,"壓尷愝掕",FONT1
+?endif
+
+^D11,^C101,"慡偰",-1
+^D12,^C101,"僽儗乕僪僋乕儔乕",4
+^D13,^C101,"僔儍儚乕",6
+^D14,^C101,"僗僾儗乕",7
+
+! _FLOW_INDEP_CTRL >>>>>
+!^L109,^L181, +85, +30, 110,  25," 僽儗乕僪",FONT1
+!^L110,^L109,  -5, +20,  70,  25,"  僋乕儔乕",FONT1
+!^L111,^L110, +70,    ,  70,  25,"僔儍儚乕",FONT1
+?if SCMP $OP_FLOW_INDEP_CTRL YES
+^L109,^L181,695,140,  70,  25,"僽儗乕僪",FONT1
+^L110,^L109,690,160,  80,  25,"僋乕儔乕 慜",FONT1
+^L123,^L109,765,140,  70,  25,"僽儗乕僪",FONT1
+^L124,^L123,760,160,  80,  25,"僋乕儔乕 屻",FONT1
+?else
+^L109,^L181,695,140,  70,  25," 僽儗乕僪",FONT1
+^L110,^L109,690,160,  80,  25,"  僋乕儔乕",FONT1
+?endif
+^L111,^L110,760+#LCL_FLOWCTRL_OFS,160,  70,  25,"僔儍儚乕",FONT1
+! _FLOW_INDEP_CTRL <<<<<
+^L112,^L111,830+#LCL_FLOWCTRL_OFS,160,  70,  25,"僗僾儗乕",FONT1
+          
+! _FLOW_INDEP_CTRL 儃僞儞攝抲曄峏 >>>>>
+!^L113,^L112, +80,    ,  90,  30,"儂僀乕儖僇僶乕",FONT1,,,2
+^L113,^L108,690,340,  90,  30,"儂僀乕儖僇僶乕",FONT1,,,2
+! _FLOW_INDEP_CTRL 儃僞儞攝抲曄峏 <<<<<
+^L114,^L113,780,320,  90,  30,"",FONT1,,,2
+^L117,^L114,780,340,  90,  30,"愗嶍悈",FONT1,,,2
+
+?if SCMP $OP_2FLUIDS YES
+! _FLOW_INDEP_CTRL 儃僞儞攝抲曄峏 >>>>>
+!^L155,^L113,   +0,+120, 180, 180,"僇僢僩晹擇棳懱僲僘儖",FONT0,,,2
+^L155,^L113,890,320, 180, 180,"僇僢僩晹擇棳懱僲僘儖",FONT0,,,2
+! _FLOW_INDEP_CTRL 儃僞儞攝抲曄峏 <<<<<
+?endif
+
+?endif
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"切割水调整 流量 (6.7)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!曽朄:奐搙/棳検
+^F05,^F02,1110, 55, 150, 100,"Type",
+^O01,^F05,1115, 85, 140,  25,"开度设定",FLOW_CTRL_TYPE,N,0,,NSET FLOW_CTRL_TYPE 0,%%0 CWAuto1 "WATER SETVPOS",MENU MENU67.SDF
+^O02,^F05,1115,120, 140,  25,"流量设定",FLOW_CTRL_TYPE,N,1,,NSET FLOW_CTRL_TYPE 1,%%0 CWAuto1 "WATER SETPARAM",MENU WATER_FLOW_CTRL.SDF
+
+?if #MONITOR_OPEN == 0
+!--------------------------------------------------------------------------------------------------
+!	儌僯僞乕僋儘乕僘乮捠忢埵抲乯忋壓昞帵
+!--------------------------------------------------------------------------------------------------
+!-----------------  Z1 ------------------------------
+^F02,,100, 50, #LCL_WIDTH, #LCL_HEIGHT,"Z1",FONT6
+
+^L40,^F02,110, 80,175,  40,"Adjustment nozzle"
+?if #FLOW_CTRL_TYPE == 0
+^C00,^L40,265, 70, 160, 150,SELECT_NOZZLE[0],N,20,*,FONT0,30,,1,#SELECT_NOZZLE[0],,UPDATE_VM,%%0 CWAuto1 "WATER SETVPOS",RENEWAL
+^L80,^L40,110,110, 480,  30,"电磁阀开度设定（％）",FONT0
+^L01,^L40,110,230,  70,  25,"现开度",FONT1
+?else
+^C00,^L40,265, 70, 160, 150,SELECT_NOZZLE[0],N,20,*,FONT0,30,,1,#SELECT_NOZZLE[0],,UPDATE_VM,%%0 CWAuto1 "WATER SETPARAM",RENEWAL
+^L80,^L40,110,110, 480,  30,"流量设定 (L/min)",FONT0
+^L01,^L40,110,230,  70,  25,"现流量",FONT1
+^L32,^L01,110,190,  70,  25,"Target val",FONT1
+^L30,^L01,110,270,  70,  25,"下限设定",FONT1
+?endif
+^D11,^C00,"All nozzles",-1
+^D12,^C00,"刀片 冷却水",0
+^D13,^C00,"喷淋水",2
+^D14,^C00,"喷射水",3
+
+! _FLOW_INDEP_CTRL >>>>>
+!^L02,"  刀片",
+!^L03,"  冷却水",
+?if SCMP $OP_FLOW_INDEP_CTRL YES
+^L02,^L80,195,140,  70,  25,"  刀片",FONT1
+^L03,^L02,190,160,  80,  25,"冷却水 前",FONT1
+^L21,^L02,265,140,  70,  25,"  刀片",FONT1
+^L22,^L21,260,160,  80,  25,"冷却水 后",FONT1
+?else
+^L02,^L80,195,140,  70,  25,"  刀片",FONT1
+^L03,^L02,190,160,  80,  25,"  冷却水",FONT1
+?endif
+! _FLOW_INDEP_CTRL <<<<<
+^L04,^L03,260+#LCL_FLOWCTRL_OFS,160,  70,  25,"  喷淋水",FONT1
+^L05,^L04,330+#LCL_FLOWCTRL_OFS,160,  70,  25,"  喷射水",FONT1
+
+^L06,^L05,410+#LCL_FLOWCTRL_OFS,160,  90,  30,"   磨轮罩",FONT1,,,2
+^L07,^L06,500+#LCL_FLOWCTRL_OFS,140,  90,  30,"",FONT1,,,2
+^L16,^L07,500+#LCL_FLOWCTRL_OFS,160,  90,  30,"切割水",FONT1,,,2
+
+?if SCMP $OP_2FLUIDS YES
+^L50,^L06,610+#LCL_FLOWCTRL_OFS,140, 180, 180,"切割部二流体喷嘴",FONT0,,,2
+?endif
+
+!-----------------  Z2 ------------------------------
+^F03,^F02,100,350, #LCL_WIDTH, #LCL_HEIGHT,"Z2",FONT6
+
+^L41,^F03,110,380, 175,  20,"Adjustment nozzle"
+?if #FLOW_CTRL_TYPE == 0
+^C01,^L41,265,370, 160, 150,SELECT_NOZZLE[1],N,20,*,FONT0,30,,1,#SELECT_NOZZLE[1],,UPDATE_VM,%%0 CWAuto1 "WATER SETVPOS",RENEWAL
+^L81,^L41,110,410, 480,  30,"电磁阀开度设定（％）",FONT0
+^L08,^L41,110,530,  70,  25,"现开度",FONT1
+?else
+^C01,^L41,265,370, 160, 150,SELECT_NOZZLE[1],N,20,*,FONT0,30,,1,#SELECT_NOZZLE[1],,UPDATE_VM,%%0 CWAuto1 "WATER SETPARAM",RENEWAL
+^L81,^L41,110,410, 480,  30,"流量设定 (L/min)",FONT0
+^L08,^L41,110,530,  70,  25,"现流量",FONT1
+^L33,^L08,110,490,  70,  25,"Target val",FONT1
+^L31,^L08,110,570,  70,  25,"下限设定",FONT1
+?endif	
+^D11,^C01,"All nozzles",-1
+^D12,^C01,"刀片 冷却水",4
+^D13,^C01,"喷淋水",6
+^D14,^C01,"喷射水",7
+
+! _FLOW_INDEP_CTRL >>>>>
+!^L09,"  刀片",
+!^L10,"  冷却水",
+?if SCMP $OP_FLOW_INDEP_CTRL YES
+^L09,^L81,195,440,  70,  25,"  刀片",FONT1
+^L10,^L09,190,460,  80,  25,"冷却水 前",FONT1
+^L23,^L09,265,440,  70,  25,"  刀片",FONT1
+^L24,^L23,260,460,  80,  25,"冷却水 后",FONT1
+?else
+^L09,^L81,195,440,  70,  25,"  刀片",FONT1
+^L10,^L09,190,460,  80,  25,"  冷却水",FONT1
+?endif
+! _FLOW_INDEP_CTRL <<<<<
+^L11,^L10,260+#LCL_FLOWCTRL_OFS,460,  70,  25,"  喷淋水",FONT1
+^L12,^L11,330+#LCL_FLOWCTRL_OFS,460,  70,  25,"  喷射水",FONT1
+
+^L13,^L12,410+#LCL_FLOWCTRL_OFS,460,  90,  30,"   磨轮罩",FONT1,,,2
+^L14,^L13,500+#LCL_FLOWCTRL_OFS,440,  90,  30,"",FONT1,,,2
+^L17,^L14,500+#LCL_FLOWCTRL_OFS,460,  90,  30,"切割水",FONT1,,,2
+
+?if SCMP $OP_2FLUIDS YES
+^L55,^L13,610+#LCL_FLOWCTRL_OFS,440, 180, 180,"切割部二流体喷嘴",FONT0,,,2
+?endif
+
+?else	! #MONITOR_OPEN	
+!--------------------------------------------------------------------------------------------------
+!	儌僯僞乕僆乕僾儞 嵍塃昞帵乮儌僯僞僋儘乕僘偺丄^?偺斣崋偵100傪懌偟偰傑偡丅^L00->^L100偺僀儊乕僕乯
+!--------------------------------------------------------------------------------------------------
+!-----------------  Z1 ------------------------------
+^F102,,100, 50, 490, #LCL_HEIGHT,"Z1",FONT6
+
+^L140,^F102,110, 80, 240, 20,"Adjustment nozzle"
+?if #FLOW_CTRL_TYPE == 0
+^C100,^L140,265, 70, 160, 150,SELECT_NOZZLE[0],N,20,*,FONT0,30,,1,#SELECT_NOZZLE[0],,UPDATE_VM,%%0 CWAuto1 "WATER SETVPOS",RENEWAL
+^L180,^L140,110,110, 480,  30,"电磁阀开度设定（％）",FONT0
+^L101,^L140,110,230,  70,  25,"现开度",FONT1
+?else
+^C100,^L140,265, 70, 160, 150,SELECT_NOZZLE[0],N,20,*,FONT0,30,,1,#SELECT_NOZZLE[0],,UPDATE_VM,%%0 CWAuto1 "WATER SETPARAM",RENEWAL
+^L180,^L140,110,110, 480,  30,"流量设定 (L/min)",FONT0
+^L101,^L140,110,230,  70,  25,"现流量",FONT1
+^L132,^L101,110,190,  70,  25,"Target val",FONT1
+^L130,^L101,110,270,  70,  25,"下限设定",FONT1
+?endif	
+^D11,^C100,"All nozzles",-1
+^D12,^C100,"刀片 冷却水",0
+^D13,^C100,"喷淋水",2
+^D14,^C100,"喷射水",3
+
+! _FLOW_INDEP_CTRL >>>>>
+!^L102,"  刀片",
+!^L103,"  冷却水",
+?if SCMP $OP_FLOW_INDEP_CTRL YES
+^L102,^L180,195,140,  70,  25,"  刀片",FONT1
+^L103,^L102,190,160,  80,  25,"冷却水 前",FONT1
+^L121,^L102,265,140,  70,  25,"  刀片",FONT1
+^L122,^L121,260,160,  80,  25,"冷却水 后",FONT1
+?else
+^L102,^L180,195,140,  70,  25,"  刀片",FONT1
+^L103,^L102,190,160,  80,  25,"  冷却水",FONT1
+?endif
+! _FLOW_INDEP_CTRL <<<<<
+^L104,^L103,260+#LCL_FLOWCTRL_OFS,160,  70,  25,"  喷淋水",FONT1
+^L105,^L104,330+#LCL_FLOWCTRL_OFS,160,  70,  25,"  喷射水",FONT1
+
+^L106,^L101,190,340,  90,  30,"   磨轮罩",FONT1,,,2
+^L107,^L106,280,320,  90,  30,"",FONT1,,,2
+^L116,^L107,280,340,  90,  30,"切割水",FONT1,,,2
+
+?if SCMP $OP_2FLUIDS YES
+^L150,^L106,390,320, 180, 180,"切割部二流体喷嘴",FONT0,,,2
+?endif
+
+^F103,^F02,600, 50,  490, #LCL_HEIGHT,"Z2",FONT6
+
+^L141,^F103,610, 80, 240, 20,"Adjustment nozzle"
+?if #FLOW_CTRL_TYPE == 0
+^C101,^L141,765, 70, 160, 150,SELECT_NOZZLE[1],N,20,*,FONT0,30,,1,#SELECT_NOZZLE[1],,UPDATE_VM,%%0 CWAuto1 "WATER SETVPOS",RENEWAL
+^L181,^L141,610,110, 480,  30,"电磁阀开度设定（％）",FONT0
+^L108,^L141,610,230,  70,  25,"现开度",FONT1
+?else
+^C101,^L141,765, 70, 160, 150,SELECT_NOZZLE[1],N,20,*,FONT0,30,,1,#SELECT_NOZZLE[1],,UPDATE_VM,%%0 CWAuto1 "WATER SETPARAM",RENEWAL
+^L181,^L141,610,110, 480,  30,"流量设定 (L/min)",FONT0
+^L108,^L141,610,230,  70,  25,"现流量",FONT1
+^L133,^L108,610,190,  70,  25,"Target val",FONT1
+^L131,^L108,610,270,  70,  25,"下限设定",FONT1
+?endif	
+^D11,^C101,"All nozzles",-1
+^D12,^C101,"刀片 冷却水",4
+^D13,^C101,"喷淋水",6
+^D14,^C101,"喷射水",7
+
+! _FLOW_INDEP_CTRL >>>>>
+!^L109,"  刀片",
+!^L110,"  冷却水",
+?if SCMP $OP_FLOW_INDEP_CTRL YES
+^L109,^L181,695,140,  70,  25,"  刀片",FONT1
+^L110,^L109,690,160,  80,  25,"冷却水 前",FONT1
+^L123,^L109,765,140,  70,  25,"  刀片",FONT1
+^L124,^L123,760,160,  80,  25,"冷却水 后",FONT1
+?else
+^L109,^L181,695,140,  70,  25,"  刀片",FONT1
+^L110,^L109,690,160,  80,  25,"  冷却水",FONT1
+?endif
+! _FLOW_INDEP_CTRL <<<<<
+^L111,^L110,760+#LCL_FLOWCTRL_OFS,160,  70,  25,"  喷淋水",FONT1
+^L112,^L111,830+#LCL_FLOWCTRL_OFS,160,  70,  25,"  喷射水",FONT1
+
+^L113,^L108,690,340,  90,  30,"   磨轮罩",FONT1,,,2
+^L114,^L113,780,320,  90,  30,"",FONT1,,,2
+^L117,^L114,780,340,  90,  30,"切割水",FONT1,,,2
+?if SCMP $OP_2FLUIDS YES
+^L155,^L113,890,320, 180, 180,"切割部二流体喷嘴",FONT0,,,2
+?endif
+
+?endif	
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"ち澄秸俱 瑈秖 (6.7)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!曽朄:奐搙/棳検
+^F05,^F02,1110, 55, 150, 100,"Type",
+^O01,^F05,1115, 85, 140,  25,"秨砞﹚",FLOW_CTRL_TYPE,N,0,,NSET FLOW_CTRL_TYPE 0,%%0 CWAuto1 "WATER SETVPOS",MENU MENU67.SDF
+^O02,^F05,1115,120, 140,  25,"瑈秖砞﹚",FLOW_CTRL_TYPE,N,1,,NSET FLOW_CTRL_TYPE 1,%%0 CWAuto1 "WATER SETPARAM",MENU WATER_FLOW_CTRL.SDF
+
+!-----------------  Z1 ------------------------------
+?if #MONITOR_OPEN == 0
+^F02,,100, 50, #LCL_WIDTH, #LCL_HEIGHT,"Z1",FONT6
+
+^L40,^F02,110, 80,175,  40,"Adjustment nozzle"
+?if #FLOW_CTRL_TYPE == 0
+^C00,^L40,265, 70, 160, 150,SELECT_NOZZLE[0],N,20,*,FONT0,30,,1,#SELECT_NOZZLE[0],,UPDATE_VM,%%0 CWAuto1 "WATER SETVPOS",RENEWAL
+^L80,^L40,110,110, 480,  30,"筿合恢秨砞﹚秨砞﹚",FONT0
+^L01,^L40,110,230,  70,  25,"ヘ玡秨",FONT1
+?else
+^C00,^L40,265, 70, 160, 150,SELECT_NOZZLE[0],N,20,*,FONT0,30,,1,#SELECT_NOZZLE[0],,UPDATE_VM,%%0 CWAuto1 "WATER SETPARAM",RENEWAL
+^L80,^L40,110,110, 480,  30,"瑈秖砞﹚ (L/min)",FONT0
+^L01,^L40,110,230,  70,  25,"ヘ玡瑈秖",FONT1
+^L32,^L01,110,190,  70,  25,"Target val",FONT1
+^L30,^L01,110,270,  70,  25,"砞﹚",FONT1
+?endif	
+^D11,^C00,"All nozzles",-1
+^D12,^C00," 玱",0
+^D13,^C00,"糛睴",2
+^D14,^C00,"糛甮",3
+
+! _FLOW_INDEP_CTRL >>>>>
+!^L02,"  ",
+!^L03,"  玱",
+?if SCMP $OP_FLOW_INDEP_CTRL YES
+^L02,^L80,195,140,  70,  25,"  ",FONT1
+^L03,^L02,190,160,  80,  25,"玱 玡",FONT1
+^L21,^L02,265,140,  70,  25,"  ",FONT1
+^L22,^L21,260,160,  80,  25,"玱 ",FONT1
+?else
+^L02,^L80,195,140,  70,  25,"  ",FONT1
+^L03,^L02,190,160,  80,  25,"  玱",FONT1
+?endif
+! _FLOW_INDEP_CTRL <<<<<
+^L04,^L03,260+#LCL_FLOWCTRL_OFS,160,  70,  25,"  糛睴",FONT1
+^L05,^L04,330+#LCL_FLOWCTRL_OFS,160,  70,  25,"  糛甮",FONT1
+
+^L06,^L05,410+#LCL_FLOWCTRL_OFS,160,  90,  30,"   縤近竛",FONT1,,,2
+^L07,^L06,500+#LCL_FLOWCTRL_OFS,140,  90,  30,"",FONT1,,,2
+^L16,^L07,500+#LCL_FLOWCTRL_OFS,160,  90,  30,"ち澄",FONT1,,,2
+
+?if SCMP $OP_2FLUIDS YES
+^L50,^L06,610+#LCL_FLOWCTRL_OFS,140, 180, 180,"ち澄场瑈砰糛糒",FONT0,,,2
+?endif
+
+!-----------------  Z2 ------------------------------
+^F03,^F02,100,350, #LCL_WIDTH, #LCL_HEIGHT,"Z2",FONT6
+
+^L41,^F03,110,380, 175,  20,"Adjustment nozzle"
+?if #FLOW_CTRL_TYPE == 0
+^C01,^L41,265,370, 160, 150,SELECT_NOZZLE[1],N,20,*,FONT0,30,,1,#SELECT_NOZZLE[1],,UPDATE_VM,%%0 CWAuto1 "WATER SETVPOS",RENEWAL
+^L81,^L41,110,410, 480,  30,"筿合恢秨砞﹚",FONT0
+^L08,^L41,110,530,  70,  25,"ヘ玡秨",FONT1
+?else
+^C01,^L41,265,370, 160, 150,SELECT_NOZZLE[1],N,20,*,FONT0,30,,1,#SELECT_NOZZLE[1],,UPDATE_VM,%%0 CWAuto1 "WATER SETPARAM",RENEWAL
+^L81,^L41,110,410, 480,  30,"瑈秖砞﹚ (L/min)",FONT0
+^L08,^L41,110,530,  70,  25,"ヘ玡瑈秖",FONT1
+^L33,^L08,110,490,  70,  25,"Target val",FONT1
+^L31,^L08,110,570,  70,  25,"砞﹚",FONT1
+?endif	
+^D11,^C01,"All nozzles",-1
+^D12,^C01," 玱",4
+^D13,^C01,"糛睴",6
+^D14,^C01,"糛甮",7
+
+! _FLOW_INDEP_CTRL >>>>>
+!^L09,"  ",
+!^L10,"  玱",
+?if SCMP $OP_FLOW_INDEP_CTRL YES
+^L09,^L81,195,440,  70,  25,"  ",FONT1
+^L10,^L09,190,460,  80,  25,"玱 玡",FONT1
+^L23,^L09,265,440,  70,  25,"  ",FONT1
+^L24,^L23,260,460,  80,  25,"玱 ",FONT1
+?else
+^L09,^L81,195,440,  70,  25,"  ",FONT1
+^L10,^L09,190,460,  80,  25,"  玱",FONT1
+?endif
+! _FLOW_INDEP_CTRL <<<<<
+^L11,^L10,260+#LCL_FLOWCTRL_OFS,460,  70,  25,"  糛睴",FONT1
+^L12,^L11,330+#LCL_FLOWCTRL_OFS,460,  70,  25,"  糛甮",FONT1
+
+^L13,^L12,410+#LCL_FLOWCTRL_OFS,460,  90,  30,"   縤近竛",FONT1,,,2
+^L14,^L13,500+#LCL_FLOWCTRL_OFS,440,  90,  30,"",FONT1,,,2
+^L17,^L14,500+#LCL_FLOWCTRL_OFS,460,  90,  30,"ち澄",FONT1,,,2
+
+?if SCMP $OP_2FLUIDS YES
+^L55,^L13,610+#LCL_FLOWCTRL_OFS,440, 180, 180,"ち澄场瑈砰糛糒",FONT0,,,2
+?endif
+
+?else	! #MONITOR_OPEN	
+!--------------------------------------------------------------------------------------------------
+!	儌僯僞乕僆乕僾儞 嵍塃昞帵乮儌僯僞僋儘乕僘偺丄^?偺斣崋偵100傪懌偟偰傑偡丅^L00->^L100偺僀儊乕僕乯
+!--------------------------------------------------------------------------------------------------
+!-----------------  Z1 ------------------------------
+^F102,,100, 50, 490, #LCL_HEIGHT,"Z1",FONT6
+
+^L140,^F102,110, 80, 240, 20,"Adjustment nozzle"
+?if #FLOW_CTRL_TYPE == 0
+^C100,^L140,265, 70, 160, 150,SELECT_NOZZLE[0],N,20,*,FONT0,30,,1,#SELECT_NOZZLE[0],,UPDATE_VM,%%0 CWAuto1 "WATER SETVPOS",RENEWAL
+^L180,^L140,110,110, 480,  30,"筿合恢秨砞﹚",FONT0
+^L101,^L140,110,230,  70,  25,"ヘ玡秨",FONT1
+?else
+^C100,^L140,265, 70, 160, 150,SELECT_NOZZLE[0],N,20,*,FONT0,30,,1,#SELECT_NOZZLE[0],,UPDATE_VM,%%0 CWAuto1 "WATER SETPARAM",RENEWAL
+^L180,^L140,110,110, 480,  30,"瑈秖砞﹚ (L/min)",FONT0
+^L101,^L140,110,230,  70,  25,"ヘ玡瑈秖",FONT1
+^L132,^L101,110,190,  70,  25,"Target val",FONT1
+^L130,^L101,110,270,  70,  25,"砞﹚",FONT1
+?endif	
+^D11,^C100,"All nozzles",-1
+^D12,^C100," 玱",0
+^D13,^C100,"糛睴",2
+^D14,^C100,"糛甮",3
+
+! _FLOW_INDEP_CTRL >>>>>
+!^L102,"  ",
+!^L103,"  玱",
+?if SCMP $OP_FLOW_INDEP_CTRL YES
+^L102,^L180,195,140,  70,  25,"  ",FONT1
+^L103,^L102,190,160,  80,  25,"玱 玡",FONT1
+^L121,^L102,265,140,  70,  25,"  ",FONT1
+^L122,^L121,260,160,  80,  25,"玱 ",FONT1
+?else
+^L102,^L180,195,140,  70,  25,"  ",FONT1
+^L103,^L102,190,160,  80,  25,"  玱",FONT1
+?endif
+! _FLOW_INDEP_CTRL <<<<<
+^L104,^L103,260+#LCL_FLOWCTRL_OFS,160,  70,  25,"  糛睴",FONT1
+^L105,^L104,330+#LCL_FLOWCTRL_OFS,160,  70,  25,"  糛甮",FONT1
+
+^L106,^L101,190,340,  90,  30,"   縤近竛",FONT1,,,2
+^L107,^L106,280,320,  90,  30,"",FONT1,,,2
+^L116,^L107,280,340,  90,  30,"ち澄",FONT1,,,2
+
+?if SCMP $OP_2FLUIDS YES
+^L150,^L106,390,320, 180, 180,"ち澄场瑈砰糛糒",FONT0,,,2
+?endif
+
+^F103,^F02,600, 50,  490, #LCL_HEIGHT,"Z2",FONT6
+^L141,^F103,610, 80, 240, 20,"Adjustment nozzle"
+?if #FLOW_CTRL_TYPE == 0
+^C101,^L141,765, 70, 160, 150,SELECT_NOZZLE[1],N,20,*,FONT0,30,,1,#SELECT_NOZZLE[1],,UPDATE_VM,%%0 CWAuto1 "WATER SETVPOS",RENEWAL
+^L181,^L141,610,110, 480,  30,"筿合恢秨砞﹚",FONT0
+^L108,^L141,610,230,  70,  25,"ヘ玡秨",FONT1
+?else
+^C101,^L141,765, 70, 160, 150,SELECT_NOZZLE[1],N,20,*,FONT0,30,,1,#SELECT_NOZZLE[1],,UPDATE_VM,%%0 CWAuto1 "WATER SETPARAM",RENEWAL
+^L181,^L141,610,110, 480,  30,"瑈秖砞﹚ (L/min)",FONT0
+^L108,^L141,610,230,  70,  25,"ヘ玡瑈秖",FONT1
+^L133,^L108,610,190,  70,  25,"Target val",FONT1
+^L131,^L108,610,270,  70,  25,"砞﹚",FONT1
+?endif	
+^D11,^C101,"All nozzles",-1
+^D12,^C101," 玱",4
+^D13,^C101,"糛睴",6
+^D14,^C101,"糛甮",7
+
+! _FLOW_INDEP_CTRL >>>>>
+!^L109,"  ",
+!^L110,"  玱",
+?if SCMP $OP_FLOW_INDEP_CTRL YES
+^L109,^L181,695,140,  70,  25,"  ",FONT1
+^L110,^L109,690,160,  80,  25,"玱 玡",FONT1
+^L123,^L109,765,140,  70,  25,"  ",FONT1
+^L124,^L123,760,160,  80,  25,"玱 ",FONT1
+?else
+^L109,^L181,695,140,  70,  25,"  ",FONT1
+^L110,^L109,690,160,  80,  25,"  玱",FONT1
+?endif
+! _FLOW_INDEP_CTRL <<<<<
+^L111,^L110,760+#LCL_FLOWCTRL_OFS,160,  70,  25,"  糛睴",FONT1
+^L112,^L111,830+#LCL_FLOWCTRL_OFS,160,  70,  25,"  糛甮",FONT1
+
+^L113,^L108,690,340,  90,  30,"   縤近竛",FONT1,,,2
+^L114,^L113,780,320,  90,  30,"",FONT1,,,2
+^L117,^L114,780,340,  90,  30,"ち澄",FONT1,,,2
+?if SCMP $OP_2FLUIDS YES
+^L155,^L113,890,320, 180, 180,"ち澄场瑈砰糛糒",FONT0,,,2
+?endif
+
+?endif	
+@FIELD.KOREAN
+
+^L00,,  5,  0,1260,  40,"例昏荐 炼例   蜡樊   (6.7)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!曽朄:奐搙/棳検
+^F05,^F02,1110, 55, 150, 100,"Type",
+^O01,^F05,1115, 85, 140,  25,"沥档 汲沥",FLOW_CTRL_TYPE,N,0,,NSET FLOW_CTRL_TYPE 0,%%0 CWAuto1 "WATER SETVPOS",MENU MENU67.SDF
+^O02,^F05,1115,120, 140,  25,"蜡樊 汲沥",FLOW_CTRL_TYPE,N,1,,NSET FLOW_CTRL_TYPE 1,%%0 CWAuto1 "WATER SETPARAM",MENU WATER_FLOW_CTRL.SDF
+
+?if #MONITOR_OPEN == 0
+!--------------------------------------------------------------------------------------------------
+!	儌僯僞乕僋儘乕僘乮捠忢埵抲乯忋壓昞帵
+!--------------------------------------------------------------------------------------------------
+!-----------------  Z1 ------------------------------
+^F02,,100, 50, #LCL_WIDTH, #LCL_HEIGHT,"Z1",FONT6
+
+^L40,^F02,110, 80,175,  40,"Adjustment nozzle"
+?if #FLOW_CTRL_TYPE == 0
+^C00,^L40,265, 70, 160, 150,SELECT_NOZZLE[0],N,20,*,FONT0,30,,1,#SELECT_NOZZLE[0],,UPDATE_VM,%%0 CWAuto1 "WATER SETVPOS",RENEWAL
+^L80,^L40,110,110, 480,  30,"闺宏 凯赴 沥档 汲沥 (%)",FONT0
+^L01,^L40,110,230,  70,  25,"泅犁 汲沥",FONT1
+?else
+^C00,^L40,265, 70, 160, 150,SELECT_NOZZLE[0],N,20,*,FONT0,30,,1,#SELECT_NOZZLE[0],,UPDATE_VM,%%0 CWAuto1 "WATER SETPARAM",RENEWAL
+^L80,^L40,110,110, 480,  30,"蜡樊 汲沥 (L/min)",FONT0
+^L01,^L40,110,230,  70,  25,"泅犁 蜡樊",FONT1
+^L32,^L01,110,190,  70,  25,"Target val",FONT1
+^L30,^L01,110,270,  70,  25,"窍茄 汲沥",FONT1
+?endif	
+^D11,^C00,"All nozzles",-1
+^D12,^C00,"喉饭捞靛 酿矾",0
+^D13,^C00,"箕况",2
+^D14,^C00,"胶橇饭捞",3
+
+! _FLOW_INDEP_CTRL >>>>>
+!^L02,"  喉饭捞靛",
+!^L03,"   酿矾",
+?if SCMP $OP_FLOW_INDEP_CTRL YES
+^L02,^L80,195,140,  70,  25,"  喉饭捞靛",FONT1
+^L03,^L02,190,160,  80,  25,"   酿矾 傈",FONT1
+^L21,^L02,265,140,  70,  25,"  喉饭捞靛",FONT1
+^L22,^L21,260,160,  80,  25,"   酿矾 饶",FONT1
+?else
+^L02,^L80,195,140,  70,  25,"  喉饭捞靛",FONT1
+^L03,^L02,190,160,  80,  25,"   酿矾",FONT1
+?endif
+! _FLOW_INDEP_CTRL <<<<<
+^L04,^L03,260+#LCL_FLOWCTRL_OFS,160,  70,  25,"  箕况",FONT1
+^L05,^L04,330+#LCL_FLOWCTRL_OFS,160,  70,  25," 胶橇饭捞",FONT1
+
+^L06,^L05,410+#LCL_FLOWCTRL_OFS,160,  90,  30,"   荣目滚",FONT1,,,2
+^L07,^L06,500+#LCL_FLOWCTRL_OFS,140,  90,  30,"",FONT1,,,2
+^L16,^L07,500+#LCL_FLOWCTRL_OFS,160,  90,  30,"例昏荐",FONT1,,,2
+
+?if SCMP $OP_2FLUIDS YES
+^L50,^L06,610+#LCL_FLOWCTRL_OFS,140, 180, 180,"目泼何 捞幅眉 畴榴",FONT0,,,2
+?endif
+
+!-----------------  Z2 ------------------------------
+^F03,^F02,100,350, #LCL_WIDTH, #LCL_HEIGHT,"Z2",FONT6
+^L41,^F03,110,380, 175,  20,"Adjustment nozzle"
+?if #FLOW_CTRL_TYPE == 0
+^C01,^L41,265,370, 160, 150,SELECT_NOZZLE[1],N,20,*,FONT0,30,,1,#SELECT_NOZZLE[1],,UPDATE_VM,%%0 CWAuto1 "WATER SETVPOS",RENEWAL
+^L81,^L41,110,410, 480,  30,"闺宏 凯赴 沥档 汲沥 (%)",FONT0
+^L08,^L41,110,530,  70,  25,"泅犁 汲沥",FONT1
+?else
+^C01,^L41,265,370, 160, 150,SELECT_NOZZLE[1],N,20,*,FONT0,30,,1,#SELECT_NOZZLE[1],,UPDATE_VM,%%0 CWAuto1 "WATER SETPARAM",RENEWAL
+^L81,^L41,110,410, 480,  30,"蜡樊 汲沥 (L/min)",FONT0
+^L08,^L41,110,530,  70,  25,"泅犁 蜡樊",FONT1
+^L33,^L08,110,490,  70,  25,"Target val",FONT1
+^L31,^L08,110,570,  70,  25,"窍茄 汲沥",FONT1
+?endif
+^D11,^C01,"All nozzles",-1
+^D12,^C01,"喉饭捞靛 酿矾",4
+^D13,^C01,"箕况",6
+^D14,^C01,"胶橇饭捞",7
+
+
+! _FLOW_INDEP_CTRL >>>>>
+!^L09,"  喉饭捞靛",
+!^L10,"   酿矾",
+?if SCMP $OP_FLOW_INDEP_CTRL YES
+^L09,^L81,195,440,  70,  25,"  喉饭捞靛",FONT1
+^L10,^L09,190,460,  80,  25,"   酿矾 傈",FONT1
+^L23,^L09,265,440,  70,  25,"  喉饭捞靛",FONT1
+^L24,^L23,260,460,  80,  25,"   酿矾 饶",FONT1
+?else
+^L09,^L81,195,440,  70,  25,"  喉饭捞靛",FONT1
+^L10,^L09,190,460,  80,  25,"   酿矾",FONT1
+?endif
+! _FLOW_INDEP_CTRL <<<<<
+^L11,^L10,260+#LCL_FLOWCTRL_OFS,460,  70,  25,"  箕况",FONT1
+^L12,^L11,330+#LCL_FLOWCTRL_OFS,460,  70,  25," 胶橇饭捞",FONT1
+  
+^L13,^L12,410+#LCL_FLOWCTRL_OFS,460,  90,  30,"   荣目滚",FONT1,,,2
+^L14,^L13,500+#LCL_FLOWCTRL_OFS,440,  90,  30,"",FONT1,,,2
+^L17,^L14,500+#LCL_FLOWCTRL_OFS,460,  90,  30,"例昏荐",FONT1,,,2
+
+?if SCMP $OP_2FLUIDS YES
+^L55,^L13,610+#LCL_FLOWCTRL_OFS,440, 180, 180,"目泼何 捞幅眉 畴榴",FONT0,,,2
+?endif
+
+?else	! #MONITOR_OPEN	
+!--------------------------------------------------------------------------------------------------
+!	儌僯僞乕僆乕僾儞 嵍塃昞帵乮儌僯僞僋儘乕僘偺丄^?偺斣崋偵100傪懌偟偰傑偡丅^L00->^L100偺僀儊乕僕乯
+!--------------------------------------------------------------------------------------------------
+!-----------------  Z1 ------------------------------
+^F102,,100, 50, 490, #LCL_HEIGHT,"Z1",FONT6
+
+^L140,^F102,110, 80, 240, 20,"Adjustment nozzle"
+?if #FLOW_CTRL_TYPE == 0
+^C100,^L140,265, 70, 160, 150,SELECT_NOZZLE[0],N,20,*,FONT0,30,,1,#SELECT_NOZZLE[0],,UPDATE_VM,%%0 CWAuto1 "WATER SETVPOS",RENEWAL
+^L180,^L140,110,110, 480,  30,"闺宏 凯赴 沥档 汲沥 (%)",FONT0
+^L101,^L140,110,230,  70,  25,"泅犁 汲沥",FONT1
+?else
+^C100,^L140,265, 70, 160, 150,SELECT_NOZZLE[0],N,20,*,FONT0,30,,1,#SELECT_NOZZLE[0],,UPDATE_VM,%%0 CWAuto1 "WATER SETPARAM",RENEWAL
+^L180,^L140,110,110, 480,  30,"蜡樊 汲沥 (L/min)",FONT0
+^L101,^L140,110,230,  70,  25,"泅犁 蜡樊",FONT1
+^L132,^L101,110,190,  70,  25,"Target val",FONT1
+^L130,^L101,110,270,  70,  25,"窍茄 汲沥",FONT1
+?endif	
+^D11,^C100,"All nozzles",-1
+^D12,^C100,"喉饭捞靛 酿矾",0
+^D13,^C100,"箕况",2
+^D14,^C100,"胶橇饭捞",3
+
+! _FLOW_INDEP_CTRL >>>>>
+!^L102,"  喉饭捞靛",
+!^L103,"   酿矾",
+?if SCMP $OP_FLOW_INDEP_CTRL YES
+^L102,^L180,195,140,  70,  25,"  喉饭捞靛",FONT1
+^L103,^L102,190,160,  80,  25,"   酿矾 傈",FONT1
+^L121,^L102,265,140,  70,  25,"  喉饭捞靛",FONT1
+^L122,^L121,260,160,  80,  25,"   酿矾 饶",FONT1
+?else
+^L102,^L180,195,140,  70,  25,"  喉饭捞靛",FONT1
+^L103,^L102,190,160,  80,  25,"   酿矾",FONT1
+?endif
+! _FLOW_INDEP_CTRL <<<<<
+^L104,^L103,260+#LCL_FLOWCTRL_OFS,160,  70,  25,"  箕况",FONT1
+^L105,^L104,330+#LCL_FLOWCTRL_OFS,160,  70,  25," 胶橇饭捞",FONT1
+
+^L106,^L101,190,340,  90,  30,"   荣目滚",FONT1,,,2
+^L107,^L106,280,320,  90,  30,"",FONT1,,,2
+^L116,^L107,280,340,  90,  30,"例昏荐",FONT1,,,2
+
+?if SCMP $OP_2FLUIDS YES
+^L150,^L106,390,320, 180, 180,"目泼何 捞幅眉 畴榴",FONT0,,,2
+?endif
+
+!-----------------  Z2 ------------------------------
+^F103,^F02,600, 50,  490, #LCL_HEIGHT,"Z2",FONT6
+
+^L141,^F103,610, 80, 240, 20,"Adjustment nozzle"
+?if #FLOW_CTRL_TYPE == 0
+^C101,^L141,765, 70, 160, 150,SELECT_NOZZLE[1],N,20,*,FONT0,30,,1,#SELECT_NOZZLE[1],,UPDATE_VM,%%0 CWAuto1 "WATER SETVPOS",RENEWAL
+^L181,^L141,610,110, 480,  30,"闺宏 阿档 汲沥 (%)",FONT0
+^L108,^L141,610,230,  70,  25,"泅犁狼 阿档",FONT1
+?else
+^C101,^L141,765, 70, 160, 150,SELECT_NOZZLE[1],N,20,*,FONT0,30,,1,#SELECT_NOZZLE[1],,UPDATE_VM,%%0 CWAuto1 "WATER SETPARAM",RENEWAL
+^L181,^L141,610,110, 480,  30,"蜡樊 汲沥 (L/min)",FONT0
+^L108,^L141,610,230,  70,  25,"泅犁 蜡樊",FONT1
+^L133,^L108,610,190,  70,  25,"Target val",FONT1
+^L131,^L108,610,270,  70,  25,"窍茄 汲沥",FONT1
+?endif
+^D11,^C101,"All nozzles",-1
+^D12,^C101,"喉饭捞靛 酿矾",4
+^D13,^C101,"箕况",6
+^D14,^C101,"胶橇饭捞",7
+
+! _FLOW_INDEP_CTRL >>>>>
+!^L109,"  喉饭捞靛",
+!^L110,"   酿矾",
+?if SCMP $OP_FLOW_INDEP_CTRL YES
+^L109,^L181,695,140,  70,  25,"  喉饭捞靛",FONT1
+^L110,^L109,690,160,  80,  25,"   酿矾 傈",FONT1
+^L123,^L109,765,140,  70,  25,"  喉饭捞靛",FONT1
+^L124,^L123,760,160,  80,  25,"   酿矾 饶",FONT1
+?else
+^L109,^L181,695,140,  70,  25,"  喉饭捞靛",FONT1
+^L110,^L109,690,160,  80,  25,"   酿矾",FONT1
+?endif
+! _FLOW_INDEP_CTRL <<<<<
+^L111,^L110,760+#LCL_FLOWCTRL_OFS,160,  70,  25,"  箕况",FONT1
+^L112,^L111,830+#LCL_FLOWCTRL_OFS,160,  70,  25," 胶橇饭捞",FONT1
+
+^L113,^L108,690,340,  90,  30,"   荣目滚",FONT1,,,2
+^L114,^L113,780,320,  90,  30,"",FONT1,,,2
+^L117,^L114,780,340,  90,  30,"例昏荐",FONT1,,,2
+
+?if SCMP $OP_2FLUIDS YES
+^L155,^L113,890,320, 180, 180,"目泼何 捞幅眉 畴榴",FONT0,,,2
+?endif
+?endif	
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Flow Rate Control Maintenance Flow (6.7)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!曽朄:奐搙/棳検
+^F05,^F02,1110, 55, 150, 100,"Type",
+^O01,^F05,1115, 85, 140,  25,"Valve Travel",FLOW_CTRL_TYPE,N,0,,NSET FLOW_CTRL_TYPE 0,%%0 CWAuto1 "WATER SETVPOS",MENU MENU67.SDF
+^O02,^F05,1115,120, 140,  25,"Flow setting",FLOW_CTRL_TYPE,N,1,,NSET FLOW_CTRL_TYPE 1,%%0 CWAuto1 "WATER SETPARAM",MENU WATER_FLOW_CTRL.SDF
+
+?if #MONITOR_OPEN == 0
+!--------------------------------------------------------------------------------------------------
+!	儌僯僞乕僋儘乕僘乮捠忢埵抲乯忋壓昞帵
+!--------------------------------------------------------------------------------------------------
+^F02,,100, 50, #LCL_WIDTH, #LCL_HEIGHT,"Z1",FONT6
+
+^L40,^F02,110, 80,175,  40,"Adjustment nozzle"
+?if #FLOW_CTRL_TYPE == 0
+^C00,^L40,265, 70, 160, 150,SELECT_NOZZLE[0],N,20,*,FONT0,30,,1,#SELECT_NOZZLE[0],,UPDATE_VM,%%0 CWAuto1 "WATER SETVPOS",RENEWAL
+^L80,^L40,110,110, 480,  30,"Valve Travel setting (%)",FONT0
+^L01,^L40,110,230,  70,  25,"Current",FONT1
+?else
+^C00,^L40,265, 70, 160, 150,SELECT_NOZZLE[0],N,20,*,FONT0,30,,1,#SELECT_NOZZLE[0],,UPDATE_VM,%%0 CWAuto1 "WATER SETPARAM",RENEWAL
+^L80,^L40,110,110, 480,  30,"Flow setting (L/min)",FONT0
+^L01,^L40,110,230,  70,  25,"Current",FONT1
+^L32,^L01,110,190,  70,  25,"Target val",FONT1
+^L30,^L01,110,270,  70,  25,"Low limit",FONT1
+?endif
+^D11,^C00,"All nozzles",-1
+^D12,^C00,"Blade  cooler",0
+^D13,^C00,"Shower",2
+^D14,^C00,"Spray",3
+
+! _FLOW_INDEP_CTRL >>>>>
+!^L02," Blade",
+!^L03," cooler",
+?if SCMP $OP_FLOW_INDEP_CTRL YES
+^L02,^L80,195,140,  70,  25," Blade",FONT1
+^L03,^L02,190,160,  80,  25," Cooler F",FONT1
+^L21,^L02,265,140,  70,  25," Blade",FONT1
+^L22,^L21,260,160,  80,  25," Cooler R",FONT1
+?else
+^L02,^L80,195,140,  70,  25,"Blade",FONT1
+^L03,^L02,190,160,  80,  25," Cooler",FONT1
+?endif
+! _FLOW_INDEP_CTRL <<<<<
+^L04,^L03,260+#LCL_FLOWCTRL_OFS,160,  70,  25,"Shower",FONT1
+^L05,^L04,330+#LCL_FLOWCTRL_OFS,160,  70,  25,"Spray",FONT1
+
+^L06,^L05,410+#LCL_FLOWCTRL_OFS,160,  90,  30,"Wheel Cover",FONT1,,,2
+^L07,^L06,500+#LCL_FLOWCTRL_OFS,140,  90,  30,"Cutting",FONT1,,,2
+^L16,^L07,500+#LCL_FLOWCTRL_OFS,160,  90,  30,"Water",FONT1,,,2
+
+?if SCMP $OP_2FLUIDS YES
+^L50,^L06,610+#LCL_FLOWCTRL_OFS,140, 180, 180,"Atomizing Noz.",FONT0,,,2
+?endif
+
+!-----------------------------------------------------------------
+^F03,^F02,100,350, #LCL_WIDTH, #LCL_HEIGHT,"Z2",FONT6
+
+^L41,^F03,110,380, 175,  20,"Adjustment nozzle"
+?if #FLOW_CTRL_TYPE == 0
+^C01,^L41,265,370, 160, 150,SELECT_NOZZLE[1],N,20,*,FONT0,30,,1,#SELECT_NOZZLE[1],,UPDATE_VM,%%0 CWAuto1 "WATER SETVPOS",RENEWAL
+^L81,^L41,110,410, 480,  30,"Valve Travel setting (%)",FONT0
+^L08,^L41,110,530,  70,  25,"Current",FONT1
+?else
+^C01,^L41,265,370, 160, 150,SELECT_NOZZLE[1],N,20,*,FONT0,30,,1,#SELECT_NOZZLE[1],,UPDATE_VM,%%0 CWAuto1 "WATER SETPARAM",RENEWAL
+^L81,^L41,110,410, 480,  30,"Flow setting (L/min)",FONT0
+^L08,^L41,110,530,  70,  25,"Current",FONT1
+^L33,^L08,110,490,  70,  25,"Target val",FONT1
+^L31,^L08,110,570,  70,  25,"Low limit",FONT1
+?endif
+^D11,^C01,"All nozzles",-1
+^D12,^C01,"Blade  cooler",4
+^D13,^C01,"Shower",6
+^D14,^C01,"Spray",7
+
+! _FLOW_INDEP_CTRL >>>>>
+!^L09," Blade",
+!^L10," cooler",
+?if SCMP $OP_FLOW_INDEP_CTRL YES
+^L09,^L81,195,440,  70,  25," Blade",FONT1
+^L10,^L09,190,460,  80,  25," Cooler F",FONT1
+^L23,^L09,265,440,  70,  25," Blade",FONT1
+^L24,^L23,260,460,  80,  25," Cooler R",FONT1
+?else
+^L09,^L81,195,440,  70,  25,"Blade",FONT1
+^L10,^L09,190,460,  80,  25," Cooler",FONT1
+?endif
+! _FLOW_INDEP_CTRL <<<<<
+^L11,^L10,260+#LCL_FLOWCTRL_OFS,460,  70,  25,"Shower",FONT1
+^L12,^L11,330+#LCL_FLOWCTRL_OFS,460,  70,  25,"Spray",FONT1
+
+^L13,^L12,410+#LCL_FLOWCTRL_OFS,460,  90,  30,"Wheel Cover",FONT1,,,2
+^L14,^L13,500+#LCL_FLOWCTRL_OFS,440,  90,  30,"Cutting",FONT1,,,2
+^L17,^L14,500+#LCL_FLOWCTRL_OFS,460,  90,  30,"Water",FONT1,,,2
+
+?if SCMP $OP_2FLUIDS YES
+^L55,^L13,610+#LCL_FLOWCTRL_OFS,440, 180, 180,"Atomizing Noz.",FONT0,,,2
+?endif
+?else	! #MONITOR_OPEN	
+!--------------------------------------------------------------------------------------------------
+!	儌僯僞乕僆乕僾儞 嵍塃昞帵乮儌僯僞僋儘乕僘偺丄^?偺斣崋偵100傪懌偟偰傑偡丅^L00->^L100偺僀儊乕僕乯
+!--------------------------------------------------------------------------------------------------
+^F102,,100, 50, 490, #LCL_HEIGHT,"Z1",FONT6
+
+^L140,^F102,110, 80, 240, 20,"Adjustment nozzle"
+?if #FLOW_CTRL_TYPE == 0
+^C100,^L140,265, 70, 160, 150,SELECT_NOZZLE[0],N,20,*,FONT0,30,,1,#SELECT_NOZZLE[0],,UPDATE_VM,%%0 CWAuto1 "WATER SETVPOS",RENEWAL
+^L180,^L140,110,110, 480,  30,"Valve Travel setting (%)",FONT0
+^L101,^L140,110,230,  70,  25,"Current",FONT1
+?else
+^C100,^L140,265, 70, 160, 150,SELECT_NOZZLE[0],N,20,*,FONT0,30,,1,#SELECT_NOZZLE[0],,UPDATE_VM,%%0 CWAuto1 "WATER SETPARAM",RENEWAL
+^L180,^L140,110,110, 480,  30,"Flow setting (L/min)",FONT0
+^L101,^L140,110,230,  70,  25,"Current",FONT1
+^L132,^L101,110,190,  70,  25,"Target val",FONT1
+^L130,^L101,110,270,  70,  25,"Low limit",FONT1
+?endif
+^D11,^C100,"All nozzles",-1
+^D12,^C100,"Blade  cooler",0
+^D13,^C100,"Shower",2
+^D14,^C100,"Spray",3
+
+! _FLOW_INDEP_CTRL >>>>>
+!^L102," Blade",
+!^L103," cooler",
+?if SCMP $OP_FLOW_INDEP_CTRL YES
+^L102,^L180,195,140,  70,  25," Blade",FONT1
+^L103,^L102,190,160,  80,  25," Cooler F",FONT1
+^L121,^L102,265,140,  70,  25," Blade",FONT1
+^L122,^L121,260,160,  80,  25," Cooler R",FONT1
+?else
+^L102,^L180,195,140,  70,  25,"Blade",FONT1
+^L103,^L102,190,160,  80,  25," Cooler",FONT1
+?endif
+! _FLOW_INDEP_CTRL <<<<<
+^L104,^L103,260+#LCL_FLOWCTRL_OFS,160,  70,  25,"Shower",FONT1
+^L105,^L104,330+#LCL_FLOWCTRL_OFS,160,  70,  25,"Spray",FONT1
+
+^L106,^L101,190,340,  90,  30,"Wheel Cover",FONT1,,,2
+^L107,^L106,280,320,  90,  30,"Cutting",FONT1,,,2
+^L116,^L107,280,340,  90,  30,"Water",FONT1,,,2
+
+?if SCMP $OP_2FLUIDS YES
+^L150,^L106,390,320, 180, 180,"Atomizing Noz.",FONT0,,,2
+?endif
+
+!-----------------------------------------------------------------
+^F103,^F02,600, 50,  490, #LCL_HEIGHT,"Z2",FONT6
+
+^L141,^F103,610, 80, 240, 20,"Adjustment nozzle"
+?if #FLOW_CTRL_TYPE == 0
+^C101,^L141,765, 70, 160, 150,SELECT_NOZZLE[1],N,20,*,FONT0,30,,1,#SELECT_NOZZLE[1],,UPDATE_VM,%%0 CWAuto1 "WATER SETVPOS",RENEWAL
+^L181,^L141,610,110, 480,  30,"Valve Travel setting (%)",FONT0
+^L108,^L141,610,230,  70,  25,"Current",FONT1
+?else
+^C101,^L141,765, 70, 160, 150,SELECT_NOZZLE[1],N,20,*,FONT0,30,,1,#SELECT_NOZZLE[1],,UPDATE_VM,%%0 CWAuto1 "WATER SETPARAM",RENEWAL
+^L181,^L141,610,110, 480,  30,"Flow setting (L/min)",FONT0
+^L108,^L141,610,230,  70,  25,"Current",FONT1
+^L133,^L108,610,190,  70,  25,"Target val",FONT1
+^L131,^L108,610,270,  70,  25,"Low limit",FONT1
+?endif
+^D11,^C101,"All nozzles",-1
+^D12,^C101,"Blade  cooler",4
+^D13,^C101,"Shower",6
+^D14,^C101,"Spray",7
+
+! _FLOW_INDEP_CTRL >>>>>
+!^L109," Blade",
+!^L110," cooler",
+?if SCMP $OP_FLOW_INDEP_CTRL YES
+^L109,^L181,695,140,  70,  25," Blade",FONT1
+^L110,^L109,690,160,  80,  25," Cooler F",FONT1
+^L123,^L109,765,140,  70,  25," Blade",FONT1
+^L124,^L123,760,160,  80,  25," Cooler R",FONT1
+?else
+^L109,^L181,695,140,  70,  25,"Blade",FONT1
+^L110,^L109,690,160,  80,  25," Cooler",FONT1
+?endif
+! _FLOW_INDEP_CTRL <<<<<
+^L111,^L110,760+#LCL_FLOWCTRL_OFS,160,  70,  25,"Shower",FONT1
+^L112,^L111,830+#LCL_FLOWCTRL_OFS,160,  70,  25,"Spray",FONT1
+
+^L113,^L108,690,340,  90,  30,"Wheel Cover",FONT1,,,2
+^L114,^L113,780,320,  90,  30,"Cutting",FONT1,,,2
+^L117,^L114,780,340,  90,  30,"Water",FONT1,,,2
+
+?if SCMP $OP_2FLUIDS YES
+^L155,^L113,890,320, 180, 180,"Atomizing Noz.",FONT0,,,2
+?endif
+?endif	
+
+@FIELD.COMMON
+^LOF,,5,0,1260,40,"OFFLINE WATER FLOW - VIEW ONLY",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+
+!-----------------  Z1 ---------------------------------
+?if #FLOW_CTRL_TYPE == 0
+?if #SELECT_NOZZLE[0] == 0 {OR} #SELECT_NOZZLE[0] == -1
+^T01,^L03,190,185,  55,  25,FLOW_KAI_SET[0],N,4,*,0,,RYL,GE=0,LE=100,
+?else
+^T01,^L03,190,185,  55,  25,FLOW_KAI_SET[0],N,4,*,2,,RYL,
+?endif
+^L60,^T01,245,190,20,25,"%",FONT2
+! _FLOW_INDEP_CTRL >>>>>
+?if SCMP $OP_FLOW_INDEP_CTRL YES
+^T02,^L22,265,185,  55,  25,FLOW_KAI_SET[1],N,4,*,0,,RYL,GE=0,LE=100,
+^L60,^T02,320,190,20,25,"%",FONT2
+?endif
+! _FLOW_INDEP_CTRL <<<<<
+?if #SELECT_NOZZLE[0] == 2 {OR} #SELECT_NOZZLE[0] == -1
+^T03,^L04,265+#LCL_FLOWCTRL_OFS,185,  55,  25,FLOW_KAI_SET[2],N,4,*,0,,RYL,GE=0,LE=100,
+?else
+^T03,^L04,265+#LCL_FLOWCTRL_OFS,185,  55,  25,FLOW_KAI_SET[2],N,4,*,2,,RYL,
+?endif
+^L60,^T03,320+#LCL_FLOWCTRL_OFS,190,20,25,"%",FONT2
+?if #SELECT_NOZZLE[0] == 3 {OR} #SELECT_NOZZLE[0] == -1
+^T04,^L05,335+#LCL_FLOWCTRL_OFS,185,  55,  25,FLOW_KAI_SET[3],N,4,*,0,,RYL,GE=0,LE=100,
+?else
+^T04,^L05,335+#LCL_FLOWCTRL_OFS,185,  55,  25,FLOW_KAI_SET[3],N,4,*,2,,RYL,
+?endif
+^L60,^T04,390+#LCL_FLOWCTRL_OFS,190,20,25,"%",FONT2
+^T09,^T01,190,225,  55,  25,FLOW_CUR_KAI[0],N,4,*,2,,RYL
+^L60,^T09,245,230,20,25,"%",FONT2
+! _FLOW_INDEP_CTRL >>>>>
+?if SCMP $OP_FLOW_INDEP_CTRL YES
+^T10,^T02,265,225,  55,  25,FLOW_CUR_KAI[1],N,4,*,2,,RYL
+^L60,^T10,320,230,20,25,"%",FONT2
+?endif
+! _FLOW_INDEP_CTRL <<<<<
+^T11,^T03,265+#LCL_FLOWCTRL_OFS,225,  55,  25,FLOW_CUR_KAI[2],N,4,*,2,,RYL
+^L60,^T11,320+#LCL_FLOWCTRL_OFS,230,20,25,"%",FONT2
+^T12,^T04,335+#LCL_FLOWCTRL_OFS,225,  55,  25,FLOW_CUR_KAI[3],N,4,*,2,,RYL
+^L60,^T12,390+#LCL_FLOWCTRL_OFS,230,20,25,"%",FONT2
+?else
+?if #SELECT_NOZZLE[0] == 0 {OR} #SELECT_NOZZLE[0] == -1
+^T21,^L03,190,185,  55,  25,FLOW_MAINTE_SET[0],N,6.2,1000,0,,RYL,GE=0,LE=#FLOW_UPPER_LIM,
+^T33,^T21,190,265,  55,  25,FLOW_MAINTE_ERR[0],N,6.2,1000,0,,RYL,GE=0,LE=#FLOW_UPPER_LIM,
+?else
+^T21,^L03,190,185,  55,  25,FLOW_MAINTE_SET[0],N,6.2,1000,2,,RYL,
+^T33,^T21,190,265,  55,  25,FLOW_MAINTE_ERR[0],N,6.2,1000,2,,RYL,
+?endif
+! _FLOW_INDEP_CTRL >>>>>
+?if SCMP $OP_FLOW_INDEP_CTRL YES
+^T22,^L22,265,185,  55,  25,FLOW_MAINTE_SET[1],N,6.2,1000,0,,RYL,GE=0,LE=#FLOW_UPPER_LIM,
+!	^L60,^T22, +45, +25,  60,  25,"L/min",FONT2
+?endif
+! _FLOW_INDEP_CTRL <<<<<
+?if #SELECT_NOZZLE[0] == 2 {OR} #SELECT_NOZZLE[0] == -1
+^T23,^L04,265+#LCL_FLOWCTRL_OFS,185,  55,  25,FLOW_MAINTE_SET[2],N,6.2,1000,0,,RYL,GE=0,LE=#FLOW_UPPER_LIM,
+^T36,^T23,265+#LCL_FLOWCTRL_OFS,265,  55,  25,FLOW_MAINTE_ERR[2],N,6.2,1000,0,,RYL,GE=0,LE=#FLOW_UPPER_LIM,
+?else
+^T23,^L04,265+#LCL_FLOWCTRL_OFS,185,  55,  25,FLOW_MAINTE_SET[2],N,6.2,1000,2,,RYL,
+^T36,^T23,265+#LCL_FLOWCTRL_OFS,265,  55,  25,FLOW_MAINTE_ERR[2],N,6.2,1000,2,,RYL,,
+?endif
+?if #SELECT_NOZZLE[0] == 3 {OR} #SELECT_NOZZLE[0] == -1
+^T24,^L05,335+#LCL_FLOWCTRL_OFS,185,  55,  25,FLOW_MAINTE_SET[3],N,6.2,1000,0,,RYL,GE=0,LE=#FLOW_UPPER_LIM,
+^T37,^T24,335+#LCL_FLOWCTRL_OFS,265,  55,  25,FLOW_MAINTE_ERR[3],N,6.2,1000,0,,RYL,GE=0,LE=#FLOW_UPPER_LIM,
+?else
+^T24,^L05,335+#LCL_FLOWCTRL_OFS,185,  55,  25,FLOW_MAINTE_SET[3],N,6.2,1000,2,,RYL,
+^T37,^T24,335+#LCL_FLOWCTRL_OFS,265,  55,  25,FLOW_MAINTE_ERR[3],N,6.2,1000,2,,RYL,
+?endif
+!尰嵼
+^T29,^T01,190,225,  55,  25,AVAL_WATER[0]:1,N,6.2,1000,2,,RYL
+! _FLOW_INDEP_CTRL >>>>>
+?if SCMP $OP_FLOW_INDEP_CTRL YES
+^T30,^T02,265,225,  55,  25,AVAL_WATER[1]:1,N,6.2,1000,2,,RYL
+!	^L60,^T30,+40,+25,60,25,"L/min",FONT2
+?endif
+! _FLOW_INDEP_CTRL <<<<<
+^T31,^T03,265+#LCL_FLOWCTRL_OFS,225,  55,  25,AVAL_WATER[2]:1,N,6.2,1000,2,,RYL
+^T32,^T04,335+#LCL_FLOWCTRL_OFS,225,  55,  25,AVAL_WATER[3]:1,N,6.2,1000,2,,RYL
+
+^L60,^T33,230,290,60,25,"L/min",FONT2
+! _FLOW_INDEP_CTRL >>>>>
+?if SCMP $OP_FLOW_INDEP_CTRL YES
+^T34,^T30,265,265,  55,  25,FLOW_MAINTE_ERR[1],N,6.2,1000,0,,RYL,GE=0,LE=#FLOW_UPPER_LIM,
+^L60,^T34,305,290,60,25,"L/min",FONT2
+?endif
+! _FLOW_INDEP_CTRL <<<<<
+^L60,^T36,305+#LCL_FLOWCTRL_OFS,290,60,25,"L/min",FONT2
+^L60,^T37,375+#LCL_FLOWCTRL_OFS,290,60,25,"L/min",FONT2
+?endif
+
+! _FLOW_INDEP_CTRL 儃僞儞攝抲曄峏 >>>>>
+!Z1WheelCover,F1
+!^B04,^L06, +10, +25,  67,  70,"",,#ICON_WHLCV_Z1
+!Z1愗嶍悈母拶无垒
+!^B01,^L16, +10, +25,  67,  70,"",,#ICON_WATER_Z1
+! _FLOW_INDEP_CTRL 儃僞儞攝抲曄峏 <<<<<
+
+?if #MONITOR_OPEN == 0
+
+! _FLOW_INDEP_CTRL 儃僞儞攝抲曄峏 >>>>>
+!Z1WheelCover,F1
+^B04,^L06,420+#LCL_FLOWCTRL_OFS,185,  67,  70,"",,#ICON_WHLCV_Z1
+!Z1愗嶍悈母拶无垒
+^B01,^L16,510+#LCL_FLOWCTRL_OFS,185,  67,  70,"",,#ICON_WATER_Z1
+! _FLOW_INDEP_CTRL 儃僞儞攝抲曄峏 <<<<<
+
+?if SCMP $OP_2FLUIDS YES
+^L51,^L50,610+#LCL_FLOWCTRL_OFS,160,  90,  30,"FRONT",FONT1,,,2
+^L52,^L51,700+#LCL_FLOWCTRL_OFS,160,  90,  30,"REAR",FONT1,,,2
+^B50,^L51,620+#LCL_FLOWCTRL_OFS,185,  67,  70,"",,#ICON_ATOMIZING_F1
+^B51,^L52,710+#LCL_FLOWCTRL_OFS,185,  67,  70,"",,#ICON_ATOMIZING_R1
+?endif
+!-----------------  Z2 ---------------------------------
+
+?if #FLOW_CTRL_TYPE == 0
+?if #SELECT_NOZZLE[1] == 4 {OR} #SELECT_NOZZLE[1] == -1
+^T05,^L10,190,485,  55,  25,FLOW_KAI_SET[4],N,4,*,0,,RYL,GE=0,LE=100,
+?else
+^T05,^L10,190,485,  55,  25,FLOW_KAI_SET[4],N,4,*,2,,RYL,
+?endif
+^L60,^T05,245,490,20,25,"%",FONT2
+! _FLOW_INDEP_CTRL >>>>>
+?if SCMP $OP_FLOW_INDEP_CTRL YES
+^T06,^L24,265,485,  55,  25,FLOW_KAI_SET[5],N,4,*,0,,RYL,GE=0,LE=100,
+^L60,^T06,320,490,20,25,"%",FONT2
+?endif
+! _FLOW_INDEP_CTRL <<<<<
+?if #SELECT_NOZZLE[1] == 6 {OR} #SELECT_NOZZLE[1] == -1
+^T07,^L11,265+#LCL_FLOWCTRL_OFS,485,  55,  25,FLOW_KAI_SET[6],N,4,*,0,,RYL,GE=0,LE=100,
+?else
+^T07,^L11,265+#LCL_FLOWCTRL_OFS,485,  55,  25,FLOW_KAI_SET[6],N,4,*,2,,RYL,
+?endif
+^L60,^T07,320+#LCL_FLOWCTRL_OFS,490,20,25,"%",FONT2
+?if #SELECT_NOZZLE[1] == 7 {OR} #SELECT_NOZZLE[1] == -1
+^T08,^L12,335+#LCL_FLOWCTRL_OFS,485,  55,  25,FLOW_KAI_SET[7],N,4,*,0,,RYL,GE=0,LE=100,
+?else
+^T08,^L12,335+#LCL_FLOWCTRL_OFS,485,  55,  25,FLOW_KAI_SET[7],N,4,*,2,,RYL,
+?endif
+^L60,^T08,390+#LCL_FLOWCTRL_OFS,490,20,25,"%",FONT2
+^T13,^T05,190,525,  55,  25,FLOW_CUR_KAI[4],N,4,*,2,,RYL
+^L60,^T13,245,530,20,25,"%",FONT2
+! _FLOW_INDEP_CTRL >>>>>
+?if SCMP $OP_FLOW_INDEP_CTRL YES
+^T14,^T06,265,525,  55,  25,FLOW_CUR_KAI[5],N,4,*,2,,RYL
+^L60,^T14,320,530,20,25,"%",FONT2
+?endif
+! _FLOW_INDEP_CTRL <<<<<
+^T15,^T07,265+#LCL_FLOWCTRL_OFS,525,  55,  25,FLOW_CUR_KAI[6],N,4,*,2,,RYL
+^L60,^T15,320+#LCL_FLOWCTRL_OFS,530,20,25,"%",FONT2
+^T16,^T08,335+#LCL_FLOWCTRL_OFS,525,  55,  25,FLOW_CUR_KAI[7],N,4,*,2,,RYL
+^L60,^T16,390+#LCL_FLOWCTRL_OFS,530,20,25,"%",FONT2
+?else
+?if #SELECT_NOZZLE[1] == 4 {OR} #SELECT_NOZZLE[1] == -1
+^T55,^L10,190,485,  55,  25,FLOW_MAINTE_SET[4],N,6.2,1000,0,,RYL,GE=0,LE=#FLOW_UPPER_LIM,
+^T63,^T55,190,565,  55,  25,FLOW_MAINTE_ERR[4],N,6.2,1000,0,,RYL,GE=0,LE=#FLOW_UPPER_LIM,
+?else
+^T55,^L10,190,485,  55,  25,FLOW_MAINTE_SET[4],N,6.2,1000,2,,RYL,
+^T63,^T55,190,565,  55,  25,FLOW_MAINTE_ERR[4],N,6.2,1000,2,,RYL,
+?endif
+! _FLOW_INDEP_CTRL >>>>>
+?if SCMP $OP_FLOW_INDEP_CTRL YES
+^T56,^L24,265,485,  55,  25,FLOW_MAINTE_SET[5],N,6.2,1000,0,,RYL,GE=0,LE=#FLOW_UPPER_LIM,
+!	^L60,^T56, +45, +25,  60,  25,"L/min",FONT2
+?endif
+! _FLOW_INDEP_CTRL <<<<<
+?if #SELECT_NOZZLE[1] == 6 {OR} #SELECT_NOZZLE[1] == -1
+^T57,^L11,265+#LCL_FLOWCTRL_OFS,485,  55,  25,FLOW_MAINTE_SET[6],N,6.2,1000,0,,RYL,GE=0,LE=#FLOW_UPPER_LIM,
+^T65,^T57,265+#LCL_FLOWCTRL_OFS,565,  55,  25,FLOW_MAINTE_ERR[6],N,6.2,1000,0,,RYL,GE=0,LE=#FLOW_UPPER_LIM,
+?else
+^T57,^L11,265+#LCL_FLOWCTRL_OFS,485,  55,  25,FLOW_MAINTE_SET[6],N,6.2,1000,2,,RYL
+^T65,^T57,265+#LCL_FLOWCTRL_OFS,565,  55,  25,FLOW_MAINTE_ERR[6],N,6.2,1000,2,,RYL,,
+?endif
+?if #SELECT_NOZZLE[1] == 7 {OR} #SELECT_NOZZLE[1] == -1
+^T58,^L12,335+#LCL_FLOWCTRL_OFS,485,  55,  25,FLOW_MAINTE_SET[7],N,6.2,1000,0,,RYL,GE=0,LE=#FLOW_UPPER_LIM,
+^T66,^T58,335+#LCL_FLOWCTRL_OFS,565,  55,  25,FLOW_MAINTE_ERR[7],N,6.2,1000,0,,RYL,GE=0,LE=#FLOW_UPPER_LIM,
+?else
+^T58,^L12,335+#LCL_FLOWCTRL_OFS,485,  55,  25,FLOW_MAINTE_SET[7],N,6.2,1000,2,,RYL,
+^T66,^T58,335+#LCL_FLOWCTRL_OFS,565,  55,  25,FLOW_MAINTE_ERR[7],N,6.2,1000,2,,RYL,
+?endif
+両尰嵼
+^T59,^T55,190,525,  55,  25,AVAL_WATER[4]:1,N,6.2,1000,2,,RYL
+! _FLOW_INDEP_CTRL >>>>>
+?if SCMP $OP_FLOW_INDEP_CTRL YES
+^T60,^T56,265,525,  55,  25,AVAL_WATER[5]:1,N,6.2,1000,2,,RYL
+!	^L60,^T60,+40,+25,60,25,"L/min",FONT2
+?endif
+! _FLOW_INDEP_CTRL <<<<<
+^T61,^T57,265+#LCL_FLOWCTRL_OFS,525,  55,  25,AVAL_WATER[6]:1,N,6.2,1000,2,,RYL
+^T62,^T58,335+#LCL_FLOWCTRL_OFS,525,  55,  25,AVAL_WATER[7]:1,N,6.2,1000,2,,RYL
+
+^L60,^T63,230,590,60,25,"L/min",FONT2
+! _FLOW_INDEP_CTRL >>>>>
+?if SCMP $OP_FLOW_INDEP_CTRL YES
+^T64,^T60,265,565,  55,  25,FLOW_MAINTE_ERR[5],N,6.2,1000,0,,RYL,GE=0,LE=#FLOW_UPPER_LIM,
+^L60,^T64,305,590,60,25,"L/min",FONT2
+?endif
+! _FLOW_INDEP_CTRL <<<<<
+^L60,^T65,305+#LCL_FLOWCTRL_OFS,590,60,25,"L/min",FONT2
+^L60,^T66,375+#LCL_FLOWCTRL_OFS,590,60,25,"L/min",FONT2
+?endif
+
+!Z2WheelCover,F2
+^B05,^L13,420+#LCL_FLOWCTRL_OFS,485,  67,  70,"",,#ICON_WHLCV_Z2
+!Z2愗嶍悈母拶无垒
+^B02,^L17,510+#LCL_FLOWCTRL_OFS,485,  67,  70,"",,#ICON_WATER_Z2
+
+?if SCMP $OP_2FLUIDS YES
+^L56,^L55,610+#LCL_FLOWCTRL_OFS,460,  90,  30,"FRONT",FONT1,,,2
+^L57,^L56,700+#LCL_FLOWCTRL_OFS,460,  90,  30,"REAR",FONT1,,,2
+^B52,^L56,620+#LCL_FLOWCTRL_OFS,485,  67,  70,"",,#ICON_ATOMIZING_F2
+^B53,^L57,710+#LCL_FLOWCTRL_OFS,485,  67,  70,"",,#ICON_ATOMIZING_R2
+?endif
+
+
+?else	!#MONITOR_OPEN == 0
+
+! _FLOW_INDEP_CTRL 儃僞儞攝抲曄峏 >>>>>
+!Z1WheelCover,F1
+^B24,^L106,200,365,  67,  70,"",,#ICON_WHLCV_Z1
+!Z1愗嶍悈母拶无垒
+^B21,^L116,290,365,  67,  70,"",,#ICON_WATER_Z1
+! _FLOW_INDEP_CTRL 儃僞儞攝抲曄峏 <<<<<
+
+?if SCMP $OP_2FLUIDS YES
+^L151,^L150,390,340,  90,  30,"FRONT",FONT1,,,2
+^L152,^L151,480,340,  90,  30,"REAR",FONT1,,,2
+^B70,^L151,400,365,  67,  70,"",,#ICON_ATOMIZING_F1
+^B71,^L152,490,365,  67,  70,"",,#ICON_ATOMIZING_R1
+?endif
+!-----------------  Z2 ---------------------------------
+
+?if #FLOW_CTRL_TYPE == 0
+?if #SELECT_NOZZLE[1] == 4 {OR} #SELECT_NOZZLE[1] == -1
+^T105,^L110,690,185,  55,  25,FLOW_KAI_SET[4],N,4,*,0,,RYL,GE=0,LE=100,
+?else
+^T105,^L110,690,185,  55,  25,FLOW_KAI_SET[4],N,4,*,2,,RYL,
+?endif
+^L60,^T105,745,190,20,25,"%",FONT2
+! _FLOW_INDEP_CTRL >>>>>
+?if SCMP $OP_FLOW_INDEP_CTRL YES
+^T106,^L124,765,185,  55,  25,FLOW_KAI_SET[5],N,4,*,0,,RYL,GE=0,LE=100,
+^L60,^T106,820,190,20,25,"%",FONT2
+?endif
+! _FLOW_INDEP_CTRL <<<<<
+?if #SELECT_NOZZLE[1] == 6 {OR} #SELECT_NOZZLE[1] == -1
+^T107,^L111,765+#LCL_FLOWCTRL_OFS,185,  55,  25,FLOW_KAI_SET[6],N,4,*,0,,RYL,GE=0,LE=100,
+?else
+^T107,^L111,765+#LCL_FLOWCTRL_OFS,185,  55,  25,FLOW_KAI_SET[6],N,4,*,2,,RYL,
+?endif
+^L60,^T107,820+#LCL_FLOWCTRL_OFS,190,20,25,"%",FONT2
+?if #SELECT_NOZZLE[1] == 7 {OR} #SELECT_NOZZLE[1] == -1
+^T108,^L112,835+#LCL_FLOWCTRL_OFS,185,  55,  25,FLOW_KAI_SET[7],N,4,*,0,,RYL,GE=0,LE=100,
+?else
+^T108,^L112,835+#LCL_FLOWCTRL_OFS,185,  55,  25,FLOW_KAI_SET[7],N,4,*,2,,RYL,
+?endif
+^L60,^T108,890+#LCL_FLOWCTRL_OFS,190,20,25,"%",FONT2
+^T113,^T105,690,225,  55,  25,FLOW_CUR_KAI[4],N,4,*,2,,RYL
+^L60,^T113,745,230,20,25,"%",FONT2
+! _FLOW_INDEP_CTRL >>>>>
+?if SCMP $OP_FLOW_INDEP_CTRL YES
+^T114,^T106,765,225,  55,  25,FLOW_CUR_KAI[5],N,4,*,2,,RYL
+^L60,^T114,820,230,20,25,"%",FONT2
+?endif
+! _FLOW_INDEP_CTRL <<<<<
+^T115,^T107,765+#LCL_FLOWCTRL_OFS,225,  55,  25,FLOW_CUR_KAI[6],N,4,*,2,,RYL
+^L60,^T115,820+#LCL_FLOWCTRL_OFS,230,20,25,"%",FONT2
+^T116,^T108,835+#LCL_FLOWCTRL_OFS,225,  55,  25,FLOW_CUR_KAI[7],N,4,*,2,,RYL
+^L60,^T116,890+#LCL_FLOWCTRL_OFS,230,20,25,"%",FONT2
+?else
+?if #SELECT_NOZZLE[1] == 4 {OR} #SELECT_NOZZLE[1] == -1
+^T255,^L110,690,185,  55,  25,FLOW_MAINTE_SET[4],N,6.2,1000,0,,RYL,GE=0,LE=#FLOW_UPPER_LIM,
+^T263,^T255,690,265,  55,  25,FLOW_MAINTE_ERR[4],N,6.2,1000,0,,RYL,GE=0,LE=#FLOW_UPPER_LIM,
+?else
+^T255,^L110,690,185,  55,  25,FLOW_MAINTE_SET[4],N,6.2,1000,2,,RYL,
+^T263,^T255,690,265,  55,  25,FLOW_MAINTE_ERR[4],N,6.2,1000,2,,RYL,
+?endif
+! _FLOW_INDEP_CTRL >>>>>
+?if SCMP $OP_FLOW_INDEP_CTRL YES
+^T256,^L124,765,185,  55,  25,FLOW_MAINTE_SET[5],N,6.2,1000,0,,RYL,GE=0,LE=#FLOW_UPPER_LIM,
+!	 ^L60,^T256,+55,,20,25,"%",FONT2
+?endif
+! _FLOW_INDEP_CTRL <<<<<
+?if #SELECT_NOZZLE[1] == 6 {OR} #SELECT_NOZZLE[1] == -1
+^T257,^L111,765+#LCL_FLOWCTRL_OFS,185,  55,  25,FLOW_MAINTE_SET[6],N,6.2,1000,0,,RYL,GE=0,LE=#FLOW_UPPER_LIM,
+^T265,^T257,765+#LCL_FLOWCTRL_OFS,265,  55,  25,FLOW_MAINTE_ERR[6],N,6.2,1000,0,,RYL,GE=0,LE=#FLOW_UPPER_LIM,
+?else
+^T257,^L111,765+#LCL_FLOWCTRL_OFS,185,  55,  25,FLOW_MAINTE_SET[6],N,6.2,1000,2,,RYL,
+^T265,^T257,765+#LCL_FLOWCTRL_OFS,265,  55,  25,FLOW_MAINTE_ERR[6],N,6.2,1000,2,,RYL,
+?endif
+?if #SELECT_NOZZLE[1] == 7 {OR} #SELECT_NOZZLE[1] == -1
+^T258,^L112,835+#LCL_FLOWCTRL_OFS,185,  55,  25,FLOW_MAINTE_SET[7],N,6.2,1000,0,,RYL,GE=0,LE=#FLOW_UPPER_LIM,
+^T266,^T258,835+#LCL_FLOWCTRL_OFS,265,  55,  25,FLOW_MAINTE_ERR[7],N,6.2,1000,0,,RYL,GE=0,LE=#FLOW_UPPER_LIM,
+?else
+^T258,^L112,835+#LCL_FLOWCTRL_OFS,185,  55,  25,FLOW_MAINTE_SET[7],N,6.2,1000,2,,RYL,GE=0,
+^T266,^T258,835+#LCL_FLOWCTRL_OFS,265,  55,  25,FLOW_MAINTE_ERR[7],N,6.2,1000,2,,RYL
+?endif
+^T259,^T255,690,225,  55,  25,AVAL_WATER[4]:1,N,6.2,1000,2,,RYL
+! _FLOW_INDEP_CTRL >>>>>
+?if SCMP $OP_FLOW_INDEP_CTRL YES
+^T260,^T256,765,225,  55,  25,AVAL_WATER[5]:1,N,6.2,1000,2,,RYL
+!	 ^L60,^T260,+40,+25,60,25,"L/min",FONT2
+?endif
+! _FLOW_INDEP_CTRL <<<<<
+^T261,^T257,765+#LCL_FLOWCTRL_OFS,225,  55,  25,AVAL_WATER[6]:1,N,6.2,1000,2,,RYL
+^T262,^T258,835+#LCL_FLOWCTRL_OFS,225,  55,  25,AVAL_WATER[7]:1,N,6.2,1000,2,,RYL
+
+^L60,^T263,730,290,60,25,"L/min",FONT2
+! _FLOW_INDEP_CTRL >>>>>
+?if SCMP $OP_FLOW_INDEP_CTRL YES
+^T264,^T260,765,265,  55,  25,FLOW_MAINTE_ERR[5],N,6.2,1000,0,,RYL,GE=0,LE=#FLOW_UPPER_LIM,
+^L60,^T264,805,290,60,25,"L/min",FONT2
+?endif
+! _FLOW_INDEP_CTRL <<<<<
+^L60,^T265,805+#LCL_FLOWCTRL_OFS,290,60,25,"L/min",FONT2
+^L60,^T266,875+#LCL_FLOWCTRL_OFS,290,60,25,"L/min",FONT2
+?endif
+
+!Z2WheelCover,F2
+^B25,^L113,700,365,  67,  70,"",,#ICON_WHLCV_Z2
+!Z2愗嶍悈母拶无垒
+^B22,^L117,790,365,  67,  70,"",,#ICON_WATER_Z2
+
+?if SCMP $OP_2FLUIDS YES
+^L156,^L155,890,340,  90,  30,"FRONT",FONT1,,,2
+^L157,^L156,980,340,  90,  30,"REAR",FONT1,,,2
+^B72,^L156,900,365,  67,  70,"",,#ICON_ATOMIZING_F2
+^B73,^L157,990,365,  67,  70,"",,#ICON_ATOMIZING_R2
+?endif
+
+
+?endif
+
+?if SCMP $OP_LENS_SHUTTER YES
+!谳睫棘癟GL无垒
+^B23,^F01,1118,284, 134,  70,"",,#ICON_LENS
+?endif
+
+!_ABC_
+?if SCMP $OP_ABC YES
+^B86,^F01,1118,205, 134,  70,"",FONT1,32623,
+?endif
+
+
+^B16,^F02,1118,596,134,70,"",FONT7,1216
+@FKEY
+^*54,MENU EQUIPOF.SDF
+^B16,=^*54
+@END

@@ -1,0 +1,277 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=KERF_SP.SDM
+INCLUDE=$INC_KERFC:1
+INCLUDE=KERF_Panel_Base.sdf
+INCLUDE=KERF_Panel_KERF_B01_Focus.sdf
+INCLUDE=KERF_Panel_KERF_B02_Light.sdf
+INCLUDE=KERF_Panel_KERF_B03_TwiceCut.sdf
+INCLUDE=KERF_Panel_KERF_B05_NowCheck.sdf
+INCLUDE=KERF_Panel_KERF_B06_KerfCheck.sdf
+
+?if SCMP $INSTANT_KC_USE YES
+?if SCMP $INSTANT_UPDATE_USE YES
+INSTANT_UPDATE 0 INSTANT_UPDATE_FLAG
+?endif
+NSET #INSTANT_KC_ENABLE 1
+%%5 CmdToIPU "wndset SHOW",%%5 CmdToIPU "wndsize -1"
+%%5 CmdToIPU "DISPLAY 0 0 1",%%5 drawHairLine "2 C"
+?else
+%%5 CmdToIPU "wndset SHOW_NOTGRI",%%5 CmdToIPU "wndsize -1"
+NCMP #KC_LIVESTOP 0 && %%4 Disp "M2" || %%5 CmdToIPU "livestop hide"
+!	%%5 CmdToIPU "DISPLAY 0 0 1",%%5 drawHairLine "2 C"
+?endif
+
+!‚¢‚«‚È‚è‚±‚±‚É“ü‚é‰æ–Ê‚ª‚ ‚é‚È‚çŽc‚·B‚È‚¢‚È‚çÁ‚µ‚Ä‚àOK‚Å‚·B
+SCMP $OP_CT_W_CURTAIN YES, SCMP $CT_W_CURTAIN_PASS YES, SCMP $WATER_PAUSE[3] ON && NSET #TMP_CT_W_CURTAIN_OK 1 || NSET #TMP_CT_W_CURTAIN_OK 0
+NCMP #TMP_CT_W_CURTAIN_OK 1 && %%0 RunProc "WATER ON m" || %%0 RunProc "WATER ON cm"
+
+?if NCMP #KC_READ_ONLY 1
+!ReadOnly‚Ì‚½‚ßEasy,Advanced‚ÉŒÀ‚ç‚¸Disable
+NSET #KC_HYOUJI[3] 1
+?else
+NCMP #KC_KANTAN[3] 0 && NSET #KC_HYOUJI[3] 0 ,NSET COMMENT 102 || NSET #KC_HYOUJI[3] 1 
+?endif
+?if SCMP $INSTANT_KC_USE YES
+%%0 ChangeKerfLight "EDGE INIT"
+?endif
+
+@MAIN
+ENABLE	*0A,*0B
+ENABLE	*01,*02,*03,*04,*05,*06,*07,*08,*09,*10
+ENABLE	*11,*13,*16,*17,*18
+DISABLE	*12,*14,*15,*19,*20
+
+ENABLE	*54,*55,*56,ENT
+! _EDGE_KC >>>>>
+ENABLE	*KERF_B04
+! _EDGE_KC <<<<<
+
+@FIELD.JAPANESE
+!---------------------------------------------------------
+!		“ú–{ŒêƒtƒB[ƒ‹ƒh
+!---------------------------------------------------------
+?if SCMP $OP_EDGEKERFC YES
+^L00,,  5,  0,1260,  40,"ƒGƒbƒWƒJ[ƒtƒ`ƒFƒbƒNƒf[ƒ^",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+
+!---”wŒi---------------------------------------
+?if SCMP $OP_EDGEKERFC YES
+^L01,^F00,660, 50, 445, 230,"",FONT1,0,"RGB","RGB","RGB",0,0,0,0,254,251,211
+?endif
+
+?if SCMP $OP_EDGEKERFC YES
+^L02,^F01,1110,145, 170,  25,"Œ»Œõ—Ê(%)",FONT1
+^L03,^F01,1110,170,  45,  20,"—ŽŽË",FONT1
+^L04,^F01,1190,170,  45,  20,"ŽÎŒõ",FONT1
+
+^L05,    ,715, 70, 170,  20,"ƒGƒbƒWƒJ[ƒtƒ`ƒFƒbƒN‹@”\",,0,"RGB","RGB","RGB",0,0,0,0,254,251,211
+^L06,^F01,680,105,  90,  20,"ƒ`ƒFƒbƒNˆÊ’u",,0,"RGB","RGB","RGB",0,0,0,0,254,251,211
+^L07,^F01,680,145, 110,  20,"ƒT[ƒ`ƒCƒ“ƒfƒbƒNƒX",,0,"RGB","RGB","RGB",0,0,0,0,254,251,211
+^L08,^F01,680,185, 145,  20,"ƒJ[ƒtƒT[ƒ`ƒCƒ“ƒfƒbƒNƒX",,0,"RGB","RGB","RGB",0,0,0,0,254,251,211
+^L09,^F01,680,215, 110,  20,"Œõ—Ê",,0,"RGB","RGB","RGB",0,0,0,0,254,251,211
+^L10,^F01,805,215, 110,  20,"—ŽŽË",,0,"RGB","RGB","RGB",0,0,0,0,254,251,211
+^L11,^F01,805,245, 110,  20,"ŽÎŒõ",,0,"RGB","RGB","RGB",0,0,0,0,254,251,211
+?endif
+
+@FIELD.S_CHINESE
+!---------------------------------------------------------
+!		’†‘Œê(ŠÈ‘ÌŽš)ƒtƒB[ƒ‹ƒh
+!---------------------------------------------------------
+?if SCMP $OP_LGKERFC YES
+^L00,,  5,  0,1260,  40,"±ßÔµµ¶ºÛ¼ì²âÓÃÊý¾Ý",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+
+!---”wŒi---------------------------------------
+?if SCMP $OP_LGKERFC YES
+^L01,^F00,660, 50, 445, 230,"",   0,   0,   0,   1,"RGB",0,0,0,0,254,251,211
+?endif
+
+?if SCMP $OP_EDGEKERFC YES
+^L02,^F01,1110,145, 170,  25,"Ä¿Ç°¹âÁ¿(%)",FONT1
+^L03,^F01,1110,170,  45,  20,"Ö±Éä",FONT1
+^L04,^F01,1190,170,  45,  20,"Ð±Éä",FONT1
+
+^L05,    ,715, 70, 170,  20,"±ßÔµµ¶ºÛ¼ì²â¹¦ÄÜ,,0,"RGB","RGB","RGB",0,0,0,0,254,251,211
+^L06,^F01,680,105,  90,  20,"¼ì²âÎ»ÖÃ",,0,"RGB","RGB","RGB",0,0,0,0,254,251,211
+^L07,^F01,680,145, 110,  20,"ËÑË÷²½½øÖµ",,0,"RGB","RGB","RGB",0,0,0,0,254,251,211
+^L08,^F01,680,185, 145,  20,"µ¶ºÛËÑË÷²½½øÖµ",,0,"RGB","RGB","RGB",0,0,0,0,254,251,211
+^L09,^F01,680,215, 110,  20,"¹âÁ¿",,0,"RGB","RGB","RGB",0,0,0,0,254,251,211
+^L10,^F01,805,215, 110,  20,"Ö±Éä",,0,"RGB","RGB","RGB",0,0,0,0,254,251,211
+^L11,^F01,805,245, 110,  20,"Ð±Éä",,0,"RGB","RGB","RGB",0,0,0,0,254,251,211
+?endif
+
+@FIELD.T_CHINESE
+!---------------------------------------------------------
+!		’†‘Œê(”É‘ÌŽš)ƒtƒB[ƒ‹ƒh
+!---------------------------------------------------------
+?if SCMP $OP_LGKERFC YES
+^L00,,  5,  0,1260,  40,"Ãä½t¤M²ªÀË´ú¥Î¼Æ¾Ú",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+
+!---”wŒi---------------------------------------
+?if SCMP $OP_LGKERFC YES
+^L01,^F00,660, 50, 445, 230,"",   0,   0,   0,   1,"RGB",0,0,0,0,254,251,211
+?endif
+
+?if SCMP $OP_EDGEKERFC YES
+^L02,^F01,1110,145, 170,  25,"¥Ø«e¥ú¶q(%)",FONT1
+^L03,^F01,1110,170,  45,  20,"ª½®g",FONT1
+^L04,^F01,1190,170,  45,  20,"±×®g",FONT1
+
+^L05,    ,715, 70, 170,  20,"Ãä½t¤M²ªÀË´ú¥\¯à",,0,"RGB","RGB","RGB",0,0,0,0,254,251,211
+^L06,^F01,680,105,  90,  20,"ÀË´ú¦ì¸m",,0,"RGB","RGB","RGB",0,0,0,0,254,251,211
+^L07,^F01,680,145, 110,  20,"·j¯Á¨B¶i­È",,0,"RGB","RGB","RGB",0,0,0,0,254,251,211
+^L08,^F01,680,185, 145,  20,"¤M²ª·j¯Á¨B¶i­È",,0,"RGB","RGB","RGB",0,0,0,0,254,251,211
+^L09,^F01,680,215, 110,  20,"¥ú¶q",,0,"RGB","RGB","RGB",0,0,0,0,254,251,211
+^L10,^F01,805,215, 110,  20,"ª½®g",,0,"RGB","RGB","RGB",0,0,0,0,254,251,211
+^L11,^F01,805,245, 110,  20,"±×®g",,0,"RGB","RGB","RGB",0,0,0,0,254,251,211
+?endif
+
+@FIELD.KOREAN
+!---------------------------------------------------------
+!		ŠØ‘ŒêƒtƒB[ƒ‹ƒh
+!---------------------------------------------------------
+?if SCMP $OP_LGKERFC YES
+^L00,,  5,  0,1260,  40,"¿§Áö Ä¿ÇÁ Ã¼Å© µ¥ÀÌÅÍ",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+
+!---”wŒi---------------------------------------
+?if SCMP $OP_LGKERFC YES
+^L01,^F00,660, 50, 445, 230,"",   0,   0,   0,   1,"RGB",0,0,0,0,254,251,211
+?endif
+
+?if SCMP $OP_EDGEKERFC YES
+^L02,^F01,1110,145, 170,  25,"ÇöÀç±¤·®(%)",FONT1
+^L03,^F01,1110,170,  45,  20,"³«»ç",FONT1
+^L04,^F01,1190,170,  45,  20,"»ç±¤",FONT1
+
+^L05,    ,715, 70, 170,  20,"¿§Áö Ä¿ÇÁ Ã¼Å©",,0,"RGB","RGB","RGB",0,0,0,0,254,251,211
+^L06,^F01,680,105,  90,  20,"Ã¼Å© À§Ä¡",,0,"RGB","RGB","RGB",0,0,0,0,254,251,211
+^L07,^F01,680,145, 110,  20,"°Ë»ö ÀÎµ¦½º",,0,"RGB","RGB","RGB",0,0,0,0,254,251,211
+^L08,^F01,680,185, 145,  20,"Ä¿ÇÁ °Ë»ö ÀÎµ¦½º",,0,"RGB","RGB","RGB",0,0,0,0,254,251,211
+^L09,^F01,680,215, 110,  20,"±¤·®",,0,"RGB","RGB","RGB",0,0,0,0,254,251,211
+^L10,^F01,805,215, 110,  20,"³«»ç",,0,"RGB","RGB","RGB",0,0,0,0,254,251,211
+^L11,^F01,805,245, 110,  20,"»ç±¤",,0,"RGB","RGB","RGB",0,0,0,0,254,251,211
+?endif
+
+@FIELD
+!---------------------------------------------------------
+!		‰pŒêƒtƒB[ƒ‹ƒh
+!---------------------------------------------------------
+?if SCMP $OP_LGKERFC YES
+^L00,,  5,  0,1260,  40,"Edge Kerf Check Data",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+
+!---”wŒi---------------------------------------
+?if SCMP $OP_LGKERFC YES
+^L01,^F00,660, 50, 445, 230,"",   0,   0,   0,   1,"RGB",0,0,0,0,254,251,211
+?endif
+
+?if SCMP $OP_EDGEKERFC YES
+^L02,^F01,1110,145, 170,  25,"Current light(%)",FONT1
+^L03,^F01,1110,170,  45,  20,"Dir",FONT1
+^L04,^F01,1190,170,  45,  20,"Obl",FONT1
+
+^L05,    ,715, 70, 170,  20,"Edge kerf check function",,0,"RGB","RGB","RGB",0,0,0,0,254,251,211
+^L06,^F01,680,105,  90,  20,"Check Position",,0,"RGB","RGB","RGB",0,0,0,0,254,251,211
+^L07,^F01,680,145, 110,  20,"Search Index",,0,"RGB","RGB","RGB",0,0,0,0,254,251,211
+^L08,^F01,680,185, 145,  20,"Kerf Search Index",,0,"RGB","RGB","RGB",0,0,0,0,254,251,211
+^L09,^F01,680,215, 110,  20,"Current light",,0,"RGB","RGB","RGB",0,0,0,0,254,251,211
+^L10,^F01,805,215, 110,  20,"Dir",,0,"RGB","RGB","RGB",0,0,0,0,254,251,211
+^L11,^F01,805,245, 110,  20,"Obl",,0,"RGB","RGB","RGB",0,0,0,0,254,251,211
+?endif
+
+@FIELD.COMMON
+!IPU˜g
+^L93,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!IPU˜gã•Ó,¶•Ó,‰º•Ó,‰E•Ó
+^L70,, 91, 50,  562,    9,"",,0,,,"NBK"
+^L71,^L70, 91, 50,   25,  498,"",,0,,,"NBK"
+^L72,^L70, 91,539,  562,    9,"",,0,,,"NBK"
+^L73,^L70,628, 50,   25,  498,"",,0,,,"NBK"
+
+^B83,^L74,376,565,  80,  80,"",FONT7, 3305
+!Start
+^B11,^F02,1118, 50, 134,  70,"",FONT7,1211
+!Enter
+?if NCMP #KC_READ_ONLY 1
+?else
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+?endif
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+?if SCMP $INSTANT_KC_USE YES
+^B29,^F02,1118,440, 134,  70,"InstantKC",,21560,
+?endif
+
+?if NCMP #KC_READ_ONLY 1
+^K01,,675, 60, 205,  40,"",EDGE_KC_FUNC,S,"YES","NO",,2,,
+?else
+?if NCMP #KC_KANTAN[3] 0
+^K01,,675, 60, 205,  40,"",EDGE_KC_FUNC,S,"YES","NO",,0,,
+?else
+^K01,,675, 60, 205,  40,"",EDGE_KC_FUNC,S,"YES","NO",,2,,
+?endif
+?endif
+
+!	"Œ»Œõ—Ê",
+!		"—ŽŽË",
+^T01,^F01,1145,175,  40,  20,ALU_DIR_NOW, N ,3,*,2,,RYL,,,FONT1
+!^L04,^F01,940,120, 20, 20,"%",FONT1
+!		",ŽÎŒõ"
+^T02,^F01,1220,175,  40,  20,ALU_OBL_NOW, N ,3,*,2,,RYL,,,FONT1
+!^L06,^F01,980,150, 20, 20,"%",FONT1
+
+!^L02,^F03,555,130,200, 40,"Áª¯¸ˆÊ’u"
+^T03,^F03,880,100,  90,  25,GV_CHECK_LEN,N,7.3,MM,#KC_HYOUJI[3],,RYL,GE=0,LE=#WORK_SIZER,
+^L14,^F03,980,105,  45,  20,MM[0],,0,"RGB","RGB","RGB",0,0,0,0,254,251,211
+               
+!^L03,^F03,555,170,200, 40,"¸ÞÙ°ÌÞ»°Á²ÝÃÞ¯¸½"
+^T04,^F03,880,140,  90,  25,GV_SERCH_INX,N,7.3,MM,#KC_HYOUJI[3],,RYL,GE=0,LE=#WORK_SIZER,
+^L15,^F03,980,145,  45,  20,MM[0],,0,"RGB","RGB","RGB",0,0,0,0,254,251,211
+               
+!^L04,^F03,555,210,200, 40,"¶°Ì»°Á²ÝÃÞ¯¸½"
+^T05,^F03,880,180,  90,  25,GV_KERF_INX,N,7.3,MM,#KC_HYOUJI[3],,RYL,GE=0,LE=#WORK_SIZER,
+^L16,^F03,980,185,  45,  20,MM[0],,0,"RGB","RGB","RGB",0,0,0,0,254,251,211
+               
+^T06,^F03,915,210,  55,  25,EDGE_KC_DIR,N,3,*,#KC_HYOUJI[3],,RYL,GE=0,LE=100,
+^L17,^F03,980,215,  45,  20,"%",,0,"RGB","RGB","RGB",0,0,0,0,254,251,211
+^T07,^F03,915,240,  55,  25,EDGE_KC_OBL,N,3,*,#KC_HYOUJI[3],,RYL,GE=0,LE=100,
+^L18,^F03,980,245,  45,  20,"%",,0,"RGB","RGB","RGB",0,0,0,0,254,251,211
+
+@FKEY
+^*54,%%5 CmdToIPU "DISPLAY 0 0 1",%%5 drawHairLine "2 C",NSET DTWICE_COM 0,MENU $OPSP_RETURN_SDF
+^*56,%%0 Err,%%0 Initial,%%0 OnStartChk "STOP",%%0 RunCmd "DISP CAMERA HI",NSET DTWICE_COM 0,NSET START_STOP 1
+?if NCMP #KC_READ_ONLY 1
+^*KERF_B04,
+^ENT,
+?else
+^*KERF_B04,%%0 Err,UPDATE_VM, %%0 WMAuto "KERFC Z1EDGE" && %%1 DmWrite "$ENV_DEV $DEV_NO $MAC_MODE $ENV_DDF DEVICE DDF",READ_VM
+^ENT,UPDATE_VM,%%2 DevWriteCut 0,NSET #INSTANT_KC_CHANGE 1,SECSEVT 72
+
+^B15,=^ENT
+?endif
+^B83,  KEYSIM ^*KERF_B04
+^B16,=^*54
+^B11,=^*56
+
+?if SCMP $INSTANT_KC_USE YES
+^B29,NCMP #INSTANT_KC_ENABLE 0 && NSET #INSTANT_KC_ENABLE 1, %%5 CmdToIPU "DISPLAY 0 0 1",%%5 drawHairLine "2 C",NSET #INSTANT_KC_CHANGE 1 || NSET #INSTANT_KC_ENABLE 0
+?endif
+
+@LOOP
+NCMP #AUTO_FLAG 0 ,NCMP #AUTO_CT_FLAG 0 && MENU $BACKSDF
+NNCP #CT_STAT 3 && MENU $STOPBAK
+?if SCMP $INSTANT_KC_USE YES
+SCMP $INSTANT_KC_USE YES, SCMP $INSTANT_UPDATE_USE YES, NCMP #INSTANT_KC_ENABLE 1 && %%0 ChangeKerfLight "EDGE"
+?endif
+
+@CLOSE
+NSET #INSTANT_KC_ENABLE 0
+SCMP $INSTANT_UPDATE_USE YES, %%2 RCutOnly
+
+@END

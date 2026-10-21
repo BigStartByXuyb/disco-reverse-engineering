@@ -1,0 +1,175 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=KerfImgSave.SDM
+INCLUDE=$INC_ALL_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+
+NSET RECHANF 0
+%%5 CmdToIPU "wndset hide" , %%5 livestop
+SSET $TEMP_DRIVE_DISP "" 
+NSET #D_BMP_DIR_SIZE 0
+
+%%6 SetMinPanel		! Directボタン
+%%2 DriveInit
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE *01,*09
+DISABLE *02,*03,*04,*05,*06,*07,*08,*10
+
+DISABLE *55,*56
+ENABLE	ENT
+ENABLE *54
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"自動画像保存メニュー",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^F02,,100, 60, 475, 460,"大容量保存(SAVEBMP2)",
+
+^K01,^F02,110, 90, 460,  40, "カーフチェック (再起動後リセット)",SAVE_KERF_IMAGE,N,1,0
+
+^L02,^K01,110,140, 440,  20,"カーフチェック (再起動後も有効)",
+
+^L03,^L02,110,210, 440,  20,"アライメント(再起動後も有効)",
+
+^L04,^L03,110,280, 440,  20,"ファイルフォーマット",
+
+^L05,^L04,110,370, 150,  20, "Dドライブ",
+^L06,^L05,260,370, 100,  20, "残り",,,,3
+^L07,^L06,445,370, 170,  20, "MBまで保存",
+
+^L08,^L05,110,410, 150,  20, "Cドライブ",
+^L09,^L08,260,410, 100,  20, "残り",,,,3
+^L10,^L09,445,410, 170,  20, "MBまで保存",
+^L11,^L08,140,435, 400,  20, "(0に設定でCドライブに保存しない)",
+
+^L12,^L08,110,470, 250,  20, "有効期限",
+^L13,^L12,445,470, 170,  20, "日",
+
+^F03,,595, 60, 475, 350,"その他画像保存(SAVEBMP3)",
+
+^L14,^F03,605, 90, 180,  20, "ヘアライン補正",
+^L15,^L14,875, 90, 100,  20, "images",
+
+^L16,^L14,605,130, 180,  20, "カット位置補正",
+^L17,^L16,875,130, 100,  20, "images",
+
+^L18,^L16,605,170, 180,  20, "ストリートアジャスト",
+^L19,^L18,875,170, 100,  20, "images",
+
+^L20,^L18,605,210, 180,  20, "アライメント",
+^L21,^L20,875,210, 100,  20, "images",
+
+^L22,^L20,605,250, 180,  20, "カーフチェック",
+^L23,^L22,875,250, 100,  20, "images",
+
+
+^L24,^F01,605,450, 170,  20, "保存フォルダサイズ",
+^L25,^L24,785,450,  30,  20, "D:",
+^L26,^L25,785,480,  30,  20, "C:",
+^L27,^L25,935,450,  55,  20, "MB",
+^L28,^L26,935,480,  55,  20, "MB",
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Auto Image Saving",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^F02,,100, 60, 475, 460,"Save many images(SAVEBMP2)",
+
+^K01,^F02,110, 90, 460,  40,"kerf check (disable this setting after restart)",SAVE_KERF_IMAGE,N,1,0
+
+^L02,^K01,110,140, 440,  20,"kerf check(also available after restart)",
+
+^L03,^L02,110,210, 440,  20,"alignment(also available after restart)",
+
+^L04,^L03,110,280, 440,  20,"file format",
+
+^L05,^L04,110,370, 150,  20,"D drive:",
+^L06,^L05,260,370, 100,  20,"save until",,,,3
+^L07,^L06,445,370, 170,  20,"MB remain.",
+
+^L08,^L05,110,410, 150,  20,"C drive:",
+^L09,^L08,260,410, 100,  20,"save until",,,,3
+^L10,^L09,445,410, 170,  20,"MB remain.",
+^L11,^L08,140,435, 400,  20,"(If 0 is set\, no images are saved in C)",
+
+^L12,^L08,110,470, 250,  20,"Available time",
+^L13,^L12,445,470, 170,  20,"days",
+
+^F03,,595, 60, 475, 350,"Other images(SAVEBMP3)",
+
+^L14,^F03,605, 90, 180,  20,"Hair Adj.",
+^L15,^L14,875, 90, 100,  20,"images",
+
+^L16,^L14,605,130, 180,  20,"Cut Pos Adj.",
+^L17,^L16,875,130, 100,  20,"images",
+
+^L18,^L16,605,170, 180,  20,"Street Adj.",
+^L19,^L18,875,170, 100,  20,"images",
+
+^L20,^L18,605,210, 180,  20,"Alignment",
+^L21,^L20,875,210, 100,  20,"images",
+
+^L22,^L20,605,250, 180,  20,"Kerf Check",
+^L23,^L22,875,250, 100,  20,"images",
+
+
+^L24,^F01,605,450, 170,  20,"image folder size",
+^L25,^L24,785,450,  30,  20,"D:",
+^L26,^L25,785,480,  30,  20,"C:",
+^L27,^L25,935,450,  55,  20,"MB",
+^L28,^L26,935,480,  55,  20,"MB",
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^C01,^L02,210,160, 200, 200,SAVE_KERF_BMP,S, 7 ,*,,30
+^D01,^C01,"ALL",
+^D02,^C01,"ERROR",
+^D03,^C01,"NO",
+
+^C02,^L03,210,230, 200, 200,SAVE_ALI_BMP,S, 7 ,*,,30
+^D11,^C02,"NO",
+
+^C03,^L04,210,300, 200, 200,KERFIMGSAVE_FORMAT,N, ,*,,30
+^D21,^C03,"BMP",0
+^D22,^C03,"PNG",1
+
+^T01,^L06,360,365,  80,  25, KERFIMGSAVE_LIMIT_D,N,6,*,0,,RYL,GE=0,LE=9000,
+^T02,^L09,360,405,  80,  25, KERFIMGSAVE_LIMIT_C,N,6,*,0,,RYL,GE=0,LE=9000,
+^T03,^L12,360,465,  80,  25, KERFIMGSAVE_AVAIL,N,6,*,0,,RYL,GE=0,LE=9000,
+           
+^T04,^L14,785, 85,  80,  25, SB3_LIM_HAIRADJ,N,5,*,0,,RYL,GE=0,LE=1000,
+^T05,^L16,785,125,  80,  25, SB3_LIM_CUTADJ,N,5,*,0,,RYL,GE=0,LE=1000,
+^T06,^L18,785,165,  80,  25, SB3_LIM_STRADJ,N,5,*,0,,RYL,GE=0,LE=1000,
+^T07,^L20,785,205,  80,  25, SB3_LIM_ALI,N,5,*,0,,RYL,GE=0,LE=1000,
+^T08,^L22,785,245,  80,  25, SB3_LIM_KERF,N,5,*,0,,RYL,GE=0,LE=1000,
+           
+^T09,^L25,815,445, 110,  25, D_BMP_DIR_SIZE,N,10,*,2,,
+^T10,^L26,815,475, 110,  25, C_BMP_DIR_SIZE,N,10,*,2,,
+
+^B11,^F02,985,435,  80,  64,"Calc.",FONT4,
+
+?if SCMP $KIND_OF_OS WindowsXP
+^L01,^F02,1110, 60, 150,  15,"External Unit",FONT1
+^T01,^L01,1120, 80, 135,  25,$TEMP_DRIVE_DISP,S,10,*,2,,RYL,,
+?endif
+
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+@LOOP
+%%2 DriveScan
+
+@FKEY
+
+^*54,MENU j_main.SDF
+^ENT,UPDATE_VM,%%1 DmWrite "$ENV_DATA MAKER DAT $ENV_DDF MAKER DDF",%%1 DmWrite "$ENV_DATA MACHINE DAT $ENV_DDF MACHINE DDF"
+
+^B01,=^*01
+^B15,=^ENT
+^B16,=^*54
+^B11,DLLRTN MachineInfo GetFolderSizeMB "D:\\BMPS" "D_BMP_DIR_SIZE",DLLRTN MachineInfo GetFolderSizeMB "C:\\BMPS" "C_BMP_DIR_SIZE"
+
+@END

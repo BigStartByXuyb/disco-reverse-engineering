@@ -1,0 +1,12 @@
+LCL_YJIG_COMPLETE[8] = {0, 0, 0, 0, 0, 0, 0, 0} $Now
+LCL_YJIG_DATFILE[8]  = {"", "", "", "", "", "", "", ""} $Now
+LCL_JIG_SMES[9]      = {0, 0, 0, 0, 0, 0, 0, 0, 0} $Now
+LCL_JIG_CMES[9]      = {0, 0, 0, 0, 0, 0, 0, 0, 0} $Now
+LCL_JIG_START_Y[5]   = {0, 0, 0, 0, 0} $Now
+LCL_JIG_DIST_Y[5]    = {0, 0, 0, 0, 0} $Now
+LCL_JIG_INDEX_Y[5]   = {0, 0, 0, 0, 0} $Now
+LCL_JIG_YDIR[5]      = {0, 0, 0, 0, 0} $Now
+LCL_JIG_SALLOW[5]    = {0, 0, 0, 0, 0} $Now
+LCL_JIG_CALLOW[5]    = {0, 0, 0, 0, 0} $Now
+LCL_JIG_WAIT_Y[5]    = {0, 0, 0, 0, 0} $Now
+LCL_JIG_SPD_Y[5]     = {0, 0, 0, 0, 0} $Now

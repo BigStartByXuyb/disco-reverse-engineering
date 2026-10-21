@@ -1,0 +1,113 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=MENUKEY
+!
+@FIELD
+^L1,,   5,  1, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L2,,   5,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L3,,1105,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L4,,1265,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L5,,   5,170, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+
+!ブレード交換ナビ
+!ナビ中はTMP_CHG_BLADEに指定軸が設定済なので、それで判断する。
+!非ナビはNULL設定でChangeover.ssr等から呼ばれるとします。
+?if SCMP $TMP_CHG_BLADE "Z1"
+!F1:
+?if SCMP $OP_ABC YES {AND} SCMP $ABC_PASS YES
+! ABCではデータのロードは行わない
+^B01,^F1,  58,  15, 134,  70,"",FONT0,
+?else
+^B01,^F1,  58,  15, 134,  70,"",FONT0,25202,1001
+?endif
+!F2:
+^B02,^F1, 228,  15, 134,  70,"",FONT0,
+?elseif SCMP $TMP_CHG_BLADE "Z2"
+!F1:
+^B01,^F1,  58,  15, 134,  70,"",FONT0,
+!F2:
+?if SCMP $OP_ABC YES {AND} SCMP $ABC_PASS YES
+! ABCではデータのロードは行わない
+^B02,^F1, 228,  15, 134,  70,"",FONT0,
+?else
+^B02,^F1, 228,  15, 134,  70,"",FONT0,25204,1002
+?endif
+!軸指定がNULL or 上記指定以外は両軸とします。
+?else
+?if SCMP $OP_ABC YES {AND} SCMP $ABC_PASS YES
+! ABCではデータのロードは行わない
+^B01,^F1,  58,  15, 134,  70,"",FONT0,
+^B02,^F1, 228,  15, 134,  70,"",FONT0,
+?else
+!F1:
+^B01,^F1,  58,  15, 134,  70,"",FONT0,25202,1001
+!F2:
+^B02,^F1, 228,  15, 134,  70,"",FONT0,25204,1002
+?endif
+?endif
+!F3:
+^B03,^F1, 398,  15, 134,  70,"",FONT0
+!F4:
+^B04,^F1, 568,  15, 134,  70,"",FONT0,,
+!F5:
+^B05,^F1, 738,  15, 134,  70,"",FONT0,,
+!SP1
+^B101,^F1, 908,  15, 134,  70,"",FONT7
+!F6:
+^B06,^F1,  58,  90, 134,  70,"",FONT0,,
+!F7:
+^B07,^F1, 228,  90, 134,  70,"",FONT0,
+!F8:
+^B08,^F1, 398,  90, 134,  70,"",FONT0,
+!F9:
+^B09,^F1, 568,  90, 134,  70,"",FONT0,
+!F10:
+^B10,^F1, 738,  90, 134,  70,"",FONT0,
+!SP2
+^B102,^F1, 908,  90, 134,  70,"",FONT7
+
+! ここに追加ボタン
+!
+@FKEY
+! ＾B101,^B102ボタンは　^B101,=^*0A,^B102,=^*0B で定義
+
+^B01,=^*01
+^B02,=^*02
+!^B03, 
+!^B04,=^*04
+!^B05,=^*05
+!^B06,=^*06
+!^B07, 
+!^B08, 
+!^B09, 
+!^B10, 
+
+
+?if SCMP $OP_ABC YES {AND} SCMP $ABC_PASS YES
+^*01,
+?else
+?if SCMP $TMP_CHG_BLADE "Z2"
+^*01,
+?else
+^*01,DLLRTN BldSel LoadUsedBlade "Z1" , SSET BL_OLD_NEW OLD ,NCMP #BLDCHG_DISP_TYPE 2 && NSET #LCL_COL #SPC_BLDCHG_COL , MENU MENU41.SDF || MENU MENU41.SDF
+?endif
+?endif
+?if SCMP $OP_ABC YES {AND} SCMP $ABC_PASS YES
+^*02,
+?else
+?if SCMP $TMP_CHG_BLADE "Z1"
+^*02,
+?else
+^*02,DLLRTN BldSel LoadUsedBlade "Z2" , SSET BL_OLD_NEW2 OLD ,NCMP #BLDCHG_DISP_TYPE 2 && NSET #LCL_COL2 #SPC_BLDCHG_COL2 , MENU MENU41.SDF || MENU MENU41.SDF
+?endif
+?endif
+!^*03,
+!^*04,
+!^*05,
+!^*06,
+!^*07,
+!^*08,
+!^*09,
+!^*10,
+
+@END

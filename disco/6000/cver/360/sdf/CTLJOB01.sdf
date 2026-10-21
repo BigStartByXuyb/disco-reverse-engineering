@@ -1,0 +1,198 @@
+! Created with toSDsfm(ver.1.00)
+!*******************************************************************************
+!*
+!* FILE NAME : CTLJOB01.SDF
+!*
+!*	■[コントロールジョブ／プロセスジョブ 関連画面] コントロール・ジョブ／操作画面
+!*
+!*		◎更新履歴◎
+!*		 [日付]				[名前]				[理由]
+!*		------------------------------------------------------------------------
+!*		　2009/10/27		 m.kitahira			 新規作成
+!*		------------------------------------------------------------------------
+!*
+!*******************************************************************************
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=CTLJOB01.SDM
+
+INCLUDE=CJPJMENU.inc
+INCLUDE=CJPJError.inc
+
+INCLUDE=$INC_ALL_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+
+!*** 初期化 ********** Start *
+SSET L_CtrlJobID:5		""
+SSET NMA_L_CtrlJobID_NMA[0] ""
+SSET NMA_L_CtrlJobID_NMA[1] ""
+
+SSET CJ_CMD_NAME:5		""
+NSET CJ_ATTR_LIST:5		1
+
+!NSET F_BTN_CJRefresh:5 0
+!NSET F_BTN_CJCreate:5 0
+!NSET F_BTN_CJDelete:5 0
+!NSET F_BTN_CJStart:5 0
+!NSET F_BTN_CJPause:5 0
+!NSET F_BTN_CJResume:5 0
+!NSET F_BTN_CJStop:5 0
+!NSET F_BTN_CJCancel:5 0
+!NSET F_BTN_CJAbort:5 0
+!NSET F_BTN_CJDeselect:5 0
+!NSET F_BTN_CJHOQ:5 0
+!NSET F_BTN_CJDetails:5 0
+
+?if SCMP $ListFilePath:5 ""
+SSET ListFilePath:5 ".\"
+?endif
+!*** 初期化 ************ End *
+
+
+@MAIN
+ENABLE *F0 ,*F1 ,*F2 ,*F3 ,*F4 ,*F5 ,*F6 ,*F7 ,*F8 ,*F9 ,*FA ,*FB ,*FC ,*FD ,*FE ,*FF
+
+!Exit ﾎﾞﾀﾝ処理
+ENABLE *54
+!GEM からの要求ｺｰﾄﾞ
+ENABLE *F9 ,*FA
+!GEM からの応答ｺｰﾄﾞ
+ENABLE *FE ,*FF
+
+@FIELD.JAPANESE
+
+@FIELD.S_CHINESE
+
+@FIELD.T_CHINESE
+
+@FIELD
+
+@FIELD.COMMON
+!****************************
+!* Frame
+!****************************
+^L00,,  5,  0,1260,  40,"Control Job Operation",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!****************************
+!* Label & List
+!****************************
+^L01,^F01,105,115,  63,  25," No."					,font1,0,"NWH",4,"RGB",0,,,,0,0,160
+^L02,^L01,170,115, 118,  25," Date"					,font1,0,"NWH",4,"RGB",0,,,,0,0,160
+^L03,^L02,290,115, 303,  25," CtrlJobID"				,font1,0,"NWH",4,"RGB",0,,,,0,0,160
+^L04,^L03,595,115, 138,  25," Status"					,font1,0,"NWH",4,"RGB",0,,,,0,0,160
+^L05,^L04,735,115, 335,  25," PRJobID"				,font1,0,"NWH",4,"RGB",0,,,,0,0,160
+^A01,,105,140, 965, 380,$ListFilePath:5			,$LISTFILE_CJ_OPEMAIN:5,6,L_CtrlJobID:5,3,FONT19,25,1,10,25,01100,UPDATE_VM
+
+!****************************
+!* Button
+!****************************
+!Refresh
+^B20,^F01,945, 55, 110,  50,"Refresh"					,FONT1,,,,#F_BTN_CJRefresh:5
+
+^F02,,105,520, 136, 134,""
+!Create
+^B21,^F02,118,540, 110,  50,"Create"					,FONT1,,,,#F_BTN_CJCreate:5
+!Delete
+^B22,^B21,118,595, 110,  50,"Delete"					,FONT1,,,,#F_BTN_CJDelete:5
+
+^F03,,250,520, 515, 134,""
+!Start
+^B23,^F03,263,540, 110,  50,"Start"					,FONT1,,,,#F_BTN_CJStart:5
+!Pause
+^B24,^B23,388,540, 110,  50,"Pause"					,FONT1,,,,#F_BTN_CJPause:5
+!Resume
+^B25,^B24,388,595, 110,  50,"Resume"					,FONT1,,,,#F_BTN_CJResume:5
+!Stop
+^B26,^B24,513,540, 110,  50,"Stop"					,FONT1,,,,#F_BTN_CJStop:5
+!Cancel
+^B27,^B26,638,540, 110,  50,"Cancel"					,FONT1,,,,#F_BTN_CJCancel:5
+!Abort
+^B28,^B27,638,595, 110,  50,"Abort"					,FONT1,,,,#F_BTN_CJAbort:5
+
+!^F04,    ,610,400,120,100,""
+!Deselect
+^B29,^F04,795,545, 110,  50,"Deselect"				,FONT1,,,,#F_BTN_CJDeselect:5
+!HOQ
+!^B30,^F04,615,455,110,35 ,"HOQ"						,FONT1,,,,#F_BTN_CJHOQ:5
+
+!Details
+^B31,^F02,945,545, 110,  50,"Details"					,FONT1,,,,#F_BTN_CJDetails:5
+
+
+@FKEY
+!Refresh
+!^B20,UPDATE_VM, KEYSIM ^N105, KEYSIM ^N600, KEYSIM ^N100
+^B20,UPDATE_VM, KEYSIM ^N600
+
+!Create
+^B21,UPDATE_VM, KEYSIM ^N120
+!Delete
+^B22,UPDATE_VM, SNCP $L_CtrlJobID:5  "" && SSET CJ_CMD_NAME:5 $CMD_CJ_DELETE:5  , KEYSIM ^N150 || UPDATE_VM, NSET CJPJ_ErrNo:5 1, KEYSIM ^N902
+!Start
+^B23,UPDATE_VM, SNCP $L_CtrlJobID:5  "" && SSET CJ_CMD_NAME:5 $CMD_CJ_START:5   , KEYSIM ^N150 || UPDATE_VM, NSET CJPJ_ErrNo:5 1, KEYSIM ^N902
+!Pause
+^B24,UPDATE_VM, SNCP $L_CtrlJobID:5  "" && SSET CJ_CMD_NAME:5 $CMD_CJ_PAUSE:5   , KEYSIM ^N150 || UPDATE_VM, NSET CJPJ_ErrNo:5 1, KEYSIM ^N902
+!Resume
+^B25,UPDATE_VM, SNCP $L_CtrlJobID:5  "" && SSET CJ_CMD_NAME:5 $CMD_CJ_RESUME:5  , KEYSIM ^N150 || UPDATE_VM, NSET CJPJ_ErrNo:5 1, KEYSIM ^N902
+!Stop
+!^B26,UPDATE_VM, SNCP $L_CtrlJobID:5 "" && SSET CJ_CMD_NAME:5 $CMD_CJ_STOP:5    , KEYSIM ^N150 || UPDATE_VM
+^B26,UPDATE_VM, SNCP $L_CtrlJobID:5  "" && SSET CJ_CMD_NAME:5 $CMD_CJ_STOP:5    , SSET TITLE_CTLJOB013 "Control Job Operation / Stop"  , KEYSIM ^N160 || UPDATE_VM, NSET CJPJ_ErrNo:5 1, KEYSIM ^N902
+!Cancel
+!^B27,UPDATE_VM, SNCP $L_CtrlJobID:5 "" && SSET CJ_CMD_NAME:5 $CMD_CJ_CANCEL:5  , KEYSIM ^N150 || UPDATE_VM
+^B27,UPDATE_VM, SNCP $L_CtrlJobID:5  "" && SSET CJ_CMD_NAME:5 $CMD_CJ_CANCEL:5  , SSET TITLE_CTLJOB013 "Control Job Operation / Cancel", KEYSIM ^N160 || UPDATE_VM, NSET CJPJ_ErrNo:5 1, KEYSIM ^N902
+!Abort
+!^B28,UPDATE_VM, SNCP $L_CtrlJobID:5 "" && SSET CJ_CMD_NAME:5 $CMD_CJ_ABORT:5   , KEYSIM ^N150 || UPDATE_VM
+^B28,UPDATE_VM, SNCP $L_CtrlJobID:5  "" && SSET CJ_CMD_NAME:5 $CMD_CJ_ABORT:5   , SSET TITLE_CTLJOB013 "Control Job Operation / Abort" , KEYSIM ^N160 || UPDATE_VM, NSET CJPJ_ErrNo:5 1, KEYSIM ^N902
+!Deselect
+^B29,UPDATE_VM, SNCP $L_CtrlJobID:5  "" && SSET CJ_CMD_NAME:5 $CMD_CJ_DESELECT:5, KEYSIM ^N150 || UPDATE_VM, NSET CJPJ_ErrNo:5 1, KEYSIM ^N902
+!HOQ
+!^B30,UPDATE_VM, SNCP $L_CtrlJobID:5 "" && SSET CJ_CMD_NAME:5 $CMD_CJ_HOQ:5     , KEYSIM ^N150 || UPDATE_VM, NSET CJPJ_ErrNo:5 1, KEYSIM ^N902
+!Details
+^B31,UPDATE_VM, SNCP $L_CtrlJobID:5  "" && KEYSIM ^N130 || UPDATE_VM, NSET CJPJ_ErrNo:5 1, KEYSIM ^N902
+
+!全ﾎﾞﾀﾝの有効
+^N100, NSET F_BTN_CJRefresh:5 0, KEYSIM ^N101
+^N101, NSET F_BTN_CJCreate:5 0 , NSET F_BTN_CJDelete:5 0 , NSET F_BTN_CJStart:5 0   , KEYSIM ^N102
+^N102, NSET F_BTN_CJPause:5 0  , NSET F_BTN_CJResume:5 0 , NSET F_BTN_CJStop:5 0    , KEYSIM ^N103
+^N103, NSET F_BTN_CJCancel:5 0 , NSET F_BTN_CJAbort:5 0  , NSET F_BTN_CJDeselect:5 0, KEYSIM ^N104
+^N104, NSET F_BTN_CJHOQ:5 0    , NSET F_BTN_CJDetails:5 0, UPDATE_VM
+!全ﾎﾞﾀﾝの無効
+^N105, NSET F_BTN_CJRefresh:5 1, KEYSIM ^N106
+^N106, NSET F_BTN_CJCreate:5 1 , NSET F_BTN_CJDelete:5 1 , NSET F_BTN_CJStart:5 1   , KEYSIM ^N107
+^N107, NSET F_BTN_CJPause:5 1  , NSET F_BTN_CJResume:5 1 , NSET F_BTN_CJStop:5 1    , KEYSIM ^N108
+^N108, NSET F_BTN_CJCancel:5 1 , NSET F_BTN_CJAbort:5 1  , NSET F_BTN_CJDeselect:5 1, KEYSIM ^N109
+^N109, NSET F_BTN_CJHOQ:5 1    , NSET F_BTN_CJDetails:5 1, UPDATE_VM
+
+!Create 画面への遷移
+^N120, %%10 DeleteListFile $LISTFILE_CJ_C_CJ:5 "ErrorMsg" && KEYSIM ^N121 || UPDATE_VM, NSET CJPJ_ErrNo:5 3, KEYSIM ^N902
+^N121, %%10 CreateFileList $ENV_CJ:5 $LISTFILE_CJ_C_FILE:5 "ErrorMsg" && KEYSIM ^N122 || UPDATE_VM, NSET CJPJ_ErrNo:5 4, KEYSIM ^N902
+!^N120, %%10 CreateFileList $ControlJobFolder:5 $LISTFILE_CJ_C_FILE:5 "ErrorMsg" && KEYSIM ^N122 || UPDATE_VM
+^N122, KEYSIM ^N505, MENU CTLJOB011.SDF
+
+!Details 画面への遷移
+^N130, %%10 DeleteListFile $LISTFILE_CJ_D_PCS:5 "ErrorMsg" && KEYSIM ^N131 || UPDATE_VM, NSET CJPJ_ErrNo:5 15, KEYSIM ^N902
+^N131, %%10 DeleteListFile $LISTFILE_CJ_D_CIS:5 "ErrorMsg" && KEYSIM ^N132 || UPDATE_VM, NSET CJPJ_ErrNo:5 15, KEYSIM ^N902
+^N132, %%10 DeleteListFile $LISTFILE_CJ_D_MOS:5 "ErrorMsg" && KEYSIM ^N133 || UPDATE_VM, NSET CJPJ_ErrNo:5 15, KEYSIM ^N902
+^N133, %%10 DeleteListFile $LISTFILE_CJ_D_PE:5 "ErrorMsg" && KEYSIM ^N134 || UPDATE_VM, NSET CJPJ_ErrNo:5 15, KEYSIM ^N902
+^N134, %%10 GetCTLJobDetails $L_CtrlJobID:5 $LISTFILE_CJ_D_PCS:5 $LISTFILE_CJ_D_CIS:5 $LISTFILE_CJ_D_MOS:5 $LISTFILE_CJ_D_PE:5 "ErrorMsg" && KEYSIM ^N135 || UPDATE_VM, NSET CJPJ_ErrNo:5 6, KEYSIM ^N902
+^N135, KEYSIM ^N505, NSET CJ_DETAIL_LIST:5 1, MENU CTLJOB012.SDF
+
+!ｺﾏﾝﾄﾞ実行
+!^N150, KEYSIM ^N105, %%11 PipeSend $CJ_CMD_NAME:5 $L_CtrlJobID:5 #JOBTYPE_CJ:5 5 && KEYSIM ^N600, KEYSIM ^N100, READ_VM || KEYSIM ^N100, UPDATE_VM, NSET CJPJ_ErrNo:5 7, KEYSIM ^N902
+!>>> iGEM300組込(iGEM/DSDGEMセレクタブル) By H.Imano
+?if SCMP $OP_IGEM YES
+^N150, KEYSIM ^N105, DLLRTN GemFunc SendCtrlJobRequest $CJ_CMD_NAME:5 $L_CtrlJobID:5 5 && KEYSIM ^N600, READ_VM || KEYSIM ^N100, UPDATE_VM, NSET CJPJ_ErrNo:5 7, KEYSIM ^N902
+?else
+^N150, KEYSIM ^N105, %%11 PipeSend $CJ_CMD_NAME:5 $L_CtrlJobID:5 #JOBTYPE_CJ:5 5 && KEYSIM ^N600, READ_VM || KEYSIM ^N100, UPDATE_VM, NSET CJPJ_ErrNo:5 7, KEYSIM ^N902
+?endif
+!<<< iGEM300組込(iGEM/DSDGEMセレクタブル) By H.Imano
+
+!Stop/Cancel/Abortｺﾏﾝﾄﾞ 画面への遷移
+^N160, KEYSIM ^N505, SSET CJ_OC_CTRLJOBID:5 $L_CtrlJobID:5, KEYSIM ^N105, MENU CTLJOB013.SDF
+
+
+@LOOP
+
+
+@END

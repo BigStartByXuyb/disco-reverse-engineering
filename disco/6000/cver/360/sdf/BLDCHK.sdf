@@ -1,0 +1,92 @@
+! Created with toSDsfm(ver.1.00)
+
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+INCLUDE=$INC_AUX_INIT_ENA:1
+
+%%5 CmdToIPU "DISPLAY -1",%%5 CmdToIPU "wndset hide"
+
+@MAIN
+DISABLE *0A,*0B
+DISABLE	*01,*02,*03,*04,*05,*06,*07,*08,*09,*10
+
+ENABLE	*16
+ENABLE  *54
+DISABLE *55,*56
+ENABLE  ENT
+
+@FIELD.JAPANESE
+^L00,    ,  5,  0,1260,  40,"ƒuƒŒ[ƒhŒðŠ·",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,^F01,100,140,1000,  60,"Šm”F"                                                        ,FONT4,,,2
+^L02,^F01,100,240,1000,  30,"‚d‚m‚s‚d‚qƒ{ƒ^ƒ“‚É‚ÄƒuƒŒ[ƒhŒðŠ·‰æ–Ê‚É‚È‚è‚Ü‚·B"            ,FONT8,,,2
+^L03,^L02,100,280,1000,  30,"‚d‚w‚h‚s‚É‚ÄƒXƒgƒbƒv•â³‰æ–Ê‚É–ß‚è‚Ü‚·B"                    ,FONT8,,,2
+^L04,^L03,100,380,1000,  50,"ƒuƒŒ[ƒhŒðŠ·‰æ–Ê‚É“ü‚é‚ÆƒZƒbƒgƒAƒbƒvî•ñ‚ªƒNƒŠƒA[‚³‚ê‚Ü‚·B",FONT9,,,2
+
+@FIELD.S_CHINESE
+^L00,    ,  5,  0,1260,  40,"µ¶Æ¬¸ü»»",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,100,140,1000,  60,"È·ÈÏ"                                        ,FONT4,,,2
+^L02,^F01,100,240,1000,  30,"      °´ENTERÅ¥¾Í»á½øÈëµ¶Æ¬¸ü»»»­Ãæ¡£"       ,FONT8,,,2
+^L03,^L02,100,280,1000,  30,"      °´EXITÅ¥¾Í»á»Øµ½ÔÝÍ£Ð£Õý»­Ãæ¡£"        ,FONT8,,,2
+^L04,^L03,100,380,1000,  50,"        ½øÈëµ¶Æ¬¸ü»»»­Ãæ²â¸ßÇé±¨¾Í»á±»É¾³ý¡£",FONT9,,,2
+@FIELD.T_CHINESE
+^L00,    ,  5,  0,1260,  40,"¤M¤ù§ó´«",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,100,140,1000,  60,"½T»{"                                        ,FONT4,,,2
+^L02,^F01,100,240,1000,  30,"     «öENTER¶s´N·|¶i¤J¤M¤ù§ó´«µe­±¡C"        ,FONT8,,,2
+^L03,^L02,100,280,1000,  30,"     «öEXIT¶s´N·|¦^¨ì¼È°±®Õ¥¿µe­±¡C"         ,FONT8,,,2
+^L04,^L03,100,380,1000,  50,"       ¶i¤J¤M¤ù§ó´«µe­±´ú°ª±¡³ø´N·|³Q§R°£¡C" ,FONT9,,,2
+
+@FIELD.KOREAN
+^L00,    ,  5,  0,1260,  40,"ºí·¹ÀÌµå ±³È¯",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,100,140,1000,  60,"È®ÀÎ"                                                 ,FONT4,,,2
+^L02,^F01,100,240,1000,  30,"ENTER ¹öÆ°¿¡¼­ ºí·¹ÀÌµå ±³È¯ È­¸éÀÌµË´Ï´Ù."           ,FONT8,,,2
+^L03,^L02,100,280,1000,  30,"EXIT¿¡¼­ ½ºÅé º¸Á¤ È­¸éÀ¸·Î µ¹¾Æ°©´Ï´Ù."              ,FONT8,,,2
+^L04,^L03,100,380,1000,  50,"ºí·¹ÀÌµå ±³È¯ È­¸é¿¡ µé¾î°¡¸é ¼³Á¤ Á¤º¸°¡ Áö¿öÁý´Ï´Ù.",FONT9,,,2
+
+@FIELD
+^L00,    ,  5,  0,1260,  40,"Blade Replacement",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,100,140,1000,  60,"CAUTION !"                                                        ,FONT4,,,2
+^L02,^F01,100,240,1000,  30,"Press  ENTER   to go to Blade Replacement screen."                ,FONT8,,,2
+^L03,^L02,100,280,1000,  30,"Press   Exit   to return to Stop Correction screen."              ,FONT8,,,2
+^L04,^L03,100,380,1000,  50,"If go to Blade Replacement screen\, Setup information is cleared.",FONT9,,,2
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!^B11,^F02,872, 20,134, 70,"",FONT7,1211
+!^B12,^F02,872,100,134, 70,"",FONT7,1212
+!^B13,^F02,872,180,134, 70,"",FONT7
+!^B14,^F02,872,260,134, 70,"",FONT7
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+@FKEY
+
+^*54,MENU $SDFBLD
+!ƒuƒŒ[ƒhŒðŠ·ƒiƒr
+!‚±‚±‚Å‚Í]—ˆ“¯—lAENT‚ð‰Ÿ‚³‚ê‚½Žž“_‚Å…OFF‚âYŽ²ˆÚ“®‚ÍÏ‚Ü‚¹‚Äƒiƒr‰æ–Ê‚Ö
+!s‚­Ž–‚Æ‚·‚éB‚æ‚Á‚ÄMENU41‚Ös‚Á‚ÄŒðŠ·(ENT)‚µ‚È‚­‚Ä‚àƒZƒbƒgƒAƒbƒvƒtƒ‰ƒO‚Í
+!—Ž‚¿‚é‚Æ‚·‚éB‰º‹LBLADEINF DAT“Çž‚ÍMMÌINCHØ‘Ö‚ÉŽg—p‚µ‚Ä‚¢‚Ü‚·¡
+!	^ENT,%%0 ComClr ,%%0 WMAuto "WATER OFF WFUCP",%%0 WMAuto "COMMON BLDCHGPOS",%%0 WMAuto "SPNDL OFF LOCKON $CHG_BLADE",NSET SETUPF1 0,BSET B_CT_POSZ 0,NSET SETUPF2 0,BSET B_CT_POSW 0,%%0 PreBldRlcNv,%%1 DmRead "$ENV_DATA BLADEINF DAT",MENU BladeReplaceNavi_Stop.SDF
+!ƒuƒŒƒiƒrŒð‰æ–Ê‚És‚­‘O‚ÉC/Tã‚Ìƒ[ƒN—L–³ƒ`ƒFƒbƒNiƒoƒLƒ…[ƒ€j‚ðs‚¢A
+!—L‚èŽž‚Íƒtƒ‰ƒO‚ð—§‚ÄÚGƒZƒbƒgƒAƒbƒv‰æ–Ê‚Í”ñ•\Ž¦‚É‚·‚éB
+!ƒtƒ‰ƒO‚ÍƒuƒŒƒiƒrŒð‰æ–Ê[EXIT]Žž‚ÉƒNƒŠƒA‚·‚éB
+
+^ENT, %%0 ComClr, %%0 StIdle, KEYSIMW ^N100
+^N100,%%0 ComClr ,%%0 S_CLASS_CHK MENU41.SDF,%%0 ComClr ,%%0 WMAuto "WATER OFF WFUCP",%%0 WMAuto "COMMON BLDCHGPOS",%%0 WMAuto "SPNDL OFF", %%0 PreBldRlcNv,%%1 DmRead "$ENV_DATA BLADEINF DAT",%%0 WMAuto "CTVAC ACHK" && KEYSIM ^B20 || KEYSIM ^B21
+
+
+^B11,
+^B12,
+^B13,
+^B14,
+^B15,=^ENT
+^B16,=^*54
+
+^B20,NSET LCL_BLDNV_WORK_ON 1,KEYSIM ^B22
+^B21,NSET LCL_BLDNV_WORK_ON 0,KEYSIM ^B22
+^B22,MENU BladeReplaceNavi_Stop.SDF
+@END

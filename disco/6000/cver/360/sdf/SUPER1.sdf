@@ -1,0 +1,148 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=SUPER.SDS
+MENUKEY=SUPER1.SDM
+INCLUDE=$INC_ALL_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE  *02,*03,*04,*05
+DISABLE *01,*06,*07,*08,*09,*10
+
+ENABLE	*54
+DISABLE *55,*56
+ENABLE	ENT
+
+
+@FIELD.COMMON
+
+
+^L00,,  5,  0,1260,  40,"Super Maker Data 1",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!^B11,^F02,872, 20,134, 70,"Start",FONT7
+!^B12,^F02,872,100,134, 70,"Stop",FONT7
+!^B13,^F02,872,180,134, 70,"",FONT7
+!^B14,^F02,872,260,134, 70,"",FONT7
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+
+^L01,^F01,105, 60, 110,  20,"EM I/O",
+!グリッドの設定
+^G01,,100,80,990,430, 64, 8,COL,150,
+
+!表題の設定
+^X01,^G01,ROW,"[0]Facility Drain"
+^X02,^G01,ROW,"[1]Water Leakage X"
+^X03,^G01,ROW,"[2]Water Leakage Theta"
+^X04,^G01,ROW,"[3]Water Leakage Drain"
+^X05,^G01,ROW,"[4]Water Leakage Clean"
+^X06,^G01,ROW,"[5]Water Case Overflow"
+^X07,^G01,ROW,"[6]Drain Tank Overflow"
+^X08,^G01,ROW,"[7]Z1 Cutting Water Shower"
+^X09,^G01,ROW,"[8]Cooling Water"
+^X10,^G01,ROW,"[9]Clean air at C/T"
+^X11,^G01,ROW,"[10]Spindle Thermal"
+^X12,^G01,ROW,"[11]Control Box Thermal"
+^X13,^G01,ROW,"[12]Vacuum at C/T"
+^X14,^G01,ROW,"[13]Vacuum at S/T"
+^X15,^G01,ROW,"[14]Clean air at S/T"
+^X16,^G01,ROW,"[15]Drain Tank Overflow"
+^X17,^G01,ROW,"[16]Z2 Cutting Water Shower"
+^X18,^G01,ROW,"[17]Z2 Cooling Water"
+^X19,^G01,ROW,"[18]Z2 Spindle Thermal"
+^X20,^G01,ROW,"[19]Z1 Cutting Water BladeCoolerF"
+^X21,^G01,ROW,"[20]Z1 Cutting Water BladeCoolerR"
+^X22,^G01,ROW,"[21]Z1 Cutting Water Spray" 
+^X23,^G01,ROW,"[22]Z2 Cutting Water BladeCoolerF"
+^X24,^G01,ROW,"[23]Z2 Cutting Water BladeCoolerR"
+^X25,^G01,ROW,"[24]Z2 Cutting Water Spray"
+^X26,^G01,ROW,"[25]Cutting Water"
+^X27,^G01,ROW,"[26]Water Case Overflow"
+^X28,^G01,ROW,"[27]Booster Pump Pressure Over"
+^X29,^G01,ROW,"[28]Booster Pump Temp Over C/T"
+^X30,^G01,ROW,"[29]Booster Pump Temp Over S/T"
+^X31,^G01,ROW,"[30]Booster Pump Overcurrent"
+^X32,^G01,ROW,"[31]Z1 V-NOZZLE"
+^X33,^G01,ROW,"[32]Z2 V-NOZZLE"
+^X34,^G01,ROW,"[33]OPTION"
+^X35,^G01,ROW,"[34]OPTION"
+^X36,^G01,ROW,"[35]OPTION"
+^X37,^G01,ROW,"[36]OPTION"
+^X38,^G01,ROW,"[37]C/T Water Curtain Flow Sensor"
+^X39,^G01,ROW,"[38]C/T Vacuum"
+^X40,^G01,ROW,"[39]SubC/T Z1 Vac"
+^X41,^G01,ROW,"[40]SubC/T Z2 Vac"
+^X42,^G01,ROW,"[41]OPTION"
+^X43,^G01,ROW,"[42]OPTION"
+^X44,^G01,ROW,"[43]OPTION"
+^X45,^G01,ROW,"[44]OPTION"
+^X46,^G01,ROW,"[45]OPTION"
+^X47,^G01,ROW,"[46]OPTION"
+^X48,^G01,ROW,"[47]OPTION"
+^X49,^G01,ROW,"[48]DPR"
+! >>>>>>>>>> _HEIGHT_ORDER
+!^X50,^G01,ROW,"[49]DPR"
+^X50,^G01,ROW,"[49]Water cooling C/T"
+! <<<<<<<<< _HEIGHT_ORDER
+^X51,^G01,ROW,"[50]DPR"
+^X52,^G01,ROW,"[51]DPR"
+^X53,^G01,ROW,"[52]DPR"
+^X54,^G01,ROW,"[53]DPR"
+^X55,^G01,ROW,"[54]DPR"
+^X56,^G01,ROW,"[55]DPR"
+^X57,^G01,ROW,"[56]DPR"
+^X58,^G01,ROW,"[57]DPR"
+^X59,^G01,ROW,"[58]DPR"
+^X60,^G01,ROW,"[59]DPR"
+^X61,^G01,ROW,"[60]DPR"
+^X62,^G01,ROW,"[61]DPR"
+^X63,^G01,ROW,"[62]DPR"
+^X64,^G01,ROW,"[63]DPR"
+
+^X71,^G01,COL,"IO No","Mode","Action","Message","Flag","Delay1","Delay2","SubFunc"
+^X72,^G01,WIDTH,3000,1000,1000,1000,1000,2500,1000,1000
+
+!入力データ
+^R01,^G01,EM_DINO,N,4,*,
+^R02,^G01,EM_DIMODE,N,4,*,
+^R03,^G01,EM_ACTION,N,4,*,
+^R04,^G01,EM_MSG,N,4,*,
+^R05,^G01,EM_FLAG,S,20,*,
+^R06,^G01,EM_DELAY_T,N,10,*,
+^R07,^G01,EM_DELAY_T2,N,10,*,
+^R08,^G01,EM_SUBFUNC,N,10,*,
+
+
+^L02,^F01,100,530, 110,  20,"Cover I/O",
+!グリッドの設定
+^G02,    , 100,550,700,100,5, 5,COL,150,
+!表題の設定
+^X53,^G02,ROW,"Spindle Cover"
+^X54,^G02,ROW,"Arm Cover"
+^X55,^G02,ROW,"Exterior Cover"
+^X56,^G02,ROW,"OPTION"
+^X57,^G02,ROW,"OPTION"
+^X58,^G02,COL,"Signal","Mode","Operation","Message","Flag"
+^X59,^G02,WIDTH,3000,1000,1000,1000,1000,2500
+
+!入力データ
+^R01,^G02,CO_DINO,N,4,*,
+^R02,^G02,CO_DIMODE,N,4,*,
+^R03,^G02,CO_ACTION,N,4,*,
+^R04,^G02,CO_MSG,N,4,*,
+^R05,^G02,CO_FLAG,S,20,*,
+
+
+@FKEY
+^*54,MENU MAKER1.SDF
+^ENT,UPDATE_VM,%%1 DmWrite "$ENV_DATA SUPER DAT $ENV_DDF SUPER DDF"
+
+^B16,=^*54
+^B15,=^ENT
+
+@END

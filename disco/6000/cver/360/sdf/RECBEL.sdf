@@ -1,0 +1,109 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+INCLUDE=$INC_ALL_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+
+SSET RECSDF  
+%%5 CmdToIPU "wndset hide" , %%5 livestop
+
+%%6 SetDirPanel		! Directボタン
+
+@MAIN
+ENABLE  *01,*02,*03,
+DISABLE *04,*05,*06,*07,*08,*09,*10
+
+DISABLE *54,*55,*56
+DISABLE ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0, 1260,  40,"エラーリカバリー   (ベルヌーイ・ウェーハ保持)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!^L01,^F01, 50,265,200, 25,"ｱｯﾊﾟｰｱｰﾑ ﾍﾞﾙﾇｰｲ 電圧",
+!^L01,^F01, 50,315,200, 15,"ﾛｱｱｰﾑ　  ﾍﾞﾙﾇｰｲ 電圧",
+
+^L01,^F01,145,300, 225,  20,"現在の状態",
+^L02,^L01,145,340, 115,  20,"アッパーアーム",
+^L03,^L02,145,380, 115,  20,"ロアアーム",
+^L04,^L03,145,420, 225,  20,"前回保持状態",
+^L05,^L04,145,460, 115,  20,"アッパーアーム",
+^L06,^L05,145,500, 115,  20,"ロアアーム",
+
+@FIELD.S_CHINESE
+^L00,,  5,  0, 1260,  40,"Error Recovery   (Bernoulli wafer keep)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,^F01,145,300, 225,  20,"Now Status",
+^L02,^L01,145,340, 115,  20,"Upper-Arm",
+^L03,^L02,145,380, 115,  20,"Lower-Arm",
+^L04,^L03,145,420, 225,  20,"Before Status",
+^L05,^L04,145,460, 115,  20,"Upper-Arm",
+^L06,^L05,145,500, 115,  20,"Lower-Arm",
+
+@FIELD.T_CHINESE
+^L00,,  5,  0, 1260,  40,"Error Recovery   (Bernoulli wafer keep)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,^F01,145,300, 225,  20,"Now Status",
+^L02,^L01,145,340, 115,  20,"Upper-Arm",
+^L03,^L02,145,380, 115,  20,"Lower-Arm",
+^L04,^L03,145,420, 225,  20,"Before Status",
+^L05,^L04,145,460, 115,  20,"Upper-Arm",
+^L06,^L05,145,500, 115,  20,"Lower-Arm",
+
+@FIELD.KOREAN
+^L00,,  5,  0, 1260,  40,"Error Recovery   (Bernoulli wafer keep)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,^F01,145,300, 225,  20,"Now Status",
+^L02,^L01,145,340, 115,  20,"Upper-Arm",
+^L03,^L02,145,380, 115,  20,"Lower-Arm",
+^L04,^L03,145,420, 225,  20,"Before Status",
+^L05,^L04,145,460, 115,  20,"Upper-Arm",
+^L06,^L05,145,500, 115,  20,"Lower-Arm",
+
+@FIELD
+^L00,,  5,  0, 1260,  40,"Error Recovery   (Bernoulli wafer keep)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!^L01,^F01, 50,265,200, 25,"Upper-Arm Bel.VOL",
+!^L01,^F01, 50,315,200, 15,"Lower-Arm Bel.VOL",
+
+^L01,^F01,145,300, 225,  20,"Now Status",
+^L02,^L01,145,340, 115,  20,"Upper-Arm",
+^L03,^L02,145,380, 115,  20,"Lower-Arm",
+^L04,^L03,145,420, 225,  20,"Before Status",
+^L05,^L04,145,460, 115,  20,"Upper-Arm",
+^L06,^L05,145,500, 115,  20,"Lower-Arm",
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!,F1
+^B01,^F01,110, 80, 160, 160,"",FONT1,25074,1001
+!,F2
+^B02,^F01,310, 80, 160, 160,"",FONT1,25076,1002
+!,F3
+^B03,^F01,510, 80, 160, 160,"",,25073,1003
+
+!Start/Stop
+!^B11,^F02,872, 20,134, 70,"",,1217
+
+!^M01,^F01,250,250,500,30,S_BEL_ARMU_VOL,2,0,0,5000,PEEK,BEL_ARMU_VOL,"NYL",1,"NBK",5000,BEL_HARF_VOL,"NGR",BEL_ON_VOL,"NBL",4,
+!^M02,^F01,250,300,500,30,S_BEL_ARML_VOL,2,0,0,5000,PEEK,BEL_ARML_VOL,"NYL",1,"NBK",5000,BEL_HARF_VOL,"NGR",BEL_ON_VOL,"NBL",4,
+
+^T01,^L02,260,335, 110,  25,BER_UP_STAT_NOW,S,10,*,2,,RYL,,
+^T02,^L03,260,375, 110,  25,BER_LOW_STAT_NOW,S,10,*,2,,RYL,,
+^T03,^L05,260,455, 110,  25,BER_UP_STAT_PRE,S,10,*,2,,RYL,,
+^T04,^L06,260,495, 110,  25,BER_LOW_STAT_PRE,S,10,*,2,,RYL,,
+
+@FKEY
+^*01,%%0 LogW "ERRRCV recbel F1:Retry",%%0 ToShell "SYSINIT" , MENU $ERRSDF
+^*02,%%0 LogW "ERRRCV recbel F2:Retry-after-remove",%%0 WMAuto "Common BELSTATCLR", %%0 ToShell "SYSINIT", MENU $ERRSDF
+^*03,%%0 LogW "ERRRCV recbel F3:AAbort",NSET ERRF -1,MENU $ERRSDF
+
+^B01,=^*01
+^B02,=^*02
+^B03,=^*03
+
+@LOOP
+%%0 WMAuto "Common BelVolStatus"
+
+@END

@@ -1,0 +1,11 @@
+ECHO OFF
+IF NOT EXIST %1\DISCO GOTO ERR
+ATTRIB -R %1\Disco\6000\CVer\360\CST\*.*
+XCOPY /D /S /I CST %1\Disco\6000\CVer\360\Cst
+DEL %1\Disco\6000\CVer\360\CST\*.BAK
+DEL %1\Disco\6000\CVer\360\CST\*.SCC
+ATTRIB -R %1\Disco\6000\CVer\360\CST\*.*
+GOTO END
+:ERR
+ECHO éÛÇØë§ÇÃPCÇ™Ç›Ç¬Ç©ÇÁÇ»Ç¢ÅB
+:END

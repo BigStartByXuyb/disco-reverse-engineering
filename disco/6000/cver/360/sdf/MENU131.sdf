@@ -1,0 +1,129 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+INCLUDE=$INC_DIR_ALL_DIS:1
+INCLUDE=$INC_INDEX_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+
+%%4 CmdToIPU "wndset hide"
+%%4 livestop
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE  *01,*02
+DISABLE *04,*05,*06,*07,*08,*09,*10
+?if SCMP $OP_ALICSP YES
+ENABLE  *03
+?else
+DISABLE *03
+?endif
+
+ENABLE  *54,*55
+DISABLE *56
+DISABLE ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"僼儖僆乕僩拞巭     ",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?if SCMP $OP_ALICSP YES
+^L01,^F01,210,340, 800,  50,"乽俥俀丗僇僢僩摦嶌拞巭乿偼丄堦帪掆巭帪偺傒桳岠",FONT9
+! CST僐儞僨傿僔儑僯儞僌僇僢僩拞偱偼側偄応崌
+?if NCMP #PB_CST_CND 0
+^L02,^F01,210,390, 800,  50,"乽俥俁丗尰嵼偺儚乕僋傪僷僗乿偼丄應挿僇僢僩偺堦帪掆巭帪偺傒桳岠",FONT9
+?endif
+?else
+^L03,^F01,310,340, 630,  50,"俥俀丗 僇僢僩拞巭偼丄堦帪掆巭帪偺傒桳岠",FONT9
+?endif
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"全自动中止     ",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?if SCMP $OP_ALICSP YES
+^L01,^F01,210,340, 800,  50,""F2 : 切割动作中止" 在暂停时才有效",FONT9
+! CST僐儞僨傿僔儑僯儞僌僇僢僩拞偱偼側偄応崌
+?if NCMP #PB_CST_CND 0
+^L02,^F01,210,390, 800,  50,""F3 : 跳过现在的加工物" 在测长切割暂停时才有效",FONT9
+?endif
+?else
+^L03,^F01,310,340, 630,  50,"F2 : 切割中止在暂停时才有效",FONT9
+?endif
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"笆いゎ     ",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?if SCMP $OP_ALICSP YES
+^L01,^F01,210,340, 800,  50,""F2 : ち澄笆いゎ" 既氨Τ",FONT9
+! CST僐儞僨傿僔儑僯儞僌僇僢僩拞偱偼側偄応崌
+?if NCMP #PB_CST_CND 0
+^L02,^F01,210,390, 800,  50,""F3 : 铬筁瞷" 代ち澄既氨Τ",FONT9
+?endif
+?else
+^L03,^F01,310,340, 630,  50,"F2 : ち澄いゎ既氨Τ",FONT9
+?endif
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"钱坷配 吝瘤     ",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?if SCMP $OP_ALICSP YES
+^L01,^F01,210,340, 800,  50,"「Ｆ２：目泼悼累 吝瘤」绰 老矫沥瘤矫父 蜡瓤",FONT9
+! CST僐儞僨傿僔儑僯儞僌僇僢僩拞偱偼側偄応崌
+?if NCMP #PB_CST_CND 0
+^L02,^F01,210,390, 800,  50,"「Ｆ３：泅犁况农 菩胶」绰 螟厘目泼狼 老矫沥瘤矫父 蜡瓤",FONT9
+?endif
+?else
+^L03,^F01,310,340, 630,  50,"Ｆ２： 目泼吝瘤绰 老矫沥瘤矫父 蜡瓤",FONT9
+?endif
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Exit Fullauto     ",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?if SCMP $OP_ALICSP YES
+^L01,^F01,210,340, 800,  50,""F2 : Abort Cutting" effective only while pausing.",FONT9
+! CST僐儞僨傿僔儑僯儞僌僇僢僩拞偱偼側偄応崌
+?if NCMP #PB_CST_CND 0
+^L02,^F01,210,390, 800,  50,""F3 : Pass Now Workpiece" effective only while Measuring Cut is paused.",FONT9
+?endif
+?else
+^L03,^F01,310,340, 630,  50,"F2 : Abort Cutting effective only while pausing.",FONT9
+?endif
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!^B11,^F02,872, 20,134, 70,"",FONT7,1211
+!^B12,^F02,872,100,134, 70,"",FONT7,1212
+!^B13,^F02,872,180,134, 70,"",FONT7
+!^B14,^F02,872,260,134, 70,"",FONT7
+!^B15,^F02,872,340,134, 70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+!Abort Full Auto,F1
+^B01,^F01,110, 80, 160, 160,"",FONT7,31240,1001
+!Abort Cutting,F2
+^B02,^F01,310, 80, 160, 160,"",FONT7,31230,1002
+?if SCMP $OP_ALICSP YES
+! CST僐儞僨傿僔儑僯儞僌僇僢僩拞偱偼側偄応崌
+?if NCMP #PB_CST_CND 0
+!PassNowWorkpiece,F9
+^B03,^F01,510, 80, 160, 160,"",FONT7,25101,1003
+?endif
+?endif
+
+@FKEY
+!^*01,NSET FULL_BREAK 1 , MENU $STOPBAK
+^*01,NSET FULL_BREAK 1 ,NSET FULL_MUGEN 0, %%0 LogW "FASTP ~WORK_CT",MENU $STOPBAK
+!^*02,NCMP #CT_STAT 3 , NSET EXIT 1 , MENU $STOPBAK
+^*02,NCMP #CT_STAT 3 , NSET EXIT 1 ,%%0 LogW "CUTSTP ~WORK_CT", MENU $STOPBAK
+?if SCMP $OP_ALICSP YES
+!^*03,NCMP #CT_STAT 3, NSET NOW_WORK_PASS 1, MENU $STOPBAK
+! CST僐儞僨傿僔儑僯儞僌僇僢僩拞偱偼側偄応崌
+?if NCMP #PB_CST_CND 0
+^*03,NCMP #CT_STAT 3, NSET NOW_WORK_PASS 1, %%0 LogW "FAWPS ~WORK_CT", MENU $STOPBAK
+?endif
+?endif
+^*54,MENU $STOPBAK
+
+
+^B01,=^*01
+^B02,=^*02
+^B03,=^*03
+^B16,=^*54
+
+@END

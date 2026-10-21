@@ -1,0 +1,49 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>E0176: Cover open error.<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>What was detected</h4></th>
+				<td width="500">There was an input on the safety switch of the following covers:<br/>[6361/6362/6240]: splash cover and arm section cover<br/>[6340]: arm section slide cover</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>During what operation it occurred</h4></th>
+				<td width="500">When the cover is opened during axis initialization which is to be performed as the remedy of the cover opening.</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>State after detection</h4></th>
+				<td width="500">The Z-axis retreats to the upper end and the spindle stops.<br/>The X-, Y-, θ- and spinner-drive systems come to an immediate stop.<br/>The upper arm and lower arm stop after completing one cycle of operation. The supply of wheel coolant water stops.</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>What to do</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">Phenomenon</th>
+							<th width="150">Probable causes</th>
+							<th width="150">Remedy</th>
+						</tr>
+						<tr>
+							<td rowspan="2">The error also occurs while the cover is closed.</td>
+							<td>The safety switch is defective.</td>
+							<td>Replace the safety switch.<br/>Contact your nearest DISCO Service Office.</td>
+						</tr>
+						<tr>
+							<td>The sensor line is broken.</td>
+							<td>Contact your nearest DISCO Service Office.</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>Recovery</h4></th>
+				<td width="500">(1) Close the cover.<br/>(2) Cancel the alarm.<br/>(3) Effect the system initialization.</td>
+			</tr>
+		</table>
+	</body>
+</html>

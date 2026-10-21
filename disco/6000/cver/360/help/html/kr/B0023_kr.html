@@ -1,0 +1,49 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>B0023: 스핀들 전기체크 에러입니다.<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>검출내용</h4></th>
+				<td width="500">셋업 동작 전에 스핀들축과 척테이블의 도통 체크를 실행하여 도통이 없으면 에러가 발생한다.</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>검출 타이밍</h4></th>
+				<td width="500">접촉셋업 동작 전에 발생</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>검출 후 기계동작</h4></th>
+				<td width="500">셋업 작업 중단</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>이상 내용이나<br/>확인 사항</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">이럴 때는</th>
+							<th width="150">이런 이유로</th>
+							<th width="150">이렇게 합니다</th>
+						</tr>
+						<tr>
+							<td rowspan="2">다시 셋업 동작을 선택해도 에러가 발생한다</td>
+							<td>카본 브러시 마모</td>
+							<td>카본 브러시를 교환한다<br/>（→F 장 1-4 항 를 참조）</td>
+						</tr>
+						<tr>
+							<td>SET UP보드에서 C/T 사이 및SET UP보드에서 스핀들 사이의 배선 단락</td>
+							<td>폐사 서비스 부문에 연락</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>에러 발생 후<br/>복귀 순서</h4></th>
+				<td width="500">(1)알람 캔슬<br/>(2)다시 셋업 동작을 선택한다<br/><br/>오토셋업 중<br/>(1)알람 캔슬 후 에러 리커버리（오토셋업）화면을 표시한다<br/>(2)리커버리 화면에 따라 작업을 실행한다</td>
+			</tr>
+		</table>
+	</body>
+</html>

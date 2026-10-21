@@ -1,0 +1,49 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>B0585: Z1軸セットアップエラーです。（センサ入力無し）<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>検出内容</h4></th>
+				<td width="500">Z1軸下限方向のソフトエンドに達しても、セットアップが完了しない</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>検出のタイミング</h4></th>
+				<td width="500">Z1軸のセットアップ動作中</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>検出後の機械動作</h4></th>
+				<td width="500">Z1軸原点位置に戻ってセットアップ動作を終了します。<br/>・セットアップデータ値の登録は行わない</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>異常内容や<br/>確認箇所</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">こんなときは</th>
+							<th width="150">こんな理由で</th>
+							<th width="150">こうします</th>
+						</tr>
+						<tr>
+							<td rowspan="2">再セットアップ動作でエラーが発生する</td>
+							<td>Z1軸ブレード外径の入力値の誤り</td>
+							<td>ブレード交換画面のZ1軸ブレード外径値を修正する</td>
+						</tr>
+						<tr>
+							<td>サービス用メーカデータの不具合</td>
+							<td>弊社サービス部門に連絡</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>エラー発生後の<br/>復帰手順</h4></th>
+				<td width="500">（1）アラームキャンセル<br/>（2）再度、セットアップ動作を選択する<br/>オートセットアップ中<br/>（1）アラームキャンセル後、エラーリカバリ（オートセットアップ）画面を表示する<br/>（2）リカバリ画面に従い、作業を行う</td>
+			</tr>
+		</table>
+	</body>
+</html>

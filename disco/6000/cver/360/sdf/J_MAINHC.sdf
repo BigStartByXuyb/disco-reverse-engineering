@@ -1,0 +1,145 @@
+! Created with toSDsfm(ver.1.00)
+! この画面に入ってきた時点でハーフカットだと思うので、このなかでDBGCheckはしていません
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=J_MAINHC.SDM
+INCLUDE=$INC_ALL_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+
+@MAIN
+ENABLE	*0B
+DISABLE *0A
+!^B01
+ENABLE	*01,*02,*03,*04,*05
+!Exit
+ENABLE  *54
+
+DISABLE *06,*07,*08,*09,*10
+DISABLE	*47,*48,*49,*50
+DISABLE	*51,*52,*53,    *55,*56,*57,*58,*59
+DISABLE ENT
+
+ENABLE  *06
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"検査用メイン画面 (ハーフカット)  ",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+
+^B01,^F01,100,110, 140, 70,"オリフラ調整"                  ,FONT1,,
+?if SCMP $OP_HEIGHT_ORDER YES
+?else
+^B02,^F01,270,110, 140, 70,"NSD調整"                       ,FONT1,,
+?endif
+^B03,^F01,440,110, 140, 70,"搬送調整\n(ハーフカット)"      ,FONT1,,
+^B04,^F01,610,110, 140, 70,"シリンダー調整\n(ハーフカット)",FONT1,,
+!>>>_CTSTADJ_
+^B05,^F01,780,110, 140, 70,"C/T to S/T\n自動調整"          ,FONT1,,
+!<<<_CTSTADJ_
+!^B06,^F01, 100, 200, 140, 70,""                             ,FONT1,,
+!^B07,^F01, 270, 200, 140, 70,""                             ,FONT1,,
+!^B08,^F01, 440, 200, 140, 70,""                             ,FONT1,,
+!^B09,^F01, 610, 200, 140, 70,""                             ,FONT1,,
+!^B10,^F01, 780, 200, 140, 70,""                             ,FONT1,,
+!^B11-^B19はExt/Ent/Start/Stopなどで利用されることが多いので避ける。
+!^B21,^F01, 100, 290, 140, 70,""                             ,FONT1,,
+!^B22,^F01, 270, 290, 140, 70,""                             ,FONT1,,
+!^B23,^F01, 440, 290, 140, 70,""                             ,FONT1,,
+!^B24,^F01, 610, 290, 140, 70,""                             ,FONT1,,
+!^B25,^F01, 780, 290, 140, 70,""                             ,FONT1,,
+!^B26,^F01, 100, 380, 140, 70,""                             ,FONT1,,
+!^B27,^F01, 270, 380, 140, 70,""                             ,FONT1,,
+!^B28,^F01, 440, 380, 140, 70,""                             ,FONT1,,
+!^B29,^F01, 610, 380, 140, 70,""                             ,FONT1,,
+!^B30,^F01, 780, 380, 140, 70,""                             ,FONT1,,
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Diag Main (HalfCut) ",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!Range of movement,F1
+^B01,^F01,100,110, 140, 70,"O.F. Adjustment"            ,FONT1,,
+?if SCMP $OP_HEIGHT_ORDER YES
+?else
+^B02,^F01,270,110, 140, 70,"NSD Adjustment"             ,FONT1,,
+?endif
+^B03,^F01,440,110, 140, 70,"Carrier Adjust\n(Half Cut)" ,FONT1,,
+^B04,^F01,610,110, 140, 70,"Cylinder Adjust\n(Half Cut)",FONT1,,
+!>>>_CTSTADJ_
+^B05,^F01,780,110, 140, 70,"C/T to S/T\nAdustment"      ,FONT1,,
+!<<<_CTSTADJ_
+!^B06,""                          ,FONT1,,
+!^B07,""                          ,FONT1,,
+!^B08,""                          ,FONT1,,
+!^B09,""                          ,FONT1,,
+!^B10,""                          ,FONT1,,
+!^B11-^B19はExt/Ent/Start/Stopなどで利用されることが多いので避ける。
+!^B21,""                          ,FONT1,,
+!^B22,""                          ,FONT1,,
+!^B23,""                          ,FONT1,,
+!^B24,""                          ,FONT1,,
+!^B25,""                          ,FONT1,,
+!^B26,""                          ,FONT1,,
+!^B27,""                          ,FONT1,,
+!^B28,""                          ,FONT1,,
+!^B29,""                          ,FONT1,,
+!^B30,""                          ,FONT1,,
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!^B11,^F02,872, 20,134, 70,"",FONT7
+!^B12,^F02,872,100,134, 70,"",FONT7
+!^B13,^F02,872,180,134, 70,"",FONT7
+!^B14,^F02,872,260,134, 70,"",FONT7
+!^B15,^F02,872,340,134, 70,"",FONT7
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+
+@FKEY
+
+^*01,%%1 DmRead "$ENV_DATA JIKU DAT",%%1 DmRead "$ENV_DATA MAKER DAT",MENU OF_ADJ.SDF
+?if SCMP $OP_HEIGHT_ORDER YES
+^*02,
+?else
+^*02,MENU NSD_ADJ.SDF
+?endif
+^*03,%%0 WMAuto "FULLAUTO CHECK_TWOWAY HC", %%0 WMAuto "FULLAUTO CHANGE_TWOWAY HC", KEYSIM ^*Hansou
+^*Hansou,%%1 DmRead "$ENV_DATA JIKU DAT",NSET LCL_BK_FRAME_SIZE #FRAME_SIZE, NSET FRAME_SIZE #FRAME_SIZE_HC,%%2 SetFoupPass, %%0 WMAuto "HANSOUCHOUSEI UPDATE_FRAME 0",%%0 RunCmd "HANSOUCHOUSEI INTERNAL_OPERATION START", MENU HANSOUCHOUSEIHC1.SDF
+^*04,%%0 ComClr, NSET #INITIALF 0,NSET #CYLND_MOVE 0, MENU CLNDR_T_HC.SDF
+!>>>_CTSTADJ_
+^*05,%%0 Initial,%%0 VacCheck 0,%%0 DevSet,%%2 R,%%0 WMAuto "CTSTADJ READY", MENU CTSTADJ.SDF
+!<<<_CTSTADJ_
+^*06,
+^*07,
+^*08,
+^*09,
+^*10,
+!^*11-^*19はExit/Enter/Start/Stopなどで利用されることが多いので避ける。
+!^*21,
+!^*22,
+!^*23,
+!^*24,
+!^*25,
+!^*26,
+!^*27,
+!^*28,
+!^*29,
+!^*30,
+^*54,MENU MAKER2.SDF
+
+^B01,=^*01
+^B02,=^*02
+^B03,=^*03
+^B04,=^*04
+^B05,=^*05
+^B06,=^*06
+^B07,=^*07
+^B08,=^*08
+^B09,=^*09
+^B10,=^*10
+
+^B16,=^*54
+
+@END
+

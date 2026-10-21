@@ -1,0 +1,163 @@
+! Created with toSDsfm(ver.1.00)
+!*******************************************************************************
+!*
+!* FILE NAME : CJPJMENU.INC
+!*
+!*	■[コントロールジョブ／プロセスジョブ 関連画面] 画面遷移メニュー
+!*
+!*		◎更新履歴◎
+!*		 [日付]				[名前]				[理由]
+!*		------------------------------------------------------------------------
+!*		　2009/10/27		 m.kitahira			 新規作成
+!*		  2009/12/17		 m.kitahira			 ｴﾗｰﾒｯｾｰｼﾞ処理追加
+!*		------------------------------------------------------------------------
+!*
+!*******************************************************************************
+@INIT
+SCRNTYPE=WORK
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE  *01,*02
+DISABLE *03,*04,*05,*06,*07,*08,*09,*10
+
+DISABLE *DEV_OPEN
+DISABLE	*11,*12,*13,*14,*15,*16,*17,*18,*19,*20
+
+DISABLE *21,*22,*23,*24,*25,*26,*27,*28,*29,*30
+DISABLE *31,*32,*33,*34,*35,*36,*37,*38,*39,*40
+DISABLE	*41,*42,*43,*44,*45,*46
+
+DISABLE *55,*56
+ENABLE  *54
+
+@FIELD.COMMON
+!****************************
+!* Button (Menu)
+!****************************
+!^F05,    ,867,0  ,143,508,""						,FONT4
+!Main Menu
+^F05,^F01,1110, 50, 150,  85,"Main Menu",
+!Operation
+^B17,^F05,1118, 75, 134,  50,"Main Menu"				,FONT1,,,,#F_BTN_Main:5
+
+!Control Job
+^F06,^F05,1110,140, 150, 145,"Control Job",
+!Operation
+^B11,^F06,1118,165, 134,  50,"Operation"				,FONT1,,,,#F_BTN_CJOpe:5
+!Edit
+^B12,^F06,1118,225, 134,  50,"Edit"					,FONT1,,,,#F_BTN_CJEdit:5
+
+!Process Job
+^F07,^F06,1110,290, 150, 145,"Process Job"
+!Operation
+^B13,^F07,1118,315, 134,  50,"Operation"				,FONT1,,,,#F_BTN_PJOpe:5
+!Edit
+^B14,^F07,1118,375, 134,  50,"Edit"					,FONT1,,,,#F_BTN_PJEdit:5
+
+!STS
+^F08,^F07,1110,440, 150,  85,"STS"
+!STS
+^B15,^F08,1118,465, 134,  50,"View"					,FONT1,,,,#F_BTN_STS:5
+
+!Exit
+!^B16,^F02,872,430,134, 70,""							,FONT7,1216,,,#F_BTN_CJPJEdit:5
+
+
+@FKEY
+!!!^B11,KEYSIM ^N600
+!!!^B12,KEYSIM ^N610
+!!!^B13,KEYSIM ^N620
+!!!^B14,KEYSIM ^N630
+!!!^B15,KEYSIM ^N640
+
+!>>> iGEM300組込(iGEM/DSDGEMセレクタブル) By H.Imano
+?if SCMP $OP_IGEM YES
+^B11,KEYSIM ^N600 || UPDATE_VM, NSET CJPJ_ErrNo:5 1, KEYSIM ^N901
+^B12,KEYSIM ^N610 || UPDATE_VM, NSET CJPJ_ErrNo:5 2, KEYSIM ^N901
+^B13,KEYSIM ^N620 || UPDATE_VM, NSET CJPJ_ErrNo:5 1, KEYSIM ^N901
+^B14,KEYSIM ^N630 || UPDATE_VM, NSET CJPJ_ErrNo:5 2, KEYSIM ^N901
+^B15,KEYSIM ^N640 || UPDATE_VM, NSET CJPJ_ErrNo:5 2, KEYSIM ^N901
+^B16,=^*54
+^B17,KEYSIM ^N650 || UPDATE_VM, NSET CJPJ_ErrNo:5 2, KEYSIM ^N901
+?else
+^B11,%%11 PipeOpen && KEYSIM ^N600 || UPDATE_VM, NSET CJPJ_ErrNo:5 1, KEYSIM ^N901
+^B12,%%11 PipeClose && KEYSIM ^N610 || UPDATE_VM, NSET CJPJ_ErrNo:5 2, KEYSIM ^N901
+^B13,%%11 PipeOpen && KEYSIM ^N620 || UPDATE_VM, NSET CJPJ_ErrNo:5 1, KEYSIM ^N901
+^B14,%%11 PipeClose && KEYSIM ^N630 || UPDATE_VM, NSET CJPJ_ErrNo:5 2, KEYSIM ^N901
+^B15,%%11 PipeClose && KEYSIM ^N640 || UPDATE_VM, NSET CJPJ_ErrNo:5 2, KEYSIM ^N901
+^B16,=^*54
+^B17,%%11 PipeClose && KEYSIM ^N650 || UPDATE_VM, NSET CJPJ_ErrNo:5 2, KEYSIM ^N901
+?endif
+!<<< iGEM300組込(iGEM/DSDGEMセレクタブル) By H.Imano
+
+!!!^*54,%%11 PipeClose && SECSEVT 77, MENU MENU00.SDF || UPDATE_VM
+!^*54,%%11 PipeClose && SECSEVT 77, MENU $PJCJEXITSDF:5 || UPDATE_VM, NSET CJPJ_ErrNo:5 2, KEYSIM ^N901
+
+
+!全ﾎﾞﾀﾝの有効
+^N500, NSET F_BTN_CJOpe:5 0, NSET F_BTN_CJEdit:5 0, KEYSIM ^N501
+^N501, NSET F_BTN_PJOpe:5 0, NSET F_BTN_PJEdit:5 0, KEYSIM ^N502
+^N502, NSET F_BTN_CJPJEdit:5 0, NSET F_BTN_Main:5 0, NSET F_BTN_STS:5 0,UPDATE_VM
+!全ﾎﾞﾀﾝの無効
+^N505, NSET F_BTN_CJOpe:5 1, NSET F_BTN_CJEdit:5 1, KEYSIM ^N506
+^N506, NSET F_BTN_PJOpe:5 1, NSET F_BTN_PJEdit:5 1, KEYSIM ^N507
+^N507, NSET F_BTN_CJPJEdit:5 1, NSET F_BTN_Main:5 1, NSET F_BTN_STS:5 1,UPDATE_VM
+
+![[各種ﾎﾞﾀﾝ押下時のﾎﾞﾀﾝ 有効／無効設定]]
+!!ControlJob／Operation ﾎﾞﾀﾝ押下時
+^N510, NSET F_BTN_CJOpe:5 1, NSET F_BTN_CJEdit:5 0, KEYSIM ^N511
+^N511, NSET F_BTN_PJOpe:5 1, NSET F_BTN_PJEdit:5 0, KEYSIM ^N512
+^N512, NSET F_BTN_CJPJEdit:5 0, NSET F_BTN_Main:5 0, NSET F_BTN_STS:5 0,UPDATE_VM
+!!ControlJob／Edit ﾎﾞﾀﾝ押下時
+^N520, NSET F_BTN_CJOpe:5 1, NSET F_BTN_CJEdit:5 1, KEYSIM ^N521
+^N521, NSET F_BTN_PJOpe:5 1, NSET F_BTN_PJEdit:5 0, KEYSIM ^N522
+^N522, NSET F_BTN_CJPJEdit:5 0, NSET F_BTN_Main:5 0, NSET F_BTN_STS:5 1,UPDATE_VM
+!!ProcessJob／Operation ﾎﾞﾀﾝ押下時
+^N530, NSET F_BTN_CJOpe:5 1, NSET F_BTN_CJEdit:5 0, KEYSIM ^N531
+^N531, NSET F_BTN_PJOpe:5 1, NSET F_BTN_PJEdit:5 0, KEYSIM ^N532
+^N532, NSET F_BTN_CJPJEdit:5 0, NSET F_BTN_Main:5 0, NSET F_BTN_STS:5 0,UPDATE_VM
+!!ProcessJob／Edit ﾎﾞﾀﾝ押下時
+^N540, NSET F_BTN_CJOpe:5 1, NSET F_BTN_CJEdit:5 0, KEYSIM ^N541
+^N541, NSET F_BTN_PJOpe:5 1, NSET F_BTN_PJEdit:5 1, KEYSIM ^N542
+^N542, NSET F_BTN_CJPJEdit:5 0, NSET F_BTN_Main:5 0, NSET F_BTN_STS:5 1,UPDATE_VM
+
+!!Main Menu ﾎﾞﾀﾝ押下時
+^N550, NSET F_BTN_CJOpe:5 0, NSET F_BTN_CJEdit:5 0, KEYSIM ^N551
+^N551, NSET F_BTN_PJOpe:5 0, NSET F_BTN_PJEdit:5 0, KEYSIM ^N552
+^N552, NSET F_BTN_CJPJEdit:5 0, NSET F_BTN_Main:5 1, NSET F_BTN_STS:5 0,UPDATE_VM
+
+!!Main Menu ﾎﾞﾀﾝ押下時
+^N560, NSET F_BTN_CJOpe:5 0, NSET F_BTN_CJEdit:5 0, KEYSIM ^N561
+^N561, NSET F_BTN_PJOpe:5 0, NSET F_BTN_PJEdit:5 0, KEYSIM ^N562
+^N562, NSET F_BTN_CJPJEdit:5 0, NSET F_BTN_Main:5 0, NSET F_BTN_STS:5 1,UPDATE_VM
+
+![Control Job] Operation 画面
+^N600, UPDATE_VM, %%10 CreateCTLJobList #LISTTYPE_CJ_OPEMAIN:5 $LISTFILE_CJ_OPEMAIN:5 "ErrorMsg" && KEYSIM ^N601 || UPDATE_VM, NSET CJPJ_ErrNo:5 2, KEYSIM ^N902
+^N601, KEYSIM ^N510, MENU CTLJOB01.SDF
+![Control Job] Edit 画面
+!^N610, UPDATE_VM, KEYSIM ^N520, %%10 CreateFileList "C:\DISCO\6000\CVer\360\JOB\ControlJob\" $LISTFILE_CJ_C_FILE:5 "ErrorMsg",MENU CTLJOB02.SDF
+^N610, UPDATE_VM, KEYSIM ^N520, %%10 CreateFileList $ENV_CJ:5 $LISTFILE_CJ_C_FILE:5 "ErrorMsg",MENU CTLJOB02.SDF
+
+![Process Job] Operation 画面
+^N620, UPDATE_VM, %%10 CreatePRJobList #LISTTYPE_PJ_OPEMAIN:5 $LISTFILE_PJ_OPEMAIN:5 "ErrorMsg" && KEYSIM ^N621 || UPDATE_VM, NSET CJPJ_ErrNo:5 2, KEYSIM ^N903
+^N621, KEYSIM ^N530, MENU PRJOB01.SDF
+![Process Job] Edit 画面
+^N630, UPDATE_VM, KEYSIM ^N540,KEYSIM ^N631,MENU PRJOB02.SDF
+!^N631,%%10 CreateFileList "C:\DISCO\6000\CVer\360\JOB\ProcessJob\" $LISTFILE_PJ_C_FILE:5 "ErrorMsg"
+^N631,%%10 CreateFileList $ENV_PJ:5 $LISTFILE_PJ_C_FILE:5 "ErrorMsg"
+
+![STS] View 画面
+^N640, UPDATE_VM, %%10 CreateSubstFile $CJPJEDITFOLDER:5 $LISTFILE_SUBST:5 ,%%10 CreateSubstLocFile $CJPJEDITFOLDER:5 $LISTFILE_SUBSTLOC:5, KEYSIM ^N560, MENU STS.SDF
+
+![Main Menu] Main Menu 画面
+^N650, UPDATE_VM, %%10 CreateCTLJobList #LISTTYPE_CJ_MAINMENU:5 $LISTFILE_M_CJ:5 "ErrorMsg" && KEYSIM ^N651 || UPDATE_VM, NSET CJPJ_ErrNo:5 2, KEYSIM ^N902
+^N651, %%10 CreatePRJobList #LISTTYPE_PJ_MAINMENU:5 $LISTFILE_M_PJ:5 "ErrorMsg" && KEYSIM ^N652 || UPDATE_VM, NSET CJPJ_ErrNo:5 2, KEYSIM ^N903
+^N652, %%10 CreatePortCarrierIDList $LISTFILE_M_CARRIER:5 "ErrorMsg" && KEYSIM ^N653 || UPDATE_VM, NSET CJPJ_ErrNo:5 2, KEYSIM ^N903
+^N653, KEYSIM ^N550, MENU MENU_CJPJ00.SDF
+
+
+!ｴﾗｰﾒｯｾｰｼﾞ処理
+*00,UPDATE_VM
+
+@END

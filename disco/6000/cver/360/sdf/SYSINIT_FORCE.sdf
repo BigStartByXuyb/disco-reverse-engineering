@@ -1,0 +1,67 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+INCLUDE=$INC_INIT_ONLY:1
+
+!猫傲夋柺偐傜屇偽傟偨帪偺堊偵捛壛丅猫傲埲奜偺応崌傕塭嬁偼柍偄
+DLLNORTN TargetViewDll ExitTargetView
+%%5 CmdToIPU "wndset hide" , %%5 livestop
+
+NCMP #SET_SYSINI_SDF:1 0 && NSET SET_SYSINI_SDF:1 1 , SSET PREV_SYSINI_SDF:1 $PRIV_SDF
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE  *01,*02
+DISABLE *03,*04,*05,*06,*07,*08,*09,*10
+
+DISABLE *54,*55,*56
+DISABLE ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"僔僗僥儉僀僯僔儍儖 ",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?if $PAT_MODE == "CALL1"
+^L02,,110,270, 990,  40,"儚乕僋偺儘乕僪掆巭拞偱偡丅乽嫙媼嵞奐乿儃僞儞偱僼儖僆乕僩傪嵞奐偱偒傑偡丅",FONT7,,"NBL"
+?endif
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"系统初始化 ",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?if $PAT_MODE == "CALL1"
+^L02,,110,270, 990,  40,"加工物的装片停止中。按下[供给重新开始]键可以重新开始全自动切割。",FONT7,,"NBL"
+?endif
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"╰参﹍て ",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?if $PAT_MODE == "CALL1"
+^L02,,110,270, 990,  40,"杆氨ゎい[ㄑ倒穝秨﹍]龄穝秨﹍笆ち澄",FONT7,,"NBL"
+?endif
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"矫胶袍 捞聪既 ",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?if $PAT_MODE == "CALL1"
+^L02,,110,270, 990,  40,"况农 肺靛啊 沥瘤吝涝聪促. <傍鞭 犁矫累>滚瓢阑 穿福搁 钱坷配甫 促矫 矫累钦聪促. ",FONT7,,"NBL"
+?endif
+
+@FIELD
+^L00,,  5,  0,1260,  40,"System Initial ",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?if $PAT_MODE == "CALL1"
+^L02,,110,270, 990,  40,"Work loading is currently stopped. Restart full auto by pressing <Restart>. ",FONT7,,"NBL"
+?endif
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!^B01,^F01, 25, 80,140,140,"F1 : Enforce",,31290,1001
+!Enforce,F1
+^B01,^F01,110, 80, 160, 160,"",,31290,1001
+!^B02,^F01,195, 80,140,140,"F2 : Abort",,31220,1002
+
+
+@FKEY
+!^*01,NSET COMMENT 158,%%0 ToShell "system_backup",%%0 ToShell "log_writeb SYSINIT",%%0 ToShell "bmem_save",%%2 AutoVmBackUp,%%0 ToShell "SYSINIT",MENU MENU00.SDF
+^*01,NSET COMMENT 158,%%0 ToShell "log_writeb SYSINIT",%%0 ReqLogCopyGrp FINIT FORCED_INIT,%%2 AutoVmBackUp,%%0 ToShell "SYSINIT",NSET SET_SYSINI_SDF:1 0,MENU MENU00.SDF
+^*02,NSET SET_SYSINI_SDF:1 0, MENU $PREV_SYSINI_SDF:1
+
+^B01,=^*01
+
+@END

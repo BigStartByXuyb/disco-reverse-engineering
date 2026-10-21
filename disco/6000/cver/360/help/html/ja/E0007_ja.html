@@ -1,0 +1,45 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>E0007: 停電対策装置が作動しました。【特別付属品】<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>検出内容</h4></th>
+				<td width="500">170V以下の範囲外の電圧が2秒以上継続し、停電対策装置が作動した</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>検出のタイミング</h4></th>
+				<td width="500">常時検知</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>検出後の機械動作</h4></th>
+				<td width="500">Z軸がアップエンドまで退避し、スピンドルはフリーラン状態となる。<br/>その他の軸の駆動は即停止</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>異常内容や<br/>確認箇所</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">こんなときは</th>
+							<th width="150">こんな理由で</th>
+							<th width="150">こうします</th>
+						</tr>
+						<tr>
+							<td>電源の再投入でもエラーが発生</td>
+							<td>設備電源の電圧降下、または停電がある</td>
+							<td>設備保守メンテナンス員に連絡し電源電圧の確認を行ってもらう。<br/>機械の電源遮断より90秒間は停電対策装置より危険電圧が供給されるおそれがあるため、機械にさわらないこと</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>エラー発生後の<br/>復帰手順</h4></th>
+				<td width="500">（1）アラームキャンセル<br/>（2）電源を遮断する<br/>（3）約1分後に、電源を投入する<br/>（4）システムイニシャルを行う</td>
+			</tr>
+		</table>
+	</body>
+</html>

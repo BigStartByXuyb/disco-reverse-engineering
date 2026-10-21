@@ -1,0 +1,66 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=MENUKEY
+!
+!ボタンのみ記述する事
+!
+!	＜制限＞
+!	ボタン  ：１０
+!	フレーム：１
+!
+@FIELD
+^L1,,   5,  1, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L2,,   5,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L3,,1105,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L4,,1265,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L5,,   5,170, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+
+!Top
+^B01,^F01,  58,  15, 134,  70,"",FONT7,21830,1001
+^B02,^F01, 228,  15, 134,  70,"",FONT7,1845,1002
+^B03,^F01, 398,  15, 134,  70,"",FONT7,21980,1003
+^B04,^F01, 568,  15, 134,  70,"",FONT7,21990,1004
+^B05,^F01, 738,  15, 134,  70,"",FONT7,20420,1005
+!SP1
+^B101,^F1, 908,  15, 134,  70,"",FONT7
+!Bottom
+^B06,^F01,  58,  90, 134,  70,"",FONT7,21610,1006
+^B07,^F01, 228,  90, 134,  70,"",FONT7,1844,1007
+^B08,^F01, 398,  90, 134,  70,"",FONT6,1815,1008
+^B09,^F01, 568,  90, 134,  70,"",FONT6,1817,1009
+^B10,^F01, 738,  90, 134,  70,"",FONT6,20400,1010
+!SP2
+^B102,^F1, 908,  90, 134,  70,"",FONT7
+
+! ここに追加ボタン
+!
+!  該当ボタンの処理を記述
+!
+@FKEY
+! ＾B101,^B102ボタンは　^B101,=^*0A,^B102,=^*0B で定義
+
+^*01, DLLNORTN BcrDll BcrListScroll "TOP"
+^*02,UPDATE_VM , DLLNORTN BcrDll BcrFindData "UP" $BCR_SELECT_FIELD $BCR_SELECT_DATA
+^*03,DLLNORTN BcrDll BcrAddRow
+^*04,DLLNORTN BcrDll BcrVmToData "DEV_DIR" "Dir",DLLNORTN BcrDll BcrVmToData "TMP_DEV_NO" "Device no"
+^*05,DLLNORTN BcrDll BcrPauseView ,SSET DEVSDF $PRESENT_SDF ,MENU MENU30.SDF
+^*06, DLLNORTN BcrDll BcrListScroll "BOTTOM"
+^*07,UPDATE_VM , DLLNORTN BcrDll BcrFindData "DOWN" $BCR_SELECT_FIELD $BCR_SELECT_DATA
+^*08,%%0 ComClr,%%2 DriveSelect "READ", %%2 CsvIn $TEMP_ENV_DRIVE, DLLNORTN BcrDll BcrExitView, DLLNORTN BcrDll BcrFileView "100 120 990 300" "BCR_DEV_FILE_NAME"
+^*09,%%0 ComClr,%%2 DriveSelect "WRITE", %%2 CsvOut $TEMP_ENV_DRIVE
+^*10,DLLNORTN BcrDll DeleteChk, NCMP #SP_DELMOVE 1 && DLLNORTN BcrDll BcrExitView,MENU MENU661.SDF
+
+^B01,=^*01
+^B02,=^*02
+^B03,=^*03
+^B04,=^*04
+^B05,=^*05
+^B06,=^*06
+^B07,=^*07
+^B08,=^*08
+^B09,=^*09
+^B10,=^*10
+
+
+@END
+

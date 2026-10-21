@@ -1,0 +1,7 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+INCLUDE=$INC_DIR_ALL_ENA:1
+INCLUDE=$INC_INDEX_ENA:1
+@MAIN
+@CLOSE
+@END

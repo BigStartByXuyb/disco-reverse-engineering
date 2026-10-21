@@ -1,0 +1,49 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>E0020: 輸送区盖被打开了。<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>检出内容</h4></th>
+				<td width="500">臂部滑盖的安全开关接收到了相关信号</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>检测时机</h4></th>
+				<td width="500">在X、Y、Z、θ、清洗轴、下臂、上臂动作期间检测。<br/>主轴旋转时，罩盖不会打开。</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>检出后机器的动作</h4></th>
+				<td width="500">Z轴退避到上端。主轴停止旋转。<br/>X、Y、θ轴、清洗轴、下臂立即停止驱动<br/>上臂在一个周期的动作后停止。切割水停止供给。</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>异常内容及<br/>确认部位</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">异常情况</th>
+							<th width="150">原因</th>
+							<th width="150">处理</th>
+						</tr>
+						<tr>
+							<td rowspan="2">在罩盖关闭的状态下仍然发生故障</td>
+							<td>安全开关不良</td>
+							<td>更换安全开关。<br/>与本公司服务部联系</td>
+						</tr>
+						<tr>
+							<td>传感器接线断线</td>
+							<td>与本公司服务部联系</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>错误发生后的<br/>恢复步骤</h4></th>
+				<td width="500">（1）关闭臂部滑盖<br/>（2）取消警报<br/>（3）按『START』按钮继续作业或『EXIT』按钮中止作业</td>
+			</tr>
+		</table>
+	</body>
+</html>

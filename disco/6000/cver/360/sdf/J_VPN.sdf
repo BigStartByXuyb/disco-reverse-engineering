@@ -1,0 +1,58 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+INCLUDE=$INC_ALL_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE	*01
+DISABLE *02,*03,*04,*05,*06,*07,*08,*09,*10
+DISABLE	*51,*52,*53,*55,*56,*57
+ENABLE  *54
+DISABLE ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"VPN Connect",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!<--項目ラベル-->
+
+@FIELD
+^L00,,  5,  0,1260,  40,"VPN Connect",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!<--項目ラベル-->
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!<************* フィールドテーブル ^F02 ***************>
+^B11,^F02,1118, 80,134, 70,"VPN\nConnect",FONT3
+!^B12,^F02,872,100,134, 70,"Stop",FONT7
+!^B13,^F02,872,180,134, 70,"",FONT7
+!^B14,^F02,872,260,134, 70,"",FONT7
+!<--Enter-->
+!^B15,^F02,872,340,134, 70,"",FONT7,1215
+!<--Exit-->
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+
+@FKEY
+
+^*01, %%0 SendMSGMMsg "VPNMNG" "CONNECT"
+^*02,
+^*03,
+^*04,
+^*05,
+^*06,
+^*07,
+^*08,
+^*09,
+^*10,
+^*54,MENU J_MAIN2.SDF
+
+^B11,=^*01
+^B16,=^*54
+
+@END

@@ -1,0 +1,178 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTOM.SDM
+
+NSET COVER_PASS 0
+%%6 SetMinPanel		! Opepane消す
+!%%6 SetDirPanel	! Directボタン
+SSET BACKSDF $PRESENT_SDF
+
+! ﾛｰﾄﾞﾎﾟｰﾄ数判定
+?if NCMP #OP_GEM300_PORTNUM 2
+NSET #PORT_DISABLE 0
+?else
+NSET #PORT_DISABLE 1
+?endif
+
+INCLUDE=$INC_DIR_ALL_ENA:1
+INCLUDE=$INC_SDS_ENA:1
+
+@MAIN
+ENABLE	*01,*02,*03,*04,*05,*06,*07,*08,*09,*10
+
+ENABLE  ENT, *54,*55
+DISABLE *56
+
+@FIELD.JAPANESE
+^L00,,  5,  0, 1260,  40,"キャリアIDリーダー メンテナンス (7.4.7.GEM.4)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+! ============================= 読み取り =================================== !
+^F03,^F01,120, 60, 575, 200,"データ読み取り"
+
+! ============================= 設定 =================================== !
+^F04,^F01,720, 60, 360, 150,"設定"
+^L01,^F04,740, 90, 225,  30,"キャリアIDページ"
+^L02,^L01,740,120, 225,  30,"キャリアIDレングス"
+^L03,^L02,740,150, 225,  30,"応答タイムアウト"
+
+! ============================= 書き込み =================================== !
+^F05,^F01,120,280, 575, 150,"データ書き込み"
+^L04,^F05,160,310, 200,  30,"書き込み文字列"
+
+?if SCMP $OP_SUBID_RDR "YES"
+! ====================== E90 Substrate ID Reader ====================== !
+^F06,^F01,720,230, 360, 110,"E90 基板 ID Reader"
+^L05,^F06,740,260, 225, 20," ProceedWithSubstrate / ",FONT1
+^L06,^L05,760,290, 225, 20,"    CancelSubstrate Services",FONT1
+?endif
+
+@FIELD
+^L00,,  5,  0, 1260,  40,"Carrier ID reader Maintenance (7.4.7.GEM.4)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+! ============================= 読み取り =================================== !
+^F03,^F01,120, 60, 575, 200,"Read Data"
+
+! ============================= 設定 =================================== !
+^F04,^F01,720, 60, 360, 150,"Setting"
+^L01,^F04,740, 90, 225,  30,"Carrier ID Page"
+^L02,^L01,740,120, 225,  30,"Carrier ID Length"
+^L03,^L02,740,150, 225,  30,"Time Out"
+
+! ============================= 書き込み =================================== !
+^F05,^F01,120,280, 575, 150,"Write Data"
+^L04,^F05,160,310, 200,  30,"String"
+
+?if SCMP $OP_SUBID_RDR "YES"
+! ====================== E90 Substrate ID Reader ====================== !
+^F06,^F01,720,230, 360, 110,"E90 Substrate ID Reader"
+^L05,^F06,740,260, 225, 20," ProceedWithSubstrate / ",FONT1
+^L06,^L05,760,290, 225, 20,"    CancelSubstrate Services",FONT1
+?endif
+
+@FIELD.COMMON
+! ============================= ｷｬﾘｱ1 =================================== !
+! ダイサーは１つだけ
+!^F04,    ,40,  60,450, 80,"CARRIER 1"
+
+^B01,^F03,160,150,  60,  30,"SET"	,FONT1
+^B02,^F03,250,150,  60,  30,"READ",FONT1
+
+?if SCMP $OP_CST_GEM300 "YES"
+^T11,^F03,360,150, 170,  30,CASSETTE_CARI_ID[1],S,25,*,2,,RYL,
+?else
+^T11,^F03,360,150, 170,  30,FOUP_CARI_ID[1],S,25,*,2,,RYL,
+?endif
+
+! ============================= ｷｬﾘｱ2 =================================== !
+! ダイサーは１つだけ
+!^F05,    , 40, 130,450, 80,"CARRIER 2"
+!
+!^B03,^F01, 60,160, 60, 30,"SET"	,FONT1,,,,#PORT_DISABLE,
+!^B04,^F01,130,160, 60, 30,"READ",FONT1,,,,#PORT_DISABLE,
+!
+!?if SCMP $OP_CST_GEM300 "YES"
+!^T02,^F01,250,160,150, 25,CASSETTE_CARI_ID[2],S,25,*,2,,RYL,
+!?else
+!^T02,^F01,250,160,150, 25,FOUP_CARI_ID[2],S,25,*,2,,RYL,
+!?endif
+
+! ============================= 設定 =================================== !
+^T01,,965, 85,  55,  25,CARRIER_ID_PAGE,N,2,*,,,RYL,GE=1,LE=17
+^T02,,965,115,  55,  25,CARRIER_ID_LEN,N,3,*,,,RYL,GE=1,LE=120
+^T03,,965,145,  55,  25,TAG_RESP_TO,N,4.1,1000,0,,RYL,GE=0,LE=10000
+
+! ============================= 書き込み =================================== !
+!^T09,^F07,200,265,150, 25,ID_DATA_SC,S,25,*,,,RYL,
+^T04,,360,305, 170,  30,ID_DATA_SC,S,120,*,,,RYL,
+
+!^F04,    , 60, 300,200, 80,"CARRIER 1"
+!^B05,^F01,120,330, 60, 30,"WRITE"	,FONT1
+^B05,^T04,550,305,  60,  30,"WRITE",FONT1
+
+!^F05,    ,265, 300,200, 80,"CARRIER 2"
+!^B06,^F01,320,330, 60, 30,"WRITE"	,FONT1,,,,#PORT_DISABLE,
+
+!^B30,^F01, 100, 150, 134,  70,"Port 2\nRFID Read\nPosition",FONT1,
+!^B31,^F01, 250, 150, 134,  70,"Port 1\nRFID Read\nPosition",FONT1,
+
+?if SCMP $OP_SUBID_RDR "YES"
+! ====================== E90 Substrate ID Reader ====================== !
+^C01,^F06,960,260,110,100,E90_SUBSTID_READER,N,1,0
+^D01,^C01,"Enable", 1
+^D02,^C01,"Disable", 0
+?endif
+
+!Enter	
+^B15,^F04,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+@FKEY
+^*01,%%0 BcrDriverCmd "1 6:TON"
+^*02,%%0 BcrDriverCmd "1 6:TOFF"
+
+!?if NCMP #OP_GEM300_PORTNUM 2
+!^*03,%%0 BcrDriverCmd "2 2:TON"
+!^*04,%%0 BcrDriverCmd "2 2:TOFF"
+!?endif
+^*03,
+^*04,
+^*05,%%0 BcrDriverCmd "1 6:TAG_WRITE_S"
+
+!?if NCMP #OP_GEM300_PORTNUM 2
+!^*06,%%0 BcrDriverCmd "2 2:TAG_WRITE_S"
+!?endif
+
+^*07,
+^*08,
+^*09,
+^*10,
+
+!^B30,%%0 CAuto "FULLAUTO MOV_RFID_POS 2 5"
+!^B31,%%0 MAuto "FULLAUTO MOV_RFID_POS 1 5"
+
+! ENT, EXIT	
+^ENT,UPDATE_VM,%%1 DmWrite "$ENV_DATA MACHINE DAT $ENV_DDF MACHINE DDF",
+^*54,MENU MENU747GEM.SDF
+
+^B01,=^*01
+^B02,=^*02
+^B03,=^*03
+^B04,=^*04
+^B05,=^*05
+^B06,=^*06
+^B07,=^*07
+^B08,=^*08
+^B09,=^*09
+^B10,=^*10
+
+^B11,
+^B12,
+^B13,
+^B14,
+^B15,=^ENT
+^B16,=^*54
+
+@END

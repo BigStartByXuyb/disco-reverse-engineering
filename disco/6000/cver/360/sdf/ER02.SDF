@@ -1,0 +1,60 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+INCLUDE=$INC_INDEX_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+SSET BACKSDF $PRESENT_SDF
+
+%%6 SetMinPanel
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE	*80,*81
+DISABLE *03,*04,*05,*06,*07,*08,*09,*10
+ENABLE	*13,*16
+DISABLE	*11,*12,*14,*15,*17,*18,*19,*20
+
+ENABLE  *54,*55
+DISABLE *56
+DISABLE ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"夞揮幉崌傢偣庬椶     (6.2.0)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,340,140, 745,  20,"F1丗儚乕僋桳傝偺夞揮幉崌傢偣傪峴偄傑偡丅",FONT9
+^L02,^F01,340,330, 745,  40,"F6丗儚乕僋側偟偺夞揮幉崌傢偣傪峴偄傑偡丅",FONT9
+@FIELD.S_CHINESE			   
+^L00,,  5,  0,1260,  40,"旋转轴中心位置调整种类     (6.2.0)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,340,140, 745,  20,"F1:执行有圆晶的旋转轴中心位置调整。"   ,FONT9
+^L02,^F01,340,330, 745,  40,"F6:执行没有圆晶的旋转轴中心位置调整。",FONT9
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"臂锣禸いみ竚秸俱     (6.2.0)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,340,140, 745,  20,"F1:磅︽Τ垂蛾臂锣禸いみ竚秸俱"   ,FONT9
+^L02,^F01,340,330, 745,  40,"F6:磅︽⊿Τ垂蛾臂锣禸いみ竚秸俱",FONT9
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"雀傈绵 嘎勉 辆幅    (6.2.0)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,340,140, 745,  20,"F1:况农啊 乐阑 锭狼 雀傈绵 嘎勉阑 角矫钦聪促."   ,FONT9
+^L02,^F01,340,330, 745,  40,"F6:况农啊 绝阑 锭狼 雀傈绵 嘎勉阑 角矫钦聪促.",FONT9
+@FIELD
+^L00,,  5,  0,1260,  40,"Rotation Alignment Type     (6.2.0)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,340,140, 745,  20,"F1:Rotation Alignment with Work."   ,FONT9
+^L02,^F01,340,330, 745,  40,"F6:Rotation Alignment without Work.",FONT9
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216,
+^B01,^F01,110, 80, 160, 160,"",FONT7,32141,1001
+^B02,^F01,110,310, 160, 160,"",FONT7,32142,1006
+
+@FKEY
+^*80,MENU EV62.SDF
+^*81,MENU EV621.SDF
+^*54,MENU EQUIPOF.SDF
+
+^B01,=^*80
+^B02,=^*81
+^B16,=^*54
+
+@END
+

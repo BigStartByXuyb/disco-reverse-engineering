@@ -1,0 +1,49 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>B2376: 测高时转速与切割时转速差超出阀值。（禁止进行切割）<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>检出内容</h4></th>
+				<td width="500">上一次执行的测高中的主轴转速和切割动作开始时的主轴转速之差超出了容许值</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>检测时机</h4></th>
+				<td width="500">切割动作开始时</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>检出后机器的动作</h4></th>
+				<td width="500">无法实施切割动作</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>异常内容及<br/>确认部位</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">异常情况</th>
+							<th width="150">原因</th>
+							<th width="150">处理</th>
+						</tr>
+						<tr>
+							<td rowspan="2">故障频繁发生</td>
+							<td>测高参数1画面[4.7]的『变更转速请求进行测高』的数值过小</td>
+							<td>修改设定值</td>
+						</tr>
+						<tr>
+							<td>切割参数画面［3.1.2］和测高参数1画面[4.7]的『主轴转速』之差过大</td>
+							<td>修改设定值</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>错误发生后的<br/>恢复步骤</h4></th>
+				<td width="500">（1）取消警报<br/>（2）中止切割动作，进行测高<br/>（3）测高正常结束后，重新开始切割动作</td>
+			</tr>
+		</table>
+	</body>
+</html>

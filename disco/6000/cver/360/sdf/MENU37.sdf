@@ -1,0 +1,98 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+INCLUDE=$INC_INDEX_DIS:1
+INCLUDE=$INC_DIR_ALL_ENA:1
+INCLUDE=$INC_SDS_ENA:1
+
+%%0 ComClr
+
+%%5 CmdToIPU "DISPLAY -1",%%5 CmdToIPU "wndset hide"
+
+SSET DOWNLOADPPDIR ""
+SSET DOWNLOADPPID ""
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE  *02,*03,*04,*05,*06,*07,*08,*09,*10
+DISABLE *01
+
+ENABLE  *54,*55
+DISABLE *56
+ENABLE 	ENT
+
+!
+!	‚s‚’‚…‚…‚u‚‰‚…‚—•‚s‚‚‚‚k‚‰‚“‚”
+!
+!	W: TreeView		eID,x,y,w,h,ŒŸõŠJŽnDir,•Û‘¶æ•¶Žš‚u‚l,font,•\Ž¦‚‚³,Command-List
+!	A: TabList		eID,x,y,w,h,“ÇžDir,“Çžƒtƒ@ƒCƒ‹,•\Ž¦€–Ú”,•Û‘¶•¶Žš‚u‚l,•Û‘¶€–Ú‚m‚,Font,•\Ž¦‚‚³
+!
+!	’Ç‰ÁƒRƒ}ƒ“ƒhFREAD_TABLIST ƒ^ƒuƒŠƒXƒg‚Ì“à—eÄ•\Ž¦
+!
+!	“®ìà–¾:TreeView‚ÍŒŸõŠJŽnDirˆÈ‰º‚Ì‚ÌƒcƒŠ[‚ðì¬A‰‰ñ‚Í‚±‚ÌDir‚ð•Û‘¶æVM‚Ö“ü‚êAƒRƒ}ƒ“ƒh‚ð‹N“®B
+!				“¯‚¶‚­AƒcƒŠ[‚Ìƒm[ƒh‚ð‘I‘ð‚³‚ê‚é‚ÆA‚»‚Ìƒm[ƒh‚Ìƒtƒ‹ƒpƒX‚ð•Û‘¶æVM‚Ö‚¢‚êAƒRƒ}ƒ“ƒh‚ð‹N“®B
+!
+!			TabList‚Í“Çž‚ÝæDir‚É“Çž‚Ýƒtƒ@ƒCƒ‹‚ª—L‚ê‚ÎA‚»‚ê‚ð“Ç‚Ýž‚ÝŽw’è‚³‚ê‚½€–Ú”•ª•\Ž¦‚·‚éB
+!				‘I‘ð‚³‚ê‚é‚ÆAŽw’è‚³‚ê‚½•Û‘¶€–ÚNo‚Ìƒf[ƒ^‚ðØ‚èo‚µAe‚ÉƒeƒLƒXƒg‚©ƒ‰ƒxƒ‹‚ªŽw’è‚³‚ê‚Ä‚¢‚ê‚ÎA
+!				‚»‚±‚É•\Ž¦‚µ‚Ü‚·B
+!				VM_UPDATE‚ÅŽw’èVM‚Ö‚»‚Ìƒf[ƒ^‚ð•Û‘¶‚µ‚Ü‚·B
+!
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"ƒfƒoƒCƒXƒf[ƒ^‚Ìƒ_ƒEƒ“ƒ[ƒh     (3.7)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,200, 60, 170,  20,"ƒfƒBƒŒƒNƒgƒŠ–¼",
+^L02,^L01,550, 60, 170,  20,"ƒfƒoƒCƒXƒf[ƒ^ No.",
+^L03,^F01,100,160, 990,  30,"ƒfƒoƒCƒXƒf[ƒ^No.‚ð“ü—Í‚µAENTERƒ{ƒ^ƒ“‚ÅƒzƒXƒg‚©‚çŽóM‚µ‚Ü‚·B",FONT8,,,5
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"´ÓÖ÷»úÉÏÏÂÔØ     (3.7)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,200, 60, 170,  20,"Ä¿Â¼Ãû",
+^L02,^L01,550, 60, 170,  20,"ÇÐ¸î²ÎÊýNo.",
+^L03,^F01,100,160, 990,  30,"°´ENTERÅ¥½ÓÊÜHOSTµÄÇÐ¸î²ÎÊý¡£",FONT8,,,5
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"±q¥D¾÷¤W¤U¸ü     (3.7)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,200, 60, 170,  20,"¥Ø¿ý¦W",
+^L02,^L01,550, 60, 170,  20,"¤Á³Î°Ñ¼ÆNo.",
+^L03,^F01,100,160, 990,  30,"«öENTER¶s±µ¨üHOSTªº¤Á³Î°Ñ¼Æ¡C",FONT8,,,5
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"µð¹ÙÀÌ½º µ¥ÀÌÅÍ ´Ù¿î·Îµå     (3.7)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,200, 60, 170,  20,"µð·ºÅä¸® ¸í",
+^L02,^L01,550, 60, 170,  20,"µð¹ÙÀÌ½º µ¥ÀÌÅÍ No.",
+^L03,^F01,100,160, 990,  30,"µð¹ÙÀÌ½º µ¥ÀÌÅÍ No.¸¦ ÀÔ·ÂÇÏ¿© ENTER¹öÆ°À¸·Î È£½ºÆ®¿¡¼­ ¼ö½ÅÇÕ´Ï´Ù.",FONT8,,,5
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Device Data DownLoad From Host     (3.7)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,200, 60, 170,  20,"Directory Name",
+^L02,^L01,550, 60, 170,  20,"Device Data No",
+^L03,^F01,100,160, 990,  30,"Press ENTER button to receive device data from the host.",FONT8,,,5
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!^F01,    , 5, 0,1005,508,"ƒfƒoƒCƒXƒf[ƒ^‚Ìƒ_ƒEƒ“ƒ[ƒh       (3.7)",FONT4
+!^B11,^F02,872, 20,134, 70,"",FONT7,1211
+!^B12,^F02,872,100,134, 70,"",FONT7,1212
+!^B13,^F02,872,180,134, 70,"",FONT7,1213
+!^B14,^F02,872,260,134, 70,"",FONT7,1214
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+!^L01,^F01, 80, 70,200, 20,"ÃÞ¨Ú¸ÄØ",FONT6
+^T01,^L01,200, 85, 345,  30,DOWNLOADPPDIR,S,,*,0,,RYL,,,FONT6
+
+!^L02,^F01,330, 70,150, 20,"ÃÞÊÞ²½ÃÞ°À No.",FONT6
+^T02,^L02,550, 85, 475,  30,DOWNLOADPPID,S,,*,0,,RYL,,,FONT6
+
+@FKEY
+^*54,%%0 ComClr,MENU MENU30.SDF
+^ENT,UPDATE_VM,NSET COMMENT 296, SECS S7F5
+
+^B16,=^*54
+^B15,=^ENT
+
+@END

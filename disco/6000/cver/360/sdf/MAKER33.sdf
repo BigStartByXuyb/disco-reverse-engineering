@@ -1,0 +1,381 @@
+! Created with toSDsfm(ver.1.00)
+! >>>>>>>>>> _HEIGHT_ORDER (New File)
+
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=MAKER33.SDM
+SSET UNIT MM
+%%0 ComClr
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE	*01,*02,*03,*05,*04,*06,*07,*08
+DISABLE	*09,*10
+ENABLE  *13
+ENABLE *DEV_OPEN
+DISABLE	*11,*12,*14,*15,*16,*17,*18,*19,*20
+
+DISABLE *21,*22,*23,*24,*25,*26,*27,*28,*29,*30
+DISABLE *31,*32,*33,*34,*35,*36,*37,*38,*39,*40
+DISABLE	*41,*42,*43,*44
+
+ENABLE  *54,*55
+DISABLE *56
+ENABLE	ENT
+
+@FIELD.JAPANESE
+^F01,    ,100, 70, 435, 290,"ÉåÅ[ÉUÅ[ïœà åvÉfÅ[É^",
+
+^L01,^F01,110,100, 225,  20,"ÉÅÉìÉeë™íËäJénà íu(Z)"
+^L02,^F01,110,130, 225,  20,"ÉÅÉìÉeë™íËèIóπà íu(Z)"
+^L03,^F01,110,160, 160,  20,"Xé≤ë™íËë¨ìx",
+
+^L04,^F01,110,200,  90,  20,"ÉTÉìÉvÉäÉìÉO",
+^L05,^F01,290,200,  65,  20,"ÉÇÅ[Éh",
+^L06,^F01,290,230,  65,  20,"âÒêî",
+^L07,^F01,440,230,  55,  20,"âÒ",
+^L08,^F01,110,260, 200,  20,"åıó Ëáíl",
+
+^L09,^F01,110,330, 200,  20,"ãﬂñTå¬êî",
+
+^F02,^F01,100,370, 435, 125,"ÉZÉìÉTÅ[íÜêSà íu",
+^L10,^F01,110,400, 170,  20,"LSD ( -> C/T)"
+^L11,^F01,110,430, 170,  20,"(- Ç≈Z2é≤ãﬂÇ≠)"
+
+^F03,,540, 70, 540, 125,"LSDê›íËÉfÅ[É^",
+^L12,^F03,555,100, 205,  20,"ZäJénà íuÉIÉtÉZÉbÉg",
+^L13,^F03,555,130, 225,  20,"LSD à íu",
+^L14,^F03,590,150, 260,  20,"(å∞î˜ãæZ2çÇî{Ç©ÇÁëäëŒíl)",
+
+!reference
+^F04,,540,440, 540, 100,"ÉäÉtÉ@ÉåÉìÉX ÉTÉuC/TÉTÉCÉY",
+^F05,,540,205, 540, 225,"F/C CCSÉTÉuC/TÉfÅ[É^",
+
+!_LSD_CHANGE_DRIVE >>>
+!MAKER334Ç÷à⁄ìÆ
+!_LSD_SCAN_LOG
+!^F06,,100,505, 435, 160,"ÉçÉOèoóÕ",
+!_LSD_CHANGE_DRIVE <<<
+
+!Y1ï˚å¸ÇÃâEâ∫à íu/Y2ï˚å¸ÇÃâEè„à íu
+^L15,^F05,555,235, 225,  20,"CCSÉeÅ[ÉuÉãâEè„à íu"
+^L16,^F05,565,255, 285,  20,"(C/TíÜêSäÓèÄ Y2ï˚å¸)"
+^L17,^F05,555,335, 225,  20,"C/T - Sub C/T ä‘ãóó£"
+^L18,^F05,555,375, 280,  20,"LSDë™íËà íu(ÉTÉuC/Tç¿ïW)"
+^L19,^F05,1000,290,  45,  20," ÅK ",
+
+!_LSD_CHANGE_DRIVE >>>
+!MAKER334Ç÷à⁄ìÆ
+!_LSD_SCAN_LOG >>>
+!^K01,^F01,110,525, 220,  20,"ÉJÉbÉgí«è]ÉçÉO",LSD_DEBUG_DUMP,S,"YES","NO",
+!^K02,^F01,110,545, 220,  20,"RTEXï‚ê≥ÉfÅ[É^",LDEBUG_Z_CORR,S,"YES","NO",
+!^K06,^F01,330,525, 220,  20,"ÉXÉLÉÉÉìè⁄ç◊ÉçÉO",SCAN_DETAIL_LOG,S,"YES","NO",
+!_LSD_SCAN_LOG <<<
+!_LSD_CHANGE_DRIVE <<<
+
+@FIELD.S_CHINESE
+^F01,    ,100, 70, 435, 290,"Laser Displacement Gauge Data",
+
+^L01,^F01,110,100, 225,  20,"Maint start pos (Z)"
+^L02,^F01,110,130, 225,  20,"Maint end pos (Z)"
+^L03,^F01,110,160, 160,  20,"X scan speed",
+
+^L04,^F01,110,200,  90,  20,"Sampling",
+^L05,^F01,290,200,  65,  20,"Mode",
+^L06,^F01,290,230,  65,  20,"Count",
+^L07,^F01,440,230,  55,  20,"times",
+^L08,^F01,110,260, 200,  20,"Light level threshold",
+
+^L09,^F01,110,330, 200,  20,"Neighborhood value",
+
+^F02,^F01,100,370, 435, 125,"Sensor C/T",
+^L10,^F01,110,400, 170,  20,"LSD ( -> C/T)"
+^L11,^F01,110,430, 170,  20,"(- Near Z2 axis)"
+
+^F03,,540, 70, 540, 125,"Laser Surface Height Detector (LSD) setting",
+^L12,^F03,555,100, 205,  20,"Start offset(Z axis)",
+^L13,^F03,555,130, 225,  20,"LSD position",
+^L14,^F03,590,150, 260,  20,"(from Hi-Z2 scope pos)",
+
+!	!reference
+^F04,,540,440, 540, 100,"Reference Sub C/T Size",
+
+^F05,,540,205, 540, 225,"F/C CCS Sub C/T data",
+
+!_LSD_CHANGE_DRIVE >>>
+!MAKER334Ç÷à⁄ìÆ
+!_LSD_SCAN_LOG
+!^F06,"Log output",
+!_LSD_CHANGE_DRIVE <<<
+
+^L15,^F05,555,235, 225,  20,"CCS table top-right pos."
+^L16,^F05,565,255, 285,  20,"(from CT center / Y2 dir)"
+^L17,^F05,555,335, 225,  20,"C/T - Sub C/T distance"
+^L18,^F05,555,375, 280,  20,"Sub C/T LSD position(Sub C/T ref)"
+^L19,^F05,1000,290,  45,  20,"°„",
+
+!_LSD_CHANGE_DRIVE >>>
+!_LSD_SCAN_LOG >>>
+!^K01,"Cut tracking log",LSD_DEBUG_DUMP,S,"YES","NO",
+!^K02,"RTEX correction data",LDEBUG_Z_CORR,S,"YES","NO",
+!^K06,"Scan detail log",SCAN_DETAIL_LOG,S,"YES","NO",
+!_LSD_SCAN_LOG <<<
+!_LSD_CHANGE_DRIVE <<<
+
+@FIELD.T_CHINESE
+^F01,    ,100, 70, 435, 290,"Laser Displacement Gauge Data",
+
+^L01,^F01,110,100, 225,  20,"Maint start pos (Z)"
+^L02,^F01,110,130, 225,  20,"Maint end pos (Z)"
+^L03,^F01,110,160, 160,  20,"X scan speed",
+
+^L04,^F01,110,200,  90,  20,"Sampling",
+^L05,^F01,290,200,  65,  20,"Mode",
+^L06,^F01,290,230,  65,  20,"Count",
+^L07,^F01,440,230,  55,  20,"times",FONT1
+^L08,^F01,110,260, 200,  20,"Light level threshold",
+
+^L09,^F01,110,330, 200,  20,"Neighborhood value",
+
+^F02,^F01,100,370, 435, 125,"Sensor C/T",
+^L10,^F01,110,400, 170,  20,"LSD ( -> C/T)"
+^L11,^F01,110,430, 170,  20,"(- Near Z2 axis)"
+
+^F03,,540, 70, 540, 125,"Laser Surface Height Detector (LSD) setting",
+^L12,^F03,555,100, 205,  20,"Start offset(Z axis)",
+^L13,^F03,555,130, 225,  20,"LSD position",
+^L14,^F03,590,150, 260,  20,"(from Hi-Z2 scope pos)",
+
+!reference
+^F04,,540,440, 540, 100,"Reference Sub C/T Size",
+
+^F05,,540,205, 540, 225,"F/C CCS Sub C/T data",
+
+!_LSD_CHANGE_DRIVE >>>
+!MAKER334Ç÷à⁄ìÆ
+!_LSD_SCAN_LOG
+!^F06,"Log output",
+!_LSD_CHANGE_DRIVE <<<
+
+^L15,^F05,555,235, 225,  20,"CCS table top-right pos."
+^L16,^F05,565,255, 285,  20,"(from CT center / Y2 dir)"
+^L17,^F05,555,335, 225,  20,"C/T - Sub C/T distance"
+^L18,^F05,555,375, 280,  20,"Sub C/T LSD position(Sub C/T ref)"
+^L19,^F05,1000,290,  45,  20,"¢X",
+
+!_LSD_CHANGE_DRIVE >>>
+!_LSD_SCAN_LOG >>>
+!^K01,"Cut tracking log",LSD_DEBUG_DUMP,S,"YES","NO",
+!^K02,"RTEX correction data",LDEBUG_Z_CORR,S,"YES","NO",
+!^K06,"Scan detail log",SCAN_DETAIL_LOG,S,"YES","NO",
+!_LSD_SCAN_LOG <<<
+!_LSD_CHANGE_DRIVE <<<
+
+@FIELD.KOREAN
+^F01,    ,100, 70, 435, 290,"Laser Displacement Gauge Data",
+
+^L01,^F01,110,100, 225,  20,"Maint start pos (Z)"
+^L02,^F01,110,130, 225,  20,"Maint end pos (Z)"
+^L03,^F01,110,160, 160,  20,"X scan speed",
+
+^L04,^F01,110,200,  90,  20,"Sampling",
+^L05,^F01,290,200,  65,  20,"Mode",
+^L06,^F01,290,230,  65,  20,"Count",
+^L07,^F01,440,230,  55,  20,"times",FONT1
+^L08,^F01,110,260, 200,  20,"Light level threshold",
+
+^L09,^F01,110,330, 200,  20,"Neighborhood value",
+
+^F02,^F01,100,370, 435, 125,"Sensor C/T",
+
+^L10,^F01,110,400, 170,  20,"LSD ( -> C/T)"
+^L11,^F01,110,430, 170,  20,"(- Near Z2 axis)"
+
+^F03,,540, 70, 540, 125,"Laser Surface Height Detector (LSD) setting",
+^L12,^F03,555,100, 205,  20,"Start offset(Z axis)",
+^L13,^F03,555,130, 225,  20,"LSD position",
+^L14,^F03,590,150, 260,  20,"(from Hi-Z2 scope pos)",
+
+!reference
+^F04,,540,440, 540, 100,"Reference Sub C/T Size",
+
+^F05,,540,205, 540, 225,"F/C CCS Sub C/T data",
+
+!_LSD_CHANGE_DRIVE >>>
+!MAKER334Ç÷à⁄ìÆ
+!_LSD_SCAN_LOG
+!^F06,"Log output",
+!_LSD_CHANGE_DRIVE <<<
+
+^L15,^F05,555,235, 225,  20,"CCS table top-right pos."
+^L16,^F05,565,255, 285,  20,"(from CT center / Y2 dir)"
+^L17,^F05,555,335, 225,  20,"C/T - Sub C/T distance"
+^L18,^F05,555,375, 280,  20,"Sub C/T LSD position(Sub C/T ref)"
+^L19,^F05,1000,290,  45,  20,"°∆",
+
+!_LSD_CHANGE_DRIVE >>>
+!_LSD_SCAN_LOG >>>
+!^K01,"Cut tracking log",LSD_DEBUG_DUMP,S,"YES","NO",
+!^K02,"RTEX correction data",LDEBUG_Z_CORR,S,"YES","NO",
+!^K06,"Scan detail log",SCAN_DETAIL_LOG,S,"YES","NO",
+!_LSD_SCAN_LOG <<<
+!_LSD_CHANGE_DRIVE <<<
+
+@FIELD
+^F01,    ,100, 70, 435, 290,"Laser Displacement Gauge Data",
+
+^L01,^F01,110,100, 225,  20,"Maint start pos (Z)"
+^L02,^F01,110,130, 225,  20,"Maint end pos (Z)"
+^L03,^F01,110,160, 160,  20,"X scan speed",
+
+^L04,^F01,110,200,  90,  20,"Sampling",
+^L05,^F01,290,200,  65,  20,"Mode",
+^L06,^F01,290,230,  65,  20,"Count",
+^L07,^F01,440,230,  55,  20,"times",FONT1
+^L08,^F01,110,260, 200,  20,"Light level threshold",
+
+^L09,^F01,110,330, 200,  20,"Neighborhood value",
+
+^F02,^F01,100,370, 435, 125,"Sensor C/T",
+^L10,^F01,110,400, 170,  20,"LSD ( -> C/T)"
+^L11,^F01,110,430, 170,  20,"(- Near Z2 axis)"
+
+^F03,,540, 70, 540, 125,"Laser Surface Height Detector (LSD) setting",
+^L12,^F03,555,100, 205,  20,"Start offset(Z axis)",
+^L13,^F03,555,130, 225,  20,"LSD position",
+^L14,^F03,590,150, 260,  20,"(from Hi-Z2 scope pos)",
+
+!reference
+^F04,,540,440, 540, 100,"Reference Sub C/T Size",
+
+^F05,,540,205, 540, 225,"F/C CCS Sub C/T data",
+
+!_LSD_CHANGE_DRIVE >>>
+!MAKER334Ç÷à⁄ìÆ
+!_LSD_SCAN_LOG
+!^F06,"Log output",
+!_LSD_CHANGE_DRIVE <<<
+
+^L15,^F05,555,235, 225,  20,"CCS table top-right pos."
+^L16,^F05,565,255, 285,  20,"(from CT center / Y2 dir)"
+^L17,^F05,555,335, 225,  20,"C/T - Sub C/T distance"
+^L18,^F05,555,375, 280,  20,"Sub C/T LSD position(Sub C/T ref)"
+^L19,^F05,1000,290,  45,  20,"ﬂ",
+
+!_LSD_CHANGE_DRIVE >>>
+!_LSD_SCAN_LOG >>>
+!^K01,"Cut tracking log",LSD_DEBUG_DUMP,S,"YES","NO",
+!^K02,"RTEX correction data",LDEBUG_Z_CORR,S,"YES","NO",
+!^K06,"Scan detail log",SCAN_DETAIL_LOG,S,"YES","NO",
+!_LSD_SCAN_LOG <<<
+!_LSD_CHANGE_DRIVE <<<
+
+@FIELD.COMMON
+^L00,,  5,  0, 1100,  40,"Maker Data LSD",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L3,^L99,1105,  0, 160, 40,"",FONT4,0,$TITLE_C,5,$TITLE_BACK_C
+!^B11,^F02,872, 20,134, 70,"Start",FONT7
+!^B12,^F02,872,100,134, 70,"Stop",FONT7
+!^B13,^F02,872,180,134, 70,"",FONT7
+!^B14,^F02,872,260,134, 70,"",FONT7
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+!^L01,^F01, 20, 60,200, 20,"Zé≤ë™íËäJénà íu"
+!^L01,^F01, 20, 90,200, 20,"Zé≤ë™íËèIóπà íu"
+!^L01,^F01, 20,120,140, 20,"Xé≤ë¨ìx",
+^T10,^F01,340, 90, 110,  25,LASER_MNT_START,N,8.3,MM,0,,RYL
+^L11,^F01,460,100,  45,  20,MM[0],
+^T10,^F01,340,120, 110,  25,LASER_MNT_FIN,N,8.3,MM,0,,RYL
+^L11,^F01,460,130,  45,  20,MM[0],
+! _HEIGHT_ORDER >>>
+!	^T10,^F01,220,110,100, 25,SCAN_XSPEED,N,7.3,MM,,,GE=0,LE=#MAX_SPEED[0],
+^T10,^F01,340,150, 110,  25,SCAN_XSPEED,N,7.3,MM,,,GE=0,LE=750000000,
+! _HEIGHT_ORDER <<<
+^L11,^F01,460,160,  65,  20,MMS[0],
+
+!^L02,^F01, 20,160, 80, 20,"ª›Ãﬂÿ›∏ﬁ",
+^C01,^F01,340,190, 140, 175,L_MODE_AVE,S,5,*,,,,,,0
+^D10,^C01,"AVE","AVE"
+!	MAX_MINÉÇÅ[ÉhÇÕñ¢é¿ëïÅïÇ®ÇªÇÁÇ≠é¿ëïÇ»Çµ
+!	^D11,^C01,"MAX_MIN","MAX_MIN"
+^D12,^C01,"MEDIAN","MEDIAN"
+^T11,^F01,340,220,  90,  25,LSAMPLING_COUNT,N,8,*,,,RYL,GE=1,LE=2000,
+^T12,^F01,340,250,  90,  25,THR_LIGHT_VAL,N,8,*,,,RYL,GE=0,,
+^L12,^F01,440,260,  55,  20,"val.",FONT1
+
+^L20,^F01,110,300,  90,  20,"Break-In",
+^C02,^F01,340,290, 140, 175,L_BREAK_IN,S,5,*,,,,,,0
+^D20,^C02,"AVE","AVE"
+^D21,^C02,"MEDIAN","MEDIAN"
+^T13,^F01,340,320,  90,  25,L_BREAK_COUNTS,N,8,*,,,RYL,GE=1,,
+
+!^L01,^F01, 20,360,150, 20,"LSD ( -> C/T)"
+^L09,^F01,305,400,  30,  20,"X:",
+^L09,^F01,305,430,  30,  20,"Y:",
+^T10,^F01,340,390, 110,  25,SENSOR_CTX,B,8.3,MM,0,,RYL,,
+^L11,^F01,460,400,  45,  20,MM[0],
+^T10,^F01,340,420, 110,  25,SENSOR_SCOPE,B,8.3,MM,0,,RYL,,
+^L11,^F01,460,430,  45,  20,MM[0],
+
+!^L05,^F07,405, 60,180, 20,"à⁄ìÆäJénµÃæØƒ",
+^T13,^F07,765, 90,  90,  25,LSD_START_OFFSET,N,7.3,MM,0,,RYL
+^L13,^F07,865,100,  45,  20,MM[0],
+
+!^L06,^F07,405, 90,200, 20,"LSD à íu",
+!^L06,^F07,435,110,230, 20,"(å∞î˜ãæZ2çÇî{Ç©ÇÁëäëŒíl)",
+^L06,^F07,845,130,  30,  20,"X:",
+^L06,^F07,845,160,  30,  20,"Y:",
+^T14,^F07,880,120, 110,  25,LSD_POSX,N,7.3,MM,0,,RYL
+^T14,^F07,880,150, 110,  25,LSD_POSY,N,7.3,MM,0,,RYL
+^L14,^F07,1000,130,  55,  20,MM[0],
+^L14,^F07,1000,160,  55,  20,MM[0],
+
+!^F02,    ,395,165,670,125,"ªÃﬁC/T√ﬁ∞¿",
+!^L07,^F08,405,195,200, 20,"äÓèÄà íu(C/TíÜêSëäëŒ)"
+!^L08,^F08,405,285,200, 20,"C/T - Sub C/T ä‘ãóó£"
+!^L09,^F08,405,315,210, 20,"LSDë™íËà íu(ªÃﬁC/Tç¿ïW)"
+
+^L07,^F08,845,235,  30,  20,"X:"
+^L07,^F08,845,265,  30,  20,"Y:"
+^L07,^F08,845,295,  30,  20,"T:"
+^T15,^F08,880,225, 110,  25,SUB_ORG_X,N,7.3,MM,0,,RYL
+^T15,^F08,880,255, 110,  25,SUB_ORG_Y,N,7.3,MM,0,,RYL
+^T15,^F08,880,285, 110,  25,SUB_ORG_T,N,7.3,MM,1,,RYL
+^L15,^F07,1000,235,  45,  20,MM[0],
+^L15,^F07,1000,265,  45,  20,MM[0],
+
+^L07,^F08,845,335,  30,  20,"Z:"
+^T16,^F08,880,325, 110,  25,SUB_Z_LIMIT,N,7.3,MM,0,,RYL
+^L16,^F07,1000,335,  45,  20,MM[0],
+
+^L08,^F08,845,375,  30,  20,"X:"
+^L08,^F08,845,405,  30,  20,"Y:"
+^T17,^F08,880,365, 110,  25,LSD_SUB_X,N,7.3,MM,0,,RYL
+^T17,^F08,880,395, 110,  25,LSD_SUB_Y,N,7.3,MM,0,,RYL
+^L17,^F07,1000,375,  45,  20,MM[0],
+^L17,^F07,1000,405,  45,  20,MM[0],
+
+! ÉäÉtÉ@ÉåÉìÉXSubCT Size reference
+!^F04,    ,395,400,470,100,"Reference SubCT Size",
+^L09,^F01,550,470,  30,  20,"X:",
+^L09,^F01,550,500,  30,  20,"Y:",
+^T10,^F01,580,460, 110,  25,KO_SUB_X,N,8.3,MM,0,,RYL,,
+^L11,^F01,705,470,  45,  20,MM[0],
+^T10,^F01,580,490, 110,  25,KO_SUB_Y,N,8.3,MM,0,,RYL,,
+^L11,^F01,705,500,  45,  20,MM[0],
+! ï‚ê≥CCSÇÃYÉCÉìÉfÉbÉNÉX
+^L09,^F01,765,470, 110,  20,"Y Index",
+^T10,^F01,860,460, 110,  25,SH_INDEX_Y,N,8.3,MM,0,,RYL,,
+
+@FKEY
+^*54,MENU MENU70.SDF
+^ENT,NSET INITIALF 0,UPDATE_VM,%%1 DmWrite "$ENV_DATA MAKER DAT $ENV_DDF MAKER DDF",%%0 RunProc "Syoki XYZTNFCESVWU"
+^*13,%%0 ManuFlag,%%0 Initial,%%0 Err,UPDATE_VM,%%0 DevSet,%%2 R,%%0 VacCheck 0,%%0 MAuto "ALI_LSD BACKLASH"
+
+^B16,=^*54
+^B15,=^ENT
+
+@END

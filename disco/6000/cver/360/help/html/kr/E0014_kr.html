@@ -1,0 +1,50 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>E0014: 장비내의 온도가 상승하고 있습니다.<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>검출내용</h4></th>
+				<td width="500">전장 내 온도 상승을 인식하면 에러가 발생한다.</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>검출 타이밍</h4></th>
+				<td width="500">아무 때나.</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>검출 후 기계동작</h4></th>
+				<td width="500">Z축은 업 엔드까지 물러나고,그 외의 축은 정지.<br/>절삭 일시 정지. 절삭수는 정지.</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>이상 내용이나<br/>확인 사항</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">이럴 때는</th>
+							<th width="150">이런 이유로</th>
+							<th width="150">이렇게 합니다</th>
+						</tr>
+						<tr>
+							<td>전장 팬이 정지해 있다.</td>
+							<td>전장 팬 불량.</td>
+							<td>폐사 서비스 부문에 연락.</td>
+						</tr>
+						<tr>
+							<td>에러가 자주 발생 한다</td>
+							<td>온도 센서 라인 단선</td>
+							<td>폐사 서비스 부문에 연락.</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>에러 발생 후<br/>복귀 순서</h4></th>
+				<td width="500">(1)알람 캔슬.<br/>(2)장비 전원 OFF.<br/>(3)브레이커 OFF.<br/>(4)전원 OFF 후,1분 이상 후에 브레이커 ON.<br/>(5)전원을 넣는다.<br/>(6)전장 팬이 돌아가는지 확인.<br/>(7)시스템초기화를 실행한다</td>
+			</tr>
+		</table>
+	</body>
+</html>

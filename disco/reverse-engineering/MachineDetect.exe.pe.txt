@@ -1,0 +1,479 @@
+
+Dump of file 6000\cver\360\bin\MachineDetect.exe
+
+PE signature found
+
+File Type: EXECUTABLE IMAGE
+
+FILE HEADER VALUES
+             14C machine (x86)
+               7 number of sections
+        5F36CB95 time date stamp Sat Aug 15 01:36:21 2020
+               0 file pointer to symbol table
+               0 number of symbols
+              E0 size of optional header
+             102 characteristics
+                   Executable
+                   32 bit word machine
+
+OPTIONAL HEADER VALUES
+             10B magic # (PE32)
+           14.00 linker version
+            8800 size of code
+            8400 size of initialized data
+               0 size of uninitialized data
+            7D6E entry point (00407D6E)
+            1000 base of code
+            A000 base of data
+          400000 image base (00400000 to 00415FFF)
+            1000 section alignment
+             200 file alignment
+            6.00 operating system version
+            0.00 image version
+            6.00 subsystem version
+               0 Win32 version
+           16000 size of image
+             400 size of headers
+               0 checksum
+               3 subsystem (Windows CUI)
+            8140 DLL characteristics
+                   Dynamic base
+                   NX compatible
+                   Terminal Server Aware
+          100000 size of stack reserve
+            1000 size of stack commit
+          100000 size of heap reserve
+            1000 size of heap commit
+               0 loader flags
+              10 number of directories
+               0 [       0] RVA [size] of Export Directory
+            E130 [     140] RVA [size] of Import Directory
+           13000 [     6C0] RVA [size] of Resource Directory
+               0 [       0] RVA [size] of Exception Directory
+               0 [       0] RVA [size] of Certificates Directory
+           14000 [    10DC] RVA [size] of Base Relocation Directory
+            CF70 [      54] RVA [size] of Debug Directory
+               0 [       0] RVA [size] of Architecture Directory
+               0 [       0] RVA [size] of Global Pointer Directory
+            D024 [      18] RVA [size] of Thread Storage Directory
+            CFC8 [      40] RVA [size] of Load Configuration Directory
+               0 [       0] RVA [size] of Bound Import Directory
+            A000 [     334] RVA [size] of Import Address Table Directory
+               0 [       0] RVA [size] of Delay Import Directory
+               0 [       0] RVA [size] of COM Descriptor Directory
+               0 [       0] RVA [size] of Reserved Directory
+
+
+SECTION HEADER #1
+   .text name
+    86BA virtual size
+    1000 virtual address (00401000 to 004096B9)
+    8800 size of raw data
+     400 file pointer to raw data (00000400 to 00008BFF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+60000020 flags
+         Code
+         Execute Read
+
+SECTION HEADER #2
+  .rdata name
+    5AD0 virtual size
+    A000 virtual address (0040A000 to 0040FACF)
+    5C00 size of raw data
+    8C00 file pointer to raw data (00008C00 to 0000E7FF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+40000040 flags
+         Initialized Data
+         Read Only
+
+  Debug Directories
+
+        Time Type        Size      RVA  Pointer
+    -------- ------- -------- -------- --------
+    5F36CB95 cv            45 0000D564     C164    Format: RSDS, {DBFF52B0-16B9-4DEF-9E3D-9115C6DD6411}, 1, C:\disco\6000\V301\360\bin\MachineDetect.pdb
+    5F36CB95 feat          14 0000D5AC     C1AC    Counts: Pre-VC++ 11.00=0, C/C++=47, /GS=47, /sdl=0, guardN=42
+    5F36CB95 coffgrp      390 0000D5C0     C1C0
+
+  Section contains the following imports:
+
+    KERNEL32.dll
+                40A010 Import Address Table
+                40E280 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                  5E1 WriteFile
+                   7F CloseHandle
+                   A0 CopyFileA
+                  1C8 GetCommandLineA
+                  250 GetLastError
+                  304 GetVersionExA
+                  264 GetModuleHandleA
+                  29D GetProcAddress
+                  3B2 LocalFree
+                  199 FormatMessageA
+                  3A5 LoadLibraryA
+                   FE DecodePointer
+                  4FC SetFilePointer
+                  332 HeapDestroy
+                  32F HeapAlloc
+                  336 HeapReAlloc
+                  333 HeapFree
+                  338 HeapSize
+                  2A2 GetProcessHeap
+                  348 InitializeCriticalSectionAndSpinCount
+                  105 DeleteCriticalSection
+                  3FA OutputDebugStringW
+                  34B InitializeSListHead
+                  2D6 GetSystemTimeAsFileTime
+                  23D GetFileTime
+                  107 DeleteFileA
+                  440 RaiseException
+                   BA CreateFileA
+                  20E GetCurrentThreadId
+                  20A GetCurrentProcessId
+                  42D QueryPerformanceCounter
+                  2BE GetStartupInfoW
+                  367 IsDebuggerPresent
+                   B6 CreateEventW
+                  5AC WaitForSingleObjectEx
+                  4A2 ResetEvent
+                  4F0 SetEvent
+                  3A2 LeaveCriticalSection
+                  125 EnterCriticalSection
+                  36D IsProcessorFeaturePresent
+                  561 TerminateProcess
+                  209 GetCurrentProcess
+                  543 SetUnhandledExceptionFilter
+                  582 UnhandledExceptionFilter
+                  3A8 LoadLibraryW
+                  267 GetModuleHandleW
+                  263 GetModuleFileNameW
+                  50B SetLastError
+                  3F9 OutputDebugStringA
+
+    USER32.dll
+                40A1B0 Import Address Table
+                40E420 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                  246 MessageBoxA
+                  348 UnregisterClassA
+
+    ADVAPI32.dll
+                40A000 Import Address Table
+                40E270 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                  284 RegOpenKeyExA
+                  254 RegCloseKey
+                  291 RegQueryValueExA
+
+    mfc140.dll
+                40A2DC Import Address Table
+                40E54C Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                      Ordinal  1140
+                      Ordinal 12294
+                      Ordinal 11907
+                      Ordinal   500
+                      Ordinal  4656
+                      Ordinal 12528
+                      Ordinal  1529
+                      Ordinal  1526
+                      Ordinal   316
+                      Ordinal 12826
+                      Ordinal  7998
+                      Ordinal  1696
+                      Ordinal  1044
+                      Ordinal   310
+                      Ordinal  1661
+                      Ordinal  1507
+                      Ordinal  1509
+                      Ordinal  2406
+                      Ordinal   993
+                      Ordinal  1468
+                      Ordinal  2880
+
+    MSVCP140.dll
+                40A0D8 Import Address Table
+                40E348 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                   6D ??0_Lockit@std@@QAE@H@Z
+                   A5 ??1_Lockit@std@@QAE@XZ
+                  28B ?_Xbad_alloc@std@@YAXXZ
+                  28E ?_Xlength_error@std@@YAXPBD@Z
+                  28F ?_Xout_of_range@std@@YAXPBD@Z
+                  131 ??Bid@locale@std@@QAEIXZ
+                  1D5 ?_Getgloballocale@locale@std@@CAPAV_Locimp@12@XZ
+                  29D ?always_noconv@codecvt_base@std@@QBE_NXZ
+                  3FA ?in@?$codecvt@DDU_Mbstatet@@@std@@QBEHAAU_Mbstatet@@PBD1AAPBDPAD3AAPAD@Z
+                  433 ?out@?$codecvt@DDU_Mbstatet@@@std@@QBEHAAU_Mbstatet@@PBD1AAPBDPAD3AAPAD@Z
+                  527 ?unshift@?$codecvt@DDU_Mbstatet@@@std@@QBEHAAU_Mbstatet@@PAD1AAPAD@Z
+                  1B1 ?_Getcat@?$codecvt@DDU_Mbstatet@@@std@@SAIPAPBVfacet@locale@2@PBV42@@Z
+                   2F ??0?$basic_streambuf@DU?$char_traits@D@std@@@std@@IAE@XZ
+                   89 ??1?$basic_streambuf@DU?$char_traits@D@std@@@std@@UAE@XZ
+                  3C0 ?getloc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@QBE?AVlocale@2@XZ
+                  3C6 ?gptr@?$basic_streambuf@DU?$char_traits@D@std@@@std@@IBEPADXZ
+                  447 ?pptr@?$basic_streambuf@DU?$char_traits@D@std@@@std@@IBEPADXZ
+                  1E8 ?_Gninc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@IAEPADXZ
+                  24A ?_Pninc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@IAEPADXZ
+                  1F5 ?_Init@?$basic_streambuf@DU?$char_traits@D@std@@@std@@IAEXXZ
+                   7D ??1?$basic_ios@DU?$char_traits@D@std@@@std@@UAE@XZ
+                  2A6 ?clear@?$basic_ios@DU?$char_traits@D@std@@@std@@QAEXH_N@Z
+                  4C5 ?setstate@?$basic_ios@DU?$char_traits@D@std@@@std@@QAEXH_N@Z
+                    C ??0?$basic_ios@DU?$char_traits@D@std@@@std@@IAE@XZ
+                   25 ??0?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@PAV?$basic_streambuf@DU?$char_traits@D@std@@@1@_N@Z
+                   86 ??1?$basic_ostream@DU?$char_traits@D@std@@@std@@UAE@XZ
+                  461 ?put@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAEAAV12@D@Z
+                  4A8 ?seekp@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAEAAV12@_JH@Z
+                   1A ??0?$basic_istream@DU?$char_traits@D@std@@@std@@QAE@PAV?$basic_streambuf@DU?$char_traits@D@std@@@1@_N@Z
+                   83 ??1?$basic_istream@DU?$char_traits@D@std@@@std@@UAE@XZ
+                  371 ?get@?$basic_istream@DU?$char_traits@D@std@@@std@@QAEAAV12@AAD@Z
+                  49F ?seekg@?$basic_istream@DU?$char_traits@D@std@@@std@@QAEAAV12@_JH@Z
+                  503 ?tellg@?$basic_istream@DU?$char_traits@D@std@@@std@@QAE?AV?$fpos@U_Mbstatet@@@2@XZ
+                  1AB ?_Fiopen@std@@YAPAU_iobuf@@PBDHH@Z
+                  4D5 ?showmanyc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MAE_JXZ
+                  543 ?xsgetn@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MAE_JPAD_J@Z
+                  546 ?xsputn@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MAE_JPBD_J@Z
+                  196 ?_BADOFF@std@@3_JB
+                  3C9 ?id@?$codecvt@DDU_Mbstatet@@@std@@2V0locale@2@A
+                  51E ?uncaught_exception@std@@YA_NXZ
+                  3C5 ?good@ios_base@std@@QBE_NXZ
+                  367 ?flags@ios_base@std@@QBEHXZ
+                  53E ?width@ios_base@std@@QBE_JXZ
+                  53D ?width@ios_base@std@@QAE_J_J@Z
+                  4DE ?sputc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@QAEHD@Z
+                  4E1 ?sputn@?$basic_streambuf@DU?$char_traits@D@std@@@std@@QAE_JPBD_J@Z
+                  534 ?widen@?$basic_ios@DU?$char_traits@D@std@@@std@@QBEDD@Z
+                  244 ?_Osfx@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAEXXZ
+                  106 ??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QAEAAV01@P6AAAV01@AAV01@@Z@Z
+                  368 ?flush@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAEAAV12@XZ
+                  2A2 ?cerr@std@@3V?$basic_ostream@DU?$char_traits@D@std@@@1@A
+
+    VCRUNTIME140.dll
+                40A1BC Import Address Table
+                40E42C Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                    1 _CxxThrowException
+                   10 __CxxFrameHandler3
+                   46 memcpy
+                   22 __std_exception_destroy
+                   30 __vcrt_InitializeCriticalSectionEx
+                   35 _except_handler4_common
+                   25 __std_type_info_destroy_list
+                   21 __std_exception_copy
+                   23 __std_terminate
+                   47 memmove
+                   48 memset
+
+    api-ms-win-crt-runtime-l1-1-0.dll
+                40A220 Import Address Table
+                40E490 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                   6A terminate
+                   3B _invalid_parameter_noinfo_noreturn
+                   23 _errno
+                   3F _register_thread_local_exe_atexit_callback
+                   58 exit
+                   1D _controlfp_s
+                   41 _seh_filter_dll
+                   19 _configure_narrow_argv
+                   35 _initialize_narrow_environment
+                   36 _initialize_onexit_table
+                   3E _register_onexit_function
+                   24 _execute_onexit_table
+                   1F _crt_atexit
+                   1E _crt_at_quick_exit
+                   17 _cexit
+                   42 _seh_filter_exe
+                   44 _set_app_type
+                   3A _invalid_parameter_noinfo
+                   2A _get_initial_narrow_environment
+                   38 _initterm
+                   39 _initterm_e
+                   25 _exit
+                   16 _c_exit
+                    5 __p___argc
+                    6 __p___argv
+
+    api-ms-win-crt-string-l1-1-0.dll
+                40A2C8 Import Address Table
+                40E538 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                   8C strncat
+                   8F strncpy
+                   2A _stricmp
+                   8E strncmp
+
+    api-ms-win-crt-stdio-l1-1-0.dll
+                40A288 Import Address Table
+                40E4F8 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                   54 _set_fmode
+                    3 __stdio_common_vfprintf
+                    0 __acrt_iob_func
+                   74 fclose
+                    1 __p__commode
+                   39 _get_stream_buffer_pointers
+                   9D ungetc
+                   98 setvbuf
+                   78 fgetc
+                   8A fwrite
+                   77 fflush
+                   2F _fseeki64
+                   88 fsetpos
+                   7F fputc
+                   79 fgetpos
+
+    api-ms-win-crt-filesystem-l1-1-0.dll
+                40A1F4 Import Address Table
+                40E464 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                   24 _unlock_file
+                   16 _lock_file
+
+    api-ms-win-crt-convert-l1-1-0.dll
+                40A1EC Import Address Table
+                40E45C Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                   50 atoi
+
+    api-ms-win-crt-heap-l1-1-0.dll
+                40A200 Import Address Table
+                40E470 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                   16 _set_new_mode
+                   15 _recalloc
+                   18 free
+
+    api-ms-win-crt-math-l1-1-0.dll
+                40A218 Import Address Table
+                40E488 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                   2E __setusermatherr
+
+    api-ms-win-crt-locale-l1-1-0.dll
+                40A210 Import Address Table
+                40E480 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                    8 _configthreadlocale
+
+    OLEAUT32.dll
+                40A1A8 Import Address Table
+                40E418 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                      Ordinal     6
+
+SECTION HEADER #3
+   .data name
+     8E4 virtual size
+   10000 virtual address (00410000 to 004108E3)
+     400 size of raw data
+    E800 file pointer to raw data (0000E800 to 0000EBFF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+C0000040 flags
+         Initialized Data
+         Read Write
+
+SECTION HEADER #4
+  .gfids name
+      54 virtual size
+   11000 virtual address (00411000 to 00411053)
+     200 size of raw data
+    EC00 file pointer to raw data (0000EC00 to 0000EDFF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+40000040 flags
+         Initialized Data
+         Read Only
+
+SECTION HEADER #5
+    .tls name
+       9 virtual size
+   12000 virtual address (00412000 to 00412008)
+     200 size of raw data
+    EE00 file pointer to raw data (0000EE00 to 0000EFFF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+C0000040 flags
+         Initialized Data
+         Read Write
+
+SECTION HEADER #6
+   .rsrc name
+     6C0 virtual size
+   13000 virtual address (00413000 to 004136BF)
+     800 size of raw data
+    F000 file pointer to raw data (0000F000 to 0000F7FF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+40000040 flags
+         Initialized Data
+         Read Only
+
+SECTION HEADER #7
+  .reloc name
+    10DC virtual size
+   14000 virtual address (00414000 to 004150DB)
+    1200 size of raw data
+    F800 file pointer to raw data (0000F800 to 000109FF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+42000040 flags
+         Initialized Data
+         Discardable
+         Read Only
+
+  Summary
+
+        1000 .data
+        1000 .gfids
+        6000 .rdata
+        2000 .reloc
+        1000 .rsrc
+        9000 .text
+        1000 .tls

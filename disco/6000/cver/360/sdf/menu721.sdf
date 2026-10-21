@@ -1,0 +1,502 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=MENU721.SDM
+INCLUDE=$INC_INDEX_JOG_ENA:1
+INCLUDE=$INC_INDEX_THETA_ENA:1
+INCLUDE=$INC_INDEX_CST_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+INCLUDE=$INC_DIR_ALL_DIS:1
+
+%%6 SetMinPanel
+NSET COVER_PASS 1
+SSET UNIT $UNIT_MODE
+
+!ÉZÉìÉTÅ[èÛë‘Çï\é¶Ç∑ÇÈÇcÇkÇk
+!é≤ñºÇÕÅAèáî‘Çï\é¶èáÇ…ÇµÇƒÇ≠ÇæÇ≥Ç¢ÅB
+!à¯êîÇÕÅAéüÇÃí ÇËÇ≈Ç∑		  "ï\é¶à íu		 " "é≤ñº	Å@ " "ÉtÉHÉìÉgÇÃìYÇ¶éö"
+
+! _ABC_ >>>
+! _ABC_STEP_STK >>>
+?if SCMP $OP_XENON YES
+?if SCMP $OP_ABC YES
+?if SCMP $OP_UVLED YES
+DLLNORTN IODll CreateAxisView  "730 150 315 360" "RKLDAHabu" "2"
+?else
+DLLNORTN IODll CreateAxisView  "730 150 315 320" "RKLDAHab" "2"
+?endif
+?else
+?if SCMP $OP_UVLED YES
+DLLNORTN IODll CreateAxisView  "730 150 315 120" "RKu" "2"
+?else
+DLLNORTN IODll CreateAxisView  "730 150 315  80" "RK" "2"
+?endif
+?endif
+?else
+?if SCMP $OP_ABC YES
+?if SCMP $OP_UVLED YES
+DLLNORTN IODll CreateAxisView  "730 230 315 280" "LDAHabu" "2"
+?else
+DLLNORTN IODll CreateAxisView  "730 230 315 240" "LDAHab" "2"
+?endif
+?else
+DLLNORTN IODll CreateAxisView  "730 150 315  40" "u" "2"
+?endif
+?endif
+
+?if SCMP $OP_XENON YES
+SSET JIKUNAME R
+! _ABC_ >>>
+?elseif SCMP $OP_ABC YES
+SSET JIKUNAME L
+! _ABC_ <<<
+! _UVLED >>>
+?elseif SCMP $OP_UVLED YES
+SSET JIKUNAME u
+! _UVLED <<<
+?endif
+
+%%0 BmpJikuDosa
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE	*01,*02,*03,*04,*05,*06,*07,*08,*09,*10
+
+ENABLE  *54,*55
+DISABLE	*56
+ENABLE	ENT
+DISABLE *60
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"é≤ìÆçÏ    (7.2.1)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,^F01,105, 60, 120,  20,"é≤ëIë",,,,2
+
+^F02,^F01,1110, 70, 150, 100,"ÉÜÉjÉbÉg",
+^O01,^F02,1115, 95,  65,  25,"mm",UNIT,S,"MM",,SSET UNIT MM,READ_VMTEXT
+^O02,^F02,1115,135,  65,  25,"inch",UNIT,S,"INCH",,SSET UNIT INCH,READ_VMTEXT
+
+!^L09,^F01,250,275, 40,20 ,"Åã/s",
+!^L10,^F01,250,315, 40,20 ,"Åã/s",
+!^L10,^F01,250,475, 40,20 ,"Åã/s",
+!^L20,^F01,390,275, 20,20 ,"Åã",
+!^L20,^F01,390,315, 20,20 ,"Åã",
+!^L20,^F01,390,475, 20,20 ,"Åã",
+!^L20,^F01,510,275, 20,20 ,"Åã",
+!^L20,^F01,510,315, 20,20 ,"Åã",
+!^L20,^F01,510,475, 20,20 ,"Åã",
+
+^L02,^L01,225, 60,   70,  20,"ë¨ìx(",,,,3
+^L03,^L02,295, 60,   60,  20,MMS[0],,,,2
+^L04,^L03,355, 60,   20,  20,")"
+^L05,^L02,375, 60,  110,  20,"ÉCÉìÉfÉbÉNÉX(",,,,3
+^L06,^L05,485, 60,   40,  20,MM[0],,,,2
+^L07,^L06,525, 60,   15,  20,")"
+^L08,^L05,540, 60,   90,  20,"åªç›à íu(",,,,3
+^L09,^L08,630, 60,   40,  20,MM[0],,,,2
+^L10,^L09,670, 60,   20,  20,")"
+
+!Xenon Option
+?if SCMP $OP_XENON YES
+^L21,^F01,370, 95,  45,  20,"Åã/s",
+^L22,^L21,370,135,  45,  20,"Åã/s",
+^L23,^L21,530, 95,  30,  20,"Åã",
+^L24,^L23,530,135,  30,  20,"Åã",
+^L25,^L23,680, 95,  30,  20,"Åã",
+^L26,^L25,680,135,  30,  20,"Åã",
+?endif
+! _ABC_ >>>
+?if SCMP $OP_ABC YES
+^L27,^L22,370,255,  45,  20,"Åã/s",
+^L28,^L27,370,295,  45,  20,"Åã/s",
+^L29,^L28,370,335,  45,  20,"Åã/s",
+^L30,^L29,370,375,  45,  20,"Åã/s",
+^L31,^L27,530,255,  30,  20,"Åã",
+^L32,^L31,530,295,  30,  20,"Åã",
+^L33,^L32,530,335,  30,  20,"Åã",
+^L34,^L33,530,375,  30,  20,"Åã",
+^L35,^L31,680,255,  30,  20,"Åã",
+^L36,^L35,680,295,  30,  20,"Åã",
+^L37,^L36,680,335,  30,  20,"Åã",
+^L38,^L37,680,375,  30,  20,"Åã",
+?endif
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"÷·øÿ÷∆    (7.2.1)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F02,^F01,1110, 70, 150, 100,"µ•Œª",
+^O01,^F02,1115, 95,  65,  25,"mm",UNIT,S,"MM",,SSET UNIT MM,READ_VMTEXT
+^O02,^F02,1115,135,  65,  25,"inch",UNIT,S,"INCH",,SSET UNIT INCH,READ_VMTEXT
+
+^L01,^F01,105, 60, 120,  20,"   —°‘Ò÷·",,,,2
+
+!^L09,^F01,250,275, 40,20 ,"°„/s",
+!^L10,^F01,250,315, 40,20 ,"°„/s",
+!^L10,^F01,250,475, 40,20 ,"°„/s",	
+!^L20,^F01,390,275, 20,20 ,"°„",
+!^L20,^F01,390,315, 20,20 ,"°„",
+!^L20,^F01,390,475, 20,20 ,"°„",
+!^L20,^F01,510,275, 20,20 ,"°„",
+!^L20,^F01,510,315, 20,20 ,"°„",
+!^L20,^F01,510,475, 20,20 ,"°„",
+
+^L02,^L01,225, 60,   70,  20,"ÀŸ∂»(",,,,3
+^L03,^L02,295, 60,   60,  20,MMS[0],,,,2
+^L04,^L03,355, 60,   20,  20,")"
+^L05,^L02,375, 60,  110,  20,"≤ΩΩ¯(",,,,3
+^L06,^L05,485, 60,   40,  20,MM[0],,,,2
+^L07,^L06,525, 60,   15,  20,")"
+^L08,^L05,540, 60,   90,  20,"œ÷‘⁄Œª÷√(",,,,3
+^L09,^L08,630, 60,   40,  20,MM[0],,,,2
+^L10,^L09,670, 60,   20,  20,")"
+
+!Xenon Option
+?if SCMP $OP_XENON YES
+^L21,^F01,370, 95,  45,  20,"°„/s",
+^L22,^L21,370,135,  45,  20,"°„/s",
+^L23,^L21,530, 95,  30,  20,"°„",
+^L24,^L23,530,135,  30,  20,"°„",
+^L25,^L23,680, 95,  30,  20,"°„",
+^L26,^L25,680,135,  30,  20,"°„",
+?endif
+! _ABC_ >>>
+?if SCMP $OP_ABC YES
+^L27,^L22,370,255,  45,  20,"°„/s",
+^L28,^L27,370,295,  45,  20,"°„/s",
+^L29,^L28,370,335,  45,  20,"°„/s",
+^L30,^L29,370,375,  45,  20,"°„/s",
+^L31,^L27,530,255,  30,  20,"°„",
+^L32,^L31,530,295,  30,  20,"°„",
+^L33,^L32,530,335,  30,  20,"°„",
+^L34,^L33,530,375,  30,  20,"°„",
+^L35,^L31,680,255,  30,  20,"°„",
+^L36,^L35,680,295,  30,  20,"°„",
+^L37,^L36,680,335,  30,  20,"°„",
+^L38,^L37,680,375,  30,  20,"°„",
+?endif
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"∂b±±®Ó    (7.2.1)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F02,^F01,1110, 70, 150, 100,"≥Ê¶Ï",
+^O01,^F02,1115, 95,  65,  25,"mm",UNIT,S,"MM",,SSET UNIT MM,READ_VMTEXT
+^O02,^F02,1115,135,  65,  25,"inch",UNIT,S,"INCH",,SSET UNIT INCH,READ_VMTEXT
+
+^L01,^F01,105, 60, 120,  20,"   øÔæ‹∂b",,,,2
+
+!^L09,^F01,250,275, 40,20 ,"¢X/s",
+!^L10,^F01,250,315, 40,20 ,"¢X/s",
+!^L10,^F01,250,475, 40,20 ,"¢X/s",
+!^L20,^F01,390,275, 20,20 ,"¢X",
+!^L20,^F01,390,315, 20,20 ,"¢X",
+!^L20,^F01,390,475, 20,20 ,"¢X",
+!^L20,^F01,510,275, 20,20 ,"¢X",
+!^L20,^F01,510,315, 20,20 ,"¢X",
+!^L20,^F01,510,475, 20,20 ,"¢X",
+
+^L02,^L01,225, 60,   70,  20,"≥t´◊(",,,,3
+^L03,^L02,295, 60,   60,  20,MMS[0],,,,2
+^L04,^L03,355, 60,   20,  20,")"
+^L05,^L02,375, 60,  110,  20,"®B∂i(",,,,3
+^L06,^L05,485, 60,   40,  20,MM[0],,,,2
+^L07,^L06,525, 60,   15,  20,")"
+^L08,^L05,540, 60,   90,  20,"≤{¶b¶Ï∏m(",,,,3
+^L09,^L08,630, 60,   40,  20,MM[0],,,,2
+^L10,^L09,670, 60,   20,  20,")"
+
+!Xenon Option
+?if SCMP $OP_XENON YES
+^L21,^F01,370, 95,  45,  20,"¢X/s",
+^L22,^L21,370,135,  45,  20,"¢X/s",
+^L23,^L21,530, 95,  30,  20,"¢X",
+^L24,^L23,530,135,  30,  20,"¢X",
+^L25,^L23,680, 95,  30,  20,"¢X",
+^L26,^L25,680,135,  30,  20,"¢X",
+?endif
+! _ABC_ >>>
+?if SCMP $OP_ABC YES
+^L27,^L22,370,255,  45,  20,"¢X/s",
+^L28,^L27,370,295,  45,  20,"¢X/s",
+^L29,^L28,370,335,  45,  20,"¢X/s",
+^L30,^L29,370,375,  45,  20,"¢X/s",
+^L31,^L27,530,255,  30,  20,"¢X",
+^L32,^L31,530,295,  30,  20,"¢X",
+^L33,^L32,530,335,  30,  20,"¢X",
+^L34,^L33,530,375,  30,  20,"¢X",
+^L35,^L31,680,255,  30,  20,"¢X",
+^L36,^L35,680,295,  30,  20,"¢X",
+^L37,^L36,680,335,  30,  20,"¢X",
+^L38,^L37,680,375,  30,  20,"¢X",
+?endif
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"√‡ µø¿€    (7.2.1)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F02,^F01,1110, 70, 150, 100,"¿Ø¥÷",
+^O01,^F02,1115, 95,  65,  25,"mm",UNIT,S,"MM",,SSET UNIT MM,READ_VMTEXT
+^O02,^F02,1115,135,  65,  25,"inch",UNIT,S,"INCH",,SSET UNIT INCH,READ_VMTEXT
+
+^L01,^F01,105, 60, 120,  20,"   √‡ º±≈√",,,,2
+
+!^L09,^F01,250,275, 40,20 ,"°∆/s",
+!^L10,^F01,250,315, 40,20 ,"°∆/s",
+!^L10,^F01,250,475, 40,20 ,"°∆/s",
+!^L20,^F01,390,275, 20,20 ,"°∆",
+!^L20,^F01,390,315, 20,20 ,"°∆",
+!^L20,^F01,390,475, 20,20 ,"°∆",
+!^L20,^F01,510,275, 20,20 ,"°∆",
+!^L20,^F01,510,315, 20,20 ,"°∆",
+!^L20,^F01,510,475, 20,20 ,"°∆",
+
+^L02,^L01,225, 60,   70,  20,"º”µµ(",,,,3
+^L03,^L02,295, 60,   60,  20,MMS[0],,,,2
+^L04,^L03,355, 60,   20,  20,")"
+^L05,^L02,375, 60,  110,  20,"¿Œµ¶Ω∫(",,,,3
+^L06,^L05,485, 60,   40,  20,MM[0],,,,2
+^L07,^L06,525, 60,   15,  20,")"
+^L08,^L05,540, 60,   90,  20,"«ˆ¿Á¿ßƒ°(",,,,3
+^L09,^L08,630, 60,   40,  20,MM[0],,,,2
+^L10,^L09,670, 60,   20,  20,")"
+
+!Xenon Option
+?if SCMP $OP_XENON YES
+^L21,^F01,370, 95,  45,  20,"°∆/s",
+^L22,^L21,370,135,  45,  20,"°∆/s",
+^L23,^L21,530, 95,  30,  20,"°∆",
+^L24,^L23,530,135,  30,  20,"°∆",
+^L25,^L23,680, 95,  30,  20,"°∆",
+^L26,^L25,680,135,  30,  20,"°∆",
+?endif
+! _ABC_ >>>
+?if SCMP $OP_ABC YES
+^L27,^L22,370,255,  45,  20,"°∆/s",
+^L28,^L27,370,295,  45,  20,"°∆/s",
+^L29,^L28,370,335,  45,  20,"°∆/s",
+^L30,^L29,370,375,  45,  20,"°∆/s",
+^L31,^L27,530,255,  30,  20,"°∆",
+^L32,^L31,530,295,  30,  20,"°∆",
+^L33,^L32,530,335,  30,  20,"°∆",
+^L34,^L33,530,375,  30,  20,"°∆",
+^L35,^L31,680,255,  30,  20,"°∆",
+^L36,^L35,680,295,  30,  20,"°∆",
+^L37,^L36,680,335,  30,  20,"°∆",
+^L38,^L37,680,375,  30,  20,"°∆",
+?endif
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Axis Operation    (7.2.1)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F02,^F01,1110, 70, 150, 100,"Unit",
+^O01,^F02,1115, 95,  65,  25,"mm",UNIT,S,"MM",,SSET UNIT MM,READ_VMTEXT
+^O02,^F02,1115,135,  65,  25,"inch",UNIT,S,"INCH",,SSET UNIT INCH,READ_VMTEXT
+
+^L01,^F01,105, 60, 120,  20,"Axis name",,,,2
+
+!^L09,^F01,250,275, 40,20 ,"Åã/s",
+!^L10,^F01,250,315, 40,20 ,"Åã/s",
+!^L10,^F01,250,475, 40,20 ,"Åã/s",
+!^L20,^F01,390,275, 20,20 ,"Åã",
+!^L20,^F01,390,315, 20,20 ,"Åã",
+!^L20,^F01,390,475, 20,20 ,"Åã",
+!^L20,^F01,510,275, 20,20 ,"Åã",
+!^L20,^F01,510,315, 20,20 ,"Åã",
+!^L20,^F01,510,475, 20,20 ,"Åã",
+
+^L02,^L01,225, 60,   70,  20,"Speed(",,,,3
+^L03,^L02,295, 60,   60,  20,MMS[0],,,,2
+^L04,^L03,355, 60,   20,  20,")"
+^L05,^L02,375, 60,  110,  20,"Index(",,,,3
+^L06,^L05,485, 60,   40,  20,MM[0],,,,2
+^L07,^L06,525, 60,   15,  20,")"
+^L08,^L05,540, 60,   90,  20,"Current(",,,,3
+^L09,^L08,630, 60,   40,  20,MM[0],,,,2
+^L10,^L09,670, 60,   20,  20,")"
+
+!Xenon Option
+?if SCMP $OP_XENON YES
+^L21,^F01,370, 95,  45,  20,"Åã/s",
+^L22,^L21,370,135,  45,  20,"Åã/s",
+^L23,^L21,530, 95,  30,  20,"Åã",
+^L24,^L23,530,135,  30,  20,"Åã",
+^L25,^L23,680, 95,  30,  20,"Åã",
+^L26,^L25,680,135,  30,  20,"Åã",
+?endif
+! _ABC_ >>>
+?if SCMP $OP_ABC YES
+^L27,^L22,370,255,  45,  20,"Åã/s",
+^L28,^L27,370,295,  45,  20,"Åã/s",
+^L29,^L28,370,335,  45,  20,"Åã/s",
+^L30,^L29,370,375,  45,  20,"Åã/s",
+^L31,^L27,530,255,  30,  20,"Åã",
+^L32,^L31,530,295,  30,  20,"Åã",
+^L33,^L32,530,335,  30,  20,"Åã",
+^L34,^L33,530,375,  30,  20,"Åã",
+^L35,^L31,680,255,  30,  20,"Åã",
+^L36,^L35,680,295,  30,  20,"Åã",
+^L37,^L36,680,335,  30,  20,"Åã",
+^L38,^L37,680,375,  30,  20,"Åã",
+?endif
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!^B11,^F02,1118, 50, 134, 70,"Start",
+!^B12,^F02,1118,128, 134, 70,"Stop",
+?if SCMP $OP_LOAD_SHUTTER YES
+^B13,^F02,1118,206, 134, 70,"Load Shutter\nOpen/Close",
+?endif
+!^B17,^F02,1118,284, 134, 70,"",
+^B14,^F02,1118,440, 134,  70,"I/O CHECK",FONT6,
+!Enter
+^B15,^F02,1118,518, 134,  70,"",,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",,1216
+
+! ècÇÃä‘äuÅF40*9=360
+?if SCMP $OP_XENON YES
+^B20,^L01,105, 90, 120,  25,"XenonDir(R)",,#BMP_JIKUDOSA[#AXIS_DOKO_R ]
+^B21,^L01,105,130, 120,  25,"XenonObl(K)",,#BMP_JIKUDOSA[#AXIS_DOKO_K ]
+
+!ë¨ìx
+^T01,^L02,255, 90, 105,  25,IDX_INDEXSPEED[#AXIS_DOKO_R],N,8.3,MM,0,,RYL,GE=0,LE=#MAX_SPEED[#AXIS_DOKO_R],
+^T02,^T01,255,130, 105,  25,IDX_INDEXSPEED[#AXIS_DOKO_K],N,8.3,MM,0,,RYL,GE=0,LE=#MAX_SPEED[#AXIS_DOKO_K],
+!ÉCÉìÉfÉbÉNÉX
+^T11,^T01,415, 90, 105,  25,IDX_INDEXSIZE[ #AXIS_DOKO_R],N,7.3,MM,0,,RYL,,,
+^T12,^T11,415,130, 105,  25,IDX_INDEXSIZE[ #AXIS_DOKO_K],N,7.3,MM,0,,RYL,,,
+!åªç›à íu
+^T23,^T11,565, 90, 105,  25,IDX_CURRENTPOS[#AXIS_DOKO_R],N,7.3,MM,2,,RYL,,,
+^T24,^T23,565,130, 105,  25,IDX_CURRENTPOS[#AXIS_DOKO_K],N,7.3,MM,2,,RYL,,,
+
+?if SCMP $OP_ABC YES
+?else
+! _UVLED >>>
+?if SCMP $OP_UVLED YES
+^B31,^L01,105,170, 120,  25,"UV-LED"     ,,#BMP_JIKUDOSA[#AXIS_DOKO_SU]
+
+!ë¨ìx
+^T40,^L02,255,170, 105,  25,IDX_INDEXSPEED[#AXIS_DOKO_SU],N,8.3,MM   ,0,,RYL,GE=0,LE=#MAX_SPEED[#AXIS_DOKO_SU],
+!ÉCÉìÉfÉbÉNÉX
+^T41,^L02,415,170, 105,  25,IDX_INDEXSIZE[ #AXIS_DOKO_SU],N,7.3,MM   ,0,,RYL,,,
+!åªç›à íu
+^T42,^L02,565,170, 105,  25,IDX_CURRENTPOS[#AXIS_DOKO_SU],N,7.3,MM   ,2,,RYL,,,
+?endif
+! _UVLED <<<
+?endif
+
+?else
+?if SCMP $OP_ABC YES
+?else
+! _UVLED >>>
+?if SCMP $OP_UVLED YES
+^B31,^L01,105, 90, 120,  25,"UV-LED"     ,,#BMP_JIKUDOSA[#AXIS_DOKO_SU]
+
+!ë¨ìx
+^T40,^L02,255, 90, 105,  25,IDX_INDEXSPEED[#AXIS_DOKO_SU],N,8.3,MM   ,0,,RYL,GE=0,LE=#MAX_SPEED[#AXIS_DOKO_SU],
+!ÉCÉìÉfÉbÉNÉX
+^T41,^L02,415, 90, 105,  25,IDX_INDEXSIZE[ #AXIS_DOKO_SU],N,7.3,MM   ,0,,RYL,,,
+!åªç›à íu
+^T42,^L02,565, 90, 105,  25,IDX_CURRENTPOS[#AXIS_DOKO_SU],N,7.3,MM   ,2,,RYL,,,
+?endif
+! _UVLED <<<
+?endif
+?endif
+
+! _ABC_
+! _ABC_STEP_STK
+?if SCMP $OP_ABC YES
+^B25,^L01,105,170, 120,  25,"ABC-X"      ,,#BMP_JIKUDOSA[#AXIS_DOKO_L ]
+^B26,^L01,105,210, 120,  25,"ABC-Z"      ,,#BMP_JIKUDOSA[#AXIS_DOKO_D ]
+^B27,^L01,105,250, 120,  25,"ABC-Nut-Z1" ,,#BMP_JIKUDOSA[#AXIS_DOKO_A ]
+^B28,^L01,105,290, 120,  25,"ABC-Nut-Z2" ,,#BMP_JIKUDOSA[#AXIS_DOKO_H ]
+^B29,^L01,105,330, 120,  25,"ABC-Stk-1"  ,,#BMP_JIKUDOSA[#AXIS_DOKO_SA]
+^B30,^L01,105,370, 120,  25,"ABC-Stk-2"  ,,#BMP_JIKUDOSA[#AXIS_DOKO_SB]
+!ë¨ìx
+^T05,^L02,255,170, 105,  25,IDX_INDEXSPEED[#AXIS_DOKO_L ],N,7.3,MM   ,0,,RYL,GE=0,LE=#MAX_SPEED[AXIS_DOKO_L],
+^T06,^L02,255,210, 105,  25,IDX_INDEXSPEED[#AXIS_DOKO_D ],N,7.3,MM   ,0,,RYL,GE=0,LE=#MAX_SPEED[AXIS_DOKO_D],
+^T07,^L02,255,250, 105,  25,IDX_INDEXSPEED[#AXIS_DOKO_A ],N,7.3,10000,0,,RYL,GE=0,LE=#MAX_SPEED[AXIS_DOKO_A],
+^T08,^L02,255,290, 105,  25,IDX_INDEXSPEED[#AXIS_DOKO_H ],N,7.3,10000,0,,RYL,GE=0,LE=#MAX_SPEED[AXIS_DOKO_H],
+^T09,^L02,255,330, 105,  25,IDX_INDEXSPEED[#AXIS_DOKO_SA],N,7.3,10000,0,,RYL,GE=0,LE=#MAX_SPEED[AXIS_DOKO_SA],
+^T10,^L02,255,370, 105,  25,IDX_INDEXSPEED[#AXIS_DOKO_SB],N,7.3,10000,0,,RYL,GE=0,LE=#MAX_SPEED[AXIS_DOKO_SB],
+!ÉCÉìÉfÉbÉNÉX
+^T15,^L02,415,170, 105,  25,IDX_INDEXSIZE[ #AXIS_DOKO_L ],N,7.3,MM   ,0,,RYL,,,
+^T16,^L02,415,210, 105,  25,IDX_INDEXSIZE[ #AXIS_DOKO_D ],N,7.3,MM   ,0,,RYL,,,
+^T17,^L02,415,250, 105,  25,IDX_INDEXSIZE[ #AXIS_DOKO_A ],N,7.3,10000,0,,RYL,,,
+^T18,^L02,415,290, 105,  25,IDX_INDEXSIZE[ #AXIS_DOKO_H ],N,7.3,10000,0,,RYL,,,
+^T19,^L02,415,330, 105,  25,IDX_INDEXSIZE[ #AXIS_DOKO_SA],N,7.3,10000,0,,RYL,,,
+^T20,^L02,415,370, 105,  25,IDX_INDEXSIZE[ #AXIS_DOKO_SB],N,7.3,10000,0,,RYL,,,
+!åªç›à íu
+^T27,^L02,565,170, 105,  25,IDX_CURRENTPOS[#AXIS_DOKO_L ],N,7.3,MM   ,2,,RYL,,,
+^T28,^L02,565,210, 105,  25,IDX_CURRENTPOS[#AXIS_DOKO_D ],N,7.3,MM   ,2,,RYL,,,
+^T29,^L02,565,250, 105,  25,IDX_CURRENTPOS[#AXIS_DOKO_A ],N,7.3,10000,2,,RYL,,,
+^T30,^L02,565,290, 105,  25,IDX_CURRENTPOS[#AXIS_DOKO_H ],N,7.3,10000,2,,RYL,,,
+^T31,^L02,565,330, 105,  25,IDX_CURRENTPOS[#AXIS_DOKO_SA],N,7.3,10000,2,,RYL,,,
+^T32,^L02,565,370, 105,  25,IDX_CURRENTPOS[#AXIS_DOKO_SB],N,7.3,10000,2,,RYL,,,
+
+! _UVLED >>>
+?if SCMP $OP_UVLED YES
+^B31,^L01,105,410, 120,  25,"UV-LED"     ,,#BMP_JIKUDOSA[#AXIS_DOKO_SU]
+
+!ë¨ìx
+^T40,^L02,255,410, 105,  25,IDX_INDEXSPEED[#AXIS_DOKO_SU],N,8.3,MM   ,0,,RYL,GE=0,LE=#MAX_SPEED[#AXIS_DOKO_SU],
+!ÉCÉìÉfÉbÉNÉX
+^T41,^L02,415,410, 105,  25,IDX_INDEXSIZE[ #AXIS_DOKO_SU],N,7.3,MM   ,0,,RYL,,,
+!åªç›à íu
+^T42,^L02,565,410, 105,  25,IDX_CURRENTPOS[#AXIS_DOKO_SU],N,7.3,MM   ,2,,RYL,,,
+?endif
+! _UVLED <<<
+
+?endif
+! _ABC_ <<<
+
+
+
+!ÉZÉìÉTÅ[èÛë‘
+! â°ÇÃä‘äuÅF45*7=315
+^L13,^F01,730, 60,  50,  20," ORG",
+^L14,^L13,775, 60,  50,  20," CW",
+^L15,^L14,820, 60,  50,  20," CCW",
+^L16,^L15,865, 60,  50,  20,"SETUP",
+^L17,^L16,910, 60,  50,  20," ALM",
+^L18,^L17,955, 60,  50,  20,"PULSE",
+^L19,^L18,1000, 60,  50,  20," COIN",
+
+
+@FKEY
+^*54,DLLNORTN IODll ExitIOView ,MENU MENU70.SDF
+^ENT,UPDATE_VM,%%1 DmWrite "$ENV_DATA JIKU DAT $ENV_DDF JIKU DDF"
+
+^B16,=^*54
+^B15,=^ENT
+^B13,%%0 CWAuto "COMMON LD_SHUTTER TGL"
+^B14,%%0 CWAuto "SPNDL OFF",DLLNORTN IODll ExitIOView,MENU IOCHECK.SDF
+
+?if SCMP $OP_XENON YES
+^B20,SSET JIKUNAME R,%%0 BmpJikuDosa,DISP_BTN
+^B21,SSET JIKUNAME K,%%0 BmpJikuDosa,DISP_BTN
+?endif
+
+! _ABC_ >>>
+?if SCMP $OP_ABC YES
+^B25,SSET JIKUNAME L,%%0 BmpJikuDosa,DISP_BTN
+^B26,SSET JIKUNAME D,%%0 BmpJikuDosa,DISP_BTN
+^B27,SSET JIKUNAME A,%%0 BmpJikuDosa,DISP_BTN
+^B28,SSET JIKUNAME H,%%0 BmpJikuDosa,DISP_BTN
+^B29,SSET JIKUNAME a,%%0 BmpJikuDosa,DISP_BTN
+^B30,SSET JIKUNAME b,%%0 BmpJikuDosa,DISP_BTN
+?endif
+! _ABC_ <<<
+
+! _UVLED >>>
+?if SCMP $OP_UVLED YES
+^B31,SSET JIKUNAME u,%%0 BmpJikuDosa,DISP_BTN
+?endif
+! _UVLED <<<
+
+@LOOP
+%%0 RunProc "CNTREAD AXIS"
+
+@CLOSE
+DLLNORTN IODll ExitIOView	!Ç®Ç‹Ç∂Ç»Ç¢
+
+@END
+

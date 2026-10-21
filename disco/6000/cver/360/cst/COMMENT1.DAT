@@ -1,0 +1,1510 @@
+@JAPANESE                                                                                           
+@ENGLISH                                                                                            
+@T_CHINESE                                                                                          
+@S_CHINESE                                                                                          
+@KOREAN                                                                                             
+G0000                                                                                               
+G0000                                                                                               
+G0000                                                                                               
+G0000                                                                                               
+G0000                                                                                               
+G0001  CH1偵偟偰傾儔僀儊儞僩偟偰壓偝偄丅                                                            
+G0001  Align CH1.                                                                                   
+G0001  癸CH1秈︽絬癸非                                                                            
+G0001  对CH1进行直线对准                                                                            
+G0001  盲澄 1阑 倔扼牢刚飘 秦 林绞矫坷.                                                             
+G0002  CH2偵偟偰傾儔僀儊儞僩偟偰壓偝偄丅                                                            
+G0002  Align CH2.                                                                                   
+G0002  癸CH2秈︽絬癸非                                                                            
+G0002  对CH2进行直线对准                                                                            
+G0002  盲澄 2甫 倔扼牢刚飘 秦 林绞矫坷.                                                             
+G0003  CH3偵偟偰傾儔僀儊儞僩偟偰壓偝偄丅                                                            
+G0003  Align CH3.                                                                                   
+G0003  癸CH3秈︽絬癸非                                                                            
+G0003  对CH3进行直线对准                                                                            
+G0003  盲澄 3阑 倔扼牢刚飘 秦 林绞矫坷.                                                             
+G0004  僠儍儞僱儖傪偳偪傜偐偵僙僢僩偟偰壓偝偄丅                                                     
+G0004  Select either CH1 or CH2.                                                                    
+G0004  匡﹚CH1┪CH2                                                                                 
+G0004  选定CH1或CH2                                                                                 
+G0004  盲澄阑 绢蠢率捞电 技泼 秦 林绞矫坷.                                                          
+G0005  僔僗僥儉僀僯僔儍儖偟偰壓偝偄丅                                                               
+G0005  Initialize system.                                                                           
+G0005  ╰参﹍て                                                                                   
+G0005  系统初始化                                                                                   
+G0005  矫胶袍 捞聪既阑 秦 林绞矫坷.                                                                 
+G0006  僔僗僥儉僀僯僔儍儖傪奐巒偟傑偟偨丅                                                           
+G0006  Initialization in progress.                                                                  
+G0006  ﹍て秈︽い                                                                                 
+G0006  初始化进行中                                                                                 
+G0006  矫胶袍 捞聪既阑 矫累沁嚼聪促.                                                                
+G0007  僔僗僥儉僀僯僔儍儖傪廔椆偟傑偟偨丅                                                           
+G0007  Initialization completed.                                                                    
+G0007  ﹍てЧ拨                                                                                   
+G0007  初始化完毕                                                                                   
+G0007  矫胶袍 捞聪既阑 辆丰沁嚼聪促.                                                                
+G0008  儘僌僼傽僀儖偺斖埻奜偱偡丅                                                                   
+G0008  Out of log file range.                                                                       
+G0008  禬巨癘魁ゅン甧秖                                                                         
+G0008  超出操作记录文件容量                                                                         
+G0008  肺弊颇老狼 裹困 观涝聪促.                                                                    
+G0009  儅乕僋偑愝掕偝傟偰偄傑偣傫丅                                                                 
+G0009  Mark is not identified.                                                                      
+G0009  ⊿Τ砞﹚巨絛瞅癘腹                                                                         
+G0009  没有设定操作范围记号                                                                         
+G0009  付农啊 汲沥登绢 乐瘤 臼嚼聪促.                                                               
+G0010  僗僺儞僪儖傪ON偟傑偡丅                                                                       
+G0010  Turning spindle ON.                                                                          
+G0010  禸タ秨笆                                                                                 
+G0010  主轴正在开动                                                                                 
+G0010  胶巧甸阑 ON钦聪促.                                                                           
+G0011  僗僺儞僪儖傪ON偟傑偟偨丅                                                                     
+G0011  Spindle ON.                                                                                  
+G0011  禸矪ON篈い                                                                             
+G0011  主轴处在ON状态中                                                                             
+G0011  胶巧甸阑 ON沁嚼聪促.                                                                         
+G0012  僗僺儞僪儖傪OFF偟傑偟偨丅                                                                    
+G0012  Spindle OFF.                                                                                 
+G0012  禸矪OFF篈い                                                                            
+G0012  主轴处在OFF状态中                                                                            
+G0012  胶巧甸阑 OFF沁嚼聪促.                                                                        
+G0013  愗嶍悈傪ON偟傑偟偨丅                                                                         
+G0013  Cutting water ON.                                                                            
+G0013  ち澄ノ矪ON篈い                                                                         
+G0013  切割用水处于ON状态中                                                                         
+G0013  例昏荐甫 ON沁嚼聪促.                                                                         
+G0014  愗嶍悈傪OFF偟傑偟偨丅                                                                        
+G0014  Cutting water OFF.                                                                           
+G0014  ち澄ノ矪OFF篈い                                                                        
+G0014  切割用水处于OFF状态中                                                                        
+G0014  例昏荐甫 OFF沁嚼聪促.                                                                        
+G0015  C/T僶僉儏乕儉傪ON偟傑偟偨丅                                                                  
+G0015  Chuck vacuum ON.                                                                             
+G0015  矪痷帝篈                                                                       
+G0015  工作台处于真空吸着状态                                                                       
+G0015  C/T硅浓阑 ON沁嚼聪促.                                                                        
+G0016  C/T僶僉儏乕儉傪ON偟偰壓偝偄丅                                                                
+G0016  Turn ON chuck vacuum.                                                                        
+G0016  秨币痷帝                                                                           
+G0016  开启工作台真空吸着                                                                           
+G0016  C/T硅浓阑 ON 秦 林绞矫坷.                                                                    
+G0017  C/T僶僉儏乕儉傪OFF偟傑偟偨丅                                                                 
+G0017  Chuck vacuum off.                                                                            
+G0017  闽超痷帝                                                                           
+G0017  关闭工作台真空吸着                                                                           
+G0017  C/T硅浓阑 OFF沁嚼聪促.                                                                       
+G0018  C/T偵儚乕僋偑偁傝傑偡丅                                                                      
+G0018  Workpiece on chuck table.                                                                    
+G0018  Τ                                                                             
+G0018  工作台上有加工物                                                                             
+G0018  C/T俊 况农啊 乐嚼聪促.                                                                       
+G0019  C/T偵儚乕僋偑偁傝傑偣傫丅                                                                    
+G0019  No workpiece on chuck table.                                                                 
+G0019  礚                                                                             
+G0019  工作台上无加工物                                                                             
+G0019  C/T俊 况农啊 绝嚼聪促.                                                                       
+G0020  抂柺廋惓傪奐巒偟傑偡丅                                                                       
+G0020  Starting flange/wheel mount dressing.                                                        
+G0020  秨﹍俱縤                                                                                 
+G0020  开始整面研磨                                                                                 
+G0020  窜搁荐沥阑 矫累钦聪促.                                                                       
+G0021  抂柺廋惓傪奐巒偟傑偟偨丅                                                                     
+G0021  Started flange/wheel mount dressing.                                                         
+G0021  俱縤秈︽い                                                                               
+G0021  整面研磨进行中                                                                               
+G0021  窜搁荐沥阑 矫累沁嚼聪促.                                                                     
+G0022  抂柺廋惓傪堦帪拞抐偟傑偟偨丅                                                                 
+G0022  Pause flange/wheel mount dressing.                                                           
+G0022  既氨俱縤                                                                                 
+G0022  暂停整面研磨                                                                                 
+G0022  窜搁荐沥阑 老矫吝瘤沁嚼聪促.                                                                 
+G0023  抂柺廋惓傪拞巭偟傑偟偨丅                                                                     
+G0023  Cancel flange/wheel mount dressing.                                                          
+G0023  いゎ俱縤                                                                                 
+G0023  整面研磨完毕                                                                                 
+G0023  窜搁荐沥阑 吝瘤沁嚼聪促.                                                                     
+G0024  抂柺廋惓傪廔椆偟傑偟偨丅                                                                     
+G0024  Completed flange/wheel mount dressing.                                                       
+G0024  俱縤Ч拨                                                                                 
+G0024  整面研磨完毕                                                                                 
+G0024  窜搁荐沥阑 辆丰沁嚼聪促.                                                                     
+G0025  帯嬶傪偺偣偰僶僉儏乕儉ON偟偰壓偝偄丅                                                         
+G0025  Position jig and turn vacuum ON.                                                             
+G0025  竚Жㄣ秨币痷帝                                                                       
+G0025  放置夹具并开启真空吸着                                                                       
+G0025  JIG甫 技泼 饶 硅浓ON 秦 林绞矫坷.                                                            
+G0026  僶僉儏乕儉傪OFF偟偰丄帯嬶傪庢傝奜偟偰壓偝偄丅                                                
+G0026  Vacuum OFF to remove jig.                                                                    
+G0026  闽超痷帝Жㄣ                                                                       
+G0026  关闭真空吸着并取下夹具                                                                       
+G0026  硅浓阑 OFF茄 饶 JIG甫 力芭 秦 林绞矫坷.                                                      
+G0027  僙僢僩傾僢僾偟偰壓偝偄丅                                                                     
+G0027  Perform setup.                                                                               
+G0027  磅︽代蔼                                                                                     
+G0027  执行测高                                                                                     
+G0027  悸诀 秦 林绞矫坷.                                                                            
+G0028  僙僢僩傾僢僾傪奐巒偟傑偟偨丅                                                                 
+G0028  Setup in progress.                                                                           
+G0028  代蔼秈︽い                                                                                   
+G0028  测高进行中                                                                                   
+G0028  悸诀阑 矫累沁嚼聪促.                                                                         
+G0029  僙僢僩傾僢僾傪拞巭偟傑偟偨丅                                                                 
+G0029  Setup canceled.                                                                              
+G0029  いゎ代蔼                                                                                     
+G0029  中止测高                                                                                     
+G0029  悸诀阑 吝瘤沁嚼聪促.                                                                         
+G0030  僙僢僩傾僢僾廔椆偟傑偟偨丅(                                  杸栒偟傑偟偨)                   
+G0030  Setup completed.          (                                    consumed)                     
+G0030  代蔼Ч拨                  (                                  砆縤)                       
+G0030  测高完毕                  (                                  已被磨耗)                       
+G0030  悸诀阑 辆丰沁嚼聪促.      (                                  付葛灯嚼聪促.)                  
+G0031  僙儞僒乕埵抲崌傢偣傪偟偰壓偝偄丅                                                             
+G0031  Calibrate sensor.                                                                            
+G0031  秸非肚稰竟竚                                                                               
+G0031  调准传感器位置                                                                               
+G0031  季辑困摹甫 焊沥 秦 林绞矫坷.                                                                 
+G0032  START/STOP儃僞儞偱僙僢僩傾僢僾傪幚峴偟傑偡丅EXIT儃僞儞偵偰拞巭偟傑偡丅                       
+G0032  Press START/STOP to do setup. Press EXIT to Cancel.                                          
+G0032  START/STOP秙磅︽代蔼EXIT秙いゎ代蔼                                                     
+G0032  按START/STOP钮执行测高，按EXIT钮中止测高                                                     
+G0032  START/STOP滚瓢栏肺 悸诀 角青. EXIT滚瓢栏肺 秒家.                                             
+G0033  妋擣:ENTER傪墴偡偲旕愙怗僙僢僩傾僢僾傪幚峴偟傑偡丅                                           
+G0033  Press ENTER button to start non-contact setup.                                               
+G0033  ENTER秙磅︽獶钡牟代蔼                                                                      
+G0033  按ENTER钮执行非接触测高                                                                      
+G0033  犬牢:ENTER甫 穿福搁 厚立盟 悸诀阑 角青钦聪促.                                                
+G0034  C/T偺摦嶌傪堦帪掆巭偟傑偟偨丅                                                                
+G0034  C/T pause.                                                                                   
+G0034  既氨笆                                                                               
+G0034  暂停工作台动作                                                                               
+G0034  C/T狼 悼累阑 老矫沥瘤钦聪促.                                                                 
+G0035  僇僢僩傪奐巒偟傑偟偨丅                                                                       
+G0035  Now cutting.                                                                                 
+G0035  ち澄い                                                                                       
+G0035  切割中                                                                                       
+G0035  钠泼阑 矫累钦聪促.                                                                           
+G0036  僇僢僩傪堦帪掆巭偟傑偡丅                                                                     
+G0036  Pause cutting.                                                                               
+G0036  既氨ち澄                                                                                     
+G0036  暂停切割                                                                                     
+G0036  钠泼阑 老矫沥瘤钦聪促.                                                                       
+G0037  僇僢僩傪堦帪掆巭偟傑偟偨丅                                                                   
+G0037  Cutting paused.                                                                              
+G0037  矪既氨ち澄篈い                                                                           
+G0037  处于暂停切割状态中                                                                           
+G0037  钠泼阑 老矫沥瘤沁嚼聪促.                                                                     
+G0038  僿傾儔僀儞崌偣傪偟偰壓偝偄丅START/STOP儃僞儞偱僇僢僩嵞奐偟傑偡丅                             
+G0038  Execute hairline alignment and press START/STOP to restart.                                  
+G0038  秸非膀非絬START/STOP秙穝秨﹍                                                           
+G0038  调准基准线，按START/STOP钮重新开始                                                           
+G0038  庆绢扼牢 嘎勉阑 秦 林绞矫坷. START/STOP滚瓢栏肺 犁矫累.                                      
+G0039  僇僢僩傪嵞奐偟傑偟偨丅                                                                       
+G0039  Restarted cutting.                                                                           
+G0039  穝秨﹍ち澄                                                                                 
+G0039  重新开始切割                                                                                 
+G0039  钠泼阑 犁矫累沁嚼聪促.                                                                       
+G0040  僇僢僩傪拞巭偟傑偟偨丅                                                                       
+G0040  Cancel cutting.                                                                              
+G0040  いゎち澄                                                                                     
+G0040  中止切割                                                                                     
+G0040  钠泼阑 吝瘤沁嚼聪促.                                                                         
+G0041  僇僢僩傪廔椆偟傑偟偨丅                                                                       
+G0041  Completed cutting.                                                                           
+G0041  ち澄ЧΘ                                                                                     
+G0041  切割完成                                                                                     
+G0041  钠泼阑 辆丰沁嚼聪促.                                                                         
+G0042  僇僢僩曽岦傪慖戰偟偰壓偝偄丅                                                                 
+G0042  Select cut direction.                                                                        
+G0042  匡﹚ち澄よ                                                                                 
+G0042  选定切割方向                                                                                 
+G0042  钠泼规氢阑 急琶 秦 林绞矫坷.                                                                 
+G0043  僪儗僗傪幚峴拞偱偡丅                                                                         
+G0043  Now Dressing.                                                                                
+G0043  矪俱篈                                                                             
+G0043  刀片处于修整状态                                                                             
+G0043  靛饭胶甫 角青吝涝聪促.                                                                       
+M0044  僾儕僇僢僩偑僙僢僩偝傟傑偟偨丅                                                               
+M0044  Precut is ready.                                                                             
+M0044  箇ち澄非称Ч拨                                                                               
+M0044  预切割准备完毕                                                                               
+M0044  橇府钠捞 技泼登菌嚼聪促.                                                                     
+G0045  僾儕僇僢僩傪幚峴拞偱偡丅                                                                     
+G0045  Precut in progress.                                                                          
+G0045  矪箇ち澄篈                                                                               
+G0045  处于预切割状态                                                                               
+G0045  橇府钠阑 角青吝涝聪促.                                                                       
+G0046  START/STOP儃僞儞偱奐巒偟傑偡丅                                                               
+G0046  Press START/STOP button to start.                                                            
+G0046  START/STOP秙秨﹍                                                                           
+G0046  按START/STOP钮开始                                                                           
+G0046  START/STOP滚瓢栏肺 矫累钦聪促.                                                               
+G0047  傾僀僪儕儞僌摦嶌奐巒偟傑偟偨丅                                                               
+G0047  Started stabilization.                                                                       
+G0047  矪锣篈                                                                                 
+G0047  处于空转状态                                                                                 
+G0047  酒捞甸傅悼累阑 矫累沁嚼聪促.                                                                 
+G0048  傾僀僪儕儞僌摦嶌堦帪掆巭偟傑偡丅                                                             
+G0048  Pausing stabilization.                                                                       
+G0048  既氨锣                                                                                     
+G0048  暂停空转                                                                                     
+G0048  酒捞甸傅悼累阑 老矫沥瘤钦聪促.                                                               
+G0049  傾僀僪儕儞僌摦嶌嵞奐偟傑偟偨丅                                                               
+G0049  Restarted stabilization.                                                                     
+G0049  穝秨﹍锣                                                                                 
+G0049  重新开始空转                                                                                 
+G0049  酒捞甸傅悼累阑 犁矫累沁嚼聪促.                                                               
+G0050  傾僀僪儕儞僌摦嶌拞巭偟傑偟偨丅                                                               
+G0050  Canceled stabilization.                                                                      
+G0050  いゎ锣                                                                                     
+G0050  中止空转                                                                                     
+G0050  酒捞甸傅悼累阑 吝瘤沁嚼聪促.                                                                 
+G0051  傾僀僪儕儞僌摦嶌廔椆偟傑偟偨丅                                                               
+G0051  Completed stabilization.                                                                     
+G0051  锣挡                                                                                     
+G0051  空转结束                                                                                     
+G0051  酒捞甸傅悼累阑 辆丰沁嚼聪促.                                                                 
+G0052  Z幉惛搙僠僃僢僋摦嶌奐巒偟傑偟偨丅                                                            
+G0052  Z axis checking started.                                                                     
+G0052  タ秈︽Z禸弘浪代                                                                          
+G0052  正在进行Z轴精度检测                                                                          
+G0052  Z绵 沥档眉农悼累阑 矫累沁嚼聪促.                                                             
+G0053  Z幉惛搙僠僃僢僋摦嶌廔椆偟傑偟偨丅                                                            
+G0053  Z axis checking completed.                                                                   
+G0053  Z禸弘浪代Ч拨                                                                              
+G0053  Z轴精度检测完毕                                                                              
+G0053  Z绵 沥档眉农悼累阑 辆丰沁嚼聪促.                                                             
+G0054  僂僃僢僩僉乕僾摦嶌傪幚峴拞偱偡丅START/STOP儃僞儞偱摦嶌廔椆偟傑偡丅                           
+G0054  Press START/STOP to interrupt Keep-Wet cycle.                                                
+G0054  タ磅︽玂楞笆START/STOP秙挡玂楞笆                                                 
+G0054  正在执行保湿动作，按START/STOP钮结束保湿动作                                                 
+G0054  Keep-wet悼累阑 角青吝. START/STOP滚瓢栏肺 悼累辆丰.                                          
+G0055  僂僃僢僩僉乕僾摦嶌傪廔椆偟傑偟偨丅                                                           
+G0055  Keep-Wet cycle completed.                                                                    
+G0055  玂楞笆挡                                                                                 
+G0055  保湿动作结束                                                                                 
+G0055  Keep-wet悼累阑 辆丰沁嚼聪促.                                                                 
+G0056  僿傾儔僀儞崌傢偣傪幚峴偟傑偟偨丅                                                             
+G0056  Hairline adjusted.                                                                           
+G0056  膀非絬秸非Ч拨                                                                               
+G0056  基准线调准完毕                                                                               
+G0056  庆绢扼牢嘎勉阑 角青沁嚼聪促.                                                                 
+G0057  帺摦僿傾儔僀儞崌傢偣傪幚峴偟傑偟偨丅                                                         
+G0057  Auto hairline alignment executed.                                                            
+G0057  膀非絬笆秸非Ч拨                                                                           
+G0057  基准线自动调准完毕                                                                           
+G0057  磊悼庆绢扼牢嘎勉阑 角青沁嚼聪促.                                                             
+G0058  僿傾儔僀儞崌傢偣偺埵抲偑堎忢偱偡丅憖嶌偼柍岠偱偡丅                                           
+G0058  Hairline alignment position is irregular. Operation ignored.                                 
+G0058  膀非絬秸非竚钵盽秸非礚                                                                 
+G0058  基准线调准位置异常，调准无效                                                                 
+G0058  庆绢扼牢嘎勉狼 困摹啊 捞惑钦聪促. 炼累篮 公瓤涝聪促.                                         
+G0059  僇僢僩埵抲傪曗惓偟傑偟偨丅                                                                   
+G0059  Cut position adjusted.                                                                       
+G0059  ち澄竚非Ч拨                                                                             
+G0059  切割位置校正完毕                                                                             
+G0059  钠泼困摹甫 焊沥沁嚼聪促.                                                                     
+G0060   拲堄:                                 椙偗傟偽嵞搙幚峴偟偰壓偝偄丅                          
+G0060  WARNING:                               If correct, execute again.                            
+G0060  猔種                                 絋粄ご膥尿磅︽                                  
+G0060  注意：                                 确认后，仍可继续执行                                  
+G0060  林狼:                                  疙飞捞 嘎促搁 犁角青 秦 林绞矫坷.                     
+G0061  懍搙偺曄峏偑媫寖偱偡丅椙偗傟偽嵞搙F7儃僞儞傪墴偟偰壓偝偄丅                                   
+G0061  Speed change is sharp. If it is correct, press F7 button again.                              
+G0061  硉跑てび叫F7秙Ω秸俱                                                             
+G0061  速度变化太大，请按F7钮后再次调整                                                             
+G0061  加档函版捞 鞭拜钦聪促. 嘎促搁 促矫 F7滚瓢阑 喘矾 林绞矫坷.                                   
+G0062  僇僢僩懍搙傪曄峏偟傑偡丅                                                                     
+G0062  Changing feed speed.                                                                         
+G0062  э跑ち澄硉                                                                                 
+G0062  改变切割速度                                                                                 
+G0062  钠泼加档甫 函版钦聪促.                                                                       
+G0063  僴僀僩偺曗惓偑媫寖偱偡丅椙偗傟偽嵞搙F2儃僞儞傪墴偟偰壓偝偄丅                                 
+G0063  Height adjust is big. If it is correct, press F2 button again.                               
+G0063  蔼タび叫F2秙Ω秸俱                                                             
+G0063  高度校正太大，请按F2钮后再次调整                                                             
+G0063  窍捞飘焊沥捞 鞭拜钦聪促. 嘎促搁, F2滚瓢阑 促矫 喘矾 林绞矫坷.                                
+G0064  僴僀僩傪曗惓偟傑偡丅                                                                         
+G0064  Blade height adjusted.                                                                       
+G0064  タ蔼                                                                                 
+G0064  校正刀片高度                                                                                 
+G0064  喉饭捞靛 窍捞飘甫 焊沥钦聪促.                                                                
+G0065  僨僶僀僗僨乕僞偵僀儞僨僢僋僗抣傪僙僢僩偟傑偟偨丅                                             
+G0065  Y Index data for the device set.                                                             
+G0065  ち澄把计˙秈砞﹚Ч拨                                                                     
+G0065  切割参数的步进值设定完毕                                                                     
+G0065  叼官捞胶 单捞磐俊 牢郸胶摹甫 技泼沁嚼聪促.                                                   
+G0066  僀儞僨僢僋僗抣傪曗惓偟傑偟偨丅                                                               
+G0066  Index data adjusted.                                                                         
+G0066  ˙秈タЧ拨                                                                               
+G0066  步进值校正完毕                                                                               
+G0066  牢郸胶摹甫 焊沥沁嚼聪促.                                                                     
+G0067  曄峏懍搙偑堎忢偱偡丅                                                                         
+G0067  Changing feed speed irregular.                                                               
+G0067  э跑硉钵盽                                                                             
+G0067  改变后的速度异常                                                                             
+G0067  函版加档啊 捞惑钦聪促.                                                                       
+G0068  兤幉嵟廔埵抲寛傔曽岦偼壓慄偺偮偄偨儃僞儞偵偰峴偭偰壓偝偄丅                                   
+G0068  Last jog direction of 兤 axis must be by underlined button.                                  
+G0068  ノΤ购絬秙∕﹚禸程沧竚よ                                                         
+G0068  用有下划线的钮决定θ轴的最终位置方向                                                         
+G0068  ヨ绵 弥辆困摹搬沥规氢篮 关临捞 弊绢柳 滚瓢栏肺 角青 秦 林绞矫坷.                             
+G0069  Y幉嵟廔埵抲寛傔曽岦偼僼儘儞僩曽岦偱側偗傟偽偄偗傑偣傫丅                                      
+G0069  Last jog direction of Y axis must be front.                                                  
+G0069  Y禸程簿笆よゲ斗杆竚玡よ                                                            
+G0069  Y轴的最后移动方向必须指向装置前方                                                            
+G0069  Y绵 弥辆困摹 搬沥规氢篮 菊 规氢捞咯具 钦聪促.                                                
+G0070  僗僾儔僢僔儏僇僶乕傪暵偠偰壓偝偄丅                                                           
+G0070  Close splash cover.                                                                          
+G0070  闽超ň籠                                                                                   
+G0070  关闭防水盖                                                                                   
+G0070  胶敲贰矫 目滚甫 摧酒 林绞矫坷.                                                               
+G0071  ENTER儃僞儞偱幚峴偟傑偡丅                                                                    
+G0071  Press the ENTER button to execute.                                                           
+G0071  ENTER秙磅︽                                                                                
+G0071  按ENTER钮执行                                                                                
+G0071  ENTER滚瓢栏肺 角青钦聪促.                                                                    
+G0072  START/STOP儃僞儞偱摦嶌傪廔椆偟傑偡丅                                                         
+G0072  Press START/STOP Button to interrupt.                                                        
+G0072  START/STOP秙挡笆                                                                       
+G0072  按START/STOP钮结束动作                                                                       
+G0072  START/STOP滚瓢栏肺 悼累阑 辆丰钦聪促.                                                        
+G0073  偙偺憖嶌偼偱偒傑偣傫丅                                                                       
+G0073  Input not accepted.                                                                          
+G0073  块ぃ钡                                                                                 
+G0073  输入不能接受                                                                                 
+G0073  捞 炼累篮 且 荐 绝嚼聪促.                                                                    
+G0074  摦嶌拞偺偨傔偙偺婡擻偼巊偊傑偣傫丅                                                           
+G0074  Input disabled during process cycling.                                                       
+G0074  タ磅︽祘,块礚                                                                        
+G0074  正在执行程序，输入无效                                                                       
+G0074  悼累吝捞骨肺 捞 扁瓷篮 荤侩且 荐 绝嚼聪促.                                                   
+G0075  偙偺婡擻偼僆僾僔儑儞偺偨傔巊梡偱偒傑偣傫丅                                                   
+G0075  This optional function is disabled.                                                          
+G0075  赣妮Option匡拒礚                                                                     
+G0075  该功能属Option，选择无效                                                                     
+G0075  捞 扁瓷篮 可记栏肺 牢秦 荤侩且 荐 绝嚼聪促.                                                  
+G0076  婡擻僷僗偺偨傔摦嶌偱偒傑偣傫丅                                                               
+G0076  Function is bypass disabled.                                                                 
+G0076  砆既氨, 匡拒礚                                                                       
+G0076  功能已被暂停，选择无效                                                                       
+G0076  扁瓷菩胶肺 牢秦 悼累阂啊涝聪促.                                                              
+G0077  DAC儌乕僪偱偼偙偺婡擻偼巊偊傑偣傫丅                                                          
+G0077  DAC mode not use function.                                                                   
+G0077  DAC家Α柑赣礚                                                                          
+G0077  DAC模式里该功能无效                                                                          
+G0077  DAC葛靛俊辑绰 捞 扁瓷阑 荤侩且 荐 绝嚼聪促.                                                  
+G0078  暋悢僀儞僨僢僋僗偱偼偙偺婡擻偼巊偊傑偣傫丅                                                   
+G0078  This function is not available in multiple index mode.                                       
+G0078  確计˙秈兵ン赣礚                                                                   
+G0078  在复数步进条件下该功能无效                                                                   
+G0078  汗荐 牢郸胶俊辑绰 捞 扁瓷阑 荤侩且 荐 绝嚼聪促.                                              
+G0079  僷僗儚乕僪偑娫堘偭偰偄傑偡丅                                                                 
+G0079  Wrong password.                                                                              
+G0079  盞絏岿粇                                                                                     
+G0079  密码错误                                                                                     
+G0079  菩胶况靛啊 撇赋聪促.                                                                         
+G0080  僇僢僥傿儞僌丒僷儔儊乕僞偑堎忢偱偡丅                                                         
+G0080  Irregular cutting parameter.                                                                 
+G0080  ち澄把计钵盽                                                                                 
+G0080  切割参数异常                                                                                 
+G0080  钠泼 颇扼固磐啊 捞惑钦聪促.                                                                  
+G0081  僇僂儞僞乕傪僋儕傾偟偰壓偝偄丅                                                               
+G0081  Press counter clear.                                                                         
+G0081  癘计竟睲箂                                                                                   
+G0081  记数器清零                                                                                   
+G0081  墨款磐甫 努府绢 秦 林绞矫坷.                                                                 
+G0082  僇僂儞僞乕傪僋儕傾偟傑偟偨丅                                                                 
+G0082  Counter cleared.                                                                             
+G0082  癘计竟睲箂Ч拨                                                                               
+G0082  记数器清零完毕                                                                               
+G0082  墨款磐甫 努府绢沁嚼聪促.                                                                     
+G0083  C/T忋偺儚乕僋偼張棟嵪傒偱偡丅                                                                
+G0083  Workpiece on chuck table completed.                                                          
+G0083  矪瞶Ч拨                                                                     
+G0083  工作台上的加工物处理完毕                                                                     
+G0083  C/T惑狼 况农绰 贸府肯丰登菌嚼聪促.                                                           
+G0084  僨乕僞偑僙僢僩偝傟傑偟偨丅                                                                   
+G0084  Data set.                                                                                    
+G0084  把计砞﹚Ч拨                                                                                 
+G0084  参数设定完毕                                                                                 
+G0084  单捞磐啊 技泼登菌嚼聪促.                                                                     
+G0085  僨僶僀僗No.偑堎忢偱偡丅                                                                      
+G0085  Irregular device No.                                                                         
+G0085  ち澄把计No.钵盽                                                                              
+G0085  切割参数No.异常                                                                              
+G0085  叼官捞胶No.啊 捞惑钦聪促.                                                                    
+G0086  僔儏儈儗乕僔儑儞傪廔椆偟傑偟偨丅                                                             
+G0086  Complete of simulation.                                                                      
+G0086  家览笆挡                                                                                 
+G0086  模拟动作结束                                                                                 
+G0086  矫鼓饭捞记阑 辆丰沁嚼聪促.                                                                   
+G0087  僽儗乕僪偺僨乕僞傪曄峏偟傑偟偨丅                                                             
+G0087  Update blade data.                                                                           
+G0087  把计穝Ч拨                                                                             
+G0087  刀片参数更新完毕                                                                             
+G0087  喉饭捞靛 单捞磐甫 函版沁嚼聪促.                                                              
+G0088  儐乕僓乕僽儗乕僪偺斖埻偱偼偁傝傑偣傫丅                                                       
+G0088  Not user blade data area.                                                                    
+G0088  禬ノめ把计甧秖                                                                         
+G0088  超出用户刀片参数容量                                                                         
+G0088  荤侩磊喉饭捞靛狼 裹困啊 酒凑聪促.                                                            
+G0089  偙偺憖嶌偼偱偒傑偣傫丅EXIT儃僞儞傪墴偟偰壓偝偄丅                                             
+G0089  Input not accepted. Press EXIT button.                                                       
+G0089  块ぃ钡叫EXIT秙                                                                       
+G0089  输入不接受，请按EXIT钮                                                                       
+G0089  捞 炼累篮 且 荐 绝嚼聪促. EXIT滚瓢阑 喘矾 林绞矫坷.                                          
+G0090  僾儘僙僗僐儞僩儘乕儖僥乕僽儖偑慻傒崬傑傟偰偄傑偣傫丅                                         
+G0090  no process ctrl table                                                                        
+G0090  礚美                                                                                     
+G0090  无工艺表                                                                                     
+G0090  橇肺技胶 牧飘费矾 抛捞喉捞 绝嚼聪促.                                                         
+G0091  傾儔乕儉僉儍儞僙儖傪偟偰壓偝偄丅                                                             
+G0091  Press Alarm/Clr button.                                                                      
+G0091  牡厨秆埃                                                                                     
+G0091  警报解除                                                                                     
+G0091  舅恩努府绢甫 秒家 秦 林绞矫坷.                                                               
+G0092  僨乕僞傪曄峏偟傑偟偨丅揹尮傪OFF偟偰壓偝偄丅                                                  
+G0092  Data updated. Turn off machine.                                                              
+G0092  把计穝Ч拨叫ち耞筿方                                                                     
+G0092  参数更新完毕，请切断电源                                                                     
+G0092  单捞磐甫 函版沁嚼聪促. 傈盔阑 OFF秦 林绞矫坷.                                                
+G0093  僷僗儚乕僪傪僋儕傾偟傑偟偨丅                                                                 
+G0093  Password cleared.                                                                            
+G0093  盞絏砆睲埃                                                                                 
+G0093  密码已被清除                                                                                 
+G0093  菩胶况靛甫 努府绢沁嚼聪促.                                                                   
+G0094  僨僶僀僗僨乕僞偑堎忢偱偡丅                                                                   
+G0094  Irregular device data                                                                        
+G0094  ち澄把计钵盽                                                                                 
+G0094  切割参数异常                                                                                 
+G0094  叼官捞胶 单捞磐啊 捞惑钦聪促.                                                                
+G0095  僇僢僩弴彉(僠儍儞僱儖)偑堎忢偱偡丅                                                           
+G0095  Cutting sequence (channel) is irregular.                                                     
+G0095  ち澄抖(ち澄)钵盽                                                                         
+G0095  切割顺序(切割向)异常                                                                         
+G0095  钠泼盲澄 矫啮胶啊 捞惑钦聪促.                                                                
+G0096  僄傾乕僽儘乕摦嶌傪廔椆偟傑偟偨丅                                                             
+G0096  Air-Blow cycle completed.                                                                    
+G0096  砰瞓笆Ч拨                                                                             
+G0096  气体吹净动作完毕                                                                             
+G0096  俊绢 喉肺快 悼累阑 辆丰沁嚼聪促.                                                             
+G0097  斀揮昞帵偺僨乕僞偑晄揔愗偱偡丅                                                               
+G0097  The data indicated reverse is not good.                                                      
+G0097  盿Τ肅︹陪ボ把计礚                                                                       
+G0097  带有颜色显示的参数无效                                                                       
+G0097  馆傈 钎矫 单捞磐啊 何利例钦聪促.                                                             
+G0098  SPECIAL儌乕僪偑愝掕偝傟偰偄傑偣傫丅                                                          
+G0098  Special mode not set.                                                                        
+G0098  ゼ砞﹚SPECIAL家Α                                                                            
+G0098  未设定SPECIAL模式                                                                            
+G0098  SPECIAL葛靛啊 汲沥登绢 乐瘤 臼嚼聪促.                                                        
+G0099  傾儔僀儊儞僩偟偰壓偝偄丅                                                                     
+G0099  Do alignment.                                                                                
+G0099  叫癸非                                                                                       
+G0099  请对准                                                                                       
+G0099  倔扼牢刚飘 秦 林绞矫坷.                                                                      
+G0100  兤崌偣偟傑偟偨丅                                                                             
+G0100  兤 adjustment done.                                                                          
+G0100  よ秸非Ч拨                                                                               
+G0100  θ方向调准完毕                                                                               
+G0100  ヨ嘎勉阑 沁嚼聪促.                                                                           
+G0101  兤崌偣偺億僀儞僩偵堏摦偟偰嵞搙F5儃僞儞傪墴偟偰壓偝偄丅                                       
+G0101  Select a target for 兤 adjustment, then press F5 button.                                     
+G0101  匡﹚疭﹚ヘ夹よ秸非F5秙                                                           
+G0101  选定特定目标作θ方向调准，再按F5钮                                                           
+G0101  ヨ嘎勉器牢飘俊 捞悼 饶 F5滚瓢阑 促矫 喘矾 林绞矫坷.                                          
+G0102  ENTER儃僞儞偱僨乕僞傪峏怴偟傑偡丅                                                            
+G0102  Press ENTER to write data.                                                                   
+G0102  ENTER秙穝把计                                                                            
+G0102  按ENTER钮更新参数                                                                            
+G0102  ENTER滚瓢栏肺 单捞磐甫 盎脚钦聪促.                                                           
+G0103  僨乕僞傪曄峏偟傑偟偨丅                                                                       
+G0103  Data updated.                                                                                
+G0103  把计砆穝                                                                                 
+G0103  参数已被更新                                                                                 
+G0103  单捞磐甫 函版沁嚼聪促.                                                                       
+G0104  僼僅乕儅僢僩傪奐巒偟傑偟偨丅                                                                 
+G0104  Now Formatting.                                                                              
+G0104  タ磅︽Αて                                                                               
+G0104  正在执行格式化                                                                               
+G0104  器杆阑 矫累沁嚼聪促.                                                                         
+G0105  僼僅乕儅僢僩傪廔椆偟傑偟偨丅(1.25M)                                                          
+G0105  Formatting completed.(1.25M)                                                                 
+G0105  ΑてЧΘ  (1.25M)                                                                          
+G0105  格式化完成  (1.25M)                                                                          
+G0105  器杆阑 辆丰沁嚼聪促. (1.25M)                                                                 
+G0106  僪儔僀僽偵僨傿僗僋偑僙僢僩偝傟偰偄傑偣傫丅                                                   
+G0106  No diskette in drive.                                                                        
+G0106  臱笆竟柑礚硁絃                                                                               
+G0106  驱动器里无软盘                                                                               
+G0106  靛扼捞宏俊 叼胶南捞 绝嚼聪促.                                                                
+G0107  僨傿僗僋偑彂偒崬傒嬛巭偱偡丅                                                                 
+G0107  This diskette is write protected.                                                            
+G0107  硁絃窽ゎ糶                                                                                 
+G0107  软盘禁止写入                                                                                 
+G0107  叼胶南 扁废陛瘤汲沥捞 蹬乐嚼聪促.                                                            
+G0108  僨傿僗僋偑僼僅乕儅僢僩偝傟偰偄傑偣傫丅                                                       
+G0108  Diskette not formatted.                                                                      
+G0108  硁絃ゼΑて                                                                                 
+G0108  软盘未格式化                                                                                 
+G0108  叼胶南捞 器杆登绢 乐瘤 臼嚼聪促.                                                             
+G0109  僨傿僗僋偑堦攖偱偡丅僨傿僗僋傪擖傟姺偊偰START儃僞儞傪墴偟偰壓偝偄丅                          
+G0109  Diskette is full. Set a new diskette and press START button.                                 
+G0109  硁絃甧秖伐  传穝硁絃START秙                                                      
+G0109  软盘容量极限  更换新的软盘后，按START钮                                                      
+G0109  叼胶南捞 菜 谩嚼聪促. 叼胶农阑 背券 饶 START滚瓢阑 喘矾 林绞矫坷.                            
+G0110  彂偒崬傒嬛巭僼傽僀儖偱偡丅僨乕僞偺曄峏傪峴偊傑偣傫丅                                         
+G0110  Read only file.  Can't write data.                                                           
+G0110  赣ゅン窽ゎ糶  把计ぃ穝                                                                 
+G0110  该文件禁止写入  参数不能更新                                                                 
+G0110  扁废陛瘤 颇老涝聪促. 单捞磐 函版阑 角青且 荐 绝嚼聪促.                                       
+G0111  摨柤偺僼傽僀儖偑懚嵼偟偰偄傑偡丅嶍彍偟偰偐傜僐僺乕傪偟偰壓偝偄丅                             
+G0111  Same file name exists.  Delete it to copy.                                                   
+G0111  ゅン埃狡籹                                                                   
+G0111  文件名相同，消除后才能复制                                                                   
+G0111  悼疙狼 颇老捞 粮犁钦聪促. 昏力 饶 墨乔 秦 林绞矫坷.                                          
+G0112  僨乕僞偑尒偮偐傝傑偣傫丅                                                                     
+G0112  Data not Found.                                                                              
+G0112  把计ぃ                                                                                   
+G0112  参数不存在                                                                                   
+G0112  单捞磐甫 茫阑 荐 绝嚼聪促.                                                                   
+G0113  僨乕僞僼傽僀儖偑尒偮偐傝傑偣傫丅                                                             
+G0113  Data File not found.                                                                         
+G0113  把计ゅンぃ                                                                               
+G0113  参数文件不存在                                                                               
+G0113  单捞磐颇老阑 茫阑 荐 绝嚼聪促.                                                               
+G0114  僨傿僗僋偑堦攖偱偡丅僐僺乕傪拞巭偟傑偡丅                                                     
+G0114  Program capacity is full.                                                                    
+G0114  硁絃甧秖伐                                                                                 
+G0114  软盘容量极限                                                                                 
+G0114  叼胶南捞 菜 谩嚼聪促. 墨乔甫 吝瘤钦聪促.                                                     
+G0115  僶僢僋傾僢僾僼傽僀儖偑尒偮偐傝傑偣傫丅                                                       
+G0115  Not found find backup file.                                                                  
+G0115  称ゅンぃ                                                                               
+G0115  后备文件不存在                                                                               
+G0115  归诀颇老阑 茫阑 荐 绝嚼聪促.                                                                 
+G0116  僨乕僞偺僐僺乕傪廔椆偟傑偟偨丅                                                               
+G0116  Copying completed.                                                                           
+G0116  把计狡籹Ч拨                                                                                 
+G0116  参数复制完毕                                                                                 
+G0116  单捞磐 墨乔甫 辆丰沁嚼聪促.                                                                  
+G0117  僨乕僞偺儘乕僪傪幚峴拞偱偡丅                                                                 
+G0117  Loading data.                                                                                
+G0117  块把计                                                                                     
+G0117  输入参数                                                                                     
+G0117  单捞磐 肺爹吝涝聪促.                                                                         
+G0118  僨乕僞偺儘乕僪傪廔椆偟傑偟偨丅                                                               
+G0118  Loading completed.                                                                           
+G0118  把计块Ч拨                                                                                 
+G0118  参数输入完毕                                                                                 
+G0118  单捞磐 肺爹阑 辆丰沁嚼聪促.                                                                  
+G0119  僨乕僞偺僙乕僽傪幚峴拞偱偡丅                                                                 
+G0119  Saving data.                                                                                 
+G0119  タ纗把计                                                                                 
+G0119  正在存储参数                                                                                 
+G0119  单捞磐 技捞宏甫 角青吝涝聪促.                                                                
+G0120  僨乕僞偺僙乕僽傪廔椆偟傑偟偨丅                                                               
+G0120  Saving completed.                                                                            
+G0120  把计纗Ч拨                                                                                 
+G0120  参数存储完毕                                                                                 
+G0120  单捞磐 技捞宏甫 辆丰沁嚼聪促.                                                                
+G0121  僆乕僩僶僢僠傪奐巒偟傑偟偨丅                                                                 
+G0121  Autobatch started.                                                                           
+G0121  タ磅︽笆タ矪瞶                                                                         
+G0121  正在执行自动修正处理                                                                         
+G0121  坷配硅摹甫 矫累沁嚼聪促.                                                                     
+G0122  僆乕僩僶僢僠傪廔椆偟傑偟偨丅                                                                 
+G0122  Autobatch completed.                                                                         
+G0122  笆タ矪瞶Ч拨                                                                             
+G0122  自动修正处理完毕                                                                             
+G0122  坷配硅摹甫 辆丰沁嚼聪促.                                                                     
+G0123  僆乕僩僶僢僠偑僨傿僗僋偵尒偮偐傝傑偣傫丅                                                     
+G0123  Autobatch file not found.                                                                    
+G0123  硁絃柑⊿Τ笆タ矪瞶ゅン                                                                   
+G0123  软盘里没有自动修正处理文件                                                                   
+G0123  坷配硅摹颇老阑 茫阑 荐 绝嚼聪促.                                                             
+G0124  夋柺傪僐僺乕偟傑偡丅                                                                         
+G0124  Copying screen data.                                                                         
+G0124  狡籹礶把计                                                                                 
+G0124  复制画面参数                                                                                 
+G0124  拳搁阑 墨乔钦聪促.                                                                           
+G0125  夋柺僐僺乕廔椆偟傑偟偨丅                                                                     
+G0125  Copying screen data completed.                                                               
+G0125  礶把计狡籹Ч拨                                                                             
+G0125  画面参数复制完毕                                                                             
+G0125  拳搁墨乔甫 辆丰沁嚼聪促.                                                                     
+G0126  應掕傪廔椆偟傑偟偨丅                                                                         
+G0126  Measurement completed.                                                                       
+G0126  代秖Ч拨                                                                                     
+G0126  测量完毕                                                                                     
+G0126  螟沥阑 辆丰沁嚼聪促.                                                                         
+G0127  僀儞僨僢僋僗偺曄峏偼僒僽僀儞僨僢僋僗夋柺偱峴偭偰壓偝偄丅                                     
+G0127  Change index data in sub index screen.                                                       
+G0127  徊˙秈礶穝˙秈                                                                     
+G0127  在辅助步进画面更新步进值                                                                     
+G0127  牢郸胶函版篮 辑宏牢郸胶拳搁俊辑 角青 秦 林绞矫坷.                                            
+G0128  僽儗乕僪僴僀僩偺曄峏偼僒僽僀儞僨僢僋僗夋柺偱峴偭偰壓偝偄丅                                   
+G0128  Change blade height data in sub index screen.                                                
+G0128  徊˙秈礶穝蔼                                                                   
+G0128  在辅助步进画面更新刀片高度                                                                   
+G0128  喉饭捞靛 窍捞飘 函版篮 辑宏牢郸胶 拳搁俊辑 角青 秦 林绞矫坷.                                 
+G0129  僇僢僩懍搙偺曄峏偼僒僽僀儞僨僢僋僗夋柺偱峴偭偰壓偝偄丅                                       
+G0129  Change feed speed data in sub index screen.                                                  
+G0129  徊˙秈礶穝ち澄硉                                                                   
+G0129  在辅助步进画面更新切割速度                                                                   
+G0129  钠泼 加档 函版篮 辑宏牢郸胶 拳搁俊辑 角青 秦 林绞矫坷.                                       
+G0130  僇僢僩懍搙偺曄峏偼僒僽僀儞僨僢僋僗夋柺偱峴偭偰壓偝偄丅                                       
+G0130  Change feed speed data in sub index screen.                                                  
+G0130  徊˙秈礶穝ち澄硉                                                                   
+G0130  在辅助步进画面更新切割速度                                                                   
+G0130  钠泼 加档函版篮 辑宏牢郸胶拳搁俊辑 角青 秦 林绞矫坷.                                         
+G0131  僐僺乕愭僼傽僀儖柤偑堎忢偱偡丅                                                               
+G0131  File name of copy destination is irregular.                                                  
+G0131  確ゅン钵盽                                                                               
+G0131  复制文件名异常                                                                               
+G0131  汗荤 颇老疙捞 捞惑钦聪促.                                                                    
+G0132  僾儕僇僢僩偑僙僢僩偝傟偰偄傑偡丅懍搙曄峏偼柍岠偱偡丅                                         
+G0132  Precut set. Speed change is invalid.                                                         
+G0132  箇ち澄砆砞﹚硉э跑礚                                                                 
+G0132  预切割已被设定，速度改变无效                                                                 
+G0132  橇府钠捞 技泼登绢 乐嚼聪促. 加档函版篮 公瓤涝聪促.                                           
+G0133  僀儞僨僢僋僗摦嶌屻帺摦曗惓傪峴偭偰壓偝偄丅                                                   
+G0133  Press index button before auto adjustment.                                                   
+G0133  ˙秈笆叫笆タ˙秈                                                                 
+G0133  步进动作后，请自动校正步进值                                                                 
+G0133  牢郸胶滚瓢阑 穿弗 饶 磊悼焊沥阑 角青钦聪促.                                                  
+G0134  ENTER儃僞儞偱僨乕僞偑妋掕偟傑偡丅                                                            
+G0134  Press ENTER to confirm data.                                                                 
+G0134  ENTER秙玂把计                                                                            
+G0134  按ENTER钮保存参数                                                                            
+G0134  ENTER滚瓢栏肺 单捞磐甫 犬沥钦聪促.                                                           
+G0135  START/STOP儃僞儞偱摦嶌傪廔椆偟傑偡丅                                                         
+G0135  Press START/STOP button to finish.                                                           
+G0135  START/STOP秙挡笆                                                                       
+G0135  按START/STOP钮结束动作                                                                       
+G0135  START/STOP滚瓢栏肺 悼累阑 辆丰钦聪促.                                                        
+G0136  僾儕僇僢僩僨乕僞偑尒偮偐傝傑偣傫丅                                                           
+G0136  Precut data not found.                                                                       
+G0136  箇ち澄把计ぃ                                                                             
+G0136  预切割参数不存在                                                                             
+G0136  橇府钠单捞磐甫 茫阑 荐 绝嚼聪促.                                                             
+G0137  僽儗乕僪岎姺帪丄僶乕僐乕僪擖椡偑昁恵偱偡                                                     
+G0137  Barcode must be entered when changing blade.                                                 
+G0137  穝ゲ斗弄兵絏                                                                     
+G0137  更新刀片时必須读取条形码                                                                     
+G0137  喉饭捞靛 背券矫, 官内靛绰 鞘荐肺 涝仿秦具 钦聪促.                                            
+G0138  僼僅儖僟僷僗偺僼僅乕儅僢僩偑晄惓偱偡丅                                                       
+G0138  The format of the directory path is incorrect.                                               
+G0138  郎隔畖Α岿粇                                                                             
+G0138  文件夹路径的格式错误                                                                         
+G0138  弃歹 版肺狼 屈侥捞 肋给登菌嚼聪促.                                                           
+G0139  C/T儕儕乕僗OFF偟偰壓偝偄丅                                                                   
+G0139  Turn OFF chuck table release.                                                                
+G0139  叫沧ゎ肞叉篈                                                                         
+G0139  请终止工作台松脱状态                                                                         
+G0139  C/T副府胶甫 OFF秦 林绞矫坷.                                                                  
+G0140  儂僀儖僇僶乕傪暵偠偰壓偝偄丅                                                                 
+G0140  Close Wheel cover.                                                                           
+G0140  闽超縤近竛                                                                                   
+G0140  关闭磨轮罩                                                                                   
+G0140  荣目滚甫 摧酒 林绞矫坷.                                                                      
+G0141  妋擣:ENTER傪墴偡偲愙怗僙僢僩傾僢僾傪幚峴偟傑偡丅                                             
+G0141  Press ENTER button to start contact setup.                                                   
+G0141  絋粄:ENTER秙磅︽钡牟代蔼                                                               
+G0141  确认:按ENTER钮后，执行接触测高                                                               
+G0141  犬牢:ENTER甫 穿福搁 立盟悸诀阑 角青钦聪促.                                                   
+G0142  彂偒崬傒嬛巭僼傽僀儖偼儕僱乕儉弌棃傑偣傫丅                                                   
+G0142  Read only files can't be renamed.                                                            
+G0142  赣ゅン妮窽ゎ糶ゅンぃэ嘿                                                           
+G0142  该文件属禁止写入文件，不能更改名称                                                           
+G0142  扁废陛瘤颇老篮 捞抚阑 官曹 荐 绝嚼聪促.                                                      
+G0143  僨乕僞傪僋儕傾偟傑偟偨丅                                                                     
+G0143  Data is cleared.                                                                             
+G0143  把计砆睲箂                                                                                 
+G0143  参数已被清零                                                                                 
+G0143  单捞磐甫 努府绢沁嚼聪促.                                                                     
+G0144  尠旝嬀僇僶乕傪暵偠偰壓偝偄丅                                                                 
+G0144  Close micro scope cover.                                                                     
+G0144  闽超陪稬描籠                                                                                 
+G0144  关闭显微镜盖                                                                                 
+G0144  泅固版目滚甫 摧酒 林绞矫坷.                                                                  
+G0145  僐僺乕尦偺僼傽僀儖柤偑擖椡偝傟偰偄傑偣傫丅                                                   
+G0145  File name to be copied are not entered.                                                      
+G0145  方ゅンゼ块                                                                               
+G0145  源文件名未输入                                                                               
+G0145  墨乔且 颇老疙捞 涝仿登绢乐瘤 臼嚼聪促.                                                       
+G0146  僼僅乕儅僢僩弌棃傑偣傫丅僪儔僀僽/僨傿僗僋傪妋擣偟偰壓偝偄丅                                  
+G0146  Can't format. Check your drive/disk again.                                                   
+G0146  ぃΑて  叫絋粄臱笆竟/硁絃                                                                
+G0146  不能格式化  请确认驱动器/软盘                                                                
+G0146  器杆且 荐 绝嚼聪促. 靛扼捞宏/叼胶农甫 犬牢 秦 林绞矫坷.                                      
+G0147  慖戰崁栚偑娫堘偭偰偄傑偡丅                                                                   
+G0147  Selected item is invalid.                                                                    
+G0147  匡兜岿粇                                                                                     
+G0147  选项错误                                                                                     
+G0147  急琶亲格捞 肋 给 登菌嚼聪促.                                                                 
+G0148  僽儘僢僋埵抲崌傢偣傪偟偰壓偝偄丅                                                             
+G0148  Adjust block position.                                                                       
+G0148  叫秸非キ竚                                                                               
+G0148  请调准平台位置                                                                               
+G0148  喉废 困摹嘎勉阑 秦 林绞矫坷.                                                                 
+G0149  僽儘僢僋愝掕偑偳偪傜傕僼儔僢僩偵側偭偰偄傑偡丅                                               
+G0149  Both of block location set are flat.                                                         
+G0149  キА砞﹚キ                                                                         
+G0149  平台均可设定为平面形                                                                         
+G0149  喉废汲沥捞 剧率 促 敲阀（Flat）栏肺 登绢 乐嚼聪促.                                           
+G0150  Y幉僙僢僩傾僢僾傪奐巒偟傑偟偨丅                                                              
+G0150  Y-axis setup in progress.                                                                    
+G0150  タ磅︽Y禸代蔼                                                                              
+G0150  正在执行Y轴测高                                                                              
+G0150  Y绵 悸诀阑 矫累沁嚼聪促.                                                                     
+G0151  Y幉僙僢僩傾僢僾傪拞巭偟傑偟偨丅                                                              
+G0151  Y-axis setup canceled.                                                                       
+G0151  いゎY禸代蔼                                                                                  
+G0151  中止Y轴测高                                                                                  
+G0151  Y绵 悸诀阑 吝瘤沁嚼聪促.                                                                     
+G0152  Y幉僙僢僩傾僢僾傪廔椆偟傑偟偨丅                                                              
+G0152  Y-axis setup completed.                                                                      
+G0152  Y禸代蔼Ч拨                                                                                  
+G0152  Y轴测高完毕                                                                                  
+G0152  Y绵 悸诀阑 辆丰沁嚼聪促.                                                                     
+G0153  僗僺儞僪儖夞揮悢偑堎忢偱偡丅                                                                 
+G0153  Irregular spindle revolution.                                                                
+G0153  禸锣硉钵盽                                                                                 
+G0153  主轴转速异常                                                                                 
+G0153  胶巧甸雀傈荐啊 捞惑钦聪促.                                                                   
+G0154  僇僶乕傪暵偠偰壓偝偄丅START/STOP儃僞儞偱嵞奐偟傑偡丅                                         
+G0154  Close cover. Press START/STOP button to restart.                                             
+G0154  叫闽超玂臔籠  START/STOP秙瞷秨﹍                                                         
+G0154  请关闭保护盖  按START/STOP钮重现开始                                                         
+G0154  目滚甫 摧酒 林绞矫坷.START/STOP滚瓢栏肺 犁矫累钦聪促.                                        
+G0155  嵞搙幚峴偟偰壓偝偄丅                                                                         
+G0155  Execute one more time.                                                                       
+G0155  叫Ω磅︽                                                                                   
+G0155  请再次执行                                                                                   
+G0155  犁角青 秦 林绞矫坷.                                                                          
+G0156  偟偽傜偔偍懸偪壓偝偄丅僀僯僔儍儖傪峴偄傑偡丅                                                 
+G0156  Wait a moment to initialize.                                                                 
+G0156  祔单秈︽﹍て                                                                         
+G0156  稍等候，再进行初始化                                                                         
+G0156  泪矫 扁促妨 林绞矫坷. 捞聪既阑 角青钦聪促.                                                   
+G0157  僇僶乕傪暵偠偰壓偝偄丅                                                                       
+G0157  Close cover.                                                                                 
+G0157  叫闽超玂臔籠                                                                                 
+G0157  请关闭保护盖                                                                                 
+G0157  目滚甫 摧酒 林绞矫坷.                                                                        
+G0158  偟偽傜偔偍懸偪壓偝偄丅                                                                       
+G0158  Wait a moment.                                                                               
+G0158  叫祔单                                                                                       
+G0158  请稍等                                                                                       
+G0158  泪矫 扁促妨 林绞矫坷.                                                                        
+G0159  晄惓側No.偱偡丅                                                                              
+G0159  Wrong No.                                                                                    
+G0159  ぃ続No.                                                                                    
+G0159  不适合No.                                                                                    
+G0159  肋给等 No.涝聪促.                                                                            
+G0160  僿傾儔僀儞曗惓婡擻偼挷惍偮傑傒傪巊梡偟偰壓偝偄丅                                             
+G0160  Hairline adjust is not function.                                                             
+G0160  叫ノ秸俱秙秈︽膀非絬タ                                                                     
+G0160  请用调整钮进行基准线校正                                                                     
+G0160  庆绢扼牢 嘎勉扁瓷篮 炼沥 颊棱捞甫 荤侩 秦 林绞矫坷.                                          
+M0161  僾儕僇僢僩偑僉儍儞僙儖偝傟傑偟偨丅                                                           
+M0161  Precut is canceled.                                                                          
+M0161  箇ち澄砆                                                                               
+M0161  预切割已被取消                                                                               
+M0161  橇府钠捞 秒家登菌嚼聪促.                                                                     
+G0162  應掕揰2傪F5儃僞儞偵傛傝寛掕偟偰壓偝偄丅                                                      
+G0162  Press F5 button to select point 2.                                                           
+G0162  匡代﹚翴2F5秙                                                                          
+G0162  选取测定点2并按F5钮                                                                          
+G0162  螟沥痢2甫 F5滚瓢阑 喘矾 搬沥 秦 林绞矫坷.                                                    
+G0163  儅儖僠僀儞僨僢僋僗偺堊丄偙偙偱偼丄僗僩儕乕僩傾僕儍僗僩偱偒傑偣傫丅                           
+G0163  Street adjust cannot be done under multi index.                                              
+G0163  獶虫˙秈Ω矪ぃ秈︽ち澄笵秸俱                                                       
+G0163  因为非单一步进，此处不能进行切割道调整                                                       
+G0163  钢萍牢郸胶捞骨肺 咯扁辑绰 胶飘府飘 焊沥阑 且 荐 绝嚼聪促.                                    
+G0164  儚乕僋僒僀僘傑偨偼梋桾暆偑戝偒偡偓傑偡丅                                                     
+G0164  The work size or the margin is too big.                                                      
+G0164  へ┪糴秖び                                                                     
+G0164  加工物尺寸或宽度余量太大                                                                     
+G0164  况农荤捞令 肚绰 咯蜡气捞 呈公 女聪促.                                                        
+G0165  應掕揰1傪F5儃僞儞偵傛傝寛掕偟偰壓偝偄丅                                                      
+G0165  Press F5 button to select point 1.                                                           
+G0165  匡代﹚翴1F5秙                                                                          
+G0165  选取测定点1并按F5钮                                                                          
+G0165  螟沥痢1阑 F5滚瓢阑 喘矾 搬沥 秦 林绞矫坷.                                                    
+G0166  僽儗乕僪杹栒曗惓偺曄峏偼僒僽僀儞僨僢僋僗夋柺偱峴偭偰壓偝偄丅                                 
+G0166  Change blade wear adjustment data in sub index screen.                                       
+G0166  徊˙秈礶穝縤タ                                                           
+G0166  在辅助步进画面更新刀片磨耗的校正值                                                           
+G0166  喉饭捞靛 付葛焊沥狼 函版篮 辑宏牢郸胶 拳搁俊辑 角青 秦 林绞矫坷.                             
+G0167  僾儘僌儔儉儌乕僪偑愝掕偝傟偰偄傑偣傫丅                                                       
+G0167  Program mode not set.                                                                        
+G0167  PROGRAM家Αゼ砞﹚                                                                            
+G0167  PROGRAM模式未设定                                                                            
+G0167  橇肺弊伐葛靛啊 汲沥登绢 乐瘤 臼嚼聪促.                                                       
+G0168  C/T儕儕乕僗ON偟傑偟偨丅                                                                      
+G0168  Chuck table release ON.                                                                      
+G0168  矪肞叉篈                                                                           
+G0168  工作台处于松脱状态                                                                           
+G0168  C/T副府胶 ON沁嚼聪促.                                                                        
+G0169  C/T儕儕乕僗OFF偟傑偟偨丅                                                                     
+G0169  Chuck table release OFF.                                                                     
+G0169  沧ゎ肞叉篈                                                                         
+G0169  已终止工作台松脱状态                                                                         
+G0169  C/T副府胶 OFF沁嚼聪促.                                                                       
+G0170  C/T儕儕乕僗OFF偟偰壓偝偄丅                                                                   
+G0170  Turn OFF chuck table release.                                                                
+G0170  叫沧ゎ肞叉篈                                                                         
+G0170  请终止工作台松脱状态                                                                         
+G0170  C/T副府胶 OFF 秦 林绞矫坷.                                                                   
+G0171  拲堄:曗惓抣>0.001亱椙偗傟偽嵞搙寛掕偟偰壓偝偄丅(兤)                                          
+G0171  !:Correction>0.001亱. Press F button to set the position.(兤)                                
+G0171  タ禬0.001絋粄膥尿磅︽  ()                                                  
+G0171  校正值超出0.001°，确认后，仍可继续执行  (θ)                                                
+G0171  林狼:焊沥摹>0.001∑ 嘎促搁 促矫 搬沥 秦 林绞矫坷.(ヨ)                                        
+G0172  僗僺儞僪儖夞揮悢晄堦抳丄傕偆堦夞僙僢僩傾僢僾偟偰壓偝偄丅                                     
+G0172  Spindle revolution is inconsistent. Setup again.                                             
+G0172  禸锣硉ぃ璓叫Ω代蔼                                                                   
+G0172  主轴转速不一致，请再次测高                                                                   
+G0172  胶巧甸雀傈荐 阂老摹. 促矫 悸诀 秦 林绞矫坷.                                                  
+G0173  拲堄:'ENTER'儃僞儞偱幉偑僙僢僩傾僢僾埵抲傊堏摦偟傑偡丅                                       
+G0173  !Attention:press 'ENTER',axis start moving to setup point.                                   
+G0173  猔種:'ENTER'秙禸盢代蔼竚簿笆                                                       
+G0173  注意:按'ENTER'钮后，轴将向测高位置移动                                                       
+G0173  林狼:'ENTER'滚瓢栏肺 绵捞 悸诀困摹肺 捞悼钦聪促.                                             
+G0174  拲堄:'ENTER'儃僞儞偱幉偑尨揰埵抲傊堏摦偟傑偡丅                                               
+G0174  !Attention: Press 'ENTER' to move axis to original point.                                    
+G0174  猔種:'ENTER'秙禸盢﹍翴竚簿笆                                                     
+G0174  注意:按'ENTER'钮后，轴将向初始点位置移动                                                     
+G0174  林狼:'ENTER'滚瓢栏肺 绵捞 盔痢困摹肺 捞悼钦聪促.                                             
+G0175  妋擣:嵞搙C/T VAC儃僞儞傪墴偡偲幉偑強掕偺埵抲偵堏摦偟傑偡丅                                   
+G0175  !Attention: Press C/T VAC button to move axis to the fixed point.                            
+G0175  絋粄Ω痷秙禸盢簿笆砏﹚竚                                                 
+G0175  确认：再次按工作台真空钮，轴将移动到规定位置                                                 
+G0175  犬牢:促矫C/T 硅浓滚瓢阑 穿福搁 绵捞 家沥狼 困摹肺 捞悼钦聪促.                                
+G0176  僗僺儞僪儖傾僀僪儕儞僌拞偱偡丅                       屻偵嵞奐偟偰壓偝偄丅                    
+G0176  Spindle idling is not finished. Wait          to restart.                                    
+G0176  禸タ锣                                  叫祔单秨﹍                                 
+G0176  主轴正在空转                                  请稍等后再开始                                 
+G0176  胶巧甸 酒捞甸傅吝 涝聪促.                     唱吝俊 犁矫累 秦 林绞矫坷.                     
+G0177  偙傟埲忋偺搊榐偼弌棃傑偣傫丅                                                                 
+G0177  Cannot register anymore.                                                                     
+G0177  ぃ癘魁把计                                                                           
+G0177  不能记录更多的参数                                                                           
+G0177  捞 捞惑 殿废且 荐 绝嚼聪促.                                                                  
+G0178  僗僺儞僪儖傪OFF偟傑偡丅                                                                      
+G0178  Turning spindle OFF.                                                                         
+G0178  氨ゎ禸锣笆                                                                                 
+G0178  停止主轴转动                                                                                 
+G0178  胶巧甸阑 OFF钦聪促.                                                                          
+G0179  僿傾儔僀儞崌偣傪偟偰壓偝偄丅                                                                 
+G0179  Execute hairline alignment.                                                                  
+G0179  叫秸非膀非絬                                                                                 
+G0179  请调准基准线                                                                                 
+G0179  庆绢扼牢 嘎勉阑 秦 林绞矫坷.                                                                 
+G0180  僼僅乕儅僢僩傪廔椆偟傑偟偨丅(1.44M)                                                          
+G0180  Formatting completed.(1.44M)                                                                 
+G0180  ΑてЧΘ  (1.44M)                                                                          
+G0180  格式化完成  (1.44M)                                                                          
+G0180  器杆阑 辆丰沁嚼聪促. (1.44M)                                                                 
+G0181  僗僐乕僾僽儘乕ON偟傑偟偨丅                                                                   
+G0181  Scope blow ON.                                                                               
+G0181  タ秈︽陪稬描瞓笆                                                                       
+G0181  正在进行显微镜吹净动作                                                                       
+G0181  胶内橇 喉肺快ON沁嚼聪促.                                                                     
+G0182  僗僐乕僾僽儘乕OFF偟傑偟偨丅                                                                  
+G0182  Scope blow OFF.                                                                              
+G0182  陪稬描瞓笆氨ゎ                                                                           
+G0182  显微镜吹净动作停止                                                                           
+G0182  胶内橇 喉肺快OFF沁嚼聪促.                                                                    
+G0183  挷愡廔椆屻偵EXIT儃僞儞傪墴偟偰壓偝偄丅                                                       
+G0183  Press EXIT button after adjustment.                                                          
+G0183  秸俱ЧΘEXIT秙                                                                           
+G0183  调整完成后按EXIT钮                                                                           
+G0183  焊沥辆丰 饶 EXIT滚瓢阑 喘矾 林绞矫坷.                                                        
+G0184  僨僶僀僗僨乕僞夋柺偐僙僢僩傾僢僾僨乕僞夋柺傪奐偄偰壓偝偄                                     
+G0184  Open device data screen or setup data screen.                                                
+G0184  叫ゴ秨ち澄把计┪代蔼礶                                                                     
+G0184  请打开切割参数或测高画面                                                                     
+G0184  叼官捞胶 单捞磐拳搁捞唱 悸诀单捞磐 拳搁阑 凯绢 林绞矫坷.                                     
+G0185  僨傿儗僋僩儕偑堎忢偱偡丅                                                                     
+G0185  Irregular directory.                                                                         
+G0185  ヘ魁钵盽                                                                                   
+G0185  目录名异常                                                                                   
+G0185  叼泛配府啊 捞惑钦聪促.                                                                       
+G0186  兤崌傢偣傪峴偭偰壓偝偄丅                                                                     
+G0186  Execute 兤 adjustment.                                                                       
+G0186  叫秸非禸よ                                                                               
+G0186  请调准θ軸方向                                                                               
+G0186  ヨ嘎勉阑 秦 林绞矫坷.                                                                        
+G0187  倄幉JOG偵偰埵抲寛傔傪峴偭偰壓偝偄丅                                                          
+G0187  Execute positioning in Y axis JOG.                                                           
+G0187  叫ノ㈢禸苯磞笆∕﹚竚                                                                     
+G0187  请用Ｙ轴扫描动作决定位置                                                                     
+G0187  Y绵JOG俊辑 困摹搬沥阑 秦 林绞矫坷.                                                           
+G0188  僆乕僩僙僢僩傾僢僾偑愝掕偝傟偰偄傑偡丄旕愙怗婡擻傪'YES'偵偟偰壓偝偄丅                        
+G0188  Do the function that Auto-setup is established to 'YES'.                                     
+G0188  笆代蔼砆砞﹚叫砞﹚獶钡牟代蔼'YES'                                                      
+G0188  自动测高被设定，请设定非接触测高为'YES'                                                      
+G0188  坷配悸诀捞 汲沥登绢 乐绰 厚立盟扁瓷阑 'YES'肺 秦 林绞矫坷.                                   
+G0189  僇乕僜儖傪巜掕偺埵抲偵堏摦偝偣偰壓偝偄丅                                                     
+G0189  Move cursor to the designated position.                                                      
+G0189  簿笆夹﹚竚                                                                           
+G0189  移动光标至指定位置                                                                           
+G0189  目辑甫 瘤沥等 困摹肺 捞悼矫难 林绞矫坷.                                                      
+G0190  僨僶僀僗僨乕僞傪曄姺拞偱偡丅                                                                 
+G0190  Device data is being conversed.                                                              
+G0190  タ穝ち澄把计                                                                             
+G0190  正在更新切割参数                                                                             
+G0190  叼官捞胶 单捞磐甫 函券吝涝聪促.                                                              
+G0191  僨僶僀僗僨乕僞曄姺傪廔椆偟傑偟偨丅                                                           
+G0191  Device data conversion completed.                                                            
+G0191  ち澄把计穝Ч拨                                                                             
+G0191  切割参数更新完毕                                                                             
+G0191  叼官捞胶 单捞磐函券阑 辆丰沁嚼聪促.                                                          
+G0192  ROM巇條偺儌僨儖偱偼 偙偺斣崋埲崀偺僐儊儞僩傪巊梡偟傑偣傫丅                                   
+G0192  300 series (ROM model) do not use comments after this number.                                
+G0192  癸ㄏノROM诀τēセ腹絏弧ぃ続ノ                                                  
+G0192  对使用ROM的机型而言，本号码以后的说明不适用                                                  
+G0192  ROM荤剧 葛胆俊辑绰 捞 锅龋捞饶狼 内膏飘甫 荤侩窍瘤 臼嚼聪促.                                 
+G0193                                                                                               
+G0193                                                                                               
+G0193                                                                                               
+G0193                                                                                               
+G0193                                                                                               
+G0194                                                                                               
+G0194                                                                                               
+G0194                                                                                               
+G0194                                                                                               
+G0194                                                                                               
+G0195  僗僐乕僾僽儘乕偼摦嶌嬛巭偝傟傑偟偨丅                                                         
+G0195  Scope blow is stopped on your demand.                                                        
+G0195  陪稬描瞓笆砆窽ゎ                                                                       
+G0195  显微镜吹净动作已被禁止                                                                       
+G0195  胶内橇 喉肺快绰 悼累捞 陛瘤登菌嚼聪促.                                                       
+G0196  僗僐乕僾僽儘乕偼摦嶌壜擻偱偡丅                                                               
+G0196  Scope blow can be operated.                                                                  
+G0196  磅︽陪稬描瞓笆                                                                       
+G0196  可以执行显微镜吹净动作                                                                       
+G0196  胶内橇 喉肺快绰 悼累捞 啊瓷钦聪促.                                                           
+G0197                                                                                               
+G0197                                                                                               
+G0197                                                                                               
+G0197                                                                                               
+G0197                                                                                               
+G0198                                                                                               
+G0198                                                                                               
+G0198                                                                                               
+G0198                                                                                               
+G0198                                                                                               
+G0199                                                                                               
+G0199                                                                                               
+G0199                                                                                               
+G0199                                                                                               
+G0199                                                                                               
+G0200                                                                                               
+G0200                                                                                               
+G0200                                                                                               
+G0200                                                                                               
+G0200                                                                                               
+G0201                                                                                               
+G0201                                                                                               
+G0201                                                                                               
+G0201                                                                                               
+G0201                                                                                               
+G0202                                                                                               
+G0202                                                                                               
+G0202                                                                                               
+G0202                                                                                               
+G0202                                                                                               
+G0203                                                                                               
+G0203                                                                                               
+G0203                                                                                               
+G0203                                                                                               
+G0203                                                                                               
+G0204                                                                                               
+G0204                                                                                               
+G0204                                                                                               
+G0204                                                                                               
+G0204                                                                                               
+G0205                                                                                               
+G0205                                                                                               
+G0205                                                                                               
+G0205                                                                                               
+G0205                                                                                               
+G0206                                                                                               
+G0206                                                                                               
+G0206                                                                                               
+G0206                                                                                               
+G0206                                                                                               
+G0207                                                                                               
+G0207                                                                                               
+G0207                                                                                               
+G0207                                                                                               
+G0207                                                                                               
+G0208                                                                                               
+G0208                                                                                               
+G0208                                                                                               
+G0208                                                                                               
+G0208                                                                                               
+G0209                                                                                               
+G0209                                                                                               
+G0209                                                                                               
+G0209                                                                                               
+G0209                                                                                               
+G0210                                                                                               
+G0210                                                                                               
+G0210                                                                                               
+G0210                                                                                               
+G0210                                                                                               
+G0211                                                                                               
+G0211                                                                                               
+G0211                                                                                               
+G0211                                                                                               
+G0211                                                                                               
+G0212                                                                                               
+G0212                                                                                               
+G0212                                                                                               
+G0212                                                                                               
+G0212                                                                                               
+G0213                                                                                               
+G0213                                                                                               
+G0213                                                                                               
+G0213                                                                                               
+G0213                                                                                               
+G0214                                                                                               
+G0214                                                                                               
+G0214                                                                                               
+G0214                                                                                               
+G0214                                                                                               
+G0215                                                                                               
+G0215                                                                                               
+G0215                                                                                               
+G0215                                                                                               
+G0215                                                                                               
+G0216                                                                                               
+G0216                                                                                               
+G0216                                                                                               
+G0216                                                                                               
+G0216                                                                                               
+G0217                                                                                               
+G0217                                                                                               
+G0217                                                                                               
+G0217                                                                                               
+G0217                                                                                               
+G0218                                                                                               
+G0218                                                                                               
+G0218                                                                                               
+G0218                                                                                               
+G0218                                                                                               
+G0219                                                                                               
+G0219                                                                                               
+G0219                                                                                               
+G0219                                                                                               
+G0219                                                                                               
+G0220                                                                                               
+G0220                                                                                               
+G0220                                                                                               
+G0220                                                                                               
+G0220                                                                                               
+G0221                                                                                               
+G0221                                                                                               
+G0221                                                                                               
+G0221                                                                                               
+G0221                                                                                               
+G0222                                                                                               
+G0222                                                                                               
+G0222                                                                                               
+G0222                                                                                               
+G0222                                                                                               
+G0223                                                                                               
+G0223                                                                                               
+G0223                                                                                               
+G0223                                                                                               
+G0223                                                                                               
+G0224                                                                                               
+G0224                                                                                               
+G0224                                                                                               
+G0224                                                                                               
+G0224                                                                                               
+G0225                                                                                               
+G0225                                                                                               
+G0225                                                                                               
+G0225                                                                                               
+G0225                                                                                               
+G0226                                                                                               
+G0226                                                                                               
+G0226                                                                                               
+G0226                                                                                               
+G0226                                                                                               
+G0227                                                                                               
+G0227                                                                                               
+G0227                                                                                               
+G0227                                                                                               
+G0227                                                                                               
+G0228                                                                                               
+G0228                                                                                               
+G0228                                                                                               
+G0228                                                                                               
+G0228                                                                                               
+G0229                                                                                               
+G0229                                                                                               
+G0229                                                                                               
+G0229                                                                                               
+G0229                                                                                               
+G0230                                                                                               
+G0230                                                                                               
+G0230                                                                                               
+G0230                                                                                               
+G0230                                                                                               
+G0231                                                                                               
+G0231                                                                                               
+G0231                                                                                               
+G0231                                                                                               
+G0231                                                                                               
+G0232                                                                                               
+G0232                                                                                               
+G0232                                                                                               
+G0232                                                                                               
+G0232                                                                                               
+G0233                                                                                               
+G0233                                                                                               
+G0233                                                                                               
+G0233                                                                                               
+G0233                                                                                               
+G0234                                                                                               
+G0234                                                                                               
+G0234                                                                                               
+G0234                                                                                               
+G0234                                                                                               
+G0235                                                                                               
+G0235                                                                                               
+G0235                                                                                               
+G0235                                                                                               
+G0235                                                                                               
+G0236                                                                                               
+G0236                                                                                               
+G0236                                                                                               
+G0236                                                                                               
+G0236                                                                                               
+G0237                                                                                               
+G0237                                                                                               
+G0237                                                                                               
+G0237                                                                                               
+G0237                                                                                               
+G0238                                                                                               
+G0238                                                                                               
+G0238                                                                                               
+G0238                                                                                               
+G0238                                                                                               
+G0239                                                                                               
+G0239                                                                                               
+G0239                                                                                               
+G0239                                                                                               
+G0239                                                                                               
+G0240                                                                                               
+G0240                                                                                               
+G0240                                                                                               
+G0240                                                                                               
+G0240                                                                                               
+G0241                                                                                               
+G0241                                                                                               
+G0241                                                                                               
+G0241                                                                                               
+G0241                                                                                               
+G0242                                                                                               
+G0242                                                                                               
+G0242                                                                                               
+G0242                                                                                               
+G0242                                                                                               
+G0243                                                                                               
+G0243                                                                                               
+G0243                                                                                               
+G0243                                                                                               
+G0243                                                                                               
+G0244                                                                                               
+G0244                                                                                               
+G0244                                                                                               
+G0244                                                                                               
+G0244                                                                                               
+G0245                                                                                               
+G0245                                                                                               
+G0245                                                                                               
+G0245                                                                                               
+G0245                                                                                               
+G0246                                                                                               
+G0246                                                                                               
+G0246                                                                                               
+G0246                                                                                               
+G0246                                                                                               
+G0247                                                                                               
+G0247                                                                                               
+G0247                                                                                               
+G0247                                                                                               
+G0247                                                                                               
+G0248                                                                                               
+G0248                                                                                               
+G0248                                                                                               
+G0248                                                                                               
+G0248                                                                                               
+G0249                                                                                               
+G0249                                                                                               
+G0249                                                                                               
+G0249                                                                                               
+G0249                                                                                               
+G0250                                                                                               
+G0250                                                                                               
+G0250                                                                                               
+G0250                                                                                               
+G0250                                                                                               
+G0251                                                                                               
+G0251                                                                                               
+G0251                                                                                               
+G0251                                                                                               
+G0251                                                                                               
+G0252                                                                                               
+G0252                                                                                               
+G0252                                                                                               
+G0252                                                                                               
+G0252                                                                                               
+G0253                                                                                               
+G0253                                                                                               
+G0253                                                                                               
+G0253                                                                                               
+G0253                                                                                               
+G0254                                                                                               
+G0254                                                                                               
+G0254                                                                                               
+G0254                                                                                               
+G0254                                                                                               
+G0255                                                                                               
+G0255                                                                                               
+G0255                                                                                               
+G0255                                                                                               
+G0255                                                                                               
+G0256                                                                                               
+G0256                                                                                               
+G0256                                                                                               
+G0256                                                                                               
+G0256                                                                                               
+G0257                                                                                               
+G0257                                                                                               
+G0257                                                                                               
+G0257                                                                                               
+G0257                                                                                               
+G0258                                                                                               
+G0258                                                                                               
+G0258                                                                                               
+G0258                                                                                               
+G0258                                                                                               
+G0259                                                                                               
+G0259                                                                                               
+G0259                                                                                               
+G0259                                                                                               
+G0259                                                                                               
+G0260                                                                                               
+G0260                                                                                               
+G0260                                                                                               
+G0260                                                                                               
+G0260                                                                                               
+G0261                                                                                               
+G0261                                                                                               
+G0261                                                                                               
+G0261                                                                                               
+G0261                                                                                               
+G0262                                                                                               
+G0262                                                                                               
+G0262                                                                                               
+G0262                                                                                               
+G0262                                                                                               
+G0263                                                                                               
+G0263                                                                                               
+G0263                                                                                               
+G0263                                                                                               
+G0263                                                                                               
+G0264                                                                                               
+G0264                                                                                               
+G0264                                                                                               
+G0264                                                                                               
+G0264                                                                                               
+G0265  捠怣偱堎忢側僄儔乕偑敪惗偟傑偟偨丅                                                           
+G0265  Errors have been occurred to communication.                                                  
+G0265  硄獺祇ネ钵盽岿粇                                                                             
+G0265  通信发生异常错误                                                                             
+G0265  烹脚俊辑 捞惑茄 俊矾啊 惯积沁嚼聪促.                                                         
+G0266  捠怣偺弶婜壔偵幐攕偟傑偟偨丅                                                                 
+G0266  Communication initialize fault.                                                              
+G0266  硄︽﹍てア毖                                                                               
+G0266  通行初始化失败                                                                               
+G0266  烹脚 檬扁拳俊 角菩沁嚼聪促.                                                                  
+G0267  捠怣僷儔儊乕僞偵堎忢偑偁傝傑偡丅                                                             
+G0267  Errors have been occurred to communication parameter.                                        
+G0267  硄獺把计钵盽                                                                                 
+G0267  通信参数异常                                                                                 
+G0267  烹脚 颇扼固磐俊 捞惑捞 乐嚼聪促.                                                             
+G0268  T1僞僀儉傾僂僩偑敪惗偟傑偟偨丅                                                               
+G0268  T1 timeout has been occurred.                                                                
+G0268  T1禬岿粇                                                                                   
+G0268  T1超时错误                                                                                   
+G0268  T1 鸥烙酒眶捞 惯积沁嚼聪促.                                                                  
+G0269  T2僞僀儉傾僂僩偑敪惗偟傑偟偨丅                                                               
+G0269  T2 timeout has been occurred.                                                                
+G0269  T2禬岿粇                                                                                   
+G0269  T2超时错误                                                                                   
+G0269  T2 鸥烙酒眶捞 惯积沁嚼聪促.                                                                  
+G0270  憲怣儕僩儔僀僆乕僶僄儔乕偑敪惗偟傑偟偨丅                                                     
+G0270  Errors on transmission retry over has been occurred.                                         
+G0270  禬筁確祇癳獺Ω计                                                                         
+G0270  超过重复发送信息次数                                                                         
+G0270  犁价脚 坷滚 俊矾啊 惯积沁嚼聪促.                                                             
+G0271  愙廂悢悩挿搙堎忢                                                                             
+G0271  Data of irregular length received.                                                           
+G0271  钡Μ计沮钵盽                                                                             
+G0271  接收数据长度异常                                                                             
+G0271  肋给等 辨捞狼 单捞磐甫 荐脚沁嚼聪促.                                                         
+G0272  庴怣僨乕僞偵堎忢偑偁傝傑偡丅(R價僢僩)                                                        
+G0272  Irregular data (R-bit) received.                                                             
+G0272  钡Μ计沮钵盽(R bit)                                                                          
+G0272  接收数据异常(R bit)                                                                          
+G0272  荐脚 单捞磐俊 捞惑捞 乐嚼聪促.  (R-bit)                                                      
+G0273  庴怣僨乕僞偵堎忢偑偁傝傑偡丅(僽儘僢僋斣崋)                                                   
+G0273  Irregular data (block number) received.                                                      
+G0273  钡Μ计沮钵盽(计沮遏腹絏)                                                                     
+G0273  接收数据异常(数据块号码)                                                                     
+G0273  荐脚 单捞磐俊 捞惑捞 乐嚼聪促.  (喉废锅龋)                                                   
+G0274  T3僞僀儉傾僂僩偑敪惗偟傑偟偨                                                                 
+G0274  T3 timeout has been occurred.                                                                
+G0274  T3禬岿粇                                                                                   
+G0274  T3超时错误                                                                                   
+G0274  T3 鸥烙酒眶捞 惯积沁嚼聪促.                                                                  
+G0275  T4僞僀儉傾僂僩偑敪惗偟傑偟偨                                                                 
+G0275  T4 timeout has been occurred.                                                                
+G0275  T4禬岿粇                                                                                   
+G0275  T4超时错误                                                                                   
+G0275  T4 鸥烙酒眶捞 惯积沁嚼聪促.                                                                  
+G0276  捠怣張棟偱巕僾儘僙僗偺婲摦偵幐攕偟傑偟偨丅                                                   
+G0276  Failed to start child process in communication processing.                                   
+G0276  硄獺矪瞶い秈祘币笆ア毖                                                                     
+G0276  通信处理中子进程启动失败                                                                     
+G0276  烹脚贸府吝 内橇肺技胶 扁悼俊 角菩沁嚼聪促.                                                   
+G0277  夛榖僞僀儉傾僂僩偑敪惗偟傑偟偨丅                                                             
+G0277  Conversation timeout error.                                                                  
+G0277  禬氮丁                                                                                 
+G0277  超出回答时间                                                                                 
+G0277  雀拳 鸥烙酒眶捞 惯积沁嚼聪促.                                                                
+G0278  庴怣僨乕僞偵堎忢偑偁傝傑偡丅(僨僶僀僗ID)                                                     
+G0278  Irregular data (device ID) received.                                                         
+G0278  钡Μ计沮钵盽(砞称ID)                                                                         
+G0278  接收数据异常(设备ID)                                                                         
+G0278  荐脚单捞磐俊 捞惑捞 乐嚼聪促.  (叼官捞胶ID)                                                  
+G0279  庴怣僨乕僞偵堎忢偑偁傝傑偡丅(僗僩儕乕儉斣崋)                                                 
+G0279  Irregular data (stream No.) received.                                                        
+G0279  钡Μ计沮钵盽(瑈祘腹絏)                                                                       
+G0279  接收数据异常(流程号码)                                                                       
+G0279  荐脚单捞磐俊 捞惑捞 乐嚼聪促.  (胶飘覆 No.)                                                  
+G0280  庴怣僨乕僞偵堎忢偑偁傝傑偡丅(僼傽儞僋僔儑儞斣崋)                                             
+G0280  Irregular data (function No.) received.                                                      
+G0280  钡Μ计沮钵盽(腹絏)                                                                       
+G0280  接收数据异常(功能号码)                                                                       
+G0280  荐脚单捞磐俊 捞惑捞 乐嚼聪促.  (Func. No.)                                                   
+G0281  儅儖僠僽儘僢僋偺僨乕僞挿偑挿偡偓偰丄庴怣偱偒傑偣傫丅                                         
+G0281  Too long data of multi block. Can not received.                                              
+G0281  计沮遏筁ぃ钡Μ计沮                                                             
+G0281  多重数据块长度过长，不能接收数据                                                             
+G0281  钢萍喉废狼 单捞磐 辨捞啊 呈公 辨绢辑 荐脚且 荐 绝嚼聪促.                                     
+G0282  捠怣僨乕僞惂屼僨乕僞僼傽僀儖偵堎忢偑偁傝傑偡丅                                               
+G0282  Errors have been occurred to communication data control file.                                
+G0282  硄獺计沮北ゅン钵盽                                                                         
+G0282  通信数据控制文件异常                                                                         
+G0282  烹脚单捞磐 力绢单捞磐颇老俊 捞惑捞 乐嚼聪促.                                                 
+G0283  捠怣僨乕僞惂屼僨乕僞僼傽僀儖偐傜巜掕偝傟偨僙僋僔儑儞偑尒偮偐傝傑偣傫丅                       
+G0283  The designated section not found from communication data control file.                       
+G0283  硄獺计沮北ゅンいゼ祇瞷﹚虫じ                                                             
+G0283  通信数据控制文件中未发现指定单元                                                             
+G0283  烹脚单捞磐 力绢单捞磐颇老肺何磐 瘤沥等 冀记阑 茫阑 荐 绝嚼聪促.                              
+G0284  捠怣儊僢僙乕僕僼傽僀儖偺彂偒崬傒偵幐攕偟傑偟偨丅                                             
+G0284  Failed to write communication message files.                                                 
+G0284  硄獺獺ゅン糶ア毖                                                                         
+G0284  通信信息文件写入失败                                                                         
+G0284  烹脚 皋矫瘤颇老 扁废俊 角菩沁嚼聪促.                                                         
+G0285  ENTER儃僞儞偱僨乕僞傪嶍彍偟傑偡丅                                                            
+G0285  Press ENTER to delete this data.                                                             
+G0285  ENTER秙埃把计                                                                            
+G0285  按ENTER钮消除参数                                                                            
+G0285  ENTER滚瓢阑 穿福搁 单捞磐甫 昏力钦聪促.                                                      
+G0286  埵抲曄峏僨乕僞偑戝偒偡偓傑偡丅                                                               
+G0286  Position change data is large.                                                               
+G0286  竚跑把计筁                                                                             
+G0286  位置变更参数过大                                                                             
+G0286  困摹函版单捞磐啊 呈公 女聪促.                                                                
+G0287  ENTER儃僞儞傪墴偟偰壓偝偄丅兤幉偑儘乕僥乕僔儑儞偟傑偡丅                                      
+G0287  Press ENTER button to rotate 兤-axis.                                                        
+G0287  叫ENTER秙禸臂锣                                                                          
+G0287  请ENTER钮，θ轴旋转                                                                          
+G0287  ENTER滚瓢阑 喘矾 林绞矫坷.ヨ绵捞 雀傈钦聪促.                                                 
+G0288  儂僗僩傊儊僢僙乕僕憲怣奐巒偟傑偟偨                                                           
+G0288  Start. Message Send to HOST.                                                                 
+G0288  秨﹍诀祇癳獺                                                                           
+G0288  开始向主机发送信息                                                                           
+G0288  龋胶飘俊 皋矫瘤甫 价脚矫累钦聪促.                                                            
+G0289  儂僗僩傛傝儊僢僙乕僕憲怣偵懳偟偰偺惓忢庴怣墳摎傪庴偗庢傝傑偟偨丅                             
+G0289  Received Normal Response from HOST.                                                          
+G0289  祇癳獺Μ癳獺诀い眔絋粄                                                     
+G0289  发送信息已收到的回送信息在主机中得到确认                                                     
+G0289  龋胶飘肺何磐 皋矫瘤 价脚俊 措秦 沥惑荐脚览翠阑 罐疽嚼聪促.                                   
+G0290  儂僗僩傛傝儊僢僙乕僕憲怣偵懳偟偰偺庴怣僄儔乕墳摎傪庴偗庢傝傑偟偨丅                           
+G0290  Received Error Response from HOST.                                                           
+G0290  祇癳獺钡Μ钵盽癳獺诀い眔絋粄                                                   
+G0290  发送信息接收异常的回送信息在主机中得到确认                                                   
+G0290  龋胶飘肺何磐 皋矫瘤 价脚俊 措秦 荐脚俊矾览翠阑 罐疽嚼聪促.                                   
+G0291  儖乕僾僶僢僋憲怣傪奐巒偟傑偟偨丅                                                             
+G0291  Start. LoopBack Test Message Send.                                                           
+G0291  秨﹍祇癳癳代刚獺                                                                         
+G0291  开始发送回送测试信息                                                                         
+G0291  风橇归 价脚阑 矫累沁嚼聪促.                                                                  
+G0292  儖乕僾僶僢僋憲怣偵懳偡傞惓忢墳摎傪庴偗庢傝傑偟偨丅                                           
+G0292  Received LoopBack Return Message.                                                            
+G0292  癳代刚獺タ盽钡Μ眔絋粄                                                               
+G0292  回送测试信息的正常接收得到确认                                                               
+G0292  风橇归 价脚俊 措茄 沥惑览翠阑 罐疽嚼聪促.                                                    
+G0293  憰抲傛傝偺僨僶僀僗僨乕僞傾僢僾儘乕僪傪奐巒偟傑偟偨丅                                         
+G0293  Start. Device Data Upload to HOST.                                                           
+G0293  ち澄诀ち澄把计更秨﹍                                                                     
+G0293  切割机的切割参数上载开始                                                                     
+G0293  厘摹肺何磐 叼官捞胶单捞磐 诀肺靛甫 矫累沁嚼聪促.                                             
+G0294  憰抲傛傝偺僨僶僀僗僨乕僞傾僢僾儘乕僪偱惓忢墳摎傪庴偗庢傝傑偟偨丅                             
+G0294  Received Normal Response of Device Data Upload to HOST.                                      
+G0294  ち澄诀ち澄把计更タ盽獺眔絋粄                                                       
+G0294  切割机的切割参数上载正常的信息得到确认                                                       
+G0294  厘摹肺何磐 叼官捞胶单捞磐 诀肺靛 沥惑览翠阑 罐疽嚼聪促.                                      
+G0295  憰抲傛傝偺僨僶僀僗僨乕僞傾僢僾儘乕僪偱僄儔乕墳摎傪庴偗庢傝傑偟偨丅                           
+G0295  Received Error Response of Device Data Upload to HOST.                                       
+G0295  ち澄诀ち澄把计更钵盽獺眔絋粄                                                       
+G0295  切割机的切割参数上载异常的信息得到确认                                                       
+G0295  厘摹肺何磐 叼官捞胶单捞磐 诀肺靛 俊矾览翠阑 罐疽嚼聪促.                                      
+G0296  憰抲傛傝偺僨僶僀僗僨乕僞僟僂儞儘乕僪傪奐巒偟傑偟偨丅                                         
+G0296  Start. Device Data Download from HOST.                                                       
+G0296  ち澄诀ち澄把计更秨﹍                                                                     
+G0296  切割机的切割参数下载开始                                                                     
+G0296  厘摹肺何磐 叼官捞胶单捞磐 促款肺靛甫 矫累沁嚼聪促.                                           
+G0297  憰抲傛傝偺僨僶僀僗僨乕僞僟僂儞儘乕僪偱惓忢墳摎傪庴偗庢傝傑偟偨丅                             
+G0297  Normal response of device data download received from HOST.                                  
+G0297  ち澄诀ち澄把计更タ盽獺眔絋粄                                                       
+G0297  切割机的切割参数下载正常的信息得到确认                                                       
+G0297  厘摹肺何磐 叼官捞胶单捞磐 促款肺靛 沥惑览翠阑 罐疽嚼聪促.                                    
+G0298  憰抲傛傝偺僨僶僀僗僨乕僞僟僂儞儘乕僪偱僄儔乕墳摎傪庴偗庢傝傑偟偨丅                           
+G0298  Error response of device data download received from HOST.                                   
+G0298  ち澄诀ち澄把计更钵盽獺眔絋粄                                                       
+G0298  切割机的切割参数下载异常的信息得到确认                                                       
+G0298  厘摹肺何磐 叼官捞胶单捞磐 促款肺靛 俊矾览翠阑 罐疽嚼聪促.                                    
+G0299                                                                                               
+G0299                                                                                               
+G0299                                                                                               
+G0299                                                                                               
+G0299                                                                                               
+G0300                                                                                               
+G0300                                                                                               
+G0300                                                                                               
+G0300                                                                                               
+G0300                                                                                               

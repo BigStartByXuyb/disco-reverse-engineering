@@ -1,0 +1,329 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+
+INCLUDE=$INC_SDS_ENA:1
+INCLUDE=$INC_INDEX_THETA_DIS:1
+INCLUDE=$INC_INDEX_JOG_DIS:1
+INCLUDE=$INC_INDEX_CST_ENA:1
+INCLUDE=$INC_DIR_ALL_ENA:1
+
+%%5 CmdToIPU "DISPLAY -1",%%5 CmdToIPU "wndset hide"
+
+?if NCMP #SDF_PORT 1
+?if NCMP #DEV_SELECTED 1
+SSET $DEV_DIR1 $DEV_DIR:1,SSET $TMP_DEV_NO1 $TMP_DEV_NO:1,SSET $DEV_NO1 $DEV_NO:1
+NSET #DEV_SELECTED 0
+?endif
+?elseif NCMP #SDF_PORT 2
+?if NCMP #DEV_SELECTED 1
+SSET $DEV_DIR2 $DEV_DIR:1,SSET $TMP_DEV_NO2 $TMP_DEV_NO:1,SSET $DEV_NO2 $DEV_NO:1
+NSET #DEV_SELECTED 0
+?endif
+?endif
+
+!キャリアステータスでLORDPORT3の内容変更可否を調整、関数は#RESERVE_DISABLE1,2 と　#CHANGE_DISABLE1,2、#BUTTON_TYPE1、2 (予約ボタンタイプ) を生成
+%%0 UpdateLordport3sdfVari
+
+@MAIN
+ENABLE  *02,*04,*05,*06,*07
+DISABLE *01,*03,*08,*09,*10
+
+ENABLE  *54,*55,*56,*57
+DISABLE ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0, 1260,  40,"ロードポート操作",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+! ----------------------------------------------------------------------------------------------------------------- !
+!												ﾎﾟｰﾄ1 (Lower)														!
+! ----------------------------------------------------------------------------------------------------------------- !
+!?if NCMP #FINISHED1 0
+^F02,^F01,110,320, 965, 300,"ポート１"
+!?else
+!	^F05,^F01, 20,270,840,230," ポート１ 終了  ",, "NWH","RGB","NBK",255,255,255,#FPB_DISP_R,#FPB_DISP_G,#FPB_DISP_B
+!?endif
+
+!多品種使う
+?if NCMP #PORT1_MULTI_DEV 0
+^L01,^F02,120,350, 120,  20,"ディレクトリ",
+^L02,^L01,120,375, 120,  20,"デバイスNo.",
+?else
+^L03,^F02,120,350, 275,  20,"多品種デバイスデータ選択中",
+?endif
+
+?if NCMP #DATA_SETTING 0
+^L04,^F02,120,425, 100,  20,"クランプ"
+^L05,^L04,120,450, 100,  20,"ドック"
+^L06,^L05,120,475, 100,  20,"キャリア"
+^L07,^L06,120,500, 100,  20,"アクセスモード",
+
+! CMS
+^L08,^L04,460,425, 100,  20,"ステータス",
+^L09,^L08,460,450, 100,  20,"キャリア関連",
+^L10,^L09,460,475, 100,  20,"予約状態",
+^L11,^L10,460,500, 100,  20,"キャリアID",
+^L12,^L08,770,425, 160,  20,"   CMSステータス",
+^L13,^L12,770,450,  80,  20,"ID",
+^L14,^L13,770,475,  80,  20,"MAP",
+^L15,^L14,770,500,  80,  20,"CAS",
+?else
+^L21,^F02,120,425, 120,  20,"ハイト補正",
+^L22,^L21,195,450,  45,  20,"Z1:",
+^L23,^L21,195,475,  45,  20,"Z2:",
+^L24,^L21,120,500, 120,  20,"送り速度: 変更",
+^L124,^L24,140,520, 100,  20,""
+
+^L25,^L24,120,545, 120,  20,"キャリア段数",
+^L26,^L25,195,565,  45,  20,"開始",
+^L27,^L25,325,565,  45,  20,"終了",
+
+^F03,^F02,690,440, 365,  95,"インスペクション段数",
+^L28,^F03,710,470, 110,  20,"初回",
+^L29,^L28,850,470, 110,  20,"以降",
+^L30,^L28,975,500,  55,  20,"段毎",
+
+?if NCMP #BUTTON_TYPE1 0
+^B22,^F02,690,340, 134,  70,"ポート1\n予約"      ,,,,,#RESERVE_DISABLE1
+?else
+!_GEM300_NO_CANCEL_AFTER_RESERVE
+!^B23,^F08,540,285,134, 70,"ポート1\nキャンセル",,,,,
+^B23,^F02,690,340, 134,  70,"ポート1\nキャンセル",,,,,#RESERVE_DISABLE1
+?endif
+
+?endif
+
+^F04,^F03,1118,435, 140, 150,"表示切替"
+^B18,^F04,1128,460, 120,  50,"SETTING"	,FONT1,,,,#DATA_SETTING
+^B19,^F04,1128,525, 120,  50,"STATUS"	,FONT1,,,,#STATUS_DISP
+
+@FIELD
+^L00,,  5,  0, 1260,  40,"Operation of Load Port",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+! ----------------------------------------------------------------------------------------------------------------- !
+!												ﾎﾟｰﾄ1														!
+! ----------------------------------------------------------------------------------------------------------------- !
+!?if NCMP #FINISHED1 0
+^F02,^F01,110,320, 965, 300,"Port #1"
+!?else
+!	^F05,^F01, 20,270,840,230," Port #1 Finished ",, "NWH","RGB","NBK",255,255,255,#FPB_DISP_R,#FPB_DISP_G,#FPB_DISP_B
+!?endif
+
+
+?if NCMP #PORT1_MULTI_DEV 0
+^L01,^F02,120,350, 120,  20,"Directory",
+^L02,^L01,120,375, 120,  20,"Device No.",
+?else
+^L03,^F02,120,350, 275,  20,"Multi Device Selected",
+?endif
+
+?if NCMP #DATA_SETTING 0
+! STATUS表示画面
+^L04,^F02,120,425, 100,  20,"Clamp"
+^L05,^L04,120,450, 100,  20,"Dock"
+^L06,^L05,120,475, 100,  20,"Carrier"
+^L07,^L06,120,500, 100,  20,"Access Mode",
+! CMS
+^L08,^L04,460,425, 100,  20,"Status",
+^L09,^L08,460,450, 100,  20,"Association",
+^L10,^L09,460,475, 100,  20,"Reservation",
+^L11,^L10,460,500, 100,  20,"CarrierID",
+^L12,^L08,770,425, 160,  20,"   CMS Status",
+^L13,^L12,770,450,  80,  20,"ID",
+^L14,^L13,770,475,  80,  20,"MAP",
+^L15,^L14,770,500,  80,  20,"CAS",
+?else
+^L21,^F02,120,425, 120,  20,"Height adj.",
+^L22,^L21,195,450,  45,  20,"Z1:",
+^L23,^L21,195,475,  45,  20,"Z2:",
+^L24,^L21,120,500, 120,  20,"Feed speed:",
+^L124,^L24,140,520, 100,  20,"   change"
+
+^L25,^L24,120,545, 120,  20,"Cassette：",
+^L26,^L25,195,565,  45,  20,"Start",
+^L27,^L25,325,565,  45,  20,"End",
+
+^F03,^F02,690,440, 365,  95,"Inspection slot no",
+^L28,^F03,710,470, 110,  20,"First",
+^L29,^L28,850,470, 110,  20,"Every",
+^L30,^L28,975,500,  55,  20,"Slot",
+
+?if NCMP #BUTTON_TYPE1 0
+^B22,^F02,690,340, 134,  70,"Port1\nReserve",,,,,#RESERVE_DISABLE1
+?else
+!_GEM300_NO_CANCEL_AFTER_RESERVE
+!^B23,^F08,540,285,134, 70,"Port1\nCancel",,,,,
+^B23,^F02,690,340, 134,  70,"Port1\nCancel" ,,,,,#RESERVE_DISABLE1
+?endif	
+
+?endif
+
+^F04,^F03,1118,435, 140, 150,"Change Disp."
+^B18,^F04,1128,460, 120,  50,"SETTING"	,FONT1,,,,#DATA_SETTING
+^B19,^F04,1128,525, 120,  50,"STATUS"	,FONT1,,,,#STATUS_DISP
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+! ----------------------------------------------------------------------------------------------------------------- !
+!												ﾎﾟｰﾄ1  (Lower)														!
+! ----------------------------------------------------------------------------------------------------------------- !
+?if NCMP #PORT1_MULTI_DEV 0
+?if NCMP #STATUS_DISP 1
+^T01,,240,345, 225,  25,DEV_DIR1   ,S,25,*,#STATUS_DISP,,RYL,,,
+^T02,,240,370, 225,  25,TMP_DEV_NO1,S,25,*,#STATUS_DISP,,RYL,,,
+?else
+^T01,,240,345, 225,  25,DEV_DIR1   ,S,25,*,#DEVICE_DISABLE1,,RYL,,,
+^T02,,240,370, 225,  25,TMP_DEV_NO1,S,25,*,#DEVICE_DISABLE1,,RYL,,,
+?endif
+?endif
+
+?if NCMP #DATA_SETTING 0
+^T04,,220,420, 225,  25,LCL_LP_CLAMP[#LP_CLAMP_SH[1]],S,20,*,2,,RYL,,,
+^T05,,220,445, 225,  25,LCL_LP_DOCK[#LP_DOCK_SH[1]]  ,S,20,*,2,,RYL,,,
+^T06,,220,470, 225,  25,LCL_LP_CST[#LP_CST_SH[1]]    ,S,20,*,2,,RYL,,,
+^T07,,220,495, 225,  25,LCL_LP_MODE[1]:2             ,S,20,*,2,,RYL,,,
+!_ACCESS_NO_CHANGE禁止機能
+?if NCMP #OP_ACCESS_NO_CHANGE 1
+?else	
+^B30,^T07,240,525, 180,  25,"AUTO<->MANUAL"
+?endif	
+! CMS
+^T08,,560,420, 195,  25,LCL_LP_STAT[1]:2  ,S,20,*,2,,RYL,,,
+^T09,,560,445, 195,  25,LCL_A_STAT[1]:2   ,S,20,*,2,,RYL,,,
+^T10,,560,470, 195,  25,LCL_R_STAT[1]:2   ,S,20,*,2,,RYL,,,
+^T11,,560,495, 195,  25,PortCarrierID[0]:2,S,32,*,2,,RYL,,,
+^B33,^T11,580,525, 180,  25,"RESERVE<->CANCEL"
+
+^T13,,850,445, 195,  25,LCL_CID_STAT[1]:2 ,S,20,*,2,,RYL,,,
+^T14,,850,470, 195,  25,LCL_SM_STAT[1]:2  ,S,20,*,2,,RYL,,,
+^T15,,850,495, 195,  25,LCL_CA_STAT[1]:2  ,S,20,*,2,,RYL,,,
+?else
+
+^T22,,240,445, 100,  25,LCL_TMP_HEIGHT[ 1],N,7.3,MM,0,,RYL,GE=-100000,LE=100000,
+^L32,^T22,345,450,  45,  20,MM[0],
+^T23,,240,470, 100,  25,LCL_TMP_HEIGHT2[1],N,7.3,MM,0,,RYL,GE=-100000,LE=100000,
+^L33,^T23,345,475,  45,  20,MM[0],
+^T24,,240,495, 100,  25,LCL_TMP_SPEED[  1],N,7.3,MM,0,,RYL,GE=0,LE=#MAX_SPEED[0],
+^L34,^T24,345,500,  65,  20,MMS[0],
+
+!^C03,^F05,170,460,100,400,CASSET_STAR_PORT1,B,2,*,,25,, ,,#CHANGE_DISABLE1
+^C01,^L26,250,560, 110, 400,RSV_STAR_PORT1,N,2,*,,25,,1,,#CHANGE_DISABLE1
+^D01,^C01,#CST_SELECT_NO[0],,26
+
+!^C04,^F05,340,460,100,400,CASSET_END_PORT1,B,2,*,,25,, ,,#CHANGE_DISABLE1
+^C02,^L27,380,560, 110, 400,RSV_END_PORT1,N,2,*,,25,,1,,#CHANGE_DISABLE1
+^D01,^C02,#CST_SELECT_NO[0],,26
+
+! ｷｬﾘｱ搬入
+!カセット交換ボタンと位置交換
+!^B34,^F08,710,285,134, 70,"",FONT7,1211				!Start
+^B34,^F08,1118,170, 134,  70,"",FONT7,1211				!Start
+
+^B11,^F02,525,340, 134,  70,"",FONT7,20420,		!Device Data(Port #1)
+!未対応
+!^B26,^F1,540,285,134, 70,"",FONT7,1813,         !multi device
+
+
+?endif
+
+! ---------------------------------------------------------------------------------------------------------------- 	!
+!												インスペクション															!
+! ----------------------------------------------------------------------------------------------------------------- !
+! ================================================ ポート1  (Lower)================================================== !
+?if NCMP #DATA_SETTING 1
+!First
+!_1ST_INDPECTION_ON
+?if NCMP #INSPECT_ON 1
+^L08,^F06,730,495, 110,  30,"Set 1st work",FONT01,0,"NBL",5,,3,
+?else
+^C03,^L28,710,495, 110, 350,RSV_INSPFIRST_PORT1,N,2,*,,25,,1,,#CHANGE_DISABLE1
+?endif
+^D01,^C03,#CST_SELECT_NO[0],,51
+
+!Every
+^C04,^L29,850,495, 110, 350,RSV_INSPNEXT_PORT1,N,2,*,,25,,1,,#CHANGE_DISABLE1
+^D01,^C04,#CST_SELECT_NO[0],,51
+?endif
+
+
+! ---------------------------------------------------------------------------------------------------------------- 	!
+!												ボタン定義															!
+! ----------------------------------------------------------------------------------------------------------------- !
+!Exit
+?if NCMP #DISABLE_EXIT_BUTTON 1
+?else
+^B16,^F08,1118,596, 134,  70,"",FONT7,1216
+?endif
+
+
+@FKEY
+
+! ----------------------------------------------------------------------------------------------------------------- !
+!												ﾌﾙｵｰﾄｽﾀｰﾄ時の処理													!
+! ----------------------------------------------------------------------------------------------------------------- !
+! ﾌｰﾌﾟ2のﾌﾙｵｰﾄ
+^B13,UPDATE_VM, NSET #PORT 2, %%0 GEM300StartCheckSingle "RESERVE",MENU MENU13.SDF
+
+! ﾌｰﾌﾟ1のﾌﾙｵｰﾄ
+^B34,UPDATE_VM, NSET #PORT 1, %%0 GEM300StartCheckSingle "RESERVE",MENU MENU13.SDF
+
+! ---------------------------------------------------------------------------------------------------------------- 	!
+!												画面右側の記述														!
+! ----------------------------------------------------------------------------------------------------------------- !
+! 表示切り替えﾎﾞﾀﾝ
+^B18,UPDATE_VM, NSET #DATA_SETTING 1, NSET #STATUS_DISP 0 ,MENU LOADPORT3.SDF
+^B19,UPDATE_VM, NSET #STATUS_DISP 1 , NSET #DATA_SETTING 0,MENU LOADPORT3.SDF
+
+! ---------------------------------------------------------------------------------------------------------------- 	!
+!												ボタン定義															!
+! ----------------------------------------------------------------------------------------------------------------- !
+
+!ロードポートのアクセスモードを変更する
+^B30,DLLNORTN GemFunc GEM300Operation ChangeAccess1
+
+!ロードポートを予約/予約解除する
+^B33,DLLNORTN GemFunc GEM300Operation ChangeReserve1
+
+!デバイスデータ選択のためOPEDEV0を呼び出します。
+?if NCMP #DEVICE_DISABLE1 1
+?else
+^B11,NSET #SDF_PORT 1,SSET DEVSDF $PRESENT_SDF,MENU OPEDEV0.SDF
+!多品種未対応
+!^B26,NSET AT_LP_NO 1, %%0 ComClr ,%%1 DmRead "$ENV_DATA ROT DAT", MENU LOARPORT3.SDF
+?endif	
+
+?if NCMP #DEVICE_DISABLE2 1
+?else
+^B12,NSET #SDF_PORT 2,SSET DEVSDF $PRESENT_SDF,MENU OPEDEV0.SDF
+!多品種未対応
+!^B27,NSET AT_LP_NO 2, %%0 ComClr ,%%1 DmRead "$ENV_DATA ROT DAT", MENU LOARPORT3.SDF
+?endif
+
+!ポート毎スタート予約
+!port 1
+^B22,UPDATE_VM, %%0 ReserveFullStartForOpdc 1, NSET RSV_PORT1 1, MENU LOADPORT3.SDF
+
+!ポート毎スタートキャンセル
+^B23, %%0 CancelReserveFullStartForOpdc 1, NSET #RSV_PORT1 0, MENU LOADPORT3.SDF
+
+^*54, MENU $LPSDFBACK
+
+^B16,=^*54
+
+^B14,=^*14
+^B15,=^*15
+
+
+@LOOP
+DLLNORTN GemFunc MakeStateString
+!DLLNORTN GemFunc DispLoadPortStat
+
+!_GEM300_CASSET_EXCHANGE
+%%0 CheckCarrierStatusChanged,UPDATE_VM, MENU LOADPORT3.sdf
+%%0 CheckElevatorStatusChanged, %%0 UpdateEleStateStr,UPDATE_VM, MENU LOADPORT3.sdf
+
+!予約の搬入はnewcst一回するため、ここで後で予約のデータを上書き
+!最後PAT_MODEの部分は_OPE_CALL_AFT_VERIFY_RESERVED_CASSETTE
+NCMP #RSV_PORT1 1, %%0 CheckReserveVerify 1, %%0 E87ReservedFullAutoDataSet "1", NSET #RSV_PORT1 0, NCMP #OP_OPECALL_AFT_VERI 1 && SSET PAT_MODE CALL2
+NCMP #RSV_PORT2 1, %%0 CheckReserveVerify 2, %%0 E87ReservedFullAutoDataSet "2", NSET #RSV_PORT2 0, NCMP #OP_OPECALL_AFT_VERI 1 && SSET PAT_MODE CALL2
+@END

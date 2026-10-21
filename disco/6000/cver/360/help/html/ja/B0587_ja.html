@@ -1,0 +1,56 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>B0587: Z1軸ブレード摩耗量が異常です。<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>検出内容</h4></th>
+				<td width="500">今回のZ1軸セットアップ値と前回のZ1軸セットアップ値の差が、セットアップデータ1画面［4.7］の『セットアップ時摩耗量チェック』の値を超えた</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>検出のタイミング</h4></th>
+				<td width="500">Z1軸のセットアップ動作後</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>検出後の機械動作</h4></th>
+				<td width="500">セットアップデータ値の登録は行わない</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>異常内容や<br/>確認箇所</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">こんなときは</th>
+							<th width="150">こんな理由で</th>
+							<th width="150">こうします</th>
+						</tr>
+						<tr>
+							<td rowspan="4">再度、セットアップを行ってもエラー発生</td>
+							<td rowspan="2">セットアップ動作中のセットアップポジションへの水滴による誤検出</td>
+							<td>セットアップデータ1画面[4.7]の『ブレードブロー時間』、および『非接触ブロックのブロー時間』を長めに修正する</td>
+						</tr>
+						<tr>
+							<td>エアーガンにて、テーブル上面、およびスピンドルの水滴を除去する</td>
+						</tr>
+						<tr>
+							<td>非接触セットアップセンサの汚れ</td>
+							<td>非接触セットアップセンサの清掃を行う</td>
+						</tr>
+						<tr>
+							<td>セットアップデータ1画面[4.7]の『セットアップ時摩耗量チェック』の値が小さすぎる</td>
+							<td>Z1軸ブレード摩耗量に整合したリミット値を修正する</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>エラー発生後の<br/>復帰手順</h4></th>
+				<td width="500">（1）アラームキャンセル<br/>（2）お客様サイドで決められた、ブレードの異常摩耗に対する作業を行う<br/>（3）再度、セットアップ動作を行う</td>
+			</tr>
+		</table>
+	</body>
+</html>

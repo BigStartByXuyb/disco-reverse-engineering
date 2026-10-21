@@ -1,0 +1,53 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>B0662: 刀片異常被檢出。（Z2 部分破損被檢出）<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>檢出內容</h4></th>
+				<td width="500">用刀片破損檢測器檢測Z2軸刀片破損（刀片崩缺）</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>檢測時機</h4></th>
+				<td width="500">在切割動作期間常時檢測</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>檢出後機器的動作</h4></th>
+				<td width="500">Z軸退避到上端。<br/>X軸返回到顯微鏡下。Y、θ軸減速停止</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>異常內容及<br/>確認部位</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">異常情況</th>
+							<th width="150">原因</th>
+							<th width="150">處理</th>
+						</tr>
+						<tr>
+							<td rowspan="3">雖然Z2軸刀片沒有破損，但發生了故障，無法進行切割動作</td>
+							<td>Z2軸刀片破損檢測器的光纖折斷</td>
+							<td>更換Z2軸的光纖</td>
+						</tr>
+						<tr>
+							<td>刀架蓋部、光纖端面有污垢</td>
+							<td>清掃光纖端面</td>
+						</tr>
+						<tr>
+							<td>由於刀片的磨耗，誤檢出破損</td>
+							<td>重新調整刀片破損檢測器</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>故障發生後的<br/>恢復步驟</h4></th>
+				<td width="500">（1）取消警報後顯示故障排除（刀片破損）畫面<br/>（2）依照故障排除畫面的指示進行作業</td>
+			</tr>
+		</table>
+	</body>
+</html>

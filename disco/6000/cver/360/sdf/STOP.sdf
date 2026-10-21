@@ -1,0 +1,580 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=STOP.SDM
+INCLUDE=$INC_CUT_STOP:1
+!_OP_IR >>>
+?if SCMP $OP_IR YES
+INCLUDE=SP_Panel.sdf
+?endif
+!_OP_IR <<<
+
+%%5 CmdToIPU "wndset show",%%5 CmdToIPU "wndsize -1"
+! FN_CUT_CIRCLE >>>>>
+?if NCMP #CUT_CIRCLEF 1
+%%5 CmdToIPU "CLEAR 2",%%5 CmdToIPU "DISPLAY 0 0 1 0",%%5 drawHairLine "2 C"
+! FN_INTVL_IDLING >>>>>
+?elseif NCMP #IDLINGF 1
+%%5 CmdToIPU "CLEAR 2",%%5 CmdToIPU "DISPLAY 0 0 1 0",%%5 drawHairLine "2 C"
+! FN_INTVL_IDLING <<<<<
+?else
+%%5 CmdToIPU "CLEAR 2",%%5 CmdToIPU "DISPLAY 0 0 1",%%5 drawHairLine "2 C"
+?endif
+! FN_CUT_CIRCLE <<<<<
+?if %%0 DBGCheck "MCM"
+NSET #TMP_CT_W_CURTAIN_OK 0
+?else
+SCMP $OP_CT_W_CURTAIN YES, SCMP $CT_W_CURTAIN_PASS YES, SCMP $WATER_PAUSE[3] ON && NSET #TMP_CT_W_CURTAIN_OK 1 || NSET #TMP_CT_W_CURTAIN_OK 0
+?endif
+NCMP #TMP_CT_W_CURTAIN_OK 1 && %%0 RunProc "WATER ON m" || %%0 RunProc "WATER ON cm"
+%%0 RunCmd "COMMON MOVE_DISPAXIS INIT"
+
+!_OP_IR >>>
+?if SCMP $OP_IR YES
+NSET LCL_KCG_FROM 0
+?endif
+!_OP_IR <<<
+
+!Device Search
+!DLLRTN DeviceSearch CreateThunbnail "0" #MMM_HWND "560 145 60" $NOW_ICON "77"
+!@CLOSE
+!DLLRTN DeviceSearch DeleteThumbnail "0"
+
+! _HEIGHT_ORDER >>>
+?if SCMP $OP_HEIGHT_ORDER YES
+%%0 Height_Depth_Calculation 0 0
+?endif
+! _HEIGHT_ORDER <<<
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE	*01,*02,*03,*04,*05,*06,*07,*08,*09,*10
+ENABLE	*DEV_OPEN
+
+!DeviceSearch
+ENABLE	*77
+
+ENABLE  *60
+ENABLE	*55,*56
+DISABLE	*54,ENT
+
+ENABLE	*83,*84,*85,*86,*87,*89,*90
+
+! CT_W_CTN_KEEP_WET
+?if SCMP $OP_CT_W_CURTAIN YES
+?if SCMP $CT_W_CURTAIN_PASS YES {AND} ~MC_TRANSFER_MODE == 0
+ENABLE	*80
+?endif
+?endif
+
+! _ALI_CSP 捛壛
+?if SCMP $OP_ALICSP YES
+ENABLE	*81,*82
+?endif
+
+ENABLE *102,*107
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"僗僩僢僾曗惓",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!	^L01,^F01,560, 15,300,30 ,"僗僩僢僾曗惓",FONT0
+!	^L01,^F01, 730,  45, 345,  30,"僗僩僢僾曗惓",FONT0
+!	^L02,^F01,560, 50,150, 20,"棉兽步 No.",
+!	^L02,^F01, 800,  80, 170,  15,"僨僶僀僗No.",
+
+^L05,^F01,660, 55, 100,  25,"僠儍儞僱儖",
+?if %%0 DBGCheck "DEV"
+^L06,^L05,690, 80, 135,  20,"愗傝崬傒検",
+?else
+! _HEIGHT_ORDER >>>
+!^L06,^L05, +30, +25, 135,  20,"僴僀僩",
+?if SCMP $OP_HEIGHT_ORDER YES
+?if SCMP $DEPTH_DISP NO
+^L06,^L05,690, 80, 135,  20,"僴僀僩",
+?else
+^L06,^L05,690, 80, 135,  20,"愗傝崬傒検",
+?endif
+?else
+^L06,^L05,690, 80, 135,  20,"僴僀僩",
+?endif
+! _HEIGHT_ORDER <<<
+?endif
+^L11,^L06,690,170, 110,  20,"憲傝懍搙",
+^L13,^L11,690,230, 285,  20,"僽儗乕僪岎姺偐傜",
+^L18,^L13,690,320, 225,  20,"僿傾儔僀儞暆",
+?if %%0 DBGCheck "DEV"
+^L20,^L06,915, 80, 135,  20,"愗傝崬傒曗惓",
+?else
+! _HEIGHT_ORDER >>>
+!^L20,^L06,+225,    , 135,  20,"僴僀僩曗惓",
+?if SCMP $OP_HEIGHT_ORDER YES
+?if SCMP $DEPTH_DISP NO
+^L20,^L06,915, 80, 135,  20,"僴僀僩曗惓",
+?else
+^L20,^L06,915, 80, 135,  20,"愗傝崬傒曗惓",
+?endif
+^K05,^L18,690,420, 140,  40,"愗傝崬傒昞帵",DEPTH_DISP,S,"YES","NO",FONT1,,,UPDATE_VM,%%0 Height_Depth_Calculation 0 0,MENU $PRESENT_SDF
+?else
+^L20,^L06,915, 80, 135,  20,"僴僀僩曗惓",
+?endif
+! _HEIGHT_ORDER <<<
+?endif
+^L25,^L20,915,170, 135,  20,"曄峏憲傝懍搙",
+^L27,^F02,1110,130, 150,  20,"尰嵼偺昞帵",
+^L28,^L27,1170,160,  45,  20,"幉",
+!	^L28,^F02,945,230, 40, 20,"幉",
+
+! _ALI_CSP捛壛
+?if SCMP $OP_ALICSP YES
+^L32,^L05,890, 55, 150,  20,"張棟儚乕僋No."
+?endif
+
+! _CT_W_CURTAIN
+?if SCMP $OP_CT_W_CURTAIN YES
+?if SCMP $CT_W_CURTAIN_PASS YES {AND} ~MC_TRANSFER_MODE == 0
+^B18,^F02,1118,430, 135,  70,"\n\n儚乕僋姡憞杊巭",FONT0,
+?endif
+?endif
+
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"停止校正",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!	^L01,^F01,560, 15,300,30 ,"停止校正",FONT4
+!	^L01,^F01,560,  5,300,30 ,"停止校正",FONT4
+!	^L02,^F01,560, 50,150, 20,"切割参数No.",
+!	^L02,^F01,620, 40,150, 20,"切割参数No.",
+^L05,^F01,660, 55, 100,  25,"切割方向",
+?if %%0 DBGCheck "DEV"
+^L06,^L05,690, 80, 135,  20,"切入量",
+?else
+! _HEIGHT_ORDER >>>
+!^L06,"刀片高度",
+?if SCMP $OP_HEIGHT_ORDER YES
+?if SCMP $DEPTH_DISP NO
+^L06,^L05,690, 80, 135,  20,"刀片高度",
+?else
+^L06,^L05,690, 80, 135,  20,"切入量",
+?endif
+?else
+^L06,^L05,690, 80, 135,  20,"刀片高度",
+?endif
+! _HEIGHT_ORDER <<<
+?endif
+^L11,^L06,690,170, 110,  20,"进刀速度",
+^L13,^L11,690,230, 285,  20,"从刀片更换开始",
+^L18,^L13,690,320, 225,  20,"基准线宽度",
+?if %%0 DBGCheck "DEV"
+^L20,^L06,915, 80, 135,  20,"切入量校正",
+?else
+! _HEIGHT_ORDER >>>
+!^L20,"高度校正",
+?if SCMP $OP_HEIGHT_ORDER YES
+?if SCMP $DEPTH_DISP NO
+^L20,^L06,915, 80, 135,  20,"高度校正",
+?else
+^L20,^L06,915, 80, 135,  20,"切入量校正",
+?endif
+^K05,^L18,690,420, 140,  40,"Depth Disp.",DEPTH_DISP,S,"YES","NO",FONT1,,,UPDATE_VM,%%0 Height_Depth_Calculation 0 0,MENU $PRESENT_SDF
+?else
+^L20,^L06,915, 80, 135,  20,"高度校正",
+?endif
+! _HEIGHT_ORDER <<<
+?endif
+^L25,^L20,915,170, 135,  20,"进刀速度变更",
+^L27,^F02,1110,130, 150,  20,"目前的显示",
+^L28,^L27,1170,160,  45,  20,"轴",
+
+! _ALI_CSP捛壛
+?if SCMP $OP_ALICSP YES
+^L32,^L05,890, 55, 150,  20,"处理加工物 No."
+?endif
+
+! _CT_W_CURTAIN
+?if SCMP $OP_CT_W_CURTAIN YES
+?if SCMP $CT_W_CURTAIN_PASS YES {AND} ~MC_TRANSFER_MODE == 0
+^B18,^F02,1118,430, 135,  70,"\n\n  加工物干燥防止",FONT0,
+?endif
+?endif
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"氨ゎタ",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!	^L01,^F01,560, 15,300,30 ,"氨ゎタ",FONT4
+!	^L01,^F01,560,  5,300,30 ,"氨ゎタ",FONT4
+!	^L02,^F01,560, 50,150, 20,"ち澄把计No.",
+!	^L02,^F01,620, 40,150, 20,"ち澄把计No.",
+^L05,^F01,660, 55, 100,  25,"ち澄よ",
+?if %%0 DBGCheck "DEV"
+^L06,^L05,690, 80, 135,  20,"ち秖",
+?else
+! _HEIGHT_ORDER >>>
+!^L06,"蔼",
+?if SCMP $OP_HEIGHT_ORDER YES
+?if SCMP $DEPTH_DISP NO
+^L06,^L05,690, 80, 135,  20,"蔼",
+?else
+^L06,^L05,690, 80, 135,  20,"ち秖",
+?endif
+?else
+^L06,^L05,690, 80, 135,  20,"蔼",
+?endif
+! _HEIGHT_ORDER <<<
+?endif
+^L11,^L06,690,170, 110,  20,"秈硉",
+^L13,^L11,690,230, 285,  20,"眖传秨﹍",
+^L18,^L13,690,320, 225,  20,"膀非絬糴",
+?if %%0 DBGCheck "DEV"
+^L20,^L06,915, 80, 135,  20,"ち秖タ",
+?else
+! _HEIGHT_ORDER >>>
+!^L20,"蔼タ",
+?if SCMP $OP_HEIGHT_ORDER YES
+?if SCMP $DEPTH_DISP NO
+^L20,^L06,915, 80, 135,  20,"蔼タ",
+?else
+^L20,^L06,915, 80, 135,  20,"ち秖タ",
+?endif
+^K05,^L18,690,420, 140,  40,"Depth Disp.",DEPTH_DISP,S,"YES","NO",FONT1,,,UPDATE_VM,%%0 Height_Depth_Calculation 0 0,MENU $PRESENT_SDF
+?else
+^L20,^L06,915, 80, 135,  20,"蔼タ",
+?endif
+! _HEIGHT_ORDER <<<
+?endif
+^L25,^L20,915,170, 135,  20,"秈硉跑",
+^L27,^F02,1110,130, 150,  20,"ヘ玡陪ボ",
+^L28,^L27,1170,160,  45,  20,"禸",
+
+! _ALI_CSP捛壛
+?if SCMP $OP_ALICSP YES
+^L32,^L05,890, 55, 150,  20,"矪瞶 No."
+?endif
+
+! _CT_W_CURTAIN
+?if SCMP $OP_CT_W_CURTAIN YES
+?if SCMP $CT_W_CURTAIN_PASS YES {AND} ~MC_TRANSFER_MODE == 0
+^B18,^F02,1118,430, 135,  70,"\n\n  爱狸ňゎ",FONT0,
+?endif
+?endif
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"胶砰 焊沥",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!	^L01,^F01,560,  5,300,30 ,"胶砰 焊沥",FONT4
+!	^L02,^F01,560, 50,150, 20,"叼官捞胶 No.",
+!	^L02,^F01, 620,  40, 150,  15,"叼官捞胶No.",
+^L05,^F01,660, 55, 100,  25,"盲澄",
+?if %%0 DBGCheck "DEV"
+^L06,^L05,690, 80, 135,  20,"目泼 表捞",
+?else
+! _HEIGHT_ORDER >>>
+!^L06,"窍捞飘",
+?if SCMP $OP_HEIGHT_ORDER YES
+?if SCMP $DEPTH_DISP NO
+^L06,^L05,690, 80, 135,  20,"窍捞飘",
+?else
+^L06,^L05,690, 80, 135,  20,"目泼 表捞",
+?endif
+?else
+^L06,^L05,690, 80, 135,  20,"窍捞飘",
+?endif
+! _HEIGHT_ORDER <<<
+?endif
+^L11,^L06,690,170, 110,  20,"目泼加档",
+^L13,^L11,690,230, 285,  20,"喉饭捞靛 背券何磐",
+^L18,^L13,690,320, 225,  20,"庆绢扼牢 气",
+?if %%0 DBGCheck "DEV"
+^L20,^L06,915, 80, 135,  20,"目泼 表捞 焊沥",
+?else
+! _HEIGHT_ORDER >>>
+!^L20,"窍捞飘 焊沥",
+?if SCMP $OP_HEIGHT_ORDER YES
+?if SCMP $DEPTH_DISP NO
+^L20,^L06,915, 80, 135,  20,"窍捞飘 焊沥",
+?else
+^L20,^L06,915, 80, 135,  20,"目泼 表捞 焊沥",
+?endif
+^K05,^L18,690,420, 140,  40,"Depth Disp.",DEPTH_DISP,S,"YES","NO",FONT1,,,UPDATE_VM,%%0 Height_Depth_Calculation 0 0,MENU $PRESENT_SDF
+?else
+^L20,^L06,915, 80, 135,  20,"窍捞飘 焊沥",
+?endif
+! _HEIGHT_ORDER <<<
+?endif
+^L25,^L20,915,170, 135,  20,"函版 等 目泼加档",
+^L27,^F02,1110,130, 150,  20,"泅犁狼 钎矫",
+^L28,^L27,1170,160,  45,  20,"绵",
+
+! _ALI_CSP??
+?if SCMP $OP_ALICSP YES
+^L32,^L05,890, 55, 150,  20,"贸府 况农No."
+?endif
+
+! _CT_W_CURTAIN
+?if SCMP $OP_CT_W_CURTAIN YES
+?if SCMP $CT_W_CURTAIN_PASS YES {AND} ~MC_TRANSFER_MODE == 0
+^B18,^F02,1118,430, 135,  70,"\n\n况农 扒炼 规瘤 悼累",FONT0,
+?endif
+?endif
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Stop Correction"	,FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!	^L01,^F01,560,  5,300,30 ,"Stop Correction",FONT4
+!	^L02,^F01,560, 50,150, 20,"Device data No.",
+!	^L02,^F01, 620,  40, 150,  15,"Device data No",
+^L05,^F01,660, 55, 100,  25,"Channel",
+?if %%0 DBGCheck "DEV"
+^L06,^L05,690, 80, 135,  20,"Cutting depth",
+?else
+! _HEIGHT_ORDER >>>
+!^L06,"Height",
+?if SCMP $OP_HEIGHT_ORDER YES
+?if SCMP $DEPTH_DISP NO
+^L06,^L05,690, 80, 135,  20,"Height",
+?else
+^L06,^L05,690, 80, 135,  20,"Cutting depth",
+?endif
+?else
+^L06,^L05,690, 80, 135,  20,"Height",
+?endif
+! _HEIGHT_ORDER <<<
+?endif
+^L11,^L06,690,170, 110,  20,"Feed speed",
+^L13,^L11,690,230, 285,  20,"Since blade replacement",
+^L18,^L13,690,320, 225,  20,"Hairline width",
+?if %%0 DBGCheck "DEV"
+^L20,^L06,915, 80, 135,  20,"Depth adjust",
+?else
+! _HEIGHT_ORDER >>>
+!^L20,"Height adjust",
+?if SCMP $OP_HEIGHT_ORDER YES
+?if SCMP $DEPTH_DISP NO
+^L20,^L06,915, 80, 135,  20,"Height adjust",
+?else
+^L20,^L06,915, 80, 135,  20,"Depth adj",
+?endif
+^K05,^L18,690,420, 140,  40,"Depth Disp.",DEPTH_DISP,S,"YES","NO",FONT1,,,UPDATE_VM,%%0 Height_Depth_Calculation 0 0,MENU $PRESENT_SDF
+?else
+^L20,^L06,915, 80, 135,  20,"Height adjust",
+?endif
+! _HEIGHT_ORDER <<<
+?endif
+^L25,^L20,915,170, 135,  20,"Change speed",
+^L27,^F02,1110,130, 150,  20,"Now",
+^L28,^L27,1170,160,  45,  20,"Axis",
+
+! _ALI_CSP捛壛
+?if SCMP $OP_ALICSP YES
+^L32,^L05,890, 55, 150,  20,"Workpiece No."
+?endif
+
+
+! _CT_W_CURTAIN
+?if SCMP $OP_CT_W_CURTAIN YES
+?if SCMP $CT_W_CURTAIN_PASS YES {AND} ~MC_TRANSFER_MODE == 0
+^B18,^F02,1118,430, 135,  70,"\n\n Keep work wet",FONT0,
+?endif
+?endif
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!IPU榞忋曈,嵍曈,壓曈,塃曈
+^L70,, 91, 50,  562,    9,"",,0,,,"NBK"
+^L71,^L70, 91, 50,   25,  498,"",,0,,,"NBK"
+^L72,^L70, 91,539,  562,    9,"",,0,,,"NBK"
+^L73,^L70,628, 50,   25,  498,"",,0,,,"NBK"
+
+
+!DeviceSearch
+^*77,%%6 SetMinPanel,SSET $DEVSDF2 $PRESENT_SDF,MENU DEVDAT2.SDF
+
+!Start
+^B11,^F02,1118, 50, 134,  70,"",,1211
+! Disp Change
+^B14,^F02,1118,196, 134,  70,"",,22001
+
+! _ALI_CSP捛壛
+?if SCMP $OP_ALICSP YES
+! Index by Cut Line
+^B15,^F02,1118,508, 134,  70,"",FONT0,25210
+^B16,^F02,1118,586, 134,  70,"",FONT0,25211
+?endif
+!^B15,^F02,872,358,134, 70,"Enter",,
+!^B16,^F02,872,431,134, 70,"",,1216
+
+
+!^L02,^F01,560, 50,150, 15,"Device data No.",
+!	^T01,^F01,560, 70,120, 20,DEV_DIR,S,30,*,1,,RYL,,,FONT0
+!	^L03,^F01,570, 95, 15, 25,"/",FONT0
+!	^T02,^F01,589, 93,275, 35,TMP_DEV_NO,S,50,*,1,,RYL,,,FONT0
+!	^T01,^F01, 800,  95, 285,  20,DEV_DIR,S,30,*,1,,RYL,,,FON0
+!	^L03,^F01,750, 55, 15, 20,"/",FONT0
+!	^T02,^F01, 810, 118, 255,  35,TMP_DEV_NO,S,50,*,1,,RYL,,,FONT0
+
+!	^L04,^F01, 720, 180,  30,  20,"ID",
+!	^T03,^F01, 750, 170, 335,  35,DEV_ID,S,40,*,1,,RYL,,,FONT0
+
+!^L05,^F01,560,140, 70, 25,"Channel",
+^T04,^L05,770, 50,  55,  25,ALU_CH_NOW, S ,5,*,2,,RYL
+
+!^L06,^F01,560,175, 50, 20,"Height",
+! _HEIGHT_ORDER >>>
+!^T05,^L06,  +0, +20, 100,  25,NOW_HEIGHT, N ,6.3,MM,2,,RYL
+!^L07,^T05, -25,    ,  35,  20,"Z1",
+!^L08,^T05,+105,  +5,  45,  20,MM[0],
+!^T06,^T05,  +0, +25, 100,  25,NOW_HEIGHT2, N ,6.3,MM,2,,RYL
+!^L09,^T06, -25,    ,  35,  20,"Z2",
+!^L10,^T06,+105,  +5,  45,  20,MM[0],
+
+?if SCMP $OP_HEIGHT_ORDER YES
+?if SCMP $DEPTH_DISP NO
+^T05,^L06,690,100, 100,  25,NOW_HEIGHT,N,7.4,MM,2,,RYL
+^T06,^T05,690,125, 100,  25,NOW_HEIGHT2,N,7.4,MM,2,,RYL
+?else
+^T05,^L06,690,100, 100,  25,NOW_DEPTH,N,7.4,MM,2,,RYL
+^T06,^T05,690,125, 100,  25,NOW_DEPTH2,N,7.4,MM,2,,RYL
+?endif
+?else
+^T05,^L06,690,100, 100,  25,NOW_HEIGHT, N ,6.3,MM,2,,RYL
+^T06,^T05,690,125, 100,  25,NOW_HEIGHT2, N ,6.3,MM,2,,RYL
+?endif
+
+^L07,^T05,665,105,  35,  20,"Z1",
+^L08,^T05,795,105,  45,  20,MM[0],
+^L09,^T06,665,130,  35,  20,"Z2",
+^L10,^T06,795,130,  45,  20,MM[0],
+! _HEIGHT_ORDER <<<
+
+!^L11,^F01,560,280,100, 20,"Feed speed",
+^T07,^L11,690,190, 100,  25,NOW_SPEED, N ,7.3,MM,2,,RYL
+^L12,^T07,795,195,  65,  20,MMS[0],
+
+!^L13,^F01,560,340,250, 20,"Since blade replacement",
+!	^L14,^F01, 710, 425,  20,  20,"Z1",
+^T08,^L13,690,250, 100,  25,COUNT_BLADE, B ,8,*,2,,RYL
+^L14,^T08,665,255,  35,  20,"Z1",
+^L15,^T08,795,255,  55,  20,"lines",
+!	^L16,^F01, 710, 455,  40,  20,"Z2",
+^T09,^T08,690,275, 100,  25,COUNT_BLAD2, B ,8,*,2,,RYL
+^L16,^T09,665,280,  35,  20,"Z2",
+^L17,^T09,795,280,  55,  20,"lines",
+
+^T10,^L13,915,250, 110,  25,BLADE_L1,B,7.1,M,2,,RYL,,,
+^L51,^T10,1030,255,  45,  20,M[0],
+^T11,^T10,915,275, 110,  25,BLADE_L12,B,7.1,M,2,,RYL,,,
+^L52,^T11,1030,280,  45,  20,M[0],
+
+
+!^L18,^F01,560,445,200, 15,"Hairline width",
+^T12,^L18,690,340, 100,  25,HAIR_W_NM, N ,7.4,MM,2,,RYL
+^L19,^T12,795,345,  45,  20,MM[0],
+
+
+
+!^L20,^F01,720,175,120, 20,"Height adjust",
+!	^L21,^F01, 890, 275,  20,  20,"Z1",
+! _HEIGHT_ORDER >>>
+!^T14,^L20,  +0, +20, 100,  25,B_TMP_HEIGHT,B,7.3,MM,0,,RYL,GE=-100000,LE=100000
+!^L21,^T14, -25,    ,  35,  20,"Z1",
+!^L22,^T14,+105,  +5,  45,  20,MM[0],
+?if SCMP $OP_HEIGHT_ORDER YES
+?if SCMP $DEPTH_DISP NO
+^T14,^L20,915,100, 100,  25,B_TMP_HEIGHT,B,7.4,MM,0,,RYL,GE=-100000,LE=100000
+?else
+^T14,^L20,915,100, 100,  25,B_TMP_DEPTH,B,7.4,MM,0,,RYL,GE=-100000,LE=100000
+?endif
+?else
+^T14,^L20,915,100, 100,  25,B_TMP_HEIGHT,B,7.3,MM,0,,RYL,GE=-100000,LE=100000
+?endif
+^L21,^T14,890,105,  35,  20,"Z1",
+^L22,^T14,1020,105,  45,  20,MM[0],
+! _HEIGHT_ORDER <<<
+!	^L23,^F01, 890, 305,  20,  20,"Z2",
+! _HEIGHT_ORDER >>>
+!^T15,^T14,  +0, +25, 100,  25,B_TMP_HEIGHT2,B,7.3,MM,0,,RYL,GE=-100000,LE=100000
+!^L23,^T15, -25,    ,  35,  20,"Z2",
+!^L24,^T15,+105,  +5,  45,  20,MM[0],
+?if SCMP $OP_HEIGHT_ORDER YES
+?if SCMP $DEPTH_DISP NO
+^T15,^T14,915,125, 100,  25,B_TMP_HEIGHT2,B,7.4,MM,0,,RYL,GE=-100000,LE=100000
+?else
+^T15,^T14,915,125, 100,  25,B_TMP_DEPTH2,B,7.4,MM,0,,RYL,GE=-100000,LE=100000
+?endif
+?else
+^T15,^T14,915,125, 100,  25,B_TMP_HEIGHT2,B,7.3,MM,0,,RYL,GE=-100000,LE=100000
+?endif
+^L23,^T15,890,130,  35,  20,"Z2",
+^L24,^T15,1020,130,  45,  20,MM[0],
+! _HEIGHT_ORDER <<<
+
+!^L25,^F01,715,280,120, 20,"Change speed",
+! FN_CUT_CIRCLE >>>>>
+?if NCMP #CUT_CIRCLEF 1
+^T16,^L25,915,190, 100,  25,TMP_SPEED[0],N,7.3,MM,1,,RYL,GE=0,LE=#MAX_SPEED[0]
+?else
+^T16,^L25,915,190, 100,  25,TMP_SPEED[0],N,7.3,MM,0,,RYL,GE=0,LE=#MAX_SPEED[0]
+?endif
+! FN_CUT_CIRCLE <<<<<
+^L26,^T16,1020,195,  65,  20,MMS[0],
+
+! _ALI_CSP 捛壛
+?if SCMP $OP_ALICSP YES
+^T32,^L32,1010, 50,  30,  25,CSP_WORK,S,1,*,2,,RYL,
+?endif
+
+!DEBUG
+!^B01,    , 15, 15,512,480,"512亊480",FONT2,
+
+^T27,^L28,1120,150,  45,  35,DISP_AXIS,S,2,*,32,,RYL,,,FONT3
+
+@FKEY
+^*56,NNCP #PAUSE_H 1,%%0 Err,%%0 Initial,%%0 OnStartChk "STOP",%%0 RunCmd "DISP CAMERA HI",%%0 RunCmd "WATER OFF cm",%%5 Disp "M2",NSET START_STOP 1
+!^*56,NCMP #PAUSE_H 1 && NSET ERRF 1100 || %%0 Initial,NSET HAIRLINF 0,%%0 RunCmd "WATER OFF cm",%%5 Disp "M2",NSET START_STOP 1
+! _ALI_CSP 捛壛
+?if SCMP $OP_ALICSP YES
+! FN_INTVL_IDLING >>>>>
+?if NCMP #IDLINGF 1
+^*81,%%0 Err,NSET COMMENT 74
+^*82,%%0 Err,NSET COMMENT 74
+?else
+^*81,%%0 Err,%%0 JogKey "INDEX Y-L"
+^*82,%%0 Err,%%0 JogKey "INDEX Y+L"
+?endif
+! FN_INTVL_IDLING <<<<<
+?endif
+
+! 儕僇僶儕乕偐傜偺3揰僄僢僕偺儅僯儏傾儖傾儔僀儊儞僩懳嶔
+?if %%0 EdgeAliCheck
+^*31,%%0 JogKey "INDEX T+I"
+^*32,%%0 JogKey "INDEX T-I"
+?endif
+
+^B11,=^*56
+! FN_INTVL_IDLING >>>>>
+?if NCMP #IDLINGF 1
+^B14,%%0 Err,NSET COMMENT 74
+?else
+?if SNCP $ADJ_MISS_PREV_USE NO
+^B14,%%0 WMAuto "COMMON MOVE_DISPAXIS CHANGE", %%0 WMAuto "COMMON HAIRLINE_REDRAW"
+?else
+^B14,%%0 MAuto "COMMON MOVE_DISPAXIS CHANGE"
+?endif
+?endif
+! FN_INTVL_IDLING <<<<<
+
+! _CT_W_CURTAIN
+?if SCMP $OP_CT_W_CURTAIN YES
+?if SCMP $CT_W_CURTAIN_PASS YES {AND} ~MC_TRANSFER_MODE == 0
+^*80,%%0 Err,%%0 WMAuto "COMMON CAN_OPERATE",%%0 CutFlag && %%0 Manu,%%0 VacCheck 0,%%5 CmdToGURIIPU "ZOOM_STOP",SSET SDFKPWET $PRESENT_SDF,NSET #CT_W_CTN_KEEP_WET 0,%%0 ComClr,MENU KEEPWKWET.SDF
+^B18,=^*80
+?endif
+?endif
+
+! _ALI_CSP 捛壛
+?if SCMP $OP_ALICSP YES
+^B15D,=^*81
+^B16D,=^*82
+?endif
+
+@LOOP
+NCMP #AUTO_FLAG 0 , NCMP #AUTO_CT_FLAG 0 && MENU $BACKSDF
+NNCP #CT_STAT 3 && MENU $STOPBAK
+
+@END

@@ -1,0 +1,111 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=SUPER_SP1.SDM
+INCLUDE=$INC_ALL_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+
+@MAIN
+DISABLE *0A
+ENABLE *0B
+DISABLE *01,*02,*03,*04,*05,*06,*07,*08,*09,*10
+
+ENABLE	*54
+DISABLE *55,*56
+ENABLE	ENT
+
+@FIELD.COMMON
+^L00,,  5,  0,1260,  40,"Super Maker Special",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!^B11,^F02, 872,  20, 134,  70,"Start",FONT7
+!^B12,^F02, 872, 100, 134,  70,"Stop" ,FONT7
+!^B13,^F02, 872, 180, 134,  70,""     ,FONT7
+!^B14,^F02, 872, 260, 134,  70,""     ,FONT7
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+!--- ˆê—ñ–Ú ---
+^K01,^F01,100, 60, 225,  30," Angle Recognition"         ,OP_ANGLE          ,S,"YES","NO",
+^K02,^K01,100,100, 225,  30," SECS"                      ,OP_SECS           ,S,"YES","NO",
+^K03,^K02,100,140, 225,  30," AB Alignments"             ,OP_ALI_AB         ,S,"YES","NO",
+^K04,^K03,100,180, 225,  30," Macro AB Alignment"        ,OP_ALI_MAB        ,S,"YES","NO",
+^K05,^K04,100,220, 225,  30," Edge Alignment"            ,OP_EDGE           ,S,"YES","NO",
+^K06,^K05,100,260, 225,  30," Edge Ali. (binarized)"     ,OP_EDGE2          ,S,"YES","NO",
+^K07,^K06,100,300, 225,  30," CH1_CH2 Change"            ,OP_CH_CHG         ,S,"YES","NO",
+^K08,^K07,100,340, 225,  30," Frame Jump"                ,OP_FRAME_JUMP     ,S,"YES","NO",
+^K09,^K08,100,380, 225,  30," CSP alignment and cut"     ,OP_ALICSP         ,S,"YES","NO",
+^K10,^K09,100,420, 225,  30," Area setup"                ,OP_SUAREA         ,S,"YES","NO",
+^K11,^K10,100,460, 225,  30," PB (Cst)"                  ,OP_PB_CST         ,S,"YES","NO",
+^K12,^K11,100,500, 225,  30," 3Point Edge Alignment Lite",OP_ALI_3EDGE_LITE ,S,"YES","NO",
+^K13,^K12,100,540, 225,  30," 3Point Edge Alignment"     ,OP_ALI_3EDGE      ,S,"YES","NO",
+^K14,^K13,100,580, 225,  30," Exhibition Mode"           ,OP_EXHIBITION_MODE,S,"YES","NO",
+!^K15,^K14,  +0, +40, 225, 30,""
+
+!--- “ñ—ñ–Ú ---
+^K21,^F01,345, 60, 225,  30," Slow-in Slow-out"          ,OP_SLOW_IO        ,S,"YES","NO",
+^K22,^K21,345,100, 225,  30," Silicon disk"              ,OP_SILICONDISK    ,S,"YES","NO",
+^K23,^K22,345,140, 225,  30," Y Front Alignments"        ,OP_ALIFRONT       ,S,"YES","NO",
+^K24,^K23,345,180, 225,  30," CP Alignment"              ,OP_CP_ALI         ,S,"YES","NO",
+^K25,^K24,345,220, 225,  30," DVLib sub pixel"           ,OP_DVLIB_SBPXL    ,S,"YES","NO",
+^K26,^K25,345,260, 225,  30," Anti virus"                ,OP_DAV            ,S,"YES","NO",
+^K27,^K26,345,300, 225,  30," Dual NJ"                   ,OP_DUALNJ         ,S,"YES","NO",
+^K28,^K27,345,340, 225,  30," Owner message"             ,OP_OWNERMSG       ,S,"YES","NO",
+^K29,^K28,345,380, 235,  30," U-SEQ Alignment (FACS)"    ,OP_FACS           ,S,"YES","NO",
+^K30,^K29,345,420, 225,  30," Fast NCS"                  ,OP_FASTNCS        ,S,"YES","NO",
+^K31,^K30,345,460, 225,  30," Maint Log"                 ,OP_MAINTLOG       ,N, 2   , 1  ,
+^K32,^K31,345,500, 225,  30," iGEM"                      ,OP_IGEM           ,S,"YES","NO",
+^K33,^K32,345,540, 225,  30," Secs S2F15"                ,OP_SECS_S2F15     ,S,"YES","NO",
+^K34,^K33,345,580, 225,  30," Secs S2F15(Dev Write)"     ,OP_SECS_S2F15_DEV ,S,"YES","NO",
+^K35,^K34,345,620, 225,  30," GEM300"                    ,OP_GEM300         ,S,"YES","NO",
+
+!--- ŽO—ñ–Ú ---
+^K40,^F01,590, 60, 225,  30," Edge Kerf Check"           ,OP_EDGEKERFC      ,S,"YES","NO",
+^K41,^K40,590,100, 225,  30," Laser Grooving KC"         ,OP_LGKERFC        ,S,"YES","NO",
+^K42,^K41,590,140, 225,  30," Laser Grooving KC 2STEP"   ,OP_LGKC_TWO_STEP  ,S,"YES","NO",
+^K43,^K42,590,180, 225,  30," Teg Avoid Kerf Check"      ,OP_TEG_AVOID_KERFC,S,"YES","NO",
+^K44,^K43,590,220, 225,  30," Circle Cut"                ,OP_CUT_CIRCLE     ,S,"YES","NO",
+^K45,^K44,590,260, 225,  30," Flat Dress(Manual)"        ,OP_FLAT_DRS       ,S,"YES","NO",
+^K46,^K45,590,300, 225,  30," AutoFlatDress (Cst)"       ,OP_PB_CST_FLAT    ,S,"YES","NO",
+^K47,^K46,590,340, 225,  30," Interval Idling"           ,OP_INTVL_IDLING   ,S,"YES","NO",
+^K48,^K47,590,380, 235,  30," E90 SubstID Reader"        ,OP_SUBID_RDR      ,S,"YES","NO",
+! _USE_NSDRSLT_WITHOUT_CCS >>>>>
+^K49,^K48,590,420, 235,  30," Use NSD Result"            ,OP_NSD_WITH_NCS   ,S,"YES","NO",
+^L49,^K49,620,440, 200,  20," when NCS prefered",
+! _USE_NSDRSLT_WITHOUT_CCS <<<<<
+! _USE_LSDRSLT_WITHOUT_CCS >>>>>
+^K50,^K49,590,460, 235,  30," Use LSD Result"            ,OP_LSD_WITH_NCS   ,S,"YES","NO",
+^L50,^K50,620,480, 200,  20," when NCS prefered",
+! _USE_LSDRSLT_WITHOUT_CCS <<<<<
+!^K51,^K50,  +0, +40, 225,  30,""
+!^K52,^K51,  +0, +40, 225,  30,""
+!^K53,^K52,  +0, +40, 225,  30,""
+!^K54,^K53,  +0, +40, 225,  30,""
+
+!--- Žl—ñ–Ú ---
+!^K60,^F01, 835,  60, 225,  30,""
+!^K61,^K60,  +0, +40, 225,  30,""
+!^K62,^K61,  +0, +40, 225,  30,""
+!^K63,^K62,  +0, +40, 225,  30,""
+!^K64,^K63,  +0, +40, 225,  30,""
+!^K65,^K64,  +0, +40, 225,  30,""
+!^K66,^K65,  +0, +40, 225,  30,""
+!^K67,^K66,  +0, +40, 225,  30,""
+!^K68,^K67,  +0, +40, 235,  30,""
+!^K69,^K68,  +0, +40, 225,  30,""
+!^K70,^K69,  +0, +40, 225,  30,""
+!^K71,^K70,  +0, +40, 225,  30,""
+!^K72,^K71,  +0, +40, 225,  30,""
+!^K73,^K72,  +0, +40, 225,  30,""
+!^K74,^K73,  +0, +40, 225,  30,""
+
+@FKEY
+^*54,MENU SUPER1.SDF
+^ENT,UPDATE_VM,%%1 DmWrite "$ENV_DATA SUPER DAT $ENV_DDF SUPER DDF"
+
+^B16,=^*54
+^B15,=^ENT
+
+@END

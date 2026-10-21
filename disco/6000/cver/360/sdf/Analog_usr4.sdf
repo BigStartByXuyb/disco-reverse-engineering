@@ -1,0 +1,196 @@
+! Created with toSDsfm(ver.1.00)
+!_SP_WATER_LIM , WATER_CUR_FLOW
+!怴婯捛壛
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=ANALOG_USR4.SDM
+INCLUDE=$INC_AUX_ONLY:1
+
+%%6 SetMinPanel
+%%1 DmRead "$ENV_DATA AVAL DAT"
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE	*01,*02,*03,*04,*05,*06,*07,*08,*10
+DISABLE *09
+
+ENABLE  *54,*55
+DISABLE *56
+ENABLE	ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"僙儞僒乕偟偒偄抣丂僨乕僞 2   (6.6.4)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+! _SP_WATER_LIM >>>>>
+?if SNCP $AVAL_NAME[120] ""
+^F02,^F01,100, 50, 455,  80,"僗僺儞僫晹擇棳懱悈棳検"
+^L01,^F02,135, 75, 225,  20,"忋尷抣",
+^L02,^L01,135,105, 225,  20,"壓尷抣",
+?endif
+! _SP_WATER_LIM <<<<<
+
+! _WATER_CUR_FLOW >>>>>
+?if SNCP $AVAL_NAME[120] ""
+^F03,^F02,100,140, 455,  80,"僂僅乕僞乕僇乕僥儞1 棳検"
+^L05,^F03,135,165, 225,  20,"忋尷抣",
+^L06,^L05,135,195, 225,  20,"壓尷抣",
+?endif
+
+?if SNCP $AVAL_NAME[140] ""
+^F04,^F03,100,230, 455,  80,"僂僅乕僞乕僇乕僥儞2 棳検"
+^L07,^F04,135,255, 225,  20,"忋尷抣",
+^L08,^L07,135,285, 225,  20,"壓尷抣",
+?endif
+! _WATER_CUR_FLOW <<<<<
+
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"传感器阈值数据2   (6.6.4)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+! _SP_WATER_LIM >>>>>
+?if SNCP $AVAL_NAME[120] ""
+^F02,^F01,100, 50, 455,  80,"Atomizing Nozzle Water Flow (S/T)"
+^L01,^F02,135, 75, 225,  20,"上限值",
+^L02,^L01,135,105, 225,  20,"下限值",
+?endif
+! _SP_WATER_LIM <<<<<
+
+! _WATER_CUR_FLOW >>>>>
+?if SNCP $AVAL_NAME[120] ""
+^F03,^F02,100,140, 455,  80,"Water Curtain 1 Flow"
+^L05,^F03,135,165, 225,  20,"Upper limit",
+^L06,^L05,135,195, 225,  20,"Lower limit",
+?endif
+
+?if SNCP $AVAL_NAME[140] ""
+^F04,^F03,100,230, 455,  80,"Water Curtain 2 Flow"
+^L07,^F04,135,255, 225,  20,"Upper limit",
+^L08,^L07,135,285, 225,  20,"Lower limit",
+?endif
+! _WATER_CUR_FLOW <<<<<
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"肚稰竟霩计沮2   (6.6.4)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+! _SP_WATER_LIM >>>>>
+?if SNCP $AVAL_NAME[120] ""
+^F02,^F01,100, 50, 455,  80,"Atomizing Nozzle Water Flow (S/T)"
+^L01,^F02,135, 75, 225,  20,"",
+^L02,^L01,135,105, 225,  20,"",
+?endif
+! _SP_WATER_LIM <<<<<
+
+! _WATER_CUR_FLOW >>>>>
+?if SNCP $AVAL_NAME[120] ""
+^F03,^F02,100,140, 455,  80,"Water Curtain Flow (C/T)"
+^L05,^F03,135,165, 225,  20,"Upper limit",
+^L06,^L05,135,195, 225,  20,"Lower limit",
+?endif
+
+?if SNCP $AVAL_NAME[140] ""
+^F04,^F03,100,230, 455,  80,"Additional Water Curtain Flow (C/T)"
+^L07,^F04,135,255, 225,  20,"Upper limit",
+^L08,^L07,135,285, 225,  20,"Lower limit",
+?endif
+! _WATER_CUR_FLOW <<<<<
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"季辑 茄拌摹 单捞磐2    (6.6.4)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+! _SP_WATER_LIM >>>>>
+?if SNCP $AVAL_NAME[120] ""
+^F02,^F01,100, 50, 455,  80,"Atomizing Nozzle Water Flow (S/T)"
+^L01,^F02,135, 75, 225,  20,"惑茄摹",
+^L02,^L01,135,105, 225,  20,"窍茄摹",
+?endif
+! _SP_WATER_LIM <<<<<
+
+! _WATER_CUR_FLOW >>>>>
+?if SNCP $AVAL_NAME[120] ""
+^F03,^F02,100,140, 455,  80,"Water Curtain 1 Flow"
+^L05,^F03,135,165, 225,  20,"Upper limit",
+^L06,^L05,135,195, 225,  20,"Lower limit",
+?endif
+
+?if SNCP $AVAL_NAME[140] ""
+^F04,^F03,100,230, 455,  80,"Water Curtain 2 Flow"
+^L07,^F04,135,255, 225,  20,"Upper limit",
+^L08,^L07,135,285, 225,  20,"Lower limit",
+?endif
+! _WATER_CUR_FLOW <<<<<
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Sensor Threshold Data 2    (6.6.4)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+! _SP_WATER_LIM >>>>>
+?if SNCP $AVAL_NAME[120] ""
+^F02,^F01,100, 50, 455,  80,"Atomizing Nozzle Water Flow (S/T)"
+^L01,^F02,135, 75, 225,  20,"Upper limit",
+^L02,^L01,135,105, 225,  20,"Lower limit",
+?endif
+! _SP_WATER_LIM <<<<<
+
+! _WATER_CUR_FLOW >>>>>
+?if SNCP $AVAL_NAME[120] ""
+^F03,^F02,100,140, 455,  80,"Water Curtain 1 Flow"
+^L05,^F03,135,165, 225,  20,"Upper limit",
+^L06,^L05,135,195, 225,  20,"Lower limit",
+?endif
+
+?if SNCP $AVAL_NAME[140] ""
+^F04,^F03,100,230, 455,  80,"Water Curtain 2 Flow"
+^L07,^F04,135,255, 225,  20,"Upper limit",
+^L08,^L07,135,285, 225,  20,"Lower limit",
+?endif
+! _WATER_CUR_FLOW <<<<<
+
+@FIELD.COMMON
+!^L3,^L99,1105,   0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+!--------------------嵍--------------------------------
+
+! _SP_WATER_LIM >>>>>
+?if SNCP $AVAL_NAME[120] ""
+^T01,^L01,365, 70, 110,  25,AVAL_THRES_H[120],N,4,*,0,,RYL,GE=#AVAL_MIN[120],LE=#AVAL_MAX[120],
+^L03,^T01,490, 75, 110,  20,AVAL_UNIT[120],
+^T02,^L02,365,100, 110,  25,AVAL_THRES_L[120],N,4,*,0,,RYL,GE=#AVAL_MIN[120],LE=#AVAL_MAX[120],
+^L04,^T02,490,105, 110,  20,AVAL_UNIT[120],
+^L13,^L03,510, 75, 110,  20,"/min",
+^L14,^L04,510,105, 110,  20,"/min",
+?endif
+! _SP_WATER_LIM <<<<<
+
+! _WATER_CUR_FLOW >>>>>
+?if SNCP $AVAL_NAME[130] ""
+^T03,^L05,365,160, 110,  25,AVAL_THRES_H[130],N,4,*,0,,RYL,GE=#AVAL_MIN[130],LE=#AVAL_MAX[130],
+^L09,^T03,490,165, 110,  20,AVAL_UNIT[130],
+^T04,^L06,365,190, 110,  25,AVAL_THRES_L[130],N,4,*,0,,RYL,GE=#AVAL_MIN[130],LE=#AVAL_MAX[130],
+^L10,^T04,490,195, 110,  20,AVAL_UNIT[130],
+^L15,^L09,510,165, 110,  20,"/min",
+^L16,^L10,510,195, 110,  20,"/min",
+?endif
+
+?if SNCP $AVAL_NAME[140] ""
+^T05,^L07,365,250, 110,  25,AVAL_THRES_H[140],N,4,*,0,,RYL,GE=#AVAL_MIN[140],LE=#AVAL_MAX[140],
+^L11,^T05,490,255, 110,  20,AVAL_UNIT[140],
+^T06,^L08,365,280, 110,  25,AVAL_THRES_L[140],N,4,*,0,,RYL,GE=#AVAL_MIN[140],LE=#AVAL_MAX[140],
+^L12,^T06,490,285, 110,  20,AVAL_UNIT[140],
+^L17,^L11,510,255, 110,  20,"/min",
+^L18,^L12,510,285, 110,  20,"/min",
+?endif
+! _WATER_CUR_FLOW <<<<<
+
+@FKEY
+^*54,MENU MENU60.SDF
+^ENT,UPDATE_VM,%%0 RunCmd "COMMON SET_ANALOG" , %%1 DmWrite "$ENV_DATA AVAL DAT $ENV_DDF AVAL DDF"
+
+
+^B16,=^*54
+^B15,=^ENT
+
+@END

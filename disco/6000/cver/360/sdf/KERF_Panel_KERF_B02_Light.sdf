@@ -1,0 +1,106 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+@MAIN
+
+@FIELD.JAPANESE
+!---------------------------------------------------------
+!		日本語フィールド
+!---------------------------------------------------------
+
+!---------------------------------------------------------
+!		許容値設定セクション
+!---------------------------------------------------------
+
+@FIELD.S_CHINESE
+!---------------------------------------------------------
+!		中国語(簡体字)フィールド
+!---------------------------------------------------------
+
+!---------------------------------------------------------
+!		許容値設定セクション
+!---------------------------------------------------------
+
+@FIELD.T_CHINESE
+!---------------------------------------------------------
+!		中国語(繁体字)フィールド
+!---------------------------------------------------------
+
+!---------------------------------------------------------
+!		許容値設定セクション
+!---------------------------------------------------------
+
+@FIELD.KOREAN
+!---------------------------------------------------------
+!		韓国語フィールド
+!---------------------------------------------------------
+
+!---------------------------------------------------------
+!		許容値設定セクション
+!---------------------------------------------------------
+
+@FIELD
+!---------------------------------------------------------
+!		英語フィールド
+!---------------------------------------------------------
+
+!---------------------------------------------------------
+!		許容値設定セクション
+!---------------------------------------------------------
+
+@FIELD.COMMON
+!---------------------------------------------------------
+!		共通フィールド
+!---------------------------------------------------------
+^B81,^L74,196,565,  80,  80,"",FONT7, 3302
+
+@FKEY
+!Light/Light Adjust F7 ----------------------------------------------------------------------------------------------------------------------------
+?if NCMP #KC_KANTAN[3] 1
+?if SNCP  $HAIR_AXIS ""
+?if NCMP #KC_KANTAN[0] 1
+!モード:Easy
+?if $EASYKC_KC_MODE[0] <=  "KERF_TARGET"
+^B81D,%%0 Err, SSET KERF_HIKARI_BACKSDF $PRESENT_SDF, NSET #EASYKC_SNAPSHOT_AXS 0, MENU KC_LGT.SDF
+?else
+! _OP_IR_KCTEACH >>>>>
+!^B81D,%%0 Err,NCMP #AUTO_L_FLAG 0 && %%0 KeepDown "" "LIGHT AUTO" "W=2", MENU LIGHT.SDF || NCMP #AUTO_L_FLAG 1, NSET AUTO_L_FLAG 2
+^B81D,%%0 Err,KEYSIM ^*PUSHLIGHT
+! _OP_IR_KCTEACH <<<<<
+?endif
+?else
+!モード:Advanced
+?if $KC_MODE[0] <=  "KERF_TARGET"
+^B81D,%%0 Err, SSET KERF_HIKARI_BACKSDF $PRESENT_SDF, NSET #EASYKC_SNAPSHOT_AXS 0, MENU KC_LGT.SDF
+?else
+! _OP_IR_KCTEACH >>>>>
+!^B81D,%%0 Err,NCMP #AUTO_L_FLAG 0 && %%0 KeepDown "" "LIGHT AUTO" "W=2", MENU LIGHT.SDF || NCMP #AUTO_L_FLAG 1, NSET AUTO_L_FLAG 2
+^B81D,%%0 Err,KEYSIM ^*PUSHLIGHT
+! _OP_IR_KCTEACH <<<<<
+?endif
+?endif
+?else
+! _OP_IR_KCTEACH >>>>>
+!^B81D,%%0 Err,NCMP #AUTO_L_FLAG 0 && %%0 KeepDown "" "LIGHT AUTO" "W=2", MENU LIGHT.SDF || NCMP #AUTO_L_FLAG 1, NSET AUTO_L_FLAG 2
+^B81D,%%0 Err,KEYSIM ^*PUSHLIGHT
+! _OP_IR_KCTEACH <<<<<
+?endif
+?else
+! _OP_IR_KCTEACH >>>>>
+!^B81D,%%0 Err,NCMP #AUTO_L_FLAG 0 && %%0 KeepDown "" "LIGHT AUTO" "W=2", MENU LIGHT.SDF || NCMP #AUTO_L_FLAG 1, NSET AUTO_L_FLAG 2
+^B81D,%%0 Err,KEYSIM ^*PUSHLIGHT
+! _OP_IR_KCTEACH <<<<<
+?endif	
+
+! _OP_IR_KCTEACH >>>>>
+^*PUSHLIGHT,NCMP #AUTO_L_FLAG 0 && %%0 KeepDown "" "LIGHT AUTO" "W=2", KEYSIM ^*MOVELIGHT || NCMP #AUTO_L_FLAG 1, NSET AUTO_L_FLAG 2
+?if SCMP $OP_IR YES
+^*MOVELIGHT,NSET IR_DEVWRITE_READY 1,MENU LIGHT.SDF
+?else
+^*MOVELIGHT,MENU LIGHT.SDF
+?endif
+! _OP_IR_KCTEACH <<<<<
+@LOOP
+
+@CLOSE
+
+@END

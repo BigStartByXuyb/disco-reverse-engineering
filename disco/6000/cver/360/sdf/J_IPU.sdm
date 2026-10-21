@@ -1,0 +1,99 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=MENUKEY
+!
+!ボタンのみ記述する事
+!
+!	＜制限＞
+!	ボタン  ：１０
+!	フレーム：１
+!
+@FIELD.JAPANESE
+^B01,^F01,  58,  15, 134,  70,"コマンド登録"   ,     ,21560,1001
+^B02,^F01, 228,  15, 134,  70,"結果クリア"     ,     ,21560,1002
+^B03,^F01, 398,  15, 134,  70,"コマンド選択"   ,     ,21560,1003
+!ADJ Window,F4
+^B04,^F01, 568,  15, 134,  70,""               ,     ,20020,1004
+!Align Theta,F5
+^B05,^F01, 738,  15, 134,  70,""               ,FONT7,20060,1005
+!SP1
+^B101,^F1, 908,  15, 134,  70,"",FONT7
+!^B05,^F01,705, 15,134, 70,"コマンドリスト変更",     ,21560,1005
+^B06,^F01,  58,  90, 134,  70,"コマンド削除"   ,     ,21560,1006
+!Light,F7
+^B07,^F01, 228,  90, 134,  70,""               ,     ,20560,1007
+!Focus,F8
+^B08,^F01, 398,  90, 134,  70,""               ,     ,20460,1008
+^B09,^F01, 568,  90, 134,  70,"コマンド実行"   ,     ,21560,1009
+!Change Magnif,F10
+^B10,^F01, 738,  90, 134,  70,""               ,FONT7,20190,1010
+!SP2
+^B102,^F1, 908,  90, 134,  70,""               ,FONT7
+
+@FIELD
+^B01,^F01,  58,  15, 134,  70,"RegisterCommand",FONT2,21560,1001
+^B02,^F01, 228,  15, 134,  70,"ClearResults"   ,FONT2,21560,1002
+^B03,^F01, 398,  15, 134,  70,"ChooseCommand"  ,FONT2,21560,1003
+!ADJ Window,F4
+^B04,^F01, 568,  15, 134,  70,""               ,     ,20020,1004
+!Align Theta,F5
+^B05,^F01, 738,  15, 134,  70,""               ,FONT7,20060,1005
+!SP1
+^B101,^F1, 908,  15, 134,  70,""               ,FONT7
+!^B05,^F01,705, 15,134, 70,"ChangeList"        ,FONT2,21560,1005
+^B06,^F01,  58,  90, 134,  70,"DeleteCommand"  ,FONT2,21560,1006
+!Light,F7
+^B07,^F01, 228,  90, 134,  70,""               ,     ,20560,1007
+!Focus,F8
+^B08,^F01, 398,  90, 134,  70,""               ,     ,20460,1008
+^B09,^F01, 568,  90, 134,  70,"RunCommand"     ,FONT2,21560,1009
+!Change Magnif,F10
+^B10,^F01, 738,  90, 134,  70,""               ,     ,20190,1010
+!SP2
+^B102,^F1, 908,  90, 134,  70,""               ,FONT7
+
+@FIELD.COMMON
+^L1,,  5,  1, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L2,,  5,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L3,,1105,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L4,,1265,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L5,,  5,170, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+
+
+
+! ここに追加ボタン
+
+!
+!  該当ボタンの処理を記述
+!
+@FKEY
+! ＾B101,^B102ボタンは　^B101,=^*0A,^B102,=^*0B で定義
+
+^*01,UPDATE_VM,DLLNORTN IPUMENT RegistrationData
+^*02,SSET IPUMENT_RET "", READ_VMTEXT
+^*03,DLLNORTN IPUMENT SetIpuMentData,READ_VMTEXT, UPDATE_VM
+^*04,DLLNORTN IPUMENT ExitListIpuMent, MENU TARGETW.SDF
+!W=2によって、TEACHはWMAutoで、THETAはMAutoで起動します。
+^*05,%%0 KeepDown "TEACH AUTO_THETA" "THETA THETA" "M=556 W=2"
+!^*05,DLLNORTN IPUMENT ChangeDatabase,READ_VMTEXT
+^*06,DLLNORTN IPUMENT DeleteIpuMentData,UPDATE_VM
+!普通に押すとLIGHT.SDFへ 長押しで自動光量 自動光量中に押すと自動光量モード切替
+^*07,NCMP #AUTO_L_FLAG 0 && %%0 KeepDown "" "LIGHT AUTO" "W=2", DLLNORTN IPUMENT ExitListIpuMent,MENU LIGHT.SDF || NSET AUTO_L_FLAG 2
+^*08,%%0 KeepDown "" "FOCUS SUPER 50000 #FOCUS_LONG" "W=0",DLLNORTN IPUMENT ExitListIpuMent, MENU FOCUS.SDF
+^*09,UPDATE_VM,DLLNORTN IPUMENT RunIpuCmd
+^*10,%%0 WMAuto "DISP MAG TGL_CUR"
+
+^B01,=^*01
+^B02,=^*02
+^B03,=^*03
+^B04,=^*04
+^B05D,=^*05
+^B06,=^*06
+^B07D,=^*07
+^B08D,=^*08
+^B09,=^*09
+^B10,=^*10
+
+
+@END
+

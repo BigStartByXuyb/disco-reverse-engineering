@@ -1,0 +1,49 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>A0538: θ合わせリトライ回数エラー<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>検出内容</h4></th>
+				<td width="500">アライメントデータ画面［3.1.3］の『リトライ回数』で設定されている回数だけアライメントを行っても、θが合わなかった</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>検出のタイミング</h4></th>
+				<td width="500">オートアライメント動作中</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>検出後の機械動作</h4></th>
+				<td width="500">オートアライメント動作の中断</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>異常内容や<br/>確認箇所</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">こんなときは</th>
+							<th width="150">こんな理由で</th>
+							<th width="150">こうします</th>
+						</tr>
+						<tr>
+							<td rowspan="2">エラーが頻繁に発生する</td>
+							<td>アライメントデータ画面［3.1.3］に設定された『θ合わせ許容値』が小さすぎる</td>
+							<td>アライメントデータ画面［3.1.3］の『θ合わせ許容値』の値を修正する</td>
+						</tr>
+						<tr>
+							<td>アライメントデータ画面［3.1.3］に設定された『リトライ回数』が少なすぎる</td>
+							<td>アライメントデータ画面［3.1.3］の『リトライ回数』の値を修正する</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>エラー発生後の<br/>復帰手順</h4></th>
+				<td width="500">（1）アラームキャンセル後、エラーリカバリ（アライメント）画面を表示する<br/>（2）リカバリ画面に従い、作業を行う</td>
+			</tr>
+		</table>
+	</body>
+</html>

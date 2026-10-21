@@ -1,0 +1,269 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=ABCBLDSEL.SDM
+DLLNORTN Bldsel CreateBladeSelector "100 118 985 430"
+
+?if SCMP $PRIV_SDF MENU41052.SDF
+ !‰½‚à‚µ‚È‚¢
+?else
+!tempÃÞ°À‚ÌƒNƒŠƒA
+SSET TMP_BLADE_ID		""
+SSET TMP_BLADE_PNO 		""
+SSET TMP_BLADE_OLD_NEW "NEW"
+SSET TMP_BLADE_LOT 		""
+NSET TMP_BLADE_DIA 		0
+NSET TMP_BLADE_THICK 	0
+NSET TMP_HAB_TIP 		0
+NSET TMP_BLADE_COU 		0
+NSET TMP_BLADE_LEN 		0
+NSET TMP_BLADE_EXPOLIM 	0
+NSET TMP_COUNT_BLADE 	0
+NSET TMP_BLADE_L1		0
+NSET TMP_BLADE_PRE_SPD 	0
+
+NSET TMP_WASTE_LIMIT	0
+NSET TMP_BLADE_MAX_REV	0
+NSET TMP_BLADE_CHG_COL	0
+! FN_CUT_CIRCLE >>>>>
+NSET TMP_BLADE_RPRE_SPD	0
+! FN_CUT_CIRCLE <<<<<
+?endif
+
+NSET INTERIOR_R[0] #ABC_INTERIOR_R[0],NSET EXTERIOR_R[0] #ABC_EXTERIOR_R[0], NSET INTERIOR_R[1] #ABC_INTERIOR_R[1],NSET EXTERIOR_R[1] #ABC_EXTERIOR_R[1]
+%%0 WMAuto "ABCSUB CAMSET"
+%%0 WMAuto "ABCSUB TMP_CAMPOS"
+
+@MAIN
+ENABLE  *02,*03,*05,*06,*08,*09,*10
+DISABLE *01,*04,*07
+
+ENABLE  *16
+DISABLE	*11,*12,*13,*17,*18,*19,*20
+
+DISABLE *21,*22,*23,*24,*25,*26,*27,*28,*29,*30
+DISABLE *31,*32,*33,*34,*35,*36,*37,*38,*39,*40
+DISABLE	*41,*42,*43,*44
+
+ENABLE	*14,*15,*50,*54,*55,*96
+DISABLE *56
+ENABLE	ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0, 1260,  40,"ƒuƒŒ[ƒh ƒZƒŒƒNƒ^[(ABC)  (4.10.5)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!Ý’èƒeƒ“ƒ|ƒ‰ƒŠƒf[ƒ^
+^L01,^F01,120,510, 225,  20,"ƒuƒŒ[ƒh •iŽí",
+^L02,^L01,580,510, 155,  20,"ƒuƒŒ[ƒh •i–Ú”Ô†",
+^L03,^L01,120,570, 110,  20,"ŠOŒa",
+^L04,^L03,120,590, 110,  20,"[mm]",
+!^L09,^F03,230,430, 90, 40,"næo‚µ—Ê",
+^L05,^L03,235,570, 110,  20,"næo‚µ—Ê",
+^L06,^L05,235,590, 110,  20,"[mm]",
+!^L07,^F03,335,430,180, 20,"næo‚µŒÀŠE",
+^L07,^L05,350,570, 110,  20,"næo‚µŒÀŠE",
+^L08,^L07,350,590, 110,  20,"[mm]",
+!^L06,^F03,160,430, 70, 40,"nŒú",
+^L09,^L07,465,570, 110,  20,"nŒú",
+^L10,^L09,465,590, 110,  20,"[mm]",
+^L11,^L09,580,570, 225,  20,"ƒuƒŒ[ƒhŽg—pŒÀŠEƒ‰ƒCƒ“",
+^L12,^L11,580,590, 110,  20,"[–{]",
+^L13,^L11,695,590, 110,  20,"[m]",
+^L14,^L11,810,570, 110,  20,"––Õ—Ê",
+^L15,^L14,810,590, 110,  20,"[mm]",
+^L16,^L14,925,570, 110,  20,"Å‚‰ñ“]”",
+^L17,^L16,925,590, 110,  20,"[/min]",
+
+?if NCMP #BLDCHG_DISP_TYPE 2
+^L18,^L02,810,510, 125,  20,"ƒJƒ‰[",
+?endif
+
+@FIELD.S_CHINESE
+^L00,,  5,  0, 1260,  40,"µ¶Æ¬Ñ¡Ôñ (ABC)  (4.10.5)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!Ý’èƒeƒ“ƒ|ƒ‰ƒŠƒf[ƒ^
+^L01,^F01,120,510, 225,  20,"µ¶Æ¬ÖÖÀà",
+^L02,^L01,580,510, 155,  20,"µ¶Æ¬±àºÅ",
+^L03,^L01,120,570, 110,  20,"ÍâÖ±¾¶",
+^L04,^L03,120,590, 110,  20,"[mm]",
+!^L09,^F03,240,430, 90, 40,"Exposure",
+^L05,^L03,235,570, 110,  20,"³öÈÐÁ¿",
+^L06,^L05,235,590, 110,  20,"[mm]",
+!^L07,^F03,335,430,180, 20,"Expo Limit",
+^L07,^L05,350,570, 110,  20,"³öÈÐ¼«ÏÞ",
+^L08,^L07,350,590, 110,  20,"[mm]",
+!^L06,^F03,160,430, 70, 40,"Thick",
+^L09,^L07,465,570, 110,  20,"µ¶Æ¬ºñ¶È",
+^L10,^L09,465,590, 110,  20,"[mm]",
+^L11,^L09,580,570, 225,  20,"µ¶Æ¬Ê¹ÓÃÊÙÃü",
+^L12,^L11,580,590, 110,  20,"[Ìõ]",
+^L13,^L11,695,590, 110,  20,"[m]",
+^L14,^L11,810,570, 110,  20,"Ä¥ºÄÁ¿",
+^L15,^L14,810,590, 110,  20,"[mm]",
+^L16,^L14,925,570, 110,  20,"×î´ó»Ø×ªËÙ¶È",
+^L17,^L16,925,590, 110,  20,"[/min]",
+
+!^L50,^F02,879,12, 65, 25,"List",
+
+?if NCMP #BLDCHG_DISP_TYPE 2
+^L18,^L02,810,510, 125,  20,"Color",
+?endif
+@FIELD.T_CHINESE
+^L00,,  5,  0, 1260,  40,"¤M¤ù¿ï¾Ü (ABC)  (4.10.5)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!Ý’èƒeƒ“ƒ|ƒ‰ƒŠƒf[ƒ^
+^L01,^F01,120,510, 225,  20,"¤M¤ùºØÃþ",
+^L02,^L01,580,510, 155,  20,"¤M¤ù½s¸¹",
+^L03,^L01,120,570, 110,  20,"¥~ª½®|",
+^L04,^L03,120,590, 110,  20,"[mm]",
+!^L09,^F03,240,430, 90, 40,"Exposure",
+^L05,^L03,235,570, 110,  20,"¥X¤b¶q",
+^L06,^L05,235,590, 110,  20,"[mm]",
+!^L07,^F03,335,430,180, 20,"Expo Limit",
+^L07,^L05,350,570, 110,  20,"¥X¤b·¥­­",
+^L08,^L07,350,590, 110,  20,"[mm]",
+!^L06,^F03,160,430, 70, 40,"Thick",
+^L09,^L07,465,570, 110,  20,"¤M¤ù«p«×",
+^L10,^L09,465,590, 110,  20,"[mm]",
+^L11,^L09,580,570, 225,  20,"¤M¤ù¨Ï¥Î¹Ø©R",
+^L12,^L11,580,590, 110,  20,"[±ø]",
+^L13,^L11,695,590, 110,  20,"[m]",
+^L14,^L11,810,570, 110,  20,"¿i¯Ó¶q",
+^L15,^L14,810,590, 110,  20,"[mm]",
+^L16,^L14,925,570, 110,  20,"³Ì¤j¦^Âà³t«×",
+^L17,^L16,925,590, 110,  20,"[/min]",
+
+!^L50,^F02,879,12, 65, 25,"List",
+
+?if NCMP #BLDCHG_DISP_TYPE 2
+^L18,^L02,810,510, 125,  20,"Color",
+?endif
+@FIELD.KOREAN
+^L00,,  5,  0, 1260,  40,"ºí·¹ÀÌµå ¼¿·ºÅÍ (ABC)  (4.10.5)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!Ý’èƒeƒ“ƒ|ƒ‰ƒŠƒf[ƒ^
+^L01,^F01,120,510, 225,  20,"ºí·¹ÀÌµå ½ºÆå",
+^L02,^L01,580,510, 155,  20,"ºí·¹ÀÌµå Ç°¸ñ¹øÈ£",
+^L03,^L01,120,570, 110,  20,"¿Ü°æ",
+^L04,^L03,120,590, 110,  20,"[mm]",
+!^L09,^F03,240,430, 90, 40,"³¯µ¹Ãâ·®",
+^L05,^L03,235,570, 110,  20,"³¯µ¹Ãâ·®",
+^L06,^L05,235,590, 110,  20,"[mm]",
+!^L07,^F03,335,430,180, 20,"³¯µ¹Ãâ·® ÇÑ°èÄ¡",
+^L07,^L05,350,570, 110,  20,"³¯µ¹Ãâ ÇÑ°è",
+^L08,^L07,350,590, 110,  20,"[mm]",
+!^L06,^F03,160,430, 70, 40,"³¯ µÎ²²",
+^L09,^L07,465,570, 110,  20,"³¯ µÎ²²",
+^L10,^L09,465,590, 110,  20,"[mm]",
+^L11,^L09,580,570, 225,  20,"ºí·¹ÀÌµå »ç¿ë ÇÑ°è ¶óÀÎ",
+^L12,^L11,580,590, 110,  20,"[¶óÀÎ]",
+^L13,^L11,695,590, 110,  20,"[m]",
+^L14,^L11,810,570, 110,  20,"¸¶¸ð·®",
+^L15,^L14,810,590, 110,  20,"[mm]",
+^L16,^L14,925,570, 110,  20,"ÃÖ°í È¸Àü ¼ö",
+^L17,^L16,925,590, 110,  20,"[/min]",
+
+!^L50,^F02,879,12, 65, 25,"List",
+
+?if NCMP #BLDCHG_DISP_TYPE 2
+^L18,^L02,810,510, 125,  20,"»ö»ó",
+?endif
+
+@FIELD
+^L00,,  5,  0, 1260,  40,"Blade Selector (ABC)  (4.10.5)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!Ý’èƒeƒ“ƒ|ƒ‰ƒŠƒf[ƒ^
+^L01,^F01,120,510, 225,  20,"Spec",
+^L02,^L01,580,510, 155,  20,"Parts No.",
+^L03,^L01,120,570, 110,  20,"Blade O.D.",
+^L04,^L03,120,590, 110,  20,"[mm]",
+!^L09,^F03,240,430, 90, 40,"Exposure",
+^L05,^L03,235,570, 110,  20,"Exposure",
+^L06,^L05,235,590, 110,  20,"[mm]",
+!^L07,^F03,335,430,180, 20,"Expo Limit",
+^L07,^L05,350,570, 110,  20,"Expo Limit",
+^L08,^L07,350,590, 110,  20,"[mm]",
+!^L06,^F03,160,430, 70, 40,"Thick",
+^L09,^L07,465,570, 110,  20,"Thick",
+^L10,^L09,465,590, 110,  20,"[mm]",
+^L11,^L09,580,570, 225,  20,"Blade life",
+^L12,^L11,580,590, 110,  20,"[lines]",
+^L13,^L11,695,590, 110,  20,"[m]",
+^L14,^L11,810,570, 110,  20,"WearAmt",
+^L15,^L14,810,590, 110,  20,"[mm]",
+^L16,^L14,925,570, 110,  20,"MaxRev.",
+^L17,^L16,925,590, 110,  20,"[/min]",
+
+!^L50,^F02,879,12, 65, 25,"List",
+
+?if NCMP #BLDCHG_DISP_TYPE 2
+^L18,^L02,810,510, 125,  20,"Color",
+?endif
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+^B25,^B16,1118,204, 134,  70,"",,32603,
+
+!CAM_CHANGE
+^B14,^B16,1118,282, 134,  70,"",,32630,
+
+! “Ç‚ÝŽæ‚èƒf[ƒ^“o˜^
+^B15,^B14,1118,440, 134,  70,"",,32716
+
+^T01,^L01,120,530, 455,  25,TMP_BLADE_ID ,S,16,*,0,,RYL,
+^T02,^L02,580,530, 225,  25,TMP_BLADE_PNO,S,20,*,0,,RYL,
+
+?if NCMP #BLDCHG_DISP_TYPE 2
+^L60,^L18,810,530, 110,  25,"",,0,"RGB",,$BLDCHG[#TMP_BLADE_CHG_COL],3,0,0,0,
+?endif
+
+^T03,^L03,120,610, 110,  25,TMP_BLADE_DIA    ,N,7.3,MM,0,,RYL,
+^T04,^L05,235,610, 110,  25,TMP_HAB_TIP      ,N,7.3,MM,0,,RYL,
+^T05,^L07,350,610, 110,  25,TMP_BLADE_EXPOLIM,N,7.3,MM,0,,RYL,
+^T06,^L09,465,610, 110,  25,TMP_BLADE_THICK  ,N,7.3,MM,0,,RYL,
+^T07,^L11,580,610, 110,  25,TMP_BLADE_COU    ,N,7,*   ,0,,RYL,
+^T08,^L11,695,610, 110,  25,TMP_BLADE_LEN    ,N,9.3, M,0,,RYL,
+^T09,^L14,810,610, 110,  25,TMP_WASTE_LIMIT  ,N,9.3,MM,0,,RYL,
+^T10,^L16,925,610, 110,  25,TMP_BLADE_MAX_REV,N,5,*   ,0,,RYL,
+
+^T11,^F01,1160,105,  51,  35,ABC_2DAXIS,S,2,M,032,,,,,FONT4
+^T12,^T11,1160,150,  51,  45,TMP_ABC_STOCK_POS[3],N,2,*,032,,RYL,,,FONT4
+!^T50,^F02,889, 33,100,25,BLDSEL_SCR,S,20,*,1,,RYL,
+
+^B20,^T12,1115,150,  35,  45,"",FONT7,32723
+^B21,^T12,1221,150,  35,  45,"",FONT7,32724
+
+@FKEY
+^*54, DLLNORTN Bldsel ExitBladeSelector , MENU ABCSTK.SDF
+^*14, %%0 Err,%%0 Initial,%%0 WMAuto "ABCSUB CAMCHANGE", %%0 WMAuto "ABCSUB TMP_CAMPOS"
+! “Ç‚ÝŽæ‚èƒf[ƒ^“o˜^
+^*15, UPDATE_VM,DLLRTN Bldsel RegistrationData "ABC"
+^*45, %%0 Err,%%0 Initial,%%0 WMAuto "ABCSUB MOVE_REVROT 1",%%0 WMAuto "ABCSUB TMP_CAMPOS"
+^*46, %%0 Err,%%0 Initial,%%0 WMAuto "ABCSUB MOVE_REVROT 0",%%0 WMAuto "ABCSUB TMP_CAMPOS"
+^*50, %%0 Err,%%0 Initial,%%0 WMAuto "LIGHT ABC_NOW", %%0 WMAuto "ABCSUB READBLADE TEST", %%0 WMAuto "ABCSUB RESULT_TMPSET",READ_VM, %%0 WMAuto "LIGHT ABC_OFF"
+
+^B16,=^*54
+^B14,=^*14
+^B15,=^*15
+
+^B20,=^*45
+^B21,=^*46
+
+^B25,=^*50
+
+@CLOSE
+DLLNORTN Bldsel ExitBladeSelector ,
+
+@LOOP
+NCMP #BLDSEL_REFRESH 1 && READ_VMTEXT , NSET BLDSEL_REFRESH 0
+
+?if SCMP $OP_BCR YES
+?if SCMP $BCR_PASS YES
+NCMP #LOAD_BLADE 1 && UPDATE_VM, %%0 CheckSMemB_ABC, DLLNORTN BcrDll SetBldABCData, NSET #LOAD_BLADE 0
+NCMP #SDF_BLD_REVIEW_F 1 && READ_VM, NSET #SDF_BLD_REVIEW_F 0
+?endif
+?endif
+
+@END
+

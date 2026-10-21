@@ -1,0 +1,53 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>B0586: Z1-axis non-contact setup reappearance error. [optional accessory]<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>What was detected</h4></th>
+				<td width="500">The difference between the first and second Z1-axis non-contact setup values exceeds the value specified at &lt;Reappearance amount: Non Contact&gt; on the SETUP DATA 1 screen [4.7].</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>During what operation it occurred</h4></th>
+				<td width="500">After Z1-axis setup operation.</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>State after detection</h4></th>
+				<td width="500">The X- and Y-axes move to their origins and the alarm indication is given.<br/>・Setup data value registration does not take place.</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>What to do</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">Phenomenon</th>
+							<th width="150">Probable causes</th>
+							<th width="150">Remedy</th>
+						</tr>
+						<tr>
+							<td rowspan="3">The error recurs when setup is attempted again.</td>
+							<td>The preselected limit value is too small.</td>
+							<td>Check whether the limit value setting is 0.005 mm (standard value).</td>
+						</tr>
+						<tr>
+							<td>Check whether the non-contact setup sensor is soiled.</td>
+							<td>Clean the non-contact setup sensor section and perform sensor calibration setup.</td>
+						</tr>
+						<tr>
+							<td>Erroneous detection occurs during setup operation due to water drops on the non-contact setup sensor section.</td>
+							<td>Correct and enter the longer value to the column &lt;Blade blow time&gt; and &lt;Blow time at NCS block&gt; on the SETUP DATA 1 screen [4.7].</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>Recovery</h4></th>
+				<td width="500">(1) Cancel the alarm.<br/>(2) Select the setup operation again.<br/>[During auto setup]<br/>(1) Cancel the alarm, then the ERROR RECOVERY (SETUP) screen is displayed.<br/>(2) Perform the error recovery steps indicated on the screen.</td>
+			</tr>
+		</table>
+	</body>
+</html>

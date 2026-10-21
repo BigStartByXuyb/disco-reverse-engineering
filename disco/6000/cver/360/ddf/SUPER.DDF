@@ -1,0 +1,334 @@
+;
+;	スーパーメーカ データ
+;
+;
+;		スーパーデータ１
+;
+NAME		= "" $Now						;　機種名
+DFD_TYPE	= 0 $Now							;　DUAL/DFD/DAD　切り替えﾌﾗｸﾞ
+OP_UNSETUP	= "" $Now						;　有効フラグ	非接触セットアップ
+OP_BLBRAKE	= "" $Now						;　				ブレード破損
+OP_FORM		= "" $Now						;　				形状認識
+OP_ANGLE	= "" $Now						;　				角度認識
+OP_BIAS		= "" $Now						;　				斜めフレーム検出
+OP_CH_CHG	= "" $Now						;  				ロード時のθ軸逆転
+OP_KERFCNT	= "" $Now						;  				ｶｰﾌｾﾝﾀｰｱﾗｲﾒﾝﾄ
+OP_UV		= "" $Now						;　				ＵＶ照射器
+OP_CLEAN	= "" $Now						;　				洗浄（ＤＡＤ）
+OP_WATER	= "" $Now						;　				ｳｫｰﾀｰｶｰﾃﾝ
+OP_ABC		= "" $Now						;　				ﾌﾞﾚｰﾄﾞﾁｪﾝｼﾞｬｰ
+OP_PRES		= "" $Now						;				高圧ﾎﾟﾝﾌﾟ低ﾘﾐｯﾄ
+OP_SECS		= "" $Now						;				SECS通信
+OP_IGEM		= "" $Now						;				iGEMオプション
+OP_CUTSP	= "" $Now						;				指定ﾗｲﾝｽﾃｯﾌﾟｶｯﾄ
+;OP_BCR      = "" $Now                       ;               バーコード仕様
+OP_NSBCR	= "" $Now						;　				NSﾍﾟﾅﾝ用BCR
+OP_MATSU	= "" $Now						;				鹿児島松下通信
+;OP_SPNDL	= "" $Now						;				MICRON特殊 ⇒Setup.datに移行、変数名をSPNDL_OFF_SETUPに変更
+OP_GSTAR    = "" $Now						;				金星(中古BLADE特殊洗浄)
+OP_HICUTW	= "" $Now						;				高圧洗浄水(金星・ｿﾆｰ)
+OP_H_YONE	= "" $Now						;				日立米沢電子特殊
+OP_CLMPSENS	= "" $Now						;				C/Tｸﾗﾝﾌﾟｾﾝｻｰ
+OP_CE		= "" $Now						;				CE対応
+OP_MARU		= "" $Now						;				東芝北九州(丸ﾌﾚｰﾑ)
+OP_YUDEN	= "" $Now						;				太陽誘電特殊
+OP_BOSCH	= "" $Now						; Bosch("USE"=DAD,"USE1"=halfcut)
+OP_CLMP		= "" $Now						; ｸﾗﾝﾌﾟ機能 USE/PASS
+OP_M_MAT	= "" $Now						; 三菱ﾏﾃﾘｱﾙ(DAD690)
+OP_NZ_JET	= "" $Now						; ２流体ノズル
+OP_N2_SW	= "" $Now						; メインエアーから予備エアーへの切り替え
+OP_2FLUIDS	= "" $Now						; カット部２流体
+OP_ALI_AB	= "" $Now						; ABアライメント
+OP_ALI_MAB	= "" $Now						; ﾏｸﾛABアライメント
+OP_EDGE		= "" $Now						; ｴｯｼﾞｱﾗｲﾒﾝﾄ(600のALI_EDG)
+OP_EDGE2	= "" $Now						; 2値化ｴｯｼﾞｱﾗｲﾒﾝﾄ(600のALI_EGE)
+OP_IONIZER	= "" $Now						; イオナイザーブロー
+OP_CDU		= "" $Now						; CO2ｲﾝｼﾞｪｸﾀ
+OP_FRAME_JUMP	= "" $Now					; ﾌﾚｰﾑ飛び越し
+OP_SP_COVER = "" $Now						; 6240/6340/6362 スピンナ蓋使用設定
+OP_ALICSP	= "" $Now						; CSPｱﾗｲﾒﾝﾄ・ｶｯﾄ
+OP_SUAREA	= "" $Now						; ｴﾘｱｾｯﾄｱｯﾌﾟ
+OP_SILICONDISK	= "" $Now					; ｼﾘｺﾝﾃﾞｨｽｸ
+OP_SLOW_IO	= "" $Now						; ｽﾛｰｲﾝ・ｽﾛｰｱｳﾄ
+OP_IONIZER_S	= "" $Now					; 6240/6340 ﾛｱｱｰﾑｲｵﾅｲｻﾞ v203～  6362はV2.08～
+OP_MANU_UV	= "" $Now						; ﾏﾆｭｱﾙUV v203～
+OP_ALIFRONT	= "" $Now						; Y-フロントアライメント
+OP_CP_ALI	= "" $Now						; CPアライメント機能
+OP_DVLIB_SBPXL	= "" $Now					; サブピクセル対応
+OP_DAV		= "" $Now						; Disco Anti Virus(アンチウイルス)
+OP_PREUV	= "" $Now						; PreUV
+OP_DUALNJ	= "" $Now						; DualNJ
+OP_SCI		= "" $Now						; Stay clean injector
+OP_VNOZZLE	= "" $Now						; V Nozzle
+OP_BACK_BLOW	= "" $Now					; 裏面ブロー
+OP_SAFETY_C2	= "" $Now					; 新ｾｰﾌﾃｨ基板ｶﾃｺﾞﾘ2
+OP_Z2SCOPE	= "" $Now						; Z2ﾐｸﾛ顕微鏡(6560はOP選択)
+OP_OWNERMSG	= "" $Now						; 所有者表示
+OP_TEMP_SENS	= "NO" $Now					; 温度センサ25－31がついているかのフラグ（40，61は無条件にあり、62,6560,41はオプションでつけられる、60/50/6240は温度センサなし）
+OP_XENON    = "NO" $Now
+OP_XENON_ALI	= "NO" $Now
+OP_HB_LED_DIR = "NO" $Now					; 高輝度LED(落射）
+OP_LED_OBL_XY = "YES" $Now					; 斜光LED独立XY
+OP_FACS = "" $Now							; U-SEQ (FACS)
+OP_FASTNCS	= "NO" $Now						; 高速NCS
+;#define _SELF_MENT_FDC_TO_STD
+OP_SELFMENT_FDC_STD = "NO" $Now				; 自己診断
+;#define _SELF_DIAGNOSIS
+OP_DIAGNOSIS = "NO" $Now					; 装置診断
+OP_DX_AXIS = "NO" $Now						; 軸診断
+OP_ALI_3EDGE_LITE = "NO" $Now				; ワークエッジアライメント(_3P_EDGE_ALI)
+OP_ALI_3EDGE = "NO" $Now					; 3点エッジアライメント改善(_MULTI_3EDGE_)
+OP_RAID = "NO" $Now							; RAID-1(FN_RAID)
+OP_EXHIBITION_MODE = "NO" $Now				; 展示会モード
+OP_CUT_CIRCLE = "NO" $Now					; サークルカット(FN_CUT_CIRCLE)
+OP_FLAT_DRS = "NO" $Now						; フラットドレス(FN_FLAT_DRS)
+OP_INTVL_IDLING = "NO" $Now					; インターバル時間によるアイドリング(FN_INTVL_IDLING)
+
+;	_PB_KINOU
+OP_PB_CST	= "NO" $Now						; プリカットボート（カセット）
+OP_PB_SUBCT	= "NO" $Now						; プリカットボート（サブチャックテーブル）
+OP_PB_SPCST	= "NO" $Now						; プリカットボート（専用ステージ）
+OP_PB_CSETUP = "NO" $Now					; プリカットボードサブCT接触セットアップ
+
+;	_UVLED
+OP_UVLED	= "NO" $Now						; UVLED
+
+CT_MAX		= 0 $Now							;  チャックテーブル最大値
+WORK_MAX	= 0 $Now							;　ワーク最大値
+MAXCOL		= 0 $Now							;　画面サイズ（横）
+MAXROW		= 0 $Now							;　画面サイズ（縦）
+KEY_BEEP	= 0 $Now							;　キーブザー番号
+BEEPTIMES	= 0 $Now							;　キーブザー時間
+ERR_PRT		= 0 $Now							;　コメント表示行
+ENV_CMD		= "" $Now						;　実行ファイル ディレクトリ(NT内のNT用)
+ENV_CMD2	= "" $Now						;　実行ファイル ディレクトリ(NT内のSH用)
+ENV_SDF		= "" $Now						;　画面ファイル ディレクトリ
+ENV_FDD		= "" $Now						;　フロッピーディスク
+ENV_CD		= "" $Now						;　CD-ROMドライブ
+ENV_DEV		= "" $Now						;　デバイスデータ ディレクトリ
+ENV_DATA	= "" $Now						;　データ ディレクトリ
+ENV_PRE		= "" $Now						;　プリカットデータ ディレクトリ
+ENV_DRS		= "" $Now						;　ドレスデータ ディレクトリ
+ENV_DDF		= "" $Now						;　ＤＤＦファイル ディレクトリ
+ENV_FDRS	= "" $Now						;　端面修正 ディレクトリ
+ENV_LOG		= "" $Now						;　エラーログディレクトリ
+ENV_CST		= "" $Now						;　定数データファイルディレクトリ
+ENV_TMP		= "" $Now						;  作業用ディレクトリ
+ENV_EXT		= "" $Now						;  拡張子（新規）
+ENV_SECS	= "" $Now						;  SECS/GEM用Dataのディレクトリ（新規）
+ENV_SH_CMD	= "" $Now						;　SH側の実行ファイル ディレクトリ
+ENV_ERR_GUIDE	= "" $Now						;　ｱﾗｰﾑﾍﾙﾌﾟのHTML ディレクトリ
+ENV_MEMORICH= "" $Now						;　MemoRich ディレクトリ
+SPNDL_DA	= 0 $Now							;　ｽﾋﾟﾝﾄﾞﾙ最高回転数
+SPNDL_REV_MIN = 0 $Now						;ｽﾋﾟﾝﾄﾞﾙ最低回転数
+SPNDL_RPM[10]= {0,0,0,0,0,0,0,0,0,0} $Now  ;  各インチｽﾋﾟﾝﾄﾞﾙ回転数
+PAT_NO[10]	= {0,0,0,0,0,0,0,0,0,0} $Now	;　パトライト 
+COMTSK_NAME = "" $Now						;　簡易稼働管理ﾌﾟﾛｸﾞﾗﾑ
+TASK_PRITY  = 4 $Now							;  AUTOﾀｽｸ優先度
+ANALOG_GRAPH_DAYS = 3 $Now							;シリコンディスク対応（アナログデータの保存日数）
+;
+;		スーパーデータ２
+;
+;ALU3_WLEVEL = 0 $Now							;  ＡＬＵ３ボード白レベル
+;ALU3_BLEVEL = 0 $Now							;  ＡＬＵ３ボード黒レベル
+ALU3_CONT		= 0	$Now						;	8100Lボードコントラスト
+ALU3_BRIGHT		= 0 $Now						;	8100Lボード輝度
+BLADE_MAXD		= 0 $Now						;  最大ﾌﾞﾚｰﾄﾞ直径
+BLADE_MIND		= 47000000 $Now					;  最小ﾌﾞﾚｰﾄﾞ直径
+CO_DINO[5]		= {0,0,0,0,0} $Now
+CO_DIMODE[5]	= {0,0,0,0,0} $Now
+CO_ACTION[5]	= {0,0,0,0,0} $Now
+CO_MSG[5]		= {0,0,0,0,0} $Now
+CO_FLAG[5]	= {"","","","",""} $Now
+CO_EV_ACT   = 0 $Now                        ;  エレベータカバーオープンでのＥＭ動作
+EM_DINO[64]		= {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+EM_DIMODE[64]	= {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+EM_ACTION[64]	= {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+EM_MSG[64]		= {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+EM_DELAY_T[64]	= {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+EM_DELAY_T2[64]	= {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+EM_SUBFUNC[64]	= {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+EM_BBD		= 0 $Now
+EM_FLAG[64] = {"","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""} $Now
+EM_FLAG_T	= "" $Now
+
+;軸の数値（新規）
+AXIS_DOKO_X	= 0  $Now
+AXIS_DOKO_Y	= 0  $Now
+AXIS_DOKO_Z	= 0  $Now
+AXIS_DOKO_T	= 0  $Now
+AXIS_DOKO_N	= 0  $Now
+AXIS_DOKO_F	= 0  $Now
+AXIS_DOKO_C	= 0  $Now
+AXIS_DOKO_E	= 0  $Now
+AXIS_DOKO_S	= 0  $Now
+AXIS_DOKO_V	= 0  $Now
+AXIS_DOKO_W	= 0  $Now
+AXIS_DOKO_O	= 0  $Now
+AXIS_DOKO_P	= 0  $Now
+AXIS_DOKO_B	= 0  $Now
+AXIS_DOKO_R	= 0  $Now
+AXIS_DOKO_K	= 0  $Now
+AXIS_DOKO_U	= 0  $Now
+; _ABC_
+AXIS_DOKO_L = 0  $Now
+AXIS_DOKO_D = 0  $Now
+AXIS_DOKO_A = 0  $Now
+AXIS_DOKO_H = 0  $Now
+; _ABC_STEP_
+AXIS_DOKO_SA = 0  $Now
+AXIS_DOKO_SB = 0  $Now
+; _UVLED
+AXIS_DOKO_SU = 0  $Now
+
+;
+;		スーパーデータ３－２
+;
+OP_BCR_DEV      = "NO" $Now                       ;               バーコード仕様（デバイスデータ）
+OP_BCR_BLD      = "NO" $Now                       ;               バーコード仕様（ブレード）
+OP_BCR_FRM      = "NO" $Now                       ;               バーコード仕様（搬送中の固定式バーコード）
+OP_CT_W_CURTAIN = "NO" $Now						;				C/Tウォータカーテン
+OP_LENS_SHUTTER = "NO" $Now						;				顕微鏡シャッター
+
+; --- _DBG -----------------------------------
+OP_DBG = "NO"	$Now	; DBG機か？
+OP_FOUP = "NO" $Now		; FOUPは、搭載か？
+
+;
+;		スーパーデータ４（BBD DATA）
+;
+;	全損変化率、サンプリングライン数、リトライ回数、スピンドルＳＹＮＣ数、破損検出レベルテーブル、低速高速認識ポイント
+BBD_DATA_GAP[2] = {20,20} $Now
+BBD_DATA_LINE[2] = {128,128} $Now
+BBD_DATA_RETRY[2] = {0,0} $Now
+BBD_DATA_SYNC[2] = {1,1} $Now
+BBD_DATA_DAMEGE[6] = {5,5,4,4,3,3} $Now
+BBD_DATA_DAMEGE2[6] = {5,5,4,4,3,3} $Now
+BBD_DATA_LOW[2] = {15000,15000} $Now
+ENV_AVAL_DIR = "" $Now
+ENV_AVAL_CONFIG = "" $Now
+ENV_MTBA_DIR = "" $Now
+
+
+;
+;		スーパーデータ５
+;
+; LED光源パラメータ
+LED_MAX0[4] 	= {  100,  100,   100,   100 } $Now	; 落射
+LED_RATE0[4] 	= {  100,  100,   100,   100 } $Now
+LED_LIMIT0[4]	= { 1500, 4095,  4095,  1500 } $Now
+LED_LIMIT20[4]	= {    0,    0,     0,  4095 } $Now
+LED_KIRIKAE0[4]	= {    2,    3,     2,     5 } $Now
+
+LED_MAX1[3] 	= {  100,    0,  0 } $Now		; 斜光
+LED_RATE1[3] 	= {  100,    0,  0 } $Now
+LED_LIMIT1[3]	= { 4095,    0,  0 } $Now
+LED_LIMIT21[3]	= {    0,    0,  0 } $Now
+LED_KIRIKAE1[3]	= {    3,    0,  0 } $Now
+                                 
+LED_MAX2[3] 	= { 0, 0,  0 } $Now		; Option
+LED_RATE2[3] 	= { 0, 0,  0 } $Now
+LED_LIMIT2[3]	= { 0, 0,  0 } $Now
+LED_LIMIT22[3]	= { 0, 0,  0 } $Now
+LED_KIRIKAE2[3]	= { 0, 0,  0 } $Now
+                          
+LED_MAX3[3] 	= { 0, 0,  0 } $Now		; Option
+LED_RATE3[3] 	= { 0, 0,  0 } $Now
+LED_LIMIT3[3]	= { 0, 0,  0 } $Now
+LED_LIMIT23[3]	= { 0, 0,  0 } $Now
+LED_KIRIKAE3[3]	= { 0, 0,  0 } $Now
+                    
+; メンテナンスログ
+OP_MAINTLOG = 0 $Now
+
+;
+;	画像ログビューワのデータ置き場
+;
+LINKDIR = "D:\LogImage\" $Now
+
+;
+; DWR
+;
+OP_DWR_COMM = "NO" $ Now					; DWR通信仕様
+
+; ブレードライフ予測の内部データ置き場
+BLP_DATA_PATH = "D:\BLP" $Now
+
+;;======================================
+;;GEM300(_GEM300)
+;;======================================
+OP_GEM300 = "NO" $Now
+OP_CST_GEM300 = "NO" $Now
+;保留
+OP_RFID	   = "NO" $Now	; RFID Reader 
+OP_GEM300_PORTNUM = 2 $Now	; Port数
+
+;;======================================
+
+;;======================================
+;;  S2F15(_S2F15)
+;;======================================
+OP_SECS_S2F15 = "NO" $Now
+
+;;======================================
+;;  S2F15のデバイスデータ書き込み機能切替(_S2F15_DEV_CHK)
+;;======================================
+OP_SECS_S2F15_DEV = "NO" $Now
+
+
+;;======================================
+;;  カーフチェック特殊
+;;======================================
+
+OP_LGKERFC = "NO" $Now						; レーザーグルービングカーフチェック(_LG_KERFC)
+OP_LGKC_TWO_STEP = "NO" $Now				; 2段階光量カーフチェック(_LGKC_TWO_STEP)
+OP_EDGEKERFC = "NO" $Now					; エッジカーフチェック(_EDGE_KC)
+OP_TEG_AVOID_KERFC = "NO" $Now				; TEG避けカーフチェック機能
+
+
+; オートフラットドレス機能(_PB_FLAT)
+OP_PB_CST_FLAT		= "NO" $Now	; オート フラット ドレス（カセット）
+OP_PB_SPCST_FLAT	= "NO" $Now	; オート フラット ドレス（インスペクション）
+OP_PB_SUBCT_FLAT 	= "NO" $Now	; オート フラット ドレス（サブチャックテーブル）
+
+;SEMI対応
+OP_LOAD_SHUTTER = "NO" $Now	; ロード部シャッター
+
+;E90 基板トラッキング
+OP_SUBID_RDR = "NO" $Now
+
+;IR顕微鏡仕様(_OP_IR)
+OP_IR = "NO" $Now
+
+;バキュームポンプ(_VCM_PUMP)
+OP_VAC_PUMP = "" $Now
+
+;シリコンノズル単独制御(_FLOW_INDEP_CTRL)
+OP_FLOW_INDEP_CTRL = "" $Now
+
+;FFUエラー監視(_FFU_ERR)
+OP_FFU_SW	= "" $Now
+
+;NSD+NCS(_USE_NSDRSLT_WITHOUT_CCS)
+OP_NSD_WITH_NCS	= "" $Now
+
+;EL部FFUエラー監視(_FFU_ERR_EL)
+OP_FFU_EL	= "" $Now
+
+;CTウォーターカーテン流量監視(_WATER_CUR_FLOW)
+OP_WATER_CTN = "" $Now
+
+; _HEIGHT_ORDER >>>
+OP_HEIGHT_ORDER = "YES" $Now						;				ハイトコントロール仕様
+OP_WCOOL_CT = "" $Now							;				水冷C/T監視(温度変化対応)
+
+;-----SI-T10-----
+OP_LSD_THICK    = "" $Now						;				LSD 厚みモード
+;-----LSD選択OP-----
+OP_LSD_CT_SEQUACCUT = "" $Now					;				CT追従カット
+OP_LSD_POINT_TARGET = "" $Now					;				ターゲット基準のPOINT測定
+
+;LSD+NCS(_USE_LSDRSLT_WITHOUT_CCS)
+OP_LSD_WITH_NCS	= "" $Now
+
+; _HEIGHT_ORDER <<<

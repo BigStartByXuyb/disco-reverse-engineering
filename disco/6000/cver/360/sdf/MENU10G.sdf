@@ -1,0 +1,218 @@
+! Created with toSDsfm(ver.1.00)
+! (_GEM300)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=MENU10G.SDM
+
+INCLUDE=$INC_INDEX_THETA_DIS:1
+INCLUDE=$INC_INDEX_JOG_DIS:1
+INCLUDE=$INC_INDEX_CST_ENA:1
+INCLUDE=$INC_DIR_ALL_ENA:1
+INCLUDE=$INC_SDS_ENA:1
+
+!TMMOD 1000
+
+%%6 SetMinPanel
+!メンテチェックの前にやります
+DLLNORTN MScheDll MentCheck
+SSET UNIT $UNIT_DEV
+SSET BACKSDF $PRESENT_SDF
+%%0 RunProc "WATER PROG IDLE"
+%%4 CmdToIPU "DISPLAY -1",%%4 CmdToIPU "wndset hide"
+DLLNORTN KTypeSim FullAutoSimEnd
+NSET FUNC_CHK 1
+!SSET FULLAUTO_MODE "SINGLE"
+!%%0 BtlCapaRw "WRITE"
+
+! ---> (_GEM300)
+DLLNORTN GemFunc GEM300Operation NextCJ
+
+! <--- (_GEM300)
+NSET SP_FULLAUTO 1
+
+@MAIN
+DISABLE *01,*03,*08,*09
+ENABLE  *02,*04,*05,*06,*07,*10
+ENABLE  *54,*55
+DISABLE	*56
+DISABLE ENT
+
+
+@FIELD.JAPANESE
+! ━━━━━━━━━━ JAPANESE ━━━━━━━━━━
+^L00,,  5,  0, 1260,  40,"ロードポート対応 フルオートメーション  (1.0)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F02,^F01,105, 70, 470, 276,"ロードポート情報"
+^L01,^F02,345, 90,  80,  20,"ポート１",
+^L02,^F02,115,115, 200,  20,"ステータス",
+^L03,^L02,115,145, 200,  20,"キャリア関連付け",
+^L04,^L03,115,175, 200,  20,"予約状態",
+^L05,^L04,115,255, 200,  20,"モード",
+
+^F03,^F01,105,350, 470, 230,"キャリア情報"
+^L06,^F03,345,370,  95,  20,"キャリア１",
+^L07,^F03,115,395, 200,  20,"キャリアID",
+^L08,^L07,115,425, 200,  20,"キャリアIDステータス",
+^L09,^L08,115,455, 200,  20,"スロットマップステータス",
+^L10,^L09,115,485, 200,  20,"キャリアアクセスステータス",
+
+^F04,^F01,600, 70, 470, 276,"CJ情報"
+^L11,^F04,610,100, 200,  20,"CJ-1 ID",
+^L12,^L11,610,130, 200,  20,"CJ-1 キャリアID",
+^L13,^L12,610,160, 200,  20,"CJ-1 ステータス",
+
+
+!ｲﾝｽﾍﾟｸｼｮﾝを有効にします。
+^F05,^F01,600,350, 470,  75,"インスペクション段数",
+^L14,^F05,610,385,  80,  20,"初回",
+^L15,^L14,860,385,  80,  20,"以降",
+
+^F06,^F01,600,455, 470,  75,"キャリア状態"
+^L16,^F06,750,475,  80,  20,"ポート１",
+
+!_GEM300_LOOP_FULL_AUTO
+?if SCMP $GEM300_LOOP_FULL YES
+^B15,^F01,1118,180, 134,  70,"無限フルオート\n開始",FONT1,
+?endif
+
+@FIELD
+! ━━━━━━━━━━ ENGLISH  ━━━━━━━━━━
+^L00,,  5,  0, 1260,  40,"Full Automation by Using Load Port (1.0)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F02,^F01,105, 70, 470, 276,"Load Port Information"
+^L01,^F02,345, 90,  80,  20,"Port #1",
+^L02,^F02,115,115, 200,  20,"Status",
+^L03,^L02,115,145, 200,  20,"Association",
+^L04,^L03,115,175, 200,  20,"Reservation",
+^L05,^L04,115,255, 200,  20,"Mode",
+
+^F03,^F01,105,350, 470, 230,"Carrier Information"
+^L06,^F03,345,370,  95,  20,"Carrier #1",
+^L07,^F03,115,395, 200,  20,"Carrier ID",
+^L08,^L07,115,425, 200,  20,"ID Status",
+^L09,^L08,115,455, 200,  20,"Slot Map Status",
+^L10,^L09,115,485, 200,  20,"Accessing Stat.",
+
+^F04,^F01,600, 70, 470, 276,"CJ Information"
+^L11,^F04,610,100, 200,  20,"CJ-1 ID",
+^L12,^L11,610,130, 200,  20,"CJ-1 Carrier ID",
+^L13,^L12,610,160, 200,  20,"CJ-1 Status",
+
+!ｲﾝｽﾍﾟｸｼｮﾝを有効にします。
+^F05,^F01,600,350, 470,  75,"Inspection Slot No.",
+^L14,^F05,610,385,  80,  20,"First",
+^L15,^L14,860,385,  80,  20,"Every",
+
+^F06,^F01,600,455, 470,  75,"Carrier Status"
+^L16,^F06,750,475,  80,  20,"Port #1",
+
+!_GEM300_LOOP_FULL_AUTO
+?if SCMP $GEM300_LOOP_FULL YES
+^B15,^F01,1118,180, 134,  70,"Non-Stop\nFullAuto Start",FONT1,
+?endif
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^T23,^F04,710,495, 175,  25,LCL_LP_CST[#LP_CST_SH[1]],S,20,*,2,,RYL,,,
+
+! ━━━━━━━━━━ COMMON   ━━━━━━━━━━
+!^L03,^F02, 30, 65,140, 20,"ステータス",
+^T02,,315,110, 195,  25,LCL_LP_STAT[1]:2    ,S,20,*,2,,RYL,,,
+!^L04,^F02, 30, 95,140, 20,"キャリア関連付け",    
+^T03,,315,140, 195,  25,LCL_A_STAT[1]:2     ,S,20,*,2,,RYL,,,
+!^L05,^F02, 30,125,140, 20,"予約状態",
+^T04,,315,170, 195,  25,LCL_R_STAT[1]:2     ,S,20,*,2,,RYL,,,
+^B22,^T04,325,200, 170,  40,"RESERVE<->CANCEL"
+!^L06,^F02, 30,155,140, 20,"モード",
+^T05,,315,250, 195,  25,LCL_LP_MODE[1]:2    ,S,20,*,2,,RYL,,,
+^B20,^T05,325,280, 170,  40,"AUTO<->MANUAL"
+
+!^L09,^F03, 30,270,140, 20,"キャリアID",
+^T07,,315,390, 195,  25,PortCarrierID[0]:2  ,S,32,*,2,,RYL,,,
+!^L10,^F03, 30,300,140, 20,"ｷｬﾘｱIDｽﾃｰﾀｽ,
+^T08,,315,420, 195,  25,LCL_CID_STAT[1]:2   ,S,20,*,2,,RYL,,,
+!^L11,^F03, 30,330,140, 20,"ｽﾛｯﾄﾏｯﾌﾟｽﾃｰﾀｽ",
+^T09,,315,450, 195,  25,LCL_SM_STAT[1]:2    ,S,20,*,2,,RYL,,,
+!^L12,^F03, 30,360,140, 20,"ｷｬﾘｱｱｸｾｽｽﾃｰﾀｽ",
+^T10,,315,480, 195,  25,LCL_CA_STAT[1]:2    ,S,20,*,2,,RYL,,,
+^B18,^T10,325,510, 170,  40,"ManualFullauto",FONT6
+
+!^F04,^F01, 20,400,840,100,"CJ情報"
+!^L13,^F04, 30,420,140, 20,"CJ-1 ID",
+^T11,,810, 95, 195,  25,P1_ControlJobID[0]:2,S,20,*,2,,RYL,,,
+!^L14,^F04, 30, 75,140, 20,"CJ-1 キャリアID",
+^T12,,810,125, 195,  25,P1_CarrierID[0]:2   ,S,20,*,2,,RYL,,,
+!^L15,^F04, 30,470,140, 20,"CJ-1 ステータス,
+^T13,,810,155, 195,  25,LCL_CJ_STAT[1]:2    ,S,20,*,2,,RYL,,,
+
+! ―――――――――――――――――――――――――――――――――――――― 	!
+! Easy CJPJ Create (Localﾓｰﾄﾞのみ動作する)										!
+! ―――――――――――――――――――――――――――――――――――――― 	!
+
+!ｲﾝｽﾍﾟｸｼｮﾝを有効にします。
+!First
+^C01,^L14,690,380, 110, 350,B_ICHK_FIRST,B,2,*,,25,,1
+^D01,^C01,#CST_SELECT_NO[0],,51
+
+!Every
+^C02,^L15,940,380, 110, 350,B_ICHK_NEXT,B,2,*,,25,,1
+^D01,^C02,#CST_SELECT_NO[0],,51
+
+!_GEM300 >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+^B17,^F02,1118,518, 134,  70,"ControlMode",FONT1,21560
+!<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+!Exit
+^B16,^F06,1118,596, 134,  70,"",FONT7,1216
+
+
+!LED_OPE_ACS_STAT
+!^L16,^F01,872, 20,134, 25, LED_OPE_ACS_STAT,FONT6,3,,5,,3
+!_GEM300_2_PORTS
+^L30,^F01,1110, 60, 150,  25, LED_OPE_ACS_STAT[0],FONT6,3,,5,,3
+^D01,^L30,"ENABLE","ENABLE"
+^D02,^L30,"DISABLE","DISABLE"
+^D03,^L30,"ENABLE","OPERATION"
+^D04,^L30,"DISABLE",""
+! Port1 Operator Access SW
+^B13,^L30,1118, 95, 134,  70,"",,32484,
+! <--- (_GEM300_OPE_ACS)
+
+@FKEY
+! ━━━━━━━━━━ FKEY     ━━━━━━━━━━
+^*54,DLLRTN GemFunc EnableExit,SECSEVT 77, MENU MENU00.SDF
+
+! ここ見直す★
+!^*56,%%0 Err,%%0 Initial,UPDATE_VM,%%0 FocusMentCheck,%%0 WMAuto "COMMON ATNTR_FLOW_CHK",%%0 LaserIdleChk,%%0 FuncPassChk,%%0 DiodeCrystalCheck,%%0 DevSet,%%2 R,%%0 CstDevSet SINGLE,%%0 CAuto "FULLAUTO FULLAUTO" ,%%5 CmdToIPU "CLEAR 1",%%5 CmdToIPU "FILL 0",DLLNORTN KTypeSim FullAutoTimeSim "MONITOR",MENU MENU13.SDF
+
+
+^B17,SSET $GEMMODE_PRIV MENU10G.SDF, MENU SECSMODE.SDF
+
+!ロードポートのアクセスモードを変更する
+^B20,DLLNORTN GemFunc GEM300Operation ChangeAccess1
+
+!ロードポートを予約/予約解除する
+^B22,DLLNORTN GemFunc GEM300Operation ChangeReserve1
+
+! ―――――――――――――――――――――――――――――――――――――― 	!
+! Easy CJPJ Create (Localﾓｰﾄﾞのみ動作する)										!
+! ―――――――――――――――――――――――――――――――――――――― 	!
+^B18,%%0 LocalCJPJCreateCheck "1", MENU MENU10G_LOCAL.SDF
+
+
+! ---> (_GEM300_OPE_ACS)
+!_GEM300_2_PORTS
+^B13,NCMP #OPE_ACS_SW[0] 0, %%0 RunProc "COMMON OPE_ACS 1",
+! <--- (_GEM300_OPE_ACS)
+
+!_GEM300_LOOP_FULL_AUTO
+^B15,NSET GEM300_LOOP_START 1,NSET GEM300_LOOP_CST_ON 1
+
+^B16,=^*54
+
+@LOOP
+NCMP #CJ_FULL_START 1 && NSET #CJ_FULL_START 0,%%0 CAuto "FULLAUTO FULLAUTO" ,%%5 CmdToIPU "CLEAR 1",%%5 CmdToIPU "FILL 0",DLLNORTN KTypeSim FullAutoTimeSim "MONITOR",MENU MENU13.SDF
+DLLNORTN GemFunc MakeStateString
+
+@END

@@ -1,0 +1,118 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+%%6 SetMinPanel		! Opepane消す
+
+INCLUDE=$INC_INIT_ONLY:1
+INCLUDE=$INC_SDS_DIS:1
+INCLUDE=$INC_INDEX_DIS:1
+
+SSET UPS_BTT_CHK_STAT *******
+SSET UPS_BTT_CHK_DO ---
+SSET UPS_BTT_CHK_DI1 ---
+SSET UPS_BTT_CHK_DI2 ---
+SSET UPS_BTT_CHK_DI3 ---
+
+@MAIN
+DISABLE *01,*02,*03,*04,*05
+DISABLE *06,*07,*08,*09,*10
+
+ENABLE  *54,*55
+DISABLE *56
+ENABLE  ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0, 1260,  40,"UPS データ設定／チェック  (7.4.7.UPS)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F41,    ,100, 50, 380,  80,"過負荷による洗浄停止時動作",
+^K01,^F41,120, 70, 150,  40,"自動再洗浄",NEW_UPS_ST_AUTO,N,1,0,
+^K02,^K01,280, 70, 150,  40,"反転アンロード",NEW_UPS_REV_ULD,N,1,0,
+
+^F51,    ,600, 50, 400, 240,"バッテリーチェック",
+^L51,^F51,620,170, 150,  30,"状態:",
+
+@FIELD.S_CHINESE
+^L00,,  5,  0, 1260,  40,"UPS Setting Data / Check  (7.4.7.UPS)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F41,    ,100, 50, 380,  80,"Action when cleaning is stopped by overload",
+^K01,^F41,120, 70, 150,  40,"Auto ReClean",NEW_UPS_ST_AUTO,N,1,0,
+^K02,^K01,280, 70, 150,  40,"Reverse Unload",NEW_UPS_REV_ULD,N,1,0,
+
+^F51,    ,600, 50, 400, 240,"Battery Check",
+^L51,^F51,620,170, 150,  30,"Status:",
+
+@FIELD.T_CHINESE
+^L00,,  5,  0, 1260,  40,"UPS Setting Data / Check  (7.4.7.UPS)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F41,    ,100, 50, 380,  80,"Action when cleaning is stopped by overload",
+^K01,^F41,120, 70, 150,  40,"Auto ReClean",NEW_UPS_ST_AUTO,N,1,0,
+^K02,^K01,280, 70, 150,  40,"Reverse Unload",NEW_UPS_REV_ULD,N,1,0,
+
+^F51,    ,600, 50, 400, 240,"Battery Check",
+^L51,^F51,620,170, 150,  30,"Status:",
+
+@FIELD.KOREAN
+^L00,,  5,  0, 1260,  40,"UPS Setting Data / Check  (7.4.7.UPS)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F41,    ,100, 50, 380,  80,"Action when cleaning is stopped by overload",
+^K01,^F41,120, 70, 150,  40,"Auto ReClean",NEW_UPS_ST_AUTO,N,1,0,
+^K02,^K01,280, 70, 150,  40,"Reverse Unload",NEW_UPS_REV_ULD,N,1,0,
+
+^F51,    ,600, 50, 400, 240,"Battery Check",
+^L51,^F51,620,170, 150,  30,"Status:",
+
+@FIELD
+^L00,,  5,  0, 1260,  40,"UPS Setting Data / Check  (7.4.7.UPS)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F41,    ,100, 50, 380,  80,"Action when cleaning is stopped by overload",
+^K01,^F41,120, 70, 150,  40,"Auto ReClean",NEW_UPS_ST_AUTO,N,1,0,
+^K02,^K01,280, 70, 150,  40,"Reverse Unload",NEW_UPS_REV_ULD,N,1,0,
+
+^F51,    ,600, 50, 400, 240,"Battery Check",
+^L51,^F51,620,170, 150,  30,"Status:",
+
+@FIELD.COMMON
+^L41,^K02,265, 75,  30,  30,"(",FONT4
+^L42,^L41,430, 75,  30,  30,")",FONT4
+
+^L52,^F51,840, 90, 100,  30,"DO",
+^L53,^L52,840,130, 150,  30,"DI1",
+^L54,^L53,840,170, 150,  30,"DI2",
+^L55,^L54,840,210, 150,  30,"DI3",
+
+!Battery Check Start
+^B11,^F51,620, 90, 134,  70,"",FONT7,1211
+!Enter
+^B15,,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,,1118,596, 134,  70,"",FONT7,1216
+
+^T51,^L51,620,200, 160,  30,UPS_BTT_CHK_STAT,S,15,*,2,,RYL,,
+^T52,^L52,890, 90,  60,  30,UPS_BTT_CHK_DO,S,3,*,2,,RYL,,
+^T53,^L53,890,130,  60,  30,UPS_BTT_CHK_DI1,S,3,*,2,,RYL,,
+^T54,^L54,890,170,  60,  30,UPS_BTT_CHK_DI2,S,3,*,2,,RYL,,
+^T55,^L55,890,210,  60,  30,UPS_BTT_CHK_DI3,S,3,*,2,,RYL,,
+
+@FKEY
+!バッテリーチェック途中のEXITを考慮しMANUフラグでチェック｡
+^*54,%%0 ManuFlag,MENU MENU747.SDF
+^ENT,UPDATE_VM,%%1 DmWrite "$ENV_DATA MACHINE DAT $ENV_DDF MACHINE DDF"
+
+!直接^Bxxを呼びます｡(今後の動作開始ボタン｢START｣キーアイコン併用考慮)
+^B11,UPDATE_VM,%%0 MAuto "J_UPS_Check /B"
+
+^B01,=^*01
+^B02,=^*02
+^B03,=^*03
+^B04,=^*04
+^B05,=^*05
+^B15,=^ENT
+^B16,=^*54
+
+@LOOP
+!J_UPS_Checkから同時に作成される別プロセスでDIモニタリング
+%%0 RunProc "J_UPS_DI_Update /I"
+
+@END

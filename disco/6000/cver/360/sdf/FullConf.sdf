@@ -1,0 +1,261 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+%%6 SetMinPanel
+MENUKEY=NOBUTTON.SDM
+INCLUDE=$INC_INDEX_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+?if #DRV_WARNING == 1
+%%0 DriverWarningDisp FULLCONF
+
+!ˆÈ‰º‚ÌINCLUDEQSCROLLˆÊ’u‚ð•Ï‚¦‚é‚Æ^L01‚ÌˆÊ’u‚à•ÏX‚µ‚È‚¢‚Æƒ‰ƒxƒ‹‚Æ•\‚ÌˆÊ’uƒYƒŒ‚ª”­¶‚µ‚Ü‚·B˜A“®‚µ‚Ä‚­‚¾‚³‚¢B
+INCLUDE_SCROLL=FullConf_SUB.SDF  410 225 670 320 1421 0
+?endif
+NSET COMMENT -1
+
+@MAIN
+DISABLE *0A,*0B
+DISABLE *01,*02,*03,*04,*05,*06,*07,*08,*09,*10
+ENABLE  *13,*16
+DISABLE	*11,*12,*14,*15,*17,*18,*19,*20
+
+ENABLE *54,*55
+ENABLE *56,*86,*87
+DISABLE	ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"ƒtƒ‹ƒI[ƒgŠJŽn‘OŠm”F",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?if SCMP $CBV_WARNING WRN
+^L12,^L00,100, 50, 350,  25,"–‘•’u“dŒ¹ƒ†ƒjƒbƒg‚Ì“dˆ³‚ª—ò‰»‚µ‚Ä‚¢‚Ü‚·B",FONT6,,"NBL"
+^L13,^L12,450, 50, 100,  25, CBV_WARNING[1],FONT6,,"NBL"
+^L14,^L12,120, 75, 975,  25,"ƒƒ“ƒeƒiƒ“ƒXˆõ‚É‚²˜A—‚­‚¾‚³‚¢B"
+?elseif SCMP $CBV_WARNING ALM
+^L12,^L00,100, 50, 300,  25,"–‘•’u“dŒ¹ƒ†ƒjƒbƒg‚ÌŒðŠ·‚ª•K—v‚Å‚·B",FONT6,,"NBL"
+^L13,^L12,400, 50, 100,  25, CBV_WARNING[1],FONT6,,"NBL"
+^L14,^L12,120, 75, 975,  25,"ƒƒ“ƒeƒiƒ“ƒXˆõ‚É‚²˜A—‚­‚¾‚³‚¢B"
+?endif
+
+?if #DRV_WARNING == 1
+^L20,^F01,100,100, 975,  25,"–ƒ‚[ƒ^ƒhƒ‰ƒCƒo‚ÌŒx‚ª”­¶‚µ‚Ä‚¢‚Ü‚·BƒGƒ‰[‚ÉˆÚs‚·‚é‚Æ‘•’u‚Ì’âŽ~‚É‚Â‚È‚ª‚é‚¨‚»‚ê‚ª‚ ‚è‚Ü‚·B",FONT6,,"NBL"
+^L21,^L20,120,125, 975,  25,"ƒƒ“ƒeƒiƒ“ƒXˆõ‚É‚²˜A—‚­‚¾‚³‚¢B",FONT0
+^L22,^L21,120,150, 975,  50,"ƒƒ“ƒeƒiƒ“ƒXˆõ‚ÍA‚»‚Ì‘¼‚Ìî•ñEƒƒ“ƒeƒiƒ“ƒX‰æ–Êi7.10j‚ÅF2ƒ{ƒ^ƒ“‚ð‰Ÿ‚µ‚ÄAŒx“à—e‚ðŠm”F‚µ‚Ä‚­‚¾‚³‚¢B",FONT0
+![0]
+^L01,^L22,100,270, 310,  25,"E0 ƒXƒP[ƒ‹f’fŒx ",,,,6,,3
+![1]
+^L02,^L01,100,295, 310,  25,"A0 ƒI[ƒo[ƒ[ƒh ",,,,6,,3
+![2]
+^L03,^L02,100,320, 310,  25,"A1 ‰ñ¶ƒGƒlƒ‹ƒM[‰ß‘å ",,,,6,,3
+![4]
+^L04,^L03,100,345, 310,  25,"A3 ƒtƒ@ƒ“Œx ",,,,6,,3
+![6]
+^L05,^L04,100,370, 310,  25,"A5 ƒGƒ“ƒR[ƒ_‰ß”M ",,,,6,,3
+![7]
+^L06,^L05,100,395, 310,  25,"A6 ”­UŒŸo ",,,,6,,3
+![9]
+^L07,^L06,100,420, 310,  25,"A8 ŠO•”ƒXƒP[ƒ‹ˆÙíŒx ",,,,6,,3
+![10]
+^L08,^L07,100,445, 310,  25,"A9 ŠO•”ƒXƒP[ƒ‹’ÊMŒx ",,,,6,,3
+![11]
+^L09,^L08,100,470, 310,  25,"C3 Žå“dŒ¹ƒIƒtŒx ",,,,6,,3
+?endif
+
+^L23,^L22,100,600, 990,  30,"uSTARTvƒ{ƒ^ƒ“‚Åƒtƒ‹ƒI[ƒg‚ðŠJŽn‚µ‚Ü‚·B",FONT8,,,2
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"È«×Ô¶¯ÇÐ¸î¿ªÊ¼Ç°È·ÈÏ",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+?if SCMP $CBV_WARNING WRN
+^L12,^L00,100, 50, 620,  25,"*×°ÖÃµçÔ´µ¥ÔªµÄµçÑ¹ÕýÔÚÁÓ»¯",FONT6,,"NBL"
+^L13,^L12,720, 50, 100,  25, CBV_WARNING[1],FONT6,,"NBL"
+^L14,^L12,120, 75, 975,  25,"ÇëÁªÏµÎ¬»¤ÈËÔ±¡£"
+?elseif SCMP $CBV_WARNING ALM
+^L12,^L00,100, 50, 550,  25,"*ÐèÒª¸ü»»×°ÖÃµçÔ´µ¥Ôª",FONT6,,"NBL"
+^L13,^L12,650, 50, 100,  25, CBV_WARNING[1],FONT6,,"NBL"
+^L14,^L12,120, 75, 975,  25,"ÇëÁªÏµÎ¬»¤ÈËÔ±¡£"
+?endif
+
+?if #DRV_WARNING == 1
+^L20,^F01,100,100, 975,  25,"*ÕýÔÚ·¢³öµç»úÇý¶¯Æ÷¾¯¸æ¡£Èç¹û³öÏÖ´íÎóµÄ»°×°ÖÃÓÐ¿ÉÄÜ»áÍ£Ö¹¡£",FONT6,,"NBL"
+^L21,^L20,120,125, 975,  25,"ÇëÁªÏµÎ¬»¤ÈËÔ±¡£",FONT0
+^L22,^L21,120,150, 975,  50,"Î¬»¤ÈËÔ±ÇëÔÚÆäËûÇé±¨?Î¬»¤»­Ãæ£¨7.10£©°´ÏÂF2£¬È·ÈÏ¾¯¸æÄÚÈÝ¡£",FONT0
+![0]
+^L01,^L22,100,270, 310,  25,"E0 ¿Ì¶È³ßÕï¶Ï¾¯¸æ",FONT0,,,6,,3
+![1]
+^L02,^L01,100,295, 310,  25,"A0 ³¬¸ººÉ",FONT0,,,6,,3
+![2]
+^L03,^L02,100,320, 310,  25,"A1 ÔÙÉúÄÜÔ´¹ý´ó",FONT0,,,6,,3
+![4]
+^L04,^L03,100,345, 310,  25,"A3 ·çÉÈ¾¯¸æ",FONT0,,,6,,3
+![6]
+^L05,^L04,100,370, 310,  25,"A5 ±àÂëÆ÷¹ýÈÈ",FONT0,,,6,,3
+![7]
+^L06,^L05,100,395, 310,  25,"A6 Õñµ´¼ì²â",FONT0,,,6,,3
+![9]
+^L07,^L06,100,420, 310,  25,"A8 Íâ²¿¿Ì¶È³ßÒì³£¾¯¸æ",FONT0,,,6,,3
+![10]
+^L08,^L07,100,445, 310,  25,"A9 Íâ²¿¿Ì¶È³ßÍ¨ÐÅ¾¯¸æ",FONT0,,,6,,3
+![11]
+^L09,^L08,100,470, 310,  25,"C3 Ö÷µçÔ´¹Ø±Õ¾¯¸æ",FONT0,,,6,,3
+?endif
+
+^L23,^L22,100,600, 990,  30,"°´<START>¼ü¿ªÊ¼È«×Ô¶¯ÇÐ¸î¡£",FONT8,,,2
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"¥þ¦Û°Ê¤Á³Î¶}©l«e½T»{",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+?if SCMP $CBV_WARNING WRN
+^L12,^L00,100, 50, 620,  25,"*¸Ë¸m¹q·½³æ¤¸ªº¹qÀ£¥¿¦b¦H¤Æ",FONT6,,"NBL"
+^L13,^L12,720, 50, 100,  25, CBV_WARNING[1],FONT6,,"NBL"
+^L14,^L12,120, 75, 975,  25,"½ÐÁp¨tºûÅ@¤H­û¡C"
+?elseif SCMP $CBV_WARNING ALM
+^L12,^L00,100, 50, 550,  25,"*»Ý­n§ó´«¸Ë¸m¹q·½³æ¤¸",FONT6,,"NBL"
+^L13,^L12,650, 50, 100,  25, CBV_WARNING[1],FONT6,,"NBL"
+^L14,^L12,120, 75, 975,  25,"½ÐÁp¨tºûÅ@¤H­û¡C"
+?endif
+
+?if #DRV_WARNING == 1
+^L20,^F01,100,100, 975,  25,"*¥¿¦bµo¥X¹q¾÷ÅX°Ê¾¹Äµ§i¡C¦pªG¥X²{¿ù»~ªº¸Ü¸Ë¸m¦³¥i¯à·|°±¤î¡C",FONT6,,"NBL"
+^L21,^L20,120,125, 975,  25,"½ÐÁp¨tºûÅ@¤H­û¡C",FONT0
+^L22,^L21,120,150, 975,  50,"ºûÅ@¤H­û½Ð¦b¨ä¥L±¡³ø?ºûÅ@µe­±¡]7.10¡^«ö¤UF2¡A½T»{Äµ§i¤º®e¡C",FONT0
+![0]
+^L01,^L22,100,270, 310,  25,"E0 ¨è«×¤Ø¶EÂ_Äµ§i",FONT0,,,6,,3
+![1]
+^L02,^L01,100,295, 310,  25,"A0 ¶W­t²ü",FONT0,,,6,,3
+![2]
+^L03,^L02,100,320, 310,  25,"A1 ¦A¥Í¯à·½¹L¤j",FONT0,,,6,,3
+![4]
+^L04,^L03,100,345, 310,  25,"A3 ­·®°Äµ§i",FONT0,,,6,,3
+![6]
+^L05,^L04,100,370, 310,  25,"A5 ½s½X¾¹¹L¼ö",FONT0,,,6,,3
+![7]
+^L06,^L05,100,395, 310,  25,"A6 ®¶¿ºÀË´ú",FONT0,,,6,,3
+![9]
+^L07,^L06,100,420, 310,  25,"A8 ¥~³¡¨è«×¤Ø²§±`Äµ§i",FONT0,,,6,,3
+![10]
+^L08,^L07,100,445, 310,  25,"A9 ¥~³¡¨è«×¤Ø³q«HÄµ§i",FONT0,,,6,,3
+![11]
+^L09,^L08,100,470, 310,  25,"C3 ¥D¹q·½Ãö³¬Äµ§i",FONT0,,,6,,3
+?endif
+
+^L23,^L22,100,600, 990,  30,"«ö<START>Áä¶}©l¥þ¦Û°Ê¤Á³Î¡C",FONT8,,,2
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"Ç®¿ÀÅä ½ÃÀÛ Àü È®ÀÎ",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+?if SCMP $CBV_WARNING WRN
+^L12,^L00,100, 50, 620,  25,"*ÀåÄ¡ Àü¿ø À¯´ÖÀÇ Àü¾Ð »óÅÂ°¡ ³ª»Þ´Ï´Ù.",FONT6,,"NBL"
+^L13,^L12,720, 50, 100,  25, CBV_WARNING[1],FONT6,,"NBL"
+^L14,^L12,120, 75, 975,  25,"¸ÞÀÎÅÍ³Ù½º ´ã´çÀÚ¿¡°Ô ¿¬¶ôÇÏ½Ê½Ã¿À."
+?elseif SCMP $CBV_WARNING ALM
+^L12,^L00,100, 50, 550,  25,"*ÀåÄ¡ Àü¿ø À¯´ÖÀÇ ±³È¯ÀÌ ÇÊ¿äÇÕ´Ï´Ù.",FONT6,,"NBL"
+^L13,^L12,650, 50, 100,  25, CBV_WARNING[1],FONT6,,"NBL"
+^L14,^L12,120, 75, 975,  25,"¸ÞÀÎÅÍ³Í½º ´ã´çÀÚ¿¡°Ô ¿¬¶ôÇÏ½Ê½Ã¿À."
+?endif
+
+?if #DRV_WARNING == 1
+^L20,^F01,100,100, 975,  25,"*¸ðÅÍ µå¶óÀÌ¹ö °æ°í°¡ ¹ß»ý ÁßÀÔ´Ï´Ù. ¿¡·¯·Î º¯È¯ µÉ °æ¿ì ÀåÄ¡°¡ Á¤ÁöÇÒ ¼öµµ ÀÖ½À´Ï´Ù.",FONT6,,"NBL"
+^L21,^L20,120,125, 975,  25,"¸ÞÀÎÅÍ³Í½º ´ã´çÀÚ¿¡°Ô ¿¬¶ôÇÏ½Ê½Ã¿À.",FONT0
+^L22,^L21,120,150, 975,  50,"¸ÞÀÎÅÍ³Í½º ´ã´çÀÚ´Â, ±× ¿Ü Á¤º¸&¸ÞÀÎÅÍ³Í½º È­¸é(7.10)¿¡¼­ F2¹öÆ°À» ´­·¯ °æ°í ³»¿ëÀ» È®ÀÎÇÏ½Ê½Ã¿À.",
+![0]
+^L01,^L22,100,270, 310,  25,"E0 ½ºÄÉÀÏ Áø´Ü °æ°í",FONT0,,,6,,3
+![1]
+^L02,^L01,100,295, 310,  25,"A0 °úºÎÇÏ",FONT0,,,6,,3
+![2]
+^L03,^L02,100,320, 310,  25,"A1 Àç»ý ¿¡³ÊÁö °ú´Ù",FONT0,,,6,,3
+![4]
+^L04,^L03,100,345, 310,  25,"A3 ÆÒ °æ°í",FONT0,,,6,,3
+![6]
+^L05,^L04,100,370, 310,  25,"A5 ¿£ÄÚµå °ú¿­ °æ°í",FONT0,,,6,,3
+![7]
+^L06,^L05,100,395, 310,  25,"A6 ¹ßÁø °ËÃâ",FONT0,,,6,,3
+![9]
+^L07,^L06,100,420, 310,  25,"A8 ¿ÜºÎ ½ºÄÉÀÏ ÀÌ»ó °æ°í",FONT0,,,6,,3
+![10]
+^L08,^L07,100,445, 310,  25,"A9 ¿ÜºÎ ½ºÄÉÀÏ Åë½Å °æ°í",FONT0,,,6,,3
+![11]
+^L09,^L08,100,470, 310,  25,"C3 ¸ÞÀÎ Àü¿ø ²¨Áü °æ°í",FONT0,,,6,,3
+?endif
+
+^L23,^L22,100,600, 990,  30,"<START>¹öÆ°À» ´©¸£¸é Ç® ¿ÀÅä¸ÞÀÌ¼ÇÀ» ½ÃÀÛÇÕ´Ï´Ù.",FONT8,,,2
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Check before full automation operation",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+?if SCMP $CBV_WARNING WRN
+^L12,^L00,100, 50, 620,  25,"*Voltage of machine power supply unit has deteriorated.",FONT6,,"NBL"
+^L13,^L12,720, 50, 100,  25, CBV_WARNING[1],FONT6,,"NBL"
+^L14,^L12,120, 75, 975,  25,"Contact the maintenance personnel."
+?elseif SCMP $CBV_WARNING ALM
+^L12,^L00,100, 50, 550,  25,"*Machine power supply unit needs to be replaced.",FONT6,,"NBL"
+^L13,^L12,650, 50, 100,  25, CBV_WARNING[1],FONT6,,"NBL"
+^L14,^L12,120, 75, 975,  25,"Contact the maintenance personnel."
+?endif
+
+?if #DRV_WARNING == 1
+^L20,^F01,100,100, 975,  25,"*Warning for a motor driver is being issued. Shifting to an error may cause a machine shutdown.",FONT6,,"NBL"
+^L21,^L20,120,125, 975,  25,"Contact the maintenance personnel.",FONT0
+^L22,^L21,120,150, 975,  50,"For maintenance personnel\, press the <F2> button on the Ohter Information & maintenance(7.10) screen to check the warning details.",FONT0
+![0]
+^L01,^L22,100,270, 310,  25,"E0 Scale diagnostic ",FONT0,,,6,,3
+![1]
+^L02,^L01,100,295, 310,  25,"A0 Overload ",FONT0,,,6,,3
+![2]
+^L03,^L02,100,320, 310,  25,"A1 Regenerative energy excessive ",FONT0,,,6,,3
+![4]
+^L04,^L03,100,345, 310,  25,"A3 Fan ",FONT0,,,6,,3
+![6]
+^L05,^L04,100,370, 310,  25,"A5 Enoder heating ",FONT0,,,6,,3
+![7]
+^L06,^L05,100,395, 310,  25,"A6 Oscillation detection ",FONT0,,,6,,3
+![9]
+^L07,^L06,100,420, 310,  25,"A8 External scale anomaly ",FONT0,,,6,,3
+![10]
+^L08,^L07,100,445, 310,  25,"A9 External scale communication ",FONT0,,,6,,3
+![11]
+^L09,^L08,100,470, 310,  25,"C3 Main power off ",FONT0,,,6,,3
+?endif
+
+^L23,^L22,100,600, 990,  30,"Press the <START> button to start full automation operation.",FONT8,,,2
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!Start
+^B11,^F02,1118, 50, 134,  70,"",FONT0,1211
+!^B12,^F02,872,100,134, 70,"Stop",FONT7
+!^B13,^F02,872,180,134, 70,"",FONT7
+!^B14,^F02,872,260,134, 70,"",FONT7
+!Enter
+!	^B15,^F02,872,340,134, 70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT0,1216
+
+
+
+@FKEY
+^*56,SCMP $WRNG_BACKSDF MENU10.SDF && KEYSIM ^*86 || KEYSIM ^*87
+!’P•iŽíÌÙµ°Ä
+! _SPINNER_TRQ_CHK >>>
+!^*86,%%0 CAuto "FULLAUTO FULLAUTO" ,%%5 CmdToIPU "CLEAR 1",%%5 CmdToIPU "FILL 0",DLLNORTN KTypeSim FullAutoTimeSim "MONITOR",MENU MENU13.SDF
+^*86, %%0 ClearSpinnerTrqResult, %%0 CAuto "FULLAUTO FULLAUTO" ,%%5 CmdToIPU "CLEAR 1",%%5 CmdToIPU "FILL 0",DLLNORTN KTypeSim FullAutoTimeSim "MONITOR",MENU MENU13.SDF
+! _SPINNER_TRQ_CHK <<<
+!‘½•iŽíÌÙµ°Ä
+! _SPINNER_TRQ_CHK >>>
+!^*87,%%0 CAuto "FULLAUTO FULLAUTO" ,DLLNORTN KTypeSim FullAutoTimeSim "MONITOR",MENU MENU13.SDF
+^*87, %%0 ClearSpinnerTrqResult, %%0 CAuto "FULLAUTO FULLAUTO" ,DLLNORTN KTypeSim FullAutoTimeSim "MONITOR",MENU MENU13.SDF
+! _SPINNER_TRQ_CHK <<<
+^B11,=^*56
+^*54,MENU $WRNG_BACKSDF
+!	^ENT,
+
+
+^B16,=^*54
+!	^B15,=^ENT
+
+@LOOP
+!–³ŒÀÌÙµ°Ä—p‚Ì‹Lq‚Å‚·
+NCMP #FULL_MUGEN 1,KEYSIM *56
+
+
+@END

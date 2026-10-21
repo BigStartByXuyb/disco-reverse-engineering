@@ -1,0 +1,1001 @@
+;--------------------------------------------
+;	メーカーデータ
+;--------------------------------------------
+;
+;	軸パラメータの設定
+;
+;	配列の順番
+;	 0 = X
+;	 1 = Y
+;	 2 = Z
+;	 3 = T
+;	 4 = N
+;	 5 = A
+;	 6 = C
+;	 7 = E
+;	 8 = S
+;	 9 = M
+;	10 = V
+;	11 = W
+;	12 = O
+;	13 = P
+;#if !defined(DFD6341)
+;	14 = B				(41以外）
+;	15 = R, Xenon Dir	(41以外）
+;	16 = K, Xenon Obl	(41以外）
+;#else
+;	14 = R, Xenon Dir	(41)
+;	15 = K, Xenon Obl	(41）
+;	16 = B				(41）
+;#endif
+;#if defined(_DBG)
+;   17 = U	Position Table
+;#endif
+; _ABC_
+;	18 = L
+;	19 = D
+;	20 = A
+;	21 = H
+; _ABC_STEP_
+;	22 = a
+;	23 = b
+; _UVLED
+;	24 = u
+
+;	基本軸データ
+;
+GEAR_NM[25] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+GEAR_PULSE[25] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+ACCEL_TIME[25] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+MIN_SPEED[25] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+MAX_SPEED[25] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+BACKLASH[25] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+MINI_BACKLASH[25] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+HOME_POS[25] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+SOFTLIMIT_PULS[25] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+SOFTLIMIT_MINUS[25] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+AXIS_DIR[25] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+AXIS_EX1[25] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+;動作モードは {0XE8,0XE8,0xE8,0xE8} です
+AXIS_EX2[25] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+AXIS_EX3[25] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+AXIS_EX4[25] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+AXIS_EX5[25] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+ORG_POS_SCALE[25] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+ORG_POS_SCALE_UM[25] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+;6363
+REF_1_OFFSET[25] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+MAX_SPEED_BEF_INI[25] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+
+;	ドライバ拡張設定
+;
+DRIVER_EX1[25] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+DRIVER_EX2[25] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+DRIVER_EX3[25] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+DRIVER_EX4[25] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+DRIVER_EX5[25] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+DRIVER_EX6[25] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+DRIVER_EX7[25] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+DRIVER_EX8[25] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+DRIVER_EX9[25] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+DRIVER_EX10[25] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+
+;	原点復帰モード
+;
+ORG_SPEED[25] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+ORG_MODE[25] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+;原点復帰モードは {0x850c,0x850c,0x850c,0x850c} です。
+ORG_LIMIT_DIS[25] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+ORG_EX1[25] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+ORG_EX2[25] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+ORG_EX3[25] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+ORG_EX4[25] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+ORG_EX5[25] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+
+;	エンコードスケールデータ
+;
+SCL_MODE[25] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+SCL_GEAR_NM[25] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+SCL_GEAR_PULSE[25] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+SCL_COR_ERR[25] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+SCL_COR_PRM[25] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+SCL_COR_RETRY[25] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+;振動関係
+SCL_VIB_PRM[25] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+SCL_VIB_TIME[25] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+SCL_VIB_CYCTIME[25] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+SCL_VIB_RETRY[25] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+;拡張データ
+SCL_EX1[25] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+SCL_EX2[25] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+SCL_EX3[25] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+SCL_EX4[25] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+SCL_EX5[25] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+
+; X軸/LZ原点位置をFC/HCそれぞれで持つように変更。
+; 速度もFC/HCそれぞれで持つように変更
+; 変数を軸のデータとして取っておきます。
+HOME_POS_FC[25] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+HOME_POS_HC[25] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+MAX_SPEED_HC[25] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+
+;
+;
+;  ﾒｰｶﾃﾞｰﾀ(MAKER2.SDF)
+;
+SETUP_POSX[13] = { -107500000, 0, -35000000, -45000000, -55000000, -65000000, -75000000, -85000000, -95000000, -105000000, -115000000, -125000000, -135000000} $Now
+SETUP_POSXP[13] = { 0, 0, -30000000, -38500000, -52500000, -63500000, -78500000, -85000000, -102500000, -105000000, -115000000, -125000000, -152500000} $Now
+SETUP_POSY[13] = { -77000000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0} $Now
+ALARM[10]	= {0,0,0,0,0,0,0,0,0,0} $Now		;　アラーム
+UN_POSX		= 0 $Now
+UN_POSY		= 0 $Now
+B_S_LIMIT   = 5000000 $Now
+DEBUG_SPDL  = "YES" $Now
+DEBUG_LDSHUTTER = "NO" $Now
+DEBUG_DUMP  = "YES" $Now
+MS_POSX     = 17574900 $Now
+SETUP_POSZ  = 56000000 $Now
+YV_MIN_POS  = 40000000 $Now
+CENTER_POSN = 0	$Now
+WATER_POSX	= 0 $Now
+SETUP_ADJ   = 0 $Now
+SETUP_ADJ2  = 0 $Now
+UNTOUCH_ADJ	= 0 $Now		;　非接触セットアップ時の補正値 Setup.datから移動
+UNTOUCH_AD2	= 0 $Now		;　非接触セットアップ時の補正値 Setup.datから移動
+CT_POSA		= 0 $Now
+ST_POSA		= 0 $Now
+SPDL_POSX   = 110000000 $Now
+SPDL_POSY   = 0 $Now
+SPDL_POSV   = 0 $Now
+MAC_NO		= "" $Now		;　製番:superから移動
+CUT_ST_ANGL = 0 $Now		;  カットスタート時の角度　OP_CH_CHGがYESの時使用
+STD_HAIR_Y  = 0 $Now
+STD_HAIR_V  = 0 $Now
+STD_HAIR_V_Z2  = 0 $Now
+DECOSTM_USE = "NO" $Now		;DecosTMを使うかどうか
+CUT_LOG = "NO"  $Now		;カット詳細ログ
+COINON_TO   = 0 $Now		;モータ停止後COIN信号待ちTimeOut[ms]
+;
+;  ﾒｰｶﾃﾞｰﾀ(MAKER3.SDF)
+;
+ALU_CAM_HI[2] = {0,2} $Now
+ALU_CAM_LO	= 1	$Now
+ALU_DIRX    = 1 $Now
+ALU_DIRY    = 1 $Now
+ALU_DIRT    = -1 $Now
+ALU_SCR_L   = 0 $Now
+ALU_SCR_R   = 440 $Now
+ALU_SCR_U   = 0 $Now
+ALU_SCR_D   = 400 $Now
+ALU_SCR_CX  = 220 $Now
+ALU_SCR_CY  = 200 $Now
+FORM_POSX	= 0 $Now
+LIGHT_ADJ_M = "100W" $Now
+;LIGHT_ADJ_M_2 = "100W" $Now	;V203変更 元の「LIGHT_ADJ_M」も残しておきます。
+; V250変更 LIGHT_ADJ_M_2を配列にしました.0番目は今までのを引き継ぎます
+LIGHT_ADJ_M_2[4] = { "LED", "LED" , "LED" ,"LED" } $Now
+ALI_DRAW_PASS = "YES" $Now
+THETA_PASS	= "YES" $Now
+THETA_REV	= "NO" $Now
+REV_SPDT	= 500000000 $Now
+NOZZLE_MOV	= "NO" $Now
+HAN_TYPE    = "ATYPE" $Now
+NOZZLE_MODE	= "ALL640"$Now
+SET_CUT_T	= 200 $Now
+CUTWAT_T	= 0 $Now
+HICUT_T		= 5 $Now
+
+WAIT_POSC	= 0 $Now
+CENTER_POSC[2]	= {0, 0} $Now
+CT_VAC_POSC	= 0 $Now
+ST_VAC_POSC	= 0 $Now
+PP_MOVE_POSC = 0 $Now
+WORK_PULL_OFFSET = 0 $Now
+SENSOR_POSE = 0 $Now
+;LOAD_FROM	= "BOTTOM" $Now  machine.dat に移動
+CLEARANCE_F = 0 $Now
+HALOGEN_LAMPOFF	= 1500 $Now
+HALOGEN_UPWAIT	= 0 $Now
+HALOGEN_DOWNWAIT= 0 $Now
+SPD_REV_LMT = 0 $Now					;　ｽﾋﾟﾝﾄﾞﾙ回転数ﾘﾐｯﾄ
+
+;
+;  ﾒｰｶﾃﾞｰﾀ(MAKER4.SDF)
+;
+TP_CORR_CT	= 0 $Now	; θベース温度補正値
+TP_CORR_BASE	= 0 $Now	; テーブルベース温度補正値
+TP_CORR_HUP	= 0 $Now	; スピンドルホルダ上　温度補正値
+TP_CORR_HLOW	= 0 $Now	; スピンドルホルダ下　温度補正値
+TP_CORR_COL	= 0 $Now	; コラム温度補正値
+TP_CORR_NCS1	= 0 $Now	; NCSスタンドZ1
+TP_CORR_NCS2	= 0 $Now	; NCSスタンドZ2
+TP_CORR_CTBASE	= 0 $Now	; θベース＋テーブルベース／２
+;
+;  その他ﾒｰｶﾃﾞｰﾀ
+;
+SCAN_SPDZ 	= 4000000 $Now
+SCAN_SPDW 	= 4000000	$Now
+EMOFF_TIMER = 10 $Now
+INDEX_MAX   = 160000000 $Now
+MIN_LIMT    = -100000000 $Now
+MAX_LIMT    = 280000000 $Now
+MS_WIDE     = 40000000 $Now
+CE_COVER_T  = 20 $Now
+ELE_TYPE    = 1 $Now
+T_HUNTING   = "YES" $Now
+SPOFF_CV_T  = 10 $Now
+SET_D_SPD   = 5000000 $Now
+SETUP_CT    = "ON" $Now
+SETUP_XSP   = 30000000 $Now
+BCR_NAME    = "" $Now
+BCR_CH      = 1 $Now
+;各リーダー毎に用意する。
+;BCR_TIMEOUT = 50 $Now
+BCR_POSC    = 197000000 $Now
+OBL_USE     = "NO" $Now
+HAIR_FIX    = "NO" $Now
+KEEP_MODE   = "WET" $Now
+C_ING_SET   = "NO" $Now
+H_ADJ_PASS  = "YES" $Now
+MAKER_PASS  = "0337435870" $Now       ; ﾒｰｶ ﾊﾟｽﾜｰﾄﾞ
+TOCLEAN_X_ADJ[2]= {0,0} $Now	; ToClean時X軸位置補正
+YV_COLLISION = 0 $Now	; YV衝突
+;
+;
+;Y/V 補正ﾃﾞｰﾀ　6360からN変数となります。
+;HOSEI_STD_Y	Y1の基準位置
+;HOSEI_CHG_Y	Y1の変更位置
+;HOSEI_STD_V	Y2の基準位置
+;HOSEI_CHG_V	Y2の変更位置
+;
+HOSEI_STD_Y[100] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,} $Now
+HOSEI_CHG_Y[100] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,} $Now
+HOSEI_STD_V[100] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,} $Now
+HOSEI_CHG_V[100] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,} $Now
+;
+; 顕微鏡n点補正		[ #_ZURE_SCOPE ]
+;
+; Ｋ：Ｙ軸用　Ｌ：Ｖ軸用
+HOSEI_STD_K[100] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,} $Now
+HOSEI_CHG_K[100] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,} $Now
+HOSEI_STD_L[100] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,} $Now
+HOSEI_CHG_L[100] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,} $Now
+;
+;Z/W 補正ﾃﾞｰﾀ　6360から新規追加となります。
+;Z_ADJ_STD_Y	Z補正の為のY1基準位置
+;Z_ADJ_CHG_Z	Zの補正量
+;Z_ADJ_STD_V	W補正の為のY2基準位置
+;Z_ADJ_CHG_W	Wの変更位置
+;
+Z_ADJ_POS_Y[100] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,} $Now
+Z_ADJ_REV_Z[100] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,} $Now
+Z_ADJ_POS_V[100] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,} $Now
+Z_ADJ_REV_W[100] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,} $Now
+;
+; BBD BOARD DATA
+; 機能選択、摩耗検出レベル、破損検出レベル、演算時間、ｸﾘｱ時間
+;
+BBD_DATA_USED[2] = {3,3} $Now
+BBD_DATA_ABRASION[2] = {80,80} $Now
+BBD_DATA_DMG_LEVEL[2] = {0,0} $Now
+BBD_CALC_TIME = 100 $Now		;ほぼ固定値なので設定画面から削除
+BBD_OTHER_TIME = 2000 $Now		;ほぼ固定値なので設定画面から削除
+BBD_LOWER_LIMIT = 5 $Now		;BBD透過量下限ﾘﾐｯﾄ(%)
+BBD_LOWER_LIMIT_WAIT = 0 $Now	;BBD透過量下限ﾘﾐｯﾄの監視時間(ms)
+BBD_START_TIMEOUT = 0 $Now		;BBD検出ｽﾀｰﾄﾀｲﾑｱｳﾄ(ms)
+;
+
+;
+;ﾊﾞｷｭｰﾑ待ち時間
+;
+WORK_VACUUM_WAIT[6] = {0,0,0,0,0,0} $Now
+WORK_VACUUM_WAIT_HC[10] = {0,0,0,0,0,0,0,0,0,0} $Now
+;
+;流量上限設定
+;
+FLOW_UPPER_LIM	= 4000 $Now
+FLOW_SHW_LOWER_LIM = 500 $Now
+;
+;その他設定
+;
+CT_NCS_DIST = -3000000 $Now
+DVLIB_STRATEGY = "FAST" $Now
+FLOWMTR_TIMEOUT = 1000 $Now
+;
+; UV照射時待機位置
+UV_WAIT_POSE = 0 $Now
+;
+; バーコード選択
+BCR_DEV = 0 $Now
+BCR_BLD = 0 $Now
+BCR_FRM = 0 $Now
+;
+; BARCODE DATA
+;
+BCR_TYPE[6] = { "", "", "" , "", "", ""} $Now
+BCR_COM[6] = { "", "", "" , "", "", ""} $Now
+BCR_RATE[6] = { "", "", "" , "", "", ""} $Now
+BCR_PARITY[6] = { 0, 0, 0 , 0, 0, 0 } $Now
+BCR_DATA_BITS[6] = { 0, 0, 0 , 0, 0, 0 } $Now
+BCR_STOP_BITS[6] = { 0, 0, 0 , 0, 0, 0 } $Now
+BCR_HAND[6] = { 0, 0, 0 , 0, 0, 0 } $Now
+BCR_VOL[6] = { 0, 0, 0 , 0, 0, 0 } $Now
+BCR_TIMEOUT[6] = { 0, 0, 0 , 0, 0, 0 } $Now
+
+;6362用
+;
+;UpperArm Z
+CT_WORK_POSP = 0 $Now		; UZ C/Tワーク受け渡し高さ(FullCut)
+ST_WORK_POSP = 0 $Now		; UZ S/Tワーク受け渡し高さ(FullCut)
+FLAMEC_POSP  = 0 $Now		; UZ F/Cワーク受け渡し高さ(FullCut)※U/Aをローダーとして使う場合
+
+CT_WORK_POSP_HC = 0 $Now	; UZ C/Tワーク受け渡し高さ(HalfCut)
+ST_WORK_POSP_HC = 0 $Now	; UZ S/Tワーク受け渡し高さ(HalfCut)
+FLAMEC_POSP_HC  = 0 $Now	; UZ F/Cワーク受け渡し高さ(HalfCut)※インスペクショントレー仕様でのみ使用する
+CENTER_POSP_HC  = 0 $Now	; UZ ロボットピック上ワーク受け渡し位置(HalfCut)
+; インスペクショントレー上の透明ワーク検出対応(_SONY_INSPEC_TRAY_KAIZEN)
+FLAMEC_CHK_POSP_HC = 0 $Now	; UZ F/Cワークチェック高さ(HalfCut)
+
+UZ_SLOW_MOVE_POS   = 10000000 $Now ; UZ 低速移動距離(目標値からのマイナス量)
+ST_BLOW_POSP_HC = 0 $Now	; UZ ｽﾋﾟﾝﾅﾃｰﾌﾞﾙ上裏面ブロー高さ
+
+;LowerArm Z
+CT_WORK_POSO       = 0 $Now	; LZ C/Tワーク受け渡し高さ(FullCut)
+ST_WORK_POSO       = 0 $Now	; LZ S/Tワーク受け渡し高さ(FullCut)
+FLAMEC_POSO        = 0 $Now	; LZ F/Cワーク受け渡し高さ(FullCut)
+LOAD_POSO          = 0 $Now	; LZ ロード高さ
+LOAD_ESCAPE_POSO   = 0 $Now	; LZ ロード逃げ量
+FLAMEC_ESCAPE_POSO = 0 $Now	; LZ センタリングガイドからの逃げ量
+
+PT_WORK_POSO_HC      = 0 $Now	; LZ P/Tワーク受け渡し高さ
+CT_WORK_POSO_HC      = 0 $Now	; LZ C/Tワーク受け渡し高さ(HalfCut)
+ST_WORK_POSO_HC      = 0 $Now	; LZ S/Tワーク受け渡し高さ(HalfCut)
+FLAMEC_POSO_HC       = 0 $Now	; LZ F/Cワーク受け渡し高さ(HalfCut)
+PT_RELEASE_POSO_HC   = 0 $Now	; LZ P/T逃げ量(元々はエレベータの移動量でしたが、L/Zに変更になりました)
+
+LZ_SLOW_MOVE_POS   = 10000000 $Now ; LZ 低速移動距離(目標値からのマイナス量)
+
+;LowerArm Y
+CT_VAC_POSC_HC   = 0 $Now	; LY　C/Tワーク受け渡し位置
+ST_VAC_POSC_HC   = 0 $Now	; LY　S/Tワーク受け渡し位置
+CENTER_POSC_HC   = 0 &Now   ; LY　Pick to U/Aワーク受け渡し位置
+CT_POSB = 0 $Now
+ST_POSB = 0 $Now
+FLAMEC_POSB = 0 $Now
+
+;Guide Blow
+BLOW_POSF = 27000000 $Now
+;
+; オートデバッグ
+AUTODEBUG_USE = "NO" $Now
+DEBUG_MODE = "RECORD" $Now
+DIALOG_RECORD = "MINI" $Now
+DIALOG_RUN = "MINI" $Now
+RUN_SCRIPT = "" $Now
+
+;通信エラーカウント仕様
+AECOMERR_COUNT = 3000 $Now
+AECOMERR_EXC_SID[32] = { "","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""} $Now
+
+;
+;C/Tｳｫｰﾀｶｰﾃﾝ機能
+CT_W_CURTAIN_WAIT_X = 0 $Now
+CT_W_CURTAIN_JUMP = "YES" $Now
+CT_W_CURTAIN_VALVE = "YES" $Now
+CT_W_CURTAIN_WAIT_T = 30 $Now
+SAVE_OPERATION_LOG = 1 $Now
+SAVE_AXIS_INFO_LOG = 1 $Now
+
+; Xenonフラッシュ
+XENON_DIR[10]		= {0,0,0,0,0,0,0,0,0,0} $Now					; Xenon調光（落射）
+XENON_OBL[10]		= {0,0,0,0,0,0,0,0,0,0} $Now					; Xenon調光（斜光）
+MAG_LO_CH			= 0 $Now										; 顕微鏡ﾁｬﾝﾈﾙ(LO)
+MAG_HI_CH[2]		= {0,0} $Now									; 顕微鏡ﾁｬﾝﾈﾙ(HI)
+XENON_CNT_AXIS[5]	= {"","","","",""} $Now							; カウンタ軸
+XENON_CNT_OFFSET[5]	= {0,0,0,0,0} $Now								; カウンタ別補正ﾃﾞｰﾀ
+XENON_CNT_OFFSET2[5]	= {0,0,0,0,0} $Now							; カウンタ別補正ﾃﾞｰﾀ2
+SCAN_Y_USE			= "" $Now										; Y方向の画像取り込み
+USE_GAUSS			= "" $Now										; ガウスフィルター
+EVAL_XENON			= "" $Now										; アライメント結果保存
+USE_CONST_BACK		= "" $Now										; 定速戻り補正有効
+CAP_AVE_USE			= 0 $Now										; 画像平均化設定
+XE_ROOM_SET			= 0 $Now										; Xenon余裕量
+CNT_LIGHT_WAIT[2]	= {0,0} $Now									; カウンタ位置からのの照明遅延時間
+CNT_LIGHT_OUT[2]	= {0,0} $Now									; 照明出力時間
+SYNC_LIGHT_WAIT[2]	= {0,0} $Now									; 同期信号からの照明遅延時間
+SYNC_LIGHT_OUT[2]	= {0,0} $Now									; 照明出力時間
+CNT_SHUT_WAIT		= 0 $Now										; カウンタ一致信号からのCCD・シャッタ遅延時間
+CNT_SHUT_OUT		= 0 $Now										; CCD・シャッタ開時間
+SYNC_SHUT_OUT		= 0 $Now										; CCD・シャッタ開時間
+BOARD_GAIN			= 0 $Now										; ボードでの画像ゲイン
+XENON_START_X		= 0 $Now										; Start Pos
+XENON_END_X			= 0 $Now										; End Pos
+XENON_COUNT_X[5]	= {0,0,0,0,0} $Now								; Counter Pos
+XENON_SPEED_X		= 0 $Now										; メンテナンス速度
+XENON_START_Y		= 0 $Now										; Start Pos
+XENON_END_Y			= 0 $Now										; End Pos
+XENON_COUNT_Y[5]	= {0,0,0,0,0} $Now								; Counter Pos
+XENON_SPEED_Y		= 0 $Now										; メンテナンス速度
+
+;ｶｰﾌﾁｪｯｸ設定(maker7)
+KERF_NOCUTLINE_FIX	= "YES" $Now									; ｶｰﾌなし認識改善(Standard)
+IMPROVE_KERF_SCORE	= "NO" $Now										; ｶｰﾌ点数改善
+KERF_SUBPIXEL		= "YES" $Now									; ｻﾌﾞﾋﾟｸｾﾙ
+KERF_INDIV_EDGE		= "NO" $Now										; 上下別しきい値
+IMP_CHIPPING_LEVEL	= -1 $Now										; RCC設定
+KC_VERTICAL_RATIO	= 1500 $Now										; RCC設定
+KC_SQUARE_RATIO		= 800 $Now										; RCC設定
+KERF_OUTSIDE_CHECK 	= "YES" $Now									; ﾜｰｸ外ﾁｪｯｸ
+
+;ｱﾗｲﾒﾝﾄ設定(maker7)
+CPA_EXT_FUNC		= "NO" $Now										; CPｱﾗｲﾒﾝﾄ拡張機能
+
+;
+;画像保存
+KERFIMGSAVE_FORMAT = 1 $Now											; 画像保存機能 機能ﾌｧｲﾙﾌｫｰﾏｯﾄ
+KERFIMGSAVE_LIMIT_D = 2000 $Now										; 画像保存機能 Dﾄﾞﾗｲﾌﾞ保存容量
+KERFIMGSAVE_LIMIT_C = 0 $Now										; 画像保存機能 Cﾄﾞﾗｲﾌﾞ保存容量
+KERFIMGSAVE_AVAIL = 0 $Now											; 画像保存機能 保存期間
+SB3_LIM_HAIRADJ = 100 $Now											; 画像保存機能 ﾍｱﾗｲﾝ合わせ保存数
+SB3_LIM_CUTADJ = 100 $Now											; 画像保存機能 ｶｯﾄ位置補正合わせ保存数
+SB3_LIM_STRADJ = 100 $Now											; 画像保存機能 ｽﾄﾘｰﾄｱｼﾞｬｽﾄ保存数
+SB3_LIM_ALI = 200 $Now												; 画像保存機能 ｱﾗｲﾒﾝﾄ保存数
+SB3_LIM_KERF = 1000 $Now											; 画像保存機能 ｶｰﾌﾁｪｯｸ保存数
+BBD_LOG_PATH = "D:\BBDLog\" $Now
+
+;期限付きパスワード
+AUTO_MAKERPW_NET	= "DGS" $Now
+PASS_AUTOCONNECT	= "NO" $Now
+;NCSﾉｽﾞﾙ自動調整ﾃﾞｰﾀ
+NOZ_ADJ_AXIS = "Z1" $Now				;調整軸
+J_NCS_L_ADJ_NOZ[5]	= {0,0,0,0,0} $Now	;閾値1,2,3,4,5
+J_NCS_T_ADJ_CON	= 2000 $Now				;ﾌﾞﾛｯｸ洗浄時間[ms]
+J_NCS_T_ADJ_COF	= 300 $Now				;ﾌﾞﾛｯｸ洗浄後安定時間[ms]
+J_NCS_T_ADJ_BON = 2000 $Now				;ﾌﾞﾛｯｸﾌﾞﾛｰON時間[ms]
+J_NCS_T_ADJ_BOC = 300 $Now				;ﾌﾞﾛｯｸﾌﾞﾛｰOFF後安定時間[ms]
+J_NCS_T_ADJ_BOF = 2000 $Now				;ﾌﾞﾛｯｸﾌﾞﾛｰOFF時間[ms]
+J_NCS_T_ADJ_NUM	= 1 $Now				;調整動作繰り返し回数[回]
+;>>>_LAST_BLOW_VOL_CHK
+J_NCS_S_ADJ_LMT	= 7 $Now				;最終ﾁｪｯｸX0とのﾘﾐｯﾄ値[mv]
+;<<<_LAST_BLOW_VOL_CHK
+;>>>_SPINDLE_REV_SWEEP
+J_NCS_SPINDLE_ENA = 0 $Now				;スピンドル回転する(1)/しない(0)
+;<<<_SPINDLE_REV_SWEEP
+; 高速NCS対応にあたり、こっちに移した。
+FNCS_FUNC		= "NO" $Now				; 高速NCSの機能を使うか?
+
+;_DISCO878MGR
+;カメラ接続順序設定
+D878M_CAMLIST[8]   = { "", "", "", "", "", "", "", "" } $Now
+D878M_CAMCFG[8]    = {9, 10, 9, 0, 0, 0, 0, 0} $Now
+D878M_ADJCONT[8]   = {0, 0, 0, 0, 0, 0, 0, 0} $Now
+D878M_ADJBRIGHT[8] = {0, 0, 0, 0, 0, 0, 0, 0} $Now
+D878M_ADJROTATE[8] = {0, 0, 0, 0, 0, 0, 0, 0} $Now
+;_CAM_XY_ADJ >>>
+D878M_ADJOFSX[8] = {0, 0, 0, 0, 0, 0, 0, 0} $Now
+D878M_ADJOFSY[8] = {0, 0, 0, 0, 0, 0, 0, 0} $Now
+;_CAM_XY_ADJ <<<
+
+;>>> サーミスタ用のテーブル
+THERMISTOR_B[10]        = {0, 3970, 3936,0,0,0,0,0,0,0} $Now
+THERMISTOR_BVOL[10]     = {0,10000,10000,0,0,0,0,0,0,0} $Now
+THERMISTOR_BTEMP[10]    = {0,    25,  25,0,0,0,0,0,0,0} $Now
+;<<<
+
+; ログの画像保存 (デフォルトは2ヶ月くらいかしら。)
+LOGIMAGE_DAYS = 60 $Now
+; 大体これで300MBくらいか。
+LOGIMAGE_NUM = 1000 $Now
+
+; ログの保存件数
+LOGMAX_LINES = 400000 $Now
+
+
+; DWR
+DWR_GETWQ_TM	= 1000 $Now
+DWR_ALIVE_TM	= 5000 $Now
+DWR_T3_TM		= 45000 $Now
+DWR_T5_TM		= 10000 $Now
+DWR_T7_TM		= 10000 $Now
+DWR_T8_TM		= 5000 $Now
+DWR_T9_TM		= 60000 $Now
+DWR_CONNECT_TM	= 30000 $Now
+
+; 端面修正
+X_FDRESS_POS = 0 $Now
+Y_FDRESS_POS = -145000000 $Now
+V_FDRESS_POS = -145000000 $Now
+Z_FDRESS_POS[6] = { 22000000, 15900000, 15300000, 14700000, 14000000, 13000000 } $Now
+W_FDRESS_POS[6] = { 22000000, 15900000, 15300000, 14700000, 14000000, 13000000 } $Now
+T_FDRESS_POS = 145000000 $Now
+Y_FDRESS_ADJ = 25000000 $Now
+Z_FDRESS_ADJ = 2500000 $Now
+Y_FDRESS_ESCAPE = 5000000 $Now
+JIG_INST_SPDX = 80000000 $Now
+JIG_INST_SPDT = 180000000 $Now
+X_JIG_ROTPOS = 55000000 $Now
+
+;-----     DBG		----------------------
+;ｵﾘﾌﾗﾃﾞｰﾀ(_DBG)
+;
+ORI_HOSEI4 = 0 $NOW
+ORI_HOSEI5 = 0 $NOW
+ORI_HOSEI6 = 0 $NOW
+ORI_HOSEI8 = 0 $NOW
+ORI_HOSEI12 = 0 $NOW
+;
+;NSDﾃﾞｰﾀ(Maker28)(_DBG)
+;
+NSD_CT_ORG_POS = 0 $NOW
+NSD_START_OFFSET = 1000000 $NOW
+NSD_STEP = 200000 $NOW
+NSD_VOL_ENABLE = 0 $NOW
+NSD_VOL_GOAL = 5000 $NOW
+NSD_POS_GOAL = 100000 $NOW
+NSD_POS_RANGE = 1000 $NOW
+NSD_ADJ[11] = {0,0,18,30,40,50,53,57,62,71,0} $NOW
+NSD_TIMER = 100 $NOW
+NSD_COUNT = 5 $NOW
+NSD_BALANCE_VOL = 4000 $Now
+NSD_BALANCE_RANGE = 1000 $Now
+NSD_MINIMUM_VOL = 1000 $Now
+;
+; NSD調整画面ﾃﾞｰﾀ(NSD_ADJ.SDF)(_DBG)
+;
+NSD_JOG_SPD = 0 $Now
+NSD_JOG_IDX = 0 $Now
+NSD_MNT_STPOS = 0 $Now
+NSD_MNT_OFFSET = 0 $Now
+NSD_MNT_STEP = 0 $Now
+NSD_MNT_WAIT = 0 $Now
+NSD_MNT_COUNT = 0 $Now
+;
+;ｻﾌﾞC/Tﾃﾞｰﾀ(_DBG)
+;
+SUB_ORG_X = 180000000 $NOW
+SUB_ORG_Y = 0 $NOW
+SUB_ORG_T = 45000000 $NOW
+NSD_SUB_X = 0 $NOW
+NSD_SUB_Y = 0 $NOW
+SUB_Z_LIMIT = 3000000 $Now
+;
+;NSDﾉｽﾞﾙ位置ﾃﾞｰﾀ(_NSD_POS_ADJ)
+;
+NSD_NOZZLE_X = -7500000 $Now 		; Z1顕微鏡相対
+NSD_NOZZLE_Y = 86400000 $Now 		; Z2ｽﾋﾟﾝﾄﾞﾙ相対
+;
+;ﾛﾎﾞｯﾄﾋﾟｯｸ(_DBG)
+;
+WAIT_POSC_HC	= 0 $Now
+PT_POSC_HC	= 0 $Now
+;PT_OFFSETC	= 0 $Now
+;PT_POSE4	= 0 $Now
+;PT_POSE5	= 0 $Now
+;PT_POSE6	= 0 $Now
+;PT_POSE8	= 0 $Now
+;PT_POSE12	= 0 $Now
+;PT_OFFSETE4	= 0 $Now
+;PT_OFFSETE5	= 0 $Now
+;PT_OFFSETE6	= 0 $Now
+;PT_OFFSETE8	= 0 $Now
+;PT_OFFSETE12= 0 $Now
+;INSP_POSC_HC = 0 $Now
+;INSP_POSE_HC = 0 $Now
+;INSP_OFFSET_ED = 0 $Now
+;INSP_SPEED_C = 0 $Now
+
+;
+; スピンドル温度
+;
+;
+TEMP_SPNDL_MODE = 2 $Now
+TEMP_FROM_DEG = 250 $Now
+TEMP_TO_DEG = 300 $Now
+TEMP_SPNDL_LIMIT = 350 $Now
+TEMP_SPNDL_WARN = 250  $Now
+
+; _SPINNER_TRQ_CHK >>>
+TRQ_ENDPOS_S = 0 $Now												; 測定動作角度
+TRQ_END_SPEED_S = 0 $Now											; 測定速度
+TRQ_START_WAIT = 0 $Now												; 開始位置待ち時間
+;TRQ_WIDTH_MAX[28] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now				; 最大ﾄﾙｸ幅
+;TRQ_WIDTH_MIN[28] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now				; 最小ﾄﾙｸ幅
+; _SPINNER_TRQ_CHK <<<
+
+;
+; なめらカット
+;
+RTEX_DATALOG  = "NO" $ Now
+
+;電源電圧監視(_CPUBD_VCHECK)
+CBVCHK_REF[8]  = {5000, 12000, 24000, 24000, 24000, 24000, 24000, 24000} $Now
+CBVCHK_WRNP[8] = {70,   70,    70,    70,    70,    70,    70,    70   } $Now
+CBVCHK_ALMP[8] = {100,  100,   100,   100,   100,   100,   100,   100  } $Now
+CBVCHK_TYPE[8] = {0,    0,     0,     0,     0,     0,     0,     0    } $Now
+
+;
+; ブレードコンディショニング(maker62)
+;
+GURI_MENT_LIM[18] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now		; 下降リミット(軸グリスメンテナンス時)
+;
+; ブレードコンディショニング(maker7)
+;
+PB_YAWING_XY[2] = {0,0} $Now										; SubC/T yawing correction value
+BLDCHG_OFFSET = 0 $Now												; Blade Change Offset
+PB_BOARD_SIZE_Y = 0 $Now											; Sub C/T Size
+PB_BOARD_SIZE_X = 0 $Now											; Sub C/T Size
+
+; _ABC_
+; ABCブレードデータ
+ABC_BLDSIZE = "27" $Now
+;
+; ABC 2次元ｺｰﾄﾞﾘｰﾀﾞｰ
+ABC_CAM[2] = {3,4}$Now
+ABC_SCRFRM = 3 $Now
+ABC_READWAIT = 0 $Now
+
+; ABC NUT トルク測定
+ABC_NUTTORQUE_X = 0 $Now
+ABC_NUTTORQUE_Z = 0 $Now
+
+ABC_CLEAN_TIMING_Z1 = 100 $Now
+ABC_CLEAN_TIMING_Z2 = 100 $Now
+
+ABC_NEWBLD_BBD_MAX = 15 $Now
+ABC_NEWBLD_BBD_MIN =  7 $Now
+
+BBD_MAX_CHECK = "YES" $Now
+
+;
+; FSD(_RTEX_FSD)
+;
+FSD_INDEX_WIDTH = 5 $Now			; インデックス数
+FSD_INDEX_DISTANCE = 70000000 $Now	; インデックス間隔
+FSD_TOTAL_LIMIT = 0 $Now			; 最大平坦度
+FSD_RETRY_CNT = 0 $Now				; リトライ回数
+FSD_RETRY_OFS = 0 $Now				; リトライ移動量
+FSD_RADIUS_OFS = 0 $Now				; SETUP位置オフセット
+FSD_CORRECT_MAX = 0 $Now			; 最大Z補正量
+CSD_OFFSET[6] = {0,0,0,0,0,0} $Now	; CSDオフセット量
+CSD_SPD_Z = 0 $Now					; CSD接触時Z速度
+CSD_STEP_UP = 0 $Now				; CSD接触後Z戻り
+CSD_STEP_AVE = 0 $Now				; CSD平均化移動距離
+CSD_LIMIT = 0 $Now					; CSDばらつき許容値
+FSD_STROKE = 0 $Now					; FSDストローク
+FSD_STEP_AVE = 0 $Now				; FSD平均化移動距離
+FSD_LIMIT = 0 $Now					; FSDばらつき許容値
+FSDZ_D1_0[50] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now	; Z1軸 CH0 相互差データ
+FSDZ_D2_0[50] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now	; Z2軸 CH0 相互差データ
+FSDZ_N1_0[50] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now	; NSD Z1軸 CH0 相互差データ(_RTEX_NSD)
+FSDZ_N2_0[50] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now	; NSD Z2軸 CH0 相互差データ(_RTEX_NSD)
+
+; ---> (_GEM300)
+BCR_TRIMSPACE = 0 $Now			; RFIDﾘｰﾀﾞﾄﾘﾑｽﾍﾟｰｽ
+OHT_SIGCHK = 0 $Now				; OHT 不正信号検出
+SP_CAPITAL = 0 $Now				; UMC PPID大文字対応
+FlexJobDelete = "DISABLE" $Now	; CJPJ削除タイミングユーザー設定機能ON/OFF
+OP_AUTO_HANDLE		= 0 $Now	; 自動搬入ｼｰｹﾝｽ
+OP_OHT_CHECK = 0 $Now			; ﾌﾟﾛﾃｸｼｮﾝﾊﾞｰ仕様
+OP_FOUP_LOGIC = 0 $Now			; OHT FOUP sensorLogic監視仕様
+OP_VALID_ALARM = 0 $Now			; E84ｱﾗｰﾑ時にVALIDのﾁｪｯｸ
+CompleteSequence = "CarrierBeforeCJ" $Now
+UndockByCancel = 0 &Now			; CancelCarrier,CancelCarrierAtPortでアンドックする(=1)/しない(=0)
+DECOS_PRINT = 2 $Now			; 不具合調査用 2:有効(日付時刻表示あり)
+;RFID
+TAG_RESP_TO = 2500 $Now			;CIDRWコントローラからの応答タイムアウト
+CARRIER_ID_PAGE = 1 $Now		;RFIDでキャリアIDが書き込まれているページたちの先頭ページ番号(1～17)
+CARRIER_ID_LEN = 8 $Now			;RFIDのキャリアIDレングス(8～120)
+
+;;======================================
+;;	GEM300用無限ﾌﾙｵｰﾄ(_GEM300_LOOP_FULL_AUTO)
+;;======================================
+GEM300_LOOP_FULL = "" &Now
+
+;;======================================
+;;  GEM300 追加、改善
+;;======================================
+;_GEM300
+CASSET_L_U_EVENT = 1 $Now
+;_W_VIEW_L_R_SWAP ｶｾｯﾄｽﾃｰﾀｽ画面表示左右ｶｾｯﾄ交換
+OP_W_VIEW_L_R_SWAP = 1 $Now
+;GEM300 E87ダブルカセットで下段がポート1だから、画面上で上下変更
+OP_STATUS_U_D_SWAP = 1 $Now
+;_ACCESS_NO_CHANGE  GEM300のアクセスモード変更禁止
+OP_ACCESS_NO_CHANGE = 1 $Now
+;_OPE_CALL_AFT_VERIFY_RESERVED_CASSETTE 予約されたカセットが認証完了後オペレータコール
+OP_OPECALL_AFT_VERI = 1 $Now
+;GEM300 カセット交換ボタン (_GEM300_CASSET_EXCHANGE)
+OP_CASSET_EXCHANGE = 1 $Now
+EXCHANG_RESUME_T = 5 $Now
+;GEM300 オートモードでもLOAD、UNLOAD Indicator有効 (_GEM300_AUTO_INDICATOR)
+OP_AUTO_INDICATOR = 1 $Now
+;GEM300 予約キャンセル禁止仕様 (_GEM300_NO_CANCEL_AFTER_RESERVE)
+OP_NO_CANCEL_RSV = 1 $Now
+OP_NO_CANCEL_ARRIVE = 1 $Now
+;GEM300 カセット交換時インジケータ点滅仕様 (_GEM300_CASSET_EXCHANGE_BLINK)
+OP_BLINK_WHEN_EXCHG = 1 $Now
+;GEM300使用時 対象スロットがNoFrameだとエラーを出す (_GEM300_NOFRAME_ERR)
+OP_G300_NOFRAME_ERR = 1 $Now
+;S1F14と共に出るソフトバージョンをS/Nに (_S1F13_LASER_SPECIAL_FORMAT_SWITCH)
+OP_S1F14_REPORT_SN = 0 $Now
+;STS生成時の排他修正(_GEM300_STS_T3_TIMEOUT_TAISAKU)
+STS_SEMA_TIMING = 1 $Now
+;STS生成イベントをCJ Excuting後に(_GEM300_STS_T3_TIMEOUT_TAISAKU)
+STS_CREATE_AFTER_CJ = 0 $Now
+;GEM300 STS生成時の間隔設定 (_GEM300_STS_T3_TIMEOUT_TAISAKU)
+STS_CREATE_PERIOD = 3000 $Now
+
+WAIT_HOST_CMD_TIME = 0 $Now
+
+; <--- (_GEM300)
+
+;
+; _3P_EDGE_ALI
+;
+; _MULTI_3EDGE_
+DRAWEDGE_DEBUG			= 3 $Now					; EdgeデバッグOPTION(3:エッジ全部表示)
+EDGE_ENTRY_DATA_PAR		= 60 $Now					; エッジエントリー保存時の点数の閾値係数(%)
+EDGE_DATA_NUM_LIMIT		= 0 $Now					; エッジエントリー時にOKにする点数
+EDGE_CT_SIZE_NM			= -1 $Now					; SUSの位置設定(-1だと内部固定値使用）
+EDGE_SELECT_MODE		= 1 $Now					; 1:一番多い 2:一番外側 3:一番内側
+EDGE_PIXEL_SUM_NUM		= 11 $Now					; 平均化するピクセル数
+
+EXHIBITION_MODE = 0 $Now ;展示会モード
+
+; FN_INTVL_IDLING
+IDL_BEF_MANUCUT = "NO" $Now
+IDL_SEMI_BOTH_AX = "NO" $Now
+
+; _UVLED
+UVLED_ILLUMI[5]	= {0,0,0,0,0} $Now									; 各CH毎の照度値
+UVLED_POW[5]	= {0,0,0,0,0} $Now									; 各CH毎の出力値(0-100%)
+UVLED_SENSOR_POS[2]	= {0,0} $Now									; 測定,校正センサの調整用位置
+UVLED_WIDE[2] = {0,0} $Now											; 光源幅の設定
+UVLED_CH	= 0 $Now												; 個別調光設定時のCH指定
+VF_THRESHOLD = 10 $Now												; VF値の閾値
+UVLED_POW_NOW = 0 $Now												; 照度センサの値を保存
+UVL_CENTER_POS = 176500000 $Now										; 中心座標
+ILLUMINANCE = 0 $Now												; 照度
+UVL_MAX_ONCE = 0 $Now												; 1pass辺りの最大積算光量
+MAX_TOTAL_UV = 0 $Now												; 最大積算光量
+MIN_UV = 0 $Now														; 最小積算光量
+UVLED_REP = "YES" $Now												; UVLEDの往復機能。
+
+UVLED_30VF[5]	= {0,0,0,0,0} $Now									; 出力30%時の各CHのVF値記録
+UVLED_100VF[5]	= {0,0,0,0,0} $Now									; 出力100%時の各CHのVF値記録
+UVLED_ACTUAL[5]	= {0,0,0,0,0} $Now									; 出力が実効値(80%程度)時の各CHのVF値記録
+UVLED_FIRST_ILLUMI[3] = {0,0,0} $Now								; 照度確認初期値の登録
+UVLED_STD_ILLUMI[3] = {0,0,0} $Now									; 最後の調整時の照度登録
+UVLED_NOW_ILLUMI[3] = {0,0,0} $Now									; 最後の照度チェック時の照度登録
+
+
+; _FRAME_BCR
+BCR_READER_POS = "SIDE" $Now
+BCR_FRM2 = 0 $Now
+
+
+;なめらカット
+NAMERA_CUT_PASS	= "NO" $Now
+
+CT_W_CURTAIN_INDIA = 0 $Now
+CT_W_CURTAIN_THICK = 0 $Now
+
+; カーフチェックの出力裏ログレベル
+KERFC_INFO_LEVEL = 0 $Now
+
+;
+; ワーク搬送改善
+CLNKEEP_SPCV_PASS = "NO" $Now
+OUT_WCNT_RESTRICT[2] = {"NO", "NO"} $Now
+WFHDL_STR_TIME_ON[4]  = { 20,  20,  20,  20} $Now
+WFHDL_STR_TIME_OFF[4] = {100, 100, 100, 100} $Now
+
+; 新型UPS([富士電機]製)対応[0:従来/旧型タイプ､1以上:新型タイプ]
+; 値定義は\ErrM\UpsCheck.hを参照下さい｡
+NEW_UPS_PASS = 0 $Now
+
+; _CCS_YAWING
+CCS_YAWING_XY = 0 $Now												; CCS yawing correction value
+
+; ワーク厚みによる搬送自動補正機能(_SONY_JIKAHAN_KAIZEN_THICK)
+BASE_WHAND_THICK[2] = {0, 0} $Now
+; _NZ_JET_WATER
+NZJ_MONITOR = "NO" $Now
+
+;
+;	IR顕微鏡仕様(_OP_IR)
+;
+;maker3
+STD_CONT	= 5000 $Now
+STD_BRIGHT	= 4267 $Now
+
+IR_TIMEOUT	= 5 $Now
+IR_RETRY	= 1 $Now
+
+;ABCなど追加されたカメラごと　調整したくないのでdefaultを送るためにmaker dataとして設置。
+NOUSE_GMAST_STD[10] = {0,0,0,0,0,0,0,0,0,0} $Now	; SoftEnhancer:ガンマ黒オフセット値
+NOUSE_GMAED_STD[10] = {0,0,0,0,0,0,0,0,0,0} $Now	; SoftEnhancer:ガンマ白カット値
+NOUSE_GMAPW_STD[10] = {0,0,0,0,0,0,0,0,0,0} $Now	; SoftEnhancer:ガンマ曲線指数
+NOUSE_GMANR_STD[10] = {0,0,0,0,0,0,0,0,0,0} $Now	; SoftEnhancer:ノイズ除去フィルタ
+
+; インスペクショントレー上の透明ワーク検出対応(_SONY_INSPEC_TRAY_KAIZEN)
+; MENU74当たりに置いてmachineにするのが正しいか、makerが正しいかは微妙だけどとりあえずmakerで行きます
+INSPEC_TRAY_TYPE = "SENSOR" $Now
+
+; >>>>> _WAFER_HANDLING_STRENGTHEN
+WFHDL_STR_TIME_ON[6]  = { 20,  20,  20,  20,  10,  10} $Now
+WFHDL_STR_TIME_OFF[6] = {100, 100, 100, 100,  10,  10} $Now
+; <<<< _WAFER_HANDLING_STRENGTHEN
+
+
+;=============================================
+; _HEIGHT_ORDER >>>
+;=============================================
+;-----     Laser		----------------------
+;ﾚｰｻﾞｰ変位計ﾃﾞｰﾀ
+;
+LASER_MNT_START = 0	$Now
+LASER_MNT_FIN = 0	$Now
+SCAN_XSPEED = 0 $Now
+L_MODE_AVE = "AVE" $Now
+LSAMPLING_COUNT = 0 $Now
+THR_LIGHT_VAL = 0 $Now
+L_BREAK_IN = "AVE" $Now
+L_BREAK_COUNTS = 0 $Now
+
+;LSD設定ﾃﾞｰﾀ
+LSD_START_OFFSET = 0 $NOW
+LSD_POSX = 0 $NOW
+LSD_POSY = 0 $NOW
+
+LSD_AIR_ALWAYS = "NO" $Now
+
+;ｻﾌﾞC/Tﾃﾞｰﾀ
+LSD_SUB_X = 0 $NOW
+LSD_SUB_Y = 0 $NOW
+KO_SUB_X = 0 $Now
+KO_SUB_Y = 0 $Now
+
+
+LSD_DEBUG_DUMP  = "NO" $Now
+LDEBUG_Z_CORR  = "NO" $Now
+;_LSD_SCAN_LOG
+SCAN_DETAIL_LOG  = "NO" $Now
+
+;_VIR_LOG
+VIR_DATA_LOG = "NO" $Now
+
+; _DELETE_LSD_LOG >>>
+LSD_LOG_AUTO_DELETE = "NO" $Now	;LSDログを自動削除するか？
+LSD_DELETE_DAY = 0 $Now			;LSDログを自動削除するまでの日数
+; _DELETE_LSD_LOG <<<
+
+;_LSD_CHANGE_DRIVE
+LSD_LOG_DRIVE = "O" $Now
+
+
+
+
+YPITCH_ADJ_VAL[100] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,} $Now
+VPITCH_ADJ_VAL[100] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,} $Now
+XYPITCH_ADJ_VAL[100] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,} $Now
+XVPITCH_ADJ_VAL[100] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,} $Now
+PITCH_ADJ_Y[100] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,} $Now
+PITCH_ADJ_V[100] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,} $Now
+PITCH_ADJ_XY[100] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,} $Now
+PITCH_ADJ_XV[100] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,} $Now
+
+SUBCT2_YPIT_L_VAL[100] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,} $Now
+SUBCT2_YPIT_C_VAL[100] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,} $Now
+SUBCT2_YPIT_R_VAL[100] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,} $Now
+SUBCT2_VPIT_L_VAL[100] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,} $Now
+SUBCT2_VPIT_C_VAL[100] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,} $Now
+SUBCT2_VPIT_R_VAL[100] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,} $Now
+PITCH_ADJ_SCT2Y[100] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,} $Now
+PITCH_ADJ_SCT2V[100] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,} $Now
+
+
+;-------ﾁｮｯﾊﾟｰｶｯﾄ ﾃﾞｰﾀ-------
+;
+;一点チョッパー
+WTCCS_ONECHOP_POSX = 0 $NOW
+WTCCS_ONECHOP_POSY = 0 $NOW
+
+WTCCS_CUT_DEPTH = 0 $NOW ;切り込み深さ
+WTCCS_DOWN_SPEED = 0 $NOW ;降下速度
+WTCCS_STOP_TIME = 0 $NOW ;停止時間
+WTCCS_BLOW_TIME = 0 $NOW ;ｴｱﾌﾞﾛｰ時間
+SPDL_OFFSETX1 = 0 $Now ;ｽﾋﾟﾝﾄﾞﾙ中心ｵﾌｾｯﾄ(1軸)
+SPDL_OFFSETX2 = 0 $Now ;ｽﾋﾟﾝﾄﾞﾙ中心ｵﾌｾｯﾄ(2軸)
+
+INIT_CHK = "YES" $Now ;イニシャル時通信チェック 
+
+WTCCS_WNDSIZE[2] = {300,100} $NOW ;田枠ｻｲｽﾞ(縦　横)
+
+WTCCS_LIGHT_DIR = 0 $NOW ;落射
+WTCCS_LIGHT_OBL = 0 $NOW ;射光
+
+WTCCS_FOCUS_STROKE = 0 $NOW
+
+MTK_TABLE[20] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+
+SH_INDEX_Y = 0 $Now
+
+CCS_WATER_TIME = 0 $Now
+
+; (_HEIGHT_PITCH_NEW)
+; 複数ラインピッチング補正表示のためのテンポラリ Z1/Z2共用。
+PITCHX_YPOS[15] = {"-140000000","-120000000","-100000000","-80000000","-60000000","-40000000","-20000000","0","20000000","40000000","60000000","80000000","100000000","120000000","140000000"} $Now
+PITCHX_XPOS[31] = {"-145000000","-140000000","-130000000","-120000000","-110000000","-100000000","-90000000","-80000000","-70000000","-60000000","-50000000","-40000000","-30000000","-20000000","-10000000","0","10000000","20000000","30000000","40000000","50000000","60000000","70000000","80000000","90000000","100000000","110000000","120000000","130000000","140000000","145000000"} $Now
+
+; データはZ1/Z2別物。ただし表示・編集用のみ。あくまでご本尊は別ファイルのデータ。
+PITCHX_ZADJVAL[31] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+; 機器設定、屈折率
+LASER_TARPOS = 0 $Now
+LSD_CYLLESS = "NO" $Now
+; (_HEIGHT_ATSUMI)
+
+LMASK_LO = 0 $Now
+LMASK_HI = 0 $Now
+
+; (_HEIGHT_DELAY_MODE)
+;遅延補正、X軸追従時間
+;ステッピングハイトコントロール用
+SPC_X_TIME = 0 $Now
+
+;_HEIGHT_ORDER_RTEX 
+LSD_RTEX_CORRECT = "NO" $Now
+HIC_XTIME_OFFSET = 0 $Now
+HIC_XPOS_OFFSET = 0 $Now
+
+; _PITCHING_VIEW ﾋﾟｯﾁﾝｸﾞ補正のｸﾞﾗﾌﾋﾞｭｰ
+TOLERANCE_XZ1 = 500 $Now
+TOLERANCE_XZ2 = 500 $Now
+TOLERANCE_YZ1 = 500 $Now
+TOLERANCE_YZ2 = 500 $Now
+
+
+; _AUTO_SCAN_SPEED 自動スキャン速度
+LSD_AUTO_SPEED = "NO" $Now
+
+; _PITCHING_SEQ CCSﾋﾟｯﾁﾝｸﾞ補正ｼｰｹﾝｽ変更
+PITCH_SEQ = 0 $Now
+PAUSE_PROC = "NO" $Now
+
+;INVALIDATE_EDGES = 0 $Now	;端を無視する設定(mm)
+
+;_FIND_EDGE_MODE
+CHECK_EDGE_MODE = 1 $Now
+
+;-----     SI-T10		----------------------
+PEAK_NUM = 0 $Now	;取得するピーク個数設定
+
+LSD_KIND="SURFACE" $Now
+
+;===============================================
+;以下LSD選択OP
+;===============================================
+LSD_MODE_DISPLAY = "NO" $Now
+
+; _LSD_MULTI_LAYER ﾋﾟｰｸﾓｰﾄﾞ
+PEAK_MODE = 0 $Now
+
+;===============================================
+;以下LSD改善関連
+;===============================================
+;_HEIGHT_ORDER_MAINT
+DEBUG_PITCH_Z = "NO" $Now	
+DEBUG_PCTBL_IGNORE = "NO" $Now	
+;_HEIGHT_ORDER_MAINT
+
+;_LSD_CENTER_UI
+ADJ_LDOWN = 0 $Now
+;_ADJ_JITAN
+PITCH_AUTO = 0 $Now
+;_LSD_HIDE
+THICK_VIEW = 0 $Now
+;_LSD_ZDISP
+LSD_ZDISP = 0 $Now
+
+PITCH_CYCLE = 0 $Now
+; _HEIGHT_ORDER <<<

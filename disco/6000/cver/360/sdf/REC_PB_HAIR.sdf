@@ -1,0 +1,55 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+
+NSET RECVERF 0
+
+%%5 CmdToIPU "wndset hide" , %%5 livestop
+%%0 RunProc "WATER OFF m"
+
+@MAIN
+ENABLE  *01,*02
+DISABLE *03,*04,*05,*06,*07,*08,*09,*10
+
+ENABLE	*16,*17,*18
+DISABLE	*11,*12,*13,*14,*15,*19,*20
+
+DISABLE *21,*22,*23,*24,*25,*26,*27,*28,*29,*30
+DISABLE *31,*32,*33,*34,*35,*36,*37,*38,*39,*40
+DISABLE	*41,*42,*43,*44
+
+DISABLE *54,*55,*56
+DISABLE ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"ÉGÉâÅ[ÉäÉJÉoÉäÅ[   (SubC/T ÉwÉAÉâÉCÉìçáÇÌÇπ)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"π ’œ≈≈≥˝   (SubC/T Hairline)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"¨GªŸ±∆∞£   (SubC/T Hairline)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"ø°∑Ø ∏Æƒøπˆ∏Æ  (SubC/T Hairline)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Error Recovery   (SubC/T Hairline)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!F1,Retry
+^B01,^F01,110, 80, 160, 160,"",,25074,1001
+!F2,Stop Adjust
+^B02,^F01,310, 80, 160, 160,"",,30900,1002
+
+@FKEY
+^*01,%%0 LogW "ERRRCV PB_Hairline F1:Retry",NSET RECVERF 1 , MENU $ERRSDF
+^*02,%%0 LogW "ERRRCV PB_Hairline F2:Stop",NSET RECVERF 2,NSET CT_PAUSE 1,MENU $ERRSDF
+
+^B01,=^*01
+^B02,=^*02
+
+@END

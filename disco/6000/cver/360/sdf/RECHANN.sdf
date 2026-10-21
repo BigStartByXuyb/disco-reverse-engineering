@@ -1,0 +1,85 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=BASIC.SDM
+INCLUDE=$INC_INDEX_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+
+NSET RECHANF 0
+%%5 CmdToIPU "wndset hide" , %%5 livestop
+
+%%6 SetDirPanel		! Direct儃僞儞
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE  *01,*02,*03,*04
+DISABLE *05,*06,*07,*08,*09,*10
+
+ENABLE	*15,*16,*17,*18,*20
+DISABLE	*11,*12,*13,*14,*19
+
+ENABLE *56
+DISABLE *54,*55
+DISABLE ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"僄儔乕儕僇僶儕乕   (斃憲)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,250,340, 690,  40,"C/T僶僉儏乕儉ON/OFF偼僇僶乕傪暵偠偰峴偭偰壓偝偄丅",FONT8
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"错误恢复   (搬送)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,250,340, 690,  40,"请关闭外盖后，执行工作台真空的开闭",FONT8
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"岿粇確   (穐癳)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,250,340, 690,  40,"叫闽超玂臔籠磅︽痷秨闽",FONT8
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"俊矾 府目滚府   (馆价)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,250,340, 690,  40,"C/T 硅浓 ON/OFF绰 目滚甫 摧篮 饶 角矫秦林绞矫坷.",FONT8
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Error Recovery   (Handling)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,250,340, 690,  40,"Keep the cover closed to operate the C/T vacuum.",FONT8
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!Retry Handling,F1
+^B01,^F01,110, 80, 160, 160,"",,30760,1001
+!Continue After Clean,F2
+^B02,^F01,310, 80, 160, 160,"",,31280,1002
+!Reject,F3
+?if NCMP #OF_RET_UNLOAD_NG 1
+?else
+^B03,^F01,510, 80, 160, 160,"",,30920,1003
+?endif
+!Continue,F4
+^B04,^F01,710, 80, 160, 160,"",,30220,1004
+
+!!Start/Stop
+^B11,^F02,1118, 50, 134,  70,"",,1217
+
+^B20,^F02,1118,206, 134,  70,"",,25105
+^B21,^F02,1118,284, 134,  70,"",,25040
+
+@FKEY
+^*01,NCMP #RECHANF 0 , %%0 LogW "ERRRCV handling_N F1:RetryHandling",NSET RECHANF 1 , MENU $ERRSDF
+^*02,NCMP #RECHANF 0 , %%0 LogW "ERRRCV handling_N F2:ContinueAfterRemove",NSET RECHANF 2 , MENU $ERRSDF
+?if NCMP #OF_RET_UNLOAD_NG 1
+^*03,
+?else
+^*03,NCMP #RECHANF 0 , %%0 LogW "ERRRCV handling_N F3:Unload",NSET RECHANF 8 , MENU $ERRSDF
+?endif
+^*04,NCMP #RECHANF 0 , %%0 LogW "ERRRCV handling_N F4:Continue",NSET RECHANF 9 , MENU $ERRSDF
+^*56,%%0 LogW "ERRRCV handling_3 StartStop",NSET START_STOP 1
+
+^B01,=^*01
+^B02,=^*02
+^B03,=^*03
+^B04,=^*04
+^B11,=^*56
+^B20,%%0 RunCmd "COMMON PICK_VAC" 
+^B21,%%0 RunCmd "COMMON PT_VAC"
+
+@END

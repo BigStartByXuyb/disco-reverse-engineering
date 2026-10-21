@@ -1,0 +1,130 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+%%5 CmdToIPU "DISPLAY -1",%%5 CmdToIPU "wndset hide"
+
+INCLUDE=$INC_INDEX_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+
+@MAIN
+DISABLE *01,*02,*03,*04,*05,*06,*07,*08,*09,*10
+ENABLE	*13,*16
+DISABLE	*11,*12,*14,*15,*17,*18,*19,*20
+
+ENABLE  *54
+DISABLE *55,*56
+DISABLE ENT
+
+@FIELD.JAPANESE
+^L00,    ,  5,  0,1260,  40,"ロードポート操作",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F02,^F01,110, 70, 585, 200,"ロードポート情報"
+^L01,^F02,350, 85,  80,  20,"ポート１",
+^L02,^F02,120,105, 160,  20,"ステータス",
+^L03,^F02,120,135, 160,  20,"キャリア関連付け",
+^L04,^F02,120,165, 160,  20,"予約状態",
+^L05,^F02,120,195, 160,  20,"モード",
+
+^F03,^F01,110,275, 585, 160,"キャリア情報"
+^L06,^F03,345,290,  95,  20,"キャリア１",
+^L07,^F03,120,310, 160,  20,"キャリアID",
+^L08,^F03,120,340, 160,  20,"キャリアIDステータス",
+^L09,^F03,120,370, 160,  20,"スロットマップステータス",
+^L10,^F03,120,400, 160,  20,"キャリアアクセスステータス",
+
+?if SCMP $LP_MANU_BTN YES
+^F04,^F01,710, 70, 365, 365,"キャリア搬入／搬出操作"
+^B22,^F05,725,100, 134,  70,"ポート1\nクランプ&ID読込"
+^B23,^F05,725,180, 134,  70,"ポート1\nドック&マップ読込"
+^B24,^F05,725,270, 134,  70,"ポート1\n搬出"
+?endif
+
+^F05,^F01,710,455, 365,  75,"キャリア状態"
+^L11,^F05,755,475,  80,  20,"ポート１",
+^T23,^F05,725,495, 175,  25,LCL_LP_CST[#LP_CST_SH[1]],S,20,*,2,,RYL,,,
+
+@FIELD
+^L00,    ,  5,  0,1260,  40,"Operation of Load Port",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F02,^F01,110, 70, 585, 200,"Load Port Information"
+^L01,^F02,350, 85,  80,  20,"Port #1",
+^L02,^F02,120,105, 160,  20,"Status",
+^L03,^F02,120,135, 160,  20,"Association",
+^L04,^F02,120,165, 160,  20,"Reservation",
+^L05,^F02,120,195, 160,  20,"Mode",
+
+^F03,^F01,110,275, 585, 160,"Carrier Information"
+^L06,^F03,345,290,  95,  20,"Carrier #1",
+^L07,^F03,120,310, 160,  20,"Carrier ID",
+^L08,^F03,120,340, 160,  20,"ID Status",
+^L09,^F03,120,370, 160,  20,"Slot Map Status",
+^L10,^F03,120,400, 160,  20,"Accessing Stat.",
+
+?if SCMP $LP_MANU_BTN YES
+^F04,^F01,710, 70, 365, 365,"Carrier In/Out Operation"
+^B22,^F05,725,100, 134,  70,"Port #1\nClamp&ID Read"
+^B23,^F05,725,180, 134,  70,"Port #1\nDock&Map Read"
+^B24,^F05,725,270, 134,  70,"Port #1\nUnload"
+?endif
+
+^F05,^F01,710,455, 365,  75,"Carrier Status"
+^L11,^F05,755,475,  80,  20,"Port #1",
+^T23,^F05,725,495, 175,  25,LCL_LP_CST[#LP_CST_SH[1]],S,20,*,2,,RYL,,,
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!^L03,^F02, 30, 65,140, 20,"ステータス",
+^T01,^F02,295,105, 195,  25,LCL_LP_STAT[  1]:2,S,20,*,2,,RYL,,,
+!^L04,^F02, 30, 95,140, 20,"キャリア関連付け",
+^T03,^F02,295,135, 195,  25,LCL_A_STAT[   1]:2,S,20,*,2,,RYL,,,
+!^L05,^F02, 30,125,140, 20,"予約状態",
+^T05,^F02,295,165, 195,  25,LCL_R_STAT[   1]:2,S,20,*,2,,RYL,,,
+!^L06,^F02, 30,155,140, 20,"モード",
+^T07,^F02,295,195, 195,  25,LCL_LP_MODE[  1]:2,S,20,*,2,,RYL,,,
+^B20,^F02,305,225, 180,  40,"AUTO<->MANUAL"
+
+!^L09,^F03, 30,270,140, 20,"キャリアID",
+^T09,^F03,295,310, 195,  25,PortCarrierID[0]:2,S,32,*,2,,RYL,,,
+!^L10,^F03, 30,300,140, 20,"ｷｬﾘｱIDｽﾃｰﾀｽ,
+^T11,^F03,295,340, 195,  25,LCL_CID_STAT[ 1]:2,S,20,*,2,,RYL,,,
+!^L11,^F03, 30,330,140, 20,"ｽﾛｯﾄﾏｯﾌﾟｽﾃｰﾀｽ",
+^T13,^F03,295,370, 195,  25,LCL_SM_STAT[  1]:2,S,20,*,2,,RYL,,,
+!^L12,^F03, 30,360,140, 20,"ｷｬﾘｱｱｸｾｽｽﾃｰﾀｽ",
+^T15,^F03,295,400, 195,  25,LCL_CA_STAT[  1]:2,S,20,*,2,,RYL,,,
+
+!Exit
+^B16,^F06,1118,596, 134,  70,"",FONT7,1216
+
+! Disable時のみ
+!?if NCMP #InitCommState 2
+!^B30,^F01,198,415,134, 70,"Unload\nPort#1\nCarrier"
+!^B31,^F01,368,415,134, 70,"Unload\nPort#2\nCarrier"
+!?endif
+
+@FKEY
+?if SCMP $LP_MANU_BTN YES
+!^B22,%%0 Err,DLLRTN GemFunc IsInService 1,DLLRTN GemFunc IsManuMode 1,DLLRTN GemFunc EnableLoadCarrier 1,%%0 RunCmd "Foup_1 CLAMP CLOSE",SCMP $IDREAD_PASS[0] YES && %%0 RunCmd "Foup_1 CARRIER_ID_READ"
+!^B23,%%0 Err,DLLRTN GemFunc IsInService 1,DLLRTN GemFunc IsManuMode 1,DLLRTN GemFunc EnableMapRead 1,%%0 RunCmd "Foup_1 DOCK SET",%%0 RunCmd "Foup_1 DOOR OPEN",%%0 RunCmd "Foup_1 MAP_SEQ"
+!^B24,%%0 Err,DLLRTN GemFunc IsInService 1,DLLRTN GemFunc IsManuMode 1,DLLRTN GemFunc EnableUnloadCarrier 1,%%0 RunCmd "Foup_1 DOOR CLOSE",%%0 RunCmd "Foup_1 DOCK ESC",%%0 RunCmd "Foup_1 CLAMP OPEN"
+^B22,%%0 Err,DLLRTN GemFunc IsInService 1,DLLRTN GemFunc IsManuMode 1,DLLRTN GemFunc EnableLoadCarrier 1,%%0 RunCmd "CASSET_1 CLAMP CLOSE",SCMP $IDREAD_PASS[0] YES && %%0 RunCmd "CASSET_1 CARRIER_ID_READ"
+^B23,%%0 Err,DLLRTN GemFunc IsInService 1,DLLRTN GemFunc IsManuMode 1,DLLRTN GemFunc EnableMapRead 1,%%0 RunCmd "CASSET_1 DOCK SET",%%0 RunCmd "CASSET_1 DOOR OPEN",%%0 RunCmd "CASSET_1 MAP_SEQ"
+^B24,%%0 Err,DLLRTN GemFunc IsInService 1,DLLRTN GemFunc IsManuMode 1,DLLRTN GemFunc EnableUnloadCarrier 1,%%0 RunCmd "CASSET_1 DOOR CLOSE",%%0 RunCmd "CASSET_1 DOCK ESC",%%0 RunCmd "CASSET_1 CLAMP OPEN"
+?endif
+
+!ロードポートのアクセスモードを変更する
+^B20,DLLNORTN GemFunc GEM300Operation ChangeAccess1
+
+!^B30,%%0 Err,%%0 Initial,UPDATE_VM, NNCP #CarrierAccessSt1:2 1 ,DLLRTN GemFunc EnableUnloadCarrier 1 &&  %%0 RunProc "Foup_1 UNLOAD"
+!^B31,%%0 Err,%%0 Initial,UPDATE_VM, NNCP #CarrierAccessSt2:2 1 ,DLLRTN GemFunc EnableUnloadCarrier 2,&&  %%0 RunProc "Foup_2 UNLOAD"
+!^B30,%%0 Err,%%0 Initial,UPDATE_VM, NNCP #CarrierAccessSt1:2 1 ,DLLRTN GemFunc EnableUnloadCarrier 1 &&  %%0 RunProc "CASSET_1 UNLOAD"
+!^B31,%%0 Err,%%0 Initial,UPDATE_VM, NNCP #CarrierAccessSt2:2 1 ,DLLRTN GemFunc EnableUnloadCarrier 2,&&  %%0 RunProc "CASSET_2 UNLOAD"
+
+^*54,MENU $LPSDFBACK
+^B16,=^*54
+@LOOP
+DLLNORTN GemFunc MakeStateString
+
+@END

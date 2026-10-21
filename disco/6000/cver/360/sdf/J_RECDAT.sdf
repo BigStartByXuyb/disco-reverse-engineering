@@ -1,0 +1,55 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=J_RECDAT.SDM
+INCLUDE=$INC_ALL_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+
+DLLNORTN RecDprDataDll CreateRecDprData "100 240 420 480"
+%%6 SetMinPanel
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE *01,*02,*10
+DISABLE *03,*04,*05,*06,*07,*08,*09
+
+ENABLE  *54,*55
+DISABLE *56
+DISABLE	ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"特殊仕様データの復元",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,100, 60, 575,  20,"バックアップから特殊仕様データを復元します。"
+^L02,^L01,115, 80, 955,  20,"標準ソフトをバージョンアップし特殊仕様をインストールすると特殊仕様のデータは初期値になります。",FONT2
+^L03,^L02,115,100, 955,  20,"復元したい特殊仕様データのバックアップを選択して「MACHINE」「DEVICE」ボタンを押して下さい。",FONT2
+^L04,^F01,100,140, 300,  20,"バックアップデータの一覧"
+^L05,^L04,550,140, 600,  20,"選択したデータのインストール情報"
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Special Data Recovery",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,100, 60, 575,  20,"Restore the Special data from the backup data."
+^L02,^L01,115, 80, 955,  20,"The special data will be formatted when the standard software is upgraded and the special software is installed again.",FONT2
+^L03,^L02,115,100, 955,  20,"Select the data and press the [MACHINE] [DEVICE] button if restoring.",FONT2
+^L04,^F01,100,140, 300,  20,"The list of the backup data."
+^L05,^L04,550,140, 600,  20,"The install information which is selected data."
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!^B11,^F02,872, 20,134, 70,"Start",
+!^B12,^F02,872,100,134, 70,"Stop",
+!^B13,^F02,872,180,134, 70,"",
+!^B14,^F02,872,260,134, 70,"",
+!Enter
+!^B15,^F02,872,340,134, 70,"",,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",,1216
+
+
+@FKEY
+^*54,DLLNORTN RecDprDataDll ExitRecDprData,MENU J_MAIN.SDF
+
+^B16,=^*54
+
+@END

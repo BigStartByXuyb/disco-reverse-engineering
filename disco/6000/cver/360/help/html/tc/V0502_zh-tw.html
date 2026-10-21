@@ -1,0 +1,50 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>V0502: 被測晶片盒中無加工物。<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>檢出內容</h4></th>
+				<td width="500">夾緊框架時，夾具NG傳感器接收到了相關信號</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>檢測時機</h4></th>
+				<td width="500">裝片時雖然框架有/無傳感器檢測到框架，下部操作架仍然去取框架而無法夾緊框架時檢測</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>檢出後機器的動作</h4></th>
+				<td width="500">下部操作架移動至待機位置後</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>異常內容及<br/>確認部位</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">異常情況</th>
+							<th width="150">原因</th>
+							<th width="150">處理</th>
+						</tr>
+						<tr>
+							<td>晶片盒中沒有加工物卻試圖執行夾緊動作</td>
+							<td>加工物有/無傳感器誤檢</td>
+							<td>重新調整昇降台原點位置。<br/>與本公司服務部門聯繫</td>
+						</tr>
+						<tr>
+							<td>已經夾緊加工物，但仍然發生故障</td>
+							<td>夾具OK/NG傳感器誤檢</td>
+							<td>重新調整夾具OK/NG傳感器。<br/>與本公司服務部門聯繫</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>故障發生後的<br/>恢復步驟</h4></th>
+				<td width="500">（1）取消警報後顯示故障排除（搬運）畫面<br/>（2）沒有框架時選擇“取出加工物後繼續實施”，有框架時選擇“重試”</td>
+			</tr>
+		</table>
+	</body>
+</html>

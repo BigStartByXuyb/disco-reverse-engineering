@@ -1,0 +1,127 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+
+INCLUDE=CJPJMENU.inc
+
+INCLUDE=$INC_ALL_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+
+@MAIN
+ENABLE  *02 ,*04 ,*05 ,*06 ,*07 ,*09
+DISABLE *01, *03 ,*08
+ENABLE  *10
+ENABLE	*11,*12,*13,*14,*15,*16,*17,*18,*19,*20
+
+ENABLE  *21,*22,*29,*30
+DISABLE *23,*24,*25,*26,*27,*28
+ENABLE  *37,*38
+DISABLE *31,*32,*33,*34,*35,*36,*39,*40
+DISABLE	*41,*42,*43,*44
+
+ENABLE  *54,*56
+DISABLE *55
+DISABLE ENT
+
+@FIELD.JAPANESE
+
+@FIELD.S_CHINESE
+
+@FIELD.T_CHINESE
+
+@FIELD
+
+@FIELD.COMMON
+!****************************
+!* Frame
+!****************************
+^L00,,  5,  0,1260,  40,"Edit/Edit",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!****************************
+!* 画面上部表示部分 Date/CTLJOBID/CARRUER ID
+!****************************
+^L11,^F01,115, 60, 100,  20, "CtrlJobID",FONT6,0,"NBK",7,,,,,,
+^L12,^L11,115, 90, 100,  20, "CarrierID",FONT6,0,"NBK",7,,,,,,
+^T37,^L11,215, 55, 365,  25,CTLJOBID:5,S,32,,3,,RYL,
+^T39,^L12,215, 85, 365,  25,CARRIER_ID:5,S,32,,3,,RYL,
+
+!****************************
+!* Select Process Job
+!****************************
+!全PJのリスト
+^F02,,100,130, 995, 310,"Select Process Job",FONT6
+^L21,^F02,655,160,  90,  20," PJ Total",FONT1,0,"NBK",,,,,,
+^T35,^L21,745,155,  65,  25,#PJ_TOTAL:5,N,,,2,,,,,FONT1,,
+
+^L22,^F02,110,190,  58,  25," No.",FONT1,0,"NWH",4,"RGB",0,,,,0,0,160
+^L23,^L22,170,190, 153,  25," Date",FONT1,0,"NWH",4,"RGB",0,,,,0,0,160
+^L24,^L23,325,190, 220,  25," PRJOBID",FONT1,0,"NWH",4,"RGB",0,,,,0,0,160
+^A01,^F02,110,215, 435, 215,$ListFilePath:5,$LISTFILE_PJ_C_FILE:5,3,SELECTPJ:5,3,FONT19,25,1,10,25,11100,UPDATE_VM
+
+!CJに登録済みPJのリスト
+^L25,^F02,655,190,  58,  25," No.",FONT1,0,"NWH",4,"RGB",0,,,,0,0,160
+^L26,^L25,715,190, 153,  25," Date",FONT1,0,"NWH",4,"RGB",0,,,,0,0,160
+^L27,^L26,870,190, 220,  25," PRJOBID",FONT1,0,"NWH",4,"RGB",0,,,,0,0,160
+^A02,^F02,655,215, 435, 215,$CJPJEDITFOLDER:5,$LISTFILE_CJ_PJSEL:5,3,DELETEPJ:5,3,FONT19,25,1,10,25,11100,UPDATE_VM
+
+!****************************
+!Edit ATTRID and ATTRDATA部分
+!****************************
+^F03,,100,460, 825, 200,"Edit ATTRID and ATTRDATA",FONT6
+^L41,^F03,110,490, 285,  25," PauseEvent",FONT1,0,"NWH",4,"RGB",0,,,,0,0,160
+^A03,^F03,110,515, 285, 130,$CJPJEDITFOLDER:5,$LISTFILE_CJ_PE:5,1,SEL_PE:5,1,FONT19,25,1,10,25,11100,UPDATE_VM
+^T36,^L41,410,495, 110,  25,PAUSE_EVENT:5,N,5,,0,,,,,FONT1
+
+^L42,^L41,580,490, 145,  20,"ProcessOrderMgmt",FONT1,0,"NBK",7,,,,,,
+^L43,^L42,580,530, 145,  20,"StartMethod"	,FONT1,0,"NBK",7,,,,,,
+^C01,^L42,730,485, 170, 100,PR_OR_MGMT:5,S,5,*,,25,,,,0
+^D01,^C01,"ARRIVAL","ARRIVAL"
+^D02,^C01,"OPTIMIZE","OPTIMIZE"
+^D03,^C01,"LIST","LIST"
+^C02,^L43,730,525, 170, 100,STARTMETHOD:5,S,5,*,,25,,,,0
+^D01,^C02,"Auto","Auto"
+^D02,^C02,"UserStart","UserStart"
+!****************************
+!* Button
+!****************************
+!Back
+^B20,^F01,965,600, 110,  50,"Back",FONT1,,,,#F_BTN_CJBACK:5
+
+!Select PJ
+^B21,,565,230,  70,  50,">>",FONT1,,,,#F_BTN_CJCreate:5	!一覧からPJを選択
+^B22,,565,300,  70,  50,"<<",FONT1,,,,#F_BTN_CJCreate:5	!選択したPJを削除
+
+!Edit ATTRID and ATTRDATA
+^B23,^T36,410,535, 110,  50,"Add",FONT1,,,,#F_BTN_CJCreate:5
+^B25,^T36,410,595, 110,  50,"Delete",FONT1,,,,#F_BTN_CJCreate:5
+
+!Save
+^B26,,965, 55, 110,  50,"Save",FONT1,,,,#F_BTN_CJSave:5
+
+@FKEY
+!Back
+^B20,KEYSIMW ^N520,KEYSIMW ^N610
+
+!選んだPJを選択済みPJに移すﾎﾞﾀﾝ
+^B21,SNCP $SELECTPJ:5 "", %%10 CreateCJSelectedPJ $CJPJEDITFOLDER:5 "C:\disco\6000\CVer\360\bin\PJ_OPE_CREATE_PRJobFileList.lst" $LISTFILE_CJ_PJSEL:5 "ErrorMsg" $SELECTPJ:5,READ_TABLIST,READ_VMTEXT
+
+!選択済みPJの中から選んだPJを消すﾎﾞﾀﾝ
+^B22,SNCP $DELETEPJ:5 "", %%10 CreateCJDelete $CJPJEDITFOLDER:5 $LISTFILE_CJ_PJSEL:5 "ErrorMsg" $DELETEPJ:5 "PJ" , READ_TABLIST,READ_VMTEXT
+
+!Addﾎﾞﾀﾝ
+^B23,UPDATE_VM,%%10 CreateCJPauseEvent $CJPJEDITFOLDER:5 $LISTFILE_CJ_PE:5 $SEL_PE:5 0 "EP_ERR" , READ_TABLIST
+
+!Editﾎﾞﾀﾝ
+!B24, 
+
+!Deleteﾎﾞﾀﾝ
+^B25, %%10 CreateCJDelete $CJPJEDITFOLDER:5 $LISTFILE_CJ_PE:5 "ErrorMsg" $SEL_PE:5 , READ_TABLIST
+
+!Saveﾎﾞﾀﾝ
+^B26,%%10 CreateCJFileSave "C:\disco\6000\Cver\360\JOB\ControlJob\" $CJPJEDITFOLDER:5 $LISTFILE_CJ_PJSEL:5 $LISTFILE_CJ_PE:5
+
+@LOOP
+
+@END

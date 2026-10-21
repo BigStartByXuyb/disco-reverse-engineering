@@ -1,0 +1,146 @@
+! Created with toSDsfm(ver.1.00)
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!	¶¯Ä’†STOP1‚©‚ç‚Ìƒe[ƒvƒwƒAƒ‰ƒCƒ“‡‚í‚¹—p							!
+!	ƒXƒ^[ƒg‘O‰æ–Ê														!
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=T_HAIR_ADJ2.SDM
+INCLUDE=$INC_INDEX_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+SSET UNIT $UNIT_THAIR
+
+NSET #CUT_LINE_AR_HIDE 1
+%%0 WMAuto "TAPEHAIR CUTPOSGO"
+
+NCMP #WORK_THETA 1 && NSET COMMENT 101
+
+%%5 CmdToIPU "wndset show"
+%%5 CmdToIPU "wndsize -1"
+%%5 CmdToIPU "DISPLAY 0 0 1"
+%%5 CmdToIPU "CLEAR 2"
+%%5 drawHairLine "2 0"
+!_OP_IR >>>
+?if SCMP $OP_IR YES
+%%0 WMAuto "DISP IR STD"
+?endif
+!_OP_IR <<<
+%%0 WMAuto "DISP CAMERA HI_Z1"
+%%0 RunProc "WATER ON CM OFF F CTWCTN OFF"
+
+@MAIN
+DISABLE *0A,*0B
+?if SCMP $OP_SUAREA YES
+ENABLE	*01
+?else
+DISABLE	*01
+?endif
+ENABLE	*04,*07,*08,*09,*10
+DISABLE	*02,*03,*05,*06
+ENABLE	*13,*16,*17,*18
+DISABLE	*11,*12,*14,*15,*19,*20
+
+ENABLE	*54,*55,*56,ENT
+
+
+@FIELD.JAPANESE
+^L00,,  5,  0, 1260,  40,"ƒe[ƒvƒwƒAƒ‰ƒCƒ“‡‚í‚¹",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^F02,^F01,660, 55, 195,  45,"ƒ†ƒjƒbƒg",
+^L02,^F02,660,120, 110,  25,"ƒJƒbƒg•û–@",
+^L03,^L02,660,175, 110,  25,"ƒ[ƒNŒú‚Ý",
+^L04,^L03,660,375, 110,  25,"ƒe[ƒvŒú‚Ý",
+^L05,^L03,660,215, 150,  25,"ƒXƒsƒ“ƒhƒ‹‰ñ“]”",
+^L06,^L05,660,295, 135,  25,"ƒuƒŒ[ƒhƒnƒCƒg",
+
+@FIELD.S_CHINESE
+^L00,,  5,  0, 1260,  40,"½ºÆ¬»ù×¼Ïßµ÷×¼",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^F02,^F01,660, 55, 195,  45,"µ¥Î»",
+^L02,^F02,660,120, 110,  25,"ÇÐ¸î·½·¨",
+^L03,^L02,660,175, 110,  25,"¼Ó¹¤Îïºñ¶È",
+^L04,^L03,660,375, 110,  25,"½ºÆ¬ºñ¶È",
+^L05,^L03,660,215, 150,  25,"Ö÷Öá×ªËÙ",
+^L06,^L05,660,295, 135,  25,"µ¶Æ¬¸ß¶È",
+
+@FIELD.T_CHINESE
+^L00,,  5,  0, 1260,  40,"½¦¤ù°ò·Ç½u½Õ·Ç",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^F02,^F01,660, 55, 195,  45,"³æ¦ì",
+^L02,^F02,660,120, 110,  25,"¤Á³Î¤èªk",
+^L03,^L02,660,175, 110,  25,"¥[¤uª««p«×",
+^L04,^L03,660,375, 110,  25,"½¦¤ù«p«×",
+^L05,^L03,660,215, 150,  25,"¥D¶bÂà³t",
+^L06,^L05,660,295, 135,  25,"¤M¤ù°ª«×",
+
+@FIELD.KOREAN
+^L00,,  5,  0, 1260,  40,"Å×ÀÌÇÁ Çì¾î ¶óÀÎ ¸ÂÃã",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^F02,^F01,660, 55, 195,  45,"À¯´Ö",
+^L02,^F02,660,120, 110,  25,"Ä¿ÆÃ ¹æ¹ý",
+^L03,^L02,660,175, 110,  25,"¿öÅ© µÎ²²",
+^L04,^L03,660,375, 110,  25,"Å×ÀÌÇÁ µÎ²²",
+^L05,^L03,660,215, 150,  25,"½ºÇÉµé È¸Àü¼ö",
+^L06,^L05,660,295, 135,  25,"ºí·¹ÀÌµå ÇÏÀÌÆ®",
+
+@FIELD
+^L00,,  5,  0, 1260,  40,"Tape Hairline Alignment",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^F02,^F01,660, 55, 195,  45,"Unit",
+^L02,^F02,660,120, 110,  25,"Cut method",
+^L03,^L02,660,175, 110,  25,"Work thick",
+^L04,^L03,660,375, 110,  25,"Tape thick",
+^L05,^L03,660,215, 150,  25,"Spindle rev ",
+^L06,^L05,660,295, 135,  25,"Blade height",
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!IPU˜gã•Ó,¶•Ó,‰º•Ó,‰E•Ó
+^L70,, 91, 50,  562,    9,"",,0,,,"NBK"
+^L71,^L70, 91, 50,   25,  498,"",,0,,,"NBK"
+^L72,^L70, 91,539,  562,    9,"",,0,,,"NBK"
+^L73,^L70,628, 50,   25,  498,"",,0,,,"NBK"
+
+^B11,^F02,1118, 50, 134,  70,"",FONT7,1217
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+^O01,^F02,680, 70,  55,  25,"mm",UNIT_THAIR,S,"MM",,SSET UNIT MM,READ_VMTEXT
+^O02,^F02,765, 70,  65,  25,"inch",UNIT_THAIR,S,"INCH",,SSET UNIT INCH,READ_VMTEXT
+
+^C01,^L02,800,110, 170, 200,THAIR_AXIS,S, 4,*,,35
+^D01,^C01,"Z1"
+^D02,^C01,"Z2"
+^D03,^C01,"Z1Z2"
+
+^T02,^L03,870,170, 100,  25,WORK_THICK,N,6.3,MM,1,,RYL,,,
+^L07,^T02,975,180,  40,  25,MM[0],
+^T03,^L04,870,370, 100,  25,TAPE_THICK,N,6.3,MM,1,,RYL,,,
+^L08,^T03,975,380,  40,  25,MM[0],
+
+^L14,^L05,845,215,  45,  25,"Z1",FONT0
+^T06,^L14,870,210,  80,  25,SPNDL_REV,N,5,*,1,,RYL,,,
+^L15,^T06,960,220,  45,  25,"/min",
+^L16,^L14,845,255,  45,  25,"Z2",FONT0
+^T07,^L16,870,250,  80,  25,SPNDL_REV2,N,5,*,1,,RYL,,,
+^L17,^T07,960,260,  45,  25,"/min",
+^L19,^L06,845,295,  45,  25,"Z1",FONT0
+^T08,^L19,870,290, 100,  25,THAIR_HEIGHT1,N,6.3,MM,0,,RYL,GE=0,LE=5000000,
+^L20,^T08,975,300,  40,  25,MM[0],
+^L21,^L19,845,335,  45,  25,"Z2",FONT0
+^T09,^L21,870,330, 100,  25,THAIR_HEIGHT2,N,6.3,MM,0,,RYL,GE=0,LE=5000000,
+^L22,^T09,975,340,  40,  25,MM[0],
+
+
+@FKEY
+^*54,%%0 WMAuto "TAPEHAIR GO_PREV_POS",%%5 CmdToIPU "wndset hide",%%5 livestop,MENU $THAIRSDF
+^*56,UPDATE_VM,%%5 CmdToGURIIPU "HIDE",%%0 WMAuto "TAPEHAIR CUT",%%5 CmdToGURIIPU "SHOW",MENU T_HAIR_ADJ1.SDF
+^ENT,NSET AUTO_T_FLAG 0 , UPDATE_VM , SSET UNIT_THAIR $UNIT , %%1 DmWrite "$ENV_DATA THAIR DAT $ENV_DDF THAIR DDF"
+
+^B11,=^*56
+^B16,=^*54
+^B15,=^ENT
+
+@CLOSE
+NSET #CUT_LINE_AR_HIDE 0
+
+@END

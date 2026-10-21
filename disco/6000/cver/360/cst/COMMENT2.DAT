@@ -1,0 +1,1540 @@
+@JAPANESE                                                                                           
+@ENGLISH                                                                                            
+@T_CHINESE                                                                                          
+@S_CHINESE                                                                                          
+@KOREAN                                                                                             
+G0500  僼儖僆乕僩僀僯僔儍儖傪奐巒偟傑偟偨丅                                                         
+G0500  Now initializing FULL AUTO.                                                                  
+G0500  タ笆﹍てい                                                                           
+G0500  正在全自动初始化中                                                                           
+G0500  钱坷配 捞聪既阑 矫累沁嚼聪促.                                                                
+G0501  僼儖僆乕僩僀僯僔儍儖傪廔椆偟傑偟偨丅                                                         
+G0501  FULL AUTO initialization completed.                                                          
+G0501  笆﹍てЧ拨                                                                             
+G0501  全自动初始化完毕                                                                             
+G0501  钱坷配 捞聪既阑 辆丰沁嚼聪促.                                                                
+G0502                                                                                               
+G0502                                                                                               
+G0502                                                                                               
+G0502                                                                                               
+G0502                                                                                               
+G0503  S/T僶僉儏乕儉傪ON偟傑偟偨丅                                                                  
+G0503  Spinner table vacuum on.                                                                     
+G0503  睲瑍矪痷帝篈                                                                       
+G0503  清洗台处于真空吸着状态                                                                       
+G0503  S/T硅浓阑 ON沁嚼聪促.                                                                        
+G0504  S/T僶僉儏乕儉傪OFF偟傑偟偨丅                                                                 
+G0504  Spinner table vacuum off.                                                                    
+G0504  闽超睲瑍痷帝                                                                           
+G0504  关闭清洗台真空吸着                                                                           
+G0504  S/T硅浓阑 OFF沁嚼聪促.                                                                       
+G0505  S/T偵儚乕僋偑偁傝傑偡丅                                                                      
+G0505  Workpiece is present on S/T.                                                                 
+G0505  睲瑍いΤ                                                                             
+G0505  清洗台中有加工物                                                                             
+G0505  S/T俊 况农啊 乐嚼聪促.                                                                       
+G0506  S/T偵儚乕僋偑偁傝傑偣傫丅                                                                    
+G0506  No workpiece is on S/T.                                                                      
+G0506  睲瑍い礚                                                                             
+G0506  清洗台中无加工物                                                                             
+G0506  S/T俊 况农啊 绝嚼聪促.                                                                       
+G0507  C/T儕儕乕僗ON偟傑偟偨丅                                                                      
+G0507  Chuck table release is ON.                                                                   
+G0507  矪肞叉篈                                                                           
+G0507  工作台处于松脱状态                                                                           
+G0507  C/T副府胶 ON沁嚼聪促.                                                                        
+G0508  C/T儕儕乕僗OFF偟傑偟偨丅                                                                     
+G0508  Chuck table release is OFF.                                                                  
+G0508  沧ゎ肞叉篈                                                                         
+G0508  已终止工作台松脱状态                                                                         
+G0508  C/T副府胶 OFF沁嚼聪促.                                                                       
+G0509  C/T儕儕乕僗OFF偟偰壓偝偄丅                                                                   
+G0509  Turn OFF chuck table release.                                                                
+G0509  叫沧ゎ肞叉篈                                                                         
+G0509  请终止工作台松脱状态                                                                         
+G0509  C/T副府胶 OFF秦 林绞矫坷.                                                                    
+G0510  應掕揰1傪F5儃僞儞偵傛傝寛掕偟偰壓偝偄丅                                                      
+G0510  Select measurement point 1, and press F5 button.                                             
+G0510  匡代﹚翴1F5秙                                                                          
+G0510  选取测定点1并按F5钮                                                                          
+G0510  螟沥痢 1阑 F5滚瓢阑 喘矾 搬沥 秦 林绞矫坷.                                                   
+G0511  應掕揰2傪F5儃僞儞偵傛傝寛掕偟偰壓偝偄丅                                                      
+G0511  Select measurement point 2, and press F5 button.                                             
+G0511  匡代﹚翴2F5秙                                                                          
+G0511  选取测定点2并按F5钮                                                                          
+G0511  螟沥痢 2甫 F5滚瓢阑 喘矾 搬沥 秦 林绞矫坷.                                                   
+G0512  F5儃僞儞偱應掕傪奐巒偟傑偡丅                                                                 
+G0512  Press F5 button to start measurement.                                                        
+G0512  F5秙秨﹍代秖                                                                               
+G0512  按F5钮开始测量                                                                               
+G0512  F5滚瓢栏肺 螟沥阑 矫累钦聪促.                                                                
+G0513  應掕傪姰椆偟傑偟偨丅EXIT儃僞儞傪墴偟偰壓偝偄丅                                               
+G0513  Measurement completed.  Press EXIT button to quit.                                           
+G0513  代秖Ч拨EXIT秙癶                                                                       
+G0513  测量完毕，按EXIT钮退出                                                                       
+G0513  螟沥阑 肯丰沁嚼聪促. EXIT滚瓢阑 喘矾 林绞矫坷.                                               
+G0514  儘乕僪傪幚峴拞偱偡丅                                                                         
+G0514  Now Loading.                                                                                 
+G0514  秨﹍杆                                                                                     
+G0514  开始装片                                                                                     
+G0514  肺爹吝涝聪促.                                                                                
+G0515  儘乕僪傪廔椆偟傑偟偨丅                                                                       
+G0515  Loading completed.                                                                           
+G0515  杆Ч拨                                                                                     
+G0515  装片完毕                                                                                     
+G0515  肺爹阑 辆丰沁嚼聪促.                                                                         
+G0516  儚乕僋 to僋儕乕儞傪幚峴拞偱偡丅                                                              
+G0516  Work To Clean is in progress.                                                                
+G0516  タ穐癳睲瑍                                                                             
+G0516  正在搬送到清洗台                                                                             
+G0516  傀捞欺to努赴阑 角青吝涝聪促.                                                                 
+G0517  儚乕僋 to僋儕乕儞傪廔椆偟傑偟偨丅                                                            
+G0517  Work To Clean completed.                                                                     
+G0517  穐癳睲瑍Ч拨                                                                             
+G0517  搬送到清洗台完毕                                                                             
+G0517  傀捞欺to努赴阑 辆丰沁嚼聪促.                                                                 
+G0518  傾儞儘乕僪傪幚峴拞偱偡丅                                                                     
+G0518  Now unloading.                                                                               
+G0518  タ                                                                                     
+G0518  正在卸片                                                                                     
+G0518  攫肺爹吝涝聪促.                                                                              
+G0519  傾儞儘乕僪傪廔椆偟傑偟偨丅                                                                   
+G0519  Unloading completed.                                                                         
+G0519  Ч拨                                                                                     
+G0519  卸片完毕                                                                                     
+G0519  攫肺爹阑 辆丰沁嚼聪促.                                                                       
+G0520  僼儖僆乕僩奐巒偟傑偟偨丅                                                                     
+G0520  Full Auto started.                                                                           
+G0520  笆家Α秨﹍                                                                               
+G0520  全自动模式开始                                                                               
+G0520  钱坷配甫 矫累沁嚼聪促.                                                                       
+G0521  僼儖僆乕僩廔椆偟傑偟偨丅                                                                     
+G0521  Full Auto completed.                                                                         
+G0521  笆家ΑЧ拨                                                                               
+G0521  全自动模式完毕                                                                               
+G0521  钱坷配甫 辆丰沁嚼聪促.                                                                       
+G0522  僼儖僆乕僩儌乕僪傪拞巭偟傑偡丅                                                               
+G0522  Cancel Full Auto Mode.                                                                       
+G0522  いゎ笆家Α                                                                               
+G0522  中止全自动模式                                                                               
+G0522  钱坷配葛靛甫 吝瘤钦聪促.                                                                     
+G0523  儘乕僟乕偺嫙媼掆巭傪偟傑偟偨丅                                                               
+G0523  Stopped loading.                                                                             
+G0523  氨ゎ杆                                                                                     
+G0523  停止装片                                                                                     
+G0523  肺爹阑 沥瘤沁嚼聪促.                                                                         
+G0524  儘乕僟乕偺嫙媼嵞奐傪偟傑偟偨丅                                                               
+G0524  Restarted loading.                                                                           
+G0524  穝杆                                                                                     
+G0524  重新装片                                                                                     
+G0524  肺爹阑 犁矫累沁嚼聪促.                                                                       
+G0525  僋儕乕儞傪幚峴拞偱偡丅                                                                       
+G0525  Now cleaning.                                                                                
+G0525  睲瑍い                                                                                       
+G0525  清洗中                                                                                       
+G0525  努赴阑 角青吝涝聪促.                                                                         
+G0526  僋儕乕儞傪廔椆偟傑偟偨丅                                                                     
+G0526  Cleaning completed.                                                                          
+G0526  睲瑍Ч拨                                                                                     
+G0526  清洗完毕                                                                                     
+G0526  努赴阑 辆丰沁嚼聪促.                                                                         
+G0527  僆乕僩僼僅乕僇僗傪奐巒偟傑偟偨丅                                                             
+G0527  Auto focus started.                                                                          
+G0527  秨﹍笆癸礘                                                                                 
+G0527  开始自动对焦                                                                                 
+G0527  坷配器目胶甫 矫累沁嚼聪促.                                                                   
+G0528  僆乕僩僼僅乕僇僗傪廔椆偟傑偟偨丅                                                             
+G0528  Auto focus completed.                                                                        
+G0528  笆癸礘Ч拨                                                                                 
+G0528  自动对焦完毕                                                                                 
+G0528  坷配器目胶甫 辆丰沁嚼聪促.                                                                   
+G0529  帺摦岝検挷愡傪奐巒偟傑偟偨丅(棊幩)                                                           
+G0529  Auto light adjustment started(direct).                                                       
+G0529  タ秈︽笆秖秸竊  (甮)                                                                 
+G0529  正在进行自动光量调节  (直射)                                                                 
+G0529  磊悼堡樊炼例阑 矫累沁嚼聪促. (倡荤)                                                          
+G0530  帺摦岝検挷愡傪奐巒偟傑偟偨丅(幬岝)                                                           
+G0530  Auto light adjustment started(oblique).                                                      
+G0530  タ秈︽笆秖秸竊  (弊甮)                                                                 
+G0530  正在进行自动光量调节  (斜射)                                                                 
+G0530  磊悼堡樊炼例阑 矫累沁嚼聪促. (荤堡)                                                          
+G0531  帺摦岝検挷愡傪奐巒偟傑偟偨丅(棊幩+幬岝)                                                      
+G0531  Auto light adjustment started(direct+oblique).                                               
+G0531  タ秈︽笆秖秸竊  (甮+弊甮)                                                            
+G0531  正在进行自动光量调节  (直射+斜射)                                                            
+G0531  磊悼堡樊炼例阑 矫累沁嚼聪促. (倡荤+荤堡)                                                     
+G0532  帺摦岝検挷愡傪廔椆偟傑偟偨丅                                                                 
+G0532  Auto light adjustment completed.                                                             
+G0532  笆秖秸竊Ч拨                                                                             
+G0532  自动光量调节完毕                                                                             
+G0532  磊悼堡樊炼例阑 辆丰沁嚼聪促.                                                                 
+G0533  帺摦岝検挷愡傪拞巭偟傑偟偨丅                                                                 
+G0533  Auto light adjustment interrupted.                                                           
+G0533  いゎ笆秖秸竊                                                                             
+G0533  中止自动光量调节                                                                             
+G0533  磊悼堡樊炼例阑 吝瘤沁嚼聪促.                                                                 
+G0534  挷愡廔椆屻偵EXIT儃僞儞傪墴偟偰壓偝偄丅                                                       
+G0534  Press EXIT button after adjustment.                                                          
+G0534  秸竊Ч拨叫EXIT秙                                                                         
+G0534  调节完毕后请按EXIT钮                                                                         
+G0534  炼例辆丰饶 EXIT滚瓢阑 喘矾 林绞矫坷.                                                         
+G0535  僼僅乕僇僗丒岝検挷愡屻丄兤崌傢偣傪峴偭偰壓偝偄丅                                             
+G0535  Adjust 兤 after adjusting focus and light volume.                                            
+G0535  礘禯 秖秸竊叫秸非à                                                                
+G0535  焦距 光量调节后，请调准θ角度                                                                
+G0535  器目胶客 堡樊炼例饶 ヨ嘎勉阑 秦 林绞矫坷.                                                    
+G0536  ENTER偱僞乕僎僢僩偺僄儞僩儕乕傪峴偄傑偡丅                                                    
+G0536  Press ENTER to entry a target.                                                               
+G0536  ENTER秙秈︽ヘ夹絋﹚                                                                        
+G0536  按ENTER钮进行目标确定                                                                        
+G0536  ENTER甫 喘矾 鸥百狼 浚飘府甫 秦 林绞矫坷.                                                    
+G0537  儅僋儘僞乕僎僢僩傪慖戰屻ENTER儃僞儞傪墴偟偰壓偝偄丅                                          
+G0537  Execute MACRO target entry.                                                                  
+G0537  ヘ夹絋﹚叫ENTER秙                                                                  
+G0537  低倍目标确定后，请按ENTER钮                                                                  
+G0537  概农肺鸥百阑 急琶 饶 ENTER滚瓢阑 喘矾 林绞矫坷.                                              
+G0538  儈僋儘僞乕僎僢僩傪慖戰屻ENTER儃僞儞傪墴偟偰壓偝偄丅                                          
+G0538  Execute MICRO target entry.                                                                  
+G0538  蔼ヘ夹絋﹚叫ENTER秙                                                                  
+G0538  高倍目标确定后，请按ENTER钮                                                                  
+G0538  付捞农肺鸥百阑 急琶饶 ENTER滚瓢阑 喘矾 林绞矫坷.                                             
+G0539  儅僋儘僞乕僎僢僩偺嵞僄儞僩儕乕傪峴偭偰壓偝偄丅                                               
+G0539  Execute MACRO target re-entry.                                                               
+G0539  穝秈︽ヘ夹絋﹚                                                                         
+G0539  重新进行低倍目标确定                                                                         
+G0539  概农肺鸥百阑 促矫 浚飘府 秦 林绞矫坷.                                                        
+G0540  儈僋儘僞乕僎僢僩偺嵞僄儞僩儕乕傪峴偭偰壓偝偄丅                                               
+G0540  Execute MICRO target re-entry.                                                               
+G0540  穝秈︽蔼ヘ夹絋﹚                                                                         
+G0540  重新进行高倍目标确定                                                                         
+G0540  付捞农肺鸥百阑 促矫 浚飘府 秦 林绞矫坷.                                                      
+G0541  僞乕僎僢僩僄儞僩儕乕傪奐巒偟傑偟偨丅                                                         
+G0541  Target check started.                                                                        
+G0541  タ秈︽ヘ夹醚                                                                             
+G0541  正在进行目标识别                                                                             
+G0541  鸥百 浚飘府甫 矫累沁嚼聪促.                                                                  
+G0542  僞乕僎僢僩偼椙岲偱偡丅ENTER儃僞儞偱師偵恑傒傑偡丅                                            
+G0542  Target is good. Press Enter.                                                                 
+G0542  ヘ夹▆ENTER秙膥尿                                                                      
+G0542  目标良好，按ENTER钮继续                                                                      
+G0542  鸥百篮 剧龋钦聪促. ENTER滚瓢阑 穿福搁 促澜栏肺 逞绢癌聪促.                                   
+G0543  僞乕僎僢僩偑揔愗偱偁傝傑偣傫丅ENTER儃僞儞傪墴偟偰壓偝偄丅                                    
+G0543  Target is not good. Press ENTER.                                                             
+G0543  ヘ夹ぃ▆叫ENTER秙                                                                        
+G0543  目标不良，请按ENTER钮                                                                        
+G0543  鸥百捞 利例摹 臼嚼聪促. ENTER滚瓢阑 喘矾 林绞矫坷.                                           
+G0544  僀儞僨僢僋僗僠僃僢僋偑椙岲偱偁傝傑偣傫丅嵞僄儞僩儕乕(F1)傪姪傔傑偡丅                         
+G0544  Index check is not good.  Re-Teach (F1) is recommended.                                      
+G0544  ˙秈浪代ぃ▆某Ω秈︽ヘ夹醚  (F1秙)                                                   
+G0544  步进检测不良，建议再次进行目标识别  (F1钮)                                                   
+G0544  牢郸胶眉农啊 剧龋窍瘤 臼嚼聪促. 府浚飘府(F1)甫 眠玫钦聪促.                                   
+G0545  兤偑嬋偑偭偰偄傞偲偒偺Q抣偑掅偡偓傑偡丅嵞僄儞僩儕乕傪姪傔傑偡丅                              
+G0545  Q value is too low when 兤 is slant. Re-entry recommended.                                   
+G0545  àぃタQ筁  某Ω秈︽ヘ夹絋﹚                                                    
+G0545  θ角不正时的Q值过低  建议再次进行目标确定                                                    
+G0545  ヨ啊 撇绢廉 乐阑锭狼 Q摹啊 呈公 撤嚼聪促. 府浚飘府甫 眠玫钦聪促.                             
+G0546  僙儖僼僄儞僩儕乕傪奐巒偟傑偟偨丅                                                             
+G0546  Self entry started.                                                                          
+G0546  タ秈︽笆ヘ夹醚                                                                         
+G0546  正在进行自动目标识别                                                                         
+G0546  伎橇浚飘府甫 矫累钦聪促.                                                                     
+G0547  僙儖僼僄儞僩儕乕傪懕峴偟傑偡丅                                                               
+G0547  Self entry will continue.                                                                    
+G0547  膥尿秈︽笆ヘ夹醚                                                                         
+G0547  继续进行自动目标识别                                                                         
+G0547  伎橇浚飘府甫 加青钦聪促.                                                                     
+G0548  僙儖僼僄儞僩儕乕偵幐攕偟傑偟偨丅応強傪曄偊偰嵞僩儔僀偟偰壓偝偄丅                             
+G0548  Failed in self entry.  Move the position and retry.                                          
+G0548  笆ヘ夹醚ア毖  叫э跑竚暗                                                           
+G0548  自动目标识别失败  请改变位置后重做                                                           
+G0548  伎橇浚飘府俊 角菩. 器瘤记阑 官槽 饶 犁矫档 秦 林绞矫坷.                                      
+G0549  僙儖僼僄儞僩儕乕傪廔椆偟傑偟偨丅ENTER傪墴偟偰壓偝偄丅                                        
+G0549  Self entry completed.  Press ENTER to continue.                                              
+G0549  笆ヘ夹醚Ч拨叫ENTER秙                                                                
+G0549  自动目标识别完毕，请按ENTER钮                                                                
+G0549  伎橇浚飘府甫 辆丰沁嚼聪促. ENTER甫 喘矾 林绞矫坷.                                            
+G0550  僙儖僼僄儞僩儕乕傪拞抐偟傑偟偨丅                                                             
+G0550  Self entry is interrupted.                                                                   
+G0550  笆ヘ夹醚いゎ                                                                           
+G0550  自动目标识别已中止                                                                           
+G0550  伎橇浚飘府甫 吝窜沁嚼聪促.                                                                   
+G0551  僞乕僎僢僩偺僠僃僢僋傪幚峴拞偱偡丅                                                           
+G0551  Now checking the target.                                                                     
+G0551  タ秈︽ヘ夹浪代                                                                             
+G0551  正在进行目标检测                                                                             
+G0551  鸥百眉农甫 角青 吝 涝聪促.                                                                   
+G0552  僗僩儕乕僩偲僿傾儔僀儞傪堦抳偝偣ENTER儃僞儞傪墴偟偰壓偝偄丅                                  
+G0552  Match hairline to street and press ENTER.                                                    
+G0552  秸俱ち澄笵籔膀非絬璓叫ENTER秙                                                        
+G0552  调整切割道与基准线一致后，请按ENTER钮                                                        
+G0552  胶飘府飘客 庆绢扼牢甫 老摹矫挪 饶  ENTER滚瓢阑 喘矾林绞矫坷.                                 
+G0553  妋擣:ENTER儃僞儞傪墴偡偲僥傿乕僠傪廔椆偟傑偡丅                                               
+G0553  Press ENTER button to end teach.                                                             
+G0553  絋粄:ENTER秙挡ヘ夹醚                                                               
+G0553  确认:按ENTER钮后，结束目标识别                                                               
+G0553  犬牢:ENTER滚瓢阑 穿福搁 萍摹甫 辆丰钦聪促.                                                   
+G0554  兤崌傢偣帺摦僗僉儍儞幚峴拞丅                                                                 
+G0554  兤 adjustment auto scan is now executing.                                                    
+G0554  タ秈︽à秸非笆苯磞                                                                 
+G0554  正在进行θ角度调准的自动扫描                                                                 
+G0554  ヨ嘎勉 磊悼胶牡 角青吝.                                                                      
+G0555  僗僩儕乕僩傾僕儍僗僩偼崅攞偱峴偭偰壓偝偄丅                                                   
+G0555  Street adjustment should be done in Hi magnification.                                        
+G0555  叫蔼瞯秸俱ち澄笵                                                                       
+G0555  请在高倍率下调整切割道                                                                       
+G0555  胶飘府飘焊沥篮 绊硅啦俊辑 角青 秦 林绞矫坷.                                                  
+G0556  F5儃僞儞傪墴偟懕偗傞偲丄帺摦兤崌傢偣傪峴偄傑偡丅                                             
+G0556  Continue pressing F5 button,then auto theta adjustment starts.                               
+G0556  狦尿F5秙盢秈︽よ笆秸非                                                         
+G0556  如果持续按F5钮，将进行θ方向自动调准                                                         
+G0556  F5滚瓢阑 拌加 穿福搁 磊悼ヨ嘎勉阑 角青钦聪促.                                                
+G0557  帺摦兤崌傢偣傪奐巒偟傑偟偨丅                                                                 
+G0557  Auto theta adjustment started.                                                               
+G0557  よ笆秸非秨﹍                                                                           
+G0557  θ方向自动调准开始                                                                           
+G0557  磊悼ヨ嘎勉阑 矫累钦聪促.                                                                     
+G0558  帺摦兤崌傢偣傪廔椆偟傑偟偨丅                                                                 
+G0558  Auto theta adjustment completed.                                                             
+G0558  よ笆秸非Ч拨                                                                           
+G0558  θ方向自动调准完毕                                                                           
+G0558  磊悼ヨ嘎勉阑 辆丰钦聪促.                                                                     
+G0559  帺摦兤崌傢偣偼幐攕偟傑偟偨丅                                                                 
+G0559  Failed in auto theta adjustment.                                                             
+G0559  よ笆秸非ア毖                                                                           
+G0559  θ方向自动调准失败                                                                           
+G0559  磊悼ヨ嘎勉阑 角菩沁嚼聪促.                                                                   
+G0560  僙僢僩傾僢僾儃僞儞偵偰僙僢僩傾僢僾傪偟偰壓偝偄丅                                             
+G0560  Press SETUP button to do setup.                                                              
+G0560  叫代蔼秙秈︽代蔼                                                                           
+G0560  请按测高钮进行测高                                                                           
+G0560  悸诀滚瓢栏肺 悸诀 秦 林绞矫坷.                                                               
+G0561  僗僩儕乕僩偺斀懳懁偺嫬奅慄傪巜掕偟偰壓偝偄丅                                                 
+G0561  Point the another border line of the street.                                                 
+G0561  叫﹚ち澄勃は凹挂絬                                                                   
+G0561  请指定切割痕相反侧的境界线                                                                   
+G0561  胶飘府飘 馆措率狼 版拌急阑 瘤沥 秦 林绞矫坷.                                                 
+G0562  僙儞僞乕崌傢偣傪廔椆偟傑偟偨丅                                                               
+G0562  Street centering completed.                                                                  
+G0562  ち澄笵いみ秸非Ч拨                                                                           
+G0562  切割道中心调准完毕                                                                           
+G0562  季磐嘎勉阑 辆丰沁嚼聪促.                                                                     
+G0563  僗僩儕乕僩僋儘僗偺巜掕偼崅攞偱峴偭偰壓偝偄丅                                                 
+G0563  Point street cross in Hi magnification.                                                      
+G0563  叫蔼瞯﹚ち澄笵                                                                   
+G0563  请在高倍率下指定切割道十字                                                                   
+G0563  胶飘府飘 农肺胶绰 绊硅啦肺 瘤沥 秦 林绞矫坷.                                                 
+G0564  僆乕僩僥傿乕僠拞抐偟傑偟偨丅                                                                 
+G0564  Auto teaching interrupted.                                                                   
+G0564  笆ヘ夹醚砆い耞                                                                           
+G0564  自动目标识别被中断                                                                           
+G0564  坷配萍摹甫 吝窜沁嚼聪促.                                                                     
+G0565  僆乕僩僥傿乕僠幐攕偟傑偟偨丅EXIT儃僞儞傪墴偟偰壓偝偄丅                                       
+G0565  Failed in auto teaching. Press EXIT button.                                                  
+G0565  笆ヘ夹醚ア毖EXIT秙                                                                   
+G0565  自动目标识别失败，按EXIT钮                                                                   
+G0565  坷配萍摹俊 角菩沁嚼聪促.EXIT滚瓢阑 喘矾 林绞矫坷.                                            
+G0566  僗僩儕乕僩僋儘僗傪巜掕偟偰壓偝偄丅                                                           
+G0566  Point a street cross.                                                                        
+G0566  叫﹚ち澄笵                                                                             
+G0566  请指定切割道十字                                                                             
+G0566  胶飘府飘 农肺胶甫 瘤沥 秦 林绞矫坷.                                                          
+G0567  應掕幐攕偱偡丅應傝側偍偟偰壓偝偄丅ENTER傪墴偟偰壓偝偄丅                                      
+G0567  Measurement failed. Retry measurement and press ENTER.                                       
+G0567  代刚ア毖ENTER秙代刚                                                                  
+G0567  测试失败，按ENTER钮，再测试                                                                  
+G0567  螟沥角菩涝聪促. 促矫 螟沥 秦 林绞矫坷.ENTER甫 喘矾 林绞矫坷.                                 
+G0568  應掕偼椙岲偱偡丅ENTER儃僞儞傪墴偟偰壓偝偄丅                                                  
+G0568  Measurement completed. Press ENTER to continue.                                              
+G0568  代刚ЧΘENTER秙膥尿秈︽                                                                
+G0568  测试完成，按ENTER钮，继续进行                                                                
+G0568  螟沥篮 剧龋钦聪促. ENTER甫 喘矾 林绞矫坷.                                                    
+G0569  摦嶌傪拞巭偟傑偟偨丅                                                                         
+G0569  Process interrupted.                                                                         
+G0569  笆砆い耞                                                                                   
+G0569  动作被中断                                                                                   
+G0569  悼累阑 吝瘤沁嚼聪促.                                                                         
+G0570  摦嶌傪拞抐偟傑偟偨丅                                                                         
+G0570  The operation interrupted.                                                                   
+G0570  笆砆い耞                                                                                   
+G0570  动作被中断                                                                                   
+G0570  悼累阑 吝窜沁嚼聪促.                                                                         
+G0571  摦嶌傪幐攕偟傑偟偨丅                                                                         
+G0571  The operation failed.                                                                        
+G0571  笆ア毖                                                                                     
+G0571  动作失败                                                                                     
+G0571  悼累俊 角菩沁嚼聪促.                                                                         
+G0572  傾儔僀儊儞僩奐巒偟傑偟偨丅                                                                   
+G0572  Auto alignment started.                                                                      
+G0572  笆癸非秨﹍                                                                                 
+G0572  自动对准开始                                                                                 
+G0572  倔扼牢刚飘甫 矫累沁嚼聪促.                                                                   
+G0573  傾儔僀儊儞僩廔椆偟傑偟偨丅                                                                   
+G0573  Auto alignment completed.                                                                    
+G0573  笆癸非Ч拨                                                                                 
+G0573  自动对准完毕                                                                                 
+G0573  倔扼牢刚飘甫 辆丰沁嚼聪促.                                                                   
+G0574  傾儔僀儊儞僩拞巭偟傑偟偨丅                                                                   
+G0574  Auto alignment interrupted.                                                                  
+G0574  笆癸非いゎ                                                                                 
+G0574  自动对准中止                                                                                 
+G0574  倔扼牢刚飘甫 吝瘤沁嚼聪促.                                                                   
+G0575  傾儔僀儊儞僩堦帪掆巭偟傑偡丅                                                                 
+G0575  Pause auto alignment.                                                                        
+G0575  笆癸非既氨                                                                                 
+G0575  自动对准暂停                                                                                 
+G0575  倔扼牢刚飘甫 老矫沥瘤钦聪促.                                                                 
+G0576  傾儔僀儊儞僩堦帪掆巭偟傑偟偨丅                                                               
+G0576  Auto alignment paused.                                                                       
+G0576  笆癸非既氨挡                                                                             
+G0576  自动对准暂停结束                                                                             
+G0576  倔扼牢刚飘甫 老矫沥瘤沁嚼聪促.                                                               
+G0577  傾儔僀儊儞僩嵞奐偟傑偟偨丅                                                                   
+G0577  Auto alignment restarted.                                                                    
+G0577  笆癸非币笆                                                                               
+G0577  自动对准在启动                                                                               
+G0577  倔扼牢刚飘甫 犁矫累沁嚼聪促.                                                                 
+G0578  宍忬擣幆奐巒偟傑偟偨丅                                                                       
+G0578  Shape recognition started.                                                                   
+G0578  醚秨﹍                                                                                 
+G0578  形状识别开始                                                                                 
+G0578  屈惑牢侥阑 矫累沁嚼聪促.                                                                     
+G0579  宍忬擣幆廔椆偟傑偟偨丅                                                                       
+G0579  Shape recognition completed.                                                                 
+G0579  醚Ч拨                                                                                 
+G0579  形状识别完毕                                                                                 
+G0579  屈惑牢侥阑 辆丰沁嚼聪促.                                                                     
+G0580  僞乕僎僢僩偑儚乕僋僙儞僞乕傛傝塃偵偁傝傑偡丅ENTER傪墴偟偰壓偝偄丅                            
+G0580  Target is off-center and is on the right side of workpiece. Press ENTER to continue.         
+G0580  ヘ夹いみ凹ENTER秙膥尿秈︽                                                    
+G0580  目标在加工物中心的右侧，按ENTER钮继续进行                                                    
+G0580  鸥百捞 况农季磐焊促 坷弗率俊 乐嚼聪促.ENTER甫 喘矾 林绞矫坷.                                 
+G0581  僞乕僎僢僩偑儚乕僋僙儞僞乕偵嬤偡偓傑偡丅                                                     
+G0581  Target position is too close to work center.                                                 
+G0581  ヘ夹び钡いみ                                                                         
+G0581  目标太接近加工物中心                                                                         
+G0581  鸥百捞 况农季磐俊 呈公 啊滨嚼聪促.                                                           
+G0582  兤偑崌偭偰偄傑偣傫丅F1傪墴偟偰偐傜丄嵞挷愡偟偰壓偝偄丅                                       
+G0582  兤 is not flat.  Press F1 to adjust 兤, then Re-Teach.                                       
+G0582  àぃタ絋F1秙秸俱à                                                                   
+G0582  θ角不正确，按F1钮调整θ角                                                                   
+G0582  ヨ啊 嘎瘤 臼嚼聪促.F1阑 穿弗 饶 犁炼例 秦 林绞矫坷.                                          
+G0583  僼僅乕僇僗儊儞僥僫儞僗偑峴傢傟偰偄側偄偺偱丄僆乕僩僼僅乕僇僗弌棃傑偣傫丅                     
+G0583  Auto focus does not work, since focus maintenance has not been done.                         
+G0583  ゼ秸礘浪琩笆秸礘礚猭                                                             
+G0583  因未作调焦维护，自动调焦无法工作                                                             
+G0583  器目胶 皋牢磐惩胶 固角青栏肺 坷配器目胶甫 且 荐 绝嚼聪促.                                    
+G0584  僯儏乕僇僙僢僩偑僙僢僩偝傟傑偟偨丅                                                           
+G0584  A new cassette is loaded.                                                                    
+G0584  穝垂舶杆                                                                               
+G0584  新晶片盒已安装                                                                               
+G0584  货肺款 墨技飘啊 肺靛登菌嚼聪促.                                                              
+G0585  僇僙僢僩撪偺儚乕僋偼丄慡偰張棟嵪傒偱偡丅                                                     
+G0585  Process of all workpieces in the cassette are completed.                                     
+G0585  垂舶ず┮Τ场矪瞶Ч拨                                                             
+G0585  晶片盒内所有加工物已全部处理完毕                                                             
+G0585  墨技飘郴狼 况农绰 傈何 贸府肯丰 登绢乐嚼聪促.                                                
+G0586  儘乕僪偡傞儚乕僋偑桳傝傑偣傫丅                                                               
+G0586  There is no workpiece to load.                                                               
+G0586  礚杆                                                                                 
+G0586  无加工物装片                                                                                 
+G0586  肺靛且 况农啊 绝嚼聪促.                                                                      
+G0587  晄柧儚乕僋偺堊摦嶌偱偒傑偣傫丅                                                               
+G0587  Unknown workpiece --cannot process.                                                          
+G0587  ぃ礚猭矪瞶                                                                         
+G0587  加工物不明，无法处理                                                                         
+G0587  舅荐绝绰 况农捞骨肺 悼累且 荐 绝嚼聪促.                                                      
+G0588  捈摦傾乕儉偵儚乕僋偑桳傝傑偡丅                                                               
+G0588  Workpiece is present at linear arm.                                                          
+G0588  巨琜                                                                         
+G0588  加工物在垂直操作架上                                                                         
+G0588  府聪绢鞠俊 况农啊 乐嚼聪促.                                                                  
+G0589  奐巒抜悢偺巜掕偑堎忢偱偡丅                                                                   
+G0589  Specified start slot No. of workpiece is irregular.                                          
+G0589  计秖钵盽                                                                               
+G0589  加工物数量异常                                                                               
+G0589  矫累 窜荐狼 瘤沥捞 捞惑钦聪促.                                                               
+G0590  C/T偑尨揰偵偄傑偣傫丅                                                                        
+G0590  C/T is not in initial position.                                                              
+G0590  ぃ翴                                                                               
+G0590  工作台不在原点                                                                               
+G0590  C/T啊 盔痢俊 绝嚼聪促.                                                                       
+G0591  僨乕僞偺嶍彍傪偟傑偟偨丅                                                                     
+G0591  Data has been deleted.                                                                       
+G0591  把计砆睲埃                                                                                 
+G0591  参数已被清除                                                                                 
+G0591  单捞磐甫 昏力沁嚼聪促.                                                                       
+G0592  僇僙僢僩偑僙僢僩偝傟偰偄傑偣傫丅                                                             
+G0592  Cassette switch turned OFF.                                                                  
+G0592  垂舶ゼ                                                                                 
+G0592  晶片盒未放好                                                                                 
+G0592  墨技飘啊 肺靛登绢 乐瘤 臼嚼聪促.                                                             
+G0593  傾乕儉晹僇僶乕偑奐偄偰偄傑偡丅                                                               
+G0593  Handling cover sensor error.                                                                 
+G0593  巨琜场籠狾秨帝                                                                             
+G0593  操作架部盖板开着                                                                             
+G0593  鞠何狼 目滚啊 凯妨 乐嚼聪促.                                                                 
+G0594  僄儗儀乕僞晹僇僶乕偑奐偄偰偄傑偡丅                                                           
+G0594  Elevator cover open error.                                                                   
+G0594  狜籠狾秨帝                                                                               
+G0594  升降台盖板开着                                                                               
+G0594  郡饭海捞磐何 目滚啊 凯妨 乐嚼聪促.                                                           
+G0595  攞棪曄峏弌棃傑偣傫丅                                                                         
+G0595  Cannot change magnification.                                                                 
+G0595  陪稬描瞯礚猭跑                                                                           
+G0595  显微镜倍率无法变更                                                                           
+G0595  硅啦函版阑 且 荐 绝嚼聪促.                                                                   
+G0596  僇僙僢僩僙僢僩抜悢偑堎忢偱偡丅                                                               
+G0596  No. of cassette set is irregular.                                                            
+G0596  垂舶琿计钵盽                                                                               
+G0596  晶片盒段数异常                                                                               
+G0596  墨技飘狼 技飘窜荐啊 捞惑钦聪促.                                                              
+G0597  偙偺僼儗乕儉偼僆乕僾儞僼儘乕偼弌棃傑偣傫丅                                                   
+G0597  This frame is not for open flow.                                                             
+G0597  琜礚猭秈︽open flow                                                                      
+G0597  此框架无法进行open flow                                                                      
+G0597  捞 敲饭烙篮 坷锹 敲肺快甫 荐 绝嚼聪促.                                                       
+G0598  尠旝嬀攞棪丄CCD僒僀僘偑堎忢偱偡丅                                                            
+G0598  Microscope magnification or CCD size is irregular.                                           
+G0598  陪稬描瞯┪CCDへ钵盽                                                                      
+G0598  显微镜倍率或CCD尺寸异常                                                                      
+G0598  泅固版硅啦, CCD荤捞令啊 捞惑钦聪促.                                                          
+G0599  EXIT儃僞儞偱廔椆偟傑偡丅                                                                     
+G0599  Press EXIT button to quit.                                                                   
+G0599  EXIT秙癶                                                                                 
+G0599  按EXIT钮退出                                                                                 
+G0599  EXIT滚瓢栏肺 辆丰钦聪促.                                                                     
+G0600  僞乕僎僢僩傪ENTER偟偰壓偝偄丅                                                                
+G0600  Enter a target.                                                                              
+G0600  ENTER秙絋﹚ヘ夹                                                                            
+G0600  按ENTER钮确定目标                                                                            
+G0600  鸥百阑 ENTER秦 林绞矫坷.                                                                     
+G0601  應掕傪奐巒偟傑偟偨丅                                                                         
+G0601  Measurement started.                                                                         
+G0601  代刚秨﹍                                                                                     
+G0601  测试开始                                                                                     
+G0601  螟沥阑 矫累沁嚼聪促.                                                                         
+G0602  F5儃僞儞偱應掕寢壥偑婰榐偝傟傑偡丅                                                           
+G0602  Press F5 button to register the result.                                                      
+G0602  F5秙魁代刚挡狦                                                                           
+G0602  按F5钮纪录测试结果                                                                           
+G0602  F5滚瓢阑 穿福搁 螟沥搬苞啊 扁废邓聪促.                                                       
+G0603  應掕廔椆丅F9儃僞儞偱僨僶僀僗僨乕僞偵僙僢僩偟偰壓偝偄丅                                       
+G0603  The operation completed.  Press F9 button to set device data.                                
+G0603  代﹚Ч拨  F9秙砞﹚ち澄把计                                                                 
+G0603  测定完毕  按F9钮设定切割参数                                                                 
+G0603  螟沥辆丰.F9滚瓢栏肺 叼官捞胶 单捞磐俊 技飘 秦 林绞矫坷.                                      
+G0604  Z2幉偺僿傾儔僀儞曗惓偟偰壓偝偄丅                                                             
+G0604  Adjust hairline for Z2-axis.                                                                 
+G0604  叫龟︽Z2禸膀非絬秸非                                                                         
+G0604  请实行Z2轴基准线调准                                                                         
+G0604  Z2绵狼 庆绢扼牢焊沥阑 秦 林绞矫坷.                                                           
+G0605  儘乕僞儕乕傾乕儉偺儚乕僋傪傾儞儘乕僪偟偰壓偝偄丅                                             
+G0605  Unload workpiece from the rotary arm.                                                        
+G0605  叫盢锣羥                                                                     
+G0605  请将回转臂上的加工物卸片                                                                     
+G0605  肺磐府鞠狼 况农甫 攫肺靛 秦 林绞矫坷.                                                        
+G0606  僙儞僔儞僌偵幐攕偟傑偟偨丅                                                                   
+G0606  Sensing has been failed.                                                                     
+G0606  浪ア毖                                                                                     
+G0606  检出失败                                                                                     
+G0606  季教俊 角菩沁嚼聪促.                                                                         
+G0607  僜僼僩僄儞僪偵擖傝傑偡丅                                                                     
+G0607  The sensor reaches the soft end.                                                             
+G0607  肚稰竟笷硁伐                                                                             
+G0607  传感器到达软极限                                                                             
+G0607  季辑啊 家橇飘浚靛俊 档崔沁嚼聪促.                                                            
+G0608  僄儗儀乕僞幉僀僯僔儍儖偝傟偰偄傑偣傫丅                                                       
+G0608  Elevator axis is not initialized.                                                            
+G0608  盢狜戳て                                                                               
+G0608  将升降台初期化                                                                               
+G0608  郡饭海捞磐绵 捞聪既捞 登绢 乐瘤 臼嚼聪促.                                                    
+G0609  DFD偱偼側偄偺偱僆乕僾儞偱偒傑偣傫丅                                                          
+G0609  Unable to open since this is not DFD.                                                        
+G0609  ぃ琌DFD礚猭ゴ秨                                                                            
+G0609  不是DFD，无法打开                                                                            
+G0609  DFD啊 酒聪骨肺 坷锹且 荐 绝嚼聪促.                                                           
+G0610  捈摦傾乕儉傪忋偘偰壓偝偄丅                                                                   
+G0610  Move the linear arm upward.                                                                  
+G0610  笆巨琜狜                                                                               
+G0610  直动操作架上升                                                                               
+G0610  府聪绢鞠阑 棵妨 林绞矫坷.                                                                    
+G0611  UV傾乕儉傪忋偘偰壓偝偄丅                                                                     
+G0611  Move the UV arm upward.                                                                      
+G0611  UV巨琜狜                                                                                 
+G0611  UV操作架上升                                                                                 
+G0611  UV鞠阑 棵妨 林绞矫坷.                                                                        
+G0612  愻忩摦嶌傪奐巒偟傑偟偨丅                                                                     
+G0612  Cleaning started.                                                                            
+G0612  睲瑍巨秨﹍                                                                                 
+G0612  清洗操作开始                                                                                 
+G0612  技沥悼累阑 矫累沁嚼聪促.                                                                     
+G0613  愻忩摦嶌傪堦帪掆巭偟傑偟偨丅                                                                 
+G0613  Cleaning paused.                                                                             
+G0613  睲瑍巨既氨                                                                                 
+G0613  清洗操作暂停                                                                                 
+G0613  技沥悼累阑 老矫沥瘤沁嚼聪促.                                                                 
+G0614  愻忩摦嶌傪嵞奐偟傑偟偨丅                                                                     
+G0614  Cleaning resumed.                                                                            
+G0614  睲瑍巨秨                                                                                 
+G0614  清洗操作再开                                                                                 
+G0614  技沥悼累阑 犁矫累沁嚼聪促.                                                                   
+G0615  愻忩摦嶌傪拞巭偟傑偟偨丅                                                                     
+G0615  Cleaning stopped.                                                                            
+G0615  睲瑍巨いゎ                                                                                 
+G0615  清洗操作中止                                                                                 
+G0615  技沥悼累阑 吝瘤沁嚼聪促.                                                                     
+G0616  愻忩摦嶌傪廔椆偟傑偟偨丅                                                                     
+G0616  Cleaning completed.                                                                          
+G0616  睲瑍巨Ч拨                                                                                 
+G0616  清洗操作完毕                                                                                 
+G0616  技沥悼累阑 辆丰沁嚼聪促.                                                                     
+G0617  僽儘乕摦嶌傪奐巒偟傑偟偨丅                                                                   
+G0617  Blowing started.                                                                             
+G0617  瞓巨秨﹍                                                                                 
+G0617  吹净操作开始                                                                                 
+G0617  喉肺快悼累阑 矫累沁嚼聪促.                                                                   
+G0618  僽儘乕摦嶌傪堦帪掆巭偟傑偟偨丅                                                               
+G0618  Blowing paused.                                                                              
+G0618  瞓巨既氨                                                                                 
+G0618  吹净操作暂停                                                                                 
+G0618  喉肺快悼累阑 老矫沥瘤沁嚼聪促.                                                               
+G0619  僽儘乕摦嶌傪嵞奐偟傑偟偨丅                                                                   
+G0619  Blowing resumed.                                                                             
+G0619  瞓巨秨                                                                                 
+G0619  吹净操作再开                                                                                 
+G0619  喉肺快悼累阑 犁矫累沁嚼聪促.                                                                 
+G0620  僽儘乕摦嶌傪拞巭偟傑偟偨丅                                                                   
+G0620  Blowing stopped.                                                                             
+G0620  瞓巨いゎ                                                                                 
+G0620  吹净操作中止                                                                                 
+G0620  喉肺快悼累阑 吝瘤沁嚼聪促.                                                                   
+G0621  僽儘乕摦嶌傪廔椆偟傑偟偨丅                                                                   
+G0621  Blowing completed.                                                                           
+G0621  瞓巨Ч拨                                                                                 
+G0621  吹净操作完毕                                                                                 
+G0621  喉肺快悼累阑 辆丰沁嚼聪促.                                                                   
+G0622  僾儕傾儔僀儊儞僩僗僥乕僕儚乕僋傪庢傝彍偄偰壓偝偄丅                                           
+G0622  Remove workpiece from the pre-alignment stage.                                               
+G0622  箇癸非い                                                                       
+G0622  取出预对准台中的加工物                                                                       
+G0622  橇府倔扼牢刚飘胶抛捞瘤狼 况农甫 力芭 秦 林绞矫坷.                                            
+G0623  僿傾儔僀儞僙儞僞乕偲儚乕僋僄僢僕傪堦抳偝偣ENTER儃僞儞傪墴偟偰壓偝偄丅                        
+G0623  Align the hairline with the work edge and press ENTER.                                       
+G0623  盢膀非絬いみ籔娩絫癸非ENTER秙                                                      
+G0623  将基准线中心与加工物边缘对准，按ENTER钮                                                      
+G0623  庆绢扼牢季磐客 况农咖瘤甫 老摹矫挪 饶 ENTER甫 喘矾 林绞矫坷.                                 
+G0624  僇僢僩奐巒埵抲偵僿傾儔僀儞傪堦抳偝偣ENTER儃僞儞傪墴偟偰壓偝偄丅                              
+G0624  Aline the hairline with the cutting point and press ENTER.                                   
+G0624  盢膀非絬いみ籔ち澄竚癸非ENTER秙                                                        
+G0624  将基准线中心与切割位置对准，按ENTER钮                                                        
+G0624  钠泼矫累困摹俊 庆绢扼牢阑 老摹矫挪 饶 ENTER甫 喘矾 林绞矫坷.                                 
+G0625  S/T傪傾僢僾偟偰壓偝偄丅                                                                      
+G0625  Move the S/T upward.                                                                         
+G0625  睲瑍簿笆                                                                               
+G0625  清洗台向上移动                                                                               
+G0625  S/T甫 棵妨 林绞矫坷.                                                                         
+G0626  僽儗乕僪偑巊梡尷奅偵嬤偯偒傑偟偨丅岎姺偟偰壓偝偄丅                                           
+G0626  Blade life is now close to its limit. Replace it.                                            
+G0626  关㏑伐  传                                                                   
+G0626  已近刀片寿命极限  更换刀片                                                                   
+G0626  喉饭捞靛啊 荤侩茄拌俊 辟立沁嚼聪促. 背券 秦 林绞矫坷.                                        
+G0627  壱摥娗棟張棟幚峴拞偱偡丅                                                                     
+G0627  Equipment state management system is running.                                                
+G0627  笲锣恨瞶╰参笲︽い                                                                           
+G0627  运转管理系统运行中                                                                           
+G0627  啊悼包府贸府甫 角青 吝涝聪促.                                                                
+G0628  ABC Y幉傪尨揰偵堏摦偟偰偔偩偝偄丅                                                            
+G0628  ABC Y-axis is not at the point of origin.                                                    
+G0628  簿笆ABC Y禸翴                                                                            
+G0628  移动ABC Y轴至原点                                                                            
+G0628  ABC Y绵阑 盔痢俊 捞悼矫难 林绞矫坷.                                                          
+G0629  ABC 僇僶乕偑奐偄偰偄傑偣傫                                                                   
+G0629  ABC: Cover not opened.                                                                       
+G0629  ABC籠狾礚猭ゴ秨                                                                              
+G0629  ABC盖板无法打开                                                                              
+G0629  ABC 目滚啊 凯妨 乐瘤 臼嚼聪促.                                                               
+G0630  ABC ABC幉偑僽儗乕僪埵抲埥偄偼僫僢僩埵抲偵嫃傑偣傫丅                                          
+G0630  ABC: ABC-axis not located at blade position or nut position.                                 
+G0630  ABC ABC禸ぃ竚┪脸ダ竚                                                              
+G0630  ABC ABC轴不在刀片位置或螺母位置                                                              
+G0630  ABC ABC绵捞 喉饭捞靛困摹 肚绰 呈飘困摹俊 绝嚼聪促.                                           
+G0631  Z1幉僙僢僩傾僢僾偟偰壓偝偄丅                                                                 
+G0631  Z1-axis perform setup.                                                                       
+G0631  Z1禸代蔼磅︽                                                                                 
+G0631  Z1轴测高执行                                                                                 
+G0631  Z1绵 悸诀 秦 林绞矫坷.                                                                       
+G0632  Z2幉僙僢僩傾僢僾偟偰壓偝偄丅                                                                 
+G0632  Z2-axis perform setup.                                                                       
+G0632  Z2禸代蔼磅︽                                                                                 
+G0632  Z2轴测高执行                                                                                 
+G0632  Z2绵 悸诀 秦 林绞矫坷.                                                                       
+G0633  帺摦塣揮奐巒梫媮怣崋傪ON偵偟偰壓偝偄丅                                                       
+G0633  Turn on auto mode start signal                                                               
+G0633  盢笆家Α秨﹍獺腹砞ON                                                                     
+G0633  将自动模式开始信号设为ON                                                                     
+G0633  坷配葛靛 矫累脚龋甫 ON秦 林绞矫坷.                                                           
+G0634  ABC 僽儗乕僪嫙媼僔儕儞僟偑弌偰偄傑偡丅                                                       
+G0634  ABC Blade supply cylinder is exposed.                                                        
+G0634  ABC杆禸                                                                            
+G0634  ABC装刀气缸轴伸出                                                                            
+G0634  ABC喉饭捞靛 傍鞭 角赴歹啊 唱客 乐嚼聪促.                                                     
+G0635  ABC 僽儗乕僪攔弌僔儕儞僟偑弌偰偄傑偡丅                                                       
+G0635  ABC Blade push out cylinder is exposed.                                                      
+G0635  ABC禸                                                                            
+G0635  ABC卸刀气缸轴伸出                                                                            
+G0635  ABC喉饭捞靛 硅免 角赴歹啊 唱客 乐嚼聪促.                                                     
+G0636  摨柤偺僼傽僀儖偑懚嵼偟偰偄傑偡丅                                                             
+G0636  Entered file name already exists.                                                            
+G0636  ゅン                                                                               
+G0636  同名文件已存在                                                                               
+G0636  悼疙狼 颇老捞 粮犁钦聪促.                                                                    
+G0637  No.傪巜掕偟偰壓偝偄丅                                                                        
+G0637  Specify the number.                                                                          
+G0637  叫﹚No.                                                                                    
+G0637  请指定No.                                                                                    
+G0637  No.甫 瘤沥 秦 林绞矫坷.                                                                      
+G0638  1抜栚僇僙僢僩廔椆偟傑偟偨丅                                                                  
+G0638  Processing of first step cassettes is terminated.                                            
+G0638  垂舶材琿挡                                                                             
+G0638  晶片盒第一段结束                                                                             
+G0638  霉锅掳 墨技飘甫 辆丰沁嚼聪促.                                                                
+G0639  僗僩儕乕僩傾僕儍僗僩傪妋擣偟偰壓偝偄丅                                                       
+G0639  Confirm street adjustment.                                                                   
+G0639  叫絋粄ち澄笵秸俱                                                                             
+G0639  请确认切割道调整                                                                             
+G0639  胶飘府飘 焊沥阑 犬牢 秦 林绞矫坷.                                                            
+G0640  ENTER儃僞儞偱傾儔僀儊儞僩嵞奐偟傑偡丅                                                        
+G0640  Alignment is started again by pressing ENTER button.                                         
+G0640  ENTER秙癸非                                                                            
+G0640  按ENTER钮重作对准                                                                            
+G0640  ENTER滚瓢栏肺 倔扼牢刚飘甫 犁矫累钦聪促.                                                     
+G0641  儘僢僩I.D傪擖椡偟偰壓偝偄丅                                                                  
+G0641  Enter lot I.D.                                                                               
+G0641  块ㄏノID                                                                               
+G0641  输入使用刀片ID                                                                               
+G0641  Lot I.D甫 涝仿 秦 林绞矫坷.                                                                  
+G0642  ABC X幉傪尨揰偵堏摦偟偰偔偩偝偄丅                                                            
+G0642  ABC X-axis is not at the point of origin.                                                    
+G0642  盢ABC X禸簿笆翴                                                                          
+G0642  将ABC X轴移动至原点                                                                          
+G0642  ABC X绵阑 盔痢栏肺 捞悼 秦 林绞矫坷.                                                         
+G0643  ABC 傾乕儉幉傪尨揰偵堏摦偟偰偔偩偝偄丅                                                       
+G0643  ABC H-axis is not at the point of origin.                                                    
+G0643  盢ABC巨琜禸簿笆翴                                                                      
+G0643  将ABC操作架轴移动至原点                                                                      
+G0643  ABC 鞠绵阑 盔(H绵)痢栏肺 捞悼 秦 林绞矫坷.                                                   
+G0644  C/T偺儚乕僋傪庢傝彍偄偰嵞搙僶僉儏乕儉ON偟偰壓偝偄丅                                          
+G0644  Remove C/T work and start to vacuum again.                                                   
+G0644  ǐ叫ㄏ痷ON                                                         
+G0644  取走工作台的加工物后，请再度使真空ON                                                         
+G0644  C/T狼 况农甫 力芭茄 饶 促矫 硅浓ON阑 秦 林绞矫坷.                                            
+G0645  僽儗乕僪偺惉宍傪奐巒偟傑偟偨丅                                                               
+G0645  Blade shaping is started.                                                                    
+G0645  Θ秨﹍                                                                                 
+G0645  刀片成型开始                                                                                 
+G0645  喉饭捞靛 己屈阑 矫累沁嚼聪促.                                                                
+G0646  僽儗乕僪偺惉宍傪堦帪掆巭偟傑偟偨丅                                                           
+G0646  Blade shaping is stopped temporary.                                                          
+G0646  Θ既氨                                                                                 
+G0646  刀片成型暂停                                                                                 
+G0646  喉饭捞靛 己屈阑 老矫沥瘤沁嚼聪促.                                                            
+G0647  僽儗乕僪偺惉宍傪拞巭偟傑偟偨丅                                                               
+G0647  Blade shaping is suspended.                                                                  
+G0647  Θいゎ                                                                                 
+G0647  刀片成型中止                                                                                 
+G0647  喉饭捞靛 己屈阑 吝瘤沁嚼聪促.                                                                
+G0648  僽儗乕僪偺惉宍傪廔椆偟傑偟偨丅                                                               
+G0648  Blade shaping is terminated.                                                                 
+G0648  ΘЧ拨                                                                                 
+G0648  刀片成型完毕                                                                                 
+G0648  喉饭捞靛 己屈阑 辆丰沁嚼聪促.                                                                
+G0649  儚乕僋僋儔儞僾傪ON偟傑偟偨丅                                                                 
+G0649  Clamp is switched on.                                                                        
+G0649  ㏕﹚Ж矪ON                                                                           
+G0649  加工物固定夹处于ON                                                                           
+G0649  况农 努伐橇甫 ON沁嚼聪促.                                                                    
+G0650  儚乕僋僋儔儞僾傪ON偟偰壓偝偄丅                                                               
+G0650  Switch on the clamp.                                                                         
+G0650  ㏕﹚Ж秨币                                                                             
+G0650  加工物固定夹开启                                                                             
+G0650  况农 努伐橇甫 ON秦 林绞矫坷.                                                                 
+G0651  儚乕僋僋儔儞僾傪OFF偟傑偟偨丅                                                                
+G0651  Clamp is switched off.                                                                       
+G0651  ㏕﹚Ж闽超                                                                             
+G0651  加工物固定夹关闭                                                                             
+G0651  况农 努伐橇甫 OFF沁嚼聪促.                                                                   
+G0652  僋儔儞僾偵儚乕僋偑偁傝傑偡丅                                                                 
+G0652  There is a work on the clamp.                                                                
+G0652  ㏕﹚Ж                                                                             
+G0652  加工物在固定夹上                                                                             
+G0652  努伐橇俊 况农啊 乐嚼聪促.                                                                    
+G0653  僋儔儞僾偵儚乕僋偑偁傝傑偣傫丅                                                               
+G0653  No workpiece on Clamp.                                                                       
+G0653  ㏕﹚Ж礚                                                                             
+G0653  固定夹上无加工物                                                                             
+G0653  努伐橇俊 况农啊 绝嚼聪促.                                                                    
+G0654  僿傾儔僀儞傪嵟廔僠僢僾庤慜偺僗僩儕乕僩偵堦抳偝偣ENTER儃僞儞傪墴偟偰壓偝偄丅                  
+G0654  Adjust for the last street, then press ENTER button.                                         
+G0654  盢膀非絬籔程ち澄笵癸非ENTER秙                                                          
+G0654  将基准线与最后切割道对准，按ENTER钮                                                          
+G0654  庆绢扼牢阑 场狼 抹 菊狼 胶飘府飘俊 嘎冕 饶 ENTER甫 喘矾 林绞矫坷.                            
+G0655  帯嬶傪偺偣偰僋儔儞僾ON偟偰壓偝偄丅                                                           
+G0655  Put the tool and switch on the clamp.                                                        
+G0655  竚Жㄣ闽超㏕﹚Ж                                                                       
+G0655  放置夹具，并关闭固定夹                                                                       
+G0655  JIG甫 棵赴 饶 努伐橇甫 ON秦 林绞矫坷.                                                        
+G0656  僋儔儞僾OFF偟偰丄帯嬶傪庢傝奜偟偰壓偝偄丅                                                    
+G0656  Switch off and remove the clamp.                                                             
+G0656  ゴ秨㏕﹚ЖЖㄣ                                                                         
+G0656  打开固定夹，取下夹具                                                                         
+G0656  努伐橇甫 OFF茄 饶 JIG甫 力芭 秦 林绞矫坷.                                                    
+G0657  START/STOP儃僞儞傪墴偡偲僇僢僩傪拞巭偟傑偡丅                                                 
+G0657  Press START/STOP button to cancel cutting.                                                   
+G0657  START/STOP秙既氨ち澄                                                                       
+G0657  按START/STOP钮暂停切割                                                                       
+G0657  START/STOP滚瓢阑 穿福搁 钠泼阑 吝瘤钦聪促.                                                   
+G0658  偙偺埵抲偱僙僢僩傾僢僾傪峴偄傑偡丅                                                           
+G0658  Set it up at this point.                                                                     
+G0658  竚代蔼                                                                                 
+G0658  在此位置测高                                                                                 
+G0658  捞 困摹俊辑 悸诀阑 角青钦聪促.                                                               
+G0659  僋儔儞僾忋偵暔偑柍偄偙偲傪妋擣偟偰偐傜儃僞儞傪墴偟偰壓偝偄丅                                 
+G0659  Make sure there is nothing on clamp before pressing button.                                  
+G0659  琜Ж⊿Τ絋粄秙                                                               
+G0659  框架夹上没有加工物确认后，按钮                                                               
+G0659  努伐橇困俊 酒公巴档 绝绰 巴阑 犬牢 饶 滚瓢阑 喘矾 林绞矫坷.                                  
+G0660  PM婜娫傪宱夁偟偨崁栚偑偁傝傑偡丅儊儞僥僫儞僗僗働僕儏乕儔傪妋擣偟偰壓偝偄丅                   
+G0660  Some items passed the PM period. Confirm the maintenance scheduler.                          
+G0660  Τ禬筁PMㄤ丁兜ヘ絋粄砞称蝴臔ら祘                                                         
+G0660  有超过PM其间的项目，确认设备维护日程                                                         
+G0660  PM扁埃阑 版苞茄 亲格捞 乐嚼聪促. 皋牢磐惩胶 胶纳临矾甫 犬牢 秦 林绞矫坷.                     
+G0661  儚乕僋忋柺僙僢僩傾僢僾傪峴偭偰偔偩偝偄丅                                                     
+G0661  Perform workpiece surface setup.                                                             
+G0661  龟︽代蔼                                                                         
+G0661  加工物上表面实行测高                                                                         
+G0661  况农 钎搁 悸诀阑 角青 秦 林绞矫坷.                                                           
+G0662  僠儍僋僥乕僽儖僙僢僩傾僢僾傪峴偭偰偔偩偝偄丅                                                 
+G0662  Perform C/T setup.                                                                           
+G0662  龟︽代蔼                                                                               
+G0662  实行工作台测高                                                                               
+G0662  C/T 悸诀阑 角青 秦 林绞矫坷.                                                                 
+G0663  帺摦塣揮奐巒梫媮怣崋傪ON偵偟偰壓偝偄丅                                                       
+G0663  Turn on auto mode start signal                                                               
+G0663  盢笆家Α秨﹍獺腹砞ON                                                                     
+G0663  将自动模式开始信号设为ON                                                                     
+G0663  坷配葛靛 矫累脚龋甫 ON秦 林绞矫坷.                                                           
+G0664  抂柺廋惓梡C/T偱偁傞偙偲傪妋擣偟丄ENTER儃僞儞傪墴偟偰偔偩偝偄丅                               
+G0664  Ensure the C/T is for dressing and press the ENTER button.                                   
+G0664  絋粄俱縤ノENTER秙                                                              
+G0664  确认整面研磨用工作台，按ENTER钮                                                              
+G0664  窜搁荐沥侩 C/T烙阑 犬牢 饶 ENTER滚瓢阑 喘矾 林绞矫坷.                                        
+G0665  晄柧儚乕僋偺堊摦嶌偱偒傑偣傫丅(C/T)                                                          
+G0665  Unknown workpiece --cannot process.(C/T)                                                     
+G0665  ぃ礚猭矪瞶  ()                                                               
+G0665  不明加工物，无法处理  (工作台)                                                               
+G0665  舅荐绝绰 况农捞骨肺 悼累且 荐 绝嚼聪促. (C/T)                                                
+G0666  晄柧儚乕僋偺堊摦嶌偱偒傑偣傫丅(S/T)                                                          
+G0666  Unknown workpiece --cannot process.(S/T)                                                     
+G0666  ぃ礚猭矪瞶  (睲瑍)                                                               
+G0666  不明加工物，无法处理  (清洗台)                                                               
+G0666  舅荐绝绰 况农捞骨肺 悼累且 荐 绝嚼聪促. (S/T)                                                
+G0667  晄柧儚乕僋偺堊摦嶌偱偒傑偣傫丅(捈摦傾乕儉)                                                   
+G0667  Unknown workpiece --cannot process.(Linear Arm)                                              
+G0667  ぃ礚猭矪瞶  (Linear Arm)                                                           
+G0667  不明加工物，无法处理  (Linear Arm)                                                           
+G0667  舅荐绝绰 况农捞骨肺 悼累且 荐 绝嚼聪促. (府聪绢鞠)                                           
+G0668  晄柧儚乕僋偺堊摦嶌偱偒傑偣傫丅(儘乕僞儕乕傾乕儉)                                             
+G0668  Unknown workpiece --cannot process.(Rotary Arm)                                              
+G0668  ぃ礚猭矪瞶  (Rotary Arm)                                                           
+G0668  不明加工物，无法处理  (Rotary Arm)                                                           
+G0668  舅荐绝绰 况农捞骨肺 悼累且 荐 绝嚼聪促. (肺磐府鞠)                                           
+G0669  晄柧儚乕僋偺堊摦嶌偱偒傑偣傫丅(UV傾乕儉)                                                     
+G0669  Unknown workpiece --cannot process.(UV. Arm)                                                 
+G0669  ぃ礚猭矪瞶  (UV. Arm)                                                              
+G0669  不明加工物，无法处理  (UV. Arm)                                                              
+G0669  舅荐绝绰 况农捞骨肺 悼累且 荐 绝嚼聪促. (UV鞠)                                               
+G0670  僾儕僇僢僩儚乕僋偺愝掕偑堎忢偱偡丅僼儖僆乕僩僗僞乕僩偱偒傑偣傫丅                             
+G0670  Pre-cut workpiece setting is unacceptable. Cannot start full-auto mode.                      
+G0670  箇ち澄垂砞钵盽笆秨﹍礚猭磅︽                                                         
+G0670  预切割晶片设异常，全自动开始无法执行                                                         
+G0670  橇府钠傀捞欺狼 汲沥俊 巩力啊 乐嚼聪促. 钱坷配甫 矫累 且 荐 绝嚼聪促.                         
+G0671  堎忢捠抦怣崋偑擖椡偝傟偰偄傑偡丅                                                             
+G0671  Irregular signal is entered.                                                                 
+G0671  钵盽硄獺腹砆块                                                                           
+G0671  异常通知信号被输入                                                                           
+G0671  捞惑烹瘤脚龋啊 涝仿 登绢 乐嚼聪促.                                                           
+G0672  堎忢捠抦怣崋偑夝彍偝傟傑偟偨丅                                                               
+G0672  Irregular signal is cleared.                                                                 
+G0672  钵盽硄獺腹砆秆埃                                                                           
+G0672  异常通知信号被解除                                                                           
+G0672  捞惑烹瘤脚龋啊 秦力登菌嚼聪促.                                                               
+G0673  僼僅乕儅僢僩傪廔椆偟傑偟偨丅(1.44M)                                                          
+G0673  Formatting completed.(1.44M)                                                                 
+G0673  ΑてЧΘ  (1.44M)                                                                          
+G0673  格式化完成  (1.44M)                                                                          
+G0673  器杆阑 辆丰沁嚼聪促.                                                                         
+G0674  僇僙僢僩偑堦攖偱偡丅儚乕僋庢傝弌偟屻丄嫙媼嵞奐儃僞儞傪墴偟偰偔偩偝偄丅                       
+G0674  The cassette is full. Take out workpieces and press the RESTART.                             
+G0674  垂舶骸穝杆秙                                                       
+G0674  晶片盒已满，加工物取出后，按重新装片钮                                                       
+G0674  墨技飘啊 Full涝聪促. 况农甫 波辰 饶 犁矫累 滚瓢阑 喘矾 林绞矫坷.                             
+G0675  僇僙僢僩偑僙僢僩偝傟偰偄傑偣傫丅 嫙媼嵞奐儃僞儞傪墴偟偰偔偩偝偄丅                            
+G0675  The cassette is not set.  Press the RESTART button.                                          
+G0675  垂舶ゼ砞﹚穝杆秙                                                                   
+G0675  晶片盒未设定，按重新装片钮                                                                   
+G0675  墨技飘啊 霖厚登绢 乐瘤 臼嚼聪促. 犁矫累滚瓢阑 喘矾 林绞矫坷.                                 
+G0676  僄儗儀乕僞晹僇僶乕偑奐偄偰偄傑偡丅 嫙媼嵞奐儃僞儞傪墴偟偰偔偩偝偄丅                          
+G0676  The elevator cover is opened.  Press the RESTART button.                                     
+G0676  狜诀籠秨穝杆秙                                                                     
+G0676  升降机盖开，按重新装片钮                                                                     
+G0676  郡饭海捞磐何 目滚 凯覆. 犁矫累 滚瓢阑 喘矾 林绞矫坷.                                         
+G0677  嫙媼嵞奐儃僞儞傪墴偟偰偔偩偝偄丅                                                             
+G0677  Press the RESTART button.                                                                    
+G0677  叫穝杆秙                                                                               
+G0677  请按重新装片钮                                                                               
+G0677  犁矫累滚瓢阑 喘矾 林绞矫坷.                                                                  
+G0678  埵抲曄峏僨乕僞偑戝偒偡偓傑偡丅                                                               
+G0678  Position change data is large.                                                               
+G0678  竚跑把计筁                                                                             
+G0678  位置变更参数过大                                                                             
+G0678  困摹函版单捞磐啊 呈公 女聪促.                                                                
+G0679  儚乕僋僄僢僕偵僿傾儔僀儞傪崌傢偣偰丄ENTER儃僞儞傪墴偟偰壓偝偄丅                              
+G0679  Align hairline to workpiece edge and press ENTER.                                            
+G0679  膀非絬籔娩絫秸非ENTER秙                                                            
+G0679  基准线与加工物边缘调准，按ENTER钮                                                            
+G0679  况农咖瘤俊 庆绢扼牢阑 嘎冕 饶 ENTER滚瓢阑 喘矾 林绞矫坷.                                     
+G0680  僙僢僩傾僢僾埵抲偑埨掕偟傑偣傫丅                                                             
+G0680  Setup position is unstable.                                                                  
+G0680  代蔼竚ぃ﹚                                                                               
+G0680  测高位置不安定                                                                               
+G0680  悸诀困摹啊 阂救沥 钦聪促.                                                                    
+G0681  僄儗儀乕僞晹僇僶乕偑奐偄偰偄傑偡丅 僇僶乕傪暵傔偰COVER OP/CL傪墴偟偰壓偝偄丅                 
+G0681  Elevator cover is opened. Shut the cover and hit the COVER OP/CL.                            
+G0681  狜籠秨盢ㄤ闽超COVER OP/CL秙                                                        
+G0681  升降台盖开，将其关闭，按COVER OP/CL钮                                                        
+G0681  郡饭海捞磐何 目滚 凯覆. 目滚甫 摧篮 饶 COVER OP/CL滚瓢阑 喘矾 林绞矫坷.                      
+G0682  僶乕僐乕僪擣幆奐巒偟傑偟偨丅                                                                 
+G0682  Bar code recognition started.                                                                
+G0682  兵絏醚秨﹍                                                                               
+G0682  条形码识别开始                                                                               
+G0682  官内靛牢侥阑 矫累沁嚼聪促.                                                                   
+G0683  僶乕僐乕僪擣幆廔椆偟傑偟偨丅                                                                 
+G0683  Bar code recognition completed.                                                              
+G0683  兵絏醚Ч拨                                                                               
+G0683  条形码识别完毕                                                                               
+G0683  官内靛牢侥阑 辆丰沁嚼聪促.                                                                   
+G0684  僾儘僙僗僐儞僩儘乕儖僥乕僽儖偵僨乕僞傪僙僢僩偟偰壓偝偄丅                                     
+G0684  Set data in process control table.                                                           
+G0684  叫美ず砞﹚把计                                                                         
+G0684  请在工艺表内设定参数                                                                         
+G0684  橇肺技胶 牧飘费矾 抛捞喉俊 单捞磐甫 技飘 秦 林绞矫坷.                                        
+G0685  僟僀僞乕僎僢僩偺僄儞僩儕乕傪峴偭偰壓偝偄丅                                                   
+G0685  Execute DIE target entry.                                                                    
+G0685  DIEヘ夹絋﹚                                                                                  
+G0685  DIE目标确定                                                                                  
+G0685  DIE鸥百 浚飘府甫 角青 秦 林绞矫坷.                                                           
+G0686  僟僀僞乕僎僢僩偺嵞僄儞僩儕乕傪峴偭偰壓偝偄丅                                                 
+G0686  Execute DIE target re-entry.                                                                 
+G0686  DIEヘ夹絋﹚                                                                                
+G0686  DIE目标再确定                                                                                
+G0686  DIE鸥百阑 促矫 浚飘府 秦 林绞矫坷.                                                           
+G0687  僗僩儕乕僩傾僕儍僗僩偼掅攞偱峴偭偰壓偝偄丅                                                   
+G0687  Street adjust should be done in Low magnification.                                           
+G0687  睲秈︽ち澄笵秸俱                                                                     
+G0687  清在低倍下进行切割道调整                                                                     
+G0687  胶飘府飘焊沥篮 历硅啦俊辑 角青 秦 林绞矫坷.                                                  
+G0688  僀儞僗儁僋僔儑儞僗僥乕僕偵儚乕僋傪僙僢僩偟傑偟偨丅                                           
+G0688  The workpiece is set on the inspection stage.                                                
+G0688  竚浪代                                                                           
+G0688  加工物已放置检测台                                                                           
+G0688  牢胶蒲记 胶抛捞瘤俊 况农甫 技飘沁嚼聪促.                                                     
+G0689  愗嶍悈傾僀僪儕儞僌拞偱偡丅                          屻偵嵞奐偟偰壓偝偄丅                     
+G0689  Cutting water idling is not finished. Wait          to restart.                              
+G0689  ち澄铆﹚代刚ゼЧΘ                                祔秨                                 
+G0689  切割水稳定测试未完成                                稍后再开                                 
+G0689  例昏荐 酒捞甸傅吝 涝聪促.                           饶俊 犁矫累 窍技夸.                      
+G0690  C/T僶僉儏乕儉傪ON偟傑偟偨丅(僄儕傾1)                                                         
+G0690  Chuck vacuum ON.(AREA1)                                                                      
+G0690  痷矪ON篈  (AREA1)                                                                
+G0690  工作台真空处于ON状态  (AREA1)                                                                
+G0690  C/T硅浓阑 ON沁嚼聪促. (困摹1)                                                                
+G0691  C/T僶僉儏乕儉傪ON偟傑偟偨丅(僄儕傾2)                                                         
+G0691  Chuck vacuum ON.(AREA2)                                                                      
+G0691  痷矪ON篈  (AREA2)                                                                
+G0691  工作台真空处于ON状态  (AREA2)                                                                
+G0691  C/T硅浓阑 ON沁嚼聪促. (困摹2)                                                                
+G0692  C/T僶僉儏乕儉傪ON偟傑偟偨丅(僄儕傾3)                                                         
+G0692  Chuck vacuum ON.(AREA3)                                                                      
+G0692  痷矪ON篈  (AREA3)                                                                
+G0692  工作台真空处于ON状态  (AREA3)                                                                
+G0692  C/T硅浓阑 ON沁嚼聪促. (困摹3)                                                                
+G0693  C/T僶僉儏乕儉傪ON偟傑偟偨丅(僄儕傾4)                                                         
+G0693  Chuck vacuum ON.(AREA4)                                                                      
+G0693  痷矪ON篈  (AREA4)                                                                
+G0693  工作台真空处于ON状态  (AREA4)                                                                
+G0693  C/T硅浓阑 ON沁嚼聪促. (困摹4)                                                                
+G0694  C/T僶僉儏乕儉傪OFF偟傑偟偨丅(僄儕傾1)                                                        
+G0694  Chuck vacuum off.(AREA1)                                                                     
+G0694  痷矪OFF篈  (AREA1)                                                               
+G0694  工作台真空处于OFF状态  (AREA1)                                                               
+G0694  C/T硅浓阑 OFF沁嚼聪促. (困摹1)                                                               
+G0695  C/T僶僉儏乕儉傪OFF偟傑偟偨丅(僄儕傾2)                                                        
+G0695  Chuck vacuum off.(AREA2)                                                                     
+G0695  痷闽超  (AREA2)                                                                      
+G0695  工作台真空関閉  (AREA2)                                                                      
+G0695  C/T硅浓阑 OFF沁嚼聪促. (困摹2)                                                               
+G0696  C/T僶僉儏乕儉傪OFF偟傑偟偨丅(僄儕傾3)                                                        
+G0696  Chuck vacuum off.(AREA3)                                                                     
+G0696  痷矪OFF篈  (AREA3)                                                               
+G0696  工作台真空处于OFF状态  (AREA3)                                                               
+G0696  C/T硅浓阑 OFF沁嚼聪促. (困摹3)                                                               
+G0697  C/T僶僉儏乕儉傪OFF偟傑偟偨丅(僄儕傾4)                                                        
+G0697  Chuck vacuum off.(AREA4)                                                                     
+G0697  痷矪OFF篈  (AREA4)                                                               
+G0697  工作台真空处于OFF状态  (AREA4)                                                               
+G0697  C/T硅浓阑 OFF沁嚼聪促. (困摹4)                                                               
+G0698  C/T偵儚乕僋偑偁傝傑偣傫丅(僄儕傾1)                                                           
+G0698  No workpiece on chuck table.(AREA1)                                                          
+G0698  礚  (AREA1)                                                                    
+G0698  工作台上无加工物  (AREA1)                                                                    
+G0698  C/T俊 况农啊 绝嚼聪促. (困摹1)                                                               
+G0699  C/T偵儚乕僋偑偁傝傑偣傫丅(僄儕傾2)                                                           
+G0699  No workpiece on chuck table.(AREA2)                                                          
+G0699  礚  (AREA2)                                                                    
+G0699  工作台上无加工物  (AREA2)                                                                    
+G0699  C/T俊 况农啊 绝嚼聪促. (困摹2)                                                               
+G0700  C/T偵儚乕僋偑偁傝傑偣傫丅(僄儕傾3)                                                           
+G0700  No workpiece on chuck table.(AREA3)                                                          
+G0700  礚  (AREA3)                                                                    
+G0700  工作台上无加工物  (AREA3)                                                                    
+G0700  C/T俊 况农啊 绝嚼聪促. (困摹3)                                                               
+G0701  C/T偵儚乕僋偑偁傝傑偣傫丅(僄儕傾4)                                                           
+G0701  No workpiece on chuck table.(AREA4)                                                          
+G0701  礚  (AREA4)                                                                    
+G0701  工作台上无加工物  (AREA4)                                                                    
+G0701  C/T俊 况农啊 绝嚼聪促. (困摹4)                                                               
+G0702  僗僞乕僩嬛巭偵側偭偰偄傑偡丅儂僗僩偐傜偺巜帵偱僗僞乕僩壜擻偲側傝傑偡丅                       
+G0702  Not allowed to start. Can start by the instruction from the host.                            
+G0702  ち澄秨﹍砆窽ゎ  酚HOSTボち澄秨﹍                                                 
+G0702  切割开始被禁止  按照HOST的指示，切割开始可能                                                 
+G0702  矫累 陛瘤 汲沥 吝.龋胶飘俊辑狼 瘤矫肺 矫累啊瓷窍霸 邓聪促.                                   
+G0703  BCR偵傛傝恘愭弌偟検傪撉傒崬傑偣偰壓偝偄丅                                                    
+G0703  Read blade exposure amount data using barcode reader.                                        
+G0703  パBCR弄秖                                                                              
+G0703  由BCR读出出刃量                                                                              
+G0703  BCR肺 朝场 辨捞甫 涝仿 秦 林绞矫坷.                                                          
+G0704  帺摦愻忩儌乕僪傪奐巒偟傑偡丅                                                                 
+G0704  AUTO CLEAN MODE START                                                                        
+G0704  笆睲瑍家Α秨﹍                                                                             
+G0704  自动清洗模式开始                                                                             
+G0704  坷配努赴葛靛甫 矫累沁嚼聪促.                                                                 
+G0705  帺摦愻忩儌乕僪傪掆巭偟傑偡丅                                                                 
+G0705  AUTO CLEAN MODE STOP                                                                         
+G0705  笆睲瑍家Α氨ゎ                                                                             
+G0705  自动清洗模式停止                                                                             
+G0705  坷配努赴葛靛甫 沥瘤沁嚼聪促.                                                                 
+G0706  忋抜僇僙僢僩廔椆偟傑偟偨丅                                                                   
+G0706  Upper cassette finished.                                                                     
+G0706  琿垂舶ЧΘ                                                                               
+G0706  上段晶片盒完成                                                                               
+G0706  惑窜 墨技飘甫 辆丰沁嚼聪促.                                                                  
+G0707  壓抜僇僙僢僩廔椆偟傑偟偨丅                                                                   
+G0707  Lower cassette finished.                                                                     
+G0707  琿垂舶ЧΘ                                                                               
+G0707  下段晶片盒完成                                                                               
+G0707  窍窜 墨技飘甫 辆丰沁嚼聪促.                                                                  
+G0708  僀儞僗儁僋僔儑儞僗僥乕僕偵儚乕僋偑偁傝傑偡丅                                                 
+G0708  There is a workpiece on the inspection stage.                                                
+G0708  浪代柑Τ                                                                             
+G0708  检测台里有加工物                                                                             
+G0708  牢胶蒲记胶抛捞瘤俊 况农啊 乐嚼聪促.                                                          
+G0709  僀儞僗儁僋僔儑儞僗僥乕僕偵儚乕僋偑偁傝傑偣傫丅                                               
+G0709  No workpiece on the inspection stage.                                                        
+G0709  浪代柑⊿Τ                                                                           
+G0709  检测台里没有加工物                                                                           
+G0709  牢胶蒲记胶抛捞瘤俊 况农啊 绝嚼聪促.                                                          
+G0710  僀儞僗儁僋僔儑儞僗僥乕僕偵儚乕僋傪僙僢僩偱偒傑偣傫丅(枖偼丄僙僢僩偡傞儚乕僋偑偁傝傑偣傫丅)   
+G0710  Cannot set workpiece on the inspection stage.                                                
+G0710  浪代柑礚猭杆                                                                       
+G0710  检测台里加工物无法装入                                                                       
+G0710  牢胶蒲记胶抛捞瘤俊 况农 技飘阂啊.(肚绰 技飘且 况农绝澜.)                                     
+G0711  僇僙僢僩堏嵹拞偺偨傔丄僼儖僆乕僩拞巭偼峴偊傑偣傫丅                                           
+G0711  Pick up a cassette it and change it and am the inside.                                       
+G0711  垂舶簿笆い笆礚猭いゎ                                                                 
+G0711  晶片盒移动中，全自动无法中止                                                                 
+G0711  墨技飘啊 捞悼吝捞骨肺 钱坷配甫 吝瘤且 荐 绝嚼聪促.                                           
+G0712  忋抜僇僙僢僩偵懳墳偡傞僨僶僀僗僨乕僞偑尒偮偐傝傑偣傫丅庢傝彍偄偰偔偩偝偄丅                   
+G0712  Device data of upper cassette is not found. Remove workpiece.                                
+G0712  癸莱琿垂舶ち澄把计礚猭т  叫                                               
+G0712  对应上段晶片盒的切割参数无法找到  请取出加工物                                               
+G0712  惑窜 墨技飘俊 措览且 叼官捞胶 单捞磐荐 绝澜. 况农 力芭夸噶.                                  
+G0713  壓抜僇僙僢僩偵懳墳偡傞僨僶僀僗僨乕僞偑尒偮偐傝傑偣傫丅庢傝彍偄偰偔偩偝偄丅                   
+G0713  Device data of lower cassette is not found. Remove workpiece.                                
+G0713  癸莱琿垂舶ち澄把计礚猭т  叫                                               
+G0713  对应下段晶片盒的切割参数无法找到  请取出加工物                                               
+G0713  窍窜 墨技飘俊 措览 啊瓷 茄 叼官捞胶 单捞磐 惯斑阂啊. 况农甫 力芭 秦 林绞矫坷.                
+G0714  僀儞僗儁僋僔儑儞僗僥乕僕偵張棟拞偺儚乕僋傪僙僢僩偟傑偡丅                                     
+G0714  Set this workpiece to inspection stage.                                                      
+G0714  杆浪代                                                                           
+G0714  加工物装入物检测台                                                                           
+G0714  牢胶蒲记胶抛捞瘤俊 贸府吝牢 况农甫 技飘钦聪促.                                               
+G0715  F1儃僞儞偱應掕寢壥偑婰榐偝傟傑偡丅                                                           
+G0715  Press F1 button to register the result.                                                      
+G0715  F1秙魁代﹚挡狦                                                                           
+G0715  按F1钮纪录测定结果                                                                           
+G0715  F1滚瓢栏肺 螟沥搬苞啊 扁废邓聪促.                                                            
+G0716  僙僢僩傾僢僾働乕僽儖傪奜偟偰壓偝偄丅                                                         
+G0716  Remove cable for setup.                                                                      
+G0716  代蔼筿苐                                                                                 
+G0716  取下测高电缆                                                                                 
+G0716  悸诀纳捞喉阑 都绢 林绞矫坷.                                                                  
+G0717  僾儘僙僗僐儞僩儘乕儖僥乕僽儖偵僨乕僞偑愝掕偱偒傑偣傫丅                                       
+G0717  Can not set data in process control table.                                                   
+G0717  美北礚猭砞﹚                                                                           
+G0717  工艺控制表无法设定                                                                           
+G0717  橇肺技胶 牧飘费矾 抛捞喉俊 单捞磐甫 汲沥且 荐 绝嚼聪促.                                      
+G0718  愗嶍悈傪弮悈偵愗傝懼偊偰壓偝偄丅                                                             
+G0718  Change cut liquid in deionized water.                                                        
+G0718  盢ち澄传                                                                             
+G0718  将切割水换为纯水                                                                             
+G0718  例昏荐甫 鉴荐肺 官层林绞矫坷.                                                                
+G0719  愗嶍悈偑弮悈偵愗傝懼傢傝傑偟偨丅                                                             
+G0719  Cut liquid was replaced by deionized water.                                                  
+G0719  ち澄传                                                                             
+G0719  切割水已换为纯水                                                                             
+G0719  例昏荐啊 鉴荐肺 官差菌嚼聪促.                                                                
+G0720  愗嶍悈偑巗悈偵愗傝懼傢傝傑偟偨丅                                                             
+G0720  Cut liquid was replaced by city water.                                                       
+G0720  ち澄传ㄓ                                                                           
+G0720  切割水已换为自来水                                                                           
+G0720  例昏荐啊 矫荐肺 官差菌嚼聪促.                                                                
+G0721  僇僢僩埵抲偑堎忢偱偡丅                                                                       
+G0721  Cut position is not center.                                                                  
+G0721  ち澄竚钵盽                                                                                 
+G0721  切割位置异常                                                                                 
+G0721  钠泼困摹啊 捞惑钦聪促.                                                                       
+G0722  僨僶僀僗僨乕僞傪曄姺拞偱偡丅                                                                 
+G0722  Device data is being conversed.                                                              
+G0722  ち澄把计跑い                                                                               
+G0722  切割参数变更中                                                                               
+G0722  叼官捞胶 单捞磐甫 函券 吝涝聪促.                                                             
+G0723  僨僶僀僗僨乕僞曄姺傪廔椆偟傑偟偨丅                                                           
+G0723  Device data conversion completed.                                                            
+G0723  ち澄把计跑Ч拨                                                                             
+G0723  切割参数变更完毕                                                                             
+G0723  叼官捞胶 单捞磐 函券阑 辆丰沁嚼聪促.                                                         
+G0724  倀倁徠幩偺椵愊帪娫偑儕僙僢僩偝傟傑偟偨丅                                                     
+G0724  UV light accumulate time is reset.                                                           
+G0724  UV酚甮仓璸丁砆睲箂                                                                     
+G0724  UV照射的累计时间已被清零                                                                     
+G0724  UV炼荤 穿利矫埃捞 府悸登菌嚼聪促.                                                            
+G0725  傕偆堦夞俥俆儃僞儞傪墴偡偲丄倀倁徠幩偺椵愊帪娫偑儕僙僢僩偝傟傑偡丅                           
+G0725  UV LIGHT ACCUMULATE TIME BE RESET.                                                           
+G0725  UV酚甮仓璸丁睲箂                                                                         
+G0725  UV照射的累计时间清零                                                                         
+G0725  茄锅 歹 F5滚瓢阑 穿福搁 UV炼荤 穿利矫埃捞 府悸邓聪促.                                        
+G0726  UV傾乕儉偺儚乕僋傪傾儞儘乕僪偟偰壓偝偄丅                                                     
+G0726  Unload workpiece from UV arm.                                                                
+G0726  盢UV羥                                                                         
+G0726  将UV臂上的加工物取下                                                                         
+G0726  UV鞠狼 况农甫 攫肺靛 秦 林绞矫坷.                                                            
+G0727  怴偟偄僪儗僢僒乕儃乕僪偑僙僢僩偝傟傑偟偨丅                                                   
+G0727  A new dresser board is set.                                                                  
+G0727  穝縤狾杆                                                                               
+G0727  新磨刀板已安装                                                                               
+G0727  货肺款 靛饭辑焊靛啊 技飘登菌嚼聪促.                                                          
+G0728  怴偟偄僪儗僢僒乕儃乕僪偵偰嵞奐偟傑偡丅START儃僞儞傪墴偟偰壓偝偄丅                            
+G0728  Start over with new dresser board, press START button.                                       
+G0728  Start over with new dresser board, press START button.                                       
+G0728  Start over with new dresser board, press START button.                                       
+G0728  货肺款 靛饭辑焊靛肺 犁矫累. START滚瓢阑 喘矾 林绞矫坷.                                       
+G0729  僪儗僢僒乕儃乕僪偺愝掕偑堎忢偱偡丅                                                           
+G0729  Dress Board setting is not acceptable.                                                       
+G0729  Dress Board setting is not acceptable.                                                       
+G0729  Dress Board setting is not acceptable.                                                       
+G0729  靛饭辑 焊靛狼 汲沥捞 捞惑钦聪促.                                                             
+G0730  儚乕僋僄僢僕偑慛柧偵側傞傛偆偵挷惍偟偰丄ENTER儃僞儞傪墴偟偰壓偝偄丅                          
+G0730  Adjust slice value to set work edge become clearly and press ENTER.                          
+G0730  盢娩絫秸俱睲捶ENTER秙                                                              
+G0730  将加工物边缘调整清晰，按ENTER钮                                                              
+G0730  况农咖瘤啊 急疙秦瘤档废 炼沥 饶 ENTER滚瓢阑 喘矾 林绞矫坷.                                   
+G0731  僀儞僨僢僋僗僠僃僢僋傪峴偭偰壓偝偄丅                                                         
+G0731  Execute index check.                                                                         
+G0731  叫龟︽˙秈浪代                                                                               
+G0731  请实行步进检测                                                                               
+G0731  牢郸胶眉农甫 角青 秦 林绞矫坷.                                                               
+G0732  慡偰偺C/T僶僉儏乕儉傪OFF偟傑偟偨丅                                                           
+G0732  All chuck vacuum off.                                                                        
+G0732  ┮Τ痷OFF                                                                            
+G0732  所有工作台真空OFF                                                                            
+G0732  葛电 C/T硅浓阑 OFF沁嚼聪促.                                                                  
+G0733  慡偰偺C/T僶僉儏乕儉傪ON偟傑偟偨丅                                                            
+G0733  All chuck vacuum on.                                                                         
+G0733  ┮Τ痷ON                                                                             
+G0733  所有工作台真空ON                                                                             
+G0733  葛电 C/T硅浓阑 ON沁嚼聪促.                                                                   
+G0734  儚乕僋僴儞僪儔偺僿僢僪傪戅旔偝偣偰壓偝偄丅                                                   
+G0734  Retreat workpiece handler head.                                                              
+G0734  盢穐笲杆竚繷场簿秨                                                                     
+G0734  将加工物搬运装置头部移开                                                                     
+G0734  况农勤甸矾狼 庆靛甫 摹况林绞矫坷.                                                            
+G0735  僶僉儏乕儉億儞僾偺埑椡晄懌偱偡丅                                                             
+G0735  Pressure lack of vacuum pump.                                                                
+G0735  痷溃ぃì                                                                               
+G0735  真空泵压力不足                                                                               
+G0735  硅浓七橇狼 拘仿捞 何练钦聪促.                                                                
+G0736  倀倁徠搙偑壓尷抣儕儈僢僩偵堷偭偐偐傝傑偟偨丅                                                 
+G0736  UV lamp illuminance low.                                                                     
+G0736  UV縊酚甮                                                                                 
+G0736  UV灯照射度低                                                                                 
+G0736  UV炼档啊 撤嚼聪促.                                                                           
+G0737  傾儔乕儉僉儍儞僙儖偟傑偟偨丅儕僇僶儕乕張棟偟偰壓偝偄丅                                       
+G0737  弊把番菥賯祩軅祩絹B囟兽匕張棟偟偰壓偝偄丅                                                    
+G0737  牡厨秆埃叫確矪瞶                                                                         
+G0737  警报解除，请恢复处理                                                                         
+G0737  舅恩阑 秒家沁嚼聪促. 府目滚府 贸府甫 秦 林绞矫坷.                                            
+G0738  岤傒應掕埵抲偑儘乕僞儕傾乕儉偲姳徛偟傑偡丅僨乕僞傪曄峏偟偰壓偝偄丅                           
+G0738  Thickness measurement position interferes rotary arm. Change data.                           
+G0738  代玴竚籔锣羥疉叫┘跑把计                                                           
+G0738  测厚位置与回转臂干涉，请彼变更参数                                                           
+G0738  滴膊 螟沥 困摹啊 肺磐府鞠苞 埃挤登绊 乐澜. 单捞磐 函版 夸噶.                                 
+G0739  帯嬶僶僉儏乕儉傪ON偟偰壓偝偄丅                                                               
+G0739  Turn ON sub-chuck table vacuum.                                                              
+G0739  ゴ秨Жㄣ痷                                                                                 
+G0739  打开夹具真空                                                                                 
+G0739  JIG硅浓阑 ON秦 林绞矫坷.                                                                     
+G0740  帯嬶傪ON偟傑偟偨丅                                                                           
+G0740  Sub-chuck Table vacuum ON.                                                                   
+G0740  Жㄣ痷矪ON篈                                                                           
+G0740  夹具真空处于ON状态                                                                           
+G0740  JIG甫 ON沁嚼聪促.                                                                            
+G0741  帯嬶偑偁傝傑偣傫丅                                                                           
+G0741  No sub-chuck table.                                                                          
+G0741  ⊿ΤЖㄣ                                                                                     
+G0741  没有夹具                                                                                     
+G0741  JIG啊 绝嚼聪促.                                                                              
+G0742  帯嬶傪OFF偟傑偟偨丅                                                                          
+G0742  Sub-chuck Table vacuum OFF.                                                                  
+G0742  痷矪超篈い                                                                       
+G0742  工作盤真空処於閉状態中                                                                       
+G0742  JIG甫 OFF沁嚼聪促.                                                                           
+G0743  奜晹斃憲憰抲 EM 怣崋偑OFF偵側傝傑偟偨丅                                                      
+G0743  EM SIGNAL IS OFF (EXTERNAL HANDLING SYSTEM)                                                  
+G0743  场穐笲杆竚痷OFF                                                                          
+G0743  外部搬运装置真空OFF                                                                          
+G0743  寇何馆价厘摹 EM脚龋啊 OFF登菌嚼聪促.                                                         
+G0744  埵抲寛傔斀揮僽儘僢僋傪ON偟偰壓偝偄丅                                                         
+G0744  埵抲寛傔斀揮剔郫競餙N偟偰壓偝偄丅                                                            
+G0744  盢﹚は锣遏ゴ秨                                                                             
+G0744  将定位反转块打开                                                                             
+G0744  困摹搬沥 馆傈喉废阑 ON秦 林绞矫坷.                                                           
+G0745  埵抲寛傔斀揮僽儘僢僋傪ON偟傑偟偨丅                                                           
+G0745  埵抲寛傔斀揮剔郫競餙N偟傑偟偨丅                                                              
+G0745  ﹚は锣遏ゴ秨                                                                             
+G0745  定位反转块已打开                                                                             
+G0745  困摹搬沥 馆傈喉废阑 ON沁嚼聪促.                                                              
+G0746  埵抲寛傔斀揮僽儘僢僋傪OFF偟偰壓偝偄丅                                                        
+G0746  埵抲寛傔斀揮剔郫競餙FF偟偰壓偝偄丅                                                           
+G0746  盢﹚は锣遏闽超                                                                             
+G0746  将定位反转块关闭                                                                             
+G0746  困摹搬沥 馆傈喉废阑 OFF秦 林绞矫坷.                                                          
+G0747  埵抲寛傔斀揮僽儘僢僋傪OFF偟傑偟偨丅                                                          
+G0747  埵抲寛傔斀揮剔郫競餙FF偟傑偟偨丅                                                             
+G0747  ﹚は锣遏闽超                                                                             
+G0747  定位反转块已关闭                                                                             
+G0747  困摹搬沥 馆傈喉废阑 OFF沁嚼聪促.                                                             
+G0748  幉尨揰偵堏摦偟傑偡丅偛拲堄壓偝偄丅                                                           
+G0748  幉尨揰偵堏摦偟傑偡丅偛拲堄壓偝偄丅                                                           
+G0748  禸翴簿笆叫猔種                                                                         
+G0748  轴向原点移动，请注意                                                                         
+G0748  绵盔痢栏肺 捞悼钦聪促.林狼 秦 林绞矫坷.                                                      
+G0749  CH1僇僢僩杮悢僨乕僞偑堎忢偱偡丅僨乕僞偺嵞妋擣傪偟偰壓偝偄丅                                  
+G0749  CH1动臇{悢僨乕僞偑堎忢偱偡丅棉袄偺嵞妋擣傪偟偰壓偝偄丅                                       
+G0749  CH1ち澄兵计把计钵盽叫絋粄把计                                                              
+G0749  CH1切割条数参数异常，请确认参数                                                              
+G0749  盲澄 1 钠扼牢荐 单捞磐 捞惑. 单捞磐甫 犁犬牢 秦 林绞矫坷.                                    
+G0750  CH2僇僢僩杮悢僨乕僞偑堎忢偱偡丅僨乕僞偺嵞妋擣傪偟偰壓偝偄丅                                  
+G0750  CH2动臇{悢僨乕僞偑堎忢偱偡丅僨乕僞偺嵞妋擣傪偟偰壓偝偄丅                                     
+G0750  CH2ち澄兵计把计钵盽叫絋粄把计                                                              
+G0750  CH2切割条数参数异常，请确认参数                                                              
+G0750  盲澄 2 钠扼牢荐 单捞磐 捞惑. 单捞磐甫 犁犬牢 秦 林绞矫坷.                                    
+G0751  CH1僒僽僀儞僨僢僋僗NO丄傾儔僀儊儞僩億僕僔儑儞僨乕僞偑堎忢偱偡丅僨乕僞妋擣偟偰壓偝偄丅        
+G0751  CH1惶薏菝薤附NO丄弊惨菽芜嫁籍菝薨纻獔購韨艂穪B棉袄妋擣偟偰壓偝偄丅                           
+G0751  CH1徊˙秈NO癸非竚把计钵盽  叫絋粄把计                                                  
+G0751  CH1辅助步进NO，对准位置参数异常  请确认参数                                                  
+G0751  盲澄1辑宏牢郸胶NO, 倔扼牢刚飘器瘤记单捞磐 捞惑.单捞磐甫 犬牢 秦 林绞矫坷.                    
+G0752  CH2僒僽僀儞僨僢僋僗NO丄傾儔僀儊儞僩億僕僔儑儞僨乕僞偑堎忢偱偡丅僨乕僞妋擣偟偰壓偝偄丅        
+G0752  CH2惶薏菝薤附NO丄弊惨菽芜嫁籍菝薨纻獔購韨艂穪B棉袄妋擣偟偰壓偝偄丅                           
+G0752  CH2徊˙秈NO癸非竚把计钵盽  叫絋粄把计                                                  
+G0752  CH2辅助步进NO，对准位置参数异常  请确认参数                                                  
+G0752  盲澄2辑宏牢郸胶NO, 倔扼牢刚飘 器瘤记单捞磐 捞惑.单捞磐甫 犬牢 秦 林绞矫坷.                   
+G0753  巆嵽1梡僶僉儏乕儉傪OFF偟傑偟偨丅                                                             
+G0753  Vacuum for remnant 1 turned OFF.                                                             
+G0753  摧1ノ痷闽超                                                                            
+G0753  残材1用真空已关闭                                                                            
+G0753  儡犁 1侩 硅浓阑 OFF沁嚼聪促.                                                                 
+G0754  巆嵽2梡僶僉儏乕儉傪OFF偟傑偟偨丅                                                             
+G0754  Vacuum for remnant 2 turned OFF.                                                             
+G0754  摧2ノ痷闽超                                                                            
+G0754  残材2用真空已关闭                                                                            
+G0754  儡犁 2侩 硅浓阑 OFF沁嚼聪促.                                                                 
+G0755  巆嵽梡僶僉儏乕儉傪OFF偟傑偟偨丅                                                              
+G0755  Vacuum for remnant turned OFF.                                                               
+G0755  摧ノ痷闽超                                                                             
+G0755  残材用真空已关闭                                                                             
+G0755  儡犁侩 硅浓阑 OFF沁嚼聪促.                                                                   
+G0756  巆嵽梡僶僉儏乕儉傪OFF偟偰偐傜START儃僞儞傪墴偟偰壓偝偄丅                                     
+G0756  Press START button after turning off remnant vacuum.                                         
+G0756  闽超摧ノ痷START秙                                                                    
+G0756  关闭残材用真空，按START钮                                                                    
+G0756  儡犁侩 硅浓阑 OFF茄 饶 START滚瓢阑 喘矾 林绞矫坷.                                            
+G0757  儚乕僋僶僉儏乕儉嵪傒偱偡丅埵抲寛傔斀揮僽儘僢僋傪ON偱偒傑偣傫丅                               
+G0757  馨甘薹褝蟼輦艂穪B埵抲寛傔斀揮剔郫競餙N偱偒傑偣傫丅                                         
+G0757  痷ЧΘ礚猭ゴ秨﹚は锣遏                                                                 
+G0757  真空完成，无法打开定位反转块                                                                 
+G0757  况农硅浓肯丰惑怕涝聪促. 困摹搬沥 馆傈喉废阑 ON且 荐 绝嚼聪促.                                
+G0758  栠傝帪偺僴僀僩偑丄僇僢僩帪偺僴僀僩埲壓偵側偭偰偄傑偡丅僨乕僞妋擣偟偰壓偝偄丅                 
+G0758  栠傝帪偺什膫獊A动膸瀭淌材埲壓偵側偭偰偄傑偡丅棉袄妋擣偟偰壓偝偄丅                            
+G0758  癶蔼ゑち澄叫絋粄把计                                                       
+G0758  退出时的刀片高度比切割时低，请确认参数                                                       
+G0758  倒酒哎锭臭捞啊 钠泼矫臭捞焊促 撤嚼聪促. 单捞磐甫 犬牢 秦 林技夸.                             
+G0759  傾儔僀儊儞僩僞乕僎僢僩傪妋擣偟偰壓偝偄丅START/STOP偱懕峴,EXIT偱張棟傪拞巭偟傑偡              
+G0759  Check the alignment target. START/STOP to continue, EXIT to abort.                           
+G0759  叫絋粄癸非ヘ夹START/STOP秙膥尿EXIT秙いゎ矪瞶                                         
+G0759  请确认对准目标，按START/STOP钮继续，按EXIT钮中止处理                                         
+G0759  倔扼牢刚飘 鸥百 犬牢 夸噶. START/STOP栏肺 加青, EXIT肺 贸府吝瘤 钦聪促.                      
+G0760  儚乕僋僄僢僕偑慛柧偵側傞傛偆偵挷惍偟偰丄ENTER儃僞儞傪墴偟偰壓偝偄丅                          
+G0760  Adjust slice value to set work edge become clearly and press ENTER.                          
+G0760  盢娩絫秸俱睲捶ENTER秙                                                              
+G0760  将加工物边缘调整清晰，按ENTER钮                                                              
+G0760  况农咖瘤啊 急疙秦瘤档废 炼沥 饶 ENTER滚瓢阑 喘矾 林绞矫坷.                                   
+G0761  崅攞偱僇僢僩嵞奐偟偰偔偩偝偄丅                                                               
+G0761  After changed to Hi magnification, restart cutting.                                          
+G0761  蔼瞯ち澄秨                                                                           
+G0761  在高倍率下切割再开                                                                           
+G0761  绊硅啦俊辑 钠泼阑 犁矫累 秦 林绞矫坷.                                                        
+G0762  儚乕僋僄僢僕偑慛柧偵側傞傛偆偵挷惍偟偰丄ENTER儃僞儞傪墴偟偰壓偝偄丅                          
+G0762  Adjust slice value to set work edge become clearly and press ENTER.                          
+G0762  盢娩絫秸俱睲捶ENTER秙                                                              
+G0762  将加工物边缘调整清晰，按ENTER键                                                              
+G0762  况农咖瘤啊 急疙秦瘤档废 炼沥 饶 ENTER滚瓢阑 喘矾 林绞矫坷.                                   
+G0763  傾乕儉晹僇僶乕(嵍)傪奐偄偰偔偩偝偄                                                           
+G0763  Open arm section cover (left).                                                               
+G0763  Open arm section cover (left).                                                               
+G0763  Open arm section cover (left).                                                               
+G0763  鞠 何 目滚(哭率)甫 凯绢 林绞矫坷.                                                            
+G0764  儚乕僋傪C/T偵抲偒丄僶僉儏乕儉傪ON偟偰偔偩偝偄                                                
+G0764  Place workpiece on chuck table and turn ON vacuum.                                           
+G0764  Place workpiece on chuck table and turn ON vacuum.                                           
+G0764  Place workpiece on chuck table and turn ON vacuum.                                           
+G0764  况农甫 C/T困俊 初绊, 滚浓阑 ON 秦 林绞矫坷.                                                  
+G0765  儂僗僩僐儅儞僪庴怣 S2F41(WORK_PROCEED)                                                       
+G0765  Received host command S2F41(WORK_PROCEED).                                                   
+G0765  Received host command S2F41(WORK_PROCEED).                                                   
+G0765  Received host command S2F41(WORK_PROCEED).                                                   
+G0765  龋胶飘 疙飞 荐脚 S2F41(WORK_PROCEED).                                                        
+G0766  儂僗僩僐儅儞僪庴怣 S2F41(WORK_SKIP)                                                          
+G0766  Received host command S2F41(WORK_SKIP).                                                      
+G0766  Received host command S2F41(WORK_SKIP).                                                      
+G0766  Received host command S2F41(WORK_SKIP).                                                      
+G0766  龋胶飘 疙飞 荐脚 S2F41(WORK_SKIP).                                                           
+G0767  僶僉儏乕儉傪OFF偟丄儚乕僋傪傾儞儘乕僪偟偰偔偩偝偄                                            
+G0767  Turn OFF vacuum and unload workpiece.                                                        
+G0767  Turn OFF vacuum and unload workpiece.                                                        
+G0767  Turn OFF vacuum and unload workpiece.                                                        
+G0767  滚浓 OFF 窍矫绊, 况农甫 攫肺靛 秦 林绞矫坷.                                                  
+G0768  奜晹斃憲傾乕儉傑偨偼帯嬶偑僥乕僽儖忋偵偁傝傑偡丅                                             
+G0768  External transfer arm or jig on table.                                                       
+G0768  External transfer arm or jig on table.                                                       
+G0768  External transfer arm or jig on table.                                                       
+G0768  寇何 馆价 鞠 趣篮 瘤弊啊 抛捞喉 困俊 乐嚼聪促.                                               
+G0769  懕峴偡傞偵偼僇僶乕傪暵偠偰偔偩偝偄丅傾儞儘乕僪偡傞偵偼僶僉儏乕儉OFF偟偰偔偩偝偄              
+G0769  Close covers to continue. Turn off vacuum to unload.                                         
+G0769  Close covers to continue. Turn off vacuum to unload                                          
+G0769  Close covers to continue. Turn off vacuum to unload                                          
+G0769  Close covers to continue. Turn off vacuum to unload                                          
+G0770  [PLC]愙懕偟傑偟偨                                                                            
+G0770  [PLC] Connected.                                                                             
+G0770  [PLC] Connected.                                                                             
+G0770  [PLC] Connected.                                                                             
+G0770  [PLC]立加窍看嚼聪促.                                                                         
+G0771  [PLC]愗抐偟傑偟偨                                                                            
+G0771  [PLC] Disconnected.                                                                          
+G0771  [PLC] Disconnected.                                                                          
+G0771  [PLC] Disconnected.                                                                          
+G0771  [PLC]瞒窜窍看嚼聪促.                                                                         
+G0772  Lot Id傪擖椡偟偰偔偩偝偄丅                                                                   
+G0772  Enter lot ID.                                                                                
+G0772  Enter lot ID.                                                                                
+G0772  Enter lot ID.                                                                                
+G0772  lot ID甫 涝仿窍咯 林绞矫坷.                                                                  
+G0773  捛壛僶僉儏乕儉傪ON偟偰壓偝偄丅                                                               
+G0773  Turn ON additional vacuum.                                                                   
+G0773  Turn ON Additional vacuum.                                                                   
+G0773  Turn ON Additional vacuum.                                                                   
+G0773  眠啊 滚浓阑 ON 窍咯 林绞矫坷.                                                                
+G0774  捛壛僶僉儏乕儉傪ON偟傑偟偨丅                                                                 
+G0774  Additional vacuum ON.                                                                        
+G0774  Additional vacuum ON.                                                                        
+G0774  Additional vacuum ON.                                                                        
+G0774  眠啊 滚浓阑 ON 窍看嚼聪促.                                                                   
+G0775  捛壛僶僉儏乕儉傪ON偱偒傑偣傫	                                                                
+G0775  Additional vacuum cannot be turned ON.                                                       
+G0775  Additional vacuum cannot be turned ON.                                                       
+G0775  Additional vacuum cannot be turned ON.                                                       
+G0775  眠啊 滚浓捞 ON 登瘤 臼嚼聪促.                                                                
+G0776  捛壛僶僉儏乕儉傪OFF偟傑偟偨丅                                                                
+G0776  Additional vacuum OFF.                                                                       
+G0776  Additional vacuum OFF.                                                                       
+G0776  Additional vacuum OFF.                                                                       
+G0776  眠啊 滚浓阑 OFF 窍看嚼聪促.                                                                  
+G0777  [PLC]愙懕偑幐攕偟傑偟偨                                                                      
+G0777  [PLC] Connection failure.                                                                    
+G0777  [PLC] Connection failure.                                                                    
+G0777  [PLC] Connection failure.                                                                    
+G0777  [PLC]立加俊 角菩窍看嚼聪促.                                                                  
+G0778                                                                                               
+G0778                                                                                               
+G0778                                                                                               
+G0778                                                                                               
+G0778                                                                                               
+G0779                                                                                               
+G0779                                                                                               
+G0779                                                                                               
+G0779                                                                                               
+G0779                                                                                               
+G0780                                                                                               
+G0780                                                                                               
+G0780                                                                                               
+G0780                                                                                               
+G0780                                                                                               
+G0781                                                                                               
+G0781                                                                                               
+G0781                                                                                               
+G0781                                                                                               
+G0781                                                                                               
+G0782                                                                                               
+G0782                                                                                               
+G0782                                                                                               
+G0782                                                                                               
+G0782                                                                                               
+G0783                                                                                               
+G0783                                                                                               
+G0783                                                                                               
+G0783                                                                                               
+G0783                                                                                               
+G0784  [PLC]愙懕偟偰偄傑偣傫丅                                                                      
+G0784  [PLC] Not communicating.                                                                     
+G0784  [PLC] Not Communicating.                                                                     
+G0784  [PLC] Not Communicating.                                                                     
+G0784  [PLC]立加登绢乐瘤 臼嚼聪促.                                                                  
+G0785  [PLC]僨乕僞偺彂偒崬傒偑幐攕偟傑偟偨                                                          
+G0785  [PLC] Failed to write data.                                                                  
+G0785  [PLC] Failed to write data.                                                                  
+G0785  [PLC] Failed to write data.                                                                  
+G0785  [PLC]单捞磐 静扁俊 角菩窍看嚼聪促.                                                           
+G0786  [PLC]僨乕僞傪撉傒庢偭偰偄傑偡...                                                             
+G0786  [PLC] Reading data...                                                                        
+G0786  [PLC] Reading data...                                                                        
+G0786  [PLC] Reading data...                                                                        
+G0786  [PLC]单捞磐甫 佬绊 乐嚼聪促...                                                               
+G0787  [PLC]僨乕僞偺撉傒庢傝偑幐攕偟傑偟偨                                                          
+G0787  [PLC] Failed to read data.                                                                   
+G0787  [PLC] Failed to read data.                                                                   
+G0787  [PLC] Failed to read data.                                                                   
+G0787  [PLC]单捞磐 佬扁俊 角菩窍看嚼聪促.                                                           
+G0788  [PLC]捠怣僞僀儉傾僂僩丅揹尮嵞搳擖偟偰壓偝偄丅                                                
+G0788  [PLC] Communication timeout. Restart machine.                                                
+G0788  [PLC] Communication timeout. Restart machine.                                                
+G0788  [PLC] Communication timeout. Restart machine.                                                
+G0788  [PLC]烹脚 鸥烙坷滚. 傈盔阑 促矫 持绢林绞矫坷.                                                
+G0789                                                                                               
+G0789                                                                                               
+G0789                                                                                               
+G0789                                                                                               
+G0789                                                                                               
+G0790                                                                                               
+G0790                                                                                               
+G0790                                                                                               
+G0790                                                                                               
+G0790                                                                                               
+G0791                                                                                               
+G0791                                                                                               
+G0791                                                                                               
+G0791                                                                                               
+G0791                                                                                               
+G0792                                                                                               
+G0792                                                                                               
+G0792                                                                                               
+G0792                                                                                               
+G0792                                                                                               
+G0793  僽儗乕僪僴僀僩曗惓検惂尷偵側偭偰偄傑偡丅NCS傪峴偭偰偔偩偝偄丅                                
+G0793  Reached blade height correction amount limit. Execute NCS.                                   
+G0793  笷干タ,叫穝代蔼.                                                                   
+G0793  Reached blade height correction amount limit. Execute NCS.                                   
+G0793  Reached blade height correction amount limit. Execute NCS.                                   
+G0794                                                                                               
+G0794                                                                                               
+G0794                                                                                               
+G0794                                                                                               
+G0794                                                                                               
+G0795                                                                                               
+G0795                                                                                               
+G0795                                                                                               
+G0795                                                                                               
+G0795                                                                                               
+G0796                                                                                               
+G0796                                                                                               
+G0796                                                                                               
+G0796                                                                                               
+G0796                                                                                               
+G0797  Z1僽儗乕僪昳庬偑堘偄傑偡丅僽儗乕僪傪妋擣偟偰壓偝偄丅                                         
+G0797  Incorrect Z1 blade type. Check blade.                                                        
+G0797  Incorrect Z1 blade type. Check blade.                                                        
+G0797  Incorrect Z1 blade type. Check blade.                                                        
+G0797  Z1 喉饭捞靛 前辆捞 撇赋聪促. 喉饭捞靛甫 犬牢秦林绞矫坷.                                      
+G0798  Z2僽儗乕僪昳庬偑堘偄傑偡丅僽儗乕僪傪妋擣偟偰壓偝偄丅                                         
+G0798  Incorrect Z2 blade type. Check blade.                                                        
+G0798  Incorrect Z2 blade type. Check blade.                                                        
+G0798  Incorrect Z2 blade type. Check blade.                                                        
+G0798  Z2 喉饭捞靛 前辆捞 撇赋聪促. 喉饭捞靛甫 犬牢秦林绞矫坷.                                      
+G0799                                                                                               
+G0799                                                                                               
+G0799                                                                                               
+G0799                                                                                               
+G0799                                                                                               
+G0800  僇乕僼僠僃僢僋僨乕僞偑偁傝傑偣傫丅                                                           
+G0800  No kerf check data.                                                                          
+G0800  No kerf check data.                                                                          
+G0800  No kerf check data.                                                                          
+G0800  目橇眉农 单捞磐啊 绝嚼聪促.                                                                  
+G0801  傾僀僪儕儞僌傪峴偭偰壓偝偄丅                                                                 
+G0801  Perform idling.                                                                              
+G0801  Perform idling.                                                                              
+G0801  Perform idling.                                                                              
+G0801  酒捞甸傅阑 秦林绞矫坷.                                                                       
+G0802  嶌嬈幰僐乕僪傪撉傒庢偭偰壓偝偄丅                                                             
+G0802  Read worker ID.                                                                              
+G0802  Read worker ID.                                                                              
+G0802  Read worker ID.                                                                              
+G0802  累诀磊 ID内靛甫 佬绢 林绞矫坷.                                                               
+G0803  僨僶僀僗僨乕僞傪僋儕傾偟偰壓偝偄丅                                                           
+G0803  Clear device data.                                                                           
+G0803  Clear device data.                                                                           
+G0803  Clear device data.                                                                           
+G0803  叼官捞胶 单捞磐甫 努府绢 秦 林绞矫坷.                                                        
+G0804  儔僢僋ID傪撉傒庢偭偰偔偩偝偄丅                                                               
+G0804  Read Rack ID.                                                                                
+G0804  Read rack ID.                                                                                
+G0804  Read rack ID.                                                                                
+G0804  发 ID甫 佬绢 林绞矫坷.                                                                       
+G0805  僨僶僀僗僨乕僞傪撉傒庢偭偰壓偝偄丅                                                           
+G0805  Read device data.                                                                            
+G0805  Read device data.                                                                            
+G0805  Read device data.                                                                            
+G0805  叼官捞胶 单捞磐甫 佬绢林绞矫坷.                                                              
+G0806  僨乕僞傪僙僢僩偟偰壓偝偄丅                                                                   
+G0806  Set device data lot No.                                                                      
+G0806  Set device data lot No.                                                                      
+G0806  Set device data lot No.                                                                      
+G0806  单捞磐甫 技泼秦 林绞矫坷.                                                                    

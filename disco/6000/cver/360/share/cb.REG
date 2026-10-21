@@ -1,0 +1,16 @@
+REGEDIT4
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\DSD]
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\DSD\CompactGEM]
+"CurrentVersion"="1.00"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\DSD\CompactGEM\1.00]
+"Language"="Japanese"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\DSD\CompactGEM\1.00\Folder]
+"Share"="c:\\Disco\\6000\\Cver\\360\\Share"
+"Execute"="c:\\Disco\\6000\\Cver\\360\\BIN"
+"Temp"="c:\\Temp"
+"Log"="c:\\temp"
+

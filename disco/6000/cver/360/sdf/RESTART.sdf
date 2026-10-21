@@ -1,0 +1,39 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+INCLUDE=$INC_ALL_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+
+%%5 CmdToIPU "DISPLAY -1",%%5 CmdToIPU "wndset hide"
+%%6 SetMinPanel		! Opepane 数値
+!--- Rollback機能：Rollback.flgを作成し、再起動要求のウィンドウを表示
+DLLNORTN rollbackNotice showRestartDlg DICER
+
+@MAIN
+DISABLE *0A,*0B
+DISABLE *01,*02,*03,*04,*05,*06,*07,*08,*09,*10
+
+DISABLE *54,*55
+DISABLE *56
+DISABLE	ENT
+
+!@FIELD.JAPANESE
+!^L01,^F01,300,220,450, 40,"装置を再起動して下さい",FONT4
+!@FIELD.S_CHINESE
+!^L01,^F01,300,220,450, 40,"ﾇ・ﾘﾆ雎ｸ",FONT4
+!@FIELD.T_CHINESE
+!^L01,^F01,300,220,450, 40,"ｽﾐｭｫｱﾒｳ]ｳﾆ",FONT4
+!@FIELD.KOREAN
+!^L01,^F01,300,220,450, 40,"ﾀ蠧｡ｸｦ ﾀ邀箏ｿ ﾇﾘ ﾁﾖｼｼｿ・",FONT4
+!@FIELD
+!^L01,^F01,300,220,450, 40,"Please Restart the machine.",FONT4
+!
+!@FIELD.COMMON
+!^F01,    ,  5,  0,1005,508,,FONT4
+!^F02,    ,867,  0, 143,508,,FONT4
+
+@FKEY
+
+@END

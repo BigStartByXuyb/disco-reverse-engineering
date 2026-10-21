@@ -1,0 +1,7 @@
+ALU_RIMG_SIZE[2] = { 640, 480 } $Now
+ALU_RIMG_CENTER[2] = { 320, 240 } $Now
+ALU_MAIN_WND_RECT[4] = { 15, 105, 512, 480 } $Now
+ALU_DISP_WND0_RECT[4] = { 0, 0, 500, 380 } $Now
+CT_POSM = 0 $Now
+ALI_PATRN_SEL[16] = { "A", "AandB", "AorB", "AB", "ABM", "EDGE", "EDGE2", "", "", "", "", "", "", "", "", "" } $Now
+HASH_ALU_DAT_BACKUP_0 = "5c1eaa7f7fdc3ff2ee70a769b0438423ff2a5240" $Now

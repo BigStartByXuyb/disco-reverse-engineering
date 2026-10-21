@@ -1,0 +1,133 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=TEMPTABLE.SDM
+INCLUDE=$INC_AUX_ONLY:1
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE	*01,*02,*03,*05,*06,*07,*08,*10
+DISABLE *04,*09
+
+ENABLE  *54,*55
+DISABLE *56
+ENABLE	ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0, 1260,  40,"Thermistor setting",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,^L00,100,400, 200, 20,"ÉXÉsÉìÉhÉãäƒéãÉÇÅ[Éh",
+^L02,^L01,100,430, 280, 20,"â∑ìxè„è∏ó¶ÇÃËáíl",
+^L03,^L02,100,490, 200, 20,"ÉäÉ~ÉbÉgÉGÉâÅ[Ëáíl",
+^L04,^L03,100,520, 200, 20,"ÉäÉ~ÉbÉgÉèÅ[ÉjÉìÉOËáíl",
+
+^L11,^L01,430,400, 670, 20,"(0:ó‚ãpêÖÉtÉçÅ[É`ÉFÉbÉJ\,  1:ó‚ãpêÖÉtÉçÅ[É`ÉFÉbÉJÅ{â∑ìxäƒéã\,  2:â∑ìxäƒéã)"
+^L20,^L02,405,455,  40, 20,"Åé"
+^L21,^L03,405,490,  40, 20,"Åé"
+^L22,^L04,405,520,  40, 20,"Åé"
+
+@FIELD.S_CHINESE
+^L00,,  5,  0, 1260,  40,"Thermistor setting",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,^L00,100,400, 200, 20,"Spindle monitoring Mode",
+^L02,^L01,100,430, 280, 20,"Temperature rise rate threshold",
+^L03,^L02,100,490, 200, 20,"Limit error threshold",
+^L04,^L03,100,520, 200, 20,"Limit warning threshold",
+
+^L11,^L01,430,400, 670, 20,"(0:Flow Sensor\, 1:Flow Sensor+Temperature\,  2:Temperature)"
+^L20,^L02,405,455,  40, 20,"°Ê"
+^L21,^L03,405,490,  40, 20,"°Ê"
+^L22,^L04,405,520,  40, 20,"°Ê"
+
+@FIELD.T_CHINESE
+^L00,,  5,  0, 1260,  40,"Thermistor setting",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,^L00,100,400, 200, 20,"Spindle monitoring Mode",
+^L02,^L01,100,430, 280, 20,"Temperature rise rate threshold",
+^L03,^L02,100,490, 200, 20,"Limit error threshold",
+^L04,^L03,100,520, 200, 20,"Limit warning threshold",
+
+^L11,^L01,430,400, 670, 20,"(0:Flow Sensor\, 1:Flow Sensor+Temperature\,  2:Temperature)"
+^L20,^L02,405,455,  40, 20,"¢J"
+^L21,^L03,405,490,  40, 20,"¢J"
+^L22,^L04,405,520,  40, 20,"¢J"
+
+@FIELD.KOREAN
+^L00,,  5,  0, 1260,  40,"Thermistor setting",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,^L00,100,400, 200, 20,"Spindle monitoring Mode",
+^L02,^L01,100,430, 280, 20,"Temperature rise rate threshold",
+^L03,^L02,100,490, 200, 20,"Limit error threshold",
+^L04,^L03,100,520, 200, 20,"Limit warning threshold",
+
+^L11,^L01,430,400, 670, 20,"(0:Flow Sensor\, 1:Flow Sensor+Temperature\,  2:Temperature)"
+^L20,^L02,405,455,  40, 20,"°…"
+^L21,^L03,405,490,  40, 20,"°…"
+^L22,^L04,405,520,  40, 20,"°…"
+
+@FIELD
+^L00,,  5,  0, 1260,  40,"Thermistor setting",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,^L00,100,400, 200, 20,"Spindle monitoring Mode",
+^L02,^L01,100,430, 280, 20,"Temperature rise rate threshold",
+^L03,^L02,100,490, 200, 20,"Limit error threshold",
+^L04,^L03,100,520, 200, 20,"Limit warning threshold",
+
+^L11,^L01,430,400, 670, 20,"(0:Flow Sensor\, 1:Flow Sensor+Temperature\,  2:Temperature)"
+^L20,^L02,405,455,  40, 20,"Åé"
+^L21,^L03,405,490,  40, 20,"Åé"
+^L22,^L04,405,520,  40, 20,"Åé"
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+
+!ÉOÉäÉbÉhÇÃê›íË
+^G02,,100, 50,606,316,10,3,COL,,FONT2,FONT10
+
+!ï\ëËÇÃê›íË(é¿ç€Ç…ÇÕï\é¶Ç≥ÇÍÇ‹ÇπÇÒ)
+^X01,^G02,COL,"B "
+^X61,^G02,COL,"Base Vol"
+^X02,^G02,COL,"Base Temp"
+
+^X15,^G02,ROW,"#0  "
+^X16,^G02,ROW,"#1  "
+^X17,^G02,ROW,"#2  "
+^X18,^G02,ROW,"#3  "
+^X19,^G02,ROW,"#4  "
+^X20,^G02,ROW,"#5  "
+^X21,^G02,ROW,"#6  "
+^X22,^G02,ROW,"#7  "
+^X23,^G02,ROW,"#8  "
+^X24,^G02,ROW,"#9 "
+
+^X48,^G02,HIGH,300,440,440,440,440,440,440,440,440,440,440
+^X49,^G02,WIDTH,3000,2001,2000,2000
+
+!ì¸óÕÉfÅ[É^
+^R30,^G02,THERMISTOR_B,N,8,*,
+^R43,^G02,THERMISTOR_BVOL,N,8,*,
+^R31,^G02,THERMISTOR_BTEMP,N,8,*,
+
+^T01,^L01,300,395, 100, 25,TEMP_SPNDL_MODE,N,4.1,*,0,,RYL,GE=0,LE=2
+^T02,^L02,160,450, 100, 25,TEMP_FROM_DEG,N,4.1,10,0,,RYL,,,
+^L10,^T02,265,455,  40, 20,"  -"
+^T12,^T02,300,450, 100, 25,TEMP_TO_DEG,N,4.1,10,0,,RYL,,,
+^T03,^L03,300,485, 100, 25,TEMP_SPNDL_LIMIT,N,4.1,10,0,,RYL,,,
+^T04,^L04,300,515, 100, 25,TEMP_SPNDL_WARN,N,4.1,10,0,,RYL,,,
+
+@FKEY
+^*54,MENU ANALOG1.SDF
+^ENT,UPDATE_VM,%%0 RunCmd "COMMON SET_ANALOG",%%1 DmWrite "$ENV_DATA MAKER DAT $ENV_DDF MAKER DDF"
+
+
+^B16,=^*54
+^B15,=^ENT
+
+@END

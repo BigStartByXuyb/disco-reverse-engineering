@@ -1,0 +1,57 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>E0019: 净化气供给圧力不足。<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>检出内容</h4></th>
+				<td width="500">洁净空气的供给压力低于传感器临界值设定画面[6.6]的空气压力下限值</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>检测时机</h4></th>
+				<td width="500">常时检测</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>检出后机器的动作</h4></th>
+				<td width="500">Z轴退避到上端，主轴停止旋转。<br/>X轴返回到显微镜下。Y、θ轴减速停止。切割水停止供给。</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>异常内容及<br/>确认部位</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">异常情况</th>
+							<th width="150">原因</th>
+							<th width="150">处理</th>
+						</tr>
+						<tr>
+							<td rowspan="2">当供给的空气压力低于空气压力下限值时，检测出故障</td>
+							<td rowspan="2">供给空气的压力降低</td>
+							<td>确认供给的空气压力</td>
+						</tr>
+						<tr>
+							<td>确认供给空气的管路有无堵塞或折断</td>
+						</tr>
+						<tr>
+							<td rowspan="2">当供给的空气压力在空气压力下限值以上时，发生故障</td>
+							<td>空气压力下限值不良</td>
+							<td>将空气压力的下限值设定值修改为0.2 MPa</td>
+						</tr>
+						<tr>
+							<td>压力传感器不良</td>
+							<td>更换压力传感器<br/>与本公司服务部联系</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>错误发生后的<br/>恢复步骤</h4></th>
+				<td width="500">（1）取消警报<br/>（2）按下画面中的『传感器』按钮，显示传感器状况画面<br/>（3）确认空气压力是否为0.5 MPa<br/>（4）执行系统初始化</td>
+			</tr>
+		</table>
+	</body>
+</html>

@@ -1,0 +1,140 @@
+! Created with toSDsfm(ver.1.00)
+!_OP_IR New file
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=FOCUS_ZSET.SDM
+INCLUDE=$INC_INDEX_THETA_ENA:1
+INCLUDE=$INC_INDEX_JOG_ENA:1
+INCLUDE=$INC_INDEX_CST_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+INCLUDE=SP_Panel.sdf
+
+NCMP #SET_FOCUS_SDF 0 && NSET SET_FOCUS_SDF 1 , SSET PREV_FOCUS_SDF $PRIV_SDF
+%%5 CmdToIPU "wndset show",%%5 CmdToIPU "wndsize -1",%%5 CmdToIPU "DISPLAY 0 0 1"
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE	*02,*03,*04,*05,*07,*08,*09
+DISABLE	*01,*06,*10
+
+ENABLE	*13,*16
+DISABLE	*11,*12,*14,*15,*17,*18,*19,*20
+
+ENABLE	*54,*55
+DISABLE *56
+DISABLE	ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"ÉtÉHÅ[ÉJÉXí≤êÆ(ZSET)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,    ,660, 80, 170,  20,"å∞î˜ãæî{ó¶",
+^L02,^L01,660,110, 170,  20,"é≤åªç›à íu",
+
+^L03,    ,670,360, 205,  20,"AFäJénà íuÉIÉtÉZÉbÉg"
+^L04,^L03,680,380, 150,  20,"",FONT1
+
+!å∞î˜ãæâÊëúâ∫ÇÃSP_PanelÇ÷à⁄ìÆ
+!^B22,, 915,370, 134,  70,"É^Å[ÉQÉbÉgà íuÇ…AF"
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"Ωπæ‡µ˜’˚(ZSET)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,    ,660, 80, 170,  20,"œ‘Œ¢æµ±∂¬ ",
+^L02,^L01,660,110, 170,  20," Position",
+
+^L03,    ,670,360, 205,  20,"Offset start position",FONT1
+^L04,^L03,680,380, 150,  20," downward",FONT1
+
+!å∞î˜ãæâÊëúâ∫ÇÃSP_PanelÇ÷à⁄ìÆ
+!^B22,"AF at Target\n\n height"
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"µJ∂ZΩ’æ„(ZSET)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,    ,660, 80, 170,  20,"≈„∑L√Ë≠ø≤v",
+^L02,^L01,660,110, 170,  20," Position",
+
+^L03,    ,670,360, 205,  20,"Offset start position",FONT1
+^L04,^L03,680,380, 150,  20," downward",FONT1
+
+!å∞î˜ãæâÊëúâ∫ÇÃSP_PanelÇ÷à⁄ìÆ
+!^B22,"AF at Target\n\n height"
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"∆˜ƒøΩ∫ ¡∂¿˝(ZSET)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,    ,660, 80, 170,  20,"«ˆπÃ∞Ê πË¿≤",
+^L02,^L01,660,110, 170,  20," Position",
+
+^L03,    ,670,360, 205,  20,"Offset start position",FONT1
+^L04,^L03,680,380, 150,  20," downward",FONT1
+
+!å∞î˜ãæâÊëúâ∫ÇÃSP_PanelÇ÷à⁄ìÆ
+!^B22,"AF at Target\n\n height"
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Focus Adjustment(ZSET)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,    ,660, 80, 170,  20,"Magnification",
+^L02,^L01,660,110, 170,  20," Position",
+
+^L03,    ,670,360, 205,  20,"Offset start position",FONT1
+^L04,^L03,680,380, 150,  20," downward",FONT1
+
+!å∞î˜ãæâÊëúâ∫ÇÃSP_PanelÇ÷à⁄ìÆ
+!^B22,"AF at Target\n\n height"
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!IPUògè„ï”,ç∂ï”,â∫ï”,âEï”
+^L70,, 91, 50,  562,    9,"",,0,,,"NBK"
+^L71,^L70, 91, 50,   25,  498,"",,0,,,"NBK"
+^L72,^L70, 91,539,  562,    9,"",,0,,,"NBK"
+^L73,^L70,628, 50,   25,  498,"",,0,,,"NBK"
+
+!^B11,^F02,872, 20,134, 70,"Start",FONT7
+!^B12,^F02,872,100,134, 70,"Stop",FONT7
+!^B13,^F02,872,180,134, 70,"",FONT7
+!^B14,^F02,872,260,134, 70,"",FONT7
+!Enter
+!^B15,^F02,872,340,134, 70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+^L05,^L02,670,145,  20,  25,"X",
+^L06,^L05,670,180,  20,  25,"Z",
+^L07,^L06,670,215,  20,  25,"Y",
+
+^T01,^L01,830, 75,  45,  25,ALU_MAG_NOW,S,2,*,2,,,
+^T02,^L05,690,140, 100,  25,COUNTER_X,N,8.4,MM,2,,RYL,,
+^T03,^L06,690,175, 100,  25,COUNTER_Z,N,8.4,MM,2,,RYL,,
+^T04,^L07,690,210, 100,  25,COUNTER_Y,N,8.4,MM,2,,RYL,,
+
+^L08,^T02,795,145,  45,  20,MM[0],
+^L09,^T03,795,180,  45,  20,MM[0],
+^L10,^T04,795,215,  45,  20,MM[0],
+
+^T05,^L03,690,400, 100,  25,INDEX_Z,N,8.4,MM,0,,RYL,,
+!SET Z
+^B01,^T05,800,380,  50,  50,"Z",FONT4,3010,
+!zero clr
+^B02,,915,190, 134,  70,"",FONT6,20200,1000
+!device set
+^B03,^B02,915,280, 134,  70,"",FONT6,21590,1000
+
+@FKEY
+^*54, NSET SET_FOCUS_SDF 0 , MENU $PREV_FOCUS_SDF
+!^ENT,
+^B01,%%0 WMAuto "INDEX SETZ",READ_VMTEXT
+^B02,NSET AUTO_T_FLAG 0,%%0 WMAuto "INDEX CLRZ",%%0 WMAuto "INDEX CLR"
+^B03,NSET AUTO_T_FLAG 0,UPDATE_VM,%%0 WMAuto "INDEX DEVZ",%%1 DmWrite "$ENV_DEV $DEV_NO $MAC_MODE $ENV_DDF DEVICE DDF",NSET COMMENT 65
+
+!å∞î˜ãæâÊëúâ∫ÇÃSP_PanelÇ÷à⁄ìÆ
+!^B22,%%0 WMAuto "FOCUS KERF_T"
+
+^B16,=^*54
+!^B15,=^ENT
+
+@END

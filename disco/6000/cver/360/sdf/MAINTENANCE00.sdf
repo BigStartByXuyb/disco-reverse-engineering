@@ -1,0 +1,83 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=Maintenance00.SDM
+INCLUDE=$INC_ALL_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+
+! 画面表示
+DLLNORTN MaintDll.dll CreateMaintView "10\,120\,855\,475" "570\,250" "FALSE"
+! 画像用VM変数展開
+DLLNORTN MaintDll.dll IconSet "MAINTENANCE00.SDF"
+! Opepane消す
+%%6 SetMinPanel
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE	*01,*02,*03,*04,*05,*06,*07,*08,*09,*10
+
+ENABLE  *54,*56
+
+! メンテナンス中にターミナルボタンは禁止
+DISABLE *60,ENT
+
+@FIELD.JAPANESE
+! ━━━━━━━━━━ JAPANESE ━━━━━━━━━━
+^L00,,  5,  0,1260,  40,"点検画面	(7.8)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,355,240, 465,  50,"	[点検済み項目数/総点検項目数]",FONT3,0,,5,,
+^L02,^L01,420,380, 200,  20,"最終点検日",FONT5,
+
+@FIELD.S_CHINESE
+! ━━━━━━━━━━ S_CHINESE  ━━━━━━━━━━
+^L00,,  5,  0,1260,  40,"Maintenance Package main	(7.8)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,355,240, 465,  50,"[Checked/AllCheck]",FONT3,0,,5,,
+^L02,^L01,420,380, 200,  20,"Last Maintenance Day",FONT5,
+
+@FIELD.T_CHINESE
+! ━━━━━━━━━━ T_CHINESE  ━━━━━━━━━━
+^L00,,  5,  0,1260,  40,"Maintenance Package main	(7.8)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,355,240, 465,  50,"[Checked/AllCheck]",FONT3,0,,5,,
+^L02,^L01,420,380, 200,  20,"Last Maintenance Day",FONT5,
+
+@FIELD.KOREAN
+! ━━━━━━━━━━ KOREAN  ━━━━━━━━━━
+^L00,,  5,  0,1260,  40,"Maintenance Package main	(7.8)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,355,240, 465,  50,"[Checked/AllCheck]",FONT3,0,,5,,
+^L02,^L01,420,380, 200,  20,"Last Maintenance Day",FONT5,
+
+@FIELD
+! ━━━━━━━━━━ ENGLISH  ━━━━━━━━━━
+^L00,,  5,  0,1260,  40,"Maintenance Package main	(7.8)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,355,240, 465,  50,"[Checked/AllCheck]",FONT3,0,,5,,
+^L02,^L01,420,380, 200,  20,"Last Maintenance Day",FONT5,
+
+@FIELD.COMMON
+! ━━━━━━━━━━ COMMON   ━━━━━━━━━━
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^I01,^F01,330,100, 70, 70,$MENT_IMAGE[11]:7
+^L03,^I01,420,110, 620,  50,$MENT_MESSAGE:7,FONT4,0,,4,,
+^L04,^L01,595,200,  30,  40,"/" ,FONT4,0,,5,,
+^L05,^L04,545,200,  30,  40,#MODULE_NUM[1]:7,FONT4,0,,5,,
+^L06,^L04,635,200,  30,  40,#MODULE_NUM[0]:7,FONT4,0,,5,,
+
+^T02,^L02,620,375, 150,  25,MENT_LAST_DAY:7,S,,,2,,RBL,, ,FONT1
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT0,1216
+!Start
+^B11,^L01,420,290, 350,  64,"",FONT5,$MENT_IMAGE[12]:7
+
+
+@FKEY
+^*56,NSET MAINT_SCREEN_WAIT:7 1, UPDATE_VM, DLLRTN MaintDll.dll CreateSeq && DLLNORTN MaintDll CleanUpView, MENU MAINTENANCELOG_RUNWAIT.SDF || NSET MAINT_SCREEN_WAIT:7 0
+^*54,DLLNORTN MaintDll CleanUpDll, MENU MENU70.SDF
+
+^B11,=^*56
+^B16,=^*54
+
+
+@LOOP
+
+@END
+

@@ -1,0 +1,49 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>E1135: 切割部後方的蓋子打開<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>檢出內容</h4></th>
+				<td width="500">切割部後蓋的安全開關接收到了相關信號</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>檢測時機</h4></th>
+				<td width="500">在X、Y、Z、θ、清洗軸、下部操作架、上部操作架動作期間檢測。</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>檢出後機器的動作</h4></th>
+				<td width="500">Z軸退避到上端。主軸停止旋轉。<br/>X、Y、θ、清洗軸、下部操作架的驅動立即停止。<br/>上部操作架在一個週期的動作後停止。切割水停止。</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>異常內容及<br/>確認部位</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">異常情況</th>
+							<th width="150">原因</th>
+							<th width="150">處理</th>
+						</tr>
+						<tr>
+							<td rowspan="2">在罩蓋關閉的狀態下仍然發生了故障</td>
+							<td>安全開關不良</td>
+							<td>更換安全開關。<br/>與本公司服務部門聯繫</td>
+						</tr>
+						<tr>
+							<td>傳感器接線斷線</td>
+							<td>與本公司服務部門聯繫</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>故障發生後的<br/>恢復步驟</h4></th>
+				<td width="500">（1）關閉切割部後蓋<br/>（2）取消警報<br/>（3）按下『START』按鈕繼續作業或按下『EXIT』按鈕中止作業</td>
+			</tr>
+		</table>
+	</body>
+</html>

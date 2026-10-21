@@ -1,0 +1,880 @@
+
+;		６０００シリーズ　デバイスデファインデータ
+;
+;------------------------------------------------------------------------------
+;
+;	デバイスデータ
+;
+DEV_ID			= "MM-SAMPLE" $Now					;312,ID,ID,ID,30,
+PSPEC_NO		= "0" $Now					;312,ﾌﾟﾘｶｯﾄ ｽﾍﾟｯｸ No.,預切割過程 Ｎｏ．,Precut process No.,1,
+UNIT_DEV		= "MM" $Now					;312,単位,単位,Unit,5,MM,INCH,
+SPNDL_REV		= 30000 $Now					;312,ｽﾋﾟﾝﾄﾞﾙ回転数 Z1,旋転軸轉速 Z1,Spindle rev. Z1,5,*,6000,#SPNDL_MAX,!rpm,
+SPNDL_REV2		= 30000 $Now					;312,ｽﾋﾟﾝﾄﾞﾙ回転数 Z2,旋転軸轉速 Z2,Spindle rev. Z2,5,*,6000,#SPNDL_MAX,!rpm,
+CUT_MODE[10]		= {"A","A","A","A","A","","","","",""} $Now		;312,ｶｯﾄﾓｰﾄﾞ,切割方式,Cut mode,9,A,B,A_UP,B_ZKEEP,SUB_INDEX,SICH,
+CUT_PROC[10]		= {"Z1","Z1","Z1","Z1","Z1","","","","",""} $Now	;312,ｶｯﾄ方法,切割方法,Cut method,5,Z1,Z2,DUAL,STEP,SICH,
+CUT_PAT			= "ROUND" $Now					;312,ﾜｰｸ形状(ROUND=円形 SQUARE=方形),Work shape,Work shape,7,ROUND,SQUARE,
+WORK_SIZER		= 300000000 $Now				;312,ﾜｰｸｻｲｽﾞ(円形ﾜｰｸ),Work size(ROUND),Work size(ROUND),7.3,MM,0,#WORK_MAX,!$MM[0],
+WORK_SIZE1[10]		= {0,0,0,0,0,0,0,0,0,0} $Now 				;312,ﾜｰｸｻｲｽﾞ(方形 CH1),Work size(SQUARE CH1),Work size(SQUARE CH1),7.3,MM,0,#WORK_MAX,!$MM[0],
+WORK_SIZE2[10]		= {0,0,0,0,0,0,0,0,0,0} $Now 				;312,ﾜｰｸｻｲｽﾞ(方形 CH2),Work size(SQUARE CH2),Work size(SQUARE CH2),7.3,MM,0,#WORK_MAX,!$MM[0],
+WORK_THICK		= 600000 $Now					;312,ﾜｰｸ厚さ,晶片厚度,Work thickness,6.3,MM,!$MM[0],
+TAPE_THICK		= 70000 $Now					;312,ﾃｰﾌﾟ厚さ,膠片厚度,Tape thickness,6.3,MM,!$MM[0],
+INDEX_CH1		= 5000000 $Now					;312,ｲﾝﾃﾞｯｸｽ CH1,晶粒尺寸 CH1,Index CH1,8.4,MM,0,#WORK_MAX,!$MM[0],
+INDEX_CH2		= 5000000 $Now					;312,ｲﾝﾃﾞｯｸｽ CH2,晶粒尺寸 CH2,Index CH2,8.4,MM,0,#WORK_MAX,!$MM[0],
+INDEX_CH3		= 0 $Now					;312,ｲﾝﾃﾞｯｸｽ CH3,晶粒尺寸 CH3,Index CH1,8.4,MM,0,#WORK_MAX,!$MM[0],
+INDEX_CH4		= 0 $Now					;312,ｲﾝﾃﾞｯｸｽ CH4,晶粒尺寸 CH4,Index CH2,8.4,MM,0,#WORK_MAX,!$MM[0],
+CT_VACON_SEQ		= 1 $Now					;314,CTバキュームOnシーケンス
+CT_VACON_WAIT_TIME	= 0 $Now					;314,CTバキュームOn後の待ち時間
+CCD_PRESS		= "NO" $Now					;314,高圧切削水ﾕﾆｯﾄ,高圧切削水,High-pressure cutting water,4,YES,NO,
+DEV_2FLUIDS		= "NO" $Now					;314,ｶｯﾄ部2流体洗浄ﾉｽﾞﾙ,Mixed cleaning fluid nozzle,Mixed cleaning fluid nozzle,4,YES,NO,
+;  カット部２流体ノズル
+CLMP_CT			= "YES" $Now					;315,ﾌﾚｰﾑｸﾗﾝﾌﾟ,工作盤取物手機能,C/T frame clamp,4,YES,NO,
+CH1_HEI[10] 		= {50000,0,0,0,0,0,0,0,0,0} $Now		;315,ﾌﾞﾚｰﾄﾞﾊｲﾄ CH1 Z1,刀片高度 CH1 Z1,Blade height CH1 Z1,8.3,MM,0,5000000,SI,!$MM[0],
+CH2_HEI[10] 		= {0,0,0,0,0,0,0,0,0,0} $Now			;3152,ﾌﾞﾚｰﾄﾞﾊｲﾄ CH2 Z1,刀片高度 CH2 Z1,Blade height CH2 Z1,8.3,MM,0,5000000,SI,!$MM[0],
+CH3_HEI[10] 		= {0,0,0,0,0,0,0,0,0,0} $Now			;3153,ﾌﾞﾚｰﾄﾞﾊｲﾄ CH3 Z1,刀片高度 CH3 Z1,Blade height CH3 Z1,8.3,MM,0,5000000,SI,!$MM[0],
+CH4_HEI[10] 		= {0,0,0,0,0,0,0,0,0,0} $Now			;3154,ﾌﾞﾚｰﾄﾞﾊｲﾄ CH4 Z1,刀片高度 CH4 Z1,Blade height CH4 Z1,8.3,MM,0,5000000,SI,!$MM[0],
+CH1_HEI2[10]		= {50000,0,0,0,0,0,0,0,0,0} $Now			;315,ﾌﾞﾚｰﾄﾞﾊｲﾄ CH1 Z2,刀片高度 CH1 Z2,Blade height CH1 Z2,8.3,MM,#CUT_PROC_VIEW,5000000,SI,!$MM[0],
+CH2_HEI2[10]		= {0,0,0,0,0,0,0,0,0,0} $Now			;3152,ﾌﾞﾚｰﾄﾞﾊｲﾄ CH2 Z2,刀片高度 CH2 Z2,Blade height CH2 Z2,8.3,MM,#CUT_PROC_VIEW,5000000,SI,!$MM[0],
+CH3_HEI2[10]		= {0,0,0,0,0,0,0,0,0,0} $Now			;3153,ﾌﾞﾚｰﾄﾞﾊｲﾄ CH3 Z2,刀片高度 CH3 Z2,Blade height CH3 Z2,8.3,MM,#CUT_PROC_VIEW,5000000,SI,!$MM[0],
+CH4_HEI2[10]		= {0,0,0,0,0,0,0,0,0,0} $Now			;3154,ﾌﾞﾚｰﾄﾞﾊｲﾄ CH4 Z2,刀片高度 CH4 Z2,Blade height CH4 Z2,8.3,MM,#CUT_PROC_VIEW,5000000,SI,!$MM[0],
+CH1_SPD[10] 		= {100000000,0,0,0,0,0,0,0,0,0} $Now	;315,送り速度 CH1,進刀速度 CH1,Feed speed CH1,8.3,MM,0,#MAX_SPEED[0],SI,!$MMS[0],
+CH2_SPD[10] 		= {0,0,0,0,0,0,0,0,0,0} $Now			;3152,送り速度 CH2,進刀速度 CH2,Feed speed CH2,8.3,MM,0,#MAX_SPEED[0],SI,!$MMS[0],
+CH3_SPD[10] 		= {0,0,0,0,0,0,0,0,0,0} $Now			;3153,送り速度 CH3,進刀速度 CH3,Feed speed CH3,8.3,MM,0,#MAX_SPEED[0],SI,!$MMS[0],
+CH4_SPD[10] 		= {0,0,0,0,0,0,0,0,0,0} $Now			;3154,送り速度 CH4,進刀速度 CH4,Feed speed CH4,8.3,MM,0,#MAX_SPEED[0],SI,!$MMS[0],
+CH1_IDX[10] 		= {0,0,0,0,0,0,0,0,0,0} $Now			;315,ｲﾝﾃﾞｯｸｽ CH1(ｻﾌﾞｲﾝﾃﾞｯｸｽ),晶粒尺寸 CH1(多重尺寸),Index CH1(Sub index),8.4,MM,0,#WORK_MAX,SI,!$MM[0],
+CH2_IDX[10] 		= {0,0,0,0,0,0,0,0,0,0} $Now			;3152,ｲﾝﾃﾞｯｸｽ CH2(ｻﾌﾞｲﾝﾃﾞｯｸｽ),晶粒尺寸 CH2(多重尺寸),Index CH2(Sub index),8.4,MM,0,#WORK_MAX,SI,!$MM[0],
+CH3_IDX[10] 		= {0,0,0,0,0,0,0,0,0,0} $Now			;3153,ｲﾝﾃﾞｯｸｽ CH3(ｻﾌﾞｲﾝﾃﾞｯｸｽ),晶粒尺寸 CH3(多重尺寸),Index CH3(Sub index),8.4,MM,0,#WORK_MAX,SI,!$MM[0],
+CH4_IDX[10] 		= {0,0,0,0,0,0,0,0,0,0} $Now			;3154,ｲﾝﾃﾞｯｸｽ CH4(ｻﾌﾞｲﾝﾃﾞｯｸｽ),晶粒尺寸 CH4(多重尺寸),Index CH4(Sub index),8.4,MM,0,#WORK_MAX,SI,!$MM[0],
+CH1_IDX2[10]		= {0,0,0,0,0,0,0,0,0,0} $Now			;　Y-y距離
+CH2_IDX2[10]		= {0,0,0,0,0,0,0,0,0,0} $Now			;　
+CH3_IDX2[10]		= {0,0,0,0,0,0,0,0,0,0} $Now			;　
+CH4_IDX2[10]		= {0,0,0,0,0,0,0,0,0,0} $Now			;　
+CH1_REP[10] 		= {0,0,0,0,0,0,0,0,0,0} $Now			;315,回数 CH1(ｻﾌﾞｲﾝﾃﾞｯｸｽ),刀数 CH1(多重尺寸),Times CH1(Sub index),3,*,0,999,SI,
+CH2_REP[10] 		= {0,0,0,0,0,0,0,0,0,0} $Now			;3152,回数 CH2(ｻﾌﾞｲﾝﾃﾞｯｸｽ),刀数 CH2(多重尺寸),Times CH2(Sub index),3,*,0,999,SI,
+CH3_REP[10] 		= {0,0,0,0,0,0,0,0,0,0} $Now			;3153,回数 CH3(ｻﾌﾞｲﾝﾃﾞｯｸｽ),刀数 CH3(多重尺寸),Times CH3(Sub index),3,*,0,999,SI,
+CH4_REP[10] 		= {0,0,0,0,0,0,0,0,0,0} $Now			;3154,回数 CH4(ｻﾌﾞｲﾝﾃﾞｯｸｽ),刀数 CH4(多重尺寸),Times CH4(Sub index),3,*,0,999,SI,
+POST_CH[10]		= {0,0,90000000,0,0,0,0,0,0,0} $Now						;315,Θ(ｻﾌﾞｲﾝﾃﾞｯｸｽ),Θ(多重尺寸),Θ(Sub index),7.3,DEG,SICH,!°,
+DIR_CH[10]		= {"REAR","REAR","REAR","REAR","REAR","","","","",""} $Now	;315,ｶｯﾄ方向(ｻﾌﾞｲﾝﾃﾞｯｸｽ),切割方向(多重尺寸),Cut direction(Sub index),6,FRONT,REAR,SICH,
+AXIS_CH[10]		= {"Z1","Z1","Z1","Z1","Z1","","","","",""} $Now	;　カット軸の選択（配列化）
+CUT_CH			= "4321" $Now					;315,ｶｯﾄ順序(ﾁｬﾝﾈﾙ),切割順序(切割面),Cutting ch seq.,4,SICH,
+ALIGN_CH[10]		= {0,0,0,0,0,0,0,0,0,0} $Now			;315,ｱﾗｲﾝ,校準,Cut potision offset,9.4,MM,SICH,!$MM[0],
+SKIP_F_CH[10]		= {0,0,0,0,0,0,0,0,0,0} $Now			;315,ｶｯﾄ禁止範囲 F,切割禁止范圍 F,Noncut area F,4.1,MM,-99999999,99999999,SICH,!$MM[0],
+SKIP_R_CH[10]		= {0,0,0,0,0,0,0,0,0,0} $Now			;315,ｶｯﾄ禁止範囲 R,切割禁止范圍 R,Noncut area R,4.1,MM,-99999999,99999999,SICH,!$MM[0],
+AUTODOWN_L		= 0 $Now					;312,ｵｰﾄﾀﾞｳﾝ(ｽﾍﾟｯｸ長 Z1),自動下降(毎切割長度 Z1),Auto down(Spec. length Z1),8.3,M,!$M[0],
+AUTODOWN_L2		= 0 $Now					;312,ｵｰﾄﾀﾞｳﾝ(ｽﾍﾟｯｸ長 Z2),自動下降(毎切割長度 Z2),Auto down(Spec. length Z2),8.3,M,!$M[0],
+AUTODOWN_Z		= 0 $Now					;312,ｵｰﾄﾀﾞｳﾝ(ﾀﾞｳﾝ量 Z1),自動下降(補償量 Z1),Auto down(Down length Z1),7.4,MM,!$MM[0],
+AUTODOWN_Z2		= 0 $Now					;312,ｵｰﾄﾀﾞｳﾝ(ﾀﾞｳﾝ量 Z2),自動下降(補償量 Z2),Auto down(Down length Z2),7.4,MM,!$MM[0],
+TOTAL_LINE[10]		= {0,0,0,0,0,0,0,0,0,0} $Now			;315,ｶｯﾄ本数,切割刀数,# of cut,4,*,0,999,SICH,
+SETUP_LEN		= 0 $Now					;312,ｵｰﾄｾｯﾄｱｯﾌﾟ 実行間隔(距離) Z1,自動測高 Interval(距離) Z1,Auto setup interval(length) Z1,9.3,M,!$M[0],
+SETUP_COU		= 0 $Now					;312,ｵｰﾄｾｯﾄｱｯﾌﾟ 実行間隔(本数) Z1,自動測高 Interval(刀数) Z1,Auto setup Interval(lines) Z1,5,*,
+SETUP_LEN2		= 0 $Now					;312,ｵｰﾄｾｯﾄｱｯﾌﾟ 実行間隔(距離) Z2,自動測高 Interval(距離) Z2,Auto setup interval(length) Z2,9.3,M,!$M[0],
+SETUP_COU2		= 0 $Now					;312,ｵｰﾄｾｯﾄｱｯﾌﾟ 実行間隔(本数) Z2,自動測高 Interval(刀数) Z2,Auto setup Interval(lines) Z2,5,*,
+SETUP_AUTO		= "NO" $Now					;312,ｶｯﾄ中のｵｰﾄｾｯﾄｱｯﾌﾟ,切割過程中自動測高,Auto setup for cutting,6,YES,NO,BEFORE,HANDLE
+SETUP_WITH		= "NO" $Now					;312,ｾｯﾄｱｯﾌﾟ同期,ｾｯﾄｱｯﾌﾟ同期,ｾｯﾄｱｯﾌﾟ同期,3,Z1,Z2,NO
+WATER_SPDX		= 60000000 $Now					;314,ｴｱｰｶｰﾃﾝ通過速度,工作盤通寸風簾的速度,Air curtain sweep speed,7.3,MM,10000000,#MAX_SPEED[0],!$MMS[0],
+IS_SUB_FIRST[10]	= {"","AUTO","AUTO","AUTO","AUTO","","","","",""} $Now	;315,ｶｯﾄ開始 No.,Cut start No.,Cut start No.,6,SICH,
+COM_WATER			= "YES" $Now												;
+FLOW_SET[8]   = {1500,1000,1000,1000,1500,1000,1000,1000} $Now
+FLOW_ERR[8]   = { 500, 500, 500, 500, 500, 500, 500, 500} $Now
+;
+;	アライメント　データ
+;
+ALI_MODE		= "NORMAL" $Now					;313,ｱﾗｲﾒﾝﾄﾓｰﾄﾞ,校準方式,Alignment mode,8,NORMAL,SPECIAL,
+;ALI_PATRN		= "A" $Now					;313,ｱﾗｲﾒﾝﾄﾊﾟﾀｰﾝ,校準模式,Alignment pattern,6,$ALI_PATRN_SEL[0][14],
+;ENT_PATRN		= "A" $Now					;　ｴﾝﾄﾘｰ時のﾊﾟﾀｰﾝ
+ALU_TIM_LIM 		= 90 $Now					;313,ﾀｲﾑｱｳﾄ,時間有効,Time out,3,*,0,999,!s,
+ALU_RETRY		= 3 $Now					;313,ﾘﾄﾗｲ回数,重新校準次数,Retry count,2,*,0,9,
+ALU_PERCENT 		= 70 $Now					;313,θ合わせ時の振り幅,θ水平校正時的行程,θ adjust stroke,3,*,0,100,!%,
+ALU_LIM_Y 		= 2000 $Now					;313,Ｙ合わせ許容値,Ｙ校準容許値,Y adjust permission,7.4,MM,!$MM[0],
+ALU_LIM_T 		= 2000 $Now					;313,θ合わせ許容値,θ校正容許値,θ adjust permission,7.4,MM,!$MM[0],
+IDX_CHK_X		= 0 $Now					;313,ｲﾝﾃﾞｯｸｽﾁｪｯｸ X (ﾁｯﾌﾟ),跳格検査 X (晶粒),Index check X (die),2,*,
+IDX_CHK_Y		= 0 $Now					;313,ｲﾝﾃﾞｯｸｽﾁｪｯｸ Y (ﾁｯﾌﾟ),跳格検査 Y (晶粒),Index check Y (die),2,*,
+IDX_PER_Y		= 10000 $Now					;313,ｲﾝﾃﾞｯｸｽﾁｪｯｸ許容値,跳格検査許容値,Index check permission,6.3,MM,!$MM[0],
+ALI_ESC_ADJ		= "NO" $Now					;313,ｴｽｹｰﾌﾟﾃﾞｰﾀ自動補正,校準点自動跳随,Escape data auto adjust,4,YES,NO,
+ALU_Q_CH[10]		= {80,80,80,80,80,0,0,0,0,0} $Now		;313,Qしきい値,Ｑ相似比値,Q-level,3,*,0,100,MMSI,!%,
+ALU_ABF_CH[10]		= {0,0,0,0,0,0,0,0,0,0} $Now			;　日立米沢 ｱﾗｲﾒﾝﾄ AandB
+ALU_ABX_CH[10]		= {0,0,0,0,0,0,0,0,0,0} $Now			;　
+ALU_ABY_CH[10] 		= {0,0,0,0,0,0,0,0,0,0} $Now			;　
+ALU_BWX_CH[10] 		= {0,0,0,0,0,0,0,0,0,0} $Now			;　
+ALU_BWY_CH[10] 		= {0,0,0,0,0,0,0,0,0,0} $Now			;　
+ALU_MAG_MAC 		= "LO" $Now					;　ﾃｨｰﾁ時の倍率	(ﾏｸﾛ)
+ALU_MAG_CH[10] 		= {"LO","HI","HI","HI","HI","","","","",""} $Now	;（配列化）
+ALU_TWX_CH[10]	    	= {64,64,64,64,64,0,0,0,0,0} $Now		;313,ｳｨﾝﾄﾞｳｻｲｽﾞX,窗視尺寸Ｘ,Window size X,3,*,0,300,MMSI,!pixel,
+ALU_TWY_CH[10] 		= {64,64,64,64,64,0,0,0,0,0} $Now		;313,ｳｨﾝﾄﾞｳｻｲｽﾞY,窗視尺寸Ｙ,Window size Y,3,*,0,300,MMSI,!pixel,
+ALU_BTX_CH[10] 		= {0,64,64,64,64,0,0,0,0,0} $Now		;　ﾀｰｹﾞｯﾄ･ｳｨﾝﾄﾞｳｻｲｽﾞ（配列化）
+ALU_BTY_CH[10] 		= {0,64,64,64,64,0,0,0,0,0} $Now		;（配列化）
+ALU_OBL_CH[10] 		= {0,0,0,0,0,0,0,0,0,0} $Now		;313,光量（落射）,光源（直射）,Light level dir,3,*,0,100,MMSI,!%,
+ALU_DIR_CH[10] 		= {19,19,19,0,0,0,0,0,0,0} $Now		;313,光量（斜光）,光源（斜射）,Light level obl,3,*,0,100,MMSI,!%,
+ALU_TWX_MAC 		= 40 $Now					;　
+ALU_TWY_MAC 		= 40 $Now					;　
+ALU_BTX_MAC 		= 37 $Now					;　
+ALU_BTY_MAC 		= 37 $Now					;　
+ALU_OBL_MAC 		= 0 $Now					;　
+ALU_DIR_MAC 		= 16 $Now					;　
+HAIR_W_CH[10]		= {51,40,40,40,40,0,0,0,0,0} $Now		;313,ﾍｱﾗｲﾝ幅,基準線寛度,Hairline width,3,*,0,512,MMSI,!pixel,
+FOCUS_TIME		= "MIC" $Now					;313,ﾌｫｰｶｽﾀｲﾐﾝｸﾞ,対焦時机,Focus timing,9,BY_DEVICE,MAC,MIC,MAC_MIC,BY_POINT,
+FOCUS_MODE		= "WORK" $Now					;313,ﾌｫｰｶｽﾓｰﾄﾞ,対焦方式,Focus mode,5,WORK,SHORT,FULL,
+FOCUS_STROK		= 100000 $Now					;313,ﾌｫｰｶｽｽﾄﾛｰｸ,対焦行程,Focus stroke,6.3,MM,0,5000000,!$MM[0],
+FOCUS_STEP		= 50000 $Now					;313,ﾌｫｰｶｽｽﾃｯﾌﾟ,対焦歩距,Focus step,6.3,MM,0,#FOCUS_STROK,!$MM[0],
+FOCUS_DIS		= 0 $Now					;313,BY POINT距離,By Point対焦的距離,By point distance,5.1,MM,!$MM[0],
+FOCUS_OFFSET[2]		= {0,0} $Now					;313,ｵｰﾄｱﾗｲﾒﾝﾄ時のAF基準位置,対焦標準位置,Offset when alignment,6.3,MM,!$MM[0],
+ALU_DX_CH[10]		= {-50886000,-55919000,-74185000,0,0,0,0,0,0,0} $Now			;　ﾃｨｰﾁ位置（配列化）
+ALU_DY_CH[10]		= {-65784200,-65821000,-101058000,0,0,0,0,0,0,0} $Now			;（配列化）
+ALU_DT_CH[10]		= {1255683,1255683,91255859,0,0,0,0,0,0,0} $Now			;（配列化）
+ALU_DX_MAC			= -53895800 $Now													;　
+ALU_DY_MAC			= -1481200 $Now													;　
+ALU_DT_MAC			= 114319 $Now													;　
+ALU_ADJ_CH[10] 		= {0,0,0,0,0,0,0,0,0,0} $Now			;313,ｽﾄﾘｰﾄｱｼﾞｬｽﾄ,切割調整,Street adjust,8.4,MM,MMSI,!$MM[0],
+ALU_ADX_CH[10] 		= {0,98000,134000,0,0,0,0,0,0,0} $Now			;　ｽﾄﾘｰﾄｱｼﾞｬｽﾄﾃﾞｰﾀ(X)（配列化）
+ALU_STR_CH[10] 		= {"","HI","HI","","","","","","",""} $Now		;  ｽﾄﾘｰﾄｱｼﾞｬｽﾄ時倍率（配列化）
+FOCUS_DIR		= 0 $Now					;3133,ｵｰﾄﾌｫｰｶｽ光量（落射）,自動調焦的光源（落射）,Auto focus light level : DIR,3,*,0,100,!%,
+FOCUS_OBL		= 0 $Now					;3133,ｵｰﾄﾌｫｰｶｽ光量（斜光）,自動調焦的光源（斜光）,Auto focus light level : OBL,3,*,0,100,!%,
+ANGLE_DIR		= 0 $Now					;3133,角度認識光量（落射）,角度識別的光源（落射）,Angle light level : DIR,3,*,0,100,!%,
+ANGLE_OBL		= 0 $Now					;3133,角度認識光量（落射）,角度識別的光源（落射）,Angle light level : DIR,3,*,0,100,!%,
+FOCUS_WX		= 0 $Now					;3133,ｵｰﾄﾌｫｰｶｽ範囲 X,自動調焦的光源範囲 X,Auto focus area X,3,*,0,512,!pix.,
+FOCUS_WY		= 0 $Now					;3133,ｵｰﾄﾌｫｰｶｽ範囲 Y,自動調焦的光源範囲 Y,Auto focus area Y,3,*,0,480,!pix.,
+;削除しておきます(アプリケーションレベルで更新ができないため)
+;FOCUS_POS[10]		= {0,0,0,0,0,0,0,0,0,0} $Now			; ﾌｫｰｶｽ位置（Z）0-MAC 1-CH1.......
+OP_ADJ_CALL		= "NO" $Now					; ｽﾄﾘｰﾄｱｼﾞｬｽﾄ機能
+OP_WSIZE_CHK		= "NO" $Now					: ｲﾝﾁｻｲｽﾞﾁｪｯｸ
+;
+;	カーフチェック　データ
+;
+KC_LINE_L		= 0 $Now					;318,ｶｰﾌﾁｪｯｸ頻度（本毎）,検査頻度（刀毎）,Check frequency (every line),4,*,
+KC_LINE_M[10]		= {0,0,0,0,0,0,0,0,0,0} $Now			;318,ﾜｰｸ毎のﾁｪｯｸ頻度（本毎）初回,Check frequency within a wafer (lines)首次,Check frequency within a wafer (lines)First,4,*,SICH,
+KC_LINE_N[10]		= {0,0,0,0,0,0,0,0,0,0} $Now			;318,ﾜｰｸ毎のﾁｪｯｸ頻度（本毎）以降,Check frequency within a wafer (lines)下次,Check frequency within a wafer (lines)Every,4,*,SICH,
+KC_WORK_NO		= 0 $Now					;318,ｶｰﾌﾁｪｯｸ頻度（枚毎）,検査頻度（片毎）,Check frequency (every workpiece),3,*,
+KC_MODE			= "KERF" $Now				;318,ﾁｪｯｸﾓｰﾄﾞ,検査方式,Check mode,12,KERF,OPERATOR,TARGET,KERF_TARGET,
+KC_OBJECT		= "CENTER" $Now					;3188,ﾁｪｯｸ対象,検査対象,Check object,7,CENTER,UPPER,LOWER,
+KC_WIDTH		= 1 $Now					;3188,認識範囲幅,検査范圍,Window width,1,*,
+KC_WIDTH_ONLY_CHIP	= 0 $Now					;3183,認識範囲幅のチッピングのみ
+KC_SENSE[2]		= {2,2} $Now					;3188,ﾁｪｯｸ感度(0敏感 - 3鈍感),検査敏感度(0敏感 - 3鈍感),Sensitivity(0 most - 3 least),1,*,0,3,
+KC_PNT_LIM		= 60 $Now					;318,許容値（点数）Z1,容許値（点数）Z1,Permission (Score) Z1,2,*,
+KC2PNT_LIM 		= 60 $Now					;318,許容値（点数）Z2,容許値（点数）Z2,Permission (Score) Z2,2,*,
+KC_PNT_ERR		= "SKIP" $Now					;318,ｴﾗｰ時の処理（点数）,処理対策（点数）,Error countermeasure (Score),7,CALL,SKIP,
+KC_OFF_LIM		= 10000 $Now					;318,許容値（ｵﾌｾﾝﾀｰ:ｺｰﾙ）Z1,許容値（Off center:CALL）Z1,Permission (Off center:CALL) Z1,7.3,MM,
+KC2OFF_LIM 		= 10000 $Now					;318,許容値（ｵﾌｾﾝﾀｰ:ｺｰﾙ）Z2,許容値（Off center:CALL）Z2,Permission (Off center:CALL) Z2,7.3,MM,
+;KC_OFF_ERR		= "CALL" $Now					;318,ｴﾗｰ時の処理（ｵﾌｾﾝﾀｰ）,処理対策（Off center）,Error countermeasure (Off center),7,CALL,RETRY,
+KC_OFF_ADJ		= 0 $Now					;318,許容値（ｵﾌｾﾝﾀｰ:ｱｼﾞｬｽﾄ）Z1,許容値（Off center:AUTO ADJUST）Z1,Permission (Off center:AUTO ADJUST) Z1,7.3,MM,
+KC2OFF_ADJ		= 0 $Now					;318,許容値（ｵﾌｾﾝﾀｰ:ｱｼﾞｬｽﾄ）Z2,許容値（Off center:AUTO ADJUST）Z2,Permission (Off center:AUTO ADJUST) Z2,7.3,MM,
+KC_MAX_LIM		= 0 $Now					;318,許容値（ｶｰﾌ幅:上限）Z1,許容値（刀痕寛度:上限）Z1,Permission (Kerf width:MAX) Z1,7.3,MM,
+KC2MAX_LIM 		= 0 $Now					;318,許容値（ｶｰﾌ幅:上限）Z2,許容値（刀痕寛度:上限）Z2,Permission (Kerf width:MAX) Z2,7.3,MM,
+KC_MAX_ERR		= "RETRY" $Now					;318,ｴﾗｰ時の処理（ｶｰﾌ幅:上限）,処理対策（刀痕寛度:上限）,Error countermeasure (Kerf width:MAX),7,CALL,PRECUT,RETRY,
+KC_MIN_LIM		= 0 $Now					;318,許容値（ｶｰﾌ幅:下限）Z1,許容値（刀痕寛度:下限）Z1,Permission (Kerf width:MIN) Z1,7.3,MM,
+KC2MIN_LIM 		= 0 $Now					;318,許容値（ｶｰﾌ幅:下限）Z2,許容値（刀痕寛度:下限）Z2,Permission (Kerf width:MIN) Z2,7.3,MM,
+KC_MIN_ERR		= "RETRY" $Now					;318,ｴﾗｰ時の処理（ｶｰﾌ幅:下限）,処理対策（刀痕寛度:下限）,Error countermeasure (Kerf width:MIN),7,CALL,PRECUT,RETRY,
+KC_MAXX_LIM		= 0 $Now					;318,許容値（ｶｰﾌ幅:上限(含ﾁｯﾋﾟﾝｸﾞ)）Z1,許容値（刀痕寛度:上限(含崩砕)）Z1,Permission (Kerf width:MAX(include chipping)) Z1,7.3,MM,
+KC2MAXX_LIM		= 0 $Now					;318,許容値（ｶｰﾌ幅:上限(含ﾁｯﾋﾟﾝｸﾞ)）Z2,許容値（刀痕寛度:上限(含崩砕)）Z2,Permission (Kerf width:MAX(include chipping)) Z2,7.3,MM,
+KC_MAXX_ERR		= "RETRY" $Now					;318,ｴﾗｰ時の処理（ｶｰﾌ幅:上限(含ﾁｯﾋﾟﾝｸﾞ)）,処理対策（刀痕寛度:上限(含崩砕)）,Error countermeasure (Kerf width:MAX(include chipping)),7,CALL,PRECUT,RETRY,
+KC_HAF_LIM		= 0 $Now					;318,許容値（ｾﾝﾀｰ～ﾁｯﾋﾟﾝｸﾞ）Z1,許容値（中心線～崩砕）Z1,Permission (center - chipping) Z1,7.3,MM,
+KC2HAF_LIM 		= 0 $Now					;318,許容値（ｾﾝﾀｰ～ﾁｯﾋﾟﾝｸﾞ）Z2,許容値（中心線～崩砕）Z2,Permission (center - chipping) Z2,7.3,MM,
+KC_HAF_ERR		= "RETRY" $Now					;318,ｴﾗｰ時の処理（ｾﾝﾀｰ～ﾁｯﾋﾟﾝｸﾞ）,処理対策（中心線～崩砕）,Error countermeasure (center - chipping),7,CALL,PRECUT,RETRY,
+KC_CHIP_LIM		= 0 $Now					;318,許容値（ﾁｯﾋﾟﾝｸﾞ）Z1,許容値（崩砕尺寸）Z1,Permission(Chipping size) Z1,7.3,MM,
+KC2CHIP_LIM			= 0 $Now				;318,許容値（ﾁｯﾋﾟﾝｸﾞ）Z2,許容値（崩砕尺寸）Z2,Permission(Chipping size) Z2,7.3,MM,
+KC_CHIP_ERR			= "RETRY" $Now				;318,ｴﾗｰ時の処理（ﾁｯﾋﾟﾝｸﾞ）,処理対策（崩砕尺寸）,Error countermeasure (Chipping size),7,CALL,PRECUT,SETUP,RETRY,
+KC_AREA_LIM			= 0 $Now				;318,許容値（ﾁｯﾋﾟﾝｸﾞ面積）Z1,許容値（崩砕面積）Z1,Permission(Chipping area) Z1,7,*,
+KC2AREA_LIM			= 0 $Now				;318,許容値（ﾁｯﾋﾟﾝｸﾞ面積）Z2,許容値（崩砕面積）Z2,Permission(Chipping area) Z2,7,*,
+KC_AREA_ERR			= "RETRY" $Now				;318,ｴﾗｰ時の処理（ﾁｯﾋﾟﾝｸﾞ面積）,処理対策（崩砕面積）,Error countermeasure (Chipping area),7,CALL,PRECUT,SETUP,RETRY,
+KC_PER_Y			= 0 $Now				;318,Y許容値,Y誤差容許値,Y permission,7.3,MM,
+KC_CUT_DEP			= 100000 $Now				;318,切り込み量,切割深度,Cut depth,7.3,MM,0,#WORK_THICK,!$MM[0],
+KC_RETRY			= 3 $Now				;318,ﾘﾄﾗｲ回数,重測次数,Retry times,2,*,
+KC_RETRY_INDEX		= 0 $Now					;3183,ﾘﾄﾗｲ時ｽﾃｯﾌﾟ
+KC_BLOW_TIM			= 1 $Now				;3188,ｴｱｰﾌﾞﾛｰ時間,吹汽時間,Air blow timer,2,*,0,99,
+KC_FOCUS			= "NO" $Now				;3188,ｵｰﾄﾌｫｰｶｽ,自動対焦,Auto focus,4,YES,NO,
+KC_A_LIGHT			= "NO" $Now				;3188,自動光量(ﾘﾄﾗｲ時),自動調光(重測時),Auto light (retry),4,YES,NO,
+KC_DIR_CH1			= 30 $Now				;318,光量（落射）,光源（直射）,Light level (Dir),3,*,0,100,!%,
+KC_OBL_CH1			= 0 $Now				;318,光量（落射）,光源（直射）,Light level (Dir),3,*,0,100,!%,
+KC_OBL_XY_CH1		= 0 $Now					;3183,光量(斜光)方向
+
+;ｶｰﾌﾁｪｯｸの範囲変更 (_KERF_RANGE_CHG)
+KERF_RANGE			= 75 $Now				;3188,ｶｰﾌﾁｪｯｸの範囲変更 初期値：75％
+
+
+
+;
+;	スペシャルカーフチェックデータ
+;
+KC_SPECIAL			= "NO" $Now				;3188,ｶｰﾌﾁｪｯｸ特殊ﾃﾞｰﾀ,特殊参数,Special data,4,YES,NO,
+KC_BEVEL			= "Z1" $Now				;3188,ﾍﾞﾍﾞﾙｶｯﾄ軸,傾斜切割軸,Bevel cut axis,3,Z1,Z2,
+KC_VE_WIDTH			= 0 $Now				;3188,ｶｰﾌ幅(ﾍﾞﾍﾞﾙｶｯﾄ),残痕幅(傾斜切割),Kerf width(Bevel cut),6.3,MM,0,1000000,!$MM[0],
+KC_VE_ADJZ			= 0 $Now				;3188,Z軸補正値（Z軸）,Z軸補正値（Z軸）,Z-axis adjusted(Z-axis),6.3,MM,0,10000000,!$MM[0],
+KC_VE_ADJW			= 0 $Now				;3188,Z軸補正値（幅）,Z軸補正値（幅）,Z-axis adjusted(幅),6.3,MM,0,10000000,!$MM[0],
+KC_VE_ZLIM			= 0 $Now				;3188,補正実行許容値,補正実行許容値,Execute limit,6.3,MM,0,10000000,!$MM[0],
+KC_VE_ZMAX			= 50000 $Now				;3188,補正有効許容値,補正有効許容値,Error limit,6.3,MM,0,10000000,!$MM[0],
+KC_METHOD			= "TWICE" $Now				;318,ﾁｪｯｸ方法,検査方法,Check method,8,ONCE,TWICE,
+KC_CUT_SPDX			= 0 $Now				;318,送り速度,進刀速度,Feed speed,7.3,MM,0,#MAX_SPEED[0],!$MMS[0],
+KC_Z1_POSM			= 0 $Now				;3188,ﾌｫｰｶｽ位置 Z1,焦点位 Z1,Focus point Z1,6.3,MM,-1000000,1000000,!$MM[0],
+KC_Z2_POSM			= 0 $Now				;3188,ﾌｫｰｶｽ位置 Z2,焦点位 Z2,Focus point Z2,6.3,MM,-1000000,1000000,!$MM[0],
+KC_DIR_Z1[4] 		={0,0,0,0} $Now				;3188,光量（落射）Z1,光源（直射）Z1,Light level (Dir) Z1,3,*,0,100,!%,
+KC_DIR_Z2[4] 		={0,0,0,0} $Now				;3188,光量（落射）Z2,光源（直射）Z2,Light level (Dir) Z2,3,*,0,100,!%,
+KC_OBL_Z1[4] 		={0,0,0,0} $Now					;3188,光量（斜光）Z1,光源（斜射）Z1,Light level (Obl) Z1,3,*,0,100,!%,
+KC_OBL_Z2[4] 		={0,0,0,0} $Now					;3188,光量（斜光）Z2,光源（斜射）Z2,Light level (Obl) Z2,3,*,0,100,!%,
+KM_CENTER			= 0 $Now				;3188,ｶｰﾌﾁｪｯｸﾏｽｸ（中心）Z1,Kerf Check Mask (Center) Z1,Kerf Check Mask (Center) Z1,6.3,MM,0,1000000,!$MM[0],
+; カーフセンターマスク内側(Z1)
+KM2CENTER			= 0 $Now				;3188,ｶｰﾌﾁｪｯｸﾏｽｸ（中心）Z2,Kerf Check Mask (Center) Z2,Kerf Check Mask (Center) Z2,6.3,MM,0,1000000,!$MM[0],
+; カーフセンターマスク内側(Z2)
+KM_HEIGHT			= 0 $Now													;3188,ｶｰﾌﾁｪｯｸﾏｽｸ（外側）Z1,Kerf Check Mask (Outside) Z1,Kerf Check Mask (Outside) Z1,6.3,MM,0,1000000,!$MM[0],
+; カーフセンターマスク外側(Z1)
+KM2HEIGHT			= 0 $Now													;3188,ｶｰﾌﾁｪｯｸﾏｽｸ（外側）Z2,Kerf Check Mask (Outside) Z2,Kerf Check Mask (Outside) Z2,6.3,MM,0,1000000,!$MM[0],
+; カーフセンターマスク外側(Z2)
+KC_CHIPMASK = "NO" $Now						;3188,ﾁｯﾋﾟﾝｸﾞﾏｽｸ有効
+KC_PWIDTH[10] = {0,0,0,0,0,0,0,0,0,0} $Now			;3188,ﾏｽｸ最大幅
+KC_STR_LIM[10] = {100000,100000,100000,100000,100000,100000,100000,100000,100000,100000} $Now			;3188,ｽﾄﾘｰﾄ幅限界
+KC_MSENSE[10] = {5,5,5,5,5,5,5,5,5,5} $Now			;3188,ﾏｽｸ感度(1敏感-9鈍感)
+; 斜光光量（CH毎)
+OBL_XY_KERF_Z1[10] = {0,0,0,0,0,0,0,0,0,0} $Now									;3184,CH毎 斜光Z1方向
+OBL_XY_KERF_Z2[10] = {0,0,0,0,0,0,0,0,0,0} $Now									;3814,CH毎 斜光Z2方向
+
+;6360で削除
+;KC_Z2_TIM			= "Z1" $Now													;
+;KC_Z2_WORK			= 1 $Now													;
+;KC_Z1_GMODE			= "POS" $Now											;
+;KC_Z2_GMODE			= "POS" $Now											;
+;
+;
+
+;
+;	形状認識データ
+;
+FORM_SLICE 			= 128	$Now													;  形状認識スライスレベル
+;
+;	スペシャルアライメント
+;
+IDX_X_MAC   		= 0 $Now													;3133,ｲﾝﾃﾞｯｸｽ X （ﾏｸﾛ）,晶粒尺寸Ｘ（粗調）,Index X (Macro),8.4,MM,!$MM[0],
+IDX_X_CH[10]   		= {0,0,0,0,0,0,0,0,0,0} $Now								;3133,ｲﾝﾃﾞｯｸｽ X,晶粒尺寸Ｘ,Index X,8.4,MM,MMSI,!$MM[0],
+IDX_Y_MAC   		= 0 $Now													;3133,ｲﾝﾃﾞｯｸｽ Y （ﾏｸﾛ）,晶粒尺寸Ｙ（粗調）,Index Y (Macro),8.4,MM,!$MM[0],
+IDX_Y_CH[10]		= {0,0,0,0,0,0,0,0,0,0} $Now								;3133,ｲﾝﾃﾞｯｸｽ Y,晶粒尺寸Ｙ,Index Y,8.4,MM,MMSI,!$MM[0],
+SWING_MAC   		= 0 $Now													;3133,θ合わせ振り幅（ﾏｸﾛ）,θ角校正的行程（粗調）,θ adj. swing distance (Macro),8.4,MM,!$MM[0],
+SWING_CH[10]   		= {0,0,0,0,0,0,0,0,0,0} $Now								;3133,θ合わせ振り幅,θ角校正的行程,θ adj. swing distance,8.4,MM,MMSI,!$MM[0],
+TARGET_CH3			= "" $Now													;3133,ﾀｰｹﾞｯﾄ選択 CH3,目標選項 CH3,Target select CH3,3,CH1,CH2,
+TARGET_CH4			= "" $Now													;3133,ﾀｰｹﾞｯﾄ選択 CH4,目標選項 CH4,Target select CH4,3,CH1,CH2,
+SPIRAL_A_X  		= 0 $Now													;3133,ﾏｸﾛｽﾊﾟｲﾗﾙ量 X,粗調旋轉捜尋範囲 X,Macro spiral size X,7.3,MM,!$MM[0],
+SPIRAL_A_Y  		= 0 $Now													;3133,ﾏｸﾛｽﾊﾟｲﾗﾙ量 Y,粗調旋轉捜尋範囲 Y,Macro spiral size Y,7.3,MM,!$MM[0],
+;
+;	カーフセンターアライメント
+;
+KERF_C_ALI  		= "NO" $Now													;3133,ｶｰﾌｾﾝﾀｰｱﾗｲﾒﾝﾄ,刀痕中心校準,Kerf center alignment,6,NO,Y_ADJ,T_ADJ,
+KERF_C_SIZE 		= 0 $Now												;3133,認識範囲 (ｶｰﾌｾﾝﾀｰｱﾗｲﾒﾝﾄ),識別范圍 (刀痕中心校準),Recongnition Area (kerf Center Ali.),7.3,MM,!$MM[0],
+KERF_W_SIZE 		= 240000 $Now												;3133,ｳｨﾝﾄﾞｳｻｲｽﾞ (ｶｰﾌｾﾝﾀｰｱﾗｲﾒﾝﾄ),窗視尺寸 (刀痕中心校準),Window size (kerf Center Ali.),7.3,MM,!$MM[0],
+KERF_C_DIR			= 19 $Now													;3133,光量（落射）(ｶｰﾌｾﾝﾀｰｱﾗｲﾒﾝﾄ),光源（直射）(刀痕中心校準),Light level (Dir) (kerf Center Ali.),3,*,0,100,!%,
+KERF_C_OBL			= 0 $Now													;3133,光量（斜光）(ｶｰﾌｾﾝﾀｰｱﾗｲﾒﾝﾄ),光源（斜射）(刀痕中心校準),Light level (Obl) (kerf Center Ali.),3,*,0,100,!%,
+FOCUS_K_WX			= 0 $Now													;3133,ｵｰﾄﾌｫｰｶｽ範囲 X (ｶｰﾌｾﾝﾀｰｱﾗｲﾒﾝﾄ),自動調焦的光源範囲 X (刀痕中心校準),Auto focus area X (kerf Center Ali.),3,*,0,512,!pix.,
+FOCUS_K_WY			= 0 $Now													;3133,ｵｰﾄﾌｫｰｶｽ範囲 Y (ｶｰﾌｾﾝﾀｰｱﾗｲﾒﾝﾄ),自動調焦的光源範囲 Y (刀痕中心校準),Auto focus area Y (kerf Center Ali.),3,*,0,480,!pix.,
+;
+;	プロセスコントロールテーブル
+;
+PC_TABLE[15]		= {"ALI_FAST","CUT","","","","","","","","","","","","",""} $Now ;316,ﾌﾟﾛｾｽ ID,程序名称,Process ID,8,$PC_SELECT[0][9],
+PC_PARA[15]			= {"","","","","","","","","","","","","","",""} $Now		;316,ﾊﾟﾗﾒｰﾀ,参数,Parameter,8,
+
+;6360で追加 3つとも同じ意味。STEPの時の、Z2のｶｰﾌﾁｪｯｸﾀｲﾐﾝｸﾞ
+KC_Z2_EVERY			= "NO" $Now												;318,Z2ﾁｪｯｸﾓｰﾄﾞ,Z2検査方式,Z2 check mode,8,LINE,TIMING,NO,
+KC_Z2_FIRST			= "NO" $Now												;318,Z2ﾁｪｯｸﾓｰﾄﾞ（初回）,Z2検査方式（首次）,Z2 check mode (First),8,LINE,TIMING,NO,
+KC_Z2_NEXT			= "NO" $Now												;318,Z2ﾁｪｯｸﾓｰﾄﾞ（以降）,Z2検査方式（下次）,Z2 check mode (Every),8,LINE,TIMENG,NO,
+
+;
+;	ﾌﾚｰﾑ飛び越しカット
+;
+FRAME_JUMP[5]		= {"NO","","","",""} $Now	
+
+;
+;ショートカーフチェック
+;
+KC_CUT_LEN			= 0 $Now													;318,ｶｯﾄ長さ,Cut Length,Cut Length,6.3,MM,0,,RYL,GE=0,LE=#WORK_SIZER,
+KC_CHECK_LEN		= 0 $Now													;318,ﾁｪｯｸ位置,,,6.3,MM,0,,RYL,GE=0,LE=#WORK_SIZER,
+;
+;カーフチェックアルゴリズム
+;
+OP_KERFC[2]		= {5,5} $Now													;3182,Z1Z2ｶｰﾌﾁｪｯｸｱﾙｺﾞﾘｽﾞﾑ(1=Standard,2=Reflection,3=Reflection+TEG,5=Reflection+RCC)
+KC_ZOOM[2]		= {0,0} $Now													;3183,ZOOMx2設定
+KC_BLADE_WIDTH_INFO = 0 $Now													;3183,ﾌﾞﾚｰﾄﾞ幅情報有効
+KC_BLADE_THICK = 0 $Now															;3183,ﾌﾞﾚｰﾄﾞ幅個別設定Z1
+KC_BLADE_THIC2 = 0 $Now															;3183,ﾌﾞﾚｰﾄﾞ幅個別設定Z2
+;
+; ＣＳＰアライメントおよびカット
+;
+CSP_SEQ[10]		= {"","NORMAL","NORMAL","NORMAL","NORMAL","","","","",""} $Now ;311,ｱﾗｲﾒﾝﾄｼｰｹﾝｽ,Alignment sequence,Alignment sequence,10,NORMAL,FACS,
+CSP_LINE_N[10] 	= {"","2_POINT","2_POINT","2_POINT","2_POINT","","","","",""} $Now                ;311,測長位置,Search position,Search position,10,NO,1_POINT,2_POINT,ALL,SELECT,
+ALI_PATRN[10]	= {"A","A","A","A","A","","","","",""} $Now                     ;311,ｱﾗｲﾒﾝﾄﾊﾟﾀｰﾝ,Alignment pattern,Alignment pattern,10,A,AandB,AB,
+ENT_PATRN[10]	= {"A","A","A","A","A","","","","",""} $Now
+CSP_ALIDIR[10]	= {"","FRONT","FRONT","FRONT","FRONT","","","","",""} $Now ;311,ｱﾗｲﾒﾝﾄ方向,Alignment direction,Alignment direction,10,FRONT,REAR,
+CSP_ALIPOS[10]	= {"","EDGE","EDGE","EDGE","EDGE","","","","",""} $Now      ;311,最初のﾗｲﾝの位置,Position of first line,Position of first line,10,EDGE,CENTER,
+CSP_MODE_M[10]	= {"","T_ADJ","T_ADJ","T_ADJ","T_ADJ","","","","",""} $Now ;311,ｱﾗｲﾒﾝﾄ方法(最初のﾗｲﾝ),Adjust mode(First line),Adjust mode(First line),10,Y_ADJ,T_ADJ,T_ADJ2,
+CSP_MODE_N[10]	= {"","T_ADJ","T_ADJ","T_ADJ","T_ADJ","","","","",""} $Now ;311,ｱﾗｲﾒﾝﾄ方法(以降のﾗｲﾝ),Adjust mode(Subsequent),Adjust mode(Subsequent),10,Y_ADJ,T_ADJ,T_ADJ2,
+CSP_THETA[10]	= {"","YES","YES","YES","YES","","","","",""} $Now                ;311,θ分割補正,θ-divided alignment,θ-divided alignment,10,NO,YES,
+CSP_ALIMODE[10]	= {"","1_BY_1","1_BY_1","1_BY_1","1_BY_1","","","","",""} $Now ;311,ｽﾄﾘｰﾄに対するﾀｰｹﾞｯﾄ位置,Targets exist with street,Targets exist with street,10,1_BY_1,BETWEEN,
+CSP_GAPX		= 0 $Now
+;311,ﾜｰｸ間距離 X,Distance between workpieces X,Distance between workpieces X,7.3,MM,!$MM[0],
+CSP_GAPY		= 0 $Now                                                        ;311,ﾜｰｸ間距離 Y,Distance between workpieces Y,Distance between workpieces Y,7.3,MM,!$MM[0],
+CSP_QUE			= "" $Now                                                       ;311,一括処理順序,Batch sequence,Batch sequence,12,
+ALI_DUAL_SCOPE	= "NO" $Now                                                     ;311,Z2軸顕微鏡も使用,Use Z2 microscope,Use Z2 microscope,4,NO,YES
+CSP_QUE_YN		= "NO" $Now                                                     ;311,一括処理,Batch sequence,Batch sequence,4,NO,YES
+CSP_MAC_THE		= "T_ADJ" $Now                                                  ;311,ﾏｸﾛｱﾗｲﾒﾝﾄ,Macro alignment,Macro alignment,6,NO,Y_ADJ,T_ADJ,ABMacro,
+CSP_MAC_E_S		= "NO" $Now                                                     ;311,ﾏｸﾛﾊﾟﾀｰﾝｴｯｼﾞｻｰﾁ,Macro edge search,Macro edge search,4,NO,YES,
+CSP_Y_LIM		= 0 $Now                                                        ;311,Y補正許容値,Y correction limit,Y correction limit,7.3,MM,!$MM[0],
+CSP_T_LIM		= 0 $Now                                                        ;311,θ補正許容値,θ correction limit,θ correction limit,7.3,DEG,!°,
+;CSP_T_LIM_MODE		= "" $Now							;311,θ補正許容値モード
+CSP_LIM_MANU		= "NO" $Now							;311,補正許容値マニュアル時も適用
+WORK_PASS_TIME		= "NO" $Now                                                     ;311,ｱﾗｲﾒﾝﾄｴﾗｰ自動ﾜｰｸﾊﾟｽ,Auto pass now workpiece,10,NO,FIRST,ALWAYS,
+DUAL_THETA_AVG  = "NO" $Now                                                     ;311,θ平均化
+;
+; ＣＳＰアライメント 最小二乗法データ
+;
+CSP_ST_REP		= "YES" $Now                                                    ;3112,ｲﾝﾃﾞｯｸｽ繰り返し,Repeat index,Repeat index,4,YES,NO,
+CSP_ST_THE1[10]	= {0,0,0,0,0,0,0,0,0,0} $Now                                    ;3112,θ合わせ振り幅 Ch1,Strokes for θ adjust(Ch1),Strokes for θ adjust(Ch1),8.3,MM,!$MM[0],
+CSP_ST_THE2[10]	= {0,0,0,0,0,0,0,0,0,0} $Now                                    ;3112,θ合わせ振り幅 Ch2,Strokes for θ adjust(Ch2),Strokes for θ adjust(Ch2),8.3,MM,!$MM[0],
+CSP_ST_THE3[10]	= {0,0,0,0,0,0,0,0,0,0} $Now                                    ;3112,θ合わせ振り幅 Ch3,Strokes for θ adjust(Ch3),Strokes for θ adjust(Ch3),8.3,MM,!$MM[0],
+CSP_ST_THE4[10]	= {0,0,0,0,0,0,0,0,0,0} $Now                                    ;3112,θ合わせ振り幅 Ch4,Strokes for θ adjust(Ch4),Strokes for θ adjust(Ch4),8.3,MM,!$MM[0],
+CSP_ST_REV		= 0 $Now														;3112,補正許容値
+;
+; ＣＳＰアライメント 測長位置データ
+;
+CSP_LINE1[20]	= {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now                ;3112,(測長)ﾗｲﾝ Ch1,Line No.(for measure Ch1),Line No.(for measure Ch1),3,*,0,999,
+CSPS1[20]		= {"","","","","","","","","","","","","","","","","","","",""} $Now ;3112,ｱﾗｲﾒﾝﾄ方法 Ch1,Adjust mode(Ch1),Adjust mode(Ch1),6, ,Y_ADJ,T_ADJ,T_ADJ2,
+CSPV1[20]		= {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now                ;3112,θ適用開始ﾗｲﾝ Ch1,θscope from(Ch1),θscope from(Ch1),6,*,0,999,
+
+CSP_LINE2[20]	= {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now                ;3113,(測長)ﾗｲﾝ Ch2,Line No.(for measure Ch2),Line No.(for measure Ch2),3,*,0,999,
+CSPS2[20]		= {"","","","","","","","","","","","","","","","","","","",""} $Now ;3113,ｱﾗｲﾒﾝﾄ方法 Ch2,Adjust mode(Ch2),Adjust mode(Ch2),6, ,Y_ADJ,T_ADJ,T_ADJ2,
+CSPV2[20]		= {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now                ;3113,θ適用開始ﾗｲﾝ Ch2,θscope from(Ch2),θscope from(Ch2),6,*,0,999,
+
+CSP_LINE3[20]	= {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now                ;3114,(測長)ﾗｲﾝ Ch3,Line No.(for measure Ch3),Line No.(for measure Ch3),3,*,0,999,
+CSPS3[20]		= {"","","","","","","","","","","","","","","","","","","",""} $Now ;3114,ｱﾗｲﾒﾝﾄ方法 Ch3,Adjust mode(Ch3),Adjust mode(Ch3),6, ,Y_ADJ,T_ADJ,T_ADJ2,
+CSPV3[20]		= {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now                ;3114,θ適用開始ﾗｲﾝ Ch3,θscope from(Ch3),θscope from(Ch3),6,*,0,999,
+
+CSP_LINE4[20]	= {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now                ;3115,(測長)ﾗｲﾝ Ch4,Line No.(for measure Ch4),Line No.(for measure Ch4),3,*,0,999,
+CSPS4[20]		= {"","","","","","","","","","","","","","","","","","","",""} $Now ;3115,ｱﾗｲﾒﾝﾄ方法 Ch4,Adjust mode(Ch4),Adjust mode(Ch4),6, ,Y_ADJ,T_ADJ,T_ADJ2,
+CSPV4[20]		= {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now                ;3115,θ適用開始ﾗｲﾝ Ch4,θscope from(Ch4),θscope from(Ch4),6,*,0,999,
+
+;
+; ＣＳＰアライメントおよびカット 多枚貼りデータ
+;
+POS_W_USE		= "NO" $Now                                                     ;3113,座標ﾃﾞｰﾀ使用,Use coordinate data,Use coordinate data,4,NO,YES,
+CSP_LOOP		= 1 $Now														;3113,ﾜｰｸ枚数,Number of workpiece,Number of workpiece,2,*,0,16,
+POS_W_X[20]		= {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now                ;3113,X ﾎﾟｼﾞｼｮﾝ,X-position,X-position,8.3,MM,!$MM[0],
+POS_W_Y[20]		= {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now                ;3113,Y ﾎﾟｼﾞｼｮﾝ,Y-position,Y-position,8.3,MM,!$MM[0],
+OFFSETX[20]		= {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now                ;3113,X ｵﾌｾｯﾄ,X-offset,X-offset,8.4,MM,!$MM[0],
+OFFSETY[20]		= {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now                ;3113,Y ｵﾌｾｯﾄ,Y-offset,Y-offset,8.4,MM,!$MM[0],
+
+;
+; ＣＳＰカット カットライン順序データ
+;
+ORDER_USE		= "NO" $Now                                                     ;3114,ｶｯﾄﾗｲﾝ順序ﾃﾞｰﾀの使用,Use cutting line orger data,Use cutting line orger data,4,NO,YES,
+ORDER_CH[30]	= {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now 	;3114,ﾁｬﾝﾈﾙ,Channel,Channel,2,*,0,4
+ORDER_ST[30]	= {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now  	;3114,開始ﾗｲﾝ,Start line,Start line,3,*,0,999
+ORDER_ED[30]	= {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now  	;3114,終了ﾗｲﾝ,End line,End line,3,*,0,999
+ORDER_WITH[30]	= {"NO","NO","NO","NO","NO","NO","NO","NO","NO","NO","NO","NO","NO","NO","NO","NO","NO","NO","NO","NO","NO","NO","NO","NO","NO","NO","NO","NO","NO",""} $Now 				;3114,DUALｶｯﾄ次Seqと同時実行,DUAL method with next,DUAL method with next,4,YES,NO
+ORDER_JIKU[30]	= {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now  	;3114,軸指定,line,1,*,0,2
+
+;
+; ＣＳＰアライメント＆カット ワークずれチェックデータ
+;
+TC_DATA_USE		= "NO" $Now                                                     ;3115,ﾀｰｹﾞｯﾄﾁｪｯｸﾃﾞｰﾀの使用,Use target check data,Use target check data,4,YES,NO
+TC_CH1[20]		= {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now                ;3115,ﾀｰｹﾞｯﾄﾁｪｯｸするﾗｲﾝCh1,Line to TARGET check(Ch1),Line to TARGET check(Ch1),3,*,0,999
+TC_CH2[20]		= {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now                ;3115,ﾀｰｹﾞｯﾄﾁｪｯｸするﾗｲﾝCh2,Line to TARGET check(Ch2),Line to TARGET check(Ch2),3,*,0,999
+TC_CH3[20]		= {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now                ;3115,ﾀｰｹﾞｯﾄﾁｪｯｸするﾗｲﾝCh3,Line to TARGET check(Ch3),Line to TARGET check(Ch3),3,*,0,999
+TC_CH4[20]		= {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now                ;3115,ﾀｰｹﾞｯﾄﾁｪｯｸするﾗｲﾝCh4,Line to TARGET check(Ch4),Line to TARGET check(Ch4),3,*,0,999
+KC_PER_Y2		= 0 $Now                    									;3115,Y許容値,Y誤差容許値,Y permission,7.3,MM,
+KC_PER_T		= 0 $Now                    									;3115,θ許容値,θ誤差容許値,θ permission,7.3,MM,
+
+;
+; カーフチェックデータ（ハーフカットカーフチェック）
+;
+KCHCUT_USE      = "NO" $Now                                                     ;3188,ﾊｰﾌｶｯﾄｶｰﾌﾁｪｯｸ,半切割刀痕検査,Half cut kerf check,4,YES,NO
+KCHCUT_DEP      = 0 $Now                                                        ;3188,切り込み量,切割深度,Cut depth,7.3,MM,0,#WORK_THICK
+KCHCUT_SPDX     = 0 $Now                                                        ;3188,送り速度,進刀速度,Feed speed,7.3,MM,0,#MAX_SPEED[0]
+
+;
+; ﾃﾞﾊﾞｲｽﾃﾞｰﾀ２
+;
+
+UBLD_ID = "" $Now	; ﾌﾞﾚｰﾄﾞ品種(Z1)
+UBLD_ID2 = "" $Now	; ﾌﾞﾚｰﾄﾞ品種(Z2)
+USE_ROOM_DEV = "NO" $Now	; ｶｯﾄ余裕幅 ﾃﾞﾊﾞｲｽﾃﾞｰﾀ
+ROOM_X_DEV[10] = {0,6000000,6000000,6000000,6000000,6000000,6000000,6000000,6000000,6000000} $Now	; ｶｯﾄ余裕幅 X軸開始方向
+ROOM_X_END_DEV[10] = {0,3000000,3000000,3000000,3000000,3000000,3000000,3000000,3000000,3000000} $Now	; ｶｯﾄ余裕幅 X軸終了方向
+ROOM_Y_DEV[10] = {0,2000000,2000000,2000000,2000000,2000000,2000000,2000000,2000000,2000000} $Now	; ｶｯﾄ余裕幅 Y軸
+; _ABC_用
+UBLD_PNO = "" $Now  ;ﾌﾞﾚｰﾄﾞ品種(Z1)
+UBLD_PNO2 = "" $Now  ;ﾌﾞﾚｰﾄﾞ品種(Z1)
+;
+; スローイン・スローアウト関連データ（特殊仕様）
+;
+CHG_ACCEL_DIS = 0 $Now								;3122,加速距離
+CHG_DECEL_DIS = 0 $Now								;3122,減速距離
+BEFORE_ACCEL_SPD = 0 $Now							;3122,加速前速度
+BEFORE_ACCEL_DIS = 0 $Now							;3122,加速前距離
+AFTER_DECEL_SPD = 0 $Now							;3122,減速後速度
+AFTER_DECEL_DIS = 0 $Now							;3122,減速後距離
+MULTI_SPD_GO1	= "" $Now						;3122,実行軸Z1(ｽﾃｯﾌﾟｶｯﾄ時のみ有効)
+MULTI_SPD_GO2	= "" $Now						;3122,実行軸Z1(ｽﾃｯﾌﾟｶｯﾄ時のみ有効)
+;
+; CPアライメント関連データ
+;
+USE_CONT_ALN[10]		= {"NO","NO","NO","NO","NO","NO","NO","NO","NO","NO"} $Now
+CONT_ALN_FIL_SIZE[10] 	= {10,10,10,10,10,10,10,10,10,10} $Now
+CONT_ALN_RECOMMEND[10] 	= {"GENERAL","GENERAL","GENERAL","GENERAL","GENERAL","GENERAL","GENERAL","GENERAL","GENERAL","GENERAL"} $Now
+CONT_ALN_DIL_FIRST[10] 	= {"NONE","NONE","NONE","NONE","NONE","NONE","NONE","NONE","NONE","NONE"} $Now
+CONT_CUS_DIL_FIRST[10] 	= {"NONE","NONE","NONE","NONE","NONE","NONE","NONE","NONE","NONE","NONE"} $Now
+CONT_ALN_DIL_STRN[10]  	= {"NONE","NONE","NONE","NONE","NONE","NONE","NONE","NONE","NONE","NONE"} $Now
+CONT_CUS_DIL_STRN[10]  	= {"NONE","NONE","NONE","NONE","NONE","NONE","NONE","NONE","NONE","NONE"} $Now
+CONT_ALN_SHARP[10] 		= {1,1,1,1,1,1,1,1,1,1} $Now
+CONT_CUS_SHARP[10] 		= {1,1,1,1,1,1,1,1,1,1} $Now
+CONT_ALN_STRAIGHT[10]	= {"NO","NO","NO","NO","NO","NO","NO","NO","NO","NO"} $Now
+CONT_CUS_STRAIGHT[10]	= {"NO","NO","NO","NO","NO","NO","NO","NO","NO","NO"} $Now
+CONT_ALN_ENHANCE[10]	= {"NO","NO","NO","NO","NO","NO","NO","NO","NO","NO"} $Now
+CONT_ALN_THETA_ROT[10]	= {"NO","NO","NO","NO","NO","NO","NO","NO","NO","NO"} $Now
+
+;
+; 多ポイントカーフチェック(_MULTI_KERFC)
+;
+MUL_KC_CNT[10] = {0,0,0,0,0,0,0,0,0,0} $Now		;3182,多ﾎﾟｲﾝﾄｶｰﾌﾁｪｯｸ回数
+MUL_KC_DIS[10] = {0,0,0,0,0,0,0,0,0,0} $Now		;3182,多ﾎﾟｲﾝﾄｶｰﾌﾁｪｯｸ距離
+
+;
+; カット済みチェック・ショートカーフチェック
+;
+CUT_CHK_DATA = "NO"								;3183,ｶｯﾄ済みﾁｪｯｸ用ﾃﾞｰﾀの使用
+KC_DIR_MAE = 0 $Now								;3183,カット済みチェック用光量(落射)
+KC_OBL_MAE = 0 $Now								;3183,カット済みチェック用光量(斜光)
+KC_OBL_XY_MAE = 0 $Now							;3183,カット済みチェック用光量(斜光)方向
+KC_PNT_MAE = 60 $Now							;3183,カット済みチェック用点数
+KC_RET_SHT = 0 $Now								;3182,ショートカーフチェック用リトライ回数
+KC_RET_SHT_DIS = 0 $Now							;3182,ショートカーフチェック用リトライ移動量
+KC_DIR_CH1_Z2 = 0 $Now							;3182,2軸光量(落射)
+KC_OBL_CH1_Z2 = 0 $Now							;3182,2軸光量(斜光)
+KC_OBL_XY_CH1_Z2= 0 $Now							;3182,2軸光量(斜光)方向
+;
+;簡単カーフチェック用変数
+;
+KC_KANTAN[10]		=	{1,1,1,1,1,0,0,0,0,0}	$Now		;簡単カーフチェックをするかどうか。
+EASYKC_KC_MODE[0]	=	"KERF"					$Now		;簡単カーフチェック用カーフチェックモード
+EASYKC_STREET_YOYU	=	0						$Now		;ストリートからの余裕幅。
+KC_EASYKC_STREET[10]=	{0,0,0,0,0,0,0,0,0,0}	$Now		;ストリート幅(Z1)
+KC_EASYKC_HABA_LIM	=	0						$Now		;ブレード±αの許容値(Z1)
+KC2EASYKC_HABA_LIM	=	0						$Now		;ブレード±αの許容値(Z2)
+EASYKC_KC_DIR_CH1	=	30						$Now		;カーフチェック光量	落射
+EASYKC_KC_OBL_CH1	=	0						$Now		;カーフチェック光量	斜光
+EASYKC_KC_FOCUS		=	"NO"						$Now		;オートフォーカスするかどうか
+EASYKC_KC_RECOG		=	0						$Now		;認識タイプ
+EASYKC_KC_CUT_DEP	=	100000						$Now		;TWICEの切り込み量
+EASYKC_KC_CUT_SPDX	=	0						$Now		;TWICE送り速度
+EASYKC_KC_CUT_LEN	=	0						$Now		;TWICEカット長さ(ショートカーフチェック）
+EASYKC_KC_CHECK_LEN	=	0						$Now		;TWICEﾁｪｯｸ位置（ショートカーフチェック）
+EASYKC_MAISU[2]		=	{1,1}					$Now		;カーフチェック頻度　何枚おき(各軸)
+EASYKC_TIMING[10]	=	{0,0,0,0,0,0,0,0,0,0}	$Now		;カーフチェック頻度	何本おき(Z1)
+EASYKC_TIMING_N[10]	=	{0,0,0,0,0,0,0,0,0,0}	$Now		;カーフチェック頻度	以降 何本おき(Z1)
+EASYKC_SPRULE[2]	=	{0,0} $Now							;カーフチェック特別ルール(ステップカット時のZ2のタイミングとか)
+EASYKC_HAIROFS		=	0						$Now		;ヘアライン合わせオフセットリミット
+EASYKC_CUTOFS		=	0						$Now		;カット位置あわせオフセットリミット
+KC_HIKARI_D[11]		=	{0,0,0,0,0,0,0,0,0,0,0}	$Now		;スナップショットのふり幅と結果（落射）
+KC_HIKARI_O[11]		=	{0,0,0,0,0,0,0,0,0,0,0}	$Now		;スナップショットのふり幅と結果（斜光）
+EASYKC_OBL_XY_CH1	=	0						$Now		;カーフチェック光量	斜光方向
+
+; _EDGE_KC
+EDGE_KC_FUNC	= "NO" $Now
+GV_CHECK_LEN	= 0 $Now
+GV_SERCH_INX	= 0 $Now
+GV_KERF_INX		= 0 $Now
+EDGE_KC_DIR		= 0 $Now
+EDGE_KC_OBL		= 0 $Now
+
+; _LG_KERFC
+ALG_DETAIL_USE	= "NO" $Now
+OP_KERFC_LG[10]	= { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 } $Now
+OP_KERFC_LG2[10]	= { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 } $Now
+KC_Z1_INVERT[10]	= {"NO", "NO", "NO", "NO", "NO", "NO", "NO", "NO", "NO", "NO"} $Now
+KC_Z2_INVERT[10]	= {"NO", "NO", "NO", "NO", "NO", "NO", "NO", "NO", "NO", "NO"} $Now
+KC_LGMAXX	= 0 $Now
+KC2LGMAXX	= 0 $Now
+KC_LGMAXX_ERR	= "RETRY" $Now
+KC_LGHAF	= 0 $Now
+KC2LGHAF	= 0 $Now
+KC_LGHAF_ERR	= "RETRY" $Now
+KC_LGCHIP	= 0 $Now
+KC2LGCHIP	= 0 $Now
+KC_LGCHIP_ERR	= "RETRY" $Now
+KC_LGAREA	= 0 $Now
+KC2LGAREA	= 0 $Now
+KC_LGAREA_ERR	= "RETRY" $Now
+LG_CENTER_ADJ	= "NO" $Now
+LG_PER_Y1		= 0 $Now
+LG_PER_Y2		= 0 $Now
+LG_CENTER_DIR	= 0 $Now
+LG_CENTER_OBL	= 0 $Now
+LG_CHKCUT_MODE	= "NO" $Now
+
+; _LGKC_TWO_STEP
+LG_TWO_STEP_USE		= "NO" $Now
+LGKC_TWO_KERFC1		= 1 $Now
+LGKC_TWO_KERFC2		= 1 $Now
+KC_TWO_STEP_PNT_LIM	= 0 $Now
+KC2TWO_STEP_PNT_LIM	= 0 $Now
+
+;SCIユニット用データ
+SCI_N_CONCENT	= 10 $Now						;StayClean 設定濃度
+SCI_N_COND_UP	= 1000 $Now						;StayClean 導電率上限設定
+SCI_N_COND_LW	= 0 $Now						;StayClean 導電率下限設定
+SCI_N_ALARM		= 1000 $Now						;StayClean アラーム設定
+SCI_S_ENABLE	= "NO" $Now						;StayClean 使用
+
+; ｷｾﾉﾝ高速ｱﾗｲﾒﾝﾄ
+XENON_ALI_USE	= "NO" $Now						;313,ｷｾﾉﾝ高速ｱﾗｲﾒﾝﾄ
+
+
+;DeviceSearch
+ICON_PATH = "" $Now	;デバイスデータアイコンパス
+
+;なぞってティーチ
+USE_TRACING_TARGET[10] = {"NO","NO","NO","NO","NO","NO","NO","NO","NO","NO"} $Now
+
+;ｶｰﾌﾁｪｯｸ前ｴｱｶｰﾃﾝ
+AIRCRTN_BEFORE_KERF = "NO" $Now
+
+;
+;	DGB
+;	背圧位置データ及びオリフラ位置データ (_DBG)
+;
+FOCUS_POSX[13]	= {0,0,0,0,0,0,0,0,0,0,0,0,0} $Now											;311,NSD Position-X,NSD Position-X,NSD Position-X,8.3,MM,!$MM[0]
+FOCUS_POSY[13]	= {0,0,0,0,0,0,0,0,0,0,0,0,0} $Now											;311,NSD Position-Y,NSD Position-Y,NSD Position-Y,8.3,NN,!$MM[0]
+FOCUS_YES[13]	= {"NO","NO","NO","NO","NO","NO","NO","NO","NO","NO","NO","NO","NO" } $Now	;311,NSD 指定設定,NSD Select point,NSD Select point,5,
+NSD_ESC		= 0 $Now															;311,NSD Z逃げ量,NSD Z escape,NSD Z escape,6.3,MM,!$MM[0]
+THICK_UPL   = 50000 $Now														;311,NSD 上限範囲,NSD Upper range,NSD Upper range,7.3,MM,!$MM[0]
+THICK_DNL   = 50000 $Now														;311,NSD 下限範囲,NSD Lower range,NSD Lower range,7.3,MM,!$MM[0]
+CRRCT_DISX	= 0 $Now															;311,NSD 測定位置補正(X),NSD Point adjust(X),NSD Point adjust(X),7.3,MM,!$MM[0]
+CRRCT_DISY	= 0 $Now															;311,NSD 測定位置補正(Y),NSD Point adjust(Y),NSD Point adjust(Y),7.3,MM,!$MM[0]
+
+;
+;	DBG オリフラ合わせ (_DBG)
+;
+ORIFLA_DEG	= 0 $Now															;312,オリフラ認識角度,O.F. arg.,O.F. arg.,8.3,DEG,
+;DBG 兼用機 HALF/FULLの種別
+DEV_KIND_H_F = "NO" $Now														;312,ﾊｰﾌｶｯﾄﾃﾞｰﾀ,Half cut data,Half cut data,4,YES,NO,
+;搬送選択
+DEV_TRANSFER= 0	$Now
+ 
+;出所。製造番号
+IMPORT_MAC = "" $Now
+
+; TEG避けカーフチェック機能
+;TEG_AVOID_KC_FUNC			= "NO" $Now
+;TEG_AVOID_DATA_NUM			= 0 $Now
+;TEG_AVOID_ZIKU[200]			= {"Z1"} $Now
+;TEG_AVOID_CH[200]			= {0} $Now
+;TEG_AVOID_YPOS[200]			= {0} $Now
+;TEG_AVOID_XPOS[200]			= {0} $Now
+;TEG_AVOID_LIGHT_DIR[200]	= {0} $Now
+;TEG_AVOID_LIGHT_OBL[200]	= {0} $Now
+;TEG_AVOID_DIR_OBL[200]		= {0} $Now
+
+; ======================================================
+; ＰＢ
+; ======================================================
+;プリカットスペックNo
+;	0:	Ｃ／Ｔ			ブレード交換 Ｚ１
+;	1:					ブレード交換 Ｚ２
+;	2:					インターバル Ｚ１
+;	3:					インターバル Ｚ２
+;	10:	サブチャック	ブレード交換 Ｚ１
+;	11:					ブレード交換 Ｚ２
+;	12:					インターバル Ｚ１
+;	13:					インターバル Ｚ２
+PB_DEV_DIR[20]	= {"","","","","","","","","","","","","","","","","","","",""} $Now			; PB_CMN, デバイスＤｉｒ
+PB_DEV_NO[20]	= {"","","","","","","","","","","","","","","","","","","",""} $Now			; 		, デバイスＮｏ
+PB_DEV_ID[20]	= {"","","","","","","","","","","","","","","","","","","",""} $Now			; 		, デバイスＩＤ
+PB_MODE				= "PRODUCT" $Now
+PB_SUBCT_NCS_BF_CCS	= "NO" $Now
+PB_CST_NCS_BF_CCS	= "NO" $Now
+;
+;	_PB_SUBCT用
+;
+PB_SUBCT_PASS		= "YES" $Now
+PB_SETUP_BEF_SUBCT	= "NO" $Now
+PB_SETUP_AFT_SUBCT	= "YES" $Now
+PB_SUBCT_FREQ_LEN	= 0 $Now
+PB_SUBCT_FREQ_LEN2	= 0 $Now
+PB_SUBCT_FREQ_LINE	= 0 $Now
+PB_SUBCT_FREQ_LINE2	= 0 $Now
+PB_SUBCT_FREQ_WORK	= 0 $Now
+PB_SUBCT_FREQ_WORK2	= 0 $Now
+PB_SUBCT_WITH		= "NO" $Now
+PB_SUBCT_PITCH		= 300000 $Now
+; _PB_DEV_PASS
+PB_SUBCT_CHG_PASS	= "NO" $Now
+PB_SUBCT_INT_PASS	= "NO" $Now
+PB_SUBCT_Z1Z2_SYNC	= "NO" $Now
+PB_SETUP_AFT_SYNC	= "NO" $Now
+;
+;	_PB_CST用
+;
+PB_CST_PASS			= "YES" $Now
+PB_SETUP_BEF_CST	= "NO" $Now
+PB_SETUP_AFT_CST	= "YES" $Now
+PB_CST_FREQ_LEN		= 0 $Now
+PB_CST_FREQ_LEN2	= 0 $Now
+PB_CST_FREQ_LINE	= 0 $Now
+PB_CST_FREQ_LINE2	= 0 $Now
+PB_CST_FREQ_WORK	= 0 $Now
+PB_CST_FREQ_WORK2	= 0 $Now
+PB_CST_WITH			= "NO" $Now
+PB_CST_PITCH		= 1000000 $Now
+; _PB_DEV_PASS
+PB_CST_CHG_PASS		= "NO" $Now
+PB_CST_INT_PASS		= "NO" $Now
+;	_PB_BC用
+PBBC_RGST_TYPE		= ""	$Now
+
+;	_ABC_用
+;
+BC_AFT_KERF_RANGE = 100 $Now
+
+;
+; FSD(_RTEX_FSD)
+;
+USE_FSD_CRCT	= "NO" $Now	; ハイトトラッカー有効
+
+;
+; _3P_EDGE_ALI
+;
+; 登録されたエッジ位置
+EDGE_PX[4]			= {0,0,0,0} $Now
+EDGE_PY[4]			= {0,0,0,0} $Now
+EDGE_PT[4]			= {0,0,0,0} $Now
+; リトライ動作
+EDGE_RET			= 0 $Now
+EDGE_RET_T			= 0 $Now
+EDGE_RET_T_IDX		= 0 $Now
+EDGE_RET_T_START	= 0 $Now
+; XXずれ許容値
+EDGE_PER			= 0 $Now			;中心ずれ
+EDGE_DIAMETER_PER	= 0 $Now	;直径
+EDGE_OFF_DEV_TOL	= 0 $Now	;中心ずれ測定値のばらつき
+EDGE_DIA_DEV_TOL	= 0 $Now	;直径測定値のばらつき
+EDGE_MODE[10]		= {"NORMAL","NORMAL","NORMAL","NORMAL","NORMAL","","","","",""} $Now	;エッジモード 上下どちらが黒いか
+EDGE_SLICE[10]		= {128,128,128,128,128,128,128,128,128,128} $Now	;ｽﾗｲｽﾚﾍﾞﾙ
+; _MULTI_3EDGE_
+EDGE_ENTRY_SLOPE	= 0 $Now		; Edge検索時の傾き閾値
+EDGE_ENTRY_DATA_NUM = 0 $Now		; Edge発見時のデータ数閾値
+
+; FN_CUT_CIRCLE
+EDGE_CUT_PROC[10]	= {"Z1","Z1","Z1","Z1","Z1","","","","",""} $Now
+EDGE_CUT_MODE[10]	= {"A","A","A","A","A","","","","",""} $Now
+EDGE_CUT_SPDZ[10]	= {50000,0,0,0,0,0,0,0,0,0} $Now
+EDGE_CUT_SIZE[10]	= {200000000,0,0,0,0,0,0,0,0,0} $Now
+EDGE_TRIM_WIDTH[10]	= {0,0,0,0,0,0,0,0,0,0} $Now
+EDGE_TOTAL_LINE[10]	= {0,0,0,0,0,0,0,0,0,0} $Now
+EDGE_CUT_POS[10]	= {"FAR","FAR","FAR","FAR","FAR","","","","",""} $Now
+EDGE_DIA_SEL[10]	= {"AUTO","AUTO","AUTO","AUTO","AUTO","","","","",""} $Now
+EDGE_CH1_HEI[10]	= {50000,0,0,0,0,0,0,0,0,0} $Now
+EDGE_CH2_HEI[10]	= {0,0,0,0,0,0,0,0,0,0} $Now
+EDGE_CH3_HEI[10]	= {0,0,0,0,0,0,0,0,0,0} $Now
+EDGE_CH4_HEI[10]	= {0,0,0,0,0,0,0,0,0,0} $Now
+EDGE_CH1_SPD[10]	= {5000000,0,0,0,0,0,0,0,0,0} $Now
+EDGE_CH2_SPD[10]	= {0,0,0,0,0,0,0,0,0,0} $Now
+EDGE_CH3_SPD[10]	= {0,0,0,0,0,0,0,0,0,0} $Now
+EDGE_CH4_SPD[10]	= {0,0,0,0,0,0,0,0,0,0} $Now
+EDGE_CH1_IDX[10]	= {0,0,0,0,0,0,0,0,0,0} $Now
+EDGE_CH2_IDX[10]	= {0,0,0,0,0,0,0,0,0,0} $Now
+EDGE_CH3_IDX[10]	= {0,0,0,0,0,0,0,0,0,0} $Now
+EDGE_CH4_IDX[10]	= {0,0,0,0,0,0,0,0,0,0} $Now
+EDGE_CH1_REP[10]	= {0,0,0,0,0,0,0,0,0,0} $Now
+EDGE_CH2_REP[10]	= {0,0,0,0,0,0,0,0,0,0} $Now
+EDGE_CH3_REP[10]	= {0,0,0,0,0,0,0,0,0,0} $Now
+EDGE_CH4_REP[10]	= {0,0,0,0,0,0,0,0,0,0} $Now
+EDGE_CUT_CH			= "1" $Now
+
+;
+; オートフラットドレス機能(_PB_FLAT)
+X_IDX[10]			= {0,0,0,0,0,0,0,0,0,0} $Now	;	X方向 インデックス
+Z_SPD[10]			= {0,0,0,0,0,0,0,0,0,0} $Now	;	Z軸 降下速度
+CH1_ZREP[10] 		= {0,0,0,0,0,0,0,0,0,0} $Now	;	Z方向 ｲﾝﾃﾞｯｸｽ CH1
+CH2_ZREP[10] 		= {0,0,0,0,0,0,0,0,0,0} $Now	;	Z方向 ｲﾝﾃﾞｯｸｽ CH2
+CH3_ZREP[10] 		= {0,0,0,0,0,0,0,0,0,0} $Now	;	Z方向 ｲﾝﾃﾞｯｸｽ CH3
+CH4_ZREP[10] 		= {0,0,0,0,0,0,0,0,0,0} $Now	;	Z方向 ｲﾝﾃﾞｯｸｽ CH4
+; _PB_SUBCT_FLAT
+AFD_DIR_CH 			= "FR" $Now
+
+;
+;	IR顕微鏡仕様(_OP_IR)
+;
+FOCUS_OFFSET_IR[2]	= {0,0} $Now
+ALU3_CONT_SP[2]= {5000,5000} $Now
+ALU3_BRIGHT_SP[2]= {4267,4267} $Now
+ALU_IR_CH[10]=	{0,0,0,0,0,0,0,0,0,0}	$Now
+ALU_IR_STR[10]=	{0,0,0,0,0,0,0,0,0,0}	$Now
+
+ALU_GMAST_CH[10] = {0,0,0,0,0,0,0,0,0,0} $Now	; SoftEnhancer:ガンマ黒オフセット値（CH毎）
+ALU_GMAED_CH[10] = {0,0,0,0,0,0,0,0,0,0} $Now	; SoftEnhancer:ガンマ白カット値（CH毎）
+ALU_GMAPW_CH[10] = {0,0,0,0,0,0,0,0,0,0} $Now	; SoftEnhancer:ガンマ曲線指数(CH毎)
+ALU_GMANR_CH[10] = {0,0,0,0,0,0,0,0,0,0} $Now	; SoftEnhancer:ノイズ除去フィルタ(CH毎)
+
+ALU_GMAST_OPT[10] = {0,0,0,0,0,0,0,0,0,0} $Now	; SoftEnhancer:ガンマ設定値(追加)
+ALU_GMAED_OPT[10] = {0,0,0,0,0,0,0,0,0,0} $Now	; 0:FOCUS 1:KERFC 2:ANGLE  3:RECANGLE
+ALU_GMAPW_OPT[10] = {0,0,0,0,0,0,0,0,0,0} $Now	; 4:M_MIC 5:M_MAC 6:KC_CH1 7:KC_MAE
+ALU_GMANR_OPT[10] = {0,0,0,0,0,0,0,0,0,0} $Now	; 8:EKC_CH1
+
+KC_GMAST_Z1[4] = {0,0,0,0} $Now		; SoftEnhancer:KERFC用ガンマ設定値
+KC_GMAED_Z1[4] = {0,0,0,0} $Now
+KC_GMAPW_Z1[4] = {0,0,0,0} $Now
+KC_GMANR_Z1[4] = {0,0,0,0} $Now
+
+KC_GMAST_Z2[4] = {0,0,0,0} $Now		; SoftEnhancer:KERFC用ガンマ設定値
+KC_GMAED_Z2[4] = {0,0,0,0} $Now
+KC_GMAPW_Z2[4] = {0,0,0,0} $Now
+KC_GMANR_Z2[4] = {0,0,0,0} $Now
+
+DIR_STD_TO_IR[2]	= {-20,-20} $Now
+
+;	_SONY_KUMA_CENTAB ｿﾆｰｾﾐｺﾝﾀﾞｸﾀ九州 熊本TEC  A&Bｱﾗｲﾒﾝﾄｾﾝﾀｰ機能
+CENT_AB				= "NO" $Now													; A&Bｱﾗｲﾒﾝﾄｾﾝﾀｰ機能
+
+;	_SONY_KUMA_KCAM ｿﾆｰｾﾐｺﾝﾀﾞｸﾀ九州 熊本TEC  Kerf Center Alignment Mask機能
+KERF_C_MODE			= "NORMAL" $Now												; Kerf Center Alignment Mask機能
+KMCCENTER			= 0 $Now													; Kerf Center Alignment Mask機能
+KMCHEIGHT			= 0 $Now													; Kerf Center Alignment Mask機能
+KCCPNT_LIM			= 0 $Now													; Kerf Center Alignment Mask機能
+KCCSENSE			= 0 $Now													; Kerf Center Alignment Mask機能
+
+;	_SONY_KUMA_EDGEALI ｿﾆｰｾﾐｺﾝﾀﾞｸﾀ九州 熊本TEC  ｴｯｼﾞｱﾗｲﾒﾝﾄのﾃｨｰﾁ開始位置
+EDGE_X_CH[10]		= {0,0,0,0,0,0,0,0,0,0} $Now								; ｴｯｼﾞｱﾗｲﾒﾝﾄのﾃｨｰﾁ開始位置(X)
+EDGE_Y_CH[10]		= {0,0,0,0,0,0,0,0,0,0} $Now								; ｴｯｼﾞｱﾗｲﾒﾝﾄのﾃｨｰﾁ開始位置(Y)
+
+; _WATER_OFF アライメント、オートリジェクト時水停止機能
+DEV_WATER_OFF	= "NO" $Now
+
+; _SONY_KUMA_SPCUTMV 特殊カット動作
+WC_PASSAGE			= "NO" $Now													; ｶｯﾄ前ｳｫｰﾀｰｶｰﾃﾝ通過
+
+; _X_ADJ X軸カット禁止区域　データ
+SKIPX_USE			= "NO"	$Now
+;	禁止範囲
+X_BK_ADJ_C1[100]	= {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+X_BK_ADJ_C2[100]	= {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+X_BK_ADJ_C3[100]	= {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+X_BK_ADJ_C4[100]	= {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+;	指定ライン
+X_BK_LIN_C1[100]	= {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+X_BK_LIN_C2[100]	= {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+X_BK_LIN_C3[100]	= {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+X_BK_LIN_C4[100]	= {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+
+; _MULTI_SPEED_SP スローインスローアウト
+;CHG_ACCEL_DIS     = 0 $Now ;加速距離
+;CHG_DECEL_DIS     = 0 $Now ;減速距離
+;BEFORE_ACCEL_SPD  = 0 $Now ;加速前スピード
+START_TO_EDGE_DIS = 0 $Now ;加速開始からワークエッジまでの距離
+EDGE_TO_END_DIS   = 0 $Now ;ワークエッジから加速終了までの距離
+;AFTER_DECEL_SPD   = 0 $Now ;減速スピード
+;AFTER_DECEL_DIS   = 0 $Now ;減速後処理
+BEFORE_CUT_SPD    = 0 $Now  ;カット前区間スピード
+
+;指定ライン
+SLOW_IO_LINE_C1[100] = {"N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N"} $Now
+SLOW_IO_LINE_C2[100] = {"N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N"} $Now
+SLOW_IO_LINE_C3[100] = {"N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N"} $Now
+SLOW_IO_LINE_C4[100] = {"N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N"} $Now
+
+; _RANGE_ALIGN 範囲オフセットカット
+RANGE_ALIGN			= "NO" $Now
+ALIGN_LIN_C1[100]	= {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+ALIGN_LIN_C2[100]	= {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+ALIGN_LIN_C3[100]	= {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+ALIGN_LIN_C4[100]	= {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+ALIGN_LIN_C1_E[100]	= {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+ALIGN_LIN_C2_E[100]	= {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+ALIGN_LIN_C3_E[100]	= {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+ALIGN_LIN_C4_E[100]	= {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+ALIGN_ADJ_C1[100]	= {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+ALIGN_ADJ_C2[100]	= {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+ALIGN_ADJ_C3[100]	= {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+ALIGN_ADJ_C4[100]	= {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+
+;=============================================
+; _HEIGHT_ORDER >>>
+;=============================================
+;-----     Laser		----------------------
+;ＬＳＤワーク厚み測定データ
+;
+LSD_FOCUS_POSX[13]	= {0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+LSD_FOCUS_POSY[13]	= {0,0,0,0,0,0,0,0,0,0,0,0,0} $Now
+LSD_FOCUS_YES[13]	= {"NO","NO","NO","NO","NO","NO","NO","NO","NO","NO","NO","NO","NO" } $Now
+
+LSD_MODE = "LINE" $Now		;測定ﾓｰﾄﾞ
+LSD_LINE[4]= {0,0,0,0} $Now		;測定頻度（本毎）
+MES_RSV = 0 $Now	;ワーク変位余裕量
+LSD_ERROR_MES = 0 $Now
+
+LIGHT_TH_OPT = 0 $Now
+LSD_ALIGN_CH[10] = {0,0,0,0,0,0,0,0,0,0} $Now
+SKIP_F_MES = 0 $Now
+SKIP_R_MES = 0 $Now
+
+MES_RANGE_LO = 0 $Now
+MES_RANGE_HI = 0 $Now
+
+MES_AUTORETRY = "NO" $Now
+AUTO_MES_CNT = 0 $Now
+
+RAPID_CHG_DATA = 0 $Now
+NOIZE_ERROR_NUM = 0 $Now
+
+L_SEARCH_DIR = "INSIDE" $Now
+CENTER_DIS = 0 $Now
+CENTER_TH = 0 $Now
+SENSOR_HOLD = 0 $Now
+
+LAUTO_MASK_USE = "NO" $Now
+LASER_AUTO_MASK = 0 $Now
+
+INVALIDATE_EDGES = 0 $Now	;端を無視する設定(mm)
+
+;切り込み量表示
+DEPTH_DISP  = "NO" $Now
+CH1_DEP[10] 		= {0,0,0,0,0,0,0,0,0,0} $Now
+CH2_DEP[10] 		= {0,0,0,0,0,0,0,0,0,0} $Now
+CH3_DEP[10] 		= {0,0,0,0,0,0,0,0,0,0} $Now
+CH4_DEP[10] 		= {0,0,0,0,0,0,0,0,0,0} $Now
+CH1_DEP2[10]		= {0,0,0,0,0,0,0,0,0,0} $Now
+CH2_DEP2[10]		= {0,0,0,0,0,0,0,0,0,0} $Now
+CH3_DEP2[10]		= {0,0,0,0,0,0,0,0,0,0} $Now
+CH4_DEP2[10]		= {0,0,0,0,0,0,0,0,0,0} $Now
+
+;
+;CH毎のオートダウン設定(_AUTODOWN_SP)
+;
+CH_AUTODOWN_L[5]	= {0,0,0,0,0} $Now						; Z1 スペック長
+CH_AUTODOWN_Z[5]	= {0,0,0,0,0} $Now						; Z1 ダウン量
+CH_AUTODOWN_L2[5]	= {0,0,0,0,0} $Now						; Z2 スペック長
+CH_AUTODOWN_Z2[5]	= {0,0,0,0,0} $Now						; Z2 ダウン量
+
+
+; _HEIGHT_TARGET_OFFSET_MEASURE >>>
+LSD_TAR_MEA_OFFS_F = "NO"	$Now	; ミクロターゲット位置からのオフセット測定 使用フラグ
+LSD_TAR_MEA_OFFS_X = 0 $Now			; レーザ測定位置X
+LSD_TAR_MEA_OFFS_Y = 0 $Now			; レーザ測定位置Y
+LAYER_UPL = 0 $Now 						; 膜厚 許容範囲(上限)
+LAYER_LOWL = 0 $Now 					; 膜厚 許容範囲(下限)
+LAYER_DEVIA = 0 $Now 					; 膜厚 ばらつき許容値
+LAYER_STDDEVIA = 0 $Now 				; 膜厚 標準偏差の許容値
+; _HEIGHT_TARGET_OFFSET_MEASURE <<<
+
+;-----     SI-T10		----------------------
+; (_HEIGHT_ATSUMI)
+REFRACTIVE_VAL = 0 $Now
+CUT_TARGET = "SURFACE" $Now
+
+; _LSD_MULTI_LAYER 多層膜対応
+PEAK_CUT = 0 $Now		;加工基準 0=>ﾜｰｸ上面、1=>ｼﾘｺﾝ上面
+SI_THICK = 0 $Now		;ｼﾘｺﾝ厚
+FILM_THICK = 0 $Now		;膜厚
+THK_THRESHOLD = 0 $NOW		;膜厚許容値
+
+;-----     LSD選択OP		----------------------
+
+; CT測定_CT_MEASURE
+CT_SEQUAC_CUT = "NO" $Now		;CT追従ｶｯﾄ　有効かどうか
+CTMES_ONE_BEF_CUT = "NO" $Now	;CT追従ｶｯﾄ　ｶｯﾄ前一点測定するかどうか _ONE_POINT_MES
+ONE_POINT_MES_THRES = 0 $Now		;CT追従ｶｯﾄ　ｶｯﾄ前一点測定の許容値。一点測定結果とﾃｰﾌﾟ厚の差がこの値を超えたらｴﾗｰ
+
+
+;-----     LSD暫定改善		----------------------
+;=============================================
+; _HEIGHT_ORDER <<<
+;=============================================

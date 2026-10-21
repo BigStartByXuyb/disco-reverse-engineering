@@ -1,0 +1,74 @@
+! Created with toSDsfm(ver.1.00)
+
+@INIT
+SCRNTYPE=MENUKEY
+@FIELD
+^L1,,   5,  1, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L2,,   5,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L3,,1105,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L4,,1265,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L5,,   5,170, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+
+!F1:
+^B01 ,^F1,   58,  15, 134,  70,"",FONT1,21560,1001
+!F2:
+?if NCMP #BLDCHG_DISP_TYPE 2
+^B02 ,^F1, 228,  15, 134,  70,"",FONT1,32166,1002
+?else
+^B02 ,^F1, 228,  15, 134,  70,"",FONT1,21560,1002
+?endif
+!F3:
+^B03 ,^F1, 398,  15, 134,  70,"",FONT1,32668,1003
+!F4:
+^B04 ,^F1, 568,  15, 134,  70,"",     ,21560,1004
+!F5: 暫定的に非表示
+!^B05,^F1, 738,  15, 134,  70,"",     ,21860,1005
+^B05 ,^F1, 738,  15, 134,  70,"",     ,21560,1005
+^B101,^F1, 908,  15, 134,  70,"",     ,     ,    
+!F6:
+^B06 ,^F1,  58,  90, 134,  70,"",     ,20400,1006
+!F7:
+^B07 ,^F1, 228,  90, 134,  70,"",FONT1,21560,1007
+!F8 :
+^B08 ,^F1, 398,  90, 134,  70,"",FONT1, 1814,1008
+!F9:
+^B09 ,^F1, 568,  90, 134,  70,"",FONT1, 1816,1009
+!DISCO BLADE 暫定的に非表示
+!^B10,^F1, 738,  90, 134,  70,"",     ,21660,1010
+^B10 ,^F1, 738,  90, 134,  70,"",     ,21560,1010
+^B102,^F1, 908,  90, 134,  70,"",     ,     ,
+
+! ここに追加ボタン
+!
+@FKEY
+^*01, 
+?if NCMP #BLDCHG_DISP_TYPE 2
+^*02, MENU MENU41052.SDF
+?else
+^*02,
+?endif
+! _BLADE_EDIT
+!^*03, DLLRTN Bldsel SetBladeData "ABC",UPDATE_VM,SSET UNIT_BLD $UNIT
+^*03, DLLRTN Bldsel GetSelectItemNum, DLLRTN Bldsel SetBladeData "ABC", MENU ABCBLDEDIT.SDF
+^*04,
+!^*05, DLLRTN Bldsel ChengeDataBase "USER"
+^*06, DLLRTN Bldsel DeleteBladeData
+^*07, 
+^*08,%%0 ComClr,%%2 DriveSelect "READ",DLLNORTN BldSel SelBldLoad $TEMP_ENV_DRIVE "",MENU ABCBLDSEL.SDF
+^*09,%%0 ComClr,%%2 DriveSelect "WRITE",DLLNORTN BldSel SelBldSave $TEMP_ENV_DRIVE "",MENU ABCBLDSEL.SDF
+!^*10, DLLRTN Bldsel ChengeDataBase "DISCO"
+
+
+^B01, =^*01
+^B02, =^*02
+^B03, =^*03
+^B04, =^*04
+!^B05, =^*05
+^B06, =^*06
+^B07, =^*07
+^B08, =^*08
+^B09, =^*09
+!^B10, =^*10
+
+@END
+

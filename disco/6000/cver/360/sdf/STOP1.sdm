@@ -1,0 +1,121 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=MENUKEY
+!
+!ボタンのみ記述する事
+!
+!	＜制限＞
+!	ボタン  ：１０
+!	フレーム：１
+!
+@FIELD
+^L1,,   5,  1, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L2,,   5,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L3,,1105,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L4,,1265,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L5,,   5,170, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+
+!Stop Operation,F1
+^B01,^F1,  58,  15, 134,  70,"",,21020,1001
+?if SCMP $OP_CDU YES
+!F2 CO2Injector Maintenance
+^B02,^F1, 228,  15, 134,  70,"",,32000,1002
+?else
+^B02,^F1, 228,  15, 134,  70,"",,
+?endif
+!F3
+?if SCMP $OP_ALICSP YES
+!Align Result,F3
+^B03,^F1, 398,  15, 134,  70,"",,25150,1003
+?else
+!F3
+^B03,^F1, 398,  15, 134,  70,"",,
+?endif
+!F4
+?if %%0 DBGCheck "CST"
+^B04,^F1, 568,  15, 134,  70,"",,,
+?else
+^B04,^F1, 568,  15, 134,  70,"",,22000,1004
+?endif
+!Blade Exchange,F5
+^B05,^F1, 738,  15, 134,  70,"",,21300,1005
+?if %%0 DBGCheck "CST"
+!SP1
+^B101,^F1, 908,  15, 134,  70,"",FONT7,25246,32425
+?else
+!SP1
+^B101,^F1, 908,  15, 134,  70,"",FONT7
+?endif
+!Stop1,F6
+^B06,^F1,  58,  90, 134,  70,"",,21000,1006
+!Light,F7
+^B07,^F1, 228,  90, 134,  70,"",,20560,1007
+!Focus,F8
+^B08,^F1, 398,  90, 134,  70,"",,20460,1008
+!Clear to 0,F9
+^B09,^F1, 568,  90, 134,  70,"",,20200,1009
+!Change Magnif,F10
+^B10,^F1, 738,  90, 134,  70,"",,20190,1010
+!SP2
+! _SONY_KUMA_SPNDL_CUR_MONITOR >>>>>
+!^B102,^F1, 908,  90, 134,  70,"",FONT7
+^B102,^F1, 908,  90, 134,  70,"STOP3",,21560,32426
+! _SONY_KUMA_SPNDL_CUR_MONITOR <<<<<
+
+! ここに追加ボタン
+!
+!  該当ボタンの処理を記述
+!
+@FKEY
+! ＾B101,^B102ボタンは　^B101,=^*0A,^B102,=^*0B で定義
+
+^*01,NCMP #IS_FULLAUTO 1 && MENU MENU131.SDF || %%0 Err, NSET HAIRLINF 0,%%0 RunCmd "DISP CAMERA HI",NSET EXIT 1
+?if SCMP $OP_CDU YES
+^*02, %%0 ComClr ,%%0 Manu,SSET PASS_GO CDUMENT.SDF,%%0 PassChk CHECK USER ,SSET CDU_BACKSDF $PRESENT_SDF,MENU $PASS_SDF
+?else
+^*02,
+?endif
+?if SCMP $OP_ALICSP YES
+^*03,SSET ALIRESSDF $PRESENT_SDF, MENU ALI_RES1.SDF
+?else
+^*03,
+?endif
+?if %%0 DBGCheck "CST"
+*04,
+?else
+^*04,%%0 Err,%%0 ComClr ,%%0 Manu,SSET THAIRSDF $PRESENT_SDF,NSET WORK_THETA 0,%%1 DmRead "$ENV_DATA THAIR DAT",MENU T_HAIR_ADJ2.SDF
+?endif
+^*05,%%0 Err,%%5 CmdToGURIIPU "ZOOM_STOP",SSET SDFBLD $PRESENT_SDF , MENU BLDCHK.SDF
+?if %%0 DBGCheck "CST"
+^*0A,%%0 Err,%%0 ComClr ,SSET THAIRSDF $PRESENT_SDF,NSET THAIR_SPNDL_BAK #SPNDL_REV,NSET THAIR_SPNDL_BAK2 #SPNDL_REV2,%%1 DmRead "$ENV_DATA THAIR DAT",NSET THAIR_SPNDL #SPNDL_REV,NSET THAIR_SPNDL2 #SPNDL_REV2,NSET SPNDL_REV #THAIR_SPNDL_BAK,NSET SPNDL_REV2 #THAIR_SPNDL_BAK2,MENU CCS_HAIR2.SDF
+?else
+^*0A,
+?endif
+^*06,%%0 Err,MENU STOP.SDF
+^*07,%%0 Err,NCMP #AUTO_L_FLAG 0 && %%0 KeepDown "" "LIGHT AUTO" "W=2", MENU LIGHT.SDF || NCMP #AUTO_L_FLAG 1, NSET AUTO_L_FLAG 2
+^*08,%%0 Err,%%0 KeepDown "" "FOCUS SUPER 50000 #FOCUS_LONG" "W=0", MENU FOCUS.SDF
+^*09,%%0 Err,%%0 WMAuto "INDEX CLR NOCLR_SUB_REP"
+^*10,%%0 Err,%%0 WMAuto "DISP MAG TGL_CUR"
+! _SONY_KUMA_SPNDL_CUR_MONITOR >>>>>
+^*0B,%%0 Err,MENU STOP2.SDF
+! _SONY_KUMA_SPNDL_CUR_MONITOR <<<<<
+
+^*12,%%0 Err,SSET DEVSDF $PRESENT_SDF , MENU OPEDEV0.SDF
+
+^B01,=^*01
+^B02,=^*02
+^B03,=^*03
+^B04,=^*04
+^B05,=^*05
+^B101,=^*0A
+^B06,=^*06
+^B07D,=^*07
+^B08D,=^*08
+^B09,=^*09
+^B10,=^*10
+! _SONY_KUMA_SPNDL_CUR_MONITOR >>>>>
+^B102,=^*0B
+! _SONY_KUMA_SPNDL_CUR_MONITOR <<<<<
+
+@END
+

@@ -1,0 +1,7 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+@MAIN
+DISABLE *DEV_OPEN
+DISABLE *DEV_CLOSE
+@CLOSE
+@END

@@ -1,0 +1,155 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=MENU4359.SDM
+
+%%0 ComClr
+%%5 CmdToIPU "wndsize -1"
+%%5 CmdToIPU "DISP L0"
+%%0 WMAuto "DISP MAG LOW"
+%%0 WMAuto "CCSETUP MENT KERF START"
+NCMP #CCS_PRE_AXIS 1 && SSET DISP_AXIS "Z2" || SSET DISP_AXIS "Z1"
+%%5 RoiKeyEx "O"
+
+%%6 SetMinPanel		! Opepane消す
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE  *01,*02,*03,*04,*06,*07,*08,*09,*10
+DISABLE *05
+
+ENABLE	*13,*16
+ENABLE *DEV_OPEN
+DISABLE	*11,*12,*14,*15,*17,*18,*19,*20
+
+ENABLE  *25,*26,*27,*28
+DISABLE *21,*22,*23,*24,*29,*30
+ENABLE  *33,*34,*35,*36
+DISABLE *31,*32,*37,*38,*39,*40
+ENABLE	*41,*42,*43,*44
+
+ENABLE  *54,*55
+DISABLE *56
+ENABLE	ENT
+
+@FIELD.JAPANESE
+^L01,,730, 40, 365,  25,"ＣＣＳカーフ合わせ",FONT4
+^L02,,940, 65, 160,  25,"(4.3.5.9)",FONT4
+^L03,,730,140, 345,  20,"カーフを中心に移動し、枠をカーフ認識範囲に",FONT0
+^L04,,730,160, 345,  20,"設定してＥＮＴＥＲキーを押して下さい。",FONT0
+^L05,,730,180, 345,  20,"",FONT0
+
+^L06,^F02,730,220, 135,  20,"今回の合わせ",
+^L07,^F02,920,220,  45,  20,"軸",
+
+^L08,^F01,730,260, 200,  20,"カーフ認識範囲",
+^L09,^F01,835,290,  45,  20,"X  : ",
+^L10,^F01,960,290,  55,  20,"ピクセル",
+^L11,^F01,835,320,  45,  20,"Y  : ",
+^L12,^F01,960,320,  55,  20,"ピクセル",
+
+@FIELD.S_CHINESE
+^L01,,730, 40, 365,  25,"CCS kerf adjustment",FONT4
+^L02,,940, 65, 160,  25,"(4.3.5.9)",FONT4
+
+^L03,,730,140, 345,  20,"Please move kerf in the center set a frame",FONT0
+^L04,,730,160, 345,  20,"as the kerf recognition range and push the",FONT0
+^L05,,730,180, 345,  20,"ENTER key.",FONT0
+
+^L06,^F02,730,220, 135,  20,"Now Adjust",
+^L07,^F02,920,220,  45,  20,"Axis",
+
+^L08,^F01,730,260, 200,  20,"kerf recognition range",
+^L09,^F01,835,290,  45,  20,"X  : ",
+^L10,^F01,960,290,  55,  20,"pixel",
+^L11,^F01,835,320,  45,  20,"Y  : ",
+^L12,^F01,960,320,  55,  20,"pixel",
+
+@FIELD.T_CHINESE
+^L01,,730, 40, 365,  25,"CCS kerf adjustment",FONT4
+^L02,,940, 65, 160,  25,"(4.3.5.9)",FONT4
+
+^L03,,730,140, 345,  20,"Please move kerf in the center set a frame",FONT0
+^L04,,730,160, 345,  20,"as the kerf recognition range and push the",FONT0
+^L05,,730,180, 345,  20,"ENTER key.",FONT0
+
+^L06,^F02,730,220, 135,  20,"Now Adjust",
+^L07,^F02,920,220,  45,  20,"Axis",
+
+^L08,^F01,730,260, 200,  20,"kerf recognition range",
+^L09,^F01,835,290,  45,  20,"X  : ",
+^L10,^F01,960,290,  55,  20,"pixel",
+^L11,^F01,835,320,  45,  20,"Y  : ",
+^L12,^F01,960,320,  55,  20,"pixel",
+
+@FIELD.KOREAN
+^L01,,730, 40, 365,  25,"CCS kerf adjustment",FONT4
+^L02,,940, 65, 160,  25,"(4.3.5.9)",FONT4
+
+^L03,,730,140, 345,  20,"Please move kerf in the center set a frame",FONT0
+^L04,,730,160, 345,  20,"as the kerf recognition range and push the",FONT0
+^L05,,730,180, 345,  20,"ENTER key.",FONT0
+
+^L06,^F02,730,220, 135,  20,"Now Adjust",
+^L07,^F02,920,220,  45,  20,"Axis",
+
+^L08,^F01,730,260, 200,  20,"kerf recognition range",
+^L09,^F01,835,290,  45,  20,"X  : ",
+^L10,^F01,960,290,  55,  20,"pixel",
+^L11,^F01,835,320,  45,  20,"Y  : ",
+^L12,^F01,960,320,  55,  20,"pixel",
+
+@FIELD
+^L01,,730, 40, 365,  25,"CCS kerf adjustment",FONT4
+^L02,,940, 65, 160,  25,"(4.3.5.9)",FONT4
+
+^L03,,730,140, 345,  20,"カーフを中心に移動し、枠をカーフ認識範囲に",FONT0
+^L03,,730,140, 345,  20,"Please move kerf in the center set a frame",FONT0
+^L04,,730,160, 345,  20,"as the kerf recognition range and push the",FONT0
+^L05,,730,180, 345,  20,"ENTER key.",FONT0
+
+^L06,^F02,730,220, 135,  20,"Now Adjust",
+^L07,^F02,920,220,  45,  20,"Axis",
+
+^L08,^F01,730,260, 200,  20,"kerf recognition range",
+^L09,^F01,835,290,  45,  20,"X  : ",
+^L10,^F01,960,290,  55,  20,"pixel",
+^L11,^F01,835,320,  45,  20,"Y  : ",
+^L12,^F01,960,320,  55,  20,"pixel",
+
+@FIELD.COMMON
+^B11,^F02,1118, 50, 134,  70,"",,20560,
+^B12,^F02,1118,128, 134,  70,"",,20460,
+!^B13,^F02,872,180,134, 70,"",FONT7
+!^B14,^F02,872,260,134, 70,"",FONT7
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+!^L06,^F02, 730, 220, 135,  20,"今回の合わせ",
+^T27,^F02,870,210,  45,  35,DISP_AXIS,S,2,*,32,,RYL,,,FONT4
+
+!^L08,^F01, 730, 260, 170,  20,"カーフ認識範囲",
+!^L09,^F01, 835, 290,  45,  20,"X  : ",
+^T02,^F01,890,280,  55,  25,CCS_TMP_TWX,N,4,*,2,,,
+!^L10,^F01, 960, 290,  55,  20,"ピクセル",
+!^L11,^F01, 835, 320,  45,  20,"Y  : ",
+^T03,^F01,890,310,  55,  25,CCS_TMP_TWY,N,4,*,2,,,
+
+
+@FKEY
+!^*11,NCMP #AUTO_L_FLAG 0 && %%0 KeepDown "" "LIGHT AUTO" "W=2", MENU LIGHT.SDF || NSET AUTO_L_FLAG 2
+!^*12,%%0 WMAuto "CCSetup MENT FOCUS"
+
+^*54,%%0 ManuFlag,MENU $CCSBKSDF
+^ENT,%%0 ManuFlag,%%0 WMAuto "CCSetup MENT KERF ADJ",SSET UNIT_SET $UNIT,%%1 DmWrite "$ENV_DATA SETUP DAT $ENV_DDF SETUP DDF"
+
+^B11D,NCMP #AUTO_L_FLAG 0 && %%0 KeepDown "" "LIGHT AUTO" "W=2", MENU LIGHT.SDF || NSET AUTO_L_FLAG 2
+^B12,%%0 WMAuto "CCSetup MENT FOCUS"
+
+^B16,=^*54
+^B15,=^ENT
+
+@END

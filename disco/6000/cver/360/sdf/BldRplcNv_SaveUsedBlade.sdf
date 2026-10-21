@@ -1,0 +1,160 @@
+! Created with toSDsfm(ver.1.00)
+!_BLD_REPLACE_NAVI
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+INCLUDE=$INC_AUX_ONLY:1
+
+%%6 SetMinPanel
+
+NSET LCL_BLDNV_SETUP 0
+%%0 InitSvUsedBldData
+! 中古ﾌﾞﾚｰﾄﾞ登録時にｾｯﾄｱｯﾌﾟ確認する為のｺﾒﾝﾄ表示のZ1/Z2用(両軸時も使用)
+NSET FORCE_REGIST1 0
+NSET FORCE_REGIST2 0
+
+@MAIN
+DISABLE	*01,*02,*03,*04,*05,*06,*07,*08,*09,*10
+
+ENABLE  *54
+DISABLE *55,*56
+
+@FIELD.JAPANESE
+!■タイトル表示：軸選択により可変
+![軸] 中古ブレード…、かつ中央揃えにしたかたので軸別にパターン分け
+?if SCMP $TMP_CHG_BLADE "Z1"
+^L00,,  5,  0,1260,  40,"Z1 中古ブレードデータ保存",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?elseif SCMP $TMP_CHG_BLADE "Z2"
+^L00,,  5,  0,1260,  40,"Z2 中古ブレードデータ保存",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?elseif SCMP $TMP_CHG_BLADE "Z1Z2"
+^L00,,  5,  0,1260,  40,"Z1/Z2 中古ブレードデータ保存",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+
+
+@FIELD.S_CHINESE
+!■タイトル表示：軸選択により可変
+![軸] 中古ブレード…、かつ中央揃えにしたかたので軸別にパターン分け
+?if SCMP $TMP_CHG_BLADE "Z1"
+^L00,,  5,  0,1260,  40,"Z1 Save Used Blade Data",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?elseif SCMP $TMP_CHG_BLADE "Z2"
+^L00,,  5,  0,1260,  40,"Z2 Save Used Blade Data",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?elseif SCMP $TMP_CHG_BLADE "Z1Z2"
+^L00,,  5,  0,1260,  40,"Z1/Z2 Save Used Blade Data",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+
+@FIELD.T_CHINESE
+!■タイトル表示：軸選択により可変
+![軸] 中古ブレード…、かつ中央揃えにしたかたので軸別にパターン分け
+?if SCMP $TMP_CHG_BLADE "Z1"
+^L00,,  5,  0,1260,  40,"Z1 Save Used Blade Data",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?elseif SCMP $TMP_CHG_BLADE "Z2"
+^L00,,  5,  0,1260,  40,"Z2 Save Used Blade Data",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?elseif SCMP $TMP_CHG_BLADE "Z1Z2"
+^L00,,  5,  0,1260,  40,"Z1/Z2 Save Used Blade Data",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+
+@FIELD.KOREAN
+!■タイトル表示：軸選択により可変
+![軸] 中古ブレード…、かつ中央揃えにしたかたので軸別にパターン分け
+?if SCMP $TMP_CHG_BLADE "Z1"
+^L00,,  5,  0,1260,  40,"Z1 Save Used Blade Data",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?elseif SCMP $TMP_CHG_BLADE "Z2"
+^L00,,  5,  0,1260,  40,"Z2 Save Used Blade Data",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?elseif SCMP $TMP_CHG_BLADE "Z1Z2"
+^L00,,  5,  0,1260,  40,"Z1/Z2 Save Used Blade Data",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+
+@FIELD
+!■タイトル表示：軸選択により可変
+![軸] 中古ブレード…、かつ中央揃えにしたかたので軸別にパターン分け
+?if SCMP $TMP_CHG_BLADE "Z1"
+^L00,,  5,  0,1260,  40,"Z1 Save Used Blade Data",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?elseif SCMP $TMP_CHG_BLADE "Z2"
+^L00,,  5,  0,1260,  40,"Z2 Save Used Blade Data",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?elseif SCMP $TMP_CHG_BLADE "Z1Z2"
+^L00,,  5,  0,1260,  40,"Z1/Z2 Save Used Blade Data",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+!濃青でエリア枠作成(1回表示(0)､文字中央(5)､凸枠(4))
+^L05,^F01,370,160, 520, 400,"",FONT0,0,"RGB",5,"RGB",4,0,0,100,110,109,109
+
+!■ボタン表示：「セットアップ」(現磨耗量保存の為)	:3段構成のF8の位置
+!指定セットアップ後にカット済み
+?if %%0 CutAftSetUpChkAxis
+!強制的Z1データ保存実施済ならOK表示でキーは無効
+?if NCMP #LCL_UBLD_SAVE 1
+^L01,^F01,600,340,  60,  25,">>",FONT0,0,"NBK",5,"RGB",0,183,135,139,110,109,109
+?else
+^L01,^F01,600,340,  60,  25,">>",FONT0,0,"RGB",5,"RGB",0,183,135,139,110,109,109
+^L02,^F01,430,270, 180, 180,"",,0,,1,"RGB",0,0,0,0,183,135,139
+?endif
+?else
+^L01,^F01,600,340,  60,  25,">>",FONT0,0,"RGB",5,"RGB",0,183,135,139,110,109,109
+?endif
+^B08,^F01,440,280, 160, 160,"",,#KEY_CN_SETUP_KIND,#KEY_CN_SETUP_OK_NO,,#KEY_CN_SETUP_D_E
+
+!■ボタン表示：「データ保存」		:3段構成のF9の位置
+?if NCMP #LCL_UBLD_SAVE 1
+!データ保存実施済ならOK表示でキーは無効
+?else
+!セットアップ後にカット済
+?if %%0 CutAftSetUpChkAxis
+!ｾｯﾄｱｯﾌﾟをさせたいのでﾋﾟﾝｸにせず通常表示でｷｰ有効
+!(強制ﾃﾞｰﾀ保存も可能な為｡)
+!セットアップ後に未カット
+?else
+!保存実施未ならピンク
+^L04,^F01,650,270, 180, 180,"",,0,,1,"RGB",0,0,0,0,183,135,139
+?endif
+?endif
+^B09,^F01,660,280, 160, 160,"",,32233,#KEY_UBD_SVDT_OK_NO,,#KEY_UBD_SVDT_D_E
+
+@FKEY
+^*54,%%0 ComClr,NCMP #LCL_UBLD_SAVE 1 && MENU $BLDNV_SDF || %%0 FunctionConfirm "2 BLD_NV_COMF 3303",%%0 ComClr,MENU $BLDNV_SDF
+
+!NCS実行ボタン:各ｾｯﾄｱｯﾌﾟが正常終了すると自動的に本画面に戻る様にする｡
+^B08,%%0 ComClr,UPDATE_VM,SSET SETUP_SDF $PRESENT_SDF,NSET LCL_BLDNV_SETUP 1,KEYSIM ^B71
+?if SCMP $OP_UNSETUP YES
+!NON Contact
+?if SCMP $TMP_CHG_BLADE "Z1"
+^B71,MENU MENU431Z1.SDF
+?elseif SCMP $TMP_CHG_BLADE "Z2"
+^B71,MENU MENU431Z2.SDF
+?elseif SCMP $TMP_CHG_BLADE "Z1Z2"
+^B71,MENU MENU431.SDF
+?endif
+?else
+!Contact
+?if SCMP $TMP_CHG_BLADE "Z1"
+^B71,MENU MENU432Z1.SDF
+?elseif SCMP $TMP_CHG_BLADE "Z2"
+^B71,MENU MENU432Z2.SDF
+?elseif SCMP $TMP_CHG_BLADE "Z1Z2"
+^B71,MENU MENU432.SDF
+?endif
+?endif
+
+!データ保存ボタン
+?if SCMP $TMP_CHG_BLADE "Z1"
+!Z1データ保存へ
+^B09,%%0 RunCmd "COMMON SETUP_DATA_CHK REGIST_Z1",%%1 DmRead "$ENV_DATA BLADEINF DAT",DLLNORTN BldSel BladeInfoToTemp "Z1" , NSET FROM_BSEL 1,SSET LCL_MENU411 MENU411BNZ1.SDF, KEYSIM ^B72
+?elseif SCMP $TMP_CHG_BLADE "Z2"
+!Z2データ保存へ
+^B09,%%0 RunCmd "COMMON SETUP_DATA_CHK REGIST_Z2",%%1 DmRead "$ENV_DATA BLADEINF DAT",DLLNORTN BldSel BladeInfoToTemp "Z2" , NSET FROM_BSEL 1,SSET LCL_MENU411 MENU411BNZ2.SDF, KEYSIM ^B72
+?elseif SCMP $TMP_CHG_BLADE "Z1Z2"
+!Z1Z2データ保存へ
+^B09,%%0 RunCmd "COMMON SETUP_DATA_CHK REGIST_Z1Z2",%%1 DmRead "$ENV_DATA BLADEINF DAT",DLLNORTN BldSel BladeInfoToTemp "Z1Z2" , NSET FROM_BSEL 1,SSET LCL_MENU411 MENU411BNZ1Z2.SDF, KEYSIM ^B72
+?endif
+
+!品種に色がつくときにBladeInf読み出したらLCL_COL*を変える
+^B72,SSET SDFUBLDSAVE $PRESENT_SDF,NCMP #BLDCHG_DISP_TYPE 2 && NSET #LCL_COL #SPC_BLDCHG_COL, NSET #LCL_COL2 #SPC_BLDCHG_COL2,MENU $LCL_MENU411 || MENU $LCL_MENU411
+
+^B16,=^*54
+
+@END

@@ -1,0 +1,57 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>B1134: 透過チェックエラーです。（Z2）【特別付属品】<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>検出内容</h4></th>
+				<td width="500">Z2軸側非接触セットアップ用光ファイバの透過量をチェックし、一定の透過量以下の場合</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>検出のタイミング</h4></th>
+				<td width="500">非接触セットアップ動作前</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>検出後の機械動作</h4></th>
+				<td width="500">X､Y軸は原点に移動し、アラーム表示を行う。<br/>セットアップデータ値の登録は行わない</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>異常内容や<br/>確認箇所</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">こんなときは</th>
+							<th width="150">こんな理由で</th>
+							<th width="150">こうします</th>
+						</tr>
+						<tr>
+							<td rowspan="4">非接触セットアップ動作を繰り返してもエラー発生</td>
+							<td>セットアップ動作中の非接触セットアップセンサ部への水滴による誤検知</td>
+							<td>セットアップデータ1画面[4.7]の『ブレードブロー時間』、および『非接触ブロックのブロー時間』を長めに修正する</td>
+						</tr>
+						<tr>
+							<td>非接触セットアップセンサの汚れ</td>
+							<td>非接触セットアップセンサ部の清掃を行い、位置合わせセットアップを行う</td>
+						</tr>
+						<tr>
+							<td>非接触セットアップセンサのファイバの折れ</td>
+							<td>弊社サービス部門に連絡</td>
+						</tr>
+						<tr>
+							<td>セットアップボードの電圧設定のズレ</td>
+							<td>弊社サービス部門に連絡</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>エラー発生後の<br/>復帰手順</h4></th>
+				<td width="500">（1）アラームキャンセル<br/>（2）再度、非接触セットアップ動作を選択する<br/>オートセットアップ中<br/>（1）アラームキャンセル後、エラーリカバリ（オートセットアップ）画面を表示する<br/>（2）リカバリ画面に従い、作業を行う</td>
+			</tr>
+		</table>
+	</body>
+</html>

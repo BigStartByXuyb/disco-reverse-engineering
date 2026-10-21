@@ -1,0 +1,59 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>K1855: Kerf width too narrow [See Kerfcheck Teach]<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>What was detected</h4></th>
+				<td width="500">The machine recognizes that the kerf width is smaller than the blade thickness and the difference between the kerf width and blade thickness is larger than &lt;Blade thickness±&gt; on the KERF CHECK DATA EASY SETTING screen [3.1.8].</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>During what operation it occurred</h4></th>
+				<td width="500">During kerf check execution.</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>State after detection</h4></th>
+				<td width="500">The kerf check process stops.<br/>The X-axis waits below the microscope (comes a temporary halt).</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>What to do</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">Phenomenon</th>
+							<th width="150">Probable causes</th>
+							<th width="150">Remedy</th>
+						</tr>
+						<tr>
+							<td>The screen indicates that the kerf line is narrow.</td>
+							<td>The light intensity is so bright that the kerf looks narrow.</td>
+							<td>Call up the KERF CHECK EASY SETTING 1 screen by pressing the &lt;F4&gt; button on the STOP CORRECTION screen. Call up the LIGHTING ADJUSTMENT screen by pressing the &lt;F7&gt; button, and adjust the light intensity.</td>
+						</tr>
+						<tr>
+							<td rowspan="2">No kerf line is found on the screen.</td>
+							<td>The blade did not cut into the workpiece.</td>
+							<td>Check the device data for the blade height setting.</td>
+						</tr>
+						<tr>
+							<td>The blade is damaged.</td>
+							<td>Replace the blade.</td>
+						</tr>
+						<tr>
+							<td>The error occurs frequently.</td>
+							<td>The value specified in the column &lt;Blade thickness±&gt; on the KERF CHECK DATA EASY SETTING screen [3.1.8] is too small.</td>
+							<td>Correct the value of the column &lt;Blade thickness±&gt; on the KERF CHECK DATA EASY SETTING screen [3.1.8].</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>Recovery</h4></th>
+				<td width="500">(1) Cancel the alarm, then the ERROR RECOVERY (KERF CHECK) screen is displayed.<br/>(2) Perform the error recovery steps indicated on the screen.</td>
+			</tr>
+		</table>
+	</body>
+</html>

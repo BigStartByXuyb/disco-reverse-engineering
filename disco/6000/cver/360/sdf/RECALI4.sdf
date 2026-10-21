@@ -1,0 +1,58 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+INCLUDE=$INC_INIT_ONLY:1
+
+!NSET RECHANF 0
+NSET INDEX_OK 0
+NSET RECVERF 0
+NSET CT_PAUSE 0
+SSET RECALI_SDF $PRESENT_SDF
+
+%%5 CmdToIPU "wndset hide" , %%5 livestop
+DLLNORTN TargetViewDll ExitTargetView
+!XISÇ…åªç›ÇÃÉEÉFÅ[ÉnÇÉZÉbÉgÇ∑ÇÈ
+%%0 RunProc "COMMON XIS_NOW_WAFER SET"
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE  *01,*02,*06
+DISABLE *03,*04,*05,*07,*08,*09,*10
+
+DISABLE *54,*56
+ENABLE  *55
+DISABLE ENT
+ENABLE  *81
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"ÉGÉâÅ[ÉäÉJÉoÉäÅ[   (ÉAÉâÉCÉÅÉìÉg)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"π ’œ≈≈≥˝(∂‘◊º)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"¨GªŸ±∆∞£(πÔ∑«)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"ø°∑Ø ∏Æƒøπˆ∏Æ   (æÛ∂Û¿Œ∏’∆Æ)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Error Recovery   (Alignment)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!Retry Alignment,F1
+^B01,^F01,110, 80, 160, 160,"",,30720,1001
+!Abort Full Auto,F6
+^B06,^F01,110,280, 160, 160,"",,31240,1006
+
+@FKEY
+^*01,%%0 Initial, %%0 LogW "ERRRCV Alignment F1:Retry", NSET RECVERF 1 , MENU $ERRSDF_ALI
+^*06,%%0 Initial, %%0 LogW "ERRRCV Alignment F6:Abort_fullauto", NSET FULL_BREAK 1 , NSET RECVERF 3 ,MENU $ERRSDF_ALI
+
+^B01,=^*01
+^B06,=^*06
+
+@END

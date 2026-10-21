@@ -1,0 +1,101 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+INCLUDE=$INC_ALL_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+
+%%5 CmdToIPU "DISPLAY -1",%%5 CmdToIPU "wndset hide"
+SSET LCL_TMP_SEL_DIR $TMP_SEL_DIR:0
+
+@MAIN
+DISABLE *0A,*0B
+DISABLE *01,*02,*03,*04,*05,*06,*07,*08,*09,*10
+
+ENABLE  *54,*55
+DISABLE *56
+ENABLE 	ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"僨僶僀僗僨乕僞僐僺乕 (3.2)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,100, 95, 225,  20,"僐僺乕尦",
+^L02,^L01,100,155, 225,  20,"僐僺乕愭",
+^L03,^L01,200, 60, 225,  20,"僨傿儗僋僩儕",
+^L04,^L03,550, 60, 225,  20,"僨僶僀僗僨乕僞 No.",
+
+^L05,^L02,100,235, 990,  20,"僐僺乕愭偺僨傿儗僋僩儕傪慖傃丄僨僶僀僗僨乕僞No.傪擖椡偟偰壓偝偄丅",FONT9,,,5
+^L06,^L05,100,260, 990,  20,"ENTER儃僞儞偱僐僺乕傪幚峴偟傑偡丅",FONT9,,,5
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"切割参数复制 (3.2)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,100, 95, 225,  20,"复制物",
+^L02,^L01,100,155, 225,  20,"复制地点",
+^L03,^L01,200, 60, 225,  20,"目录",
+^L04,^L03,550, 60, 225,  20,"切割参数 No.",
+
+^L05,^L02,100,235, 990,  20,"选择复制地点的目录\, 输入切割参数No.",FONT9,,,5
+^L06,^L05,100,260, 990,  20,"按Enter钮实行复制。",FONT9,,,5
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"ち澄把计狡籹 (3.2)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,100, 95, 225,  20,"狡籹",
+^L02,^L01,100,155, 225,  20,"狡籹翴",
+^L03,^L01,200, 60, 225,  20,"ヘ魁",
+^L04,^L03,550, 60, 225,  20,"ち澄把计 No.",
+
+^L05,^L02,100,235, 990,  20,"匡拒狡籹翴ヘ魁\, 块ち澄把计No.",FONT9,,,5
+^L06,^L05,100,260, 990,  20,"Enter秙龟︽狡籹",FONT9,,,5
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"叼官捞胶 单捞磐 墨乔 (3.2)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,100, 95, 225,  20,"墨乔盔夯",
+^L02,^L01,100,155, 225,  20,"墨乔厘家",
+^L03,^L01,200, 60, 225,  20,"叼泛配府",
+^L04,^L03,550, 60, 225,  20,"叼官捞胶 单捞磐 No.",
+
+^L05,^L02,100,235, 990,  20,"墨乔茄 叼泛配府甫 急琶窍咯 叼官捞胶 单捞磐No.甫 涝仿秦林技夸.",FONT9,,,5
+^L06,^L05,100,260, 990,  20,"ENTER滚瓢栏肺 墨乔甫 角青钦聪促.",FONT9,,,5
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Device Data Copy (3.2)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,100, 95, 225,  20,"from",
+^L02,^L01,100,155, 225,  20,"to",
+^L03,^L01,200, 60, 225,  20,"Directory",
+^L04,^L03,550, 60, 225,  20,"Device data No.",
+
+^L05,^L02,100,235, 990,  20,"Choose the destination directory to copy.",FONT9,,,5
+^L06,^L05,100,260, 990,  20,"Copying the data is achieved by pressing the ENTER button.",FONT9,,,5
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!^F01,    , 5, 0,1005,508,"僨僶僀僗僨乕僞僐僺乕 (3.2)",FONT4
+!^B11,^F02,872, 20,134, 70,"Start",FONT7
+!^B12,^F02,872,100,134, 70,"Stop",FONT7
+!^B13,^F02,872,180,134, 70,"",FONT7
+!^B14,^F02,872,260,134, 70,"",FONT7
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+
+!^L01,^F01,160,115,320, 20,"棉兽步棉袄No. 核甙尦",
+^T01,^L01,200, 85, 345,  35,DEV_DIR:0,S,30,*,1,RYL,,,,FONT1
+^T02,^T01,550, 85, 475,  35,TMP_DEV_NO:0,S,50,*,1,RYL,,,,FONT1
+
+!^L02,^F01,180,175,200, 20,"              核甙愭",
+^C01,^L02,200,145, 345, 300,NEW_DEV_DIR:0,S,30,*,FONT1,30
+^D01,^C01,DEV_DIR_LST[0]:0,,201
+
+^T03,^L02,550,145, 475,  35,NEW_DEV_NO:0,S,50,*,0,RYL,,,,FONT1
+
+@FKEY
+^*54,MENU MENU30.SDF
+!^ENT,UPDATE_VM,%%3 CopyDev,SECSEVT 121,MENU MENU30.SDF
+^ENT,UPDATE_VM,%%3 CopyDev "",SECSEVT 121,MENU MENU30.SDF || READ_VM,SSET TMP_SEL_DIR $LCL_TMP_SEL_DIR
+
+^B16,=^*54
+^B15,=^ENT
+
+@END

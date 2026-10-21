@@ -1,0 +1,176 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=MENU74744.SDM
+%%0 ComClr
+%%6 SetMinPanel		! Opepane徚偡
+%%1 DmRead "$ENV_DATA MACHINE DAT"
+SSET UNIT $UNIT_MODE
+
+@MAIN
+ENABLE	*01
+?if %%0 ChkCndBdCheck "SUBCT"
+ENABLE  *02,*03
+?else
+DISABLE *02,*03
+?endif
+DISABLE *04,*05,*06,*07,*08,*09,*10
+ENABLE	*16
+DISABLE	*11,*12,*13,*14,*15,*17,*18,*19,*20
+
+ENABLE  *23,*24,*25,*26,*27,*28
+ENABLE  *31,*32,*33,*34,*35,*36,*39,*40
+ENABLE	*41,*42,*43,*44
+DISABLE *21,*22,*29,*30,*37,*38
+
+ENABLE  *54,*55
+DISABLE *56
+ENABLE	ENT
+
+@FIELD.JAPANESE
+?if %%0 ChkCndBdCheck "CST"
+^L00,,  5,  0,1260,  40,"僇僙僢僩 愝掕丂 (7.4.7.4.4)"    ,FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?else
+^L00,,  5,  0,1260,  40,"愱梡僗儘僢僩 愝掕 (7.4.7.4.4)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+
+! 嵍懁
+^L01,^F01,120, 70, 170,  20,"儃乕僪尷奅偺帪",
+
+! 塃懁
+?if %%0 ChkCndBdCheck "SPCST"
+!愱梡僗儘僢僩Only偺僨乕僞
+?if %%0 DBGCheck "OPTION" ! 尰忬偼2Way婡梡偺僨乕僞偺傒
+^K41,,630, 60, 350, 40," 僆儕僼儔専弌(僐儞僨傿僔儑僯儞僌儃乕僪)",PB_OF_PASS,S,"YES","NO",
+?endif	!DBG
+?endif	!SpCst
+
+?if SCMP $OP_PB_CST_FLAT YES {OR} SCMP $OP_PB_SPCST_FLAT YES
+^F03,,630,115, 450, 100,"梋桾暆"
+^L21,^F03,900,135,  90,  20,"Y幉",
+^L22,^L21,920,155, 110,  20,"(僼儔僢僩僪儗僗)"
+?endif
+
+
+@FIELD.S_CHINESE
+?if %%0 ChkCndBdCheck "CST"
+^L00,,  5,  0,1260,  40,"晶片盒数据  (7.4.7.4.4)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?else
+^L00,,  5,  0,1260,  40,"专用槽数据  (7.4.7.4.4)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+
+! 嵍懁
+^L01,^F01,120, 70, 170,  20,"当磨刀板达使用极限",
+
+! 塃懁
+?if %%0 ChkCndBdCheck "SPCST"
+!愱梡僗儘僢僩Only偺僨乕僞
+?if %%0 DBGCheck "OPTION" ! 現状は2Way機用のデータのみ
+^K41,,630, 60, 350, 40," 方向识别标记检测(Conditioning Board)",PB_OF_PASS,S,"YES","NO",
+?endif	!DBG
+?endif	!SpCst
+
+?if SCMP $OP_PB_CST_FLAT YES {OR} SCMP $OP_PB_SPCST_FLAT YES
+^F03,,630,115, 450, 100,"馀裕量"
+^L21,^F03,900,135,  90,  20,"Y轴",
+^L22,^L21,920,155, 110,  20,"(FlatDress)"
+?endif
+
+@FIELD.T_CHINESE
+?if %%0 ChkCndBdCheck "CST"
+^L00,,  5,  0,1260,  40,"垂舶计沮  (7.4.7.4.4)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?else
+^L00,,  5,  0,1260,  40,"盡ノ佳计沮  (7.4.7.4.4)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+
+! 嵍懁(僇僙僢僩/愱梡僗儘僢僩嫟捠僨乕僞)
+^L01,^F01,120, 70, 170,  20,"讽縤狾笷ㄏノ伐",
+
+! 塃懁
+?if %%0 ChkCndBdCheck "SPCST"
+!愱梡僗儘僢僩Only偺僨乕僞
+?if %%0 DBGCheck "OPTION" ! 瞷??2Way诀ノ??????
+^K41,,630, 60, 350, 40," よ醚浪代(Conditioning Board)",PB_OF_PASS,S,"YES","NO",
+?endif	!DBG
+?endif	!SpCst
+
+?if SCMP $OP_PB_CST_FLAT YES {OR} SCMP $OP_PB_SPCST_FLAT YES
+^F03,,630,115, 450, 100,"緇肝秖"
+^L21,^F03,900,135,  90,  20,"Y禸",
+^L22,^L21,920,155, 110,  20,"(FlatDress)"
+?endif
+
+@FIELD.KOREAN
+?if %%0 ChkCndBdCheck "CST"
+^L00,,  5,  0,1260,  40,"墨技飘单捞磐  (7.4.7.4.4)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?else
+^L00,,  5,  0,1260,  40,"傈侩 浇吩 单捞磐  (7.4.7.4.4)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+
+! 嵍懁
+^L01,^F01,120, 70, 170,  20,"焊靛 茄拌 矫",
+
+! 塃懁
+?if %%0 ChkCndBdCheck "SPCST"
+!愱梡僗儘僢僩Only偺僨乕僞
+?if %%0 DBGCheck "OPTION" ! ?2Way薛槟?
+^K41,,630, 60, 350, 40," 坷府饶扼/瞅摹 八免(Conditioning Board)",PB_OF_PASS,S,"YES","NO",
+?endif	!DBG
+?endif	!SpCst
+
+?if SCMP $OP_PB_CST_FLAT YES {OR} SCMP $OP_PB_SPCST_FLAT YES
+^F03,,630,115, 450, 100,"咯蜡 气"
+^L21,^F03,900,135,  90,  20,"Y绵",
+^L22,^L21,920,155, 110,  20,"(FlatDress)"
+?endif
+
+@FIELD
+?if %%0 ChkCndBdCheck "CST"
+^L00,,  5,  0,1260,  40,"Cassette Setting  (7.4.7.4.4)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?else
+^L00,,  5,  0,1260,  40,"Dedicated Slot Setting  (7.4.7.4.4)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+
+! 嵍懁
+^L01,^F01,120, 70, 170,  20,"When board used-up",
+
+! 塃懁
+?if %%0 ChkCndBdCheck "SPCST"
+!愱梡僗儘僢僩Only偺僨乕僞
+?if %%0 DBGCheck "OPTION" ! 尰忬偼2Way婡梡偺僨乕僞偺傒
+^K41,,630, 60, 350, 40," Orifla/Notch(Conditioning Board)",PB_OF_PASS,S,"YES","NO",
+?endif	!DBG
+?endif	!SpCst
+
+?if SCMP $OP_PB_CST_FLAT YES {OR} SCMP $OP_PB_SPCST_FLAT YES
+^F03,,630,115, 450, 100,"Clearance"
+^L21,^F03,900,135,  90,  20,"Y-axis",
+^L22,^L21,920,155, 110,  20,"(FlatDress)"
+?endif
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+!^L01,^F01, 120, 70, 170,  20,"儃乕僪尷奅偺帪",
+^C01,^L01,290, 65, 225, 200,PB_CST_ERR_MODE,N, 10,*,,25
+^D01,^C01,"STOP", 0
+^D02,^C01,"RECOVERY", 1
+
+?if SCMP $OP_PB_CST_FLAT YES {OR} SCMP $OP_PB_SPCST_FLAT YES
+^T11,^L22,920,180, 100,  25,FDRS_ROOM_Y[0],N,6.3,MM,0,,RYL,,LE=25000000,
+^L61,^T11,1025,185,  45,  20,MM[0],
+?endif
+
+@FKEY
+^*54,MENU MENU7474.SDF
+^ENT,UPDATE_VM,%%1 DmWrite "$ENV_DATA MACHINE DAT $ENV_DDF MACHINE DDF"
+
+^B16,=^*54
+^B15,=^ENT
+
+@END

@@ -1,0 +1,67 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=BASIC.SDM
+INCLUDE=$INC_ALL_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+
+%%5 CmdToIPU "wndset hide" , %%5 livestop
+DLLNORTN TargetViewDll ExitTargetView
+
+%%6 SetMinPanel		! Directボタン
+
+%%2 DriveInit
+
+@CLOSE
+DLLRTN DeviceSearch CloseImportList
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE *01,*02
+DISABLE *03,*04,*05,*06,*07,*08,*09,*10
+
+DISABLE *55,*56
+ENABLE *54
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"画像取り込み",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"Image Import",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"Image Import",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"Image Import",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Image Import",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?if SCMP $KIND_OF_OS WindowsXP
+^L01,^F02,1110,105, 150,  15,"External Unit",FONT1
+^T01,^F02,1110,120, 135,  25,$TEMP_DRIVE_DISP,S,10,*,2,,RYL,,
+?endif
+
+!外部メモリアクセスし、表示更新
+^B01,^F01,1118,200, 134,  70,"Scan",FONT1,
+^B02,^F01,1118,300, 134,  70,"Import",FONT1,
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+@FKEY
+^*01,%%2 DriveSelect "READ",DLLRTN DeviceSearch CreateImportList
+^*02,DLLRTN DeviceSearch ImportSelectItem
+^*54,MENU MENU30.SDF
+
+^B01,=^*01
+^B02,=^*02
+^B16,=^*54
+
+@LOOP
+%%2 DriveScan
+
+@END

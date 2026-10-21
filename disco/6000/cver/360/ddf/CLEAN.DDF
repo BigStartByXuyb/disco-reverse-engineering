@@ -1,0 +1,43 @@
+;
+;		Ｋ式　クリーン（洗浄）デファインデータ
+;------------------------------------------------------------------------------
+CLN_PAT		= "ROUND" $Now												;　カットパターン
+CLN_SIZER	= 300000000 $Now										;　ワークサイズ（ラウンド用）
+CLN_SIZE1	= 0 $Now 												;　ワークサイズ（スクエア用ＣＨ１）
+CLN_SIZE2	= 0 $Now 												;　ワークサイズ（スクエア用ＣＨ２）
+WASH_TIME	= 10 $Now												;314,洗浄時間,洗浄時間,Washing time,3,*,0,999,!s,
+WASH_REV	= 1000 $Now												;314,洗浄回転数,洗浄転速,Washing rev.,4,*,0,3000,!rpm,
+RINSE_TIME	= 10 $Now												;314,ﾘﾝｽ時間,漂時間,Rinsing time,3,*,0,999,!s,
+RINSE_REV	= 800 $Now												;314,ﾘﾝｽ回転数,漂転速,Rinsing rev.,4,*,0,3000,!rpm,
+DRY_TIME	= 20 $Now												;314,乾燥時間,乾吹時間,Drying time,3,*,0,999,!s,
+DRY_REV		= 2000 $Now												;314,乾燥回転数,乾吹転速,Drying rev.,4,*,0,3000,
+TWASH_TIME	= 0 $Now												;314,ﾃｰﾌﾞﾙ洗浄時間,清洗盤洗浄時間,Table washing time,3,*,0,999,!s,
+TWASH_REV	= 0 $Now												;314,ﾃｰﾌﾞﾙ洗浄回転数,清洗盤洗浄転速,Table washing rev.,4,*,0,3000,!rpm,
+TDRY_TIME	= 0 $Now												;314,ﾃｰﾌﾞﾙ乾燥時間,清洗盤乾吹時間,Table drying time,3,*,0,999,!s,
+TDRY_REV	= 0 $Now												;314,ﾃｰﾌﾞﾙ乾燥回転数,清洗盤乾吹転速,Table drying rev.,4,*,0,3000,!rpm,
+TWASH_NO	= 0 $Now												;314,ﾃｰﾌﾞﾙｸﾘｰﾝ枚数,清洗盤清掃頻度,Table ckeaning freq.,3,*,
+TABLE_DEG	= 0 $Now												;314,ｽﾋﾟﾝﾅｰﾃｰﾌﾞﾙ停止位置,清洗盤位置角度,Table positioning angle,3,UM,0,360000,!°,
+WASH_SIZE	= 0 $Now												;314,洗浄範囲 (ﾜｰｸｻｲｽﾞ+?mm),洗浄范圍(晶片尺寸+?mm),Washing stroke (work size+?mm),7.3,MM,!$MM[0],
+W_USERPRG	= "NO" $Now												;314,特殊洗浄ﾃﾞｰﾀ,特殊的洗浄程序,Custom cleaning program,4,YES,NO,
+BLOW_SPDA	= 60000000 $Now											;  ｴｱｰﾌﾞﾛｰ時ﾛｰﾀﾘｰｱｰﾑ旋回ｽﾋﾟｰﾄﾞ
+UV_TIME		= 0 $Now												;U,UV照射時間,UV照射時間,UV lighting time,4,*,0,9999,!s,
+UV_BLOW		= "OFF" $Now												;U,UV時 N2ﾌﾞﾛｰ,UV時Ｎ２吹气,UV N2 blow,3,ON,OFF,
+ITEM[15]	= {"WASH","RINSE","DRY","","","","","","","","","","","",""} $Now	;3144,特殊洗浄動作項目,特殊洗浄動作項目,Custom cleaning item,8,WASH,RINSE,DRY,
+W_TIME[15]	= { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0} $Now	;3144,特殊洗浄実行時間,特殊洗浄動作時間,Custom cleaning time,3,*,0,999,!s,
+W_REV[15]	= { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0} $Now	;3144,特殊洗浄実行回転数,特殊洗浄実行轉速,Custom cleaning rev.,4,*,0,3000,!rpm,
+COM_CLN		= "NO" $Now												;314,洗浄共通ﾃﾞｰﾀ,
+; ｶｯﾄ前UV照射用ﾃﾞｰﾀ
+PRE_UV_TIME	= 0 $Now												;U,ｶｯﾄ前UV照射時間,
+PRE_UV_BLOW	= "OFF" $Now												;U,ｶｯﾄ前UV時 N2ﾌﾞﾛｰ,
+; ノズル可変速動作 >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+MVCN_FUNC	= "NO" $Now												;314,ノズル可変速機能有効/無効 
+;	チャックテーブル洗浄データ(元はcom_cln.ddf) (_DBG)
+PCS_W_CYC = 0 $Now													;314,洗浄サイクル
+PCS_F_END = "YES" $Now													;314,ｶｾｯﾄ終了時洗浄
+
+; _UVLED	UVLED仕様
+TOTAL_UV	= 0 $Now												;314,UVLED積算光量
+PRE_TOTAL_UV	= 0 $Now											:314,PRE-UVLED積算光量
+
+; _FRAME_BCR
+BCR_CODE_POS = "SIDE" $Now

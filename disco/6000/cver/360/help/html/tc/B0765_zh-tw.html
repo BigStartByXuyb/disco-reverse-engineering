@@ -1,0 +1,49 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>B0765: Z1軸刀片型號有誤。請確認切割參數。<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>檢出內容</h4></th>
+				<td width="500">對於將要切割的加工物，未使用正確的Z1軸刀片（切割參數2畫面［3.1.2.2］和刀片更換畫面［4.1］中所設定的刀片品種不同）</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>檢測時機</h4></th>
+				<td width="500">在全自動運轉、自動切割以及半自動切割的切割動作開始時檢測</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>檢出後機器的動作</h4></th>
+				<td width="500">無法實施切割動作</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>異常內容及<br/>確認部位</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">異常情況</th>
+							<th width="150">原因</th>
+							<th width="150">處理</th>
+						</tr>
+						<tr>
+							<td rowspan="2">安裝了正確的刀片，但仍然發生故障</td>
+							<td>切割參數2畫面［3.1.2.2］的刀片品種設定錯誤<br/></td>
+							<td>修改設定值</td>
+						</tr>
+						<tr>
+							<td>刀片更換畫面［4.1］的刀片品種設定錯誤</td>
+							<td>修改設定值</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>故障發生後的<br/>恢復步驟</h4></th>
+				<td width="500">（1）取消警報<br/>（2）更換刀片</td>
+			</tr>
+		</table>
+	</body>
+</html>

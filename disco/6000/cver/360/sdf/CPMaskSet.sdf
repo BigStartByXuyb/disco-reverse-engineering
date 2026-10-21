@@ -1,0 +1,157 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=CPMaskSet.SDM
+INCLUDE=$INC_INDEX_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+
+%%6 SetMinPanel
+%%0 ComClr
+ 	SSET GURI_TNOMOVE_SDF $PRESENT_SDF
+%%5 CmdToIPU "wndset show",%%5 CmdToIPU "wndsize -1",%%5 CmdToIPU "LIVESTOP HIDE"
+NCMP #CPA_FILTERED 1 && %%0 RunCmd "ENTRY CONTOUR_DISP FIL" || %%0 RunCmd "ENTRY CONTOUR_DISP ORG"
+%%0 RunCmd "ENTRY CONTOUR_DISP SHOW"
+%%0 RunCmd "ENTRY CONTOUR_MASK OPE_RECT"
+NCMP #CPA_MASKED 1 && %%0 RunCmd "ENTRY CONTOUR_MASK SHOW"
+%%5 ContourRoi "320 240 50 50"
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE	*01,*02,*05,*09
+DISABLE	*03,*04,*06,*07,*08,*10
+ENABLE	*13,*16,*18
+DISABLE	*11,*12,*14,*15,*17,*19,*20
+
+ENABLE  *54
+DISABLE ENT,*55,*56
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"CP傾儔僀儊儞僩 嶍彍斖埻偺愝掕",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F01,^L00,660, 60, 430, 360,"嶍彍斖埻偺愝掕",
+^L01,^F01,675, 90, 410,  20,"嶍彍斖埻傪愝掕偡傞偙偲偵傛偭偰丄",
+^L02,^L01,675,110, 410,  20,"擣幆偝偣偨偔側偄宍忬傪徚偡偙偲偑偱偒傑偡丅",
+^L03,^L02,675,160, 100,  20,"X僒僀僘",
+^L04,^L03,675,210, 100,  20,"Y僒僀僘",
+^L05,^L04,675,260, 100,  20,"埵抲",
+^L06,^L05,675,370, 125,  20,"斖埻搊榐悢",
+^L07,^L06,680,390, 125,  20,"(max 50)",
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"CP对准消除范围设置",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!^L01,^F01,560, 45,310, 30,"削除範囲の設定",FONT4
+
+^F01,^L00,660, 60, 430, 360,"消除范围设置",
+^L01,^F01,675, 90, 410,  20,"通过设置消除范围，",
+^L02,^L01,675,110, 410,  20,"可以消除不想识别的形状",
+^L03,^L02,675,160, 100,  20,"Xsize",
+^L04,^L03,675,210, 100,  20,"Ysize",
+^L05,^L04,675,260, 100,  20,"位置",
+
+^L06,^L05,675,370, 125,  20,"范围登录个数",
+^L07,^L06,680,390, 125,  20,"(max 50)",
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"CP癸埃絛瞅砞竚",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!^L01,^F01,560, 45,310, 30,"",FONT4
+
+^F01,^L00,660, 60, 430, 360,"埃絛瞅砞竚",
+^L01,^F01,675, 90, 410,  20,"硄筁砞竚埃絛瞅",
+^L02,^L01,675,110, 410,  20,"埃ぃ稱醚",
+^L03,^L02,675,160, 100,  20,"Xsixe",
+^L04,^L03,675,210, 100,  20,"Ysize",
+^L05,^L04,675,260, 100,  20,"竚",
+^L06,^L05,675,370, 125,  20,"絛瞅祅魁计",
+^L07,^L06,680,390, 125,  20,"(max 50)",
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"CP倔扼牢刚飘 昏力裹困狼 汲沥",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F01,^L00,660, 60, 430, 360,"昏力裹困狼 汲沥",
+^L01,^F01,675, 90, 410,  20,"昏力裹困甫 汲沥窃栏肺结",
+^L02,^L01,675,110, 410,  20,"屈惑阑 牢侥窍瘤 给窍档废 瘤匡 荐 乐嚼聪促.",
+^L03,^L02,675,160, 100,  20,"X荤捞令",
+^L04,^L03,675,210, 100,  20,"Y荤捞令",
+^L05,^L04,675,260, 100,  20,"困摹",
+
+^L06,^L05,675,370, 125,  20,"裹困 殿废荐",
+^L07,^L06,680,390, 125,  20,"(max 50)",
+
+@FIELD
+^L00,,  5,  0,1260,  40,"CP Alignment Erase Region Settings",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F01,^L00,660, 60, 430, 360,"Erase Region settings",
+^L01,^F01,675, 90, 410,  20,"Undesired features can be removed from ",
+^L02,^L01,675,110, 410,  20,"taught target by using these region settings.",
+^L03,^L02,675,160, 100,  20,"X size",
+^L04,^L03,675,210, 100,  20,"Y size",
+^L05,^L04,675,260, 100,  20,"Position",
+^L06,^L05,675,370, 125,  20,"Region Count",
+^L07,^L06,680,390, 125,  20,"(max 50)",
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!IPU榞忋曈,嵍曈,壓曈,塃曈
+^L70,, 91, 50,  562,    9,"",,0,,,"NBK"
+^L71,^L70, 91, 50,   25,  498,"",,0,,,"NBK"
+^L72,^L70, 91,539,  562,    9,"",,0,,,"NBK"
+^L73,^L70,628, 50,   25,  498,"",,0,,,"NBK"
+
+!^B11,^F02,872, 20,134, 70,"",FONT7,1211
+!^B12,^F02,872,100,134, 70,"",FONT7,1212
+!^B13,^F02,872,180,134, 70,"",FONT7
+!^B14,^F02,872,260,134, 70,"",FONT7
+!Enter
+!^B15,^F02,872,340,134, 70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+!-------(揷榞儃僞儞)---------------------
+^B81,^L03,800,145,  55,  45,"-5",FONT4,
+^B82,^B81,870,145,  55,  45,"-1",FONT4,
+^B83,^B82,940,145,  55,  45,"+1",FONT4,
+^B84,^B83,1010,145,  55,  45,"+5",FONT4,
+!-------(揷榞儃僞儞)---------------------
+^B85,^L04,800,195,  55,  45,"-5",FONT4,
+^B86,^B85,870,195,  55,  45,"-1",FONT4,
+^B87,^B86,940,195,  55,  45,"+1",FONT4,
+^B88,^B87,1010,195,  55,  45,"+5",FONT4,
+!-------(JOG儃僞儞)---------------------
+^B25,^L05,800,285,  70,  40,"Left",FONT4,
+^B26,^B25,980,285,  70,  40,"Right",FONT4,
+^B27,^B26,890,260,  70,  40,"Up",FONT4,
+^B28,^B27,890,310,  70,  40,"Down",FONT4,
+
+!Add new mask area
+^B20,^L06,1118,518, 134,  70,"",FONT1,25369,
+
+^T01,^L06,800,365,  45,  25,CP_ALI_MASK_NUM,N,,*,2,,,
+
+@FKEY
+
+^*54,DLLNORTN TargetViewDll ExitTargetView,MENU $PREV_MASKSET_SDF
+^B16,=^*54
+
+^B20,%%0 WMAuto "ENTRY CONTOUR_MASK SET",%%0 WMAuto "ENTRY CONTOUR_DISP SHOW",NCMP #CPA_MASKED 1 && %%0 WMAuto "ENTRY CONTOUR_MASK SHOW",%%5 ContourRoi "" || %%5 ContourRoi ""
+
+^B81D,%%5 ContourRoiKey "-5W"
+^B82D,%%5 ContourRoiKey "-1W"
+^B83D,%%5 ContourRoiKey "+1W"
+^B84D,%%5 ContourRoiKey "+5W"
+^B85D,%%5 ContourRoiKey "-5H"
+^B86D,%%5 ContourRoiKey "-1H"
+^B87D,%%5 ContourRoiKey "+1H"
+^B88D,%%5 ContourRoiKey "+5H"
+^B25D,%%5 ContourRoiKey "-1X"
+^B26D,%%5 ContourRoiKey "+1X"
+^B27D,%%5 ContourRoiKey "-1Y"
+^B28D,%%5 ContourRoiKey "+1Y"
+
+@LOOP
+
+@CLOSE
+%%0 RunCmd "ENTRY CONTOUR_MASK OPE_NONE"
+
+@END

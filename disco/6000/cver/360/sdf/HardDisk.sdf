@@ -1,0 +1,262 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=HARDDISK.SDM
+INCLUDE=$INC_INDEX_DIS:1
+INCLUDE=$INC_SDS_ENA:1
+
+!慜SDF偱掕媊嵪傒VM曄悢
+!HDD_CHECK_FLAG : 僟僽儖僠僃僢僋僼儔僌
+
+!僷僢僠僐儅儞僪幚峴僷僗
+?if SCMP $KIND_OF_OS "WindowsXP"
+SSET PATH_CMD_CD_BAT "C:\WINDOWS\system32\cmd.exe /C C:\Disco\6000\cver\360\BIN\CheckDisk.bat"
+SSET PATH_CMD_EV_EXE "C:\WINDOWS\system32\EventVwr.exe"
+?else
+SSET PATH_CMD_CD_BAT "C:\WINNT\system32\cmd.exe /C C:\Disco\6000\cver\360\BIN\CheckDisk.bat"
+SSET PATH_CMD_EV_EXE "C:\WINNT\system32\EventVwr.exe"
+?endif
+
+!僪儔僀僽柤弶婜壔
+SSET HDD_DRIVE_C "C:"
+SSET HDD_DRIVE_D "D:"
+SSET HDD_DRIVE_Y "Y:"
+SSET HDD_DRIVE_Z "Z:"
+
+!僠僃僢僋僞僀僾/娙堈/徻嵶 弶婜壔
+!僠僃僢僋僪儔僀僽弶婜壔
+?if NCMP #HDD_CHECK_FLAG 0
+SSET HDD_CHECK_TYPE "NORMAL"
+SSET HDD_CHECK_DRIVE $HDD_DRIVE_C
+?endif
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE	*01,*02,*03,*04,*05,*06,*07,*08,*09,*10
+ENABLE  *12,*13,*14,*15,*16,*17,*18
+DISABLE	*11,*19,*20
+ENABLE  *54
+DISABLE ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"僴乕僪僨傿僗僋専嵏",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^F02,,120, 90, 285, 200,"僪儔僀僽",
+^F03,,445, 90, 285, 200,"僠僃僢僋僞僀僾",
+^F04,,765, 90, 310, 200,"強梫帪娫栚埨",
+
+!慖戰儔僕僆儃僞儞
+?if NCMP #HDD_CHECK_FLAG 0
+^O01,^F03,505,125, 170,  50,"娙堈僠僃僢僋",HDD_CHECK_TYPE,S,"NORMAL",FONT1,,UPDATE_VM
+?else
+^P01,^F03,505,125, 170, 50,"娙堈僠僃僢僋",HDD_CHECK_TYPE,S,"NORMAL",FONT1,,UPDATE_VM
+?endif
+
+?if NCMP #HDD_CHECK_FLAG 0
+^O02,^F03,505,200, 170,  50,"徻嵶僠僃僢僋",HDD_CHECK_TYPE,S,"DETAIL",FONT1,,UPDATE_VM
+?else
+^P02,^F03,505,200, 170, 50,"徻嵶僠僃僢僋",HDD_CHECK_TYPE,S,"DETAIL",FONT1,,UPDATE_VM
+?endif
+
+!拲堄僐儊儞僩
+?if NCMP #HDD_CHECK_FLAG 0
+^L01,^F01,145,340, 900,  50,"仸乽僪儔僀僽乿丄乽僠僃僢僋僞僀僾乿傪慖戰偟偰乽START乿儃僞儞傪墴偟偰壓偝偄丅",FONT8
+?else
+^L01,^F01,145,340, 900,  50,"仸僴乕僪僨傿僗僋専嵏傪奐巒偟傑偡丄嵞搙乽START乿儃僞儞傪墴偟偰壓偝偄丅",FONT8
+?endif
+
+?if NNCP #HDD_CHECK_FLAG 0
+?if SCMP $HDD_CHECK_DRIVE $HDD_DRIVE_C
+^L02,^L01,145,390, 745,  50,"仸僔僗僥儉偺嵞婲摦偑昁梫偲側傝傑偡.",FONT8
+?endif
+?endif
+
+!強梫帪娫栚埨
+^L03,^F04,785,140, 745,  20,"[娙堈僠僃僢僋]..2乣 3暘."
+^L04,^F04,785,210, 260,  20,"[徻嵶僠僃僢僋]..5乣10暘."
+^L05,^L04,785,240, 260,  20,"*僄儔乕傪専弌偟偨応崌偼丄"
+^L06,^L05,785,260, 260,  20,"悢帪娫偐偐傞応崌偑偁傝傑偡丅"
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"硬盘检查",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^F02,,120, 90, 285, 200,"驱动器",
+^F03,,445, 90, 285, 200,"检查类型",
+^F04,,765, 90, 310, 200,"所需时间",
+
+!慖戰儔僕僆儃僞儞
+?if NCMP #HDD_CHECK_FLAG 0
+^O01,^F03,505,125, 170,  50,"简单检查",HDD_CHECK_TYPE,S,"NORMAL",FONT1,UPDATE_VM
+?else
+^O01,^F03,505,125, 170,  50,"简单检查",HDD_CHECK_TYPE,S,"NORMAL",FONT1,#HDD_CHECK_FLAG,UPDATE_VM
+?endif
+
+?if NCMP #HDD_CHECK_FLAG 0
+^O02,^F03,505,200, 170,  50,"详细检查",HDD_CHECK_TYPE,S,"DETAIL",FONT1,,UPDATE_VM
+?else
+^O02,^F03,505,200, 170,  50,"详细检查",HDD_CHECK_TYPE,S,"DETAIL",FONT1,#HDD_CHECK_FLAG,UPDATE_VM
+?endif
+
+!拲堄僐儊儞僩
+?if NCMP #HDD_CHECK_FLAG 0
+^L01,^F01,145,340, 900,  50,"*选择“驱动器”和“检查类型”，然后按“START”按钮",FONT8
+?else
+^L01,^F01,145,340, 900,  50,"*按[START]按钮硬盘检查开始",FONT8
+?endif
+
+?if NNCP #HDD_CHECK_FLAG 0
+?if SCMP $HDD_CHECK_DRIVE $HDD_DRIVE_C
+^L02,^L01,145,390, 745,  50,"*需要重新启动系统",FONT8
+?endif
+?endif
+
+!強梫帪娫栚埨
+^L03,^F04,785,140, 745,  20,"[简单检查]..2 - 3 min."
+^L04,^F04,785,210, 260,  20,"[详细检查]..5 - 10 min."
+^L05,^L04,785,240, 260,  20,"*如果检测到错误\,"
+^L06,^L05,785,260, 260,  20,"可能要花几个小时"
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"祑盒浪琩",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^F02,,120, 90, 285, 200,"合盒诀",
+^F03,,445, 90, 285, 200,"浪琩摸",
+^F04,,765, 90, 310, 200,"┮惠丁",
+
+!慖戰儔僕僆儃僞儞
+?if NCMP #HDD_CHECK_FLAG 0
+^O01,^F03,505,125, 170,  50,"虏虫浪琩",HDD_CHECK_TYPE,S,"NORMAL",FONT1,UPDATE_VM
+?else
+^O01,^F03,505,125, 170,  50,"虏虫浪琩",HDD_CHECK_TYPE,S,"NORMAL",FONT1,#HDD_CHECK_FLAG,UPDATE_VM
+?endif
+
+?if NCMP #HDD_CHECK_FLAG 0
+^O02,^F03,505,200, 170,  50,"冈灿浪琩",HDD_CHECK_TYPE,S,"DETAIL",FONT1,,UPDATE_VM
+?else
+^O02,^F03,505,200, 170,  50,"冈灿浪琩",HDD_CHECK_TYPE,S,"DETAIL",FONT1,#HDD_CHECK_FLAG,UPDATE_VM
+?endif
+
+!拲堄僐儊儞僩
+?if NCMP #HDD_CHECK_FLAG 0
+^L01,^F01,145,340, 900,  50,"*匡拒¨合盒诀〃㎝¨浪琩摸〃礛¨START〃秙",FONT8
+?else
+^L01,^F01,145,340, 900,  50,"*[START]秙祑絃浪琩秨﹍",FONT8
+?endif
+
+?if NNCP #HDD_CHECK_FLAG 0
+?if SCMP $HDD_CHECK_DRIVE $HDD_DRIVE_C
+^L02,^L01,145,390, 745,  50,"*惠璶穝币笆╰参",FONT8
+?endif
+?endif
+
+!強梫帪娫栚埨
+^L03,^F04,785,140, 745,  20,"[虏虫浪琩]..2 - 3 min."
+^L04,^F04,785,210, 260,  20,"[冈灿浪琩]..5 - 10 min."
+^L05,^L04,785,240, 260,  20,"*狦浪代岿粇\,"
+^L06,^L05,785,260, 260,  20,"璶碭"
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"窍靛 叼胶农 八荤",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^F02,,120, 90, 285, 200,"靛扼捞宏",
+^F03,,445, 90, 285, 200,"眉农 鸥涝",
+^F04,,765, 90, 310, 200,"抗惑 家夸 矫埃",
+
+!?? ??? ??
+?if NCMP #HDD_CHECK_FLAG 0
+^O01,^F03,505,125, 170,  50,"埃捞 眉农",HDD_CHECK_TYPE,S,"NORMAL",FONT1,,UPDATE_VM
+?else
+^P01,^F03,340, 80,150, 50,"埃捞 眉农",HDD_CHECK_TYPE,S,"NORMAL",FONT1,,UPDATE_VM
+?endif
+
+?if NCMP #HDD_CHECK_FLAG 0
+^O02,^F03,505,200, 170,  50,"惑技 眉农",HDD_CHECK_TYPE,S,"DETAIL",FONT1,,UPDATE_VM
+?else
+^P02,^F03,340,170,150, 50,"惑技 眉农",HDD_CHECK_TYPE,S,"DETAIL",FONT1,,UPDATE_VM
+?endif
+
+!?? ???
+?if NCMP #HDD_CHECK_FLAG 0
+^L01,^F01,145,340, 900,  50,"*「靛扼捞宏」、「眉农 鸥涝」阑 急琶窍咯「START」滚瓢阑 穿福绞矫坷.",FONT8
+?else
+^L01,^F01,145,340, 900,  50,"*窍靛 叼胶农 八荤甫 矫累钦聪促.茄锅 歹「START」滚瓢阑 喘矾林绞矫坷.",FONT8
+?endif
+
+?if NNCP #HDD_CHECK_FLAG 0
+?if SCMP $HDD_CHECK_DRIVE $HDD_DRIVE_C
+^L02,^L01,145,390, 745,  50,"*矫胶袍 犁何泼捞 鞘夸钦聪促.",FONT8
+?endif
+?endif
+
+!?? ?? ??
+^L03,^F04,785,140, 745,  20,"[埃捞 眉农]..2~3盒."
+^L04,^F04,785,210, 260,  20,"[惑技 眉农]..5~10盒."
+^L05,^L04,785,240, 260,  20,"*俊矾啊 八免瞪 矫 割矫埃捞 "
+^L06,^L05,785,260, 260,  20,"吧副 荐 乐嚼聪促."
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Hard Disk Check",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^F02,,120, 90, 285, 200,"Drive",
+^F03,,445, 90, 285, 200,"Check Type",
+^F04,,765, 90, 310, 200,"Standard of The time",
+
+!慖戰儔僕僆儃僞儞
+?if NCMP #HDD_CHECK_FLAG 0
+^O01,^F03,505,125, 170,  50,"Simple Check",HDD_CHECK_TYPE,S,"NORMAL",FONT1,UPDATE_VM
+?else
+^O01,^F03,505,125, 170,  50,"Simple Check",HDD_CHECK_TYPE,S,"NORMAL",FONT1,#HDD_CHECK_FLAG,UPDATE_VM
+?endif
+
+?if NCMP #HDD_CHECK_FLAG 0
+^O02,^F03,505,200, 170,  50,"Detail Check",HDD_CHECK_TYPE,S,"DETAIL",FONT1,,UPDATE_VM
+?else
+^O02,^F03,505,200, 170,  50,"Detail Check",HDD_CHECK_TYPE,S,"DETAIL",FONT1,#HDD_CHECK_FLAG,UPDATE_VM
+?endif
+
+!拲堄僐儊儞僩
+?if NCMP #HDD_CHECK_FLAG 0
+^L01,^F01,145,340, 900,  50,"*Select [Drive]/[Check type] and push [START].",FONT8
+?else
+^L01,^F01,145,340, 900,  50,"*The Harddisk check begins. Repush [START] button.",FONT8
+?endif
+
+?if NNCP #HDD_CHECK_FLAG 0
+?if SCMP $HDD_CHECK_DRIVE $HDD_DRIVE_C
+^L02,^L01,145,390, 745,  50,"*The reactivation of the system is needed.",FONT8
+?endif
+?endif
+
+!強梫帪娫栚埨
+^L03,^F04,785,140, 745,  20,"[Simple Check]..2 - 3 min."
+^L04,^F04,785,210, 260,  20,"[Detail Check]..5 -10 min."
+^L05,^L04,785,240, 260,  20,"*When the error is detected\,"
+^L06,^L05,785,260, 260,  20,"it might take several hours."
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!START
+^B11,^F01,1118, 50, 134,  70,"",FONT7,1211
+!宺慄
+!Exit
+^B16,^F01,1118,596, 134,  70,"",FONT7,1216
+
+!僪儔僀僽儕僗僩
+?if NCMP #HDD_CHECK_FLAG 0
+^C01,^F02,180,125, 170, 150,HDD_CHECK_DRIVE,S,,*,,30,,1,,0,
+?else
+^C01,^F02,180,125, 170, 150,HDD_CHECK_DRIVE,S,,*,,30,,1,,1,
+?endif
+
+^D01,^C01,$HDD_DRIVE_C
+^D02,^C01,$HDD_DRIVE_D
+?if SCMP $PC_TYPE "HJ_4030_NOSJS"
+^D01,^C01,$HDD_DRIVE_Y
+^D02,^C01,$HDD_DRIVE_Z
+?endif
+
+@FKEY
+!Start
+^B11,NCMP #HDD_CHECK_FLAG 0 && NSET HDD_CHECK_FLAG 1,MENU $PRESENT_SDF|| PROCESS $PATH_CMD_CD_BAT $HDD_CHECK_DRIVE $HDD_CHECK_TYPE $KIND_OF_OS
+!Exit
+^*54,MENU J_MAIN.SDF
+
+^B16,=^*54
+
+@END

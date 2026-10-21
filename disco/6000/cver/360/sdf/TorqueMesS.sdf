@@ -1,0 +1,366 @@
+! Created with toSDsfm(ver.1.00)
+! _SPINNER_TRQ_CHK (New File)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=TorqueMesS.SDM
+INCLUDE=$INC_INDEX_ENA:1
+INCLUDE=$INC_SDS_DIS:1
+
+SSET UNIT $UNIT_DEV
+%%5 CmdToIPU "wndset hide"
+%%6 SetMinPanel		! Opepaneè¡Ç∑
+
+SSET JIKUNAME S
+
+SSET SPINNER_BACKSDF $PRESENT_SDF
+SSET SPINNER_TORQUESDF $PRESENT_SDF
+SSET SPINNER_NOW_STAT ""
+
+! _SPINNER_TRQ_SEQ_CHG >>>
+SSET TEACH_BACKSDF $PRESENT_SDF
+! _SPINNER_TRQ_SEQ_CHG <<<
+
+@MAIN
+ENABLE	*01,*02,*03,*04,*05,*06,*07,*08,*09,*10
+
+ENABLE	*16
+DISABLE	*11,*12,*13,*14,*15,*17,*18,*19,*20
+
+ENABLE  *54,*55,*56,ENT
+!DISABLE *55
+
+@FIELD.JAPANESE
+^F01,^F01,100, 70, 425, 120,"",
+
+^L02,^F01,110,100, 285,  20,"ë™íËìÆçÏäpìx",
+^L03,^F01,110,130, 225,  20,"ë™íËë¨ìx",
+^L04,^F01,110,160, 225,  20,"äJénà íuë“Çøéûä‘",
+
+^L05,^F01,475,100,  20,  20,"Åã",
+^L06,^F01,475,130,  55,  20,"Åã/s",
+^L07,^F01,475,160,  55,  20,"msec",
+
+! === 2íiñ⁄ ===
+! _SPINNER_TRQ_SEQ_CHG
+!^F02,^F01, 100, 200, 425,  90,"ÉXÉsÉìÉié≤ÉgÉãÉNïù(8ÉCÉìÉ`ÅFp-píl)",
+^F02,^F01,100,200, 425,  90,"ÉXÉsÉìÉié≤ÉgÉãÉNïù(p-píl)",
+^L08,^F02,110,230, 285,  20,"ç≈ëÂïù(è„å¿)",
+^L14,^L08,475,230,  20,  20,"%",
+^L09,^F02,110,260, 285,  20,"ç≈è¨ïù(â∫å¿)",
+^L15,^L09,475,260,  20,  20,"%",
+
+! === 3íiñ⁄ ===
+! _SPINNER_TRQ_SEQ_CHG
+!^F03,^F01, 100, 300, 425,  90,"ÉXÉsÉìÉié≤ÉgÉãÉNïù(12ÉCÉìÉ`ÅFp-píl)",
+!^F03,^F01,  +0,+230, 425,  90,"ÉXÉsÉìÉié≤ÉgÉãÉNïù(300mmÅFp-píl)",
+!^L10,^F03, +10, +30, 285,  20,"ç≈ëÂïù(è„å¿)",
+!^L16,^L10,+365,  +0,  20,  20,"%",
+!^L11,^F03, +10, +60, 285,  20,"ç≈è¨ïù(â∫å¿)",
+!^L17,^L11,+365,  +0,  20,  20,"%",
+
+! === 2óÒñ⁄ ===
+^F04,^F01,535, 70,330,120,"ÉgÉãÉNë™íËåãâ ",
+^L20,^F04,545,100,250, 20,"ÉgÉãÉNïù",
+^L21,^L20,835,100, 20, 20,"%",
+^L12,^L20,545,130,250, 20,"ç≈ëÂÉgÉãÉN",
+^L18,^L12,835,130, 20, 20,"%",
+^L13,^L12,545,160,250, 20,"ç≈è¨ÉgÉãÉN",
+^L19,^L13,835,160, 20, 20,"%",
+
+! === 3óÒñ⁄ ===
+^F05,^F01,885, 70, 180,  60,"É`ÉÉÉbÉNÉeÅ[ÉuÉã",
+
+@FIELD.S_CHINESE
+^F01,^F01,100, 70, 425, 120,"",
+
+^L02,^F01,110,100, 285,  20,"End Position",
+^L03,^F01,110,130, 225,  20,"Measurement Speed",
+^L04,^F01,110,160, 225,  20,"Waiting time at Start pos",
+
+^L05,^F01,475,100,  20,  20,"°„",
+^L06,^F01,475,130,  55,  20,"°„/s",
+^L07,^F01,475,160,  55,  20,"msec",
+
+! === 2íiñ⁄ ===
+! ÉXÉsÉìÉié≤ÉgÉãÉNïù(8ÉCÉìÉ`ÅFp-píl)
+! _SPINNER_TRQ_SEQ_CHG
+!^F02,"Torque width (8inch:peak to peak)",
+^F02,^F01,100,200, 425,  90,"Torque width (peak to peak)",
+! ç≈ëÂïù(è„å¿)
+^L08,^F02,110,230, 285,  20,"Maximum width",
+^L14,^L08,475,230,  20,  20,"%",
+! ç≈è¨ïù(â∫å¿)
+^L09,^F02,110,260, 285,  20,"Minimum width",
+^L15,^L09,475,260,  20,  20,"%",
+
+! === 3íiñ⁄ ===
+! ÉXÉsÉìÉié≤ÉgÉãÉNïù(12ÉCÉìÉ`ÅFp-píl)
+! _SPINNER_TRQ_SEQ_CHG >>>
+!^F03,"Torque width (12inch:peak to peak)",
+!^F03,"Torque width (1300mm:peak to peak)",
+! ç≈ëÂïù(è„å¿)
+!^L10,"Maximum width",
+!^L16,"%",
+! ç≈è¨ïù(â∫å¿)
+!^L11,"Minimum width",
+!^L17,"%",
+! _SPINNER_TRQ_SEQ_CHG <<<
+
+! === 2óÒñ⁄ ===
+^F04,^F01,535, 70,330,120,"Result",
+^L20,^F04,545,100,250, 20,"Torque width",
+^L21,^L20,835,100, 20, 20,"%",
+^L12,^L20,545,130,250, 20,"Maximum torque",
+^L18,^L12,835,130, 20, 20,"%",
+^L13,^L12,545,160,250, 20,"Minimum torque",
+^L19,^L13,835,160, 20, 20,"%",
+
+! === 3óÒñ⁄ ===
+^F05,^F01,885, 70, 180,  60,"Chuck table",
+
+
+@FIELD.T_CHINESE
+^F01,^F01,100, 70, 425, 120,"",
+
+^L02,^F01,110,100, 285,  20,"End Position",
+^L03,^F01,110,130, 225,  20,"Measurement Speed",
+^L04,^F01,110,160, 225,  20,"Waiting time at Start pos",
+
+^L05,^F01,475,100,  20,  20,"¢X",
+^L06,^F01,475,130,  55,  20,"¢X/s",
+^L07,^F01,475,160,  55,  20,"msec",
+
+! === 2íiñ⁄ ===
+! ÉXÉsÉìÉié≤ÉgÉãÉNïù(8ÉCÉìÉ`ÅFp-píl)
+! _SPINNER_TRQ_SEQ_CHG
+!^F02,"Torque width (8inch:peak to peak)",
+^F02,^F01,100,200, 425,  90,"Torque width (peak to peak)",
+! ç≈ëÂïù(è„å¿)
+^L08,^F02,110,230, 285,  20,"Maximum width",
+^L14,^L08,475,230,  20,  20,"%",
+! ç≈è¨ïù(â∫å¿)
+^L09,^F02,110,260, 285,  20,"Minimum width",
+^L15,^L09,475,260,  20,  20,"%",
+
+! === 3íiñ⁄ ===
+! ÉXÉsÉìÉié≤ÉgÉãÉNïù(12ÉCÉìÉ`ÅFp-píl)
+! _SPINNER_TRQ_SEQ_CHG >>>
+!^F03,"Torque width (12inch:peak to peak)",
+!^F03,"Torque width (300mm:peak to peak)",
+! ç≈ëÂïù(è„å¿)
+!^L10,"Maximum width",
+!^L16,"%",
+! ç≈è¨ïù(â∫å¿)
+!^L11,"Minimum width",
+!^L17,"%",
+! _SPINNER_TRQ_SEQ_CHG <<<
+
+! === 2óÒñ⁄ ===
+^F04,^F01,535, 70,330,120,"Result",
+^L20,^F04,545,100,250, 20,"Torque width",
+^L21,^L20,835,100, 20, 20,"%",
+^L12,^L20,545,130,250, 20,"Maximum torque",
+^L18,^L12,835,130, 20, 20,"%",
+^L13,^L12,545,160,250, 20,"Minimum torque",
+^L19,^L13,835,160, 20, 20,"%",
+
+! === 3óÒñ⁄ ===
+^F05,^F01,885, 70, 180,  60,"Chuck table",
+
+@FIELD.KOREAN
+^F01,^F01,100, 70, 425, 120,"",
+
+^L02,^F01,110,100, 285,  20,"End Position",
+^L03,^F01,110,130, 225,  20,"Measurement Speed",
+^L04,^F01,110,160, 225,  20,"Waiting time at Start pos",
+
+^L05,^F01,475,100,  20,  20,"°∆",
+^L06,^F01,475,130,  55,  20,"°∆/s",
+^L07,^F01,475,160,  55,  20,"msec",
+
+! === 2íiñ⁄ ===
+! ÉXÉsÉìÉié≤ÉgÉãÉNïù(8ÉCÉìÉ`ÅFp-píl)
+! _SPINNER_TRQ_SEQ_CHG
+!^F02,"Torque width (8inch:peak to peak)",
+^F02,^F01,100,200, 425,  90,"Torque width (peak to peak)",
+! ç≈ëÂïù(è„å¿)
+^L08,^F02,110,230, 285,  20,"Maximum width",
+^L14,^L08,475,230,  20,  20,"%",
+! ç≈è¨ïù(â∫å¿)
+^L09,^F02,110,260, 285,  20,"Minimum width",
+^L15,^L09,475,260,  20,  20,"%",
+
+! === 3íiñ⁄ ===
+! ÉXÉsÉìÉié≤ÉgÉãÉNïù(12ÉCÉìÉ`ÅFp-píl)
+! _SPINNER_TRQ_SEQ_CHG >>>
+!^F03,"Torque width (12inch:peak to peak)",
+! ç≈ëÂïù(è„å¿)
+!^L10,"Maximum width",
+!^L16,"%",
+! ç≈è¨ïù(â∫å¿)
+!^L11,"Minimum width",
+!^L17,"%",
+! _SPINNER_TRQ_SEQ_CHG <<<
+
+! === 2óÒñ⁄ ===
+^F04,^F01,535, 70,330,120,"Result",
+^L20,^F04,545,100,250, 20,"Torque width",
+^L21,^L20,835,100, 20, 20,"%",
+^L12,^L20,545,130,250, 20,"Maximum torque",
+^L18,^L12,835,130, 20, 20,"%",
+^L13,^L12,545,160,250, 20,"Minimum torque",
+^L19,^L13,835,160, 20, 20,"%",
+
+! === 3óÒñ⁄ ===
+^F05,^F01,885, 70, 180,  60,"Chuck table",
+
+@FIELD
+^F01,^F01,100, 70, 425, 120,"",
+
+^L02,^F01,110,100, 285,  20,"End Position",
+^L03,^F01,110,130, 225,  20,"Measurement Speed",
+^L04,^F01,110,160, 225,  20,"Waiting time at Start pos",
+
+^L05,^F01,475,100,  20,  20,"Åã",
+^L06,^F01,475,130,  55,  20,"Åã/s",
+^L07,^F01,475,160,  55,  20,"msec",
+
+! === 2íiñ⁄ ===
+! ÉXÉsÉìÉié≤ÉgÉãÉNïù(8ÉCÉìÉ`ÅFp-píl)
+! _SPINNER_TRQ_SEQ_CHG
+!^F02,"Torque width (8inch:peak to peak)",
+^F02,^F01,100,200, 425,  90,"Torque width (peak to peak)",
+! ç≈ëÂïù(è„å¿)
+^L08,^F02,110,230, 285,  20,"Maximum width",
+^L14,^L08,475,230,  20,  20,"%",
+! ç≈è¨ïù(â∫å¿)
+^L09,^F02,110,260, 285,  20,"Minimum width",
+^L15,^L09,475,260,  20,  20,"%",
+
+! === 3íiñ⁄ ===
+! ÉXÉsÉìÉié≤ÉgÉãÉNïù(12ÉCÉìÉ`ÅFp-píl)
+! _SPINNER_TRQ_SEQ_CHG >>>
+!^F03,"Torque width (12inch:peak to peak)",
+! ç≈ëÂïù(è„å¿)
+!^L10,"Maximum width",
+!^L16,"%",
+! ç≈è¨ïù(â∫å¿)
+!^L11,"Minimum width",
+!^L17,"%",
+! _SPINNER_TRQ_SEQ_CHG <<<
+
+! === 2óÒñ⁄ ===
+^F04,^F01,535, 70,330,120,"Result",
+^L20,^F04,545,100,250, 20,"Torque width",
+^L21,^L20,835,100, 20, 20,"%",
+^L12,^L20,545,130,250, 20,"Maximum torque",
+^L18,^L12,835,130, 20, 20,"%",
+^L13,^L12,545,160,250, 20,"Minimum torque",
+^L19,^L13,835,160, 20, 20,"%",
+
+! === 3óÒñ⁄ ===
+^F05,^F01,885, 70, 180,  60,"Chuck table",
+
+@FIELD.COMMON
+^L00,,  5,  0,1260,  40,"Spinner axis Torque Measurement ",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!^F01,    , 5, 0,1005,508,"Spinner axis Torque Measurement ",FONT4
+!^F02,    ,867,  0,143,508,"",FONT4
+
+! ë™íËìÆçÏäpìx
+^T01,^L02,350, 90, 110,  25,TRQ_ENDPOS_S,N,9.3,1000,0,,RYL,,,
+! ë™íËë¨ìx
+^T02,^L03,350,120, 110,  25,TRQ_END_SPEED_S,N,9.3,1000,0,,RYL,GE=0,LE=#MAX_SPEED[#AXIS_DOKO_S],
+! äJénà íuë“Çøéûä‘
+^T03,^L04,350,150, 110,  25,TRQ_START_WAIT,N,4,*,0,,RYL,,,
+
+! _SPINNER_TRQ_SEQ_CHG >>>
+! === 2íiñ⁄ ===
+! ÉXÉsÉìÉié≤ÉgÉãÉNïù(8ÉCÉìÉ`ÅFp-píl)
+! ç≈ëÂƒŸ∏
+!	^T11,^F05, 350, 220, 110,  25,TRQ_WIDTH_MAX[8],N,9.2,10,,,RYL,,,
+! ç≈è¨ƒŸ∏
+!	^T12,^F05, 350, 250, 110,  25,TRQ_WIDTH_MIN[8],N,9.2,10,,,RYL,,,
+
+!#if defined(_DFD6360A) || defined(_DFD6361) || defined(_DFD6362) || defined(_DFD6363) || defined(_DFD6560)
+! === 3íiñ⁄ ===
+! ÉXÉsÉìÉié≤ÉgÉãÉNïù(12ÉCÉìÉ`ÅFp-píl)
+! ç≈ëÂƒŸ∏
+!	^T11,^F05, 350, 320, 110,  25,TRQ_WIDTH_MAX[12],N,9.2,10,,,RYL,,,
+! ç≈è¨ƒŸ∏
+!	^T12,^F05, 350, 350, 110,  25,TRQ_WIDTH_MIN[12],N,9.2,10,,,RYL,,,
+!#endif
+
+! === 2íiñ⁄ ===
+?if NCMP #CT_SIZE 8
+! ÉXÉsÉìÉié≤ÉgÉãÉNïù(200mmÅFp-píl)
+! ç≈ëÂïù
+^T11,^L08,350,220, 110,  25,TRQ_WIDTH_MAX[8],N,9.2,10,,,RYL,,,
+! ç≈è¨ïù
+^T12,^L09,350,250, 110,  25,TRQ_WIDTH_MIN[8],N,9.2,10,,,RYL,,,
+?endif
+?if NCMP #CT_SIZE 12
+! ÉXÉsÉìÉié≤ÉgÉãÉNïù(300mmÅFp-píl)
+! _SPINNER_TRQ_SEQ_CHG >>>
+! ç≈ëÂïù
+!^T11,^L10,+240, -10, 110,  25,TRQ_WIDTH_MAX[12],N,9.2,10,,,RYL,,,
+! ç≈è¨ïù
+!^T12,^L11,+240, -10, 110,  25,TRQ_WIDTH_MIN[12],N,9.2,10,,,RYL,,,
+! ç≈ëÂïù
+^T11,^L08,350,220, 110,  25,TRQ_WIDTH_MAX[12],N,9.2,10,,,RYL,,,
+! ç≈è¨ïù
+^T12,^L09,350,250, 110,  25,TRQ_WIDTH_MIN[12],N,9.2,10,,,RYL,,,
+! _SPINNER_TRQ_SEQ_CHG <<<
+?endif
+
+! _SPINNER_TRQ_SEQ_CHG <<<
+
+! === 2óÒñ⁄ ===
+! ÉgÉãÉNïù
+^T09,^L20,720, 90, 110,  25,SPINNER_TRQ_WIDTH[#CT_SIZE],N,9.2,10,2,,RYL,,,
+! ç≈ëÂÉgÉãÉN
+^T07,^L12,720,120, 110,  25,SPINNER_TRQ_MAX,N,9.2,10,2,,RYL,,,
+! ç≈è¨ÉgÉãÉN
+^T08,^L13,720,150, 110,  25,SPINNER_TRQ_MIN,N,9.2,10,2,,RYL,,,
+
+! === 3óÒñ⁄ ===
+! ¡¨Ø∏√∞ÃﬁŸ
+^T01,^F05,920, 90, 110,  35,CT_KIND[#CT_SIZE],S,10,*,2,,RYL,,,FONT3
+
+! === âEë§ ===
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+! Start
+^B11,^F02,1118,150, 134,  70,"",FONT7,1211
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+! ∏ﬁ◊Ãï\é¶
+^B27,^F02,1118,228, 134,  70,"Graph",,21560
+
+@FKEY
+! Exit
+^*54,%%0 ManuFlag, MENU J_MAIN.SDF
+
+! Start
+^*56,%%0 Initial, %%0 ManuFlag,%%0 AutoFlag, UPDATE_VM , %%0 ClearSpinnerTrqResult, %%0 CAuto "SPINTRQCHK MESEXE S", MENU SPINNER_STAT.SDF
+
+! Enter
+! _SPINNER_TRQ_SEQ_CHG
+! ^ENT,UPDATE_VM,%%1 DmWrite "$ENV_DATA JIKU DAT $ENV_DDF JIKU DDF",%%1 DmWrite "$ENV_DATA MAKER DAT $ENV_DDF MAKER DDF",READ_VMTEXT
+^ENT,UPDATE_VM,%%1 DmWrite "$ENV_DATA MACHINE DAT $ENV_DDF MACHINE DDF",READ_VMTEXT
+
+!∏ﬁ◊Ãï\é¶
+^B27, %%0 ManuFlag, MENU SPINNER_GRAPH_VIEW.SDF
+
+^B11,=^*56
+
+^B16,=^*54
+^B15,=^ENT
+
+@REM %%0 RunProc "CNTREAD AXIS"
+
+@END
+

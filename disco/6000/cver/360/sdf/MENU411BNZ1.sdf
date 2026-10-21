@@ -1,0 +1,665 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=MENU411BNZ1Z2.SDM
+INCLUDE=$INC_INDEX_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+
+
+%%6 SetMinPanel
+%%0 RunProc "COMMON START_MONITORING MONITOR_OPEN"
+SSET UNIT:1 $UNIT_BLD
+
+!_HANDY_BCR
+?if SCMP $OP_BCR_BLD YES
+?if SCMP $BCR_PASS YES
+NSET COMMENT -1
+?endif
+?endif
+
+@MAIN
+DISABLE *0A,*0B
+DISABLE *01,*02,*03,*04,*05,*07,*08,*09,*10
+ENABLE	*06
+ENABLE	*13,*14,*16
+DISABLE	*11,*12,*15,*17,*18,*19,*20
+
+ENABLE  *54,*55
+DISABLE *56
+ENABLE	ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"Z1 íÜå√ÉuÉåÅ[ÉhÉfÅ[É^ï€ë∂     (4.1.1 Z1)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F05,^F02,1110, 60, 150,  60,"ÉÜÉjÉbÉg",
+^L02,^F01,100, 55, 225,  20,"íÜå√ÉuÉåÅ[ÉhéØï ópID",
+
+?if #MONITOR_OPEN == 0
+!--------------------------------------------------------------------------------------------------
+!	ÉÇÉjÉ^Å[ÉNÉçÅ[ÉYÅií èÌà íuÅj
+!--------------------------------------------------------------------------------------------------
+!Z1Ãﬁ⁄∞ƒﬁ√ﬁ∞¿-----
+! FN_CUT_CIRCLE >>>>>
+^F10,^L02,100,115, 990, 250,"Z1",FONT0,,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L40,^F10,100,125, 990, 240,"",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+! FN_CUT_CIRCLE <<<<<
+
+^F04,^F10,105,145, 605, 202,"ÉuÉåÅ[ÉhÉfÅ[É^",,,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L03,^F04,125,170, 170,  20,"ÉuÉåÅ[ÉhÉçÉbÉg ID	",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L04,^L03,125,220, 170,  20,"åä∑ÉuÉåÅ[Éh ïiéÌ",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+!Z1 _HANDY_BCR
+?if SCMP $OP_BCR_BLD YES
+^L05,^L04,125,270, 170,  20,"ÉoÅ[ÉRÅ[Éh ID",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+?endif
+^L07,^L03,385,170, 125,  20,"ÉuÉåÅ[ÉhäOåa",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L08,^L07,385,200, 160,  20,"ÉuÉåÅ[Éhênå˙",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L09,^L08,385,245, 160,  20,"ÉuÉåÅ[ÉhÉ^ÉCÉv",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L10,^L09,385,290, 135,  20,"ÉnÉuênêÊèoÇµó ",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L11,^L10,385,320, 135,  20,"ÉtÉâÉìÉWäOåa",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+
+! FN_CUT_CIRCLE >>>>>
+!Z1Ãﬁ⁄∞ƒﬁégópå¿äE-----
+^L17,^F10,720,125, 345,  20,"ÉuÉåÅ[Éhégópå¿äE",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L12,^L17,735,145, 170,  20,"ñ{êî",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L13,^L12,735,190, 170,  20,"ãóó£",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L14,^L13,735,235, 215,  25,"ñÄñ’ó ",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L15,^L12,875,170,  55,  20,"ñ{",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L18,^L12,925,145, 125,  20,"êVãKåä∑ÇÊÇË",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+
+!Z1ÇªÇÃëº-----
+^L16,^L14,735,290, 215,  25,"ÉvÉäÉJÉbÉgë¨ìx",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+
+?if SCMP $OP_CUT_CIRCLE YES
+^L21,^L16,1030,315,  50,  20,"Åã/s",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+!Z1 BLADE_MAX_REV
+^L22,^L16,735,340, 215,  25,"ç≈çÇâÒì]êî",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+?else
+!Z1 BLADE_MAX_REV
+^L19,^L16,735,320, 215,  25,"ç≈çÇâÒì]êî",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+?endif
+! FN_CUT_CIRCLE <<<<<
+
+?else	! #MONITOR_OPEN	
+!--------------------------------------------------------------------------------------------------
+!	ÉÇÉjÉ^Å[ÉIÅ[ÉvÉìÅiäÓñ{ìIÇ…ÉÇÉjÉ^ÉNÉçÅ[ÉYÇÃÅA^?ÇÃî‘çÜÇ…100Çë´ÇµÇƒÇ‹Ç∑ÅB^L00->^L100ÇÃÉCÉÅÅ[ÉW
+!--------------------------------------------------------------------------------------------------
+!Z1Ãﬁ⁄∞ƒﬁ√ﬁ∞¿-----
+^F110,^L02,100,115, 490, 500,"Z1",FONT0,,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L140,^F110,100,125, 490, 490,"",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+
+^F104,^L140,105,135, 480, 260,"ÉuÉåÅ[ÉhÉfÅ[É^",,,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L103,^F104,120,160, 170,  20,"ÉuÉåÅ[ÉhÉçÉbÉg ID	",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L104,^L103,120,190, 170,  20,"åä∑ÉuÉåÅ[Éh ïiéÌ",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+!Z1 _HANDY_BCR
+?if SCMP $OP_BCR_BLD YES
+^L105,^L104,120,220, 170,  20,"ÉoÅ[ÉRÅ[Éh ID",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+?endif
+^L107,^L105,120,250, 170,  20,"ÉuÉåÅ[ÉhäOåa",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L108,^L107,120,280, 170,  20,"ÉuÉåÅ[Éhênå˙",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L109,^L108,120,310, 170,  20,"ÉuÉåÅ[ÉhÉ^ÉCÉv",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L110,^L109,120,340, 170,  20,"ÉnÉuênêÊèoÇµó ",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L111,^L110,120,370, 170,  20,"ÉtÉâÉìÉWäOåa",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+
+!Z1Ãﬁ⁄∞ƒﬁégópå¿äE-----
+^L117,^L111,115,410, 175,  20,"ÉuÉåÅ[Éhégópå¿äE",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L112,^L117,140,440, 150,  20,"ñ{êî",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L113,^L112,140,470, 150,  20,"ãóó£",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L114,^L113,140,500, 150,  20,"ñÄñ’ó ",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L115,^L112,420,440,  55,  20,"ñ{",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L118,^L117,465,410, 125,  20,"êVãKåä∑ÇÊÇË",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+
+!Z1ÇªÇÃëº-----
+^L116,^L114,115,540, 175,  25,"ÉvÉäÉJÉbÉgë¨ìx",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+
+! FN_CUT_CIRCLE >>>>>
+?if SCMP $OP_CUT_CIRCLE YES
+^L121,^L116,420,565,  60,  20,"Åã/s",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+!Z1 BLADE_MAX_REV
+^L122,^L116,115,590, 175,  25,"ç≈çÇâÒì]êî",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+?else
+!Z1 BLADE_MAX_REV
+^L119,^L116,115,570, 175,  25,"ç≈çÇâÒì]êî",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+?endif
+! FN_CUT_CIRCLE <<<<<
+
+
+?endif	! #MONITOR_OPEN	
+!--------------------------------------------------------------------------------------------------
+!	ÉÇÉjÉ^Å[ï èIÇÌÇË
+!--------------------------------------------------------------------------------------------------
+
+^L20,^F01,110,620, 800,  40,""íÜå√ÉuÉåÅ[ÉhéØï ópID"Çì¸óÕå„ÅAENTERÉ{É^ÉìÇâüÇµÇƒâ∫Ç≥Ç¢ÅB",FONT4
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"Z1 æ…µ∂∆¨ ˝æ›±£¥Ê   (4.1.1 Z1)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F05,^F02,1110, 60, 150,  60,"µ•Œª",
+^L02,^F01,100, 55, 225,  20,"æ…µ∂∆¨ ∂±”√ID",
+
+?if #MONITOR_OPEN == 0
+!--------------------------------------------------------------------------------------------------
+!	ÉÇÉjÉ^Å[ÉNÉçÅ[ÉYÅií èÌà íuÅj
+!--------------------------------------------------------------------------------------------------
+!Ãﬁ⁄∞ƒﬁ√ﬁ∞¿-----
+^F10,^L02,100,115, 990, 250,"Z1",FONT0,,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L40,^F10,100,125, 990, 240,,,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^F04,^F10,105,145, 605, 202,"µ∂∆¨ ˝æ›",,,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L03,^F04,125,170, 170,  20," π”√µ∂∆¨ID ",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L04,^L03,125,220, 170,  20,"∏¸ªªµƒµ∂∆¨∆∑÷÷",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+!_HANDY_BCR
+?if SCMP $OP_BCR_BLD YES
+^L05,^L04,125,270, 170,  20,"Barcode ID",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+?endif
+^L07,^L03,385,170, 125,  20,"µ∂∆¨Õ‚æ∂",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L08,^L07,385,200, 160,  20,"µ∂»–∫Ò∂»",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L09,^L08,385,245, 160,  20,"µ∂∆¨¿‡–Õ",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L10,^L09,385,290, 135,  20,"”≤µ∂»–¬∂≥ˆ¡ø",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L11,^L10,385,320, 135,  20,"∑®¿º≈ÃÕ‚æ∂",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+
+!Ãﬁ⁄∞ƒﬁégópå¿äE-----
+^L17,^F10,720,125, 345,  20,"µ∂∆¨ π”√º´œﬁ",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L12,^L17,735,145, 170,  20,"«–∏ÓÃı ˝",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L13,^L12,735,190, 170,  20,"«–∏Óæ‡¿Î",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L14,^L13,735,235, 215,  25,"ƒ•∫ƒ¡ø",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L15,^L12,875,170,  55,  20,"Ãı",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L18,^L12,925,145, 125,  20,"–¬◊∞µ∂∆¨ø™ º",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+
+!ÇªÇÃëº-----
+^L16,^L14,735,290, 215,  25,"‘§«–∏ÓÀŸ∂»",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+
+! FN_CUT_CIRCLE >>>>>
+?if SCMP $OP_CUT_CIRCLE YES
+^L21,^L16,1030,315,  50,  20,"°„/s",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+!BLADE_MAX_REV
+^L22,^L16,735,340, 215,  25,"◊Ó∏ﬂ÷˜÷·◊™ÀŸ",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+?else
+!BLADE_MAX_REV
+^L19,^L16,735,320, 215,  25,"◊Ó∏ﬂ÷˜÷·◊™ÀŸ",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+?endif
+! FN_CUT_CIRCLE <<<<<
+
+?else	! #MONITOR_OPEN	
+!--------------------------------------------------------------------------------------------------
+!	ÉÇÉjÉ^Å[ÉIÅ[ÉvÉìÅiäÓñ{ìIÇ…ÉÇÉjÉ^ÉNÉçÅ[ÉYÇÃÅA^?ÇÃî‘çÜÇ…100Çë´ÇµÇƒÇ‹Ç∑ÅB^L00->^L100ÇÃÉCÉÅÅ[ÉW
+!--------------------------------------------------------------------------------------------------
+!Ãﬁ⁄∞ƒﬁ√ﬁ∞¿-----
+^F110,^L02,100,115, 490, 500,"Z1",FONT0,,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L140,^F110,100,125, 490, 490,,,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^F104,^L140,105,135, 480, 260,"µ∂∆¨ ˝æ›",,,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L103,^F104,120,160, 170,  20," π”√µ∂∆¨ID ",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L104,^L103,120,190, 170,  20,"∏¸ªªµƒµ∂∆¨∆∑÷÷",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+!_HANDY_BCR
+?if SCMP $OP_BCR_BLD YES
+^L105,^L104,120,220, 170,  20,"Barcode ID",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+?endif
+^L107,^L105,120,250, 170,  20,"µ∂∆¨Õ‚æ∂",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L108,^L107,120,280, 170,  20,"µ∂»–∫Ò∂»",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L109,^L108,120,310, 170,  20,"µ∂∆¨¿‡–Õ",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L110,^L109,120,340, 170,  20,"”≤µ∂»–¬∂≥ˆ¡ø",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L111,^L110,120,370, 170,  20,"∑®¿º≈ÃÕ‚æ∂",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+
+!Ãﬁ⁄∞ƒﬁégópå¿äE-----
+^L117,^L111,115,410, 175,  20,"µ∂∆¨ π”√º´œﬁ",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L112,^L117,140,440, 150,  20,"«–∏ÓÃı ˝",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L113,^L112,140,470, 150,  20,"«–∏Óæ‡¿Î",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L114,^L113,140,500, 150,  20,"ƒ•∫ƒ¡ø",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L115,^L112,420,440,  55,  20,"Ãı",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L118,^L117,465,410, 125,  20,"–¬◊∞µ∂∆¨ø™ º",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+
+!ÇªÇÃëº-----
+^L116,^L114,115,540, 175,  25,"‘§«–∏ÓÀŸ∂»",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+
+! FN_CUT_CIRCLE >>>>>
+?if SCMP $OP_CUT_CIRCLE YES
+^L121,^L116,420,565,  60,  20,"°„/s",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+!BLADE_MAX_REV
+^L122,^L116,115,590, 175,  25,"◊Ó∏ﬂ÷˜÷·◊™ÀŸ",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+?else
+!BLADE_MAX_REV
+^L119,^L116,115,570, 175,  25,"◊Ó∏ﬂ÷˜÷·◊™ÀŸ",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+?endif
+! FN_CUT_CIRCLE <<<<<
+?endif	! #MONITOR_OPEN	
+!--------------------------------------------------------------------------------------------------
+!	ÉÇÉjÉ^Å[ï èIÇÌÇË
+!--------------------------------------------------------------------------------------------------
+
+^L20,^F01,110,620, 800,  40," ‰»Î°∞æ…µ∂∆¨ ∂±ID°±∫Û£¨∞¥ENTERº¸°£",FONT4
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"Z1 ¬¬§M§˘º∆æ⁄´O¶s  (4.1.1 Z1)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F05,^F02,1110, 60, 150,  60,"≥Ê¶Ï",
+^L02,^F01,100, 55, 225,  20,"¬¬§M§˘√—ßO•ŒID",
+
+?if #MONITOR_OPEN == 0
+
+!Ãﬁ⁄∞ƒﬁ√ﬁ∞¿-----
+^F10,^L02,100,115, 990, 250,"Z1",FONT0,,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L40,^F10,100,125, 990, 240,"",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^F04,^F10,105,145, 605, 202,"§M§˘º∆æ⁄",,,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L03,^F04,125,170, 170,  20,"®œ•Œ§M§˘ID ",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L04,^L03,125,220, 170,  20,"ßÛ¥´™∫§M§˘´~∫ÿ",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+!_HANDY_BCR
+?if SCMP $OP_BCR_BLD YES
+^L05,^L04,125,270, 170,  20,"Barcode ID",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+?endif
+^L07,^L03,385,170, 125,  20,"§M§˘•~Æ|",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L08,^L07,385,200, 160,  20,"§M§b´p´◊",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L09,^L08,385,245, 160,  20,"§M§˘√˛´¨",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L10,^L09,385,290, 135,  20,"µw§M§b≈S•X∂q",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L11,^L10,385,320, 135,  20,"™kƒıΩL•~Æ|",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+
+!Ãﬁ⁄∞ƒﬁégópå¿äE-----
+^L17,^F10,720,125, 345,  20,"§M§˘®œ•Œ∑•≠≠",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L12,^L17,735,145, 170,  20,"§¡≥Œ±¯º∆",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L13,^L12,735,190, 170,  20,"§¡≥Œ∂Z¬˜",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L14,^L13,735,235, 215,  25,"øiØ”∂q",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L15,^L12,875,170,  55,  20,"±¯",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L18,^L12,925,145, 125,  20,"∑s∏À§M§˘∂}©l",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+
+!ÇªÇÃëº-----
+^L16,^L14,735,290, 215,  25,"πw§¡≥Œ≥t´◊",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+
+! FN_CUT_CIRCLE >>>>>
+?if SCMP $OP_CUT_CIRCLE YES
+^L21,^L16,1030,315,  50,  20,"¢X/s",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+!BLADE_MAX_REV
+^L22,^L16,735,340, 215,  25,"≥Ã∞™•D∂b¬‡≥t",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+?else
+!BLADE_MAX_REV
+^L19,^L16,735,320, 215,  25,"≥Ã∞™•D∂b¬‡≥t",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+?endif
+! FN_CUT_CIRCLE <<<<<
+?else	! #MONITOR_OPEN	
+!--------------------------------------------------------------------------------------------------
+!	ÉÇÉjÉ^Å[ÉIÅ[ÉvÉìÅiäÓñ{ìIÇ…ÉÇÉjÉ^ÉNÉçÅ[ÉYÇÃÅA^?ÇÃî‘çÜÇ…100Çë´ÇµÇƒÇ‹Ç∑ÅB^L00->^L100ÇÃÉCÉÅÅ[ÉW
+!--------------------------------------------------------------------------------------------------
+!Ãﬁ⁄∞ƒﬁ√ﬁ∞¿-----
+^F110,^L02,100,115, 490, 500,"Z1",FONT0,,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L140,^F110,100,125, 490, 490,"",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^F104,^L140,105,135, 480, 260,"§M§˘º∆æ⁄",,,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L103,^F104,120,160, 170,  20,"®œ•Œ§M§˘ID ",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L104,^L103,120,190, 170,  20,"ßÛ¥´™∫§M§˘´~∫ÿ",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+!_HANDY_BCR
+?if SCMP $OP_BCR_BLD YES
+^L105,^L104,120,220, 170,  20,"Barcode ID",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+?endif
+^L107,^L105,120,250, 170,  20,"§M§˘•~Æ|",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L108,^L107,120,280, 170,  20,"§M§b´p´◊",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L109,^L108,120,310, 170,  20,"§M§˘√˛´¨",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L110,^L109,120,340, 170,  20,"µw§M§b≈S•X∂q",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L111,^L110,120,370, 170,  20,"™kƒıΩL•~Æ|",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+
+!Ãﬁ⁄∞ƒﬁégópå¿äE-----
+^L117,^L111,115,410, 175,  20,"§M§˘®œ•Œ∑•≠≠",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L112,^L117,140,440, 150,  20,"§¡≥Œ±¯º∆",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L113,^L112,140,470, 150,  20,"§¡≥Œ∂Z¬˜",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L114,^L113,140,500, 150,  20,"øiØ”∂q",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L115,^L112,420,440,  55,  20,"±¯",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L118,^L117,465,410, 125,  20,"∑s∏À§M§˘∂}©l",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+
+!ÇªÇÃëº-----
+^L116,^L114,115,540, 175,  25,"πw§¡≥Œ≥t´◊",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+
+! FN_CUT_CIRCLE >>>>>
+?if SCMP $OP_CUT_CIRCLE YES
+^L121,^L116,420,565,  60,  20,"¢X/s",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+!BLADE_MAX_REV
+^L122,^L116,115,590, 175,  25,"≥Ã∞™•D∂b¬‡≥t",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+?else
+!BLADE_MAX_REV
+^L119,^L116,115,570, 175,  25,"≥Ã∞™•D∂b¬‡≥t",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+?endif
+! FN_CUT_CIRCLE <<<<<
+?endif	! #MONITOR_OPEN	
+!--------------------------------------------------------------------------------------------------
+!	ÉÇÉjÉ^Å[ï èIÇÌÇË
+!--------------------------------------------------------------------------------------------------
+^L20,^F01,110,620, 800,  40,"øÈ§J°ß¬¬§M§˘√—ßOID°®´·°A´ˆENTER¡‰°C",FONT4
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"Z1 ¡ﬂ∞Ì ∫Ì∑π¿ÃµÂµ•¿Ã≈Õ ¿˙¿Â     (4.1.1 Z1)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F05,^F02,1110, 60, 150,  60,"¿Ø¥÷",
+^L02,^F01,100, 55, 225,  20,"¡ﬂ∞Ì ∫Ì∑π¿ÃµÂ Ωƒ∫∞øÎID",
+
+?if #MONITOR_OPEN == 0
+!???? ???-----
+^F10,^L02,100,115, 990, 250,"Z1",FONT0,,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L40,^F10,100,125, 990, 240,"",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^F04,^F10,105,145, 605, 202,"∫Ì∑π¿ÃµÂ µ•¿Ã≈Õ",,,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L03,^F04,125,170, 170,  20,"∫Ì∑π¿ÃµÂ Lot ID	",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L04,^L03,125,220, 170,  20,"±≥»Ø ∫Ì∑π¿ÃµÂ «∞¡æ",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+!_HANDY_BCR
+?if SCMP $OP_BCR_BLD YES
+^L05,^L04,125,270, 170,  20,"πŸƒ⁄µÂ ID",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+?endif
+^L07,^L03,385,170, 125,  20,"∫Ì∑π¿ÃµÂ ø‹∞Ê",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L08,^L07,385,200, 160,  20,"∫Ì∑π¿ÃµÂ ≥Ø µŒ≤≤",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L09,^L08,385,245, 160,  20,"∫Ì∑π¿ÃµÂ ≈∏¿‘",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L10,^L09,385,290, 135,  20,"«„∫Í ≥Ø µπ√‚∑Æ",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L11,^L10,385,320, 135,  20,"«√∑£¡ˆ ø‹∞Ê",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+
+!???? ?? ??-----
+^L17,^F10,720,125, 345,  20,"∫Ì∑π¿ÃµÂ ªÁøÎ«—∞Ë",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L12,^L17,735,145, 170,  20,"∂Û¿Œºˆ",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L13,^L12,735,190, 170,  20,"∞≈∏Æ",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L14,^L13,735,235, 215,  25,"∏∂∏∑Æ",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L15,^L12,875,170,  55,  20,"∂Û¿Œ",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L18,^L12,925,145, 125,  20,"Ω≈±‘ ±≥»Ø∫Œ≈Õ",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+
+!??-----
+^L16,^L14,735,290, 215,  25,"«¡∏Æƒ∆ º”µµ",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+
+! FN_CUT_CIRCLE >>>>>
+?if SCMP $OP_CUT_CIRCLE YES
+^L21,^L16,1030,315,  50,  20,"°∆/s",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+!BLADE_MAX_REV
+^L22,^L16,735,340, 215,  25,"√÷∞Ì »∏¿¸ºˆ",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+?else
+!BLADE_MAX_REV
+^L19,^L16,735,320, 215,  25,"√÷∞Ì »∏¿¸ºˆ",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+?endif
+! FN_CUT_CIRCLE <<<<<
+
+
+?else	! #MONITOR_OPEN	
+!--------------------------------------------------------------------------------------------------
+!	ÉÇÉjÉ^Å[ÉIÅ[ÉvÉìÅiäÓñ{ìIÇ…ÉÇÉjÉ^ÉNÉçÅ[ÉYÇÃÅA^?ÇÃî‘çÜÇ…100Çë´ÇµÇƒÇ‹Ç∑ÅB^L00->^L100ÇÃÉCÉÅÅ[ÉW
+!--------------------------------------------------------------------------------------------------
+!???? ???-----
+^F110,^L02,100,115, 490, 500,"Z1",FONT0,,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L140,^F110,100,125, 490, 490,"",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^F104,^L140,105,135, 480, 260,"∫Ì∑π¿ÃµÂ µ•¿Ã≈Õ",,,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L103,^F104,120,160, 170,  20,"∫Ì∑π¿ÃµÂ Lot ID	",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L104,^L103,120,190, 170,  20,"±≥»Ø ∫Ì∑π¿ÃµÂ «∞¡æ",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+!_HANDY_BCR
+?if SCMP $OP_BCR_BLD YES
+^L105,^L104,120,220, 170,  20,"πŸƒ⁄µÂ ID",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+?endif
+^L107,^L105,120,250, 170,  20,"∫Ì∑π¿ÃµÂ ø‹∞Ê",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L108,^L107,120,280, 170,  20,"∫Ì∑π¿ÃµÂ ≥Ø µŒ≤≤",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L109,^L108,120,310, 170,  20,"∫Ì∑π¿ÃµÂ ≈∏¿‘",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L110,^L109,120,340, 170,  20,"«„∫Í ≥Ø µπ√‚∑Æ",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L111,^L110,120,370, 170,  20,"«√∑£¡ˆ ø‹∞Ê",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+
+!???? ?? ??-----
+^L117,^L111,115,410, 175,  20,"∫Ì∑π¿ÃµÂ ªÁøÎ«—∞Ë",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L112,^L117,140,440, 150,  20,"∂Û¿Œºˆ",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L113,^L112,140,470, 150,  20,"∞≈∏Æ",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L114,^L113,140,500, 150,  20,"∏∂∏∑Æ",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L115,^L112,420,440,  55,  20,"∂Û¿Œ",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L118,^L117,465,410, 125,  20,"Ω≈±‘ ±≥»Ø∫Œ≈Õ",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+
+!??-----
+^L116,^L114,115,540, 175,  25,"«¡∏Æƒ∆ º”µµ",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+
+! FN_CUT_CIRCLE >>>>>
+?if SCMP $OP_CUT_CIRCLE YES
+^L121,^L116,420,565,  60,  20,"°∆/s",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+!BLADE_MAX_REV
+^L122,^L116,115,590, 175,  25,"√÷∞Ì »∏¿¸ºˆ",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+?else
+!BLADE_MAX_REV
+^L119,^L116,115,570, 175,  25,"√÷∞Ì »∏¿¸ºˆ",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+?endif
+! FN_CUT_CIRCLE <<<<<
+
+
+?endif	! #MONITOR_OPEN	
+!--------------------------------------------------------------------------------------------------
+!	ÉÇÉjÉ^Å[ï èIÇÌÇË
+!--------------------------------------------------------------------------------------------------
+^L20,^F01,110,620, 800,  40,""¡ﬂ∞Ì ∫Ì∑π¿ÃµÂ Ωƒ∫∞øÎID"∏¶ ¿‘∑¬»ƒ ENTERπˆ∆∞¿ª ¥≠∑Ø¡÷ººø‰.",FONT4
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Z1 Used Blade Data Save     (4.1.1 Z1)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F05,^F02,1110, 60, 150,  60,"Unit",
+^L02,^F01,100, 55, 225,  20,"Used Blade ID",
+
+?if #MONITOR_OPEN == 0	
+!--------------------------------------------------------------------------------------------------
+!	ÉÇÉjÉ^Å[ÉNÉçÅ[ÉYÅií èÌà íuÅj
+!--------------------------------------------------------------------------------------------------
+!Z1Ãﬁ⁄∞ƒﬁ√ﬁ∞¿-----
+^F10,^L02,100,115, 990, 250,"Z1",FONT0,,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L40,^F10,100,125, 990, 240,"",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^F04,^F10,105,145, 605, 202,"Blade data",,,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L03,^F04,125,170, 170,  20,"Lot ID",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L04,^L03,125,220, 170,  20,"Spec",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+!Z1 _HANDY_BCR
+?if SCMP $OP_BCR_BLD YES
+^L05,^L04,125,270, 170,  20,"Barcode ID",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+?endif
+^L07,^L03,385,170, 125,  20,"Blade O.D.",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L08,^L07,385,200, 160,  20,"Blade thickness",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L09,^L08,385,245, 160,  20,"Blade type",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L10,^L09,385,290, 135,  20,"Hub exposure",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L11,^L10,385,320, 135,  20,"Flange O.D.",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+
+!Z1 Ãﬁ⁄∞ƒﬁégópå¿äE-----
+^L17,^F10,720,125, 345,  20,"Blade life",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L12,^L17,735,145, 170,  20,"Lines",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L13,^L12,735,190, 170,  20,"Length",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L14,^L13,735,235, 215,  25,"Wear amount",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L15,^L12,875,170,  55,  20,"Line",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L18,^L12,925,145, 125,  20,"since "NEW"",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+
+!Z1ÇªÇÃëº-----
+^L16,^L14,735,290, 215,  25,"Precut speed",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+
+! FN_CUT_CIRCLE >>>>>
+?if SCMP $OP_CUT_CIRCLE YES
+^L21,^L16,1030,315,  50,  20,"Åã/s",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+!Z1 BLADE_MAX_REV
+^L22,^L16,735,340, 215,  25,"Max Rev.",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+?else
+!Z1 BLADE_MAX_REV
+^L19,^L16,735,320, 215,  25,"Max Rev.",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+?endif
+! FN_CUT_CIRCLE <<<<<
+
+?else	! #MONITOR_OPEN	
+!--------------------------------------------------------------------------------------------------
+!	ÉÇÉjÉ^Å[ÉIÅ[ÉvÉìÅiäÓñ{ìIÇ…ÉÇÉjÉ^ÉNÉçÅ[ÉYÇÃÅA^?ÇÃî‘çÜÇ…100Çë´ÇµÇƒÇ‹Ç∑ÅB^L00->^L100ÇÃÉCÉÅÅ[ÉW
+!--------------------------------------------------------------------------------------------------
+!Z1Ãﬁ⁄∞ƒﬁ√ﬁ∞¿-----
+^F110,^L02,100,115, 490, 500,"Z1",FONT0,,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L140,^F110,100,125, 490, 490,"",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^F104,^L140,105,135, 480, 260,"Blade data",,,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L103,^F104,120,160, 170,  20,"Lot ID",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L104,^L103,120,190, 170,  20,"Spec",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+!Z1 _HANDY_BCR
+?if SCMP $OP_BCR_BLD YES
+^L105,^L104,120,220, 170,  20,"Barcode ID",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+?endif
+^L107,^L105,120,250, 170,  20,"Blade O.D.",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L108,^L107,120,280, 170,  20,"Blade thickness",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L109,^L108,120,310, 170,  20,"Blade type",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L110,^L109,120,340, 170,  20,"Hub exposure",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L111,^L110,120,370, 170,  20,"Flange O.D.",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+
+!Z1 Ãﬁ⁄∞ƒﬁégópå¿äE-----
+^L117,^L111,115,410, 175,  20,"Blade life",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L112,^L117,140,440, 150,  20,"Lines",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L113,^L112,140,470, 150,  20,"Length",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L114,^L113,140,500, 150,  20,"Wear amount",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L115,^L112,420,440,  55,  20,"Line",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^L118,^L117,465,410, 125,  20,"since "NEW"",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+
+!Z1ÇªÇÃëº-----
+^L116,^L114,115,540, 175,  25,"Precut speed",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+
+! FN_CUT_CIRCLE >>>>>
+?if SCMP $OP_CUT_CIRCLE YES
+^L121,^L116,420,565,  60,  20,"Åã/s",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+!Z1 BLADE_MAX_REV
+^L122,^L116,115,590, 175,  25,"Max Rev.",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+?else
+!Z1 BLADE_MAX_REV
+^L119,^L116,115,570, 175,  25,"Max Rev.",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+?endif
+! FN_CUT_CIRCLE <<<<<
+
+
+?endif	! #MONITOR_OPEN	
+!--------------------------------------------------------------------------------------------------
+!	ÉÇÉjÉ^Å[ï èIÇÌÇË
+!--------------------------------------------------------------------------------------------------
+^L20,^F01,110,620, 800,  40,"Input "Used Blade ID" and press the ENTER button.",FONT4
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!^B11,^F02,872, 20,134, 70,"Start",FONT7
+!^B12,^F02,872,100,134, 70,"Stop",FONT7
+!^B13,^F02,872,180,134, 70,"",FONT7
+!^B14,^F02,872,260,134, 70,"",FONT7
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+!’∆Øƒ
+^O01,^F05,1115, 85,  80,  25,"mm",UNIT:1,S,"MM",,SSET UNIT:1 MM,READ_VMTEXT
+^O02,^F05,1185, 85,  80,  25,"inch",UNIT:1,S,"INCH",,SSET UNIT:1 INCH,READ_VMTEXT
+
+^L58,^L02,320, 55,  35,  25,"Z1",
+^T61,^L02,350, 50, 250,  28,USED_BLADE_ID:1,S,20,*,0,,RYL,,,
+
+?if #MONITOR_OPEN == 0	
+!--------------------------------------------------------------------------------------------------
+!	ÉÇÉjÉ^Å[ÉNÉçÅ[ÉYÅií èÌà íuÅj
+!--------------------------------------------------------------------------------------------------
+!Z1Ãﬁ⁄∞ƒﬁ√ﬁ∞¿-----
+!Åyíçà”Åz
+!ENTERÇ…ÇÊÇÈóºé≤ï€ë∂éûÇ…(Bldsel.cpp)§Z1ÅÀ√›Œﬂ◊ÿ1ìWäJ§Z2ÅÀ√›Œﬂ◊ÿ1ìWäJÇ…
+!ÇµÇƒÇ¢ÇÈà◊§íËä˙çXêVÇÃ¢2£Ç≈Ç∑Ç∆Z1√ﬁ∞¿ï\é¶Ç™Z2√ﬁ∞¿Ç÷è„èëÇ´ï\é¶Ç∆Ç»ÇÈà◊§
+!ñ{SDFÇ≈ÇÕâÊñ äJÇ´éûÇÃÇ›ï\é¶ÇÃ¢1£Ç∆ÇµÇƒÇ¢Ç‹Ç∑°
+!INCH<->mm:NG!!!
+^T02,^L03,125,190, 250,  25,TMP_BLD_LOT:1,S,20,*,2,,RYL,,,
+^T03,^L04,125,240, 250,  25,TMP_BLD_ID:1,S,17,*,2,,RYL,,,
+!_HANDY_BCR
+?if SCMP $OP_BCR_BLD YES
+^T04,^L05,125,290, 250,  25,TMP_BLD_BCR:1,S,23,*,2,,RYL,,,
+?endif
+^T05,^L07,555,165, 100,  25,TMP_BLD_DIA:1,N,7.3,MM,2,,RYL,,,
+^L50,^T05,665,170,  40,  20,MM[0]:1,,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^T06,^L08,555,195, 100,  25,TMP_BLD_THICK:1,N,7.3,MM,2,,RYL,,,
+^L51,^T06,665,200,  40,  20,MM[0]:1,,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^T41,^L09,555,240, 135,  25,TMP_BLD_TYPE_S:1,S,10,*,2,,RYL,,,
+
+^T07,^L10,555,285, 100,  25,TMP_HAB_TIP:1,N,7.3,MM,2,,RYL,,,
+^L52,^T07,665,290,  40,  20,MM[0]:1,,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^T08,^L11,555,315, 100,  25,TMP_FLANGE_DIA:1,N,7.3,MM,2,,RxYL,,,
+^L53,^T08,665,320,  40,  20,MM[0]:1,,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+
+!Z1Ãﬁ⁄∞ƒﬁégópå¿äE-----
+^T09,^L12,740,165, 125,  25,TMP_BLD_COU:1,N,9,*,2,,RYL,,,
+^T10,^L13,740,210, 125,  25,TMP_BLD_LEN:1,N,9.3,M,2,,RYL,,,
+^L54,^T10,870,215,  45,  20,M[0]:1,,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^T11,^L14,740,255, 125,  25,TMP_WASTE_LIMIT:1,N,7.3,MM,2,,RYL,,,
+^L55,^T11,870,260,  45,  20,MM[0]:1,,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+!Z1êVãKåä∑Ç©ÇÁÇÃó›êœ
+^T12,^L15,915,165, 110,  25,TMP_COUNT_BLADE:1,N,9,*,2,,RYL,,,FONT1
+^T13,^L54,915,210, 110,  25,TMP_BLD_L1:1,N,9.3,M,2,,RYL,,,FONT1
+^T14,^L55,915,255, 110,  25,TMP_BLD_WASTE:1,N,7.3,MM,2,,RYL,,,FONT1
+
+!Z1ÇªÇÃëº-----
+^T15,^L16,900,285, 125,  25,TMP_PRE_CUT_SPD:1,N,7.3,MM,2,,RYL,,,
+^L56,^T15,1030,290,  50,  20,MMS[0]:1,,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+
+! FN_CUT_CIRCLE >>>>>
+?if SCMP $OP_CUT_CIRCLE YES
+^T17,^T15,900,310, 125,  25,TMP_RPRE_CUT_SPD:1,N,7.3,DEG,2,,RYL,,,
+
+!Z1 BLADE_MAX_REV
+^T40,^L22,900,335, 125,  25,TMP_BLD_MAX_REV:1,N,5,*,2,,RYL,,,
+^L57,^T40,1030,340,  40,  20,"/min",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+?else
+!Z1 BLADE_MAX_REV
+^T16,^L19,900,315, 125,  25,TMP_BLD_MAX_REV:1,N,5,*,2,,RYL,,,
+^L57,^T16,1030,320,  40,  20,"/min",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+?endif
+! FN_CUT_CIRCLE <<<<<
+
+
+?else	! #MONITOR_OPEN	
+!--------------------------------------------------------------------------------------------------
+!	ÉÇÉjÉ^Å[ÉIÅ[ÉvÉìÅiäÓñ{ìIÇ…ÉÇÉjÉ^ÉNÉçÅ[ÉYÇÃÅA^?ÇÃî‘çÜÇ…100Çë´ÇµÇƒÇ‹Ç∑ÅB^L00->^L100ÇÃÉCÉÅÅ[ÉW
+!--------------------------------------------------------------------------------------------------
+!Z1Ãﬁ⁄∞ƒﬁ√ﬁ∞¿-----
+!Åyíçà”Åz
+!ENTERÇ…ÇÊÇÈóºé≤ï€ë∂éûÇ…(Bldsel.cpp)§Z1ÅÀ√›Œﬂ◊ÿ1ìWäJ§Z2ÅÀ√›Œﬂ◊ÿ1ìWäJÇ…
+!ÇµÇƒÇ¢ÇÈà◊§íËä˙çXêVÇÃ¢2£Ç≈Ç∑Ç∆Z1√ﬁ∞¿ï\é¶Ç™Z2√ﬁ∞¿Ç÷è„èëÇ´ï\é¶Ç∆Ç»ÇÈà◊§
+!ñ{SDFÇ≈ÇÕâÊñ äJÇ´éûÇÃÇ›ï\é¶ÇÃ¢1£Ç∆ÇµÇƒÇ¢Ç‹Ç∑°
+!INCH<->mm:NG!!!
+^T102,^L103,290,155, 250,  25,TMP_BLD_LOT:1,S,20,*,2,,RYL,,,
+^T103,^L104,290,185, 250,  25,TMP_BLD_ID:1,S,17,*,2,,RYL,,,
+!_HANDY_BCR
+?if SCMP $OP_BCR_BLD YES
+^T104,^L105,290,215, 250,  25,TMP_BLD_BCR:1,S,23,*,2,,RYL,,,
+?endif
+^T105,^L107,290,245, 100,  25,TMP_BLD_DIA:1,N,7.3,MM,2,,RYL,,,
+^L150,^T105,395,250,  40,  20,MM[0]:1,,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^T106,^L108,290,275, 100,  25,TMP_BLD_THICK:1,N,7.3,MM,2,,RYL,,,
+^L151,^T106,395,280,  40,  20,MM[0]:1,,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^T141,^L109,290,305, 135,  25,TMP_BLD_TYPE_S:1,S,10,*,2,,RYL,,,
+
+^T107,^L110,290,335, 100,  25,TMP_HAB_TIP:1,N,7.3,MM,2,,RYL,,,
+^L152,^T107,395,340,  40,  20,MM[0]:1,,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^T108,^L111,290,365, 100,  25,TMP_FLANGE_DIA:1,N,7.3,MM,2,,RxYL,,,
+^L153,^T108,395,370,  40,  20,MM[0]:1,,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+
+!Z1Ãﬁ⁄∞ƒﬁégópå¿äE-----
+^T109,^L112,290,435, 125,  25,TMP_BLD_COU:1,N,9,*,2,,RYL,,,
+^T110,^L113,290,465, 125,  25,TMP_BLD_LEN:1,N,9.3,M,2,,RYL,,,
+^L154,^T110,420,470,  45,  20,M[0]:1,,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+^T111,^L114,290,495, 125,  25,TMP_WASTE_LIMIT:1,N,7.3,MM,2,,RYL,,,
+^L155,^T111,420,500,  45,  20,MM[0]:1,,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+!Z1êVãKåä∑Ç©ÇÁÇÃó›êœ
+^T112,^T109,470,435, 110,  25,TMP_COUNT_BLADE:1,N,9,*,2,,RYL,,,FONT1
+^T113,^T110,470,465, 110,  25,TMP_BLD_L1:1,N,9.3,M,2,,RYL,,,FONT1
+^T114,^T111,470,495, 110,  25,TMP_BLD_WASTE:1,N,7.3,MM,2,,RYL,,,FONT1
+
+!Z1ÇªÇÃëº-----
+^T115,^L116,290,535, 125,  25,TMP_PRE_CUT_SPD:1,N,7.3,MM,2,,RYL,,,
+^L156,^T115,420,540,  60,  20,MMS[0]:1,,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+
+! FN_CUT_CIRCLE >>>>>
+?if SCMP $OP_CUT_CIRCLE YES
+^T117,^T115,290,560, 125,  25,TMP_RPRE_CUT_SPD:1,N,7.3,DEG,2,,RYL,,,
+
+!Z1 BLADE_MAX_REV
+^T140,^L122,290,585, 125,  25,TMP_BLD_MAX_REV:1,N,5,*,2,,RYL,,,
+^L157,^T140,420,590,  40,  20,"/min",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+?else
+!Z1 BLADE_MAX_REV
+^T116,^L119,290,565, 125,  25,TMP_BLD_MAX_REV:1,N,5,*,2,,RYL,,,
+^L157,^T116,420,570,  40,  20,"/min",,,"NBK",1,$BLDCHG[#TMP_BLDCHG_COL:1]
+?endif
+! FN_CUT_CIRCLE <<<<<
+
+
+?endif	! #MONITOR_OPEN	
+!--------------------------------------------------------------------------------------------------
+!	ÉÇÉjÉ^Å[ï èIÇÌÇË
+!--------------------------------------------------------------------------------------------------
+@FKEY
+^*54,MENU $SDFUBLDSAVE
+!G2251 ÉfÅ[É^Çï€ë∂ÇµÇ‹ÇµÇΩÅB
+^ENT,UPDATE_VM,DLLRTN BldSel SaveUsedBlade "" "Z1",NSET COMMENT 2251,NSET LCL_UBLD_SAVE 1
+
+^B16,=^*54
+^B15,=^ENT
+
+@LOOP
+!ÉÇÉjÉ^Å[ÇÃäJï¬
+NCMP #NTMMM_RENEWAL 1,%%0 ComClr,NSET #NTMMM_RENEWAL 0,UPDATE_VM,RENEWAL
+
+@CLOSE
+%%0 RunProc "COMMON END_MONITORING MONITOR_OPEN",NSET #NTMMM_RENEWAL 0
+
+@END

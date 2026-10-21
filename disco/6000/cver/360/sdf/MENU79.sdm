@@ -1,0 +1,84 @@
+! Created with toSDsfm(ver.1.00)
+! >>>>>>>>>> _HEIGHT_ORDER (New File)
+
+@INIT
+SCRNTYPE=MENUKEY
+!
+!ボタンのみ記述する事
+!
+!	＜制限＞
+!	ボタン  ：１０
+!	フレーム：１
+!
+@FIELD
+^F1,,   5,   0,1260, 174,,FONT1
+!F1:
+^B01,^F1,  58,  15, 134,  70,"",FONT0,25035,1001
+!F2:
+^B02,^F1, 228,  15, 134,  70,"",FONT0,25036,1002
+!F3:
+^B03,^F1, 398,  15, 134,  70,"",FONT0,25037,1003
+!F4:
+^B04,^F1, 568,  15, 134,  70,"",FONT0,25038,1004
+!F5:
+^B05,^F1, 738,  15, 134,  70,"",FONT0,35008,1005
+^B101,^F1, 908,  15, 134,  70,"",FONT7
+!F7:
+!POS.SUBC/T(CCS)
+^B07,^F1, 228,  90, 134,  70,"",FONT0,35006,1007
+?if SCMP $OP_PB_SUBCT YES
+!F6:
+!POS.SUBC/T(Z1)
+^B06,^F1,  58,  90, 134,  70,"",FONT0,35004,1006
+!F8:
+!POS.SUBC/T(Z2)
+^B08,^F1, 398,  90, 134,  70,"",FONT0,35005,1008
+?else
+!F6:
+^B06,^F1,  58,  90, 134,  70,"",FONT0,
+!F8:
+^B08,^F1, 398,  90, 134,  70,"",FONT0,
+?endif
+!F9:
+^B09,^F1, 568,  90, 134,  70,"",FONT0,
+!F10:
+!Square_CT
+^B10,^F1, 738,  90, 134,  70,"",,35003,1010
+^B102,^F1, 908,  90, 134,  70,"",FONT7
+
+^F02,,1105,   0, 160, 174,,FONT1
+! ここに追加ボタン
+!
+!  該当ボタンの処理を記述
+!
+@FKEY
+^*01,%%0 Err,%%0 Initial,UPDATE_VM,%%0 WMAuto "ALI_LSD MENT POS1"
+^*02,%%0 Err,%%0 Initial,UPDATE_VM,%%0 WMAuto "ALI_LSD MENT POS2"
+^*03,%%0 Err,%%0 Initial,UPDATE_VM,%%0 WMAuto "ALI_LSD MENT POS3"
+^*04,%%0 Err,%%0 Initial,UPDATE_VM,%%0 WMAuto "ALI_LSD MENT POS4"
+^*05,%%0 Err,%%0 Initial,%%0 MAuto "ALI_LSD MENT SETUP"
+^*07,%%0 Err,%%0 Initial,UPDATE_VM,NSET NOW_SUBCT_POS 1,%%0 WMAuto "ALI_LSD MENT POS5"
+?if SCMP $OP_PB_SUBCT YES
+^*06,%%0 Err,%%0 Initial,UPDATE_VM,NSET NOW_SUBCT_POS 1,%%0 WMAuto "ALI_LSD MENT POS6"
+^*08,%%0 Err,%%0 Initial,UPDATE_VM,NSET NOW_SUBCT_POS 1,%%0 WMAuto "ALI_LSD MENT POS7"
+?else
+^*06,
+^*08,
+?endif
+
+^*10,%%0 Initial,%%0 CWAuto "WATER OFF WFU",MENU MENU7910.SDF
+
+^B01,=^*01
+^B02,=^*02
+^B03,=^*03
+^B04,=^*04
+^B05,=^*05
+^B07,=^*07
+?if SCMP $OP_PB_SUBCT YES
+^B06,=^*06
+^B08,=^*08
+?endif
+
+^B10,=^*10
+
+@END

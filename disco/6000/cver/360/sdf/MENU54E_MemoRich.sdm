@@ -1,0 +1,75 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=MENUKEY
+!
+!ボタンのみ記述する事
+!
+!	＜制限＞
+!	ボタン  ：１０
+!	フレーム：１
+!
+@FIELD
+^L1,,   5,  1, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L2,,   5,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L3,,1105,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L4,,1265,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L5,,   5,170, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+
+!F1
+^B01,^F1,  58,  15, 134,  70,"",FONT7,20380,1001
+!F2
+^B02,^F1, 228,  15, 134,  70,"",FONT7,
+!F3
+^B03,^F1, 398,  15, 134,  70,"",FONT7,
+!F4
+^B04,^F1, 568,  15, 134,  70,"",FONT7,
+!F5
+^B05,^F1, 738,  15, 134,  70,"",FONT7,1817,1005
+!SP1
+^B101,^F1, 908,  15, 134,  70,"",FONT7,
+!F6
+^B06,^F1,  58,  90, 134,  70,"",FONT7,32733,1006
+!F7
+^B07,^F1, 228,  90, 134,  70,"",FONT7,
+!F8
+^B08,^F1, 398,  90, 134,  70,"",FONT7,
+!F9
+^B09,^F1, 568,  90, 134,  70,"",FONT7,
+!F10
+^B10,^F1, 738,  90, 134,  70,"",FONT7,
+!SP2
+^B102,^F1, 908,  90, 134,  70,"",FONT7
+
+! ここに追加ボタン
+!
+!  該当ボタンの処理を記述
+!
+@FKEY
+! ＾B101,^B102ボタンは　^B101,=^*0A,^B102,=^*0B で定義
+
+! G0119  デ-タのセ-ブを実行中です。
+! G0120  デ-タのセ-ブを終了しました。
+^*01,UPDATE_VM,DLLNORTN MemoRichDll MemoRichInfoReset, RENEWAL
+^*02,UPDATE_VM,
+^*03,UPDATE_VM,
+^*04,UPDATE_VM,
+^*05,UPDATE_VM,%%0 ComClr,%%2 DriveSelect "WRITE",NSET COMMENT 119,%%3 CopyMemoRichBmpAll "$ENV_MEMORICH" "$TEMP_ENV_DRIVE_PATH",%%3 CopyMemoRichData "$ENV_MEMORICH" "$TEMP_ENV_DRIVE_PATH",NSET COMMENT 120
+^*06,UPDATE_VM,DLLNORTN MemoRichDll MemoRichInfoUndo, RENEWAL
+^*07,UPDATE_VM,
+^*08,UPDATE_VM,
+^*09,UPDATE_VM,
+^*10,UPDATE_VM,
+
+^B01,=^*01
+^B02,=^*02
+^B03,=^*03
+^B04,=^*04
+^B05,=^*05
+^B06,=^*06
+^B07,=^*07
+^B08,=^*08
+^B09,=^*09
+^B10,=^*10
+
+@END
+

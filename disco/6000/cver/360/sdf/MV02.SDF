@@ -1,0 +1,228 @@
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+%%6 SetMinPanel
+@MAIN
+DISABLE *01,*02,*03,*04,*05,*06,*07,*08,*09,*10,*11,*12,*13,*14,*56,ENT
+ENABLE *54
+@FIELD.JAPANESE
+?if NCMP #CP_ENTRY_FLAG 0
+^L00,,  5,  0,1260,  40,"儅僋儘僞乕僎僢僩僄儞僩儕乕 (2.2.1)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?else
+^L00,,  5,  0,1260,  40,"儅僋儘僞乕僎僢僩僄儞僩儕乕 (CPA妋擣嵪傒)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+^L03,^L00,660, 60, 170,  20,"尠旝嬀攞棪",
+
+?if SCMP $OP_CP_ALI YES
+^F01,^L03,660,120, 430, 200,"CP傾儔僀儊儞僩",
+?if NCMP #CP_ENTRY_FLAG 0
+^K01,^F01,665,145, 420,  35,"CP傾儔僀儊儞僩巊梡",USE_CONT_ALN[#CONT_DATA_CH],S,"YES","NO",FONT0,3,,KEYSIM ^*85
+?else
+^K01,^F01,665,145, 420,  35,"CP傾儔僀儊儞僩巊梡",USE_CONT_ALN[#CONT_DATA_CH],S,"YES","NO",FONT0,3,,KEYSIM ^*85
+?endif
+
+?if NCMP #CP_ENTRY_FLAG 0
+^L04,^K01,670,185, 410,  20,"CP傾儔僀儊儞僩傪巊梡偡傞応崌偼僠僃僢僋儃僢僋僗偵",FONT1
+^L05,^L04,670,205, 410,  20,"僠僃僢僋偟偰ENTER儃僞儞傪墴偟偰偔偩偝偄",FONT1
+?else
+^L04,^K01,670,185, 410,  20,"擣幆寢壥偑椙偗傟偽",FONT1
+^L05,^L04,670,205, 410,  20,"ENTER儃僞儞傪墴偟偰僄儞僩儕乕偟偰偔偩偝偄丅",FONT1
+?endif
+
+?if SCMP $CPA_EXT_FUNC YES
+^K02,^L04,670,235, 410,  35,"僄僢僕嫮挷",CONT_ALN_ENHANCE[#CONT_DATA_CH],S,"YES","NO",FONT0,3,,KEYSIM ^*88
+^K03,^K02,670,275, 410,  35,"兤曗惓擣幆",CONT_ALN_THETA_ROT[#CONT_DATA_CH],S,"YES","NO",FONT0,3,,KEYSIM ^*88
+?endif
+
+?endif
+
+?if NCMP #CP_ENTRY_FLAG 0
+!Tracing Teach
+^B40,^K03,1118,440, 134,  70,"",FONT1,25421,#PATPICON
+?endif
+
+@FIELD.S_CHINESE
+?if NCMP #CP_ENTRY_FLAG 0
+^L00,,  5,  0,1260,  40,"低倍目标确定 (2.2.1)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?else
+^L00,,  5,  0,1260,  40,"低倍目标确定 (CP对准已确认)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+^L03,^L00,660, 60, 170,  20,"显微镜倍率",
+
+?if SCMP $OP_CP_ALI YES
+^F01,^L03,660,120, 430, 200,"CP对准",
+?if NCMP #CP_ENTRY_FLAG 0
+^K01,^F01,665,145, 420,  35,"使用CP对准",USE_CONT_ALN[#CONT_DATA_CH],S,"YES","NO",FONT0,3,,KEYSIM ^*85
+?else
+^K01,^F01,665,145, 420,  35,"使用CP对准",USE_CONT_ALN[#CONT_DATA_CH],S,"YES","NO",FONT0,3,,KEYSIM ^*85
+?endif
+
+?if NCMP #CP_ENTRY_FLAG 0
+^L04,^K01,670,185, 410,  20,"如使用CP对准功能，",FONT1
+^L05,^L04,670,205, 410,  20,"请在选择复选框并按Enter键",FONT1
+?else
+^L04,^K01,670,185, 410,  20,"识别结果适当，请按Enter键再执行一次。",FONT1
+^L05,^L04,670,205, 410,  20,"",FONT1
+?endif
+
+?if SCMP $CPA_EXT_FUNC YES
+^K02,^L04,670,235, 410,  35,"Edge enhancement",CONT_ALN_ENHANCE[#CONT_DATA_CH],S,"YES","NO",FONT0,3,,KEYSIM ^*88
+^K03,^K02,670,275, 410,  35,"Angle adjustment",CONT_ALN_THETA_ROT[#CONT_DATA_CH],S,"YES","NO",FONT0,3,,KEYSIM ^*88
+?endif
+
+?endif
+
+?if NCMP #CP_ENTRY_FLAG 0
+!Tracing Teach
+^B40,^K03,1118,440, 134,  70,"",FONT1,25421,#PATPICON
+?endif
+
+@FIELD.T_CHINESE
+?if NCMP #CP_ENTRY_FLAG 0
+^L00,,  5,  0,1260,  40,"ヘ夹祅魁 (2.2.1)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?else
+^L00,,  5,  0,1260,  40,"ヘ夹絋﹚ (CP癸絋粄)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+^L03,^L00,660, 60, 170,  20,"陪稬描瞯",
+
+?if SCMP $OP_CP_ALI YES
+^F01,^L03,660,120, 430, 200,"CP癸",
+?if NCMP #CP_ENTRY_FLAG 0
+^K01,^F01,665,145, 420,  35,"ㄏノCP癸",USE_CONT_ALN[#CONT_DATA_CH],S,"YES","NO",FONT0,3,,KEYSIM ^*85
+?else
+^K01,^F01,665,145, 420,  35,"ㄏノCP癸",USE_CONT_ALN[#CONT_DATA_CH],S,"YES","NO",FONT0,3,,KEYSIM ^*85
+?endif
+
+?if NCMP #CP_ENTRY_FLAG 0
+^L04,^K01,670,185, 410,  20,"ㄏノCP癸",FONT1
+^L05,^L04,670,205, 410,  20,"叫匡拒狡匡Enter龄",FONT1
+?else
+^L04,^K01,670,185, 410,  20,"醚挡狦続讽叫Enter龄磅︽滁Ω",FONT1
+^L05,^L04,670,205, 410,  20,"",FONT1
+?endif
+
+?if SCMP $CPA_EXT_FUNC YES
+^K02,^L04,670,235, 410,  35,"Edge enhancement",CONT_ALN_ENHANCE[#CONT_DATA_CH],S,"YES","NO",FONT0,3,,KEYSIM ^*88
+^K03,^K02,670,275, 410,  35,"Angle adjustment",CONT_ALN_THETA_ROT[#CONT_DATA_CH],S,"YES","NO",FONT0,3,,KEYSIM ^*88
+?endif
+
+?endif
+
+?if NCMP #CP_ENTRY_FLAG 0
+!Tracing Teach
+^B40,^K03,1118,440, 134,  70,"",FONT1,25421,#PATPICON
+?endif
+
+@FIELD.KOREAN
+?if NCMP #CP_ENTRY_FLAG 0
+^L00,,  5,  0,1260,  40,"概农肺 鸥百 浚飘府 (2.2.1)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?else
+^L00,,  5,  0,1260,  40,"概农肺 鸥百 浚飘府 (CPA犬牢 肯丰)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+^L03,^L00,660, 60, 170,  20,"泅固版 硅啦",
+
+?if SCMP $OP_CP_ALI YES
+^F01,^L03,660,120, 430, 200,"CP倔扼牢刚飘",
+?if NCMP #CP_ENTRY_FLAG 0
+^K01,^F01,665,145, 420,  35,"CPA 荤侩",USE_CONT_ALN[#CONT_DATA_CH],S,"YES","NO",FONT0,3,,KEYSIM ^*85
+?else
+^K01,^F01,665,145, 420,  35,"CPA 荤侩",USE_CONT_ALN[#CONT_DATA_CH],S,"YES","NO",FONT0,3,,KEYSIM ^*85
+?endif
+
+?if NCMP #CP_ENTRY_FLAG 0
+^L04,^K01,670,185, 410,  20,"CP倔扼牢刚飘 荤侩矫俊绰 眉农 冠胶俊 ",FONT1
+^L05,^L04,670,205, 410,  20,"眉农窍矫绊 ENTER滚瓢阑 喘矾林绞矫坷.",FONT1
+?else
+^L04,^K01,670,185, 410,  20,"牢侥 搬苞啊 亮栏搁",FONT1
+^L05,^L04,670,205, 410,  20,"ENTER滚瓢阑 喘矾 浚飘府窍绞矫坷.",FONT1
+?endif
+
+?if SCMP $CPA_EXT_FUNC YES
+^K02,^L04,670,235, 410,  35,"咖瘤 碍炼",CONT_ALN_ENHANCE[#CONT_DATA_CH],S,"YES","NO",FONT0,3,,KEYSIM ^*88
+^K03,^K02,670,275, 410,  35,"ヨ焊沥 牢侥",CONT_ALN_THETA_ROT[#CONT_DATA_CH],S,"YES","NO",FONT0,3,,KEYSIM ^*88
+?endif
+
+?endif
+
+?if NCMP #CP_ENTRY_FLAG 0
+!Tracing Teach
+^B40,^K03,1118,440, 134,  70,"",FONT1,25421,#PATPICON
+?endif
+
+@FIELD
+?if NCMP #CP_ENTRY_FLAG 0
+^L00,,  5,  0,1260,  40,"Macro Target Teach (2.2.1)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?else
+^L00,,  5,  0,1260,  40,"Macro Target Teach (CPA Confirmed)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+^L03,^L00,660, 60, 170,  20,"Magnification",
+
+?if SCMP $OP_CP_ALI YES
+^F01,^L03,660,120, 430, 200,"CP alignment",
+?if NCMP #CP_ENTRY_FLAG 0
+^K01,^F01,665,145, 420,  35,"Use CP alignment",USE_CONT_ALN[#CONT_DATA_CH],S,"YES","NO",FONT0,3,,KEYSIM ^*85
+?else
+^K01,^F01,665,145, 420,  35,"Use CP alignment",USE_CONT_ALN[#CONT_DATA_CH],S,"YES","NO",FONT0,3,,KEYSIM ^*85
+?endif
+
+?if NCMP #CP_ENTRY_FLAG 0
+^L04,^K01,670,185, 410,  20,"Please select the checkbox and press",FONT1
+^L05,^L04,670,205, 410,  20,"[ENTER] to use CP alignment.",FONT1
+?else
+^L04,^K01,670,185, 410,  20,"If confirmation results are good\,",FONT1
+^L05,^L04,670,205, 410,  20,"press [ENTER] to register target.",FONT1
+?endif
+
+?if SCMP $CPA_EXT_FUNC YES
+^K02,^L04,670,235, 410,  35,"Edge enhancement",CONT_ALN_ENHANCE[#CONT_DATA_CH],S,"YES","NO",FONT0,3,,KEYSIM ^*88
+^K03,^K02,670,275, 410,  35,"Angle adjustment",CONT_ALN_THETA_ROT[#CONT_DATA_CH],S,"YES","NO",FONT0,3,,KEYSIM ^*88
+?endif
+
+?endif
+
+?if NCMP #CP_ENTRY_FLAG 0
+!Tracing Teach
+^B40,^K03,1118,440, 134,  70,"",FONT1,25421,#PATPICON
+?endif
+
+@FIELD.COMMON
+^LOF,,5,0,1260,40,"OFFLINE F02 - Teach",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!IPU榞忋曈,嵍曈,壓曈,塃曈
+^L70,, 91, 50,  562,    9,"",,0,,,"NBK"
+^L71,^L70, 91, 50,   25,  498,"",,0,,,"NBK"
+^L72,^L70, 91,539,  562,    9,"",,0,,,"NBK"
+^L73,^L70,628, 50,   25,  498,"",,0,,,"NBK"
+
+!^B11,^F02,872, 20,134, 70,"",FONT7,1211
+^B12,^F02,1118,128, 134,  70,"",FONT7,1212
+!^B13,^F02,872,180,134, 70,"",FONT7
+!^B14,^F02,872,260,134, 70,"",FONT7
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+
+^T01,^L03,830, 55,  45,  25,ALU_MAG_NOW,S,2,*,2,,,
+
+?if NNCP #CP_ENTRY_FLAG 0
+!Retry Confirmation
+^B30,^K01,1118,362, 134,  70,,FONT1,25376,
+?endif
+
+! _flexibleTeach
+?if NCMP #IS_FULLAUTO 1 {OR} NNCP #CP_ENTRY_FLAG 0 !儕僇僶儕夋柺偐傜慗堏偟偨偲偒
+?else
+^B22,^F02,1118, 50, 134,  70,"",FONT1,20420
+?endif
+
+! _flexibleTeach
+
+
+
+^B16,^F02,1118,596,134,70,"",FONT7,1216
+@FKEY
+^*54,MENU MAN_VIEW.SDF
+^B16,=^*54
+@END

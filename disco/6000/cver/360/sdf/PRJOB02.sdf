@@ -1,0 +1,93 @@
+! Created with toSDsfm(ver.1.00)
+!*******************************************************************************
+!*
+!* FILE NAME : PRJOB02.SDF
+!*
+!*	■[コントロールジョブ／プロセスジョブ 関連画面] プロセス・ジョブ／編集画面
+!*
+!*		◎更新履歴◎
+!*		 [日付]				[名前]				[理由]
+!*		------------------------------------------------------------------------
+!*		　2009/10/27		 m.kitahira			 新規作成
+!*		------------------------------------------------------------------------
+!*
+!*******************************************************************************
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+
+INCLUDE=CJPJMENU.inc
+
+@MAIN
+DISABLE *01,*02,*03,*04,*05,*06,*07,*08,*09,*10
+DISABLE	*11,*12,*13,*14,*15,*16,*17,*18,*19,*20
+
+ENABLE  *21,*22,*29,*30
+DISABLE *23,*24,*25,*26,*27,*28
+ENABLE  *37,*38
+DISABLE *31,*32,*33,*34,*35,*36,*39,*40
+DISABLE	*41,*42,*43,*44
+
+DISABLE  *54,*55,*56
+DISABLE ENT
+
+@FIELD.JAPANESE
+
+@FIELD.S_CHINESE
+
+@FIELD.T_CHINESE
+
+@FIELD
+
+@FIELD.COMMON
+!****************************
+!* Frame
+!****************************
+^L00,,  5,  0,1260,  40,"Process Job Edit",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!****************************
+!* Label & List
+!****************************
+^L01,^F01,105,115,  63,  25," No."					,FONT1,0,"NWH",4,"RGB",0,,,,0,0,160
+^L02,^L01,170,115, 153,  25," Date"					,FONT1,0,"NWH",4,"RGB",0,,,,0,0,160
+^L03,^L02,325,115, 745,  25," PRJOBID"				,FONT1,0,"NWH",4,"RGB",0,,,,0,0,160
+^A01,,105,140, 965, 380,$ListFilePath:5,$LISTFILE_PJ_C_FILE:5,3,L_PRJobID:5,3,FONT19,25,1,10,25,01100,UPDATE_VM
+
+!****************************
+!* Button
+!****************************
+!Refresh
+^B20,^F01,945, 55, 110,  50,"Refresh"					,FONT1,,,,#F_BTN_CJRefresh:5
+
+^F02,,110,520, 440,  80,""
+!New
+^B21,^F02,123,540, 110,  50,"New"						,FONT1,,,,#F_BTN_CJCreate:5
+!Edit
+^B22,^B21,248,540, 110,  50,"Edit"					,FONT1,,,,#F_BTN_CJDelete:5
+!Delete
+^B23,^B22,428,540, 110,  50,"Delete"					,FONT1,,,,#F_BTN_CJDelete:5
+
+@FKEY
+!Refresh
+^B20,UPDATE_VM, KEYSIMW ^N630
+
+!Newﾎﾞﾀﾝ
+^B21 ,%%10 CreateCJFileDelete $CJPJEDITFOLDER:5 $LISTFILE_PJ_SLSEL:5, %%10 CreateCJFileDelete $CJPJEDITFOLDER:5 $LISTFILE_PJ_RT:5,KEYSIMW ^B210
+^B210,%%10 CreateCJFileDelete $CJPJEDITFOLDER:5 $LISTFILE_PJ_PE:5 && UPDATE_VM, KEYSIMW ^B211
+!^B211,%%10 CreatePJRecipeTune $CJPJEDITFOLDER:5 "RcpTune.lst" && UPDATE_VM, KEYSIMW ^B212
+^B211,UPDATE_VM, KEYSIMW ^B212
+^B212,KEYSIMW ^N505, NSET PJ_NEW_EDIT_F:5 1,MENU PRJOB021.SDF
+
+!Editﾎﾞﾀﾝ
+!^B22, SNCP $L_PRJobID:5 "" && %%10 CreatePJRecipeTune $CJPJEDITFOLDER:5 "RcpTune.lst",READ_VMTEXT, KEYSIMW ^B221
+^B22, SNCP $L_PRJobID:5 "" && READ_VMTEXT, KEYSIMW ^B221
+^B221,%%10 CreatePJEdit $ENV_PJ:5 $L_PRJobID:5 && UPDATE_VM, KEYSIMW ^B222
+^B222,KEYSIMW ^N505, NSET PJ_NEW_EDIT_F:5 0,MENU PRJOB021.SDF
+
+!Deleteﾎﾞﾀﾝ
+^B23, %%10 FileDelete $ENV_PJ:5 $L_PRJobID:5 "PJ" || UPDATE_VM , KEYSIMW ^N630
+@LOOP
+
+
+@END

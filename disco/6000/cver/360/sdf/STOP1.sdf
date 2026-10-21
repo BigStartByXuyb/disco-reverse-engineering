@@ -1,0 +1,268 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=STOP1.SDM
+INCLUDE=$INC_CUT_STOP:1
+!_OP_IR >>>
+?if SCMP $OP_IR YES
+INCLUDE=SP_Panel.sdf
+?endif
+!_OP_IR <<<
+
+SCMP $PRIV_MENU BladeReplaceNavi_Stop.SDF && %%0 RunCmd "LIGHT SET",%%0 RunCmd "DISP CAMERA HI"
+%%5 CmdToIPU "wndset show",%%5 CmdToIPU "wndsize -1"
+! FN_CUT_CIRCLE >>>>>
+?if NCMP #CUT_CIRCLEF 1
+%%5 CmdToIPU "DISPLAY 0 0 1 0",%%5 drawHairLine "2 C"
+?else
+%%5 CmdToIPU "DISPLAY 0 0 1",%%5 drawHairLine "2 C"
+?endif
+! FN_CUT_CIRCLE <<<<<
+SNCP $HAIR_AXIS Z1 , NCMP #SETUPF2 0 && NSET COMMENT 560
+SNCP $HAIR_AXIS Z2 , NCMP #SETUPF1 0 && NSET COMMENT 560
+%%0 RunCmd "COMMON MOVE_DISPAXIS INIT"
+%%0 RunCmd "INDEX READ XY"
+
+?if %%0 ChkCndBdCheck "ALL"
+SSET PB_RSVBAK $PRESENT_SDF
+?endif
+
+@MAIN
+! _SONY_KUMA_SPNDL_CUR_MONITOR >>>>>
+!DISABLE *0A,*0B
+ENABLE *0B
+! _SONY_KUMA_SPNDL_CUR_MONITOR <<<<<
+?if %%0 DBGCheck "CST"
+DISABLE *04
+ENABLE	*0A
+?else
+ENABLE *04
+DISABLE	*0A
+?endif
+ENABLE	*01,*05,*06,*07,*08,*09,*10
+?if SCMP $OP_CDU YES
+ENABLE  *02
+?else
+DISABLE *02
+?endif
+?if SCMP $OP_ALICSP YES
+ENABLE  *03
+?else
+DISABLE *03
+?endif
+
+ENABLE  *60
+ENABLE	*55,*56
+DISABLE	*54,ENT
+
+! _ABC_ >>>>>
+?if SCMP $OP_ABC YES
+ENABLE	*96
+?else
+DISABLE	*96
+?endif
+! _ABC_ <<<<<
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"ƒXƒgƒbƒv•â³‚Q",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!	^L01,^F01, 730,  45, 345,  30,"ƒXƒgƒbƒv•â³‚Q",FONT4
+!	^L02,^F01, 800,  80, 170,  15,"ƒfƒoƒCƒXNo.",
+
+
+^L03,^F01,660, 55, 170,  20,"Œ°”÷‹¾”{—¦",
+^L04,^L03,660,115, 110,  20,"Ž²Œ»ÝˆÊ’u",
+^L05,^F02,1110,130, 150,  20,"Œ»Ý‚Ì•\Ž¦",
+^L06,^L05,1170,160,  45,  20,"Ž²",
+?if SCMP $OP_CDU YES
+^L07,^L04,660,320, 185,  20,"Œ»Ý‚Ì”ä’ïR’l",
+^L08,^L07,885,320, 155,  20,"Mƒ¶cm",
+?endif
+
+?if SCMP $OP_SCI YES
+^L09,^L07,660,350, 185,  20,"Œ»Ý‚Ì“±“d—¦",
+?endif
+
+@FIELD.S_CHINESE
+!	^L01,^F01,560, 15,300,30 ,"ÔÝÍ£Ð£Õý2",FONT4
+^L00,,  5,  0,1260,  40,"ÔÝÍ£Ð£Õý2",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!	^L02,^F01,560, 50,150, 20,"ÇÐ¸î²ÎÊýNo.",
+!	^L02,"ÇÐ¸î²ÎÊýNo.",
+^L03,^F01,660, 55, 170,  20,"ÏÔÎ¢¾µ±¶ÂÊ",
+^L04,^L03,660,115, 110,  20,"ÖáÄ¿Ç°Î»ÖÃ",
+^L05,^F02,1110,130, 150,  20,"Ä¿Ç°ÏÔÊ¾",
+^L06,^L05,1170,160,  45,  20,"Öá",
+?if SCMP $OP_CDU YES
+^L07,^L04,660,320, 185,  20,"ÏÖÔÚµÄµç×èÂÊ",
+^L08,^L07,885,320, 155,  20,"M¦¸cm",
+?endif
+
+?if SCMP $OP_SCI YES
+^L09,^L07,660,350, 185,  20,"µ±Ç°µ¼µçÂÊ",
+?endif
+
+@FIELD.T_CHINESE
+!	^L01,^F01,560, 15,300,30 ,"¼È°±®Õ¥¿2",FONT4
+^L00,,  5,  0,1260,  40,"¼È°±®Õ¥¿2",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!	^L02,^F01,560, 50,150, 20,"¤Á³Î°Ñ¼ÆNo.",
+!	^L02,"¤Á³Î°Ñ¼ÆNo.",
+^L03,^F01,660, 55, 170,  20,"Åã·LÃè­¿²v",
+^L04,^L03,660,115, 110,  20,"¶b¥Ø«e¦ì¸m",
+^L05,^F02,1110,130, 150,  20,"¥Ø«eÅã¥Ü",
+^L06,^L05,1170,160,  45,  20,"¶b",
+?if SCMP $OP_CDU YES
+^L07,^L04,660,320, 185,  20,"²{¦bªº¹qªý²v",
+^L08,^L07,885,320, 155,  20,"M£[cm",
+?endif
+
+?if SCMP $OP_SCI YES
+^L09,^L07,660,350, 185,  20,"·í«e¾É¹q²v",
+?endif
+
+@FIELD.KOREAN
+!	^L01,^F01,560, 15,300,30 ,"½ºÅé º¸Á¤£²",FONT4
+^L00,,  5,  0,1260,  40,"½ºÅé º¸Á¤£²",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!	^L02,^F01,560, 50,150, 15,"µð¹ÙÀÌ½º No.",
+!	^L02,"µð¹ÙÀÌ½º No.",
+^L03,^F01,660, 55, 170,  20,"Çö¹Ì°æ ¹èÀ²",
+^L04,^L03,660,115, 110,  20,"Ãà ÇöÀç À§Ä¡",
+^L05,^F02,1110,130, 150,  20,"ÇöÀçÀÇ Ç¥½Ã",
+^L06,^L05,1170,160,  45,  20,"Ãà",
+?if SCMP $OP_CDU YES
+^L07,^L04,660,320, 185,  20,"ÇöÀçÀÇ ÀúÇ×Ä¡",
+^L08,^L07,885,320, 155,  20,"M¥Øcm",
+?endif
+
+?if SCMP $OP_SCI YES
+^L09,^L07,660,350, 185,  20,"ÇöÀçÀÇ µµÀüÀ²",
+?endif
+
+@FIELD
+!	^L01,^F01,560, 15,300,30 ,"Stop Correction 2",FONT4
+^L00,,  5,  0,1260,  40,"Stop Correction 2",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!	^L02,^F01,560, 50,150, 15,"Device data No.",
+!	^L02,"Device data No.",
+^L03,^F01,660, 55, 170,  20,"Magnification",
+^L04,^L03,660,115, 110,  20,"Position",
+^L05,^F02,1110,130, 150,  20,"Now",
+^L06,^L05,1170,160,  45,  20,"Axis",
+?if SCMP $OP_CDU YES
+^L07,^L04,660,320, 185,  20,"Resistivity",
+^L08,^L07,885,320, 155,  20,"Mƒ¶cm",
+?endif
+
+?if SCMP $OP_SCI YES
+^L09,^L07,660,350, 185,  20,"Current Conduct",FONT1
+?endif
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!IPU˜gã•Ó,¶•Ó,‰º•Ó,‰E•Ó
+^L70,, 91, 50,  562,    9,"",,0,,,"NBK"
+^L71,^L70, 91, 50,   25,  498,"",,0,,,"NBK"
+^L72,^L70, 91,539,  562,    9,"",,0,,,"NBK"
+^L73,^L70,628, 50,   25,  498,"",,0,,,"NBK"
+
+!Start
+^B11,^F02,1118, 50, 134,  70,"",,1211
+!^B12,^F02,872,100,134, 70,"Stop",,
+!^B13,^F02,872,180,134, 70,"",,
+! Disp Change
+^B14,^F02,1118,196, 134,  70,"",,22001
+! ALI_CSP Index by Cut Line‚ÍSTOP‚Ì‚Ý‚É•ÏX
+
+! ‹ó‚«
+!^B15,^F02,1118, 274, 134,  70,"",FONT1
+!^B16,^F02,1118, 352, 134,  70,"",FONT1
+
+! _ABC_
+?if SCMP $OP_ABC YES
+!½Ìß×¯¼­¶ÊÞ°ŠJ•Â
+^B86,^F02,1118,430, 134,  70,"",FONT1,32623,
+?endif
+
+! ‹ó‚«
+?if %%0 ChkCndBdCheck "ALL" {AND} NCMP #PB_BTN_ON 1
+^B91,^F02,1118,508, 134,  70,"",FONT1,32181
+?endif
+
+
+?if SCMP $OP_GEM300 "YES"
+?if NNCP #LP_GEM300_USE 0
+^B17,^F02,1118,586, 134,  70,"",FONT1,32487
+?endif
+?endif
+
+!^L02,^F01,560, 50,150, 15,"Device data No.",
+!	^T01,^F01,560, 70,120, 20,DEV_DIR,S,8,*,1,,RYL,,,FONT1
+!	^L03,^F01,570, 95, 15, 25,"/",FONT4
+!	^T02,^F01,589, 93,275, 35,TMP_DEV_NO,S,50,*,1,,RYL,,,FONT1
+!	^T01,^F01, 800,  95, 285,  20,DEV_DIR,S,30,*,1,,RYL,,,FONT1
+!	^L03,^F01,750, 55, 15, 20,"/",FONT4
+!	^T02,^F01, 810, 118, 255,  35,TMP_DEV_NO,S,50,*,1,,RYL,,,FONT1
+!	^L04,^F01, 720, 180,  30,  20,"ID",
+!	^T03,^F01, 750, 170, 335,  35,DEV_ID,S,40,*,1,,RYL,,,FONT1
+
+!^L05,^F01,560,140,150, 20,"Magnification",
+^T04,^L03,850, 50,  45,  25,ALU_MAG_NOW,S,2,*,2,,,
+
+!^L06,^F01,560,175, 80, 20,"Position",
+^L10,^L04,685,145,  40,  20,"X",
+^T05,^L10,725,140, 100,  25,COUNTER_X, N ,7.3,MM,2,,RYL
+^L12,^T05,830,145,  45,  20,MM[0],
+^L13,^L10,685,175,  40,  20,"Y1",
+^T06,^L13,725,170, 100,  25,COUNTER_Y, N ,7.3,MM,2,,RYL
+^L14,^T06,830,175,  45,  20,MM[0],
+^L15,^L13,685,205,  40,  20,"Y2",
+^T07,^L15,725,200, 100,  25,COUNTER_V, N ,7.3,MM,2,,RYL
+^L16,^T07,830,205,  45,  20,MM[0],
+?if SCMP $OP_CDU YES
+^T08,^L07,790,315,  65,  25,CDU_UNITSTAT[2],N,5.2,1000,2,,RYL,,,
+?endif
+
+?if SCMP $OP_SCI YES
+^T09,^L09,790,345,  65,  25,SCI_N_PARAM[2],N,5.1,10,2,,RYL,,,
+^L17,^L09,885,350,  55,  20,"uS/cm",
+?endif
+
+^T10,^L06,1120,150,  45,  35,DISP_AXIS,S,2,*,32, ,RYL,,,FONT3
+
+! >>> _OP_DWR_COMM
+?if SCMP $OP_DWR_COMM YES
+^F03,^L03,660,375, 435,  60,"DWR",,,
+^L41,^F03,670,405,  75,  20,"Status",FONT0
+^L42,^F03,870,405, 110,  20,"Water Quality",FONT0
+
+?if NCMP #ENABLE_DWR_COMM 1
+^L43,^L41,755,400, 100,  25,S_DWR_STAT,FONT0,1,,5,$S_DWRSTATCLR,3,
+^L44,^L42,985,400, 100,  25,S_DWR_WQ_STAT,FONT0,1,,5,$S_DWRWQCLR,3,
+?else
+^L43,^L41,755,400, 100,  25,S_DWR_STAT,FONT0,1,,5,,3,
+^L44,^L42,985,400, 100,  25,S_DWR_WQ_STAT,FONT0,1,,5,,3,
+?endif
+?endif
+! <<< _OP_DWR_COMM
+@FKEY
+^*56,NNCP #PAUSE_H 1,%%0 Err,%%0 Initial,%%0 OnStartChk "STOP",%%0 RunCmd "DISP CAMERA HI",%%0 RunCmd "WATER OFF cm",%%5 Disp "M2",NSET START_STOP 1
+!^*56,NCMP #PAUSE_H 1 && NSET ERRF 1100 || %%0 Initial,NSET HAIRLINF 0,%%0 RunCmd "WATER OFF cm",%%5 Disp "M2",NSET START_STOP 1
+! _ABC_
+?if SCMP $OP_ABC YES
+^*96, %%0 Err, %%0 WMAuto "COMMON SPLCOV_OPNCHK",%%0 MAuto "ABC COVER_TGL"
+?endif
+
+^B11,=^*56
+^B14,%%0 RunCmd "COMMON MOVE_DISPAXIS CHANGE",%%0 RunCmd "INDEX READ XY"
+
+^B17,SSET $G3OPE_SDF $PRESENT_SDF,MENU G3OPE.SDF
+^B86,=^*96
+
+?if %%0 ChkCndBdCheck "ALL" {AND} NCMP #PB_BTN_ON 1
+^B91,%%0 Err,NSET PB_BOARD_CHG 1,MENU PB_RSV.SDF
+?endif
+
+@LOOP
+NCMP #AUTO_FLAG 0 ,	NCMP #AUTO_CT_FLAG 0 && MENU $BACKSDF
+NNCP #CT_STAT 3 && MENU $STOPBAK
+
+@END

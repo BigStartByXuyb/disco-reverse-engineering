@@ -1,0 +1,133 @@
+! Created with toSDsfm(ver.1.00)
+!>>> _PB_FOCUS
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=MENU69.SDM
+
+%%6 SetMinPanel
+
+%%5 CmdToIPU "wndset show",%%5 CmdToIPU "wndsize -1"
+%%5 CmdToIPU "DISPLAY 0 0 1 0"
+%%5 CmdToIPU "CLEAR 2"
+%%5 CmdToIPU "LINE 2 245 240 395 240 green"
+%%5 CmdToIPU "LINE 2 320 165 320 315 green"
+
+%%0 ComClr
+!_OP_IR >>>
+?if SCMP $OP_IR YES
+%%0 WMAuto "DISP IR STD"
+?endif
+!_OP_IR <<<
+?if NCMP #LCL_IN6111 0
+NSET ALU_DIR_NOW 25
+NSET ALU_OBL_NOW 0
+%%0 RunCmd "DISP CAMERA HI_Z1"
+%%0 WMAuto "LIGHT NOW"
+%%0 WMAuto "SETUP /VS"
+%%0 WMAuto "SETUP /VM"
+NSET LCL_IN6111 1
+?endif
+
+!儃乕僪偑僒僽C/T偵忔偭偰偄偰傕奜偣傞傛偆偵岎姺夋柺儃僞儞捛壛
+SSET EP_CHGSDF $PRESENT_SDF
+
+@MAIN
+ENABLE	*01,*02,*03,*04,*05,*07,*08,*10
+DISABLE	*06,*09
+ENABLE  *11,*12,*16
+DISABLE	*13,*14,*15,*17,*18,*19,*20
+
+!僆儁僷僱儃僞儞偑摦偔傛偆偵
+ENABLE *23,*24,*25,*26,*27,*28
+ENABLE *31,*32,*33,*34,*35,*36
+ENABLE *39,*40,*41,*42,*43,*44
+
+DISABLE *21,*22,*29,*30
+DISABLE *37,*38,
+
+ENABLE  *54,*55
+DISABLE	*56
+ENABLE	ENT
+
+@FIELD.JAPANESE
+!^F01,, 705,  40, 380, 500,"僒僽C/T僼僅乕僇僗僙僢僩傾僢僾",FONT4
+^L00,,  5,  0,1260,  40,"僒僽C/T僼僅乕僇僗僙僢僩傾僢僾     (6.9)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,680,140, 210,  20,"C/T->僒僽C/T嫍棧"
+^L02,^L01,890,140, 100,  20,"(慜夞搊榐抣)"
+
+@FIELD.S_CHINESE
+!^F01,"副工作台对焦测高",FONT4
+^L00,,  5,  0,1260,  40,"副工作台对焦测高     (6.9)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,680,140, 210,  20,"工作台->副工作台距离."
+^L02,^L01,890,140, 100,  20,"(Last time)"
+
+@FIELD.T_CHINESE
+!^F01,"捌癸礘代蔼",FONT4
+^L00,,  5,  0,1260,  40,"捌癸礘代蔼     (6.9)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,680,140, 210,  20,"->捌禯瞒"
+^L02,^L01,890,140, 100,  20,"(Last time)"
+
+@FIELD.KOREAN
+!^F01,"辑宏 C/T 器目胶 悸诀",FONT4
+^L00,,  5,  0,1260,  40,"辑宏 C/T 器目胶 悸诀     (6.9)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,680,140, 210,  20,"C/T->辑宏 C/T 芭府"
+^L02,^L01,890,140, 100,  20,"(Last time)"
+
+@FIELD
+!^F01,"Sub C/T Setup by focus",FONT4
+^L00,,  5,  0,1260,  40,"Sub C/T Setup by focus     (6.9)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,680,140, 210,  20,"C/T->Sub C/T dist."
+^L02,^L01,890,140, 100,  20,"(Last time)"
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!^L01,^F01, 705,  70, 380,  30,"                (6.1.11)",FONT4
+
+^L08,^L01,700,165,  30,  20, "Z1"
+^T04,^L01,740,160,  90,  25, LCL_PBFOCUS_POS[0],N,7.3,MM,2,,,
+^L09,^L01,835,165,  45,  20, MM[0],
+
+^L10,^L08,700,195,  30,  20, "Z2"
+^T05,^T04,740,190,  90,  25, LCL_PBFOCUS_POS[1],N,7.3,MM,2,,,
+^L11,^L09,835,195,  45,  20, MM[0],
+
+^T06,^L02,890,160,  90,  25, PB_CTDT_POS_B,B,7.3,MM,2,,,
+^L12,^L02,985,165,  45,  20, MM[0],
+
+^T07,^T06,890,190,  90,  25, PB_CTDT_PO2_B,B,7.3,MM,2,,,
+^L13,^L12,985,195,  45,  20, MM[0],
+
+!儃乕僪偑僒僽C/T偵忔偭偰偄偰傕奜偣傞傛偆偵岎姺夋柺儃僞儞捛壛
+!SubC/T Board Change
+^B12,^F02,1118,128, 134,  70,"",,32222,
+
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+!IPU榞忋曈,嵍曈,壓曈,塃曈
+^L70,, 91, 50,  562,    9,"",,0,,,"NBK"
+^L71,^L70, 91, 50,   25,  498,"",,0,,,"NBK"
+^L72,^L70, 91,539,  562,    9,"",,0,,,"NBK"
+^L73,^L70,628, 50,   25,  498,"",,0,,,"NBK"
+
+@FKEY
+^ENT, %%0 ComClr, %%0 WMAuto "SETUP /VE"
+!夋柺偐傜敳偗傞偲偒偼LCL_IN6111棊偲偟偰偔偩偝偄丅懠偺夋柺偱掅攞偵愗傝懼偊傜傟偪傖偆偲尦偵栠偣側偔側傝傑偡丅
+^*54, %%0 ComClr, %%7 EqWait "MANU_FLAG 0" && %%0 WMAuto "SETUP /VH", NSET LCL_IN6111 0, %%5 CmdToIPU "wndset hide", %%5 livestop, %%0 RunProc "WATER OFF cm", MENU $BACKSDF
+
+!儃乕僪偑僒僽C/T偵忔偭偰偄偰傕奜偣傞傛偆偵岎姺夋柺儃僞儞捛壛
+!夋柺偐傜敳偗傞偲偒偼LCL_IN6111棊偲偟偰偔偩偝偄丅懠偺夋柺偱掅攞偵愗傝懼偊傜傟偪傖偆偲尦偵栠偣側偔側傝傑偡丅
+?if SCMP $PB_BARCODE YES
+^B12,%%0 ComClr ,%%0 S_CLASS_CHK CHGDRS.SDF,%%0 Err,%%0 Initial,%%0 WMAuto "Water OFF WFU", %%0 WMAuto "Spndl OFF",%%0 WMAuto "PBCOMMON STORE_POS",%%0 WMAuto "PBCOMMON MOVE_CHG_POS", NSET LCL_IN6111 0,MENU CHGDRS_PB_BC.SDF
+?else
+^B12,%%0 ComClr ,%%0 S_CLASS_CHK CHGDRS.SDF,%%0 Err,%%0 Initial,%%0 WMAuto "Water OFF WFU", %%0 WMAuto "Spndl OFF",%%0 WMAuto "PBCOMMON STORE_POS",%%0 WMAuto "PBCOMMON MOVE_CHG_POS", NSET LCL_IN6111 0,MENU CHGDRS.SDF
+?endif
+
+^B15,=^ENT
+^B16,=^*54
+
+@END

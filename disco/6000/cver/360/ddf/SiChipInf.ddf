@@ -1,0 +1,13 @@
+;
+;	Si Chip infomation
+;
+UNIT_SICHIP ="MM"			;
+SUB_WORK_X = 40000000 $Now		;	サイズX
+SUB_WORK_Y = 100000000 $Now		;	サイズY
+SUB_W_THICK = 725000 $Now		;	厚み
+SUB_INDEX_X = 5000000 $Now		;	インデックスX
+SUB_INDEX_Y = 1000000 $Now		;	インデックスY
+MARGIN_T = 5000000 $Now			;	余白上
+MARGIN_B = 5000000 $Now			;	余白下
+MARGIN_R = 3600000 $Now			;	余白左
+MARGIN_L = 2500000 $Now			;	余白右

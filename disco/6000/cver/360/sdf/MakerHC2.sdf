@@ -1,0 +1,250 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=MAKERHC2.SDM
+INCLUDE=$INC_AUX_ONLY:1
+SSET UNIT MM
+%%0 ComClr
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE	*01,*02,*08
+DISABLE	*03,*04,*05,*06,*07,*09,*10,*0A,*0B
+
+ENABLE  *54,*55
+DISABLE *56
+ENABLE	ENT
+
+@FIELD.JAPANESE
+! 搬送調整位置はF8に移動しました
+! 左半分
+^K01,^F01,100, 60, 450,  40," スピンナカバー閉動作(洗浄ワーク保護)",CLNKEEP_SPCV_PASS,S,"YES","NO",
+^K02,^K01,100,100, 450,  40," 装置内ワーク枚数制限",OUT_WCNT_RESTRICT[1],S,"YES","NO",
+
+! _SONY_INSPEC_TRAY_KAIZEN >>>>
+^L11,^K02,100,160, 285,  20,"インスペクショントレー上ワーク検出",
+! _SONY_INSPEC_TRAY_KAIZEN <<<<
+
+! 右半分
+^L31,^F01,600, 60, 285,  20,"--- ワークバキューム待ち時間 ---",
+
+^L32,^F01,600,300, 285,  20,"--- オリフラ・ノッチ検出 ---",
+^L21,^L32,610,350, 180,  20,"オリフラ合わせ補正値 [°]",
+
+! >>>>> _WAFER_HANDLING_STRENGTHEN
+^L33,^F01,600,400, 285,  20,"--- デバウンス時間 ---"
+^L25,^L33,610,450, 180,  20,"U/A センサ(DI 2064)",
+^L26,^L25,610,485, 180,  20,"L/A センサ(DI 2067)",
+^L27,^L26,610,520, 180,  20,"U/A ベルヌーイ(DI 4161)",
+^L28,^L27,610,555, 180,  20,"L/A ベルヌーイ(DI 4165)",
+^L34,^L28,610,590, 180,  20,"ピック センサ(DI 2072)",
+^L35,^L34,610,625, 180,  20,"ピック バキューム(DI 4177)",
+! <<<<< _WAFER_HANDLING_STRENGTHEN
+
+@FIELD.S_CHINESE
+! LEFT SIDE
+^K01,^F01,100, 60, 450,  40," Close spinner cover(cleaned work protection)",CLNKEEP_SPCV_PASS,S,"YES","NO",
+^K02,^K01,100,100, 450,  40," Work flow limitation",OUT_WCNT_RESTRICT[1],S,"YES","NO",
+
+! _SONY_INSPEC_TRAY_KAIZEN >>>>
+^L11,^K02,100,160, 285,  20,"Work check type(inspection)",
+! _SONY_INSPEC_TRAY_KAIZEN <<<<
+
+! RIGHT SIDE
+^L31,^F01,600, 60, 285,  20,"--- Work Vacuum Wait ---",
+
+^L32,^F01,600,300, 285,  20,"--- Orifla/Notch data ---",
+^L21,^L32,610,350, 180,  20,"O.F. adjust data [｡緇",
+
+! >>>>> _WAFER_HANDLING_STRENGTHEN
+^L33,^F01,600,400, 285,  20,"--- Analog sw Debounce time ---"
+^L25,^L33,610,450, 180,  20,"U/A Sensor(DI 2064)",
+^L26,^L25,610,485, 180,  20,"L/A Sensor(DI 2067)",
+^L27,^L26,610,520, 180,  20,"U/A Bernoulli(DI 4161)",
+^L28,^L27,610,555, 180,  20,"L/A Bernoulli(DI 4165)",
+^L34,^L28,610,590, 180,  20,"Pick Sensor(DI 2072)",
+^L35,^L34,610,625, 180,  20,"Pick Vacuum(DI 4177)",
+! <<<<< _WAFER_HANDLING_STRENGTHEN
+
+@FIELD.T_CHINESE
+! LEFT SIDE
+^K01,^F01,100, 60, 450,  40," Close spinner cover(cleaned work protection)",CLNKEEP_SPCV_PASS,S,"YES","NO",
+^K02,^K01,100,100, 450,  40," Work flow limitation",OUT_WCNT_RESTRICT[1],S,"YES","NO",
+
+! _SONY_INSPEC_TRAY_KAIZEN >>>>
+^L11,^K02,100,160, 285,  20,"Work check type(inspection)",
+! _SONY_INSPEC_TRAY_KAIZEN <<<<
+
+! RIGHT SIDE
+^L31,^F01,600, 60, 285,  20,"--- Work Vacuum Wait ---",
+
+^L32,^F01,600,300, 285,  20,"--- Orifla/Notch data ---",
+^L21,^L32,610,350, 180,  20,"O.F. adjust data [｢X]",
+
+! >>>>> _WAFER_HANDLING_STRENGTHEN
+^L33,^F01,600,400, 285,  20,"--- Analog sw Debounce time ---"
+^L25,^L33,610,450, 180,  20,"U/A Sensor(DI 2064)",
+^L26,^L25,610,485, 180,  20,"L/A Sensor(DI 2067)",
+^L27,^L26,610,520, 180,  20,"U/A Bernoulli(DI 4161)",
+^L28,^L27,610,555, 180,  20,"L/A Bernoulli(DI 4165)",
+^L34,^L28,610,590, 180,  20,"Pick Sensor(DI 2072)",
+^L35,^L34,610,625, 180,  20,"Pick Vacuum(DI 4177)",
+! <<<<< _WAFER_HANDLING_STRENGTHEN
+
+@FIELD.KOREAN
+! LEFT SIDE
+^K01,^F01,100, 60, 450,  40," Close spinner cover(cleaned work protection)",CLNKEEP_SPCV_PASS,S,"YES","NO",
+^K02,^K01,100,100, 450,  40," Work flow limitation",OUT_WCNT_RESTRICT[1],S,"YES","NO",
+
+! _SONY_INSPEC_TRAY_KAIZEN >>>>
+^L11,^K02,100,160, 285,  20,"Work check type(inspection)",
+! _SONY_INSPEC_TRAY_KAIZEN <<<<
+
+! RIGHT SIDE
+^L31,^F01,600, 60, 285,  20,"--- Work Vacuum Wait ---",
+
+^L32,^F01,600,300, 285,  20,"--- Orifla/Notch data ---",
+^L21,^L32,610,350, 180,  20,"O.F. adjust data [｡ﾆ]",
+
+! >>>>> _WAFER_HANDLING_STRENGTHEN
+^L33,^F01,600,400, 285,  20,"--- Analog sw Debounce time ---"
+^L25,^L33,610,450, 180,  20,"U/A Sensor(DI 2064)",
+^L26,^L25,610,485, 180,  20,"L/A Sensor(DI 2067)",
+^L27,^L26,610,520, 180,  20,"U/A Bernoulli(DI 4161)",
+^L28,^L27,610,555, 180,  20,"L/A Bernoulli(DI 4165)",
+^L34,^L28,610,590, 180,  20,"Pick Sensor(DI 2072)",
+^L35,^L34,610,625, 180,  20,"Pick Vacuum(DI 4177)",
+! <<<<< _WAFER_HANDLING_STRENGTHEN
+
+@FIELD
+! LEFT SIDE
+^K01,^F01,100, 60, 450,  40," Close spinner cover(cleaned work protection)",CLNKEEP_SPCV_PASS,S,"YES","NO",
+^K02,^K01,100,100, 450,  40," Work flow limitation",OUT_WCNT_RESTRICT[1],S,"YES","NO",
+
+! _SONY_INSPEC_TRAY_KAIZEN >>>>
+^L11,^K02,100,160, 285,  20,"Work check type(inspection)",
+! _SONY_INSPEC_TRAY_KAIZEN <<<<
+
+! RIGHT SIDE
+^L31,^F01,600, 60, 285,  20,"--- Work Vacuum Wait ---",
+
+^L32,^F01,600,300, 285,  20,"--- Orifla/Notch data ---",
+^L21,^L32,610,350, 180,  20,"O.F. adjust data [°]",
+
+! >>>>> _WAFER_HANDLING_STRENGTHEN
+^L33,^F01,600,400, 285,  20,"--- Analog sw Debounce time ---"
+^L25,^L33,610,450, 180,  20,"U/A Sensor(DI 2064)",
+^L26,^L25,610,485, 180,  20,"L/A Sensor(DI 2067)",
+^L27,^L26,610,520, 180,  20,"U/A Bernoulli(DI 4161)",
+^L28,^L27,610,555, 180,  20,"L/A Bernoulli(DI 4165)",
+^L34,^L28,610,590, 180,  20,"Pick Sensor(DI 2072)",
+^L35,^L34,610,625, 180,  20,"Pick Vacuum(DI 4177)",
+! <<<<< _WAFER_HANDLING_STRENGTHEN
+
+@FIELD.COMMON
+^L00,,  5,  0,1260,  40,"Maker Data Half-Cut 2",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!^B11,^F02,872, 20,134, 70,"Start",FONT7
+!^B12,^F02,872,100,134, 70,"Stop",FONT7
+!^B13,^F02,872,180,134, 70,"",FONT7
+!^B14,^F02,872,260,134, 70,"",FONT7
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+! _SONY_INSPEC_TRAY_KAIZEN >>>>
+^C01,^L11,385,150, 170, 150,INSPEC_TRAY_TYPE,S,,*,,30
+^D01,^C01,"SENSOR",   "SENS"
+^D02,^C01,"BERNOULLI","BER"
+!	^D03,^C01,"VACUUM",   "VAC"
+! _SONY_INSPEC_TRAY_KAIZEN <<<<
+
+!	^L13,^F01, 630, 70, 285,  20,"--- ワークバキューム待ち時間 ---",
+^L44,^L31,610, 90,  80,  20,"from C/T",
+! _SONY_JIKAHAN_KAIZEN >>>
+!	^T22,^L44,    ,    ,  65,  25,WORK_VACUUM_WAIT_HC[0],N,4,*,0,,RYL,GE=0,LE=10000,
+^T22,^L44,690, 85,  65,  25,WORK_VACUUM_WAIT_HC[0],N,5,*,0,,RYL,GE=0,LE=10000,
+! _SONY_JIKAHAN_KAIZEN <<<
+^L45,^T22,760, 90,  45,  20,"msec",
+
+^L46,^L44,610,130,  80,  20,"from S/T",
+^T23,^L46,690,125,  65,  25,WORK_VACUUM_WAIT_HC[1],N,4,*,0,,RYL,GE=0,LE=5000,
+^L47,^T23,760,130,  45,  20,"msec",
+
+^L48,^L46,610,170,  80,  20,"from W/T",
+^T24,^L48,690,165,  65,  25,WORK_VACUUM_WAIT_HC[2],N,4,*,0,,RYL,GE=0,LE=5000,
+^L49,^T24,760,170,  45,  20,"msec",
+
+^L56,^L48,610,210,  80,  20,"from P/T",
+^T28,^L56,690,205,  65,  25,WORK_VACUUM_WAIT_HC[6],N,4,*,0,,RYL,GE=0,LE=5000,
+^L57,^T28,760,210,  45,  20,"msec",
+
+^L60,^L56,610,250,  80,  20,"from F/C",
+^T30,^L60,690,245,  65,  25,WORK_VACUUM_WAIT_HC[8],N,5,*,0,,RYL,GE=0,LE=10000,
+^L61,^T30,760,250,  45,  20,"msec",
+
+^L50,^L44,850, 90,  80,  20,"to C/T",
+^T25,^L50,930, 85,  65,  25,WORK_VACUUM_WAIT_HC[3],N,4,*,0,,RYL,GE=0,LE=5000,
+^L51,^T25,1000, 90,  45,  20,"msec",
+
+^L52,^L50,850,130,  80,  20,"to S/T",
+^T26,^L52,930,125,  65,  25,WORK_VACUUM_WAIT_HC[4],N,4,*,0,,RYL,GE=0,LE=5000,
+^L53,^T26,1000,130,  45,  20,"msec",
+
+^L54,^L52,850,170,  80,  20,"to W/T",
+^T27,^L54,930,165,  65,  25,WORK_VACUUM_WAIT_HC[5],N,4,*,0,,RYL,GE=0,LE=5000,
+^L55,^T27,1000,170,  45,  20,"msec",
+
+^L58,^L54,850,210,  80,  20,"to P/T",
+! _SONY_JIKAHAN_KAIZEN >>>
+!	^T29,^L58,    ,    ,  65,  25,WORK_VACUUM_WAIT_HC[7],N,4,*,0,,RYL,GE=0,LE=10000,
+^T29,^L58,930,205,  65,  25,WORK_VACUUM_WAIT_HC[7],N,5,*,0,,RYL,GE=0,LE=10000,
+! _SONY_JIKAHAN_KAIZEN <<<
+^L59,^T29,1000,210,  45,  20,"msec",
+
+^L62,^L58,850,250,  80,  20,"to F/C",
+^T31,^L62,930,245,  65,  25,WORK_VACUUM_WAIT_HC[9],N,4,*,0,,RYL,GE=0,LE=5000,
+^L63,^T31,1000,250,  45,  20,"msec",
+
+!	^L32,^F01, 600, 300, 285,  20,"--- オリフラ・ノッチ検出 ---",
+^L23,^L21,800,325, 110,  20,"8inch" ,,,,2
+^L24,^L23,950,325, 110,  20,"12inch" ,,,,2
+
+^T01,^L23,800,345, 130,  25,ORI_HOSEI8 ,N,7.3,DEG,0,,RYL
+^T02,^L24,950,345, 130,  25,ORI_HOSEI12,N,7.3,DEG,0,,RYL
+
+! >>>>> _WAFER_HANDLING_STRENGTHEN
+!	^L33,"--- Analog sw Debounce time ---"
+^L29,^L25,810,420, 110,  20,"ON[msec]",,
+^L30,^L29,960,420, 110,  20,"OFF[msec]",,
+!	^L25,"U/A Sensor(DI 2064)",
+^T03,^L25,800,445, 110,  25,WFHDL_STR_TIME_ON[ 0],N,4,*,0,,RYL,GE=0,LE=2000,
+^T04,^L25,950,445, 110,  25,WFHDL_STR_TIME_OFF[0],N,4,*,0,,RYL,GE=0,LE=2000,
+!	^L26,"L/A Sensor(DI 2067)",
+^T05,^L26,800,480, 110,  25,WFHDL_STR_TIME_ON[ 1],N,4,*,0,,RYL,GE=0,LE=2000,
+^T06,^L26,950,480, 110,  25,WFHDL_STR_TIME_OFF[1],N,4,*,0,,RYL,GE=0,LE=2000,
+!	^L27,"U/A Bernoulli(DI 4161)",
+^T07,^L27,800,515, 110,  25,WFHDL_STR_TIME_ON[ 2],N,4,*,0,,RYL,GE=0,LE=2000,
+^T08,^L27,950,515, 110,  25,WFHDL_STR_TIME_OFF[2],N,4,*,0,,RYL,GE=0,LE=2000,
+!	^L28,"L/A Bernoulli(DI 4165)",
+^T09,^L28,800,550, 110,  25,WFHDL_STR_TIME_ON[ 3],N,4,*,0,,RYL,GE=0,LE=2000,
+^T10,^L28,950,550, 110,  25,WFHDL_STR_TIME_OFF[3],N,4,*,0,,RYL,GE=0,LE=2000,
+!	^L34,"Pick Sensor(DI 2072)",
+^T11,^L34,800,585, 110,  25,WFHDL_STR_TIME_ON[ 4],N,4,*,0,,RYL,GE=0,LE=2000,
+^T12,^L34,950,585, 110,  25,WFHDL_STR_TIME_OFF[4],N,4,*,0,,RYL,GE=0,LE=2000,
+!	^L35,"Pick Vacuum(DI 4177)",
+^T13,^L35,800,620, 110,  25,WFHDL_STR_TIME_ON[ 5],N,4,*,0,,RYL,GE=0,LE=2000,
+^T14,^L35,950,620, 110,  25,WFHDL_STR_TIME_OFF[5],N,4,*,0,,RYL,GE=0,LE=2000,
+! <<<<< _WAFER_HANDLING_STRENGTHEN
+
+@FKEY
+^*54,MENU MAKER2.SDF
+^ENT,NSET INITIALF 0,UPDATE_VM,%%1 DmWrite "$ENV_DATA MAKER DAT $ENV_DDF MAKER DDF",
+
+^B16,=^*54
+^B15,=^ENT
+
+
+@END

@@ -1,0 +1,255 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+!
+!	画面上位にあるステータス表示用エリアの定義
+!
+SCRNTYPE=STATUS
+!
+@FIELD
+! MS Gothic
+!	^F01,,5,  0,1260, 88,,FONT1
+!	^F01,,5, 84,1260, 83,,FONT1
+! Meryo
+^F01,,5,  0,1260, 88,,FONT1
+^F01,,5, 80,1260, 88,,FONT1
+
+?if SCMP $OP_OWNERMSG YES
+^N01,^F01, 12, 13, 70, 70,"",0,0,,0,,,,,0,,1806,
+?else
+^N01,^F01, 12, 13, 70, 70,"",0,0,,0,,,,,0,,1801,
+?endif
+
+!Z-EM
+!^B04,^F01, 90, 13, 70, 70,"",FONT7,1802
+!AnalogSensor
+!^B05,^F01,772, 13, 70, 70,"",FONT0,""
+!Terminal1
+^B02,^F01,1110, 13, 70, 70,"",FONT7,#TERM_IMG
+!ALARM CLR
+^B03,^F01,1190,13, 70, 70,"",FONT7,1803
+
+^T01,^F01,170, 13,163, 25,&DateTime,S,,,32,,,,,FONT13
+^T02,^F01,342, 13,160, 25,CommunicationSt_DSP,S,,,32,,,,,FONT13
+^T03,^F01,511, 13,160, 25,ControlState_DSP,S,,,32,,,,,FONT13
+^T04,^F01,680, 13,105, 25,ProcessState_S,S,,,32,,,,,FONT13
+^T05,^F01,794, 13,100, 25,MAC_NO,S,10,*,31,,RYL,,,FONT13
+^T06,^F01,903, 13,100, 25,MAC_ID,S,10,*,31,,RYL,,,FONT13
+^T07,^F01,1013,13, 90, 25,SOFTREVVER,S,10,*,31,,RYL,,,FONT13
+
+^B06,^F01,  12, 94, 70, 70,"",FONT7,$SELECT_DEV_ICON
+
+^L40,^F01,  85, 90,1020,70,"",FONT0,0,"",0,"",,,,,128,128,128
+!	^B08,^F01,1110, 94,150, 70,"",FONT7,"C:\disco\6000\Cver\360\IMG\login.bmp"
+
+!デバイスデータ名表示のため新しくSELECT_DEV_NOを作成
+![DEV_NOを使わない理由]
+!・DEV_NOはデバイスデータ移動・削除等でも変更されるがこのときはVM:0への展開は行われておらず実態と異なる
+!・サブC/Tプリボ実行中の場合はここには製品デバイスデータを表示したい
+!　(サブC/Tプリボデータを閲覧したい場合はOPEDEV0から遷移してもらうようにする)
+^L70,^F01,  90,123,560, 23,$SELECT_DEV_NO,FONT_AUTO_SDS_DEV,1,"NBK",,""
+^L71,^F01,  90,143,560, 23,$SELECT_DEV_ID,FONT_AUTO_SDS_DEV,1,"NBK",,""
+
+!フォントをメイリオにしたら文字位置(左上、中央、右下など）が思う通りにならなかったので調整した今後要確認)
+^L50,^F01,  90, 96,650, 20,"Device No.",FONT12,0,"NBK",1,
+
+?if SCMP $OP_DBG YES
+! デバイスデータが選択されていないときは、FRAME_SIZEはMC_TRANSFER_MODEのカセットを表示します
+^L72,^F01, 600, 96,200, 20,$DISP_CUTCST_TITLE,FONT12,1,"NBK",2,""
+^L73,^F01, 650,125,100, 20,$DISP_CUT_TYPE,FONT12,1,"NBK",8,""
+^L73,^F01, 650,145,100, 20,$FSIZE[#FRAME_SIZE],FONT12,1,$CST_STAT_BACK_C,8,
+?endif
+
+?if $MTBA_USE <> MTBA_RUN_OFF
+^L52,^L51, 775, 96, 95, 20,"MTBA",FONT12,0,"NBK",2,""
+^L53,^L52, 880, 96, 40, 20,"Err.",FONT12,0,"NBK",2,""
+^L54,^L53, 930, 96, 40, 20,$MTBA_TOTAL1,FONT12,1,"NBK",2,""
+^L55,^L54, 980, 96, 40, 20,$MTBA_TOTAL2,FONT12,1,"NBK",2,""
+^L56,^L55,1030, 96, 70, 20,"Detail",FONT12,0,"NBK",2,""
+
+^L62,^L51, 775,135, 95, 20,$MTBA_SDS_TIME,FONT12,1,"NBK",8,""
+^L63,^L52, 880,135, 40, 20,$MTBA_SDS_TOTAL_ERR,FONT12,1,"NBK",8,""
+^L64,^L53, 930,135, 40, 20,$MTBA_SDS_TOTAL1,FONT12,1,"NBK",8,""
+^L65,^L54, 980,135, 40, 20,$MTBA_SDS_TOTAL2,FONT12,1,"NBK",8,""
+?endif
+
+!横長線
+^L60,^F01,  90,117,1010, 2,"",FONT0,2,"NBK",1,"NBK"
+
+!	^I10,^F01,  15,220, 70, 50,"C:\disco\6000\Cver\360\IMG\SENSOR.bmp"
+!	^I10,^F01,  15,310, 70, 70,"C:\disco\6000\Cver\360\IMG\IO.bmp"
+!	^I10,^F01,  15,400, 70, 70,"C:\disco\6000\Cver\360\IMG\TOOL.bmp"
+!	^I10,^F01,  15,490, 70, 70,"C:\disco\6000\Cver\360\IMG\Bladesta.bmp"
+!	^I10,^F01,  15,580, 70, 70,"C:\disco\6000\Cver\360\IMG\Fullsta.bmp"
+!	^I10,^F01,  15,670, 70, 70,"C:\disco\6000\Cver\360\IMG\Note.bmp"
+!	^I10,^F01,  15,760, 70, 70,"C:\disco\6000\Cver\360\IMG\rec.bmp"
+
+^L1,,   5, 170,   1,670,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L2,,   5, 840,1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L3,,1105, 210,   1,630,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L4,,1265, 170,   1,670,"",FONT0,0,,,"RGB",,,,,128,128,128
+
+
+@FKEY
+! ボタン処理記述
+
+! _SONY_KUMA_BBDERRWET >>>>>
+!^*55,NNCP #AUTO_TASK 0 &&  %%0 LogW "MANU AlarmClr", %%0 RunCmd "COMMON ARMCLR", SNCP $RECSDF "", NSET BLDDSPF 0 , SSET ERRSDF $PRESENT_SDF, MENU $RECSDF || %%0 LogW "MANU ForcedAlarmClr",NSET BUZZER_OFF 1
+^*55,NNCP #AUTO_TASK 0 &&  %%0 LogW "MANU AlarmClr", %%0 RunCmd "COMMON ARMCLR", SNCP $RECSDF "", NSET BLDDSPF 0 , NCMP #JCLN_WAIT 0, SSET ERRSDF $PRESENT_SDF, MENU $RECSDF || %%0 LogW "MANU ForcedAlarmClr",NSET BUZZER_OFF 1
+! _SONY_KUMA_BBDERRWET <<<<<
+^ZEM,NSET Z_EMSTOP 4
+^N01,%%6 SetScrLock
+^*60,%%0 OP_Check OP_SECS,SECS TERMACK, NSET TERM_IMG 1804, MENU TERMMSG.SDF
+
+!^B03,=^*55
+^B03D,%%0 CheckLongDown "1000" && KEYSIM ^*66, KEYSIM ^*55 || KEYSIM ^*55
+!^B04,=^ZEM
+^B02,=^*60
+
+!-------------------------------------------------------------------------------------------------------------------------------------
+!アイコンでデバイスデータをOpen/Closeするか判定
+!サブC/Tプリボを(handle0で)実行中の場合は製品デバイスデータを表示させたいのでフルオート中は常にhandle1展開するようにしました
+^B06,%%0 ChgDevSDF && KEYSIM ^*DEV_OPEN_CHK || KEYSIM ^*DEV_CLOSE
+
+!◇Open:デバイスデータをOpenするための権限チェック。NGなら読み取り専用画面で開く
+^*DEV_OPEN_CHK,%%0 S_CLASS_CHK MENU30.SDF && KEYSIM ^*DEV_OPEN || NSET LCL_STD_UPDATE_NG 1, KEYSIM ^*DEV_WR_NG
+
+!フルオート中は読み取り専用画面で開く
+^*DEV_OPEN,%%0 AutoFlagChk && KEYSIM ^*DEV_WR_OK || NSET LCL_STD_UPDATE_NG 0,KEYSIM ^*DEV_WR_NG
+
+!デバイスデータをハンドル0に読み出し
+^*DEV_WR_OK,%%0 MakeDevNo $SELECT_DEV_NO,%%2 R,KEYSIM ^*DEV_WR_OPEN
+!
+^*DEV_WR_OPEN,%%0 ChkStdDevDataH 0 0 && %%0 SetDevOpenSdf 0 0,KEYSIM ^*OPEN_312 ||  %%0 SetDevOpenSdf 0 1, KEYSIM ^*OPEN_312
+^*OPEN_312,SSET PASS_GO $DEV_OPEN_SDF,%%0 PassChk CHECK DEV && %%6 SetMinPanel,SSET DEVSDF1 $PRESENT_SDF,SSET DEVSDF2 $PRESENT_SDF,MENU $PASS_SDF
+
+!デバイスデータをハンドル1に読み出し
+^*DEV_WR_NG,%%0 MakeDevNoH 1 $SELECT_DEV_NO,%%2 RH1 1 $ENV_DEV,KEYSIM ^*DEV_NG_OPEN
+^*DEV_NG_OPEN,%%6 SetMinPanel,%%0 ChkStdDevDataH 1 #LCL_STD_UPDATE_NG ,SSET DEVSDF2 $PRESENT_SDF,%%0 SetDevOpenSdf 1 1,MENU $DEV_OPEN_SDF 
+
+!◇Close:デバイスデータ画面をClose
+^*DEV_CLOSE, SNCP $DEV_CLOSE "",MENU $DEV_CLOSE
+!-------------------------------------------------------------------------------------------------------------------------------------
+
+
+!ここから下は通信のリモートコマンド用です。
+!********** START_S：単品種フルオート開始
+!^*C1, %%0 Initial,UPDATE_VM,%%0 DevSet,%%2 R,%%0 CstDevSet SINGLE,%%0 CstDevScan SINGLE NO_CHG,%%0 FrameSizeCheck,%%0 AllDevChk SINGLE,%%0 CAuto "FULLAUTO FULLAUTO" ,%%5 CmdToIPU "CLEAR 1",%%5 CmdToIPU "FILL 0",DLLNORTN KTypeSim FullAutoTimeSim "MONITOR" && SECS RCMDOK, MENU MENU13.SDF || SECS RCMDNG
+
+!フルオート開始処理が分りにくくなるのでPBCOMMONの中でプリボの機能On/Offみています。機能OFFならTRUEで返ってきます
+^*C1, %%0 Initial,UPDATE_VM, %%0 ClearSpinnerTrqResult,%%0 FuncPassChk,%%0 AbcCleanTimingChk,%%0 DevSet,%%0 CheckMTBA,%%2 R,%%3 CheckSingleDevKind FULL_START,%%0 WMAuto "FULLAUTO CHK_MCN",%%0 CstDevSet SINGLE,%%0 FrameSizeCheck,%%0 CstDevScan SINGLE NO_CHG, %%0 ChkAbcStocker, %%0 OppBlade "StartChk",%%0 RunCmd "COMMON RMT_SETUPCHK",%%0 WMAuto "PBCOMMON FULLS",%%0 WMAuto "FSD CHK F",%%0 RunCmd "J_UPS_Check /S",%%0 CAuto "FULLAUTO FULLAUTO" ,%%5 CmdToIPU "CLEAR 1",%%5 CmdToIPU "FILL 0",DLLNORTN KTypeSim FullAutoTimeSim "MONITOR" && SECS RCMDOK, MENU MENU13.SDF || SECS RCMDNG
+
+!********** START_M：多品種フルオート開始
+!^*C2, UPDATE_VM,%%2 M_DEV_Check START,%%1 DmWrite "$ENV_DATA ROT DAT $ENV_DDF ROT DDF",%%0 CstDevSet MUL,%%0 CstDevScan MUL NO_CHG,%%0 FrameSizeCheck,%%0 AllDevChk MUL,%%0 CAuto "FULLAUTO FULLAUTO" ,DLLNORTN KTypeSim FullAutoTimeSim "MONITOR" && SECS RCMDOK,MENU MENU13.SDF || SECS RCMDNG
+!フルオート開始処理が分りにくくなるのでPBCOMMONの中でプリボの機能On/Offみています。機能OFFならTRUEで返ってきます
+^*C2, UPDATE_VM, %%0 ClearSpinnerTrqResult,%%0 FuncPassChk,%%0 AbcCleanTimingChk,%%0 CheckMTBA,%%1 DmWrite "$ENV_DATA ROT DAT $ENV_DDF ROT DDF",%%3 CheckMultiDevKind "FULL_START",%%2 MultiFrameWrite,%%0 WMAuto "FULLAUTO CHK_MCN",%%0 CstDevSet MUL,%%0 FrameSizeCheck,%%0 CstDevScan MUL NO_CHG,%%0 OppBlade "StartChk",%%0 RunCmd "COMMON RMT_SETUPCHK",%%0 WMAuto "PBCOMMON FULLM",%%0 WMAuto "FSD CHK F M",%%0 RunCmd "J_UPS_Check /S",%%0 CAuto "FULLAUTO FULLAUTO" ,DLLNORTN KTypeSim FullAutoTimeSim "MONITOR" && SECS RCMDOK,MENU MENU13.SDF || SECS RCMDNG
+
+!********** PP_SELECT_S：シングルデバイスセレクト
+^*C3, SECS RCMDOK, READ_VMTEXT,%%2 R,SECSEVT 73
+
+!********** PP_SELECT_M：マルチデバイスセレクト
+^*C4, SECS RCMDOK, %%3 SetToSeq ID_ALL,%%1 DmWrite "$ENV_DATA ROT DAT $ENV_DDF ROT DDF",%%0 CstDevSet MUL,READ_VMWK
+
+!********** STOP：FULLAUTO停止
+^*C5, SECS RCMDOK4, NSET FULL_BREAK 1
+
+!********** PAUSE：FULLAUTO一時停止
+^*C6, %%0 RcdCheck && SECS RCMDOK4, NSET START_STOP 1 || SECS RCMDNG
+
+!********** RESUME：fullauto一時停止解除
+^*C7, NCMP #PAUSE_H 1 && SECS RCMDNG || SECS RCMDOK4, %%0 Err,%%0 Initial,NSET HAIRLINF 0,%%0 RunCmd "WATER OFF cm",%%5 Disp "M2",NSET START_STOP 1
+
+!********** PAUSE_H：FULLAUTO一時停止（ホスト）
+^*C8, %%0 RcdCheck && SECS RCMDOK4, NSET PAUSE_H 1, NSET START_STOP 1 || SECS RCMDNG
+
+!********** RESUME_H：FULLAUTO一時停止解除（ホスト）
+^*C9, SECS RCMDOK4, NSET PAUSE_H 0, %%0 Err,%%0 Initial,NSET HAIRLINF 0,%%0 RunCmd "WATER OFF cm",%%5 Disp "M2",NSET START_STOP 1
+
+!********** ABORT：FULLAUTO中断
+^*CA, SECS RCMDOK4, %%4 CmdToIPU "DISPLAY -1",%%4 CmdToIPU "wndset hide", NSET ProcessState 0, %%0 ToShell "SYSINIT" , MENU MENU00.SDF
+
+!********** EMERGENCY：Z_EM
+^*CB, SECS RCMDOK4, NSET Z_EMSTOP 4
+
+!********** EMERGENCY：NEW_CST(ワークが残っていたらエラーでニューカセットできません)
+^*CC, %%0 Err,UPDATE_VM,%%0 CWAuto "FULLAUTO CHECK_NEW_CASSETTE RCMD",%%0 CWAuto "FULLAUTO NEWCST",READ_VMWK, SECS RCMDOK ||  SECS RCMDNG
+
+!********** ：???（仕様書では空きになってるけど）
+^*CD, SECS RCMDOK4, NSET ProcessState 0, %%0 ToShell "SYSINIT" , MENU MENU00.SDF
+
+!********** CLEAR：ワークオールアンロード
+^*CE, SECS RCMDOK, %%0 CAuto "FULLAUTO ALLUNLOAD"
+
+!********** 1：アライメントリカバリ リトライ
+^*CF, SECS RCMDOK, NSET RECVERF 1 , MENU $ERRSDF
+
+!********** 2：アライメントリカバリ リジェクト
+^*D0, SECS RCMDOK, NSET RECVERF 3 , MENU $ERRSDF
+
+!********** 3：カーフチェックリカバリ リトライ
+^*D1, SECS RCMDOK, NSET RECVERF 1 , MENU $ERRSDF
+
+!********** 4：カーフチェックリカバリ リジェクト
+^*D2, SECS RCMDOK, NSET RECVERF 3 , MENU $ERRSDF
+
+!********** 5：ローダー停止
+^*D3, SECS RCMDOK, NSET LOADER_STOP 1
+
+!********** 6：ローダー再開
+^*D4, SECS RCMDOK, NSET LOADER_STOP 2
+
+!********** 7：プリカット開始
+^*D5, SECS RCMDOK4, %%0 RunProc "COMMON PRECUT ON"
+
+!********** PP_START_S：シングルデバイスセレクト＆スタート(ワークが残っていたらエラーでニューカセットできません)
+^*D6,%%0 Err,READ_VMTEXT,%%2 R,SECSEVT 73,%%0 CWAuto "FULLAUTO CHECK_NEW_CASSETTE RCMD",%%0 CWAuto "FULLAUTO NEWCST",READ_VMWK && NSET PP_START_S1 1,KEYSIMS ^*D6CNT || SECS RCMDNG
+^*D6CNT, SCMP $PRESENT_SDF MENU00.SDF && MENU MENU10.SDF
+
+!********** PP_START_M：マルチデバイスセレクト＆スタート(ワークが残っていたらエラーでニューカセットできません)
+^*D7,%%0 Err,%%3 SetToSeq ID_ALL,%%1 DmWrite "$ENV_DATA ROT DAT $ENV_DDF ROT DDF",%%0 CstDevSet MUL,%%0 CWAuto "FULLAUTO CHECK_NEW_CASSETTE RCMD",%%0 CWAuto "FULLAUTO NEWCST",READ_VMWK && NSET PP_START_M1 1,KEYSIMS ^*D7CNT || SECS RCMDNG
+^*D7CNT, SCMP $PRESENT_SDF MENU00.SDF && MENU MENU16.SDF
+
+!********** GO_LOCAL：ローカル移行
+^*D8, SECS RCMDOK, SECS LOCAL
+
+!********** GO_REMOTE：リモート移行
+^*D9, SECS RCMDOK, SECS REMOTE
+
+!********** RECOVERY：リカバリ画面表示
+^*DA, SECS RCMDOK, %%0 RunCmd "COMMON ARMCLR", NSET BLDDSPF 0 , SSET ERRSDF $PRESENT_SDF , MENU $RECSDF
+
+!********** I：システムイニシャル
+^*DB, SECS RCMDOK4, NSET ProcessState 0, %%0 ToShell "SYSINIT" , MENU MENU00.SDF
+
+!********** ：ループバック
+^*E0, READ_VMTEXT, NSET COMMENT 292
+
+!********** ：S10F2送信
+^*E1, NCMP #ACK10 0 && NSET COMMENT 289 || NSET COMMENT 290
+
+!********** ：S10F3,S10F5送信
+^*E2, NSET TERM_IMG 1805, DISP_BTN_S
+
+!********** ：装置主導のレシピUPLOADエラー判断
+^*E3, NCMP #S7F2ACK 0 || NSET COMMENT 295
+
+!********** ：装置主導のレシピUPLOAD終了判断
+^*E4, NCMP #S7F4ACK 0 && NSET COMMENT 294 || NSET COMMENT 295
+
+!********** ：装置主導のレシピDOWNLOADエラー判断
+^*E5, NCMP #S7F6ACK 0 && NSET COMMENT 297 || NSET COMMENT 298
+
+!********** INIT_S：シングルデバイスフルオートイニシャル
+^*E6, SECS RCMDOK, MENU MENU10.SDF
+
+!********** INIT_M：マルチデバイスフルオートイニシャル
+^*E7, SECS RCMDOK, MENU MENU16.SDF
+!_GEM_300 >>>>>>>>>>>>>>>>>>>
+!iGEMではGEM300対応時に^*F6～^*FDのコードを使用しないため、開放します
+
+!以下のコードはCJPJError.incで使用してます
+!******** 装置主導CJコマンドの応答
+!^*FE,DLLNORTN GemFunc CJResponse
+
+!******** 装置主導PJコマンドの応答
+!^*FF,DLLNORTN GemFunc PJResponse
+!_GEM_300 <<<<<<<<<<<<<<<<<<<<<

@@ -1,0 +1,73 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=MENUKEY
+!
+!ボタンのみ記述する事
+!
+!	＜制限＞
+!	ボタン  ：１０
+!	フレーム：１
+!
+@FIELD
+^L1,,   5,  1, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L2,,   5,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L3,,1105,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L4,,1265,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L5,,   5,170, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+
+!NCS Z1,F1
+^B01,^F01,  58,  15, 134,  70,"",FONT7,20680,1001
+^B02,^F01, 228,  15, 134,  70,"",FONT7,
+^B03,^F01, 398,  15, 134,  70,"",
+?if NCMP #LCL_BLDNV_SETUP 1
+^B04,^F01, 568,  15, 134,  70,"",FONT7,31650,1004
+?else
+^B04,^F01, 568,  15, 134,  70,"",
+?endif
+^B05,^F01, 738,  15, 134,  70,"",
+!SP1
+^B101,, 908,  15, 134,  70,"",FONT7
+^B06,^F01,  58,  90, 134,  70,"",
+^B07,^F01, 228,  90, 134,  70,"",
+^B08,^F01, 398,  90, 134,  70,"",
+^B09,^F01, 568,  90, 134,  70,"",
+^B10,^F01, 738,  90, 134,  70,"",
+!SP2
+^B102,, 908,  90, 134,  70,"",FONT7
+
+! ここに追加ボタン
+
+!
+!  該当ボタンの処理を記述
+!
+@FKEY
+! ＾B101,^B102ボタンは　^B101,=^*0A,^B102,=^*0B で定義
+
+!ナビ中から呼ばれた場合
+?if NCMP #LCL_BLDNV_SETUP 1
+^*01,%%0 ComClr,%%0 S_CLASS_CHK MENU43.SDF,NSET LCL_GO_SETUP_Z1 1,%%0 MAuto "SETUP /U",KEYSIM ^B72
+^*02,%%0 ComClr,%%0 S_CLASS_CHK MENU43.SDF,NSET LCL_GO_SETUP_Z2 1,%%0 MAuto "SETUP /U2",KEYSIM ^B72
+^*03,%%0 ComClr,%%0 S_CLASS_CHK MENU43.SDF,NSET LCL_GO_SETUP_Z1Z2 1,%%0 MAuto "SETUP /U3",KEYSIM ^B72
+^*04,%%0 ComClr,%%0 OP_Check OP_BLBRAKE,SSET SDF_NCS_BBD $PRESENT_SDF,%%0 WMAuto "SPNDL SPNDL_UNLOCK",KEYSIM ^B71
+!①中古ブレードデータ保存⇒NCS(MENU431)の場合、指定軸分のMEN42を表示。
+!②ブレード交換ナビ⇒ブレードセットアップ(MENU43)の場合、両軸分の
+!  MEN42を表示。
+^B71,MENU MENU42BN_Z1.SDF
+?if SCMP $OP_ABC "YES" {AND} SCMP $ABC_PASS "YES"
+^B72,NSET LCL_UBLD_SAVE 1,%%0 InitItemEmuSvUsedBldData,
+?endif
+?else
+^*01,%%0 ComClr,%%0 S_CLASS_CHK MENU43.SDF,%%0 MAuto "SETUP /U"
+^*02,%%0 ComClr,%%0 S_CLASS_CHK MENU43.SDF,%%0 MAuto "SETUP /U2"
+^*03,%%0 ComClr,%%0 S_CLASS_CHK MENU43.SDF,%%0 MAuto "SETUP /U3"
+?endif
+
+^B01,=^*01
+^B02,=^*02
+^B03,=^*03
+?if NCMP #LCL_BLDNV_SETUP 1
+^B04,=^*04
+?endif
+
+@END
+

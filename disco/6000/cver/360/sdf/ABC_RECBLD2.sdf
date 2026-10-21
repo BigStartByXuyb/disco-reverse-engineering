@@ -1,0 +1,124 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=BASIC.SDM
+
+NSET RECVERF 0
+%%5 CmdToIPU "wndset hide" , %%5 livestop
+
+%%6 SetDirPanel		! Direct儃僞儞
+
+%%0 WMAuto "SPNDL SPNDL_UNLOCK"
+
+%%0 RunProc "WATER WHLCOVER_NOERR UPDATE_ICON"
+
+@MAIN
+ENABLE  *01,*02,*03,*04
+ENABLE  *05
+DISABLE *06,*07,*08,*09,*10
+
+ENABLE	*16,*17,*18
+DISABLE	*11,*12,*13,*14,*15,*19,*20
+
+DISABLE *21,*22,*23,*24,*25,*26,*27,*28,*29,*30
+DISABLE *31,*32,*33,*34,*35,*36,*37,*38,*39,*40
+DISABLE	*41,*42,*43,*44
+
+DISABLE *54,*55,*56
+DISABLE ENT
+
+ENABLE *54, *96
+
+@FIELD.JAPANESE
+^L00,    ,  5,  0,1260,  40,"僄儔乕儕僇僶儕乕   (僽儗乕僪攋懝)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,810,310, 170,  25,"摟夁検",
+
+^L02,^F01,150,110, 250,  30,"  挷愡曽朄"                                                                                                               ,FONT3
+^L03,^L02,150,145, 885,  20,"丒嵟戝摟夁検偑90亾埲忋丄99亾埲壓偵側傞偙偲傪妋擣偟偨屻丄摟夁検偑10%晅嬤乮 7%乣15%乯偵側傞傛偆偵僙儞僒乕傪挷惍偟偰壓偝偄丅",FONT1
+^L04,^L03,150,175, 885,  20,"丒嵟戝摟夁検偑90%傪挻偊側偄応崌偼丄僙儞僒乕晹偺惔憒傪偟偰壓偝偄丅"                                                        ,FONT1
+^L05,^L04,150,205, 885,  20,""                                                                                                                         ,FONT1
+
+@FIELD.S_CHINESE
+^L00,    ,  5,  0,1260,  40,"故障排除（刀片破损）",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,810,310, 170,  25,"透过量",
+
+^L02,^F01,150,110, 250,  30," 调节方法"                                                                     ,FONT3
+^L03,^L02,150,145, 885,  20,"○确定最大透光量在90%以上\,99%以下后\,调节传感器使透光量至10%左右(7% - 15%)。",FONT1
+^L04,^L03,150,175, 885,  20,"○如最大透光量不超过90%\,请擦洗传感器部位。"                                   ,FONT1
+
+@FIELD.T_CHINESE
+^L00,    ,  5,  0,1260,  40,"珿毁逼埃瘆穕",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,810,310, 170,  25,"硓筁秖",
+
+^L02,^F01,150,110, 250,  30," 秸竊よ猭"                                                                     ,FONT3
+^L03,^L02,150,145, 885,  20,"〕絋﹚程硓秖90%\,99%\,秸竊肚稰竟ㄏ硓秖10%オ(7% - 15%)",FONT1
+^L04,^L03,150,175, 885,  20,"〕程硓秖ぃ禬筁90%\,叫揽瑍肚稰竟场"                                   ,FONT1
+
+@FIELD.KOREAN
+^L00,    ,  5,  0,1260,  40,"Error Recovery   (Blade Detector)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,810,310, 170,  25,"Sensitivity",
+
+^L02,^F01,150,110, 250,  30,"  How to adjust:"                                                              ,FONT3
+^L03,^L02,150,145, 885,  20,". Verify that max sensitivity comes between 90% and 99%\,"                     ,FONT1
+^L04,^L03,150,175, 885,  20,"  then adjust sensor so that sensitivity will be about 10% (7 to 15%).."      ,FONT1
+^L05,^L04,150,205, 885,  20,". When max sensitivity does not exceed 90%\, clean sensor."                    ,FONT1
+
+@FIELD
+^L00,    ,  5,  0,1260,  40,"Error Recovery   (Blade Detector)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,810,310, 170,  25,"Sensitivity",
+
+^L02,^F01,150,110, 250,  30,"  How to adjust:"                                                                                                              ,FONT3
+^L03,^L02,150,145, 885,  20,"丒Verify that max sensitivity comes between 90% and 99%\,then adjust sensor so that sensitivity will be about 10% (7 to 15%).",FONT1
+^L04,^L03,150,175, 885,  20,"丒When max sensitivity does not exceed 90%\, clean sensor."                                                                    ,FONT1
+
+@FIELD.COMMON
+^L3,^L99 ,1105,  0, 160,  40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+?if SCMP $OP_ABC YES
+^B86,^B16,1118,245, 134,  70,"",FONT1,32623,
+?endif
+
+!^L01,^F01,810, 310, 170, 25,"摟夁検",
+
+^L11,^L01,320,350,  55, 20,"Z1",FONT6
+^L12,^L01,320,450,  55, 20,"Z2",FONT6
+
+!^T01,^F01,250, 300, 350, 30,"",N,7.3,MM,2,,RYL,,,
+^M21,^L01,350,345, 350, 30,"MATSU",0,0,0,100,PEEK,BBD_TOUKA1,"NYL",1,"NBK",1,100,"NYL",100,"NYL",4,FONT1
+
+!^T02,^F01,250, 400, 350, 30,"",N,7.3,MM,2,,RYL,,,
+^M22,^L01,350,445, 350, 30,"MATSU",0,0,0,100,PEEK,BBD_TOUKA2,"NYL",1,"NBK",1,100,"NYL",100,"NYL",4,FONT1
+
+^T31,^L01,810,340,  90, 35,BBD_TOUKA1,N,4,*,2,,RYL,,,FONT3
+^T32,^L01,810,440,  90, 35,BBD_TOUKA2,N,4,*,2,,RYL,,,FONT3
+
+^L41,^L01,910,350, 170, 20,"%",FONT2
+^L42,^L01,910,450, 170, 20,"%",FONT2	
+
+^B51,^L01,960,312,  67, 70,"",,#ICON_WHLCV_Z1
+^B52,^L01,960,412,  67, 70,"",,#ICON_WHLCV_Z2
+
+
+@FKEY
+^*01,%%0 WMAuto "WATER WHLCOVER TGL1",%%0 RunCmd "COMMON SET_BBD_ADJ_LEV Z1", MENU ABC_RECBLD2.SDF
+^*02,%%0 WMAuto "WATER WHLCOVER TGL2",%%0 RunCmd "COMMON SET_BBD_ADJ_LEV Z2", MENU ABC_RECBLD2.SDF
+
+^*54, NSET RECBLDF 3, MENU STOP1.SDF
+
+^*96, %%0 WMAuto "ABC SPLCOV_OPNCHK", %%0 MAuto "ABC COVER_TGL"
+
+^B51,=^*01
+^B52,=^*02
+
+^B16,=^*54
+
+^B86,=^*96
+
+@LOOP
+%%0 RunCmd "COMMON BBD_LEVEL"
+@END
+

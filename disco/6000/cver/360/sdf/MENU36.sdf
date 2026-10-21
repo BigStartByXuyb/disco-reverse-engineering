@@ -1,0 +1,89 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+INCLUDE=$INC_INDEX_DIS:1
+INCLUDE=$INC_DIR_ALL_ENA:1
+INCLUDE=$INC_SDS_ENA:1
+
+SSET SEL_DIR[1] $DEV_DIR
+%%0 ComClr
+
+%%5 CmdToIPU "DISPLAY -1",%%5 CmdToIPU "wndset hide"
+@MAIN
+DISABLE *0A,*0B
+
+ENABLE  *02,*03,*04,*05,*06,*07,*08,*09,*10
+DISABLE *01
+
+ENABLE  *54,*55
+DISABLE *56
+ENABLE 	ENT
+
+!
+!	俿倰倕倕倁倝倕倵仌俿倎倐俴倝倱倲
+!
+!	W: TreeView		恊ID,x,y,w,h,専嶕奐巒Dir,曐懚愭暥帤倁俵,font,昞帵崅偝,Command-List
+!	A: TabList		恊ID,x,y,w,h,撉崬Dir,撉崬僼傽僀儖,昞帵崁栚悢,曐懚暥帤倁俵,曐懚崁栚俶倧,Font,昞帵崅偝
+!
+!	捛壛僐儅儞僪丗READ_TABLIST 僞僽儕僗僩偺撪梕嵞昞帵
+!
+!	摦嶌愢柧:TreeView偼専嶕奐巒Dir埲壓偺偺僣儕乕傪嶌惉丄弶夞偼偙偺Dir傪曐懚愭VM傊擖傟丄僐儅儞僪傪婲摦丅
+!				摨偠偔丄僣儕乕偺僲乕僪傪慖戰偝傟傞偲丄偦偺僲乕僪偺僼儖僷僗傪曐懚愭VM傊偄傟丄僐儅儞僪傪婲摦丅
+!
+!			TabList偼撉崬傒愭Dir偵撉崬傒僼傽僀儖偑桳傟偽丄偦傟傪撉傒崬傒巜掕偝傟偨崁栚悢暘昞帵偡傞丅
+!				慖戰偝傟傞偲丄巜掕偝傟偨曐懚崁栚No偺僨乕僞傪愗傝弌偟丄恊偵僥僉僗僩偐儔儀儖偑巜掕偝傟偰偄傟偽丄
+!				偦偙偵昞帵偟傑偡丅
+!				VM_UPDATE偱巜掕VM傊偦偺僨乕僞傪曐懚偟傑偡丅
+!
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"僨僶僀僗僨乕僞偺傾僢僾儘乕僪     (3.6)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,100,620, 990,  30,"僨僶僀僗僨乕僞傪慖戰偟偰丄ENTER儃僞儞偱儂僗僩傊憲怣偟傑偡丅",FONT8,,,5
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"在主机上上载     (3.6)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,100,620, 990,  30,"选择了切割参数后\,按ENTER钮发送给HOST。",FONT8,,,5
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"诀更     (3.6)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,100,620, 990,  30,"匡拒ち澄把计ENTER秙祇癳倒HOST",FONT8,,,5
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"叼官捞胶 单捞磐 诀肺靛   (3.6)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,100,620, 990,  30,"叼官捞胶 单捞磐甫 急琶窍咯 ENTER滚瓢栏肺 龋胶飘俊 价脚钦聪促.",FONT8,,,5
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Device Data UpLoad To Host     (3.6)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,100,620, 990,  30,"Press ENTER button to send the host device data.",FONT8,,,5
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!^F01,    , 5, 0,1005,508,"僨僶僀僗僨乕僞偺傾僢僾儘乕僪   (3.6)",
+!^B11,^F02,872, 20,134, 70,"",FONT7,1211
+!^B12,^F02,872,100,134, 70,"",FONT7,1212
+!^B13,^F02,872,180,134, 70,"",FONT7,1213
+!^B14,^F02,872,260,134, 70,"",FONT7,1214
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+^T01,^F01,100, 50, 225,  30,TMP_SEL_DIR,S,,*,2,,RYL,,,FONT6
+
+^T02,^T01,335, 50, 755,  30,UPLOADPPID,S,,*,0,,,,,FONT6
+^W01,^T01, 100, 90, 225, 500,$ENV_DEV,SEL_DIR,FONT6,50,10,1810,1811,0,%%3 SetDir D, READ_TABLIST
+^A01,^T02,335, 90, 755, 500,SEL_DIR,"dev.lst",2,SELNAME,1,FONT6,50,2,20,20,10000
+
+!^L04,^F01,650, 25, 80, 20,"DATA SUM",
+!^T01,^F01,650, 55, 50, 20,DEV_TOTAL,N,4,*,1,,RYL,
+
+
+@FKEY
+^*54,%%0 ComClr,MENU MENU30.SDF
+^ENT,UPDATE_VM,NSET COMMENT 293, SSET UPLOADPPDIR $TMP_SEL_DIR, SECS S7F3
+^B16,=^*54
+^B15,=^ENT
+
+@END

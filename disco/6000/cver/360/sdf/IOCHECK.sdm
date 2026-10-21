@@ -1,0 +1,64 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=MENUKEY
+!
+!ボタンのみ記述する事
+!
+!	＜制限＞
+!	ボタン  ：１０
+!	フレーム：１
+!
+@FIELD
+^L1,,   5,  1, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L2,,   5,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L3,,1105,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L4,,1265,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L5,,   5,170, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+
+^B01,^F01,  58,  15, 134,  70,"DI_Prev-Page",,21560,1001
+^B02,^F01, 228,  15, 134,  70,"DI_Next-Page",,21560,1002
+^B03,^F01, 398,  15, 134,  70,"DI_No.0-",,21560,1003
+^B04,^F01, 568,  15, 134,  70,"DI_No.1000-",,21560,1004
+^B05,^F01, 738,  15, 134,  70,"DI_No.2000-",,21560,1005
+!SP1
+^B101,^F1, 908,  15, 134,  70,"",FONT7
+^B06,^F01,  58,  90, 134,  70,"DO_Prev-Page",,21560,1006
+^B07,^F01, 228,  90, 134,  70,"DO_Next-Page",,21560,1007
+^B08,^F01, 398,  90, 134,  70,"DO_No.0-",,21560,1008
+^B09,^F01, 568,  90, 134,  70,"DO_No.1000-",,21560,1009
+^B10,^F01, 738,  90, 134,  70,"DO_No.2000-",,21560,1010
+!SP2
+^B102,^F1, 908,  90, 134,  70,"",FONT7
+
+! ここに追加ボタン
+!
+!  該当ボタンの処理を記述
+!
+@FKEY
+! ＾B101,^B102ボタンは　^B101,=^*0A,^B102,=^*0B で定義
+
+^*01, DLLNORTN IODLL PrevPage "IN"
+^*02, DLLNORTN IODLL NextPage "IN"
+^*03, DLLNORTN IODLL JampPage "IN" "SH"
+^*04, DLLNORTN IODLL JampPage "IN" "8DI"
+^*05, DLLNORTN IODLL JampPage "IN" "16DI"
+^*06, DLLNORTN IODLL PrevPage "OUT"
+^*07, DLLNORTN IODLL NextPage "OUT"
+^*08, DLLNORTN IODLL JampPage "OUT" "SH"
+^*09, DLLNORTN IODLL JampPage "OUT" "8DO"
+^*10, DLLNORTN IODLL JampPage "OUT" "16DO"
+
+^B01,=^*01
+^B02,=^*02
+^B03,=^*03
+^B04,=^*04
+^B05,=^*05
+^B06,=^*06
+^B07,=^*07
+^B08,=^*08
+^B09,=^*09
+^B10,=^*10
+
+
+@END
+

@@ -1,0 +1,556 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=MENU31SP.SDM
+
+SSET UNIT:0 $UNIT_DEV:0
+
+%%0 ComClr
+%%5 CmdToIPU "DISPLAY -1",%%5 CmdToIPU "wndset hide"
+
+@MAIN
+DISABLE *0A,*0B
+! ALI_CSP変更
+?if SCMP $OP_ALICSP YES
+ENABLE *01
+?else
+DISABLE *01
+?endif
+ENABLE  *02,*03,*04,*06,*05,*07,*08
+DISABLE *09
+ENABLE *10
+ENABLE	*13,*16
+ENABLE *DEV_OPEN
+DISABLE	*11,*12,*14,*15,*17,*18,*19,*20
+
+DISABLE *21,*22,*23,*24,*25,*26,*27,*28,*29,*30
+DISABLE *31,*32,*33,*34,*35,*36,*37,*38,*39,*40
+DISABLE	*41,*42,*43,*44
+
+ENABLE  *54,*55
+DISABLE *56
+! _ST_NOZZLE_SEL >>>>>
+?if SCMP $OP_ST_NOZZLE_SEL YES
+ENABLE	ENT
+! _DEV_BLD_SAFE >>>>>
+?elseif SCMP $OP_DEV_BLD_SAFE YES
+ENABLE	ENT
+! _DEV_BLD_SAFE <<<<<
+! _CUT_POS_CHECK >>>>>
+?elseif SCMP $OP_CUT_POS_CHECK YES
+ENABLE	ENT
+! _CUT_POS_CHECK <<<<<
+! _FRAME_BCR >>>>>
+?elseif SCMP $OP_BCR_FRM YES
+?if SCMP $BCR_READER_POS ALL
+ENABLE	ENT
+?endif
+! _FRAME_BCR <<<<<
+! _HADJ_AFTER_KC >>>>>
+?elseif SCMP $OP_HADJ_AFTER_KC YES
+ENABLE	ENT
+! _HADJ_AFTER_KC <<<<<
+! _US_BLADE >>>>>
+?elseif SCMP $OP_US_BLADE1 YES
+ENABLE	ENT
+?elseif SCMP $OP_US_BLADE2 YES
+ENABLE	ENT
+! _US_BLADE <<<<<
+! _SEL_SHW_NZL_ANGLE_MULTI >>>>>
+?elseif SCMP $SEL_SHW_NZL_ANGLE YES
+ENABLE	ENT
+! _SEL_SHW_NZL_ANGLE_MULTI <<<<<
+?else
+DISABLE	ENT
+?endif
+! _ST_NOZZLE_SEL <<<<<
+
+! _PASSWORD_ID >>>>>
+ENABLE	*80,*81
+! _PASSWORD_ID <<<<<
+
+@FIELD.JAPANESE
+^L00,,  5,  0, 1100,  40,"特殊仕様  (3.1.9)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+! _ST_NOZZLE_SEL >>>>>
+?if SCMP $OP_ST_NOZZLE_SEL YES
+^F02,^F01,110, 70, 470,  80,"S/T部ノズル切り替え",
+?endif
+! _ST_NOZZLE_SEL <<<<<
+
+! _DEV_BLD_SAFE >>>>>
+?if SCMP $OP_DEV_BLD_SAFE YES
+^F03,^F01,110,155, 470,  70,"ブレード設定",
+^L01,^F03,120,195, 225,  20,"磨耗チェック余裕量",
+?endif
+! _DEV_BLD_SAFE <<<<<
+
+! _CUT_POS_CHECK >>>>>
+?if SCMP $OP_CUT_POS_CHECK YES
+^F04,^F01,110,230, 470, 130,"指定カットライン数でのカット位置確認",
+^L02,^F04,120,260, 400,  20,"カットライン数を設定してください。",
+?endif
+! _CUT_POS_CHECK <<<<<
+
+! _FRAME_BCR >>>>>
+?if SCMP $OP_BCR_FRM YES
+?if SCMP $BCR_READER_POS ALL
+^F05,^F01,110,365, 470,  80,"バーコード貼り付け位置",
+?endif
+?endif
+! _FRAME_BCR <<<<<
+
+! _HADJ_AFTER_KC >>>>>
+?if SCMP $OP_HADJ_AFTER_KC YES
+^F06,^F01,110,450, 470,  80,"ヘアライン合わせ後カーフチェック",
+?endif
+! _HADJ_AFTER_KC <<<<<
+
+! _SEL_SHW_NZL_ANGLE_MULTI >>>>> 超音波ブレードの表示をずらします
+! _US_BLADE >>>>>
+!?if SCMP $OP_US_BLADE1 YES
+!^F08,^F01,440, 30,410,125,"超音波ブレード",
+!^K01,^F08,450, 50,200, 40,"超音波機能",US_PASS:0,S,"YES","NO",,0,,
+!^L07,^F08,450, 95,170, 20,"振幅(Z1)",
+!?if SCMP $OP_US_BLADE2 YES
+!^L08,^F08,450,125,170, 20,"振幅(Z2)",
+!?endif
+!?elseif SCMP $OP_US_BLADE2 YES
+!^F08,^F01,440, 30,410,125,"超音波ブレード",
+!^K01,^F08,450, 50,200, 40,"超音波機能",US_PASS:0,S,"YES","NO",,0,,
+!^L08,^F08,450,125,170, 20,"振幅(Z2)",
+!?endif
+! _US_BLADE <<<<<
+! _US_BLADE >>>>>
+?if SCMP $OP_US_BLADE1 YES
+^F07,^F01,595, 70, 470,  95,"超音波ブレード",
+^K01,^F07,605, 90, 225,  40,"超音波機能",US_PASS:0,S,"YES","NO",,0,,
+^L03,^F07,605,135, 195,  20,"振幅(Z1)",
+?if SCMP $OP_US_BLADE2 YES
+^L04,^F07,880,135, 195,  20,"(Z2)",
+?endif
+?elseif SCMP $OP_US_BLADE2 YES
+^F07,^F01,595, 70, 470,  95,"超音波ブレード",
+^K01,^F07,605, 90, 225,  40,"超音波機能",US_PASS:0,S,"YES","NO",,0,,
+^L03,^F07,605,135, 195,  20,"振幅(Z2)",
+?endif
+! _US_BLADE <<<<<
+! _SEL_SHW_NZL_ANGLE_MULTI <<<<<
+
+! _SEL_SHW_NZL_ANGLE_MULTI >>>>>
+?if SCMP $SEL_SHW_NZL_ANGLE YES
+^F08,^F01,595,170, 470, 370,"多方向ノズル",
+
+^F09,^F08,600,185, 225, 155,"Ch1",
+^L05,^F08,670,200,  30,  20,"Z1",
+^L06,^F08,630,225,  20,  20,"3",
+^L07,^F08,630,265,  20,  20,"4",
+^L08,^F08,630,305,  20,  20,"5",
+^L09,^F08,785,200,  30,  20,"Z2",
+^L10,^F08,745,225,  20,  20,"3",
+^L11,^F08,745,265,  20,  20,"4",
+^L12,^F08,745,305,  20,  20,"5",
+
+^F10,^F08,830,185, 225, 155,"Ch2",
+^L13,^F08,900,200,  30,  20,"Z1",
+^L14,^F08,860,225,  20,  20,"3",
+^L15,^F08,860,265,  20,  20,"4",
+^L16,^F08,860,305,  20,  20,"5",
+^L17,^F08,1015,200,  30,  20,"Z2",
+^L18,^F08,975,225,  20,  20,"3",
+^L19,^F08,975,265,  20,  20,"4",
+^L20,^F08,975,305,  20,  20,"5",
+
+^F11,^F08,600,340, 225, 155,"Ch3",
+^L21,^F08,670,355,  30,  20,"Z1",
+^L22,^F08,630,380,  20,  20,"3",
+^L23,^F08,630,420,  20,  20,"4",
+^L24,^F08,630,460,  20,  20,"5",
+^L25,^F08,785,355,  30,  20,"Z2",
+^L26,^F08,745,380,  20,  20,"3",
+^L27,^F08,745,420,  20,  20,"4",
+^L28,^F08,745,460,  20,  20,"5",
+
+^F12,^F08,830,340, 225, 155,"Ch4",
+^L29,^F08,900,355,  30,  20,"Z1",
+^L30,^F08,860,380,  20,  20,"3",
+^L31,^F08,860,420,  20,  20,"4",
+^L32,^F08,860,460,  20,  20,"5",
+^L33,^F08,1015,355,  30,  20,"Z2",
+^L34,^F08,975,380,  20,  20,"3",
+^L35,^F08,975,420,  20,  20,"4",
+^L36,^F08,975,460,  20,  20,"5",
+
+^L37,^F08,600,510, 455,  20,"*軸設定が全てOFFの場合、ノズル角度は4時に設定されます",FONT1
+?endif
+! _SEL_SHW_NZL_ANGLE_MULTI <<<<<
+
+! _AE_MONITOR >>>>>
+?if SCMP $OP_M_AE YES
+^B11,^F01,1118, 50, 134,  70,"AEセンサー",FONT1
+?endif
+! _AE_MONITOR <<<<<
+! _MONITOR >>>>>
+?if SCMP $OP_MONITOR YES
+^B12,^F01,1118,128, 134,  70,"監視ルール",FONT1
+?endif
+! _MONITOR <<<<<
+!>>>_DATA_COLLECTION
+?if SCMP $OP_DC YES
+^B13,^F01,1118,206, 134,  70,"ウェーハ形状設定",FONT1
+?endif
+!<<<_DATA_COLLECTION
+
+! _HEIGHT_ORDER >>>
+?if SCMP $OP_HEIGHT_ORDER YES
+^B14,^F01,1118,284, 134,  70,"LSD",FONT1
+?endif
+! _HEIGHT_ORDER <<<
+
+@FIELD
+^L00,,  5,  0, 1100,  40,"User Special     (3.1.9)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+! _ST_NOZZLE_SEL >>>>>
+?if SCMP $OP_ST_NOZZLE_SEL YES
+^F02,^F01,110, 70, 470,  80,"S/T Nozzle Select",
+?endif
+! _ST_NOZZLE_SEL <<<<<
+
+! _DEV_BLD_SAFE >>>>>
+?if SCMP $OP_DEV_BLD_SAFE YES
+^F03,^F01,110,155, 470,  70,"Blade Setting",
+^L38,^F03, 30,140, 200,  20,"Clearance between",
+^L39,^F03, 30,160, 220,  20,"Flange and work surface",
+?endif
+! _DEV_BLD_SAFE <<<<<
+
+! _CUT_POS_CHECK >>>>>
+?if SCMP $OP_CUT_POS_CHECK YES
+^F04,^F01,110,230, 470, 130,"Confirmation of a cut position",
+^L02,^F04,120,260, 400,  20,"Please set the number of the cutlines.",
+?endif
+! _CUT_POS_CHECK <<<<<
+
+! _FRAME_BCR >>>>>
+?if SCMP $OP_BCR_FRM YES
+?if SCMP $BCR_READER_POS ALL
+^F05,^F01,110,365, 470,  80,"Bar-code pasting position",
+?endif
+?endif
+! _FRAME_BCR <<<<<
+
+! _HADJ_AFTER_KC >>>>>
+?if SCMP $OP_HADJ_AFTER_KC YES
+^F06,^F01,110,450, 470,  80,"Kerf check after manual hairline adj.",
+?endif
+! _HADJ_AFTER_KC <<<<<
+
+! _SEL_SHW_NZL_ANGLE_MULTI >>>>> 超音波ブレードの表示をずらします
+! _US_BLADE >>>>>
+!?if SCMP $OP_US_BLADE1 YES
+!^F08,^F01,440, 30,410,125,"Ultrasonic blade",
+!^K01,^F08,450, 50,200, 40,"Function",US_PASS:0,S,"YES","NO",,0,,
+!^L07,^F08,450, 95,170, 20,"Amplitude(Z1)",
+!?if SCMP $OP_US_BLADE2 YES
+!^L08,^F08,450,125,170, 20,"Amplitude(Z2)",
+!?endif
+!?elseif SCMP $OP_US_BLADE2 YES
+!^F08,^F01,440, 30,410,125,"Ultrasonic blade",
+!^K01,^F08,450, 50,200, 40,"Function",US_PASS:0,S,"YES","NO",,0,,
+!^L08,^F08,450,125,170, 20,"Amplitude(Z2)",
+!?endif
+! _US_BLADE <<<<<
+! _US_BLADE >>>>>
+?if SCMP $OP_US_BLADE1 YES
+^F07,^F01,595, 70, 470,  95,"Ultrasonic blade",
+^K01,^F07,605, 90, 225,  40,"Function",US_PASS:0,S,"YES","NO",,0,,
+^L03,^F07,605,135, 195,  20,"Amplitude(Z1)",
+?if SCMP $OP_US_BLADE2 YES
+^L04,^F07,880,135, 195,  20,"(Z2)",
+?endif
+?elseif SCMP $OP_US_BLADE2 YES
+^F13,^F01,440, 30, 410, 125,"Ultrasonic blade",
+^K01,^F07,605, 90, 225,  40,"Function",US_PASS:0,S,"YES","NO",,0,,
+^L03,^F07,605,135, 195,  20,"Amplitude(Z2)",
+?endif
+! _US_BLADE <<<<<
+! _SEL_SHW_NZL_ANGLE_MULTI <<<<<
+
+! _SEL_SHW_NZL_ANGLE_MULTI >>>>>
+?if SCMP $SEL_SHW_NZL_ANGLE YES
+^F08,^F01,595,170, 470, 370,"Multidirectional Nozzle",
+
+^F09,^F08,600,185, 225, 155,"Ch1",
+^L05,^F08,670,200,  30,  20,"Z1",
+^L06,^F08,630,225,  20,  20,"3",
+^L07,^F08,630,265,  20,  20,"4",
+^L08,^F08,630,305,  20,  20,"5",
+^L09,^F08,785,200,  30,  20,"Z2",
+^L10,^F08,745,225,  20,  20,"3",
+^L11,^F08,745,265,  20,  20,"4",
+^L12,^F08,745,305,  20,  20,"5",
+
+^F10,^F08,830,185, 225, 155,"Ch2",
+^L13,^F08,900,200,  30,  20,"Z1",
+^L14,^F08,860,225,  20,  20,"3",
+^L15,^F08,860,265,  20,  20,"4",
+^L16,^F08,860,305,  20,  20,"5",
+^L17,^F08,1015,200,  30,  20,"Z2",
+^L18,^F08,975,225,  20,  20,"3",
+^L19,^F08,975,265,  20,  20,"4",
+^L20,^F08,975,305,  20,  20,"5",
+
+^F11,^F08,600,340, 225, 155,"Ch3",
+^L21,^F08,670,355,  30,  20,"Z1",
+^L22,^F08,630,380,  20,  20,"3",
+^L23,^F08,630,420,  20,  20,"4",
+^L24,^F08,630,460,  20,  20,"5",
+^L25,^F08,785,355,  30,  20,"Z2",
+^L26,^F08,745,380,  20,  20,"3",
+^L27,^F08,745,420,  20,  20,"4",
+^L28,^F08,745,460,  20,  20,"5",
+
+^F12,^F08,830,340, 225, 155,"Ch4",
+^L29,^F08,900,355,  30,  20,"Z1",
+^L30,^F08,860,380,  20,  20,"3",
+^L31,^F08,860,420,  20,  20,"4",
+^L32,^F08,860,460,  20,  20,"5",
+^L33,^F08,1015,355,  30,  20,"Z2",
+^L34,^F08,975,380,  20,  20,"3",
+^L35,^F08,975,420,  20,  20,"4",
+^L36,^F08,975,460,  20,  20,"5",
+
+^L40,^F08,450,460, 400,  20,"*caution:If you set it ALL OFF",FONT1
+^L41,^F08,450,480, 400,  20," water flow from 4 o'clock of the axis ",FONT1
+?endif
+! _SEL_SHW_NZL_ANGLE_MULTI <<<<<
+
+! _AE_MONITOR >>>>>
+?if SCMP $OP_M_AE YES
+^B11,^F01,872, 20,134, 70,"AE_Sensor",FONT1
+?endif
+! _AE_MONITOR <<<<<
+! _MONITOR >>>>>
+?if SCMP $OP_MONITOR YES
+^B12,^F01,872,100,134, 70,"Monitoring_Rules",FONT1
+?endif
+! _MONITOR <<<<<
+!>>>_DATA_COLLECTION
+?if SCMP $OP_DC YES
+^B13,^F01,872,180,134, 70,"WaferSahpes",FONT1
+?endif
+!<<<_DATA_COLLECTION
+
+! _HEIGHT_ORDER >>>
+?if SCMP $OP_HEIGHT_ORDER YES
+^B14,^F01,872,260,134, 70,"LSD",FONT1
+?endif
+! _HEIGHT_ORDER <<<
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,0,$TITLE_C,5,$TITLE_BACK_C
+
+!Enter
+! _ST_NOZZLE_SEL >>>>>
+?if SCMP $OP_ST_NOZZLE_SEL YES
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+! _DEV_BLD_SAFE >>>>>
+?elseif SCMP $OP_DEV_BLD_SAFE YES
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+! _DEV_BLD_SAFE <<<<<
+! _CUT_POS_CHECK >>>>>
+?elseif SCMP $OP_CUT_POS_CHECK YES
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+! _CUT_POS_CHECK <<<<<
+! _FRAME_BCR >>>>>
+?elseif SCMP $OP_BCR_FRM YES
+?if SCMP $BCR_READER_POS ALL
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+?endif
+! _FRAME_BCR <<<<<
+! _HADJ_AFTER_KC >>>>>
+?elseif SCMP $OP_HADJ_AFTER_KC YES
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+! _HADJ_AFTER_KC <<<<<
+! _US_BLADE >>>>>
+?elseif SCMP $OP_US_BLADE1 YES
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+?elseif SCMP $OP_US_BLADE2 YES
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+! _US_BLADE <<<<<
+! _SEL_SHW_NZL_ANGLE_MULTI >>>>>
+?elseif SCMP $SEL_SHW_NZL_ANGLE YES
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+! _SEL_SHW_NZL_ANGLE_MULTI <<<<<
+?endif
+! _ST_NOZZLE_SEL <<<<<
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+! _ST_NOZZLE_SEL >>>>>
+?if SCMP $OP_ST_NOZZLE_SEL YES
+^C01,^F02,285,100, 285, 110,ST_NOZZLE_SELECT:0,S,9,*,,35,,,,0
+^D01,^C01,"Hi-Press","HI_PRESS"
+^D02,^C01,"Mixed Fluid","MIX_FLUID"
+?endif
+! _ST_NOZZLE_SEL <<<<<
+
+! _DEV_BLD_SAFE >>>>>
+?if SCMP $OP_DEV_BLD_SAFE YES
+^T01,^F04,375,190, 100,  25,DEV_BLADE_SAFE:0,N,7.3,MM,0,,,GE=0,
+^L01,^F04,490,200,  45,  20,MM[0]:0,
+?endif
+! _DEV_BLD_SAFE <<<<<
+
+! _CUT_POS_CHECK >>>>>
+?if SCMP $OP_CUT_POS_CHECK YES
+^L03,^F05,145,290,  45,  20,"CH1:",
+^L04,^F05,340,290,  45,  20,"CH2:",
+^L05,^F05,145,330,  45,  20,"CH3:",
+^L06,^F05,340,330,  45,  20,"CH4:",
+^T02,^F05,205,285,  65,  25,CUT_LINE_CHECK[0]:0,N,2,*,0,,RYL,GE=0,,
+^T03,^F05,400,285,  65,  25,CUT_LINE_CHECK[1]:0,N,2,*,0,,RYL,GE=0,,
+^T04,^F05,205,325,  65,  25,CUT_LINE_CHECK[2]:0,N,2,*,0,,RYL,GE=0,,
+^T05,^F05,400,325,  65,  25,CUT_LINE_CHECK[3]:0,N,2,*,0,,RYL,GE=0,,
+?endif
+! _CUT_POS_CHECK <<<<<
+
+! _FRAME_BCR >>>>>
+?if SCMP $OP_BCR_FRM YES
+?if SCMP $BCR_READER_POS ALL
+^C02,^F05,285,395, 285, 110,BCR_CODE_POS:0,S,5,*,,35,,,,0
+^D01,^C02,"FRONT",
+^D02,^C02,"SIDE",
+?endif
+?endif
+! _FRAME_BCR <<<<<
+
+! _HADJ_AFTER_KC >>>>>
+?if SCMP $OP_HADJ_AFTER_KC YES
+^C03,^F06,285,480, 285, 140,DEV_HADJ_AFTER_KC:0,S,7,*,,35,,,,0
+^D01,^C03,"COMMON",
+^D02,^C03,"YES",
+^D03,^C03,"NO",
+?endif
+! _HADJ_AFTER_KC <<<<<
+
+! _SEL_SHW_NZL_ANGLE_MULTI >>>>> 超音波ブレードの表示をずらします
+! _US_BLADE >>>>>
+!?if SCMP $OP_US_BLADE1 YES
+!^T07,^F08,660, 90,100, 25,US_AMP_VAL[0]:0,N,7.4,MM,0,,RYL,GE=100,LE=#US_AMP_MAX[0],
+!^L07,^F08,770,100, 40, 20,MM[0]:0,
+!?endif
+!?if SCMP $OP_US_BLADE2 YES
+!^T08,^F08,660,120,100, 25,US_AMP_VAL[1]:0,N,7.4,MM,0,,RYL,GE=100,LE=#US_AMP_MAX[1],
+!^L08,^F08,770,130, 40, 20,MM[0]:0,
+!?endif
+! _US_BLADE <<<<<
+! _US_BLADE >>>>>
+?if SCMP $OP_US_BLADE1 YES
+^T07,^F08,755,130,  80,  25,US_AMP_VAL[0]:0,N,7.4,MM,0,,RYL,GE=100,LE=#US_AMP_MAX[0],
+^L07,^F08,840,140,  30,  20,MM[0]:0,
+?if SCMP $OP_US_BLADE2 YES
+^T08,^F08,940,130,  80,  25,US_AMP_VAL[1]:0,N,7.4,MM,0,,RYL,GE=100,LE=#US_AMP_MAX[1],
+^L08,^F08,1030,140,  30,  20,MM[0]:0,
+?endif
+?elseif SCMP $OP_US_BLADE2 YES
+^T07,^F08,755,130,  80,  25,US_AMP_VAL[1]:0,N,7.4,MM,0,,RYL,GE=100,LE=#US_AMP_MAX[0],
+^L07,^F08,840,140,  30,  20,MM[0]:0,
+?endif
+! _US_BLADE <<<<<
+! _SEL_SHW_NZL_ANGLE_MULTI <<<<<
+
+! _SEL_SHW_NZL_ANGLE_MULTI >>>>>
+?if SCMP $SEL_SHW_NZL_ANGLE YES
+!^F10,^F01,440,130,410,370,"多方向ノズル",
+
+!^F11,^F10,445,150,200,155,"Ch1",
+!^L11,^F10,505,165, 30, 20,"Z1",
+!^L12,^F10,470,190, 20, 20,"3",
+^K10,^F10,665,215,  45,  40,"",NZL_MULTI_Z1_3[0]:0,N,1,0,,0,,
+!^L13,^F10,470,230, 20, 20,"4",
+^K11,^F10,665,255,  45,  40,"",NZL_MULTI_Z1_4[0]:0,N,1,0,,0,,
+!^L14,^F10,470,270, 20, 20,"5",
+^K12,^F10,665,295,  45,  40,"",NZL_MULTI_Z1_5[0]:0,N,1,0,,0,,
+!^L15,^F10,605,165, 30, 20,"Z2",
+!^L16,^F10,570,190, 20, 20,"3",
+^K13,^F10,780,215,  45,  40,"",NZL_MULTI_Z2_3[0]:0,N,1,0,,0,,
+!^L17,^F10,570,230, 20, 20,"4",
+^K14,^F10,780,255,  45,  40,"",NZL_MULTI_Z2_4[0]:0,N,1,0,,0,,
+!^L18,^F10,570,270, 20, 20,"5",
+^K15,^F10,780,295,  45,  40,"",NZL_MULTI_Z2_5[0]:0,N,1,0,,0,,
+
+!^F12,^F10,645,150,200,155,"Ch2",
+!^L19,^F10,705,165, 30, 20,"Z1",
+!^L20,^F10,670,190, 20, 20,"3",
+^K20,^F10,890,215,  45,  40,"",NZL_MULTI_Z1_3[1]:0,N,1,0,,0,,
+!^L21,^F10,670,230, 20, 20,"4",
+^K21,^F10,890,255,  45,  40,"",NZL_MULTI_Z1_4[1]:0,N,1,0,,0,,
+!^L22,^F10,670,270, 20, 20,"5",
+^K22,^F10,890,295,  45,  40,"",NZL_MULTI_Z1_5[1]:0,N,1,0,,0,,
+!^L23,^F10,805,165, 30, 20,"Z2",
+!^L24,^F10,770,190, 20, 20,"3",
+^K23,^F10,1005,215,  45,  40,"",NZL_MULTI_Z2_3[1]:0,N,1,0,,0,,
+!^L25,^F10,770,230, 20, 20,"4",
+^K24,^F10,1005,255,  45,  40,"",NZL_MULTI_Z2_4[1]:0,N,1,0,,0,,
+!^L26,^F10,770,270, 20, 20,"5",
+^K25,^F10,1005,295,  45,  40,"",NZL_MULTI_Z2_5[1]:0,N,1,0,,0,,
+
+!^F13,^F10,445,305,200,155,"Ch3",
+!^L11,^F10,505,320, 30, 20,"Z1",
+!^L12,^F10,470,345, 20, 20,"3",
+^K10,^F10,665,370,  45,  40,"",NZL_MULTI_Z1_3[2]:0,N,1,0,,0,,
+!^L13,^F10,470,385, 20, 20,"4",
+^K11,^F10,665,410,  45,  40,"",NZL_MULTI_Z1_4[2]:0,N,1,0,,0,,
+!^L14,^F10,470,425, 20, 20,"5",
+^K12,^F10,665,450,  45,  40,"",NZL_MULTI_Z1_5[2]:0,N,1,0,,0,,
+!^L15,^F10,605,320, 30, 20,"Z2",
+!^L16,^F10,570,345, 20, 20,"3",
+^K13,^F10,780,370,  45,  40,"",NZL_MULTI_Z2_3[2]:0,N,1,0,,0,,
+!^L17,^F10,570,385, 20, 20,"4",
+^K14,^F10,780,410,  45,  40,"",NZL_MULTI_Z2_4[2]:0,N,1,0,,0,,
+!^L18,^F10,570,425, 20, 20,"5",
+^K15,^F10,780,450,  45,  40,"",NZL_MULTI_Z2_5[2]:0,N,1,0,,0,,
+
+!^F14,^F10,645,305,200,155,"Ch4",
+!^L19,^F10,705,320, 30, 20,"Z1",
+!^L20,^F10,670,345, 20, 20,"3",
+^K20,^F10,890,370,  45,  40,"",NZL_MULTI_Z1_3[3]:0,N,1,0,,0,,
+!^L21,^F10,670,385, 20, 20,"4",
+^K21,^F10,890,410,  45,  40,"",NZL_MULTI_Z1_4[3]:0,N,1,0,,0,,
+!^L22,^F10,670,425, 20, 20,"5",
+^K22,^F10,890,450,  45,  40,"",NZL_MULTI_Z1_5[3]:0,N,1,0,,0,,
+!^L23,^F10,805,320, 30, 20,"Z2",
+!^L24,^F10,770,345, 20, 20,"3",
+^K23,^F10,1005,370,  45,  40,"",NZL_MULTI_Z2_3[3]:0,N,1,0,,0,,
+!^L25,^F10,770,385, 20, 20,"4",
+^K24,^F10,1005,410,  45,  40,"",NZL_MULTI_Z2_4[3]:0,N,1,0,,0,,
+!^L26,^F10,770,425, 20, 20,"5",
+^K25,^F10,1005,450,  45,  40,"",NZL_MULTI_Z2_5[3]:0,N,1,0,,0,,
+?endif
+! _SEL_SHW_NZL_ANGLE_MULTI <<<<<
+
+@FKEY
+^*54,MENU $DEVSDF1
+^ENT,UPDATE_VM,%%2 W,SECSEVT 72
+
+^B16,=^*54
+^B15,=^ENT
+! _AE_MONITOR >>>>>
+^B11,MENU MENU31SP_AE.SDF
+! _AE_MONITOR <<<<<
+! _MONITOR >>>>>
+^B12,MENU MENU31SP_MONITOR.SDF
+! _MONITOR <<<<<
+!>>>_DATA_COLLECTION
+^B13,MENU MENU31SP_SHAPE.SDF
+!<<<_DATA_COLLECTION
+
+! _HEIGHT_ORDER >>>
+?if SCMP $OP_HEIGHT_ORDER YES
+^B14,%%0 USpecial MENU319LSD.SDF, MENU MENU319LSD.SDF
+?endif
+! _HEIGHT_ORDER <<<
+
+@END

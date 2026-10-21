@@ -1,0 +1,49 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>K0674: Z軸的校正值過大。（超過±50μm）<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>檢出內容</h4></th>
+				<td width="500">依照刀痕檢測參數3畫面［3.1.8.4］的『Bevel切割』的設定，通過Z軸的上下自動校正刀痕寬度時，Z軸的校正量超出了『有效允許值』</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>檢測時機</h4></th>
+				<td width="500">在執行刀痕檢測時檢測</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>檢出後機器的動作</h4></th>
+				<td width="500">刀痕檢測停止。X軸在顯微鏡下待機（暫停狀態）</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>異常內容及<br/>確認部位</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">異常情況</th>
+							<th width="150">原因</th>
+							<th width="150">處理</th>
+						</tr>
+						<tr>
+							<td rowspan="2">故障頻繁發生</td>
+							<td>刀片尖端及側面狀態較差</td>
+							<td>重新進行預切割</td>
+						</tr>
+						<tr>
+							<td>刀痕檢測參數3畫面［3.1.8.4］的『Bevel切割』的設定不合適</td>
+							<td>修改刀痕檢測參數3畫面［3.1.8.4］的『Bevel切割』的設定</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>故障發生後的<br/>恢復步驟</h4></th>
+				<td width="500">（1）取消警報後顯示故障排除（刀痕檢測）畫面<br/>（2）依照故障排除畫面的指示進行作業</td>
+			</tr>
+		</table>
+	</body>
+</html>

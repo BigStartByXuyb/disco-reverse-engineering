@@ -1,0 +1,54 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>V1025: 下部操作架加工物真空故障。<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>检出内容</h4></th>
+				<td width="500">下臂真空设置为ON后，真空传感器测定值不能到达设定值<br/>真空ON/OFF通过传感器临界值设定画面[6.6]的『下臂下限值』判断。</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>检测时机</h4></th>
+				<td width="500">下臂的加工物真空ON时检测</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>检出后机器的动作</h4></th>
+				<td width="500">搬运停止</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>异常内容及<br/>确认部位</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">异常情况</th>
+							<th width="150">原因</th>
+							<th width="150">处理</th>
+						</tr>
+						<tr>
+							<td rowspan="2">真空压力充分，但仍然发生了故障</td>
+							<td>真空下限值的设定不良</td>
+							<td>修改“下臂下限值”</td>
+						</tr>
+						<tr>
+							<td>传感器不良</td>
+							<td>更换传感器</td>
+						</tr>
+						<tr>
+							<td>真空动作不正常</td>
+							<td>真空设备堵塞</td>
+							<td>更换真空设备</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>错误发生后的<br/>恢复步骤</h4></th>
+				<td width="500">（1）取消警报后显示故障排除（搬运）画面<br/>（2）依照故障排除画面的指示进行作业</td>
+			</tr>
+		</table>
+	</body>
+</html>

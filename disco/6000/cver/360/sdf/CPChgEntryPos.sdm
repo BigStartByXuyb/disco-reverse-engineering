@@ -1,0 +1,79 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=MENUKEY
+!
+!ボタンのみ記述する事
+!
+!	＜制限＞
+!	ボタン  ：１０
+!	フレーム：１
+!
+@FIELD
+^L1,,   5,  1, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L2,,   5,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L3,,1105,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L4,,1265,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L5,,   5,170, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+
+!F1
+^B01,^F01,  58,  15, 134,  70,"",FONT7,
+!F2
+^B02,^F01, 228,  15, 134,  70,"",FONT7,
+!F3
+^B03,^F01, 398,  15, 134,  70,"",FONT7,
+!ADJ Window,F4
+^B04,^F01, 568,  15, 134,  70,"",FONT7,20020,1004
+!F5
+^B05,^F01, 738,  15, 134,  70,"",FONT7,
+!SP1
+^B101,^F1, 908,  15, 134,  70,"",FONT7
+!F6
+^B06,^F01,  58,  90, 134,  70,"",FONT7,
+!Light,F7
+^B07,^F01, 228,  90, 134,  70,"",FONT7,20560,1007
+!Focus,F8
+^B08,^F01, 398,  90, 134,  70,"",FONT7,20460,1008
+!F9
+^B09,^F01, 568,  90, 134,  70,"",FONT7,
+!Change Magnif,F10
+^B10,^F01, 738,  90, 134,  70,"",FONT7,20190,1010
+!SP2
+^B102,^F1, 908,  90, 134,  70,"",FONT7,
+
+! ここに追加ボタン
+
+!
+!  該当ボタンの処理を記述
+!
+@FKEY
+! ＾B101,^B102ボタンは　^B101,=^*0A,^B102,=^*0B で定義
+
+!^*01,
+!^*02,
+!^*03,
+^*04,DLLNORTN TargetViewDll ExitTargetView,MENU TARGETW.SDF
+!W=2によって、TEACHはWMAutoで、THETAはMAutoで起動します。
+!^*05,
+!^*06,
+!普通に押すとLIGHT.SDFへ 長押しで自動光量 自動光量中に押すと自動光量モード切替
+^*07,NCMP #AUTO_L_FLAG 0 && %%0 KeepDown "" "LIGHT AUTO" "W=2",DLLNORTN TargetViewDll ExitTargetView, MENU LIGHT.SDF || DLLNORTN TargetViewDll ExitTargetView, NSET AUTO_L_FLAG 2
+^*08,%%0 KeepDown "" "FOCUS SUPER 50000 #FOCUS_LONG" "W=0",DLLNORTN TargetViewDll ExitTargetView, MENU FOCUS.SDF
+!^*09,
+^*10,DLLNORTN CMN WMAuto "DISP MAG TGL"
+
+
+
+!^B01,=^*01
+!^B02,=^*02
+!^B03,=^*03
+^B04,=^*04
+!^B05,=^*05
+!^B06,=^*06
+^B07D,=^*07
+^B08D,=^*08
+!^B09,=^*09
+^B10,=^*10
+
+
+@END
+

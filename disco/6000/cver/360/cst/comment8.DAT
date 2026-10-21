@@ -1,0 +1,1555 @@
+@JAPANESE                                                                                           
+@ENGLISH                                                                                            
+@T_CHINESE                                                                                          
+@S_CHINESE                                                                                          
+@KOREAN                                                                                             
+G3500  僨僶僀僗僨乕僞庢摼婡擻偑桳岠偺偨傔丄僨僶僀僗僨乕僞傪峏怴偱偒傑偣傫丅                         
+G3500  Device data update disabled because shared folder function is ON.                            
+G3500  Device data update disabled because shared folder function is ON.                            
+G3500  Device data update disabled because shared folder function is ON.                            
+G3500  Device data update disabled because shared folder function is ON.                            
+G3501  儅僗僞夋憸偺搊榐偼1攞偺昞帵偱幚巤偟偰偔偩偝偄丅                                              
+G3501  Master registration should be done in x1 magnification.                                      
+G3501  Master registration should be done in x1 magnification.                                      
+G3501  Master registration should be done in x1 magnification.                                      
+G3501  Master registration should be done in x1 magnification.                                      
+G3502  UPS偑屘忈(廳屘忈)偟偰偄傑偡丅僨傿僗僐僇僗僞儅乕僄儞僕僯傾偵楢棈偟偰偔偩偝偄丅                
+G3502  UPS has broken down(Critical). Contact customer engineer.                                    
+G3502  UPS has broken down(Critical). Contact customer engineer.                                    
+G3502  UPS has broken down(Critical). Contact customer engineer.                                    
+G3502  UPS has broken down(Critical). Contact customer engineer.                                    
+G3503  UPS偑屘忈偟偰偄傑偡丅僨傿僗僐僇僗僞儅乕僄儞僕僯傾偵楢棈偟偰偔偩偝偄丅                        
+G3503  UPS has broken down. Contact customer engineer.                                              
+G3503  UPS has broken down. Contact customer engineer.                                              
+G3503  UPS has broken down. Contact customer engineer.                                              
+G3503  UPS has broken down. Contact customer engineer.                                              
+G3504  UPS偑寈崘忬懺偱偡丅僶僢僋傾僢僾弌棃側偄壜擻惈偑偁傝傑偡丅                                    
+G3504  UPS is warning level. It may not be possible to back up.                                     
+G3504  UPS is warning level. It may not be possible to back up.                                     
+G3504  UPS is warning level. It may not be possible to back up.                                     
+G3504  UPS is warning level. It may not be possible to back up.                                     
+G3505  UPS偺僶僢僥儕乕庻柦偑嬤偯偄偰偄傑偡丅僶僢僥儕乕岎姺傪悇彠偟傑偡丅                            
+G3505  UPS battery's life is critical. Replacement is recommended.                                  
+G3505  UPS battery's life is critical. Replacement is recommended.                                  
+G3505  UPS battery's life is critical. Replacement is recommended.                                  
+G3505  UPS battery's life is critical. Replacement is recommended.                                  
+G3506  憰抲撪偵儚乕僋偑巆偭偰偄傑偡丅                                                               
+G3506  Workpiece left inside machine.                                                               
+G3506  Workpiece left inside machine.                                                               
+G3506  Workpiece left inside machine.                                                               
+G3506  Workpiece left inside machine.                                                               
+G3507  僨傿僗僋偺嬻偒梕検偑晄懌偟偰偄傑偡丅僔僗僥儉僀僯僔儍儖偟偰偔偩偝偄丅                         
+G3507  Insufficient disk space. Reinitialize.                                                       
+G3507  Insufficient disk space. Reinitialize.                                                       
+G3507  Insufficient disk space. Reinitialize.                                                       
+G3507  Insufficient disk space. Reinitialize.                                                       
+G3508  僨乕僞僼傽僀儖偑攋懝偟偰偄傑偡丅(0 bytes) 僔僗僥儉僀僯僔儍儖偟偰偔偩偝偄丅                   
+G3508  The data file is corrupted. (0 bytes) Reinitialize.                                          
+G3508  The data file is corrupted. (0 bytes) Reinitialize.                                          
+G3508  The data file is corrupted. (0 bytes) Reinitialize.                                          
+G3508  The data file is corrupted. (0 bytes) Reinitialize.                                          
+G3509  儂僗僩僐儅儞僪庴怣 S2F41                                                                     
+G3509  Received host command S2F41.                                                                 
+G3509  Received host command S2F41.                                                                 
+G3509  Received host command S2F41.                                                                 
+G3509  龋胶飘 目盖靛荐脚 S2F41                                                                      
+G3510  僠儍僢僋僥乕僽儖僗僋儔僽摦嶌傪奐巒偟傑偟偨丅                                                 
+G3510  Chuck table scrubbing operation started.                                                     
+G3510  Chuck table scrubbing operation started.                                                     
+G3510  Chuck table scrubbing operation started.                                                     
+G3510  Chuck table scrubbing operation started.                                                     
+G3511  僠儍僢僋僥乕僽儖僗僋儔僽摦嶌傪堦帪掆巭偟傑偟偨丅                                             
+G3511  Chuck table scrubbing operation paused.                                                      
+G3511  Chuck table scrubbing operation paused.                                                      
+G3511  Chuck table scrubbing operation paused.                                                      
+G3511  Chuck table scrubbing operation paused.                                                      
+G3512  僠儍僢僋僥乕僽儖僗僋儔僽摦嶌傪嵞奐偟傑偟偨丅                                                 
+G3512  Chuck table scrubbing operation resumed.                                                     
+G3512  Chuck table scrubbing operation resumed.                                                     
+G3512  Chuck table scrubbing operation resumed.                                                     
+G3512  Chuck table scrubbing operation resumed.                                                     
+G3513  僠儍僢僋僥乕僽儖僗僋儔僽摦嶌傪拞巭偟傑偟偨丅                                                 
+G3513  Chuck table scrubbing operation aborted.                                                     
+G3513  Chuck table scrubbing operation aborted.                                                     
+G3513  Chuck table scrubbing operation aborted.                                                     
+G3513  Chuck table scrubbing operation aborted.                                                     
+G3514  僠儍僢僋僥乕僽儖僗僋儔僽摦嶌傪廔椆偟傑偟偨丅                                                 
+G3514  Chuck table scrubbing operation completed.                                                   
+G3514  Chuck table scrubbing operation completed.                                                   
+G3514  Chuck table scrubbing operation completed.                                                   
+G3514  Chuck table scrubbing operation completed.                                                   
+G3515  傾僋僙僗儌乕僪傪曄峏偟傑偟偨 (AUTO)                                                          
+G3515  Access mode changed. (AUTO)                                                                  
+G3515  Access mode changed. (AUTO)                                                                  
+G3515  Access mode changed. (AUTO)                                                                  
+G3515  Access mode changed. (AUTO)                                                                  
+G3516  傾僋僙僗儌乕僪傪曄峏偟傑偟偨 (MANUAL)                                                        
+G3516  Access mode changed. (MANUAL)                                                                
+G3516  Access mode changed. (MANUAL)                                                                
+G3516  Access mode changed. (MANUAL)                                                                
+G3516  Access mode changed. (MANUAL)                                                                
+G3517  僇僙僢僩偺僪傾偑僆乕僾儞偝傟偰偄傑偣傫丅                                                     
+G3517  Cassette door is not open.                                                                   
+G3517  Cassette door is not open.                                                                   
+G3517  Cassette door is not open.                                                                   
+G3517  Cassette door is not open.                                                                   
+G3518  C/T偺庬椶偑堘偄傑偡丅C/T傪妋擣偟偰偔偩偝偄                                                   
+G3518  Different chuck table type. Check chuck table.                                               
+G3518  C/T type is different. Check C/T type.                                                       
+G3518  C/T type is different. Check C/T type.                                                       
+G3518  C/T type is different. Check C/T type.                                                       
+G3519  C/T僞僀僾僠僃僢僋傪幚巤偟偰偔偩偝偄丅                                                        
+G3519  Execute chuck table type check.                                                              
+G3519  Execute C/T type check.                                                                      
+G3519  Execute C/T type check.                                                                      
+G3519  Execute C/T type check.                                                                      
+G3520  僼僅乕僇僗偑晄惓妋偱偡丅岝検挷愡屻儕僩儔僀偟偰偔偩偝偄丅                                     
+G3520  Inaccurate focus. Retry after light intensity adjustment.                                    
+G3520  Inaccurate focus. Retry after lighting adjustment.                                           
+G3520  Inaccurate focus. Retry after lighting adjustment.                                           
+G3520  Inaccurate focus. Retry after lighting adjustment.                                           
+G3521  PJ偺惗惉偵幐攕偟傑偟偨                                                                       
+G3521  Failed to create PJ.                                                                         
+G3521  Failed to create PJ.                                                                         
+G3521  Failed to create PJ.                                                                         
+G3521  Failed to create PJ.                                                                         
+G3522  CJ偺惗惉偵幐攕偟傑偟偨                                                                       
+G3522  Failed to create CJ.                                                                         
+G3522  Failed to create CJ.                                                                         
+G3522  Failed to create CJ.                                                                         
+G3522  Failed to create CJ.                                                                         
+G3523  -- 6363 Reserved --                                                                          
+G3523  -- 6363 Reserved --                                                                          
+G3523  -- 6363 Reserved --                                                                          
+G3523  -- 6363 Reserved --                                                                          
+G3523  -- 6363 Reserved --                                                                          
+G3524  -- 6363 Reserved --                                                                          
+G3524  -- 6363 Reserved --                                                                          
+G3524  -- 6363 Reserved --                                                                          
+G3524  -- 6363 Reserved --                                                                          
+G3524  -- 6363 Reserved --                                                                          
+G3525  -- 6363 Reserved --                                                                          
+G3525  -- 6363 Reserved --                                                                          
+G3525  -- 6363 Reserved --                                                                          
+G3525  -- 6363 Reserved --                                                                          
+G3525  -- 6363 Reserved --                                                                          
+G3526  -- 6363 Reserved --                                                                          
+G3526  -- 6363 Reserved --                                                                          
+G3526  -- 6363 Reserved --                                                                          
+G3526  -- 6363 Reserved --                                                                          
+G3526  -- 6363 Reserved --                                                                          
+G3527  -- 6363 Reserved --                                                                          
+G3527  -- 6363 Reserved --                                                                          
+G3527  -- 6363 Reserved --                                                                          
+G3527  -- 6363 Reserved --                                                                          
+G3527  -- 6363 Reserved --                                                                          
+G3528  -- 6363 Reserved --                                                                          
+G3528  -- 6363 Reserved --                                                                          
+G3528  -- 6363 Reserved --                                                                          
+G3528  -- 6363 Reserved --                                                                          
+G3528  -- 6363 Reserved --                                                                          
+G3529  -- 6363 Reserved --                                                                          
+G3529  -- 6363 Reserved --                                                                          
+G3529  -- 6363 Reserved --                                                                          
+G3529  -- 6363 Reserved --                                                                          
+G3529  -- 6363 Reserved --                                                                          
+G3530  -- 6363 Reserved --                                                                          
+G3530  -- 6363 Reserved --                                                                          
+G3530  -- 6363 Reserved --                                                                          
+G3530  -- 6363 Reserved --                                                                          
+G3530  -- 6363 Reserved --                                                                          
+G3531  -- 6363 Reserved --                                                                          
+G3531  -- 6363 Reserved --                                                                          
+G3531  -- 6363 Reserved --                                                                          
+G3531  -- 6363 Reserved --                                                                          
+G3531  -- 6363 Reserved --                                                                          
+G3532  -- 6363 Reserved --                                                                          
+G3532  -- 6363 Reserved --                                                                          
+G3532  -- 6363 Reserved --                                                                          
+G3532  -- 6363 Reserved --                                                                          
+G3532  -- 6363 Reserved --                                                                          
+G3533  -- 6363 Reserved --                                                                          
+G3533  -- 6363 Reserved --                                                                          
+G3533  -- 6363 Reserved --                                                                          
+G3533  -- 6363 Reserved --                                                                          
+G3533  -- 6363 Reserved --                                                                          
+G3534  -- 6363 Reserved --                                                                          
+G3534  -- 6363 Reserved --                                                                          
+G3534  -- 6363 Reserved --                                                                          
+G3534  -- 6363 Reserved --                                                                          
+G3534  -- 6363 Reserved --                                                                          
+G3535  -- 6363 Reserved --                                                                          
+G3535  -- 6363 Reserved --                                                                          
+G3535  -- 6363 Reserved --                                                                          
+G3535  -- 6363 Reserved --                                                                          
+G3535  -- 6363 Reserved --                                                                          
+G3536  -- 6363 Reserved --                                                                          
+G3536  -- 6363 Reserved --                                                                          
+G3536  -- 6363 Reserved --                                                                          
+G3536  -- 6363 Reserved --                                                                          
+G3536  -- 6363 Reserved --                                                                          
+G3537  -- 6363 Reserved --                                                                          
+G3537  -- 6363 Reserved --                                                                          
+G3537  -- 6363 Reserved --                                                                          
+G3537  -- 6363 Reserved --                                                                          
+G3537  -- 6363 Reserved --                                                                          
+G3538  -- 6363 Reserved --                                                                          
+G3538  -- 6363 Reserved --                                                                          
+G3538  -- 6363 Reserved --                                                                          
+G3538  -- 6363 Reserved --                                                                          
+G3538  -- 6363 Reserved --                                                                          
+G3539  -- 6363 Reserved --                                                                          
+G3539  -- 6363 Reserved --                                                                          
+G3539  -- 6363 Reserved --                                                                          
+G3539  -- 6363 Reserved --                                                                          
+G3539  -- 6363 Reserved --                                                                          
+G3540  -- 6363 Reserved --                                                                          
+G3540  -- 6363 Reserved --                                                                          
+G3540  -- 6363 Reserved --                                                                          
+G3540  -- 6363 Reserved --                                                                          
+G3540  -- 6363 Reserved --                                                                          
+G3541  -- 6363 Reserved --                                                                          
+G3541  -- 6363 Reserved --                                                                          
+G3541  -- 6363 Reserved --                                                                          
+G3541  -- 6363 Reserved --                                                                          
+G3541  -- 6363 Reserved --                                                                          
+G3542  -- 6363 Reserved --                                                                          
+G3542  -- 6363 Reserved --                                                                          
+G3542  -- 6363 Reserved --                                                                          
+G3542  -- 6363 Reserved --                                                                          
+G3542  -- 6363 Reserved --                                                                          
+G3543  -- 6363 Reserved --                                                                          
+G3543  -- 6363 Reserved --                                                                          
+G3543  -- 6363 Reserved --                                                                          
+G3543  -- 6363 Reserved --                                                                          
+G3543  -- 6363 Reserved --                                                                          
+G3544  -- 6363 Reserved --                                                                          
+G3544  -- 6363 Reserved --                                                                          
+G3544  -- 6363 Reserved --                                                                          
+G3544  -- 6363 Reserved --                                                                          
+G3544  -- 6363 Reserved --                                                                          
+G3545  -- 6363 Reserved --                                                                          
+G3545  -- 6363 Reserved --                                                                          
+G3545  -- 6363 Reserved --                                                                          
+G3545  -- 6363 Reserved --                                                                          
+G3545  -- 6363 Reserved --                                                                          
+G3546  -- 6363 Reserved --                                                                          
+G3546  -- 6363 Reserved --                                                                          
+G3546  -- 6363 Reserved --                                                                          
+G3546  -- 6363 Reserved --                                                                          
+G3546  -- 6363 Reserved --                                                                          
+G3547  -- 6363 Reserved --                                                                          
+G3547  -- 6363 Reserved --                                                                          
+G3547  -- 6363 Reserved --                                                                          
+G3547  -- 6363 Reserved --                                                                          
+G3547  -- 6363 Reserved --                                                                          
+G3548  -- 6363 Reserved --                                                                          
+G3548  -- 6363 Reserved --                                                                          
+G3548  -- 6363 Reserved --                                                                          
+G3548  -- 6363 Reserved --                                                                          
+G3548  -- 6363 Reserved --                                                                          
+G3549  -- 6363 Reserved --                                                                          
+G3549  -- 6363 Reserved --                                                                          
+G3549  -- 6363 Reserved --                                                                          
+G3549  -- 6363 Reserved --                                                                          
+G3549  -- 6363 Reserved --                                                                          
+G3550  應掕柍岠偵愝掕偝傟偰偄傑偡丅僨僶僀僗僨乕僞傪妋擣偟偰偔偩偝偄丅                               
+G3550  Scan setting is disabled. Check device data.                                                 
+G3550  Scan setting is disabled. Check device data.                                                 
+G3550  Scan setting is disabled. Check device data.                                                 
+G3550  Scan setting is disabled. Check device data.                                                 
+G3551  ACVA (僄傾僇乕僥儞僶僉儏乕儉傾僔僗僩) 傪幚峴拞偱偡丅                                         
+G3551  ACVA (Air curtain vacuum assist) is in progress.                                             
+G3551  ACVA (Air curtain vacuum assist) is in progress.                                             
+G3551  ACVA (Air curtain vacuum assist) is in progress.                                             
+G3551  ACVA (Air curtain vacuum assist) is in progress.                                             
+G3552  ACVA (僄傾僇乕僥儞僶僉儏乕儉傾僔僗僩) 傪廔椆偟傑偟偨丅                                       
+G3552  ACVA (Air curtain vacuum assist) has finished.                                               
+G3552  ACVA (Air curtain vacuum assist) has finished.                                               
+G3552  ACVA (Air curtain vacuum assist) has finished.                                               
+G3552  ACVA (Air curtain vacuum assist) has finished.                                               
+G3553  僔僃乕僨傿儞僌曗惓傪奐巒偟傑偟偨丅                                                           
+G3553  Shading adjustment started.                                                                  
+G3553  Shading adjustment started.                                                                  
+G3553  Shading adjustment started.                                                                  
+G3553  Shading adjustment started.                                                                  
+G3554  僔僃乕僨傿儞僌曗惓傪廔椆偟傑偟偨丅                                                           
+G3554  Shading adjustment completed.                                                                
+G3554  Shading adjustment completed.                                                                
+G3554  Shading adjustment completed.                                                                
+G3554  Shading adjustment completed.                                                                
+G3555  僄傾僗僾儕儞僌偺崅偝偑鑷抣奜偱偡丅挷惍偟偰偔偩偝偄丅                                         
+G3555  Air spring height is out of range. Adjust it.                                                
+G3555  Air spring height is out of range. Adjust it.                                                
+G3555  Air spring height is out of range. Adjust it.                                                
+G3555  Air spring height is out of range. Adjust it.                                                
+G3556  僄傾僗僾儕儞僌帺摦挷惍傪奐巒偟傑偟偨丅                                                       
+G3556  Air spring auto adjustment started.                                                          
+G3556  Air spring auto adjustment started.                                                          
+G3556  Air spring auto adjustment started.                                                          
+G3556  Air spring auto adjustment started.                                                          
+G3557  僄傾僗僾儕儞僌帺摦挷惍傪廔椆偟傑偟偨丅                                                       
+G3557  Air spring auto adjustment completed.                                                        
+G3557  Air spring auto adjustment completed.                                                        
+G3557  Air spring auto adjustment completed.                                                        
+G3557  Air spring auto adjustment completed.                                                        
+G3558  -- DIS200 Reserved --                                                                        
+G3558  -- DIS200 Reserved --                                                                        
+G3558  -- DIS200 Reserved --                                                                        
+G3558  -- DIS200 Reserved --                                                                        
+G3558  -- DIS200 Reserved --                                                                        
+G3559  儗價儏乕儌乕僪偱僂僃乕僴忬懺傪妋擣偟偰偔偩偝偄丅                                             
+G3559  Check wafer state in review mode.                                                            
+G3559  -- DIS200 Reserved --                                                                        
+G3559  -- DIS200 Reserved --                                                                        
+G3559  -- DIS200 Reserved --                                                                        
+G3560  僟僀偺専抦悢偑愝掕偝傟偨抣埲壓偱偡丅嶣塭忬懺傪妋擣偟偰偔偩偝偄丅                             
+G3560  Number of detected die is below specified value. Check shooting state.                       
+G3560  -- DIS200 Reserved --                                                                        
+G3560  -- DIS200 Reserved --                                                                        
+G3560  -- DIS200 Reserved --                                                                        
+G3561  僷僢僪偺専抦悢偑愝掕偝傟偨抣埲壓偱偡丅嶣塭忬懺傪妋擣偟偰偔偩偝偄丅                           
+G3561  Number of detected pad is below specified value. Check shooting state.                       
+G3561  -- DIS200 Reserved --                                                                        
+G3561  -- DIS200 Reserved --                                                                        
+G3561  -- DIS200 Reserved --                                                                        
+G3562  -- DIS200 Reserved --                                                                        
+G3562  -- DIS200 Reserved --                                                                        
+G3562  -- DIS200 Reserved --                                                                        
+G3562  -- DIS200 Reserved --                                                                        
+G3562  -- DIS200 Reserved --                                                                        
+G3563  -- DIS200 Reserved --                                                                        
+G3563  -- DIS200 Reserved --                                                                        
+G3563  -- DIS200 Reserved --                                                                        
+G3563  -- DIS200 Reserved --                                                                        
+G3563  -- DIS200 Reserved --                                                                        
+G3564  -- DIS200 Reserved --                                                                        
+G3564  -- DIS200 Reserved --                                                                        
+G3564  -- DIS200 Reserved --                                                                        
+G3564  -- DIS200 Reserved --                                                                        
+G3564  -- DIS200 Reserved --                                                                        
+G3565  -- DIS200 Reserved --                                                                        
+G3565  -- DIS200 Reserved --                                                                        
+G3565  -- DIS200 Reserved --                                                                        
+G3565  -- DIS200 Reserved --                                                                        
+G3565  -- DIS200 Reserved --                                                                        
+G3566  -- DIS200 Reserved --                                                                        
+G3566  -- DIS200 Reserved --                                                                        
+G3566  -- DIS200 Reserved --                                                                        
+G3566  -- DIS200 Reserved --                                                                        
+G3566  -- DIS200 Reserved --                                                                        
+G3567  -- DIS200 Reserved --                                                                        
+G3567  -- DIS200 Reserved --                                                                        
+G3567  -- DIS200 Reserved --                                                                        
+G3567  -- DIS200 Reserved --                                                                        
+G3567  -- DIS200 Reserved --                                                                        
+G3568  -- DIS200 Reserved --                                                                        
+G3568  -- DIS200 Reserved --                                                                        
+G3568  -- DIS200 Reserved --                                                                        
+G3568  -- DIS200 Reserved --                                                                        
+G3568  -- DIS200 Reserved --                                                                        
+G3569  -- DIS200 Reserved --                                                                        
+G3569  -- DIS200 Reserved --                                                                        
+G3569  -- DIS200 Reserved --                                                                        
+G3569  -- DIS200 Reserved --                                                                        
+G3569  -- DIS200 Reserved --                                                                        
+G3570  -- DIS200 Reserved --                                                                        
+G3570  -- DIS200 Reserved --                                                                        
+G3570  -- DIS200 Reserved --                                                                        
+G3570  -- DIS200 Reserved --                                                                        
+G3570  -- DIS200 Reserved --                                                                        
+G3571  -- DIS200 Reserved --                                                                        
+G3571  -- DIS200 Reserved --                                                                        
+G3571  -- DIS200 Reserved --                                                                        
+G3571  -- DIS200 Reserved --                                                                        
+G3571  -- DIS200 Reserved --                                                                        
+G3572  -- DIS200 Reserved --                                                                        
+G3572  -- DIS200 Reserved --                                                                        
+G3572  -- DIS200 Reserved --                                                                        
+G3572  -- DIS200 Reserved --                                                                        
+G3572  -- DIS200 Reserved --                                                                        
+G3573  -- DIS200 Reserved --                                                                        
+G3573  -- DIS200 Reserved --                                                                        
+G3573  -- DIS200 Reserved --                                                                        
+G3573  -- DIS200 Reserved --                                                                        
+G3573  -- DIS200 Reserved --                                                                        
+G3574  -- DIS200 Reserved --                                                                        
+G3574  -- DIS200 Reserved --                                                                        
+G3574  -- DIS200 Reserved --                                                                        
+G3574  -- DIS200 Reserved --                                                                        
+G3574  -- DIS200 Reserved --                                                                        
+G3575  -- DIS200 Reserved --                                                                        
+G3575  -- DIS200 Reserved --                                                                        
+G3575  -- DIS200 Reserved --                                                                        
+G3575  -- DIS200 Reserved --                                                                        
+G3575  -- DIS200 Reserved --                                                                        
+G3576  -- DIS200 Reserved --                                                                        
+G3576  -- DIS200 Reserved --                                                                        
+G3576  -- DIS200 Reserved --                                                                        
+G3576  -- DIS200 Reserved --                                                                        
+G3576  -- DIS200 Reserved --                                                                        
+G3577  -- DIS200 Reserved --                                                                        
+G3577  -- DIS200 Reserved --                                                                        
+G3577  -- DIS200 Reserved --                                                                        
+G3577  -- DIS200 Reserved --                                                                        
+G3577  -- DIS200 Reserved --                                                                        
+G3578  -- DIS200 Reserved --                                                                        
+G3578  -- DIS200 Reserved --                                                                        
+G3578  -- DIS200 Reserved --                                                                        
+G3578  -- DIS200 Reserved --                                                                        
+G3578  -- DIS200 Reserved --                                                                        
+G3579  -- DIS200 Reserved --                                                                        
+G3579  -- DIS200 Reserved --                                                                        
+G3579  -- DIS200 Reserved --                                                                        
+G3579  -- DIS200 Reserved --                                                                        
+G3579  -- DIS200 Reserved --                                                                        
+G3580  -- DIS200 Reserved --                                                                        
+G3580  -- DIS200 Reserved --                                                                        
+G3580  -- DIS200 Reserved --                                                                        
+G3580  -- DIS200 Reserved --                                                                        
+G3580  -- DIS200 Reserved --                                                                        
+G3581  -- DIS200 Reserved --                                                                        
+G3581  -- DIS200 Reserved --                                                                        
+G3581  -- DIS200 Reserved --                                                                        
+G3581  -- DIS200 Reserved --                                                                        
+G3581  -- DIS200 Reserved --                                                                        
+G3582  -- DIS200 Reserved --                                                                        
+G3582  -- DIS200 Reserved --                                                                        
+G3582  -- DIS200 Reserved --                                                                        
+G3582  -- DIS200 Reserved --                                                                        
+G3582  -- DIS200 Reserved --                                                                        
+G3583  -- DIS200 Reserved --                                                                        
+G3583  -- DIS200 Reserved --                                                                        
+G3583  -- DIS200 Reserved --                                                                        
+G3583  -- DIS200 Reserved --                                                                        
+G3583  -- DIS200 Reserved --                                                                        
+G3584  -- DIS200 Reserved --                                                                        
+G3584  -- DIS200 Reserved --                                                                        
+G3584  -- DIS200 Reserved --                                                                        
+G3584  -- DIS200 Reserved --                                                                        
+G3584  -- DIS200 Reserved --                                                                        
+G3585  -- DIS200 Reserved --                                                                        
+G3585  -- DIS200 Reserved --                                                                        
+G3585  -- DIS200 Reserved --                                                                        
+G3585  -- DIS200 Reserved --                                                                        
+G3585  -- DIS200 Reserved --                                                                        
+G3586  -- DIS200 Reserved --                                                                        
+G3586  -- DIS200 Reserved --                                                                        
+G3586  -- DIS200 Reserved --                                                                        
+G3586  -- DIS200 Reserved --                                                                        
+G3586  -- DIS200 Reserved --                                                                        
+G3587  -- DIS200 Reserved --                                                                        
+G3587  -- DIS200 Reserved --                                                                        
+G3587  -- DIS200 Reserved --                                                                        
+G3587  -- DIS200 Reserved --                                                                        
+G3587  -- DIS200 Reserved --                                                                        
+G3588  -- DIS200 Reserved --                                                                        
+G3588  -- DIS200 Reserved --                                                                        
+G3588  -- DIS200 Reserved --                                                                        
+G3588  -- DIS200 Reserved --                                                                        
+G3588  -- DIS200 Reserved --                                                                        
+G3589  -- DIS200 Reserved --                                                                        
+G3589  -- DIS200 Reserved --                                                                        
+G3589  -- DIS200 Reserved --                                                                        
+G3589  -- DIS200 Reserved --                                                                        
+G3589  -- DIS200 Reserved --                                                                        
+G3590  -- DIS200 Reserved --                                                                        
+G3590  -- DIS200 Reserved --                                                                        
+G3590  -- DIS200 Reserved --                                                                        
+G3590  -- DIS200 Reserved --                                                                        
+G3590  -- DIS200 Reserved --                                                                        
+G3591  -- DIS200 Reserved --                                                                        
+G3591  -- DIS200 Reserved --                                                                        
+G3591  -- DIS200 Reserved --                                                                        
+G3591  -- DIS200 Reserved --                                                                        
+G3591  -- DIS200 Reserved --                                                                        
+G3592  -- DIS200 Reserved --                                                                        
+G3592  -- DIS200 Reserved --                                                                        
+G3592  -- DIS200 Reserved --                                                                        
+G3592  -- DIS200 Reserved --                                                                        
+G3592  -- DIS200 Reserved --                                                                        
+G3593  -- DIS200 Reserved --                                                                        
+G3593  -- DIS200 Reserved --                                                                        
+G3593  -- DIS200 Reserved --                                                                        
+G3593  -- DIS200 Reserved --                                                                        
+G3593  -- DIS200 Reserved --                                                                        
+G3594  -- DIS200 Reserved --                                                                        
+G3594  -- DIS200 Reserved --                                                                        
+G3594  -- DIS200 Reserved --                                                                        
+G3594  -- DIS200 Reserved --                                                                        
+G3594  -- DIS200 Reserved --                                                                        
+G3595  -- DIS200 Reserved --                                                                        
+G3595  -- DIS200 Reserved --                                                                        
+G3595  -- DIS200 Reserved --                                                                        
+G3595  -- DIS200 Reserved --                                                                        
+G3595  -- DIS200 Reserved --                                                                        
+G3596  -- DIS200 Reserved --                                                                        
+G3596  -- DIS200 Reserved --                                                                        
+G3596  -- DIS200 Reserved --                                                                        
+G3596  -- DIS200 Reserved --                                                                        
+G3596  -- DIS200 Reserved --                                                                        
+G3597  -- DIS200 Reserved --                                                                        
+G3597  -- DIS200 Reserved --                                                                        
+G3597  -- DIS200 Reserved --                                                                        
+G3597  -- DIS200 Reserved --                                                                        
+G3597  -- DIS200 Reserved --                                                                        
+G3598  -- DIS200 Reserved --                                                                        
+G3598  -- DIS200 Reserved --                                                                        
+G3598  -- DIS200 Reserved --                                                                        
+G3598  -- DIS200 Reserved --                                                                        
+G3598  -- DIS200 Reserved --                                                                        
+G3599  -- DIS200 Reserved --                                                                        
+G3599  -- DIS200 Reserved --                                                                        
+G3599  -- DIS200 Reserved --                                                                        
+G3599  -- DIS200 Reserved --                                                                        
+G3599  -- DIS200 Reserved --                                                                        
+G3600  堦搙僀儞僗儁僋僔儑儞僗僥乕僕偺儚乕僋傪庢傝弌偟偰妋擣偟偰偔偩偝偄丅                           
+G3600  Take out workpiece from inspection stage once and check it.                                  
+G3600  Take out workpiece from inspection stage once and check it.                                  
+G3600  Take out workpiece from inspection stage once and check it.                                  
+G3600  Take out workpiece from inspection stage once and check it.                                  
+G3601  LSD應掕埵抲偺愝掕偼崅攞偱峴偭偰壓偝偄丅                                                      
+G3601  Perform setting of LSD measurement position at HI magnification.                             
+G3601  Perform setting of LSD measurement position at HI magnification.                             
+G3601  Perform setting of LSD measurement position at HI magnification.                             
+G3601  Perform setting of LSD measurement position at HI magnification.                             
+G3602  LSD應掕埵抲傪慖戰屻ENTER儃僞儞傪墴偟偰壓偝偄丅                                               
+G3602  Press ENTER after selecting LSD measurement position.                                        
+G3602  Press ENTER after selecting LSD measurement position.                                        
+G3602  Press ENTER after selecting LSD measurement position.                                        
+G3602  Press ENTER after selecting LSD measurement position.                                        
+G3603  LSD應掕偺寢壥偑揔愗偱偼偁傝傑偣傫丅ENTER傪墴偡偲搊榐傪嫮峴偟傑偡丅                           
+G3603  LSD measurement result is not good. Press ENTER to enforce registration.                     
+G3603  LSD measurement result is not good. Press ENTER to enforce registration.                     
+G3603  LSD measurement result is not good. Press ENTER to enforce registration.                     
+G3603  LSD measurement result is not good. Press ENTER to enforce registration.                     
+G3604  SLSD : 僨乕僞偺曐懚偵幐攕偟傑偟偨丅                                                          
+G3604  SLSD : Failed to save.                                                                       
+G3604  SLSD : Failed to save.                                                                       
+G3604  SLSD : Failed to save.                                                                       
+G3604  SLSD : Failed to save.                                                                       
+G3605  SLSD : 傾儔僀儊儞僩偑幚巤偝傟偰偄傑偣傫丅                                                    
+G3605  SLSD : Alignment has not been performed.                                                     
+G3605  SLSD : Alignment has not been performed.                                                     
+G3605  SLSD : Alignment has not been performed.                                                     
+G3605  SLSD : Alignment has not been performed.                                                     
+G3606  SLSD : 憤椞堟悢 偑堎忢偱偡丅                                                                 
+G3606  SLSD : Total number of areas is irregular.                                                   
+G3606  SLSD : Total number of areas is irregular.                                                   
+G3606  SLSD : Total number of areas is irregular.                                                   
+G3606  SLSD : Total number of areas is irregular.                                                   
+G3607  SLSD : 應掕摦嶌偱堎忢偑敪惗偟傑偟偨丅                                                        
+G3607  SLSD : An error occurred during the measurement.                                             
+G3607  SLSD : An error occurred during the measurement.                                             
+G3607  SLSD : An error occurred during the measurement.                                             
+G3607  SLSD : An error occurred during the measurement.                                             
+G3608  SLSD : 應掕鑷抣傪挻偊傑偟偨丅(壓尷)                                                          
+G3608  SLSD : The measurement limit has been exceeded. (Lower)                                      
+G3608  SLSD : The measurement limit has been exceeded. (Lower)                                      
+G3608  SLSD : The measurement limit has been exceeded. (Lower)                                      
+G3608  SLSD : The measurement limit has been exceeded. (Lower)                                      
+G3609  SLSD : 應掕鑷抣傪挻偊傑偟偨丅(忋尷)                                                          
+G3609  SLSD : The measurement limit has been exceeded. (Upper)                                      
+G3609  SLSD : The measurement limit has been exceeded. (Upper)                                      
+G3609  SLSD : The measurement limit has been exceeded. (Upper)                                      
+G3609  SLSD : The measurement limit has been exceeded. (Upper)                                      
+G3610  SLSD : X嬫暘悢 枖偼 X椞堟僒僀僘 偑堎忢偱偡丅                                                 
+G3610  SLSD : Number of divisions of X or size of X is irregular.                                   
+G3610  SLSD : Number of divisions of X or size of X is irregular.                                   
+G3610  SLSD : Number of divisions of X or size of X is irregular.                                   
+G3610  SLSD : Number of divisions of X or size of X is irregular.                                   
+G3611  SLSD : Y嬫暘悢 枖偼 Y椞堟僒僀僘 偑堎忢偱偡丅                                                 
+G3611  SLSD : Number of divisions of Y or size of Y is irregular.                                   
+G3611  SLSD : Number of divisions of Y or size of Y is irregular.                                   
+G3611  SLSD : Number of divisions of Y or size of Y is irregular.                                   
+G3611  SLSD : Number of divisions of Y or size of Y is irregular.                                   
+G3612  SLSD : 曗惓僨乕僞偑堎忢偱偡丅                                                                
+G3612  SLSD : Correction data is irregular.                                                         
+G3612  SLSD : Correction data is irregular.                                                         
+G3612  SLSD : Correction data is irregular.                                                         
+G3612  SLSD : Correction data is irregular.                                                         
+G3613  SLSD : 曗惓桳岠壔偵幐攕偟傑偟偨丅                                                            
+G3613  SLSD : The correction could not be enabled.                                                  
+G3613  SLSD : The correction could not be enabled.                                                  
+G3613  SLSD : The correction could not be enabled.                                                  
+G3613  SLSD : The correction could not be enabled.                                                  
+G3614  SLSD : 曗惓柍岠壔偵幐攕偟傑偟偨丅                                                            
+G3614  SLSD : The correction could not be disabled.                                                 
+G3614  SLSD : The correction could not be disabled.                                                 
+G3614  SLSD : The correction could not be disabled.                                                 
+G3614  SLSD : The correction could not be disabled.                                                 
+G3615  SLSD : 幉僪儔僀僶墳摎僞僀儉傾僂僩丅僔僗僥儉僀僯僔儍儖偟偰偔偩偝偄丅                          
+G3615  SLSD : Axis driver response time out. Initialize system.                                     
+G3615  SLSD : Axis driver response time out. Initialize system.                                     
+G3615  SLSD : Axis driver response time out. Initialize system.                                     
+G3615  SLSD : Axis driver response time out. Initialize system.                                     
+G3616  SLSD : 僙儞僒乕捠怣僄儔乕                                                                    
+G3616  SLSD : Sensor communication error.                                                           
+G3616  SLSD : Sensor communication error.                                                           
+G3616  SLSD : Sensor communication error.                                                           
+G3616  SLSD : Sensor communication error.                                                           
+G3617  SLSD : 應掕崅偝崌傢偣摦嶌偑姰椆偟傑偟偨丅                                                    
+G3617  SLSD : Measurement height adjustment is completed.                                           
+G3617  SLSD : Measurement height adjustment is completed.                                           
+G3617  SLSD : Measurement height adjustment is completed.                                           
+G3617  SLSD : Measurement height adjustment is completed.                                           
+G3618  SLSD : 亂拲堄亃應掕岆嵎戝丅庢晅/愝掕偺尒捈偟悇彠偟傑偡丅                                     
+G3618  SLSD : [Caution] There is a gap. Check installation / settings.                              
+G3618  SLSD : [Caution] There is a gap. Check installation / settings.                              
+G3618  SLSD : [Caution] There is a gap. Check installation / settings.                              
+G3618  SLSD : [Caution] There is a gap. Check installation / settings.                              
+G3619  SLSD : 忋柺應掕偑姰椆偟傑偟偨丅                                                              
+G3619  SLSD : Top surface measurement is complete.                                                  
+G3619  SLSD : Top surface measurement is complete.                                                  
+G3619  SLSD : Top surface measurement is complete.                                                  
+G3619  SLSD : Top surface measurement is complete.                                                  
+G3620  傾儞儘乕僟乕僗僥乕僞僗傪儕僙僢僩偟傑偟偨丅                                                   
+G3620  The unloader status has been reset.                                                          
+G3620  The unloader status has been reset.                                                          
+G3620  The unloader status has been reset.                                                          
+G3620  The unloader status has been reset.                                                          
+G3621  CSD傪奐巒偟傑偟偨丅                                                                          
+G3621  CSD started.                                                                                 
+G3621  CSD started.                                                                                 
+G3621  CSD started.                                                                                 
+G3621  CSD started.                                                                                 
+G3622  CSD傪廔椆偟傑偟偨丅                                                                          
+G3622  CSD ended.                                                                                   
+G3622  CSD ended.                                                                                   
+G3622  CSD ended.                                                                                   
+G3622  CSD ended.                                                                                   
+G3623  僇僢僩僗僞乕僩埵抲偑巜掕偝傟偰偄傑偣傫丅                                                     
+G3623  The cut start position is not specified.                                                     
+G3623  The cut start position is not specified.                                                     
+G3623  The cut start position is not specified.                                                     
+G3623  The cut start position is not specified.                                                     
+G3624  LSD 掕揰應掕傪奐巒偟傑偟偨丅                                                                 
+G3624  LSD point measure started.                                                                   
+G3624  LSD point measure started.                                                                   
+G3624  LSD point measure started.                                                                   
+G3624  LSD point measure started.                                                                   
+G3625  LSD 掕揰應掕傪廔椆偟傑偟偨丅                                                                 
+G3625  LSD point measure ended.                                                                     
+G3625  LSD point measure ended.                                                                     
+G3625  LSD point measure ended.                                                                     
+G3625  LSD point measure ended.                                                                     
+G3626  拞屆儃乕僪ID偺擖椡傪偟偰壓偝偄丅                                                             
+G3626  Input used board ID.                                                                         
+G3626  Input used board ID.                                                                         
+G3626  Input used board ID.                                                                         
+G3626  Input used board ID.                                                                         
+G3627  擖椡偟偨丄拞屆儃乕僪ID偼婛偵懚嵼偟傑偡丅                                                     
+G3627  The inputted used board ID already exists.                                                   
+G3627  The inputted used board ID already exists.                                                   
+G3627  The inputted used board ID already exists.                                                   
+G3627  The inputted used board ID already exists.                                                   
+G3628  Z1幉僽儗乕僪偑僨僶僀僗僨乕僞偲堎側偭偰偄傑偡丅嵞搙儃僞儞傪墴偡偲懕峴偟傑偡丅                 
+G3628  Z1 blade data does not match device data. Press button again to continue.                    
+G3628  Z1 blade data does not match device data. Press button again to continue.                    
+G3628  Z1 blade data does not match device data. Press button again to continue.                    
+G3628  Z1 blade data does not match device data. Press button again to continue.                    
+G3629  Z2幉僽儗乕僪偑僨僶僀僗僨乕僞偲堎側偭偰偄傑偡丅嵞搙儃僞儞傪墴偡偲懕峴偟傑偡丅                 
+G3629  Z2 blade data does not match device data. Press button again to continue.                    
+G3629  Z2 blade data does not match device data. Press button again to continue.                    
+G3629  Z2 blade data does not match device data. Press button again to continue.                    
+G3629  Z2 blade data does not match device data. Press button again to continue.                    
+G3630  僾儘僙僗僐儞僩儘乕儖僥乕僽儖偵乽ALI_LSD乿傪愝掕偟偰偔偩偝偄丅                                
+G3630  Set "ALI_LSD" in process contorol table.                                                     
+G3630  祘北い砞竚¨ ALI_LSD〃                                                           
+G3630  在工艺控制表中设置“ ALI_LSD”                                                               
+G3630  "ALI_LSD"甫 橇肺技胶 牧飘费 抛捞喉俊 汲沥秦林绞矫坷.                                         
+G3631  忋抜僗僥乕僕偑儘僢僋偝傟偰偄傑偣傫丅                                                         
+G3631  Upper Stage is not Locked.                                                                   
+G3631  Upper Stage is not Locked.                                                                   
+G3631  Upper Stage is not Locked.                                                                   
+G3631  Upper Stage is not Locked.                                                                   
+G3632  壓抜僗僥乕僕偑儘僢僋偝傟偰偄傑偣傫丅                                                         
+G3632  Lower Stage is not Locked.                                                                   
+G3632  Lower Stage is not Locked.                                                                   
+G3632  Lower Stage is not Locked.                                                                   
+G3632  Lower Stage is not Locked.                                                                   
+G3633  儘僢僩ID傪撉傒崬傫偱偄傑偣傫丅僼儖僆乕僩傪奐巒偱偒傑偣傫丅                                   
+G3633  Lot ID has not been read. Full automation cannot be started.                                 
+G3633  Lot ID has not been read. Full automation cannot be started.                                 
+G3633  Lot ID has not been read. Full automation cannot be started.                                 
+G3633  Lot ID has not been read. Full automation cannot be started.                                 
+G3634  儊乕儖儃僢僋僗偺僠僃僢僋偟偰偄傑偡丅                                                         
+G3634  Checking MailBox.                                                                            
+G3634  Checking MailBox.                                                                            
+G3634  Checking MailBox.                                                                            
+G3634  Checking MailBox.                                                                            
+G3635  儊乕儖儃僢僋僗偺僠僃僢僋姰椆偟傑偟偨丅                                                       
+G3635  Finished MailBox.                                                                            
+G3635  Finished MailBox.                                                                            
+G3635  Finished MailBox.                                                                            
+G3635  Finished MailBox.                                                                            
+G3636  僒僽僞乕僎僢僩傪搊榐偟偰偔偩偝偄                                                             
+G3636  Entry Sub Target                                                                             
+G3636  Entry Sub Target                                                                             
+G3636  Entry Sub Target                                                                             
+G3636  Entry Sub Target                                                                             
+G3637  僆乕僩傾儔僀儊儞僩僨乕僞偑柍岠偲側傝傑偡丅媂偟偗傟偽嵞搙儃僞儞傪墴偟偰壓偝偄丅               
+G3637  Auto Align will be disabled. If correct, press button to continue.                           
+G3637  Auto Align will be disabled. If correct, press button to continue.                           
+G3637  Auto Align will be disabled. If correct, press button to continue.                           
+G3637  Auto Align will be disabled. If correct, press button to continue.                           
+G3638  昞柺尠旝嬀偵愗傝懼偊偰壓偝偄丅                                                               
+G3638  Switch to TOPSIDE microscope.                                                                
+G3638  Switch to TOPSIDE microscope.                                                                
+G3638  Switch to TOPSIDE microscope.                                                                
+G3638  Switch to TOPSIDE microscope.                                                                
+G3639  -- trunk2018 Reserved --                                                                     
+G3639  -- trunk2018 Reserved --                                                                     
+G3639  -- trunk2018 Reserved --                                                                     
+G3639  -- trunk2018 Reserved --                                                                     
+G3639  -- trunk2018 Reserved --                                                                     
+G3640  -- trunk2018 Reserved --                                                                     
+G3640  -- trunk2018 Reserved --                                                                     
+G3640  -- trunk2018 Reserved --                                                                     
+G3640  -- trunk2018 Reserved --                                                                     
+G3640  -- trunk2018 Reserved --                                                                     
+G3641  -- trunk2018 Reserved --                                                                     
+G3641  -- trunk2018 Reserved --                                                                     
+G3641  -- trunk2018 Reserved --                                                                     
+G3641  -- trunk2018 Reserved --                                                                     
+G3641  -- trunk2018 Reserved --                                                                     
+G3642  -- trunk2018 Reserved --                                                                     
+G3642  -- trunk2018 Reserved --                                                                     
+G3642  -- trunk2018 Reserved --                                                                     
+G3642  -- trunk2018 Reserved --                                                                     
+G3642  -- trunk2018 Reserved --                                                                     
+G3643  -- trunk2018 Reserved --                                                                     
+G3643  -- trunk2018 Reserved --                                                                     
+G3643  -- trunk2018 Reserved --                                                                     
+G3643  -- trunk2018 Reserved --                                                                     
+G3643  -- trunk2018 Reserved --                                                                     
+G3644  -- trunk2018 Reserved --                                                                     
+G3644  -- trunk2018 Reserved --                                                                     
+G3644  -- trunk2018 Reserved --                                                                     
+G3644  -- trunk2018 Reserved --                                                                     
+G3644  -- trunk2018 Reserved --                                                                     
+G3645  -- trunk2018 Reserved --                                                                     
+G3645  -- trunk2018 Reserved --                                                                     
+G3645  -- trunk2018 Reserved --                                                                     
+G3645  -- trunk2018 Reserved --                                                                     
+G3645  -- trunk2018 Reserved --                                                                     
+G3646  -- trunk2018 Reserved --                                                                     
+G3646  -- trunk2018 Reserved --                                                                     
+G3646  -- trunk2018 Reserved --                                                                     
+G3646  -- trunk2018 Reserved --                                                                     
+G3646  -- trunk2018 Reserved --                                                                     
+G3647  -- trunk2018 Reserved --                                                                     
+G3647  -- trunk2018 Reserved --                                                                     
+G3647  -- trunk2018 Reserved --                                                                     
+G3647  -- trunk2018 Reserved --                                                                     
+G3647  -- trunk2018 Reserved --                                                                     
+G3648  -- trunk2018 Reserved --                                                                     
+G3648  -- trunk2018 Reserved --                                                                     
+G3648  -- trunk2018 Reserved --                                                                     
+G3648  -- trunk2018 Reserved --                                                                     
+G3648  -- trunk2018 Reserved --                                                                     
+G3649  -- trunk2018 Reserved -- 拲堄丗偙偺壓偵僐儊儞僩傪捛壛偡傞偲偒偼Readme.txt傪妋擣偟偰偔偩偝偄  
+G3649  -- trunk2018 Reserved --                                                                     
+G3649  -- trunk2018 Reserved --                                                                     
+G3649  -- trunk2018 Reserved --                                                                     
+G3649  -- trunk2018 Reserved --                                                                     
+G3650  CSD傪堦帪掆巭偟傑偟偨丅                                                                      
+G3650  CSD paused.                                                                                  
+G3650  CSD paused.                                                                                  
+G3650  CSD paused.                                                                                  
+G3650  CSD paused.                                                                                  
+G3651  CSD傪嵞奐偟傑偟偨丅                                                                          
+G3651  Restarted cutting.                                                                           
+G3651  Restarted cutting.                                                                           
+G3651  Restarted cutting.                                                                           
+G3651  Restarted cutting.                                                                           
+G3652  僶乕僐乕僪傪慡偰撉傒庢偭偰偔偩偝偄丅                                                         
+G3652  Read all information.                                                                        
+G3652  Read all information.                                                                        
+G3652  Read all information.                                                                        
+G3652  Read all information.                                                                        
+G3653  僴僀僩僐儞僩儘乕儖應掕曽朄傪愝掕偟偰偔偩偝偄丅                                               
+G3653  Set height control mode.                                                                     
+G3653  Set height control mode.                                                                     
+G3653  Set height control mode.                                                                     
+G3653  Set height control mode.                                                                     
+G3654  僄價僨儞僗傪慡偰擖椡偟偰偔偩偝偄丅                                                           
+G3654  Enter all evidence.                                                                          
+G3654  Enter all evidence.                                                                          
+G3654  Enter all evidence.                                                                          
+G3654  Enter all evidence.                                                                          
+G3655  帺摦僿傾儔僀儞曗惓傪幚峴偟偰偄傑偣傫丅妋掕偡傞偵偼嵞搙ENTER傪墴偟偰偔偩偝偄丅                
+G3655  Auto Hairline ADJ is not performed. Press ENTER again. (at current Pos)                      
+G3655  Auto Hairline ADJ is not performed. Press ENTER again. (at current Pos)                      
+G3655  Auto Hairline ADJ is not performed. Press ENTER again. (at current Pos)                      
+G3655  Auto Hairline ADJ is not performed. Press ENTER again. (at current Pos)                      
+G3656  僿傾儔僀儞曗惓傪幚峴偟偰偄傑偣傫丅嵞搙EXIT傪墴偟偰偔偩偝偄丅                                 
+G3656  Hairline is not adjusted. Press EXIT again.                                                  
+G3656  Hairline is not adjusted. Press EXIT again.                                                  
+G3656  Hairline is not adjusted. Press EXIT again.                                                  
+G3656  Hairline is not adjusted. Press EXIT again.                                                  
+G3657  僇僢僩埵抲愝掕偑堎忢偱偡丅僨僶僀僗僨乕僞傪妋擣偟偰偔偩偝偄丅                                 
+G3657  Cutting position setting is irregular. Confirm device data.                                  
+G3657  Cutting position setting is irregular. Confirm device data.                                  
+G3657  Cutting position setting is irregular. Confirm device data.                                  
+G3657  Cutting position setting is irregular. Confirm device data.                                  
+G3658  兤崌傢偣偺億僀儞僩偵堏摦偟偰嵞搙儃僞儞傪墴偟偰壓偝偄丅                                       
+G3658  Move to 兤 alignment point and press button again.                                           
+G3658  Move to  alignment point and press button again.                                           
+G3658  Move to θ alignment point and press button again.                                           
+G3658  Move to ヨ alignment point and press button again.                                           
+G3659  ABC僀僯僔儍儖奐巒丅                                                                          
+G3659  ABC Initial started.                                                                         
+G3659  ABC Initial started.                                                                         
+G3659  ABC Initial started.                                                                         
+G3659  ABC Initial started.                                                                         
+G3660  ABC僀僯僔儍儖廔椆丅                                                                          
+G3660  ABC Initial finished.                                                                        
+G3660  ABC Initial finished.                                                                        
+G3660  ABC Initial finished.                                                                        
+G3660  ABC Initial finished.                                                                        
+G3661  僽儗乕僪僨乕僞偑堦抳偟偰偄傑偣傫丅僽儗乕僪傪妋擣偟偰壓偝偄丅                                 
+G3661  Blade data mismatched. Check blade.                                                          
+G3661  Blade data mismatched. Check blade.                                                          
+G3661  Blade data mismatched. Check blade.                                                          
+G3661  Blade data mismatched. Check blade.                                                          
+G3662  怴僽儗乕僪傪弨旛偟偰偄傑偡丅                                                                 
+G3662  Preparing a new blade.                                                                       
+G3662  Preparing a new blade.                                                                       
+G3662  Preparing a new blade.                                                                       
+G3662  Preparing a new blade.                                                                       
+G3663  ABC 僇僶乕儘僢僋偟傑偟偨                                                                     
+G3663  ABC Cover Lock.                                                                              
+G3663  ABC Cover Lock.                                                                              
+G3663  ABC Cover Lock.                                                                              
+G3663  ABC Cover Lock.                                                                              
+G3664  ABC 僇僶乕傾儞儘僢僋偟傑偟偨                                                                 
+G3664  ABC Cover Unlock.                                                                            
+G3664  ABC Cover Unlock.                                                                            
+G3664  ABC Cover Unlock.                                                                            
+G3664  ABC Cover Unlock.                                                                            
+G3665  ABC 偡偱偵搊榐嵪傒偱偡丅                                                                     
+G3665  ABC Already registered.                                                                      
+G3665  ABC Already registered.                                                                      
+G3665  ABC Already registered.                                                                      
+G3665  ABC Already registered.                                                                      
+G3666  ABC 僀僯僔儍儖偟偰壓偝偄丅                                                                   
+G3666  ABC Execute initialization.                                                                  
+G3666  ABC Execute initialization.                                                                  
+G3666  ABC Execute initialization.                                                                  
+G3666  ABC Execute initialization.                                                                  
+G3667  怴僽儗乕僪傪弨旛姰椆丅                                                                       
+G3667  New blade ready.                                                                             
+G3667  New blade ready.                                                                             
+G3667  New blade ready.                                                                             
+G3667  New blade ready.                                                                             
+G3668  ABC僇僶乕偑奐偄偰偄傑偡丅暵偠偰壓偝偄丅                                                      
+G3668  ABC Cover Open. Close cover.                                                                 
+G3668  ABC Cover Open. Close cover.                                                                 
+G3668  ABC Cover Open. Close cover.                                                                 
+G3668  ABC Cover Open. Close cover.                                                                 
+G3669  摦嶌拞偱偡丅偟偽傜偔偍懸偪偔偩偝偄丅                                                         
+G3669  It is in operation. Wait.                                                                    
+G3669  It is in operation. Wait.                                                                    
+G3669  It is in operation. Wait.                                                                    
+G3669  It is in operation. Wait.                                                                    
+G3670  僫僢僩掲寢堏摦検僆乕僶乕丅僽儗乕僪傪妋擣偟偰偔偩偝偄丅                                       
+G3670  Nut tightening movement exceeded limit. Check blade.                                         
+G3670  Nut tightening movement exceeded limit. Check blade.                                         
+G3670  Nut tightening movement exceeded limit. Check blade.                                         
+G3670  Nut tightening movement exceeded limit. Check blade.                                         
+G3671  ABC僗僩僢僇乕僇僶乕偑奐偒傑偟偨丅                                                            
+G3671  ABC Stocker cover has opened.                                                                
+G3671  ABC Stocker cover has opened.                                                                
+G3671  ABC Stocker cover has opened.                                                                
+G3671  ABC Stocker cover has opened.                                                                
+G3672  儚乕僋偺岦偒偑崌偭偰偄傑偣傫丅斃憲妏搙偺尒捈偟偐嵞僥傿乕僠偑昁梫偱偡丅                       
+G3672  Incorrect workpiece direction. Handling angle change or re-teach required.                   
+G3672  Incorrect workpiece direction. Handling angle change or re-teach required.                   
+G3672  Incorrect workpiece direction. Handling angle change or re-teach required.                   
+G3672  Incorrect workpiece direction. Handling angle change or re-teach required.                   
+G3673  儚乕僋偺岦偒偑崌偭偰偄傑偣傫丅嵞僥傿乕僠偑昁梫偱偡丅                                         
+G3673  Incorrect workpiece direction. Re-teach required.                                            
+G3673  Incorrect workpiece direction. Re-teach required.                                            
+G3673  Incorrect workpiece direction. Re-teach required.                                            
+G3673  Incorrect workpiece direction. Re-teach required.                                            
+G3674  僒僽C/T僙僢僩傾僢僾僨乕僞偑堎忢偱偡丅椙偗傟偽嵞搙EXIT傪墴偟偰偔偩偝偄丅                      
+G3674  Sub C/T setup data is irregular. If correct, press EXIT again.                               
+G3674  Sub C/T setup data is irregular. If correct, press EXIT again.                               
+G3674  Sub C/T setup data is irregular. If correct, press EXIT again.                               
+G3674  Sub C/T setup data is irregular. If correct, press EXIT again.                               
+G3675  僄儗儀乕僞僇僶乕傪暵偠偰偔偩偝偄丅                                                           
+G3675  Close elevator cover.                                                                        
+G3675  Close elevator cover.                                                                        
+G3675  Close elevator cover.                                                                        
+G3675  Close elevator cover.                                                                        
+G3676  僄儗儀乕僞僇僶乕 傾儞儘僢僋拞偺偨傔摦嶌偱偒傑偣傫丅                                          
+G3676  Now elevator cover unlocked.                                                                 
+G3676  Now elevator cover unlocked.                                                                 
+G3676  Now elevator cover unlocked.                                                                 
+G3676  Now elevator cover unlocked.                                                                 
+G3677                                                                                               
+G3677                                                                                               
+G3677                                                                                               
+G3677                                                                                               
+G3677                                                                                               
+G3678  僇僶乕儘僢僋傪夝彍偟傑偟偨丅 (EL2)                                                           
+G3678  Cover is unlocked. (EL2)                                                                     
+G3678  Cover is unlocked. (EL2)                                                                     
+G3678  Cover is unlocked. (EL2)                                                                     
+G3678  Cover is unlocked. (EL2)                                                                     
+G3679  偙偺憖嶌偼偱偒傑偣傫丅    (僨儃儞僪偑廔椆偟偰偄側偄儚乕僋偱偡)                               
+G3679  Input not accepted.       (This workpiece has not been debonded yet.)                        
+G3679  块ぃ钡              (This workpiece has not been debonded yet.)                        
+G3679  输入不能接受              (This workpiece has not been debonded yet.)                        
+G3679  捞 炼累篮 且 荐 绝嚼聪促. (This workpiece has not been debonded yet.)                        
+G3680  偙偺憖嶌偼偱偒傑偣傫丅    (兤幉夞揮惂尷)                                                     
+G3680  Input not accepted.       (Theta-axis rotation limit)                                        
+G3680  块ぃ钡              (Theta-axis rotation limit)                                        
+G3680  输入不能接受              (Theta-axis rotation limit)                                        
+G3680  捞 炼累篮 且 荐 绝嚼聪促. (Theta-axis rotation limit)                                        
+G3681  晄柧儚乕僋偺堊摦嶌偱偒傑偣傫丅(DB-arm)                                                       
+G3681  Unknown workpiece --cannot process. (DB-arm)                                                 
+G3681  ぃ礚猭矪瞶  (DB-arm)                                                               
+G3681  不明加工物，无法处理  (DB-arm)                                                               
+G3681  舅荐绝绰 况农捞骨肺 悼累且 荐 绝嚼聪促. (DB-arm)                                             
+G3682  晄柧儚乕僋偺堊摦嶌偱偒傑偣傫丅(Dry-stage)                                                    
+G3682  Unknown workpiece --cannot process. (Dry-stage)                                              
+G3682  ぃ礚猭矪瞶  (Dry-stage)                                                            
+G3682  不明加工物，无法处理  (Dry-stage)                                                            
+G3682  舅荐绝绰 况农捞骨肺 悼累且 荐 绝嚼聪促. (Dry-stage)                                          
+G3683  晄柧儚乕僋偺堊摦嶌偱偒傑偣傫丅(UL-arm)                                                       
+G3683  Unknown workpiece --cannot process. (UL-arm)                                                 
+G3683  ぃ礚猭矪瞶  (UL-arm)                                                               
+G3683  不明加工物，无法处理  (UL-arm)                                                               
+G3683  舅荐绝绰 况农捞骨肺 悼累且 荐 绝嚼聪促. (UL-arm)                                             
+G3684  晄柧儚乕僋偺堊摦嶌偱偒傑偣傫丅(CC-arm)                                                       
+G3684  Unknown workpiece --cannot process. (CC-arm)                                                 
+G3684  ぃ礚猭矪瞶  (CC-arm)                                                               
+G3684  不明加工物，无法处理  (CC-arm)                                                               
+G3684  舅荐绝绰 况农捞骨肺 悼累且 荐 绝嚼聪促. (CC-arm)                                             
+G3685  儚乕僋偑偁傝傑偣傫丅 (DB-arm)                                                                
+G3685  No workpiece. (DB-arm)                                                                       
+G3685  礚  (DB-arm)                                                                           
+G3685  无加工物  (DB-arm)                                                                           
+G3685  况农啊 绝嚼聪促. (DB-arm)                                                                    
+G3686  儚乕僋偑偁傝傑偣傫丅 (Dry-stage)                                                             
+G3686  No workpiece. (Dry-stage)                                                                    
+G3686  礚  (Dry-stage)                                                                        
+G3686  无加工物  (Dry-stage)                                                                        
+G3686  况农啊 绝嚼聪促. (Dry-stage)                                                                 
+G3687  儚乕僋偑偁傝傑偣傫丅 (UL-arm)                                                                
+G3687  No workpiece. (UL-arm)                                                                       
+G3687  礚  (UL-arm)                                                                           
+G3687  无加工物  (UL-arm)                                                                           
+G3687  况农啊 绝嚼聪促. (UL-arm)                                                                    
+G3688  儚乕僋偑偁傝傑偣傫丅 (CC-arm)                                                                
+G3688  No workpiece. (CC-arm)                                                                       
+G3688  礚  (CC-arm)                                                                           
+G3688  无加工物  (CC-arm)                                                                           
+G3688  况农啊 绝嚼聪促. (CC-arm)                                                                    
+G3689  儚乕僋偑偁傝傑偡丅 (DB-arm)                                                                  
+G3689  Workpiece. (DB-arm)                                                                          
+G3689  Τ  (DB-arm)                                                                           
+G3689  有加工物  (DB-arm)                                                                           
+G3689  况农啊 乐嚼聪促. (DB-arm)                                                                    
+G3690  儚乕僋偑偁傝傑偡丅 (Dry-stage)                                                               
+G3690  Workpiece. (Dry-stage)                                                                       
+G3690  Τ  (Dry-stage)                                                                        
+G3690  有加工物  (Dry-stage)                                                                        
+G3690  况农啊 乐嚼聪促. (Dry-stage)                                                                 
+G3691  儚乕僋偑偁傝傑偡丅 (UL-arm)                                                                  
+G3691  Workpiece. (UL-arm)                                                                          
+G3691  Τ  (UL-arm)                                                                           
+G3691  有加工物  (UL-arm)                                                                           
+G3691  况农啊 乐嚼聪促. (UL-arm)                                                                    
+G3692  儚乕僋偑偁傝傑偡丅 (CC-arm)                                                                  
+G3692  Workpiece. (CC-arm)                                                                          
+G3692  Τ  (CC-arm)                                                                           
+G3692  有加工物  (CC-arm)                                                                           
+G3692  况农啊 乐嚼聪促. (CC-arm)                                                                    
+G3693  僶僉儏乕儉傪ON偟傑偟偨丅 (DB-arm)                                                            
+G3693  Vacuum ON. (DB-arm)                                                                          
+G3693  Vacuum ON. (DB-arm)                                                                          
+G3693  Vacuum ON. (DB-arm)                                                                          
+G3693  滚浓阑 ON 沁嚼聪促. (DB-arm)                                                                 
+G3694  僶僉儏乕儉傪ON偟傑偟偨丅 (Dry-stage)                                                         
+G3694  Vacuum ON. (Dry-stage)                                                                       
+G3694  Vacuum ON. (Dry-stage)                                                                       
+G3694  Vacuum ON. (Dry-stage)                                                                       
+G3694  Vacuum ON. (Dry-stage)                                                                       
+G3695  僶僉儏乕儉傪ON偟傑偟偨丅 (UL-arm)                                                            
+G3695  Vacuum ON. (UL-arm)                                                                          
+G3695  Vacuum ON. (UL-arm)                                                                          
+G3695  Vacuum ON. (UL-arm)                                                                          
+G3695  Vacuum ON. (UL-arm)                                                                          
+G3696  僶僉儏乕儉傪ON偟傑偟偨丅 (CC-arm)                                                            
+G3696  Vacuum ON. (CC-arm)                                                                          
+G3696  Vacuum ON. (CC-arm)                                                                          
+G3696  Vacuum ON. (CC-arm)                                                                          
+G3696  Vacuum ON. (CC-arm)                                                                          
+G3697  僶僉儏乕儉傪ON偟偰壓偝偄丅 (DB-arm)                                                          
+G3697  Turn ON vacuum. (DB-arm)                                                                     
+G3697  Turn ON vacuum. (DB-arm)                                                                     
+G3697  Turn ON vacuum. (DB-arm)                                                                     
+G3697  Turn ON vacuum. (DB-arm)                                                                     
+G3698  僶僉儏乕儉傪ON偟偰壓偝偄丅 (Dry-stage)                                                       
+G3698  Turn ON vacuum. (Dry-stage)                                                                  
+G3698  Turn ON vacuum. (Dry-stage)                                                                  
+G3698  Turn ON vacuum. (Dry-stage)                                                                  
+G3698  Turn ON vacuum. (Dry-stage)                                                                  
+G3699  僶僉儏乕儉傪ON偟偰壓偝偄丅 (UL-arm)                                                          
+G3699  Turn ON vacuum. (UL-arm)                                                                     
+G3699  Turn ON vacuum. (UL-arm)                                                                     
+G3699  Turn ON vacuum. (UL-arm)                                                                     
+G3699  Turn ON vacuum. (UL-arm)                                                                     
+G3700  僶僉儏乕儉傪ON偟偰壓偝偄丅 (CC-arm)                                                          
+G3700  Turn ON vacuum. (CC-arm)                                                                     
+G3700  Turn ON vacuum. (CC-arm)                                                                     
+G3700  Turn ON vacuum. (CC-arm)                                                                     
+G3700  Turn ON vacuum. (CC-arm)                                                                     
+G3701  僶僉儏乕儉傪OFF偟傑偟偨丅 (DB-arm)                                                           
+G3701  Vacuum off. (DB-arm)                                                                         
+G3701  Vacuum off. (DB-arm)                                                                         
+G3701  Vacuum off. (DB-arm)                                                                         
+G3701  Vacuum off. (DB-arm)                                                                         
+G3702  僶僉儏乕儉傪OFF偟傑偟偨丅 (Dry-stage)                                                        
+G3702  Vacuum off. (Dry-stage)                                                                      
+G3702  Vacuum off. (Dry-stage)                                                                      
+G3702  Vacuum off. (Dry-stage)                                                                      
+G3702  Vacuum off. (Dry-stage)                                                                      
+G3703  僶僉儏乕儉傪OFF偟傑偟偨丅 (UL-arm)                                                           
+G3703  Vacuum off. (UL-arm)                                                                         
+G3703  Vacuum off. (UL-arm)                                                                         
+G3703  Vacuum off. (UL-arm)                                                                         
+G3703  Vacuum off. (UL-arm)                                                                         
+G3704  僶僉儏乕儉傪OFF偟傑偟偨丅 (CC-arm)                                                           
+G3704  Vacuum off. (CC-arm)                                                                         
+G3704  Vacuum off. (CC-arm)                                                                         
+G3704  Vacuum off. (CC-arm)                                                                         
+G3704  Vacuum off. (CC-arm)                                                                         
+G3705  儚乕僋to僾乕儖傪幚峴拞偱偡丅                                                                 
+G3705  Workpiece To Pool is in progress.                                                            
+G3705  Workpiece To Pool is in progress.                                                            
+G3705  Workpiece To Pool is in progress.                                                            
+G3705  Workpiece To Pool is in progress.                                                            
+G3706  儚乕僋to僾乕儖傪廔椆偟傑偟偨丅                                                               
+G3706  Workpiece To Pool completed.                                                                 
+G3706  Workpiece To Pool completed.                                                                 
+G3706  Workpiece To Pool completed.                                                                 
+G3706  Workpiece To Pool completed.                                                                 
+G3707  僨儃儞僪僾儘僙僗傪幚峴拞偱偡丅                                                               
+G3707  Debonding process is in progress.                                                            
+G3707  Debonding process is in progress.                                                            
+G3707  Debonding process is in progress.                                                            
+G3707  Debonding process is in progress.                                                            
+G3708  僨儃儞僪僾儘僙僗傪廔椆偟傑偟偨丅                                                             
+G3708  Debonding process completed.                                                                 
+G3708  Debonding process completed.                                                                 
+G3708  Debonding process completed.                                                                 
+G3708  Debonding process completed.                                                                 
+G3709  儚乕僋to僪儔僀僗僥乕僕傪幚峴拞偱偡丅                                                         
+G3709  Workpiece To Dry-stage is in progress.                                                       
+G3709  Workpiece To Dry-stage is in progress.                                                       
+G3709  Workpiece To Dry-stage is in progress.                                                       
+G3709  Workpiece To Dry-stage is in progress.                                                       
+G3710  儚乕僋to僪儔僀僗僥乕僕傪廔椆偟傑偟偨丅                                                       
+G3710  Workpiece To Dry-stage completed.                                                            
+G3710  Workpiece To Dry-stage completed.                                                            
+G3710  Workpiece To Dry-stage completed.                                                            
+G3710  Workpiece To Dry-stage completed.                                                            
+G3711  僉儍儕傾傪庢傝彍偄偰壓偝偄丅 (Pool)                                                          
+G3711  Remove the carrier. (Pool)                                                                   
+G3711  Remove the carrier. (Pool)                                                                   
+G3711  Remove the carrier. (Pool)                                                                   
+G3711  Remove the carrier. (Pool)                                                                   
+G3712  僄儗儀乕僞僇僶乕傪儘僢僋偟偰偔偩偝偄丅                                                       
+G3712  Lock elevator cover.                                                                         
+G3712  Lock elevator cover.                                                                         
+G3712  Lock elevator cover.                                                                         
+G3712  Lock elevator cover.                                                                         
+G3713  僶乕僐乕僪ID偑愝掕偝傟偰偄傑偣傫丅(Z1)                                                       
+G3713  Barcode ID is not set.(Z1)                                                                   
+G3713  Barcode ID is not set.(Z1)                                                                   
+G3713  Barcode ID is not set.(Z1)                                                                   
+G3713  Barcode ID is not set.(Z1)                                                                   
+G3714  僶乕僐乕僪ID偑愝掕偝傟偰偄傑偣傫丅(Z2)                                                       
+G3714  Barcode ID is not set.(Z2)                                                                   
+G3714  Barcode ID is not set.(Z2)                                                                   
+G3714  Barcode ID is not set.(Z2)                                                                   
+G3714  Barcode ID is not set.(Z2)                                                                   
+G3715  庴怣僨乕僞偵堎忢偑偁傝傑偡丅(儘僢僩婎斅悢)                                                   
+G3715  Irregularity in received data. (No. of lot substrate)                                        
+G3715  Irregularity in received data. (No. of lot substrate)                                        
+G3715  Irregularity in received data. (No. of lot substrate)                                        
+G3715  Irregularity in received data. (No. of lot substrate)                                        
+G3716  庴怣僨乕僞偵堎忢偑偁傝傑偡丅(僽儗乕僪僶乕僐乕僪ID)                                           
+G3716  Irregularity in received data. (Blade barcode ID)                                            
+G3716  Irregularity in received data. (Blade barcode ID)                                            
+G3716  Irregularity in received data. (Blade barcode ID)                                            
+G3716  Irregularity in received data. (Blade barcode ID)                                            
+G3717  僇僢僩梊掕杮悢偑巊梡尷奅傪挻夁偟傑偟偨丅僽儗乕僪傪岎姺偟偰偔偩偝偄丅(Z1)                     
+G3717  No. of lines to be cut exceeds usage limit. Replace blades.(Z1)                              
+G3717  No. of lines to be cut exceeds usage limit. Replace blades.(Z1)                              
+G3717  No. of lines to be cut exceeds usage limit. Replace blades.(Z1)                              
+G3717  No. of lines to be cut exceeds usage limit. Replace blades.(Z1)                              
+G3718  僇僢僩梊掕杮悢偑巊梡尷奅傪挻夁偟傑偟偨丅僽儗乕僪傪岎姺偟偰偔偩偝偄丅(Z2)                     
+G3718  No. of lines to be cut exceeds usage limit. Replace blades.(Z2)                              
+G3718  No. of lines to be cut exceeds usage limit. Replace blades.(Z2)                              
+G3718  No. of lines to be cut exceeds usage limit. Replace blades.(Z2)                              
+G3718  No. of lines to be cut exceeds usage limit. Replace blades.(Z2)                              
+G3719  Cmp-僥乕僽儖偵儚乕僋偑偁傝傑偡丅                                                             
+G3719  Cmp-There is work on the Table.                                                              
+G3719  Cmp-There is work on the Table.                                                              
+G3719  Cmp-There is work on the Table.                                                              
+G3719  Cmp-抛捞喉俊 况农啊 乐嚼聪促.                                                                
+G3720  Cmp-僥乕僽儖偵儚乕僋偑偁傝傑偣傫丅                                                           
+G3720  Cmp-There is no work on the Table.                                                           
+G3720  Cmp-There is no work on the Table.                                                           
+G3720  Cmp-There is no work on the Table.                                                           
+G3720  Cmp-抛捞喉俊 况农啊 绝嚼聪促.                                                                
+G3721  Cmp偑廔椆偟傑偟偨丅                                                                          
+G3721  Cmp completed.                                                                               
+G3721  Cmp completed.                                                                               
+G3721  Cmp completed.                                                                               
+G3721  Cmp completed.                                                                               
+G3722  Cmp傪幚峴拞偱偡丅                                                                            
+G3722  Cmp in progress.                                                                             
+G3722  Cmp in progress.                                                                             
+G3722  Cmp in progress.                                                                             
+G3722  Cmp in progress.                                                                             
+G3723  栻塼嫙媼憰抲1偵偰 儚乕僯儞僌偑敪惗偟偰偄傑偡丅                                               
+G3723  CDS1 Warning is detected.                                                                    
+G3723  CDS1 Warning is detected.                                                                    
+G3723  CDS1 Warning is detected.                                                                    
+G3723  CDS1 Warning is detected.                                                                    
+G3724  栻塼嫙媼憰抲1偵偰 儚乕僯儞僌偑敪惗偟偰偄傑偡丅                                               
+G3724  CDS2 Warning is detected.                                                                    
+G3724  CDS2 Warning is detected.                                                                    
+G3724  CDS2 Warning is detected.                                                                    
+G3724  CDS2 Warning is detected.                                                                    
+G3725  僶儖僽儀乕僗僪儗僀儞僷儞楻悈専弌(堦師)                                                       
+G3725  Water leakage detected. (Valve base drain pan 1st)                                           
+G3725  Water leakage detected. (Valve base drain pan 1st)                                           
+G3725  Water leakage detected. (Valve base drain pan 1st)                                           
+G3725  Water leakage detected. (Valve base drain pan 1st)                                           
+G3726  楻悈傪専弌偟傑偟偨丅(僗僺儞僫晹堦師)                                                         
+G3726  Water leakage detected. (Spinner 1st)                                                        
+G3726  Water leakage detected. (Spinner 1st)                                                        
+G3726  Water leakage detected. (Spinner 1st)                                                        
+G3726  Water leakage detected. (Spinner 1st)                                                        
+G3727  Cmp/T僶僉儏乕儉傪ON偟傑偟偨丅                                                                
+G3727  Cmp table vacuum on.                                                                         
+G3727  Cmp table vacuum on.                                                                         
+G3727  Cmp table vacuum on.                                                                         
+G3727  Cmp table vacuum on.                                                                         
+G3728  Cmp/T僶僉儏乕儉傪OFF偟傑偟偨丅                                                               
+G3728  Cmp table vacuum off.                                                                        
+G3728  Cmp table vacuum off.                                                                        
+G3728  Cmp table vacuum off.                                                                        
+G3728  Cmp table vacuum off.                                                                        
+G3729  壜曄懍摦嶌偺斖埻奜偱偡丅                                                                     
+G3729  Out of Variable Speed range.                                                                 
+G3729  Out of Variable Speed range.                                                                 
+G3729  Out of Variable Speed range.                                                                 
+G3729  Out of Variable Speed range.                                                                 
+G3730  -- LCMP Reserved --                                                                          
+G3730  -- LCMP Reserved --                                                                          
+G3730  -- LCMP Reserved --                                                                          
+G3730  -- LCMP Reserved --                                                                          
+G3730  -- LCMP Reserved --                                                                          
+G3731  -- LCMP Reserved --                                                                          
+G3731  -- LCMP Reserved --                                                                          
+G3731  -- LCMP Reserved --                                                                          
+G3731  -- LCMP Reserved --                                                                          
+G3731  -- LCMP Reserved --                                                                          
+G3732  -- LCMP Reserved --                                                                          
+G3732  -- LCMP Reserved --                                                                          
+G3732  -- LCMP Reserved --                                                                          
+G3732  -- LCMP Reserved --                                                                          
+G3732  -- LCMP Reserved --                                                                          
+G3733  -- LCMP Reserved --                                                                          
+G3733  -- LCMP Reserved --                                                                          
+G3733  -- LCMP Reserved --                                                                          
+G3733  -- LCMP Reserved --                                                                          
+G3733  -- LCMP Reserved --                                                                          
+G3734  -- LCMP Reserved --                                                                          
+G3734  -- LCMP Reserved --                                                                          
+G3734  -- LCMP Reserved --                                                                          
+G3734  -- LCMP Reserved --                                                                          
+G3734  -- LCMP Reserved --                                                                          
+G3735  -- LCMP Reserved --                                                                          
+G3735  -- LCMP Reserved --                                                                          
+G3735  -- LCMP Reserved --                                                                          
+G3735  -- LCMP Reserved --                                                                          
+G3735  -- LCMP Reserved --                                                                          
+G3736  -- LCMP Reserved --                                                                          
+G3736  -- LCMP Reserved --                                                                          
+G3736  -- LCMP Reserved --                                                                          
+G3736  -- LCMP Reserved --                                                                          
+G3736  -- LCMP Reserved --                                                                          
+G3737  -- LCMP Reserved --                                                                          
+G3737  -- LCMP Reserved --                                                                          
+G3737  -- LCMP Reserved --                                                                          
+G3737  -- LCMP Reserved --                                                                          
+G3737  -- LCMP Reserved --                                                                          
+G3738  -- LCMP Reserved --                                                                          
+G3738  -- LCMP Reserved --                                                                          
+G3738  -- LCMP Reserved --                                                                          
+G3738  -- LCMP Reserved --                                                                          
+G3738  -- LCMP Reserved --                                                                          
+G3739  曗惓夞悢偑忋尷偵払偟傑偟偨丅僄儞僕僯傾偵楢棈偟偰偔偩偝偄丅                                   
+G3739  Adjustment frequency limit reached, call engineer.                                           
+G3739  Adjustment frequency limit reached, call engineer.                                           
+G3739  Adjustment frequency limit reached, call engineer.                                           
+G3739  Adjustment frequency limit reached, call engineer.                                           
+G3740  僗僉儍儞姰椆偟傑偟偨丅寢壥傪妋擣偟偰偔偩偝偄丅                                               
+G3740  Scanning completed. Check result.                                                            
+G3740  Scanning completed. Check result.                                                            
+G3740  Scanning completed. Check result.                                                            
+G3740  Scanning completed. Check result.                                                            
+G3741  摦嶌偑姰椆偟傑偟偨丅                                                                         
+G3741  Operation completed.                                                                         
+G3741  Operation completed.                                                                         
+G3741  Operation completed.                                                                         
+G3741  Operation completed.                                                                         
+G3742  椼帴ON偟傑偟偨丅                                                                             
+G3742  Servo turned on.                                                                             
+G3742  Servo turned on.                                                                             
+G3742  Servo turned on.                                                                             
+G3742  Servo turned on.                                                                             
+G3743  椼帴OFF偟傑偟偨丅                                                                            
+G3743  Servo turned off.                                                                            
+G3743  Servo turned off.                                                                            
+G3743  Servo turned off.                                                                            
+G3743  Servo turned off.                                                                            
+G3744  僒僽C/T偵曗惓梡僔儕僐儞僠僢僾偑偁傝傑偡丅CSD儊儞僥僫儞僗幚峴偺偨傔庢傝彍偄偰壓偝偄丅         
+G3744  Silicon calibration chip on sub C/T. Remove to execute CSD Maintenance.                      
+G3744  Silicon calibration chip on sub C/T. Remove to execute CSD Maintenance.                      
+G3744  Silicon calibration chip on sub C/T. Remove to execute CSD Maintenance.                      
+G3744  Silicon calibration chip on sub C/T. Remove to execute CSD Maintenance.                      
+G3745  CSD傪拞巭偟傑偟偨丅                                                                          
+G3745  CSD aborted.                                                                                 
+G3745  CSD aborted.                                                                                 
+G3745  CSD aborted.                                                                                 
+G3745  CSD aborted.                                                                                 
+G3746  僾儘僙僗僐儞僩儘乕儖僥乕僽儖偐傜乽ALI_LSD乿傪嶍彍偟偰偔偩偝偄丅乮僼儖僇僢僩乯                
+G3746  Delete "ALI_LSD" from process control table. (full-cut)                                      
+G3746  眖祘北い埃¨ ALI_LSD〃ち                                                   
+G3746  从工艺控制表中删除“ ALI_LSD”（全切）                                                       
+G3746  "ALI_LSD"甫 橇肺技胶 牧飘费 抛捞喉俊辑 昏力秦林绞矫坷(钱钠).                                 
+G3747  愻忩僨乕僞偑堎忢偱偡丅                                                                       
+G3747  Cleaning data is irregular.                                                                  
+G3747  Cleaning data is abnormal.                                                                   
+G3747  Cleaning data is abnormal.                                                                   
+G3747  Cleaning data is abnormal.                                                                   
+G3748  慜夞偺徠搙偱UV徠幩偟傑偡丅傕偆堦搙幚峴儃僞儞傪墴偟偰偔偩偝偄丅                               
+G3748  UV irradiation will be executed with previous illuminance. Press button again.               
+G3748  UV is executed by previous illuminance. Please push once again.                              
+G3748  UV is executed by previous illuminance. Please push once again.                              
+G3748  UV is executed by previous illuminance. Please push once again.                              
+G3749  憰抲撪偵僽儗乕僪僩儗乕偑巆偭偰偄傑偡丅                                                       
+G3749  Blade tray left inside machine.                                                              
+G3749  Blade tray left inside the machine.                                                          
+G3749  Blade tray left inside the machine.                                                          
+G3749  Blade tray left inside the machine.                                                          
+G3750  C/T僇僶乕偑壓偑偭偰偄傑偡丅                                                                  
+G3750  Chuck table cover is lowered.                                                                
+G3750  C/T cover is lowered.                                                                        
+G3750  C/T cover is lowered.                                                                        
+G3750  C/T cover is lowered.                                                                        
+G3751  C/T僇僶乕偑忋偑偭偰偄傑偡丅                                                                  
+G3751  Chuck table cover is raised.                                                                 
+G3751  C/T cover is raised.                                                                         
+G3751  C/T cover is raised.                                                                         
+G3751  C/T cover is raised.                                                                         
+G3752  撉庢僗儘僢僩偵僽儗乕僪僩儗乕偑偁傝傑偡丅                                                     
+G3752  Blade tray in reading slot.                                                                  
+G3752  There is a blade tray in the read slot.                                                      
+G3752  There is a blade tray in the read slot.                                                      
+G3752  There is a blade tray in the read slot.                                                      
+G3753  僼儖僆乕僩傪奐巒偱偒傑偣傫丅KKM-Link 偺 [Checklist] 傪妋擣丒幚巤偟偰偔偩偝偄丅               
+G3753  Full automation cannot be started. Check [Checklist] on KKM-Link and execute it.             
+G3753  Full auto can not be started. Check [Checklist] on KKM-Link.                                 
+G3753  Full auto can not be started. Check [Checklist] on KKM-Link.                                 
+G3753  Full auto can not be started. Check [Checklist] on KKM-Link.                                 
+G3754  暥帤擣幆僨乕僞偺撉傒崬傒偵幐攕偟傑偟偨丅                                                     
+G3754  Failed to read character recognition data.                                                   
+G3754  Read of character recognition data was failed.                                               
+G3754  Read of character recognition data was failed.                                               
+G3754  Read of character recognition data was failed.                                               
+G3755  暥帤擣幆僨乕僞偺愝掕偵幐攕偟傑偟偨丅                                                         
+G3755  Failed to set character recognition data.                                                    
+G3755  Setting of character recognition data was failed.                                            
+G3755  Setting of character recognition data was failed.                                            
+G3755  Setting of character recognition data was failed.                                            
+G3756  暥帤僨乕僞偺搊榐偵幐攕偟傑偟偨丅                                                             
+G3756  Failed to register character data.                                                           
+G3756  Registraton of the character data was failed.                                                
+G3756  Registraton of the character data was failed.                                                
+G3756  Registraton of the character data was failed.                                                
+G3757  僨乕僞偑搊榐偝傟偰偄傑偣傫丅                                                                 
+G3757  No data registered.                                                                          
+G3757  Data is not registered.                                                                      
+G3757  Data is not registered.                                                                      
+G3757  Data is not registered.                                                                      
+G3758  暥帤擣幆偺僥儞僾儗乕僩傪嶌惉偟傑偟偨丅                                                       
+G3758  Character recognition template created.                                                      
+G3758  The template of character recognition was created.                                           
+G3758  The template of character recognition was created.                                           
+G3758  The template of character recognition was created.                                           
+G3759  暥帤偺擣幆偵幐攕偟傑偟偨丅                                                                   
+G3759  Failed in character recognition.                                                             
+G3759  Recognition of the character was failed.                                                     
+G3759  Recognition of the character was failed.                                                     
+G3759  Recognition of the character was failed.                                                     
+G3760  暥帤傪擣幆偟傑偟偨丅                                                                         
+G3760  Character recognized.                                                                        
+G3760  The character was recognized.                                                                
+G3760  The character was recognized.                                                                
+G3760  The character was recognized.                                                                
+G3761  僂僃乕僴ID偺擣幆偵幐攕偟傑偟偨丅                                                             
+G3761  Failed to recognize Wafer ID.                                                                
+G3761  Recognition of the wafer ID was failed.                                                      
+G3761  Recognition of the wafer ID was failed.                                                      
+G3761  Recognition of the wafer ID was failed.                                                      
+G3762  僂僃乕僴ID傪擣幆偟傑偟偨丅                                                                   
+G3762  Wafer ID recognized.                                                                         
+G3762  The wafer ID was recognized.                                                                 
+G3762  The wafer ID was recognized.                                                                 
+G3762  The wafer ID was recognized.                                                                 
+G3763  僂僃乕僴ID偑擖椡僷僞乕儞偲堦抳偟傑偣傫丅                                                     
+G3763  Wafer ID does not match registered pattern.                                                  
+G3763  The wafer ID does not match the character pattern.                                           
+G3763  The wafer ID does not match the character pattern.                                           
+G3763  The wafer ID does not match the character pattern.                                           
+G3764  搊榐偼掅攞偺尠旝嬀偱峴偭偰偔偩偝偄丅                                                         
+G3764  Registration should be done in low magnification.                                            
+G3764  Registration should be done in Lo magnification.                                             
+G3764  Registration should be done in Lo magnification.                                             
+G3764  Registration should be done in Lo magnification.                                             
+G3765  暥帤僷僞乕儞偑揔愗偱偼偁傝傑偣傫丅                                                           
+G3765  Character pattern is not correct.                                                            
+G3765  The character pattern is not correct.                                                        
+G3765  The character pattern is not correct.                                                        
+G3765  The character pattern is not correct.                                                        
+G3766  僂僃乕僴ID偺妋擣偵幐攕偟傑偟偨丅                                                             
+G3766  Failed to verify Wafer ID.                                                                   
+G3766  Verification of the wafer ID was failed.                                                     
+G3766  Verification of the wafer ID was failed.                                                     
+G3766  Verification of the wafer ID was failed.                                                     
+G3767  僂僃乕僴ID傪擖椡偟偰偔偩偝偄丅                                                               
+G3767  Input Wafer ID.                                                                              
+G3767  Please input the wafer ID.                                                                   
+G3767  Please input the wafer ID.                                                                   
+G3767  Please input the wafer ID.                                                                   
+G3768  僂僃乕僴ID偺擣幆傪奐巒偟傑偟偨丅                                                             
+G3768  Wafer ID recognition started.                                                                
+G3768  Recognition of the wafer ID has been started.                                                
+G3768  Recognition of the wafer ID has been started.                                                
+G3768  Recognition of the wafer ID has been started.                                                
+G3769  暥帤僨乕僞傪搊榐偟傑偟偨丅                                                                   
+G3769  Character data registered.                                                                   
+G3769  The character data was registered.                                                           
+G3769  The character data was registered.                                                           
+G3769  The character data was registered.                                                           
+G3770  SECS Host    儕儌乕僩僐儅儞僪偺懸婡拞偱偡丅                                                  
+G3770  SECS host: Waiting for remote command.                                                       
+G3770  SECS Host    Rcmd : Waiting.                                                                 
+G3770  SECS Host    Rcmd : Waiting.                                                                 
+G3770  SECS Host    Rcmd : Waiting.                                                                 
+G3771  僀僯僔儍儖姰椆偟傑偟偨丅扙挷偑惗偠傞壜擻惈偑偁傞偨傔揰専傪姪傔傑偡丅(UV幉)                   
+G3771  Initialization completed. Check for potential axis position error recommended. (UV-axis)     
+G3771  Initialization completed. Check recommended due to potential axis error. (UV)                
+G3771  Initialization completed. Check recommended due to potential axis error. (UV)                
+G3771  Initialization completed. Check recommended due to potential axis error. (UV)                
+G3772  CSD應掕偟偰偄傑偣傫丅偙偺傑傑僇僢僩偡傞応崌偼丄嵞搙僗僞乕僩傪墴偟偰偔偩偝偄丅                
+G3772  CSD measurement is not done yet. Press START to start cutting.                               
+G3772  CSD measure not done. Push start if you want to cut w/o                                      
+G3772  CSD measure not done. Push start if you want to cut w/o                                      
+G3772  CSD measure not done. Push start if you want to cut w/o                                      
+G3773  偙偺憰抲偱僥傿乕僠偟偨僨乕僞偱偼偁傝傑偣傫丅椙偗傟偽丄嵞搙幚峴偟偰壓偝偄丅                   
+G3773  This teaching data is the one obtained using other machine. If OK, retry.                    
+G3773  This device data was made bv other machine. If correct, execute again.                       
+G3773  This device data was made bv other machine. If correct, execute again.                       
+G3773  This device data was made bv other machine. If correct, execute again.                       
+G3774  撉庢僗儘僢僩偵僽儗乕僪僩儗乕偑偁傝傑偣傫丅                                                   
+G3774  No blade tray in reading slot.                                                               
+G3774  There is not a blade tray in the read slot.                                                  
+G3774  There is not a blade tray in the read slot.                                                  
+G3774  There is not a blade tray in the read slot.                                                  
+G3775  僋儔儞僾僽儘僢僋偺庢傝朰傟偑側偄偐妋擣偟偰壓偝偄丅椙偗傟偽嵞搙幚峴偟偰壓偝偄丅               
+G3775  Check if clamp block is left behind. If it has been removed, retry.                          
+G3775  Confirm clamp block has been removed. If OK, execute again.                                  
+G3775  Confirm clamp block has been removed. If OK, execute again.                                  
+G3775  Confirm clamp block has been removed. If OK, execute again.                                  
+G3776  LSD僌儔僼傪僠僃僢僋偟偰曐懚婜娫傪夁偓偨僌儔僼傪嶍彍偟傑偡丅                                  
+G3776  LSD graph will be checked to delete graph with expired storage period.                       
+G3776  Start checking the LSD graph,and delete LSD graphs.                                          
+G3776  Start checking the LSD graph,and delete LSD graphs.                                          
+G3776  Start checking the LSD graph,and delete LSD graphs.                                          
+G3777  僙僢僩傾僢僾僶乕偺巊梡尷奅傪挻偊傑偟偨丄岎姺偟偰壓偝偄丅                                     
+G3777  Setup bar exceeded usage limit. Replace it.                                                  
+G3777  Setup bar exceeds usage limit. Please replace it.                                            
+G3777  Setup bar exceeds usage limit. Please replace it.                                            
+G3777  悸诀 官狼 荤侩 茄拌甫 檬岿 窍看嚼聪促. 官操绢 林绞矫坷.                                      
+G3778  棤柺尠旝嬀偺帇栰斖埻奜偱僇乕僼僠僃僢僋梫媮偝傟傑偟偨丅                                       
+G3778  Kerf check requested outside backside microscope view.                                       
+G3778  Kerf check was requested outside of the field of view. (Backside microscope)                 
+G3778  Kerf check was requested outside of the field of view. (Backside microscope)                 
+G3778  缔搁 泅固版 矫具裹困 寇俊辑 目橇眉农啊 夸没 登看嚼聪促.                                      
+G3779  -- BACKSIDE Reserved --                                                                      
+G3779  -- BACKSIDE Reserved --                                                                      
+G3779  -- BACKSIDE Reserved --                                                                      
+G3779  -- BACKSIDE Reserved --                                                                      
+G3779  -- BACKSIDE Reserved --                                                                      
+G3780  -- BACKSIDE Reserved --                                                                      
+G3780  -- BACKSIDE Reserved --                                                                      
+G3780  -- BACKSIDE Reserved --                                                                      
+G3780  -- BACKSIDE Reserved --                                                                      
+G3780  -- BACKSIDE Reserved --                                                                      
+G3781  -- BACKSIDE Reserved --                                                                      
+G3781  -- BACKSIDE Reserved --                                                                      
+G3781  -- BACKSIDE Reserved --                                                                      
+G3781  -- BACKSIDE Reserved --                                                                      
+G3781  -- BACKSIDE Reserved --                                                                      
+G3782  -- BACKSIDE Reserved --                                                                      
+G3782  -- BACKSIDE Reserved --                                                                      
+G3782  -- BACKSIDE Reserved --                                                                      
+G3782  -- BACKSIDE Reserved --                                                                      
+G3782  -- BACKSIDE Reserved --                                                                      
+G3783  -- BACKSIDE Reserved --                                                                      
+G3783  -- BACKSIDE Reserved --                                                                      
+G3783  -- BACKSIDE Reserved --                                                                      
+G3783  -- BACKSIDE Reserved --                                                                      
+G3783  -- BACKSIDE Reserved --                                                                      
+G3784  -- BACKSIDE Reserved --                                                                      
+G3784  -- BACKSIDE Reserved --                                                                      
+G3784  -- BACKSIDE Reserved --                                                                      
+G3784  -- BACKSIDE Reserved --                                                                      
+G3784  -- BACKSIDE Reserved --                                                                      
+G3785  -- BACKSIDE Reserved --                                                                      
+G3785  -- BACKSIDE Reserved --                                                                      
+G3785  -- BACKSIDE Reserved --                                                                      
+G3785  -- BACKSIDE Reserved --                                                                      
+G3785  -- BACKSIDE Reserved --                                                                      
+G3786  -- BACKSIDE Reserved --                                                                      
+G3786  -- BACKSIDE Reserved --                                                                      
+G3786  -- BACKSIDE Reserved --                                                                      
+G3786  -- BACKSIDE Reserved --                                                                      
+G3786  -- BACKSIDE Reserved --                                                                      
+G3787  儚乕僋傪傾儞儘乕僪偟偰偔偩偝偄丅                                                             
+G3787  Unload workpiece.                                                                            
+G3787  Please unload the work.                                                                      
+G3787  Please unload the work.                                                                      
+G3787  Please unload the work.                                                                      
+G3788  儚乕僋娫嫍棧傪妋擣偟偰偔偩偝偄丅嵞搙儃僞儞傪墴偡偲懕峴偟傑偡丅                               
+G3788  Check distance between workpieces. Press button again to continue.                           
+G3788  Check distance between workpiece. Press button to continue.                                  
+G3788  Check distance between workpiece. Press button to continue.                                  
+G3788  Check distance between workpiece. Press button to continue.                                  
+G3789  棤柺僐乕僪傪撉傒庢傝傑偡丅                                                                   
+G3789  Backside code reading will be started.                                                       
+G3789  Backside code read start.                                                                    
+G3789  Backside code read start.                                                                    
+G3789  Backside code read start.                                                                    
+G3790  僗僩僢僇偑嬻偱偡                                                                             
+G3790  Stocker is empty.                                                                            
+G3790  stocker is empty.                                                                            
+G3790  stocker is empty.                                                                            
+G3790  stocker is empty.                                                                            
+G3791  僽儗乕僪/儃乕僪  僨乕僞撉傒庢傝幐攕丅                                                        
+G3791  Failed to read blade/board data.                                                             
+G3791  Can't read blade/board data.                                                                 
+G3791  Can't read blade/board data.                                                                 
+G3791  Can't read blade/board data.                                                                 
+G3792  憰抲撪偵僽儗乕僪/儃乕僪傗僫僢僩偑棊偪偰偄側偄偐妋擣偟偰壓偝偄丅                              
+G3792  Make sure no blade/board or nut has fallen inside machine.                                   
+G3792  Please check if blade/board or nut has fallen inside the machine.                            
+G3792  Please check if blade/board or nut has fallen inside the machine.                            
+G3792  Please check if blade/board or nut has fallen inside the machine.                            
+G3793  帺摦儃乕僪岎姺張棟傪奐巒偟傑偟偨丅                                                           
+G3793  Automatic board replacement operation started.                                               
+G3793  Automatic board replacement operation started.                                               
+G3793  Automatic board replacement operation started.                                               
+G3793  Automatic board replacement operation started.                                               
+G3794  擣幆傪奐巒偟傑偟偨丅                                                                         
+G3794  Recognition started.                                                                         
+G3794  Recognition started.                                                                         
+G3794  Recognition started.                                                                         
+G3794  Recognition started.                                                                         
+G3795  巊梡儃乕僪偺愝掕偑偁傝傑偣傫丅僨僶僀僗僨乕僞傪妋擣偟偰偔偩偝偄丅                             
+G3795  No settings for selected board. Check device data.                                           
+G3795  No settings for selected board. Check device data.                                           
+G3795  No settings for selected board. Check device data.                                           
+G3795  No settings for selected board. Check device data.                                           
+G3796  -- RABC Reserved --                                                                          
+G3796  -- RABC Reserved --                                                                          
+G3796  -- RABC Reserved --                                                                          
+G3796  -- RABC Reserved --                                                                          
+G3796  -- RABC Reserved --                                                                          
+G3797  -- RABC Reserved --                                                                          
+G3797  -- RABC Reserved --                                                                          
+G3797  -- RABC Reserved --                                                                          
+G3797  -- RABC Reserved --                                                                          
+G3797  -- RABC Reserved --                                                                          
+G3798  -- RABC Reserved --                                                                          
+G3798  -- RABC Reserved --                                                                          
+G3798  -- RABC Reserved --                                                                          
+G3798  -- RABC Reserved --                                                                          
+G3798  -- RABC Reserved --                                                                          
+G3799  -- RABC Reserved --                                                                          
+G3799  -- RABC Reserved --                                                                          
+G3799  -- RABC Reserved --                                                                          
+G3799  -- RABC Reserved --                                                                          
+G3799  -- RABC Reserved --                                                                          
+G3800  -- RABC Reserved --                                                                          
+G3800  -- RABC Reserved --                                                                          
+G3800  -- RABC Reserved --                                                                          
+G3800  -- RABC Reserved --                                                                          
+G3800  -- RABC Reserved --                                                                          
+G3801  -- RABC Reserved --                                                                          
+G3801  -- RABC Reserved --                                                                          
+G3801  -- RABC Reserved --                                                                          
+G3801  -- RABC Reserved --                                                                          
+G3801  -- RABC Reserved --                                                                          
+G3802  -- RABC Reserved --                                                                          
+G3802  -- RABC Reserved --                                                                          
+G3802  -- RABC Reserved --                                                                          
+G3802  -- RABC Reserved --                                                                          
+G3802  -- RABC Reserved --                                                                          
+G3803  -- RABC Reserved --                                                                          
+G3803  -- RABC Reserved --                                                                          
+G3803  -- RABC Reserved --                                                                          
+G3803  -- RABC Reserved --                                                                          
+G3803  -- RABC Reserved --                                                                          
+G3804  -- RABC Reserved --                                                                          
+G3804  -- RABC Reserved --                                                                          
+G3804  -- RABC Reserved --                                                                          
+G3804  -- RABC Reserved --                                                                          
+G3804  -- RABC Reserved --                                                                          
+G3805  -- RABC Reserved --                                                                          
+G3805  -- RABC Reserved --                                                                          
+G3805  -- RABC Reserved --                                                                          
+G3805  -- RABC Reserved --                                                                          
+G3805  -- RABC Reserved --                                                                          
+G3806  -- RABC Reserved --                                                                          
+G3806  -- RABC Reserved --                                                                          
+G3806  -- RABC Reserved --                                                                          
+G3806  -- RABC Reserved --                                                                          
+G3806  -- RABC Reserved --                                                                          
+G3807  -- RABC Reserved --                                                                          
+G3807  -- RABC Reserved --                                                                          
+G3807  -- RABC Reserved --                                                                          
+G3807  -- RABC Reserved --                                                                          
+G3807  -- RABC Reserved --                                                                          
+G3808  -- RABC Reserved --                                                                          
+G3808  -- RABC Reserved --                                                                          
+G3808  -- RABC Reserved --                                                                          
+G3808  -- RABC Reserved --                                                                          
+G3808  -- RABC Reserved --                                                                          
+G3809  -- RABC Reserved --                                                                          
+G3809  -- RABC Reserved --                                                                          
+G3809  -- RABC Reserved --                                                                          
+G3809  -- RABC Reserved --                                                                          
+G3809  -- RABC Reserved --                                                                          

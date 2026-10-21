@@ -1,0 +1,242 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=BASIC.SDM
+
+%%6 SetMinPanel
+SSET UNIT $UNIT_MODE
+
+INCLUDE=$INC_SDS_DIS:1
+INCLUDE=$INC_INDEX_DIS:1
+
+@MAIN
+ENABLE	*01,*02,*03,*06,*07,*09,
+DISABLE *04,*05,*08,*10
+ENABLE	*13,*16
+DISABLE	*11,*12,*14,*15,*17,*18,*19,*20
+
+ENABLE  *54,*55
+DISABLE *56
+ENABLE	ENT
+
+@FIELD.JAPANESE
+! ━━━━━━━━━━ JAPANESE ━━━━━━━━━━
+^L00,,  5,  0, 1260,  40,"Gem300 設定データ    (7.4.7.GEM.1)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+?if SCMP $OP_GEM300 "YES"
+!_CHANGE_CUT_PASS_CEID >>>>
+^F02,^F01,120, 70, 455, 290,"GEM300 Special"
+!_CHANGE_CUT_PASS_CEID <<<<
+
+!HostからCancelCarrierが来たときにアラームを発生
+^K01,^F01,145, 90, 345,  30, " ID/SlotMap Verification Error",G300_INF_VERIFY,S,"YES","NO",
+
+!_CANCEL_CARRIER_AT_PORT_FIX >>>>
+!HostからCancelCarrierAtPortがきたときにCarrierObjectを作成→削除する
+!^K02,^F01, 50, 90,350, 30, " CancelCarrierAtPort Option",G300_INF_ATPORT,S,"YES","NO",
+^L01,^F01,145,135, 300,  30,"CancelCarrierAtPort Option",G300_INF_ATPORT,S,"YES","NO",
+!_CANCEL_CARRIER_AT_PORT_FIX <<<<
+
+!ID VERIFICATION OK後にCLAMP&LOCATION CHANGEｲﾍﾞﾝﾄをもう一度出す
+^K02,^F01,145,170, 345,  30, " Dummy Clamp Event Send", G300_INF_DMY_EVENT,S,"YES","NO",
+
+!_CHANGE_CUT_PASS_CEID >>>>
+!カット機能パス時のCEID Yes:Abort(2403)、No:正常(2402)
+!_CANCEL_CARRIER_AT_PORT_FIX >>>>
+!^K05,^F01, 50,210,300, 30, " SubstProc Aborted By Cut Pass", G300_CEID_CUT_PASS,S,"YES","NO",,,1,
+^L02,^F01,145,255, 300,  30,"SubstProc Aborted By Cut Pass",G300_CEID_CUT_PASS,S,"YES","NO",
+!_CANCEL_CARRIER_AT_PORT_FIX <<<<
+!_CHANGE_CUT_PASS_CEID <<<<
+
+!_OPE_CALL_AFT_VERIFY_RESERVED_CASSETTE GEM300ダブルカセットE87 予約されたカセットが認証完了後オペレータコール  注意、LOADRPORT3で処理のみ、MENU10無関係
+^K03,^F01,145,295, 400,  30, " Call after reserved verification", OP_OPECALL_AFT_VERI,N,1,0,
+
+!_GEM300_CASSET_EXCHANGE カセット交換時、ドア閉めた後に、RESUMEからREADYになるまでの時間
+?if NCMP #OP_CASSET_EXCHANGE 1
+!	^L20,^F01, 50,  285, 350, 30,"Cassette exchange resume time"
+!	^T32,^F01, 320, 285,  70,  25,EXCHANG_RESUME_T,N,5,*,0,,RYL,GE=0,LE=999,
+!	^L05,^F01, 390, 285,  40, 20," sec"
+?endif
+
+^F03,^F01,120,370, 455, 160,"カセット検出センサー確認時間"
+^K04,^F03,145,390, 345,  30, " 確認時間を有効にする",PASS_CS_CHATTER,N,1,0,
+^L03,^F03,145,430, 300,  20,"カセットを置いてから"
+^L04,^F03,250,450, 190,  20,"ONとするまでの時間"
+^L05,^F03,145,480, 300,  20,"カセットを取り除いてから"
+^L06,^F03,250,500, 190,  20,"OFFとするまでの時間"
+?endif
+
+
+?if SCMP $OP_GEM300 "YES"
+!_MEDAMA_MAPPING
+^F04,^F01,595, 70, 455, 115,"フレームマッピング"
+^L07,^F02,615, 95, 225,  20,"認識リトライ時間"
+^L08,^F02,615,125, 225,  20,"マッピング速度"
+^L09,^F02,615,155, 225,  20,"マッピング時のフレームチェック"
+
+^F05,    ,595,197, 455, 240,"フレームスキャン",
+^L10,^F05,615,225, 225,  20,"有効/無効"
+^L11,^F05,615,265, 225,  20,"フレーム枚数カウント速度"
+^L12,^F05,615,295, 225,  20,"エレベータ動作範囲"
+^L13,^F05,655,310, 225,  20,"の余裕幅"
+^L14,^F05,615,355, 225,  40,"チャタリング防止幅"
+^L15,^F05,805,355,  35,  40,"ON"
+^L16,^F05,805,395,  35,  40,"OFF"
+
+!_GEM300_OP_DC
+!	?if NCMP #OP_DC
+!		^F06,    , 440, 400, 400, 90,"GEM300ﾀﾞﾌﾞﾙｶｾｯﾄ",
+!		^L01,^F06, 460, 425, 300, 20,"認証後ﾃﾞﾊﾞｲｽﾃﾞｰﾀ設定ﾀｲﾑｱｳﾄ時間"
+!	?endif	
+?endif
+
+@FIELD
+! ━━━━━━━━━━ CHINESE  ━━━━━━━━━━
+! ━━━━━━━━━━ ENGLISH  ━━━━━━━━━━
+^L00,,  5,  0, 1260,  40,"Gem300 Setting Data   (7.4.7.GEM.1)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+?if SCMP $OP_GEM300 "YES"
+!_CHANGE_CUT_PASS_CEID >>>>
+^F02,^F01,120, 70, 455, 290,"GEM300 Special"
+!_CHANGE_CUT_PASS_CEID <<<<
+
+!HostからCancelCarrierが来たときにアラームを発生
+^K01,^F01,145, 90, 345,  30," ID/SlotMap Verification Error",G300_INF_VERIFY,S,"YES","NO",
+
+!_CANCEL_CARRIER_AT_PORT_FIX >>>>
+!HostからCancelCarrierAtPortがきたときにCarrierObjectを作成→削除する
+!^K02,^F01, 50, 90,350, 30, " CancelCarrierAtPort Option",G300_INF_ATPORT,S,"YES","NO",
+^L01,^F01,145,135, 300,  30,"CancelCarrierAtPort Option",G300_INF_ATPORT,S,"YES","NO",
+!_CANCEL_CARRIER_AT_PORT_FIX <<<<
+
+!ID VERIFICATION OK後にCLAMP&LOCATION CHANGEｲﾍﾞﾝﾄをもう一度出す
+^K02,^F01,145,170, 345,  30," Dummy Clamp Event Send", G300_INF_DMY_EVENT,S,"YES","NO",
+
+!_CHANGE_CUT_PASS_CEID >>>>
+!カット機能パス時のCEID Yes:Abort(2403)、No:正常(2402)
+!_CANCEL_CARRIER_AT_PORT_FIX >>>>
+!^K05,^F01, 50,210,300, 30, " SubstProc Aborted By Cut Pass", G300_CEID_CUT_PASS,S,"YES","NO",,,1,
+^L02,^F01,145,255, 300,  30,"SubstProc Aborted By Cut Pass",G300_CEID_CUT_PASS,S,"YES","NO",
+!_CANCEL_CARRIER_AT_PORT_FIX <<<<
+!_CHANGE_CUT_PASS_CEID <<<<
+
+!_OPE_CALL_AFT_VERIFY_RESERVED_CASSETTE GEM300ダブルカセットE87 予約されたカセットが認証完了後オペレータコール  注意、LOADRPORT3で処理のみ、MENU10無関係
+^K03,^F01,145,295, 400,  30," Call after reserved verification", OP_OPECALL_AFT_VERI,N,1,0,
+
+!_GEM300_CASSET_EXCHANGE カセット交換時、ドア閉めた後に、RESUMEからREADYになるまでの時間
+?if NCMP #OP_CASSET_EXCHANGE 1
+!	^L20,^F01, 50,  285, 350, 30,"Cassette exchange resume time"
+!	^T32,^F01, 320, 285,  70,  25,EXCHANG_RESUME_T,N,5,*,0,,RYL,GE=0,LE=999,
+!	^L05,^F01, 390, 285,  40, 20," sec"
+?endif
+
+^F03,^F01,120,370, 455, 160,"Cassette detection sensor confirmation time"
+^K04,^F03,145,390, 345,  30," Enable confirmation time",PASS_CS_CHATTER,N,1,0,
+^L03,^F03,145,430, 300,  20,"Time From Putting Cassette"
+^L04,^F03,250,450, 190,  20,"To Sensor ON"
+^L05,^F03,145,480, 300,  20,"Time From Removing Cassette"
+^L06,^F03,250,500, 190,  20,"To Sensor OFF"
+?endif
+
+?if SCMP $OP_GEM300 "YES"
+!_MEDAMA_MAPPING
+^F04,^F01,595, 70, 455, 115,"Frame mapping"
+^L07,^F02,615, 95, 225,  20,"Recognition retry time"
+^L08,^F02,615,125, 225,  20,"Mapping Speed"
+^L09,^F02,615,155, 225,  20,"Frame Check"
+
+^F05,    ,595,197, 455, 240,"Frame Scan",
+
+^L10,^F05,615,225, 225,  20,"Enable/Disable"
+^L11,^F05,615,265, 225,  20,"Frame counting speed"
+^L12,^F05,615,295, 225,  20,"Surplus elevator"
+^L13,^F05,655,310, 225,  20," movement amount"
+^L14,^F05,615,355, 225,  40,"Chatter prevention width"
+^L15,^F05,805,355,  35,  40,"ON"
+^L16,^F05,805,395,  35,  40,"OFF"
+
+!_GEM300_OP_DC
+!	?if NCMP #OP_DC
+!		^F06,    , 440, 400, 400, 90,"GEM300 Double cassettes",
+!		^L01,^F06, 460, 425, 300, 20,"Setting Device Data Time Out"
+!		^L01,^F06, 460, 445, 300, 20,"       After Verification"
+!	?endif	
+?endif
+
+@FIELD.COMMON
+! ━━━━━━━━━━ COMMON   ━━━━━━━━━━
+?if SCMP $OP_GEM300 "YES"
+!_MEDAMA_MAPPING
+^T07,,840, 90, 100,  25,MAPPING_RETRY_MSEC,N,5,*,,,RYL,,,
+^L27,^T07,945, 95, 225,  20,"msec"
+
+^T08,,840,120, 100,  25,MAPPING_SPDE,N,7.3,MM,0,,RYL,GE=0,LE=#MAX_SPEED[7],
+^L28,^T08,945,125,  45,  20,MMS[0],
+
+^C01,^L09,840,150, 160, 200,MAP_FRM_CHK,S, 7 ,*,,25
+^D13,^C01,"CLAMP"
+^D14,^C01,"SENSOR"
+
+! < frame check timing >
+^C02,^L10,840,220, 170, 200,PASS_FRM_SCAN,N, 7,*,,25,,,,0,
+^D01,^C02,"YES",1
+^D02,^C02,"NO",0
+
+! < frame count speed >
+^T11,,840,260, 100,  25,FRMCNT_SRCH_SPD,N,7.3,MM,0,,RYL,GE=0,LE=#MAX_SPEED[7],
+^L41,^T11,945,265,  45,  20,MMS[0],
+
+! < Surplus elevator movement amount >
+^T12,,840,300, 100,  25,FRMCNT_HEIGHT_RM,N,8.3,MM,0,,RYL,GE=0,LE=1000000000,
+^L42,^T12,945,305,  45,  20,MM[0],
+
+^T15,,840,350, 100,  25,FRMCNT_CHAT_W_ON,N,5.3,MM,0,,RYL,GE=0,LE=5000000,
+^L45,^T15,945,355,  45,  20,MM[0],
+
+^T16,,840,390, 100,  25,FRMCNT_CHAT_W_OFF,N,5.3,MM,0,,RYL,GE=0,LE=5000000,
+^L46,^T16,945,395,  45,  20,MM[0],
+
+!	^T01,^F06,720,430, 70, 25, E87OPDC_DEV_TIME,N,5,*,0,,RYL,GE=5000,LE=99999,	! ﾃﾞﾊﾞｲｽﾃﾞｰﾀ設定ﾀｲﾑｱｳﾄ
+!	^L05,^F06,795,435, 40, 20,"msec"
+?endif
+
+?if SCMP $OP_GEM300 "YES"
+^T03,,445,435,  80,  30,CST_DTIME[0],N,4,*,0,,RYL,GE=0,LE=9999,	! カセット無→有 (DI立ち上がり)
+^L23,^T03,530,440,  30,  20,"ms"
+^T05,,445,485,  80,  30,CST_DTIME[1],N,4,*,0,,RYL,GE=0,LE=9999,	! カセット有→無 (DI立ち下がり)
+^L06,^T05,530,490,  30,  20,"ms"
+
+^F03,,595,440, 455, 100,"ID Reader Data",
+
+^L17,,615,470, 225,  20,"Device type",
+^C03,^L17,840,465, 170, 200,ID_DEVICE,S,,*,,25
+^D02,^C03,"RFID","RFID"
+^D03,^C03,"Smart tag","SMART"
+^D04,^C03,"Barcode","BCR"
+
+^L18,^F01,615,510, 225,  20,"Retry times",
+
+!^L01,^F01, 30, 80,150, 20,"ﾘﾄﾗｲ回数",
+^T18,,840,505, 100,  25,SP_RFID_RTRY,N,2,*,0,,RYL,GE=0,LE=9,
+?endif
+
+!_CANCEL_CARRIER_AT_PORT_FIX >>>>
+^T01,,445,130,  80,  30,G300_INF_ATPORT,S,5,*,1,,RYL,,,
+^T02,,445,250,  80,  30,G300_CEID_CUT_PASS,S,5,*,1,,RYL,,,
+!_CANCEL_CARRIER_AT_PORT_FIX <<<<
+
+!Enter
+^B15,^F06,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F06,1118,596, 134,  70,"",FONT7,1216
+
+@FKEY
+! ━━━━━━━━━━ FKEY     ━━━━━━━━━━
+^*54,MENU MENU747GEM.SDF
+^ENT,UPDATE_VM,%%1 DmWrite "$ENV_DATA MACHINE DAT $ENV_DDF MACHINE DDF",%%1 DmWrite "$ENV_DATA MAKER DAT $ENV_DDF MAKER DDF"
+
+^B16,=^*54
+^B15,=^ENT
+
+@END

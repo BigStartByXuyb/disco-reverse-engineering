@@ -1,0 +1,525 @@
+﻿エラーコード
+Error code
+錯誤號　
+错误号　
+오류 코드
+エラーメッセージ                     
+Error message                        
+錯誤消息                             
+错误消息                             
+오류 메시지                          
+カウント
+Count
+算　
+算　
+카운트
+要素　　　　
+Element     
+元素        
+元素        
+요소        
+未処理枚数
+Non processing count
+未償還數
+未偿还数
+처리되지 않은 매수
+日
+Day
+日
+日
+일
+回数
+Count
+次數
+次数
+수
+時
+Hour
+點
+点
+시
+%4d年%2d月　日別エラー回数
+%4d/%2d error count / day
+%4d年%2d月 每日錯誤數
+%4d年%2d月 每日错误数
+%4d 년 %2d 월 일 다른 오류 횟수
+%2d月%4d年　日別エラー回数
+%2d/%4d error count / day
+%2d月%4d年 每日錯誤數
+%2d月%4d年 每日错误数
+%2d 월 %4d 년 일 다른 오류 횟수
+%4d年%2d月　日別フルオート処理枚数
+%4d/%2d full auto count / day
+%4d年%2d月 每日全自動處理數
+%4d年%2d月 每日全自动处理数
+%4d 년 %2d 월 일 다른 풀 오토 처리 매수
+%2d月%4d年　日別フルオート処理枚数
+%2d/%4d full auto count / day
+%2d/%4d 每日全自動處理數
+%2d/%4d 每日全自动处理数
+%2d 년 %4d 월 일 다른 풀 오토 처리 매수
+%4d年%2d月%s回数
+%4d/%2d %s count
+%4d年%2d月%s次數
+%4d年%2d月%s次数
+%4d 년 %2d 월 %s 횟수
+%2d月%4d年%s回数
+%2d/%4d %s count
+%2d月%4d年%s次數
+%2d月%4d年%s次数
+%2d 월 %4d 년 %s 횟수
+%4d年%2d月%2d日 %s推移
+%4d/%2d/%2d %s change
+%4d年%2d月%2d日 %s過渡
+%4d年%2d月%2d日 %s过渡
+%4d 년 %2d 월 %2d 일 %s 추이
+%2d月%2d日%4d年 %s推移
+%2d/%2d/%4d %s change
+%2d月%2d日%4d年 %s過渡
+%2d月%2d日%4d年 %s过渡
+%2d 월 %2d 일 %4d 년 %s 추이
+%2d日%2d月%4d年 %s推移
+%2d/%2d/%4d %s change
+%2d日%2d月%4d年 %s過渡
+%2d日%2d月%4d年 %s过渡
+%2d 일 %2d 월 %4d 년 %s 추이
+%4d年%2d月 %s推移
+%4d/%2d %s change
+%4d年%2d月 %s過渡
+%4d年%2d月 %s过渡
+%4d 년 %2d 월 %s 추이
+%2d月%4d年 %s推移
+%2d/%4d %s change
+%2d月%4d年 %s過渡
+%2d月%4d年 %s过渡
+%2d 월 %4d 년 %s 추이
+%4d年%2d月%2d日～%4d年%2d月%2d日 %s推移
+%4d/%2d/%2d - %4d/%2d/%2d %s change
+%4d年%2d月%2d日 ~ %4d年%2d月%2d日 %s過渡
+%4d年%2d月%2d日 ~ %4d年%2d月%2d日 %s过渡
+%4d 년 %2d 월 %2d 일 ~ %4d 년 %2d 월 %2d 일 %s 추이
+%2d月%2d日%4d年～%2d月%2d日%4d年 %s推移
+%2d/%2d/%4d - %2d/%2d/%4d %s change
+%2d月%2d日%4d年 ~ %2d月%2d日%4d年 %s過渡
+%2d月%2d日%4d年 ~ %2d月%2d日%4d年 %s过渡
+%2d 월 %2d 일 %4d 년 ~ %2d 월 %2d 일 %4d 년 %s 추이
+%2d日%2d月%4d年～%2d日%2d月%4d年 %s推移
+%2d/%2d/%4d - %2d/%2d/%4d %s change
+%2d日%2d月%4d年 ~ %2d日%2d月%4d年 %s過渡
+%2d日%2d月%4d年 ~ %2d日%2d月%4d年 %s过渡
+%2d 일 %2d 월 %4d 년 ~ %2d 일 %2d 월 %4d 년 %s 추이
+日 月 火 水 木 金 土
+sun mon tue wed thr fri sat
+星期日 星期一 星期二 星期三 星期四 星期五 星期六
+星期日 星期一 星期二 星期三 星期四 星期五 星期六
+일 월 화 수 목 금 토
+曜日
+week
+星期幾
+星期几
+요일
+日別処理枚数
+work count / day
+每天處理數
+每天处理数
+일일 처리 용량
+[UNKNOWN]未定義
+[UNKNOWN]undefined
+[UNKNOWN]未定義
+[UNKNOWN]未定义
+[UNKNOWN] 미 정의
+強調表示1
+Emphasis1
+亮點1
+亮点1
+강조 표시 1
+強調表示2
+Emphasis2
+亮點2
+亮点2
+강조 표시 2
+強調表示3
+Emphasis3
+亮點3
+亮点3
+강조 표시 3
+非表示
+Hide
+隱藏
+隐藏
+숨기기
+時刻
+Time
+時間
+时间
+시간
+イベント
+Event
+事件
+事件
+이벤트
+データ
+Data
+數據
+数据
+데이터
+フルオート回数:%2d回 エラー:%2d回 イベント:%4d件
+Full auto:%2d error:%2d event:%4d
+全自動數:%2d 錯誤:%2d 事件:%4d
+全自动数:%2d 错误:%2d 事件:%4d
+풀 오토 횟수 : %2d 회 오류 : %2d 회 이벤트 : %4d 개
+フルオート開始
+Full auto start
+全自動啟動
+全自动启动
+풀 오토 시작
+フルオート終了 処理枚数:%d
+Full auto end work count:%d
+全自動完畢 加工數量:%d
+全自动完毕 加工数量:%d
+풀오토 엔드 처리 매수 : %d
+全選択切替
+Switch all selection
+切換所有選擇
+切换所有选择
+모든 선택을 전환
+項目
+Item
+項目
+项目
+항목
+値
+Value
+值
+值
+값
+単位
+Unit
+單位
+单位
+단위
+検索 / フィルター
+Search / Filter
+搜索 / 過濾器
+搜索 / 过滤器
+검색 / 필터
+カレンダー
+Calendar
+日曆
+日历
+캘린더
+フルオート
+Fullauto
+全自動
+全自动
+풀 오토
+プロセススタート
+Process start
+流程啟動
+流程启动
+프로세스 시작
+アライメント
+Alignment
+對準
+对准
+정렬
+セットアップ１
+Setup1
+測高1
+测高1
+설치 1
+セットアップ２
+Setup2
+測高2
+测高2
+설치 2
+カット
+Cut
+切割
+切割
+컷팅
+カーフチェック１
+Kerfcheck1
+刀痕檢測1
+刀痕检测1
+커프체크 1
+カーフチェック２
+Kerfcheck2
+刀痕檢測2
+检查小腿2
+커프체크 2
+洗浄
+Clean
+清洗
+清洗
+세척
+エラー
+Error
+錯誤
+错误
+오류
+開始:
+Start:
+開始:
+开始:
+시작 :
+終了:
+End:
+結束:
+结束:
+종료 :
+処理時間:
+Proc.Time:
+處理時間:
+处理时间:
+처리 시간 :
+%d.%01d秒
+%d.%01dsec
+%d.%01d秒
+%d.%01d秒
+%d.%01d초
+USBメモリに保存
+Save to the USB memory
+並保存到USB存儲器
+并保存到USB存储器
+USB 메모리에 저장
+ログテキスト
+Log text
+日誌文本
+日志文本
+로그 텍스트
+解析テキスト
+Analysis text
+文本分析
+文本分析
+분석 번역
+グラフ画像
+Graph image
+圖形圖像
+图形图像
+그래프 이미지
+処理中...
+Processing...
+處理中...
+处理中...
+처리 중 ...
+USBメモリの接続を確認してください。
+Please check the connection of the USB memory.
+請檢查USB存儲器的連接。
+请检查USB存储器的连接。
+USB 메모리의 연결을 확인하십시오.
+ファイルに保存できませんでした。
+Could not save the file.
+我沒有保存該文件。
+我没有保存该文件。
+파일에 저장할 수 없습니다.
+ファイルを保存しました。
+File saving has finished.
+我成功保存該文件。
+我成功保存该文件。
+파일을 저장했습니다.
+１フルオート分
+1 Full auto
+1全自動價值
+1全自动价值
+1 풀 오토 분
+１日分
+Current day
+一天
+一天
+1 일분
+１週間分
+Current week
+一週
+一周
+1 주간
+１ヶ月分
+Current month
+1個月
+1个月
+1 개월 분
+期間指定
+Specified period
+指定期限
+指定期限
+기간 지정
+全て
+All
+所有
+所有
+모든
+凡例
+Legend
+傳說
+传说
+범례
+No.,エラーNo.,メッセージ,回数
+No.,ErrNo.,Msg,Times
+號,錯誤號消息,Msg,次數
+号,错误号消息,Msg,次数
+No.,오류 No.,메시지,횟수
+エラー%d,%s,%s,%d
+Err%d,%s,%s,%d
+錯誤%d,%s,%s,%d
+错误%d,%s,%s,%d
+오류%d,%s,%s,%d
+日別カウント
+Daily count
+每日計
+每日计
+일별 계산
+日,エラー回数,エラー1回数,エラー2回数,エラー3回数
+Day,ErrCount, Err1 times, Err2 times, Err3 times
+日,錯誤次數,錯誤1次數,錯誤2次數,錯誤3次數
+日,错误次数,错误1次数,错误2次数,错误3次数
+날,오류 횟수,오류 1 횟수,오류 2 횟수,오류 3 수
+日,処理枚数
+Day,Process
+日,加工數量
+日,加工数量
+일,처리 매수
+日,回数
+Day,Times
+日,次數
+日,次数
+일,횟수
+秒,値
+Second,Value
+秒,值
+秒,值
+초,값
+フォーマット
+Format
+格式
+格式
+포맷
+保存期間:
+Save period:
+保存期限:
+保存期限:
+보존 기간 :
+表示中のログだけ保存する
+Save only displayed logs.
+僅保存顯示的日誌
+仅保存显示的日志
+보고있는 로그 만 저장합니다
+[FAx]フルオート
+[FAx]Full automation
+[FAx]全自動
+[FAx]全自动
+[FAx]풀 오토
+[PRO]プロセススタート
+[PRO]Process start
+[PRO]開始處理
+[PRO]开始处理
+[PRO]프로세스 스타트
+[ALI]アライメント
+[ALI]Alignment
+[ALI]對準
+[ALI]对准
+[ALI]얼라인먼트
+[ST1]セットアップ１
+[ST1]Setup 1
+[ST1]測高 1
+[ST1]测高 1
+[ST1]셋업 1
+[ST2]セットアップ２
+[ST2]Setup 2
+[ST2]測高 2
+[ST2]测高 2
+[ST2]셋업 2
+[CUT]カット
+[CUT]Cutting
+[CUT]切割
+[CUT]切割
+[CUT]컷팅
+[KC1]カーフチェック１
+[KC1]Kerf check 1
+[KC1]刀痕檢測 1
+[KC1]刀痕检测 1
+[KC1]커프체크 1
+[KC2]カーフチェック２
+[KC2]Kerf check 2
+[KC2]刀痕檢測 2
+[KC2]刀痕检测 2
+[KC2]커프체크 2
+[CLN]洗浄
+[CLN]Wash
+[CLN]清洗
+[CLN]清洗
+[CLN]세정
+[ERRSET]エラー
+[ERRSET]Error
+[ERRSET]故障
+[ERRSET]故障
+[ERRSET]에러 발생
+[WAIT]一時停止
+[WAIT]Pause
+[WAIT]暫時停止
+[WAIT]暂时停止
+[WAIT]일시정지
+[CUTCH]チャンネルカット１
+[CUTCH]Start ch. cut 1
+[CUTCH]通道1切
+[CUTCH]通道1切
+[CUTCH]채널 컷 1
+[CUTCH]チャンネルカット２
+[CUTCH]Start ch. cut 2
+[CUTCH]通道2切
+[CUTCH]通道2切
+[CUTCH]채널 컷 2
+[CUTCH]チャンネルカット３
+[CUTCH]Start ch. cut 3
+[CUTCH]通道3切
+[CUTCH]通道3切
+[CUTCH]채널 컷 3
+[CUTCH]チャンネルカット４
+[CUTCH]Start ch. cut 4
+[CUTCH]通道4切
+[CUTCH]通道4切
+[CUTCH]채널 컷 4
+表示項目
+Display item
+顯示項目
+显示项目
+표시 항목
+表示項目の選択
+Select display items
+選擇顯示項目
+选择显示项目
+표시 항목 선택
+フィルター履歴
+Filter history
+過濾器的歷史
+过滤器的历史
+필터 내역
+リンク画像を保存する
+Save link image
+保存鏈接圖像
+保存链接图像
+링크 이미지를 저장합니다
+値フィルター
+Value filter
+值過濾器
+值过滤器
+값 필터
+開始日：
+Start date:
+開始日期：
+开始日期：
+시작일 :
+終了日：
+End date:
+結束日期：
+结束日期：
+종료일 :
+キャンセルされました。
+Canceled.
+它已被取消。
+它已被取消。
+취소되었습니다.
+指定期間にログがありません。
+There is no log in the specified period.
+指定時間段內沒有日誌。
+指定时间段内没有日志。
+지정 기간에 로그가 없습니다.

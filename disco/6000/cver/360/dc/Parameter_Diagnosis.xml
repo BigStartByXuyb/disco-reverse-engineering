@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ParameterList>
+	<Parameter id="00001" name="X-Speed" unit="mm/s" collectionMode="MAINTE" isContext="false" conv="1 0 1000000 0">
+		<DisplayName lang="en" val="X Axis Speed"/>
+		<DisplayName lang="ja" val="X軸速度"/>
+	</Parameter>
+	<Parameter id="00002" name="X-Torque" unit="%" collectionMode="MAINTE" isContext="false" conv="1 0 100 0">
+		<DisplayName lang="en" val="X Axis Torque"/>
+		<DisplayName lang="ja" val="X軸トルク"/>
+	</Parameter>
+	<Parameter id="00004" name="Y-Speed" unit="mm/s" collectionMode="MAINTE" isContext="false" conv="1 0 1000000 0">
+		<DisplayName lang="en" val="Y1 Axis Speed"/>
+		<DisplayName lang="ja" val="Y1軸速度"/>
+	</Parameter>
+	<Parameter id="00005" name="Y-Torque" unit="%" collectionMode="MAINTE" isContext="false" conv="1 0 100 0">
+		<DisplayName lang="en" val="Y1 Axis Torque"/>
+		<DisplayName lang="ja" val="Y1軸トルク"/>
+	</Parameter>
+	<Parameter id="00007" name="V-Speed" unit="mm/s" collectionMode="MAINTE" isContext="false" conv="1 0 1000000 0">
+		<DisplayName lang="en" val="Y2 Axis Speed"/>
+		<DisplayName lang="ja" val="Y2軸速度"/>
+	</Parameter>
+	<Parameter id="00008" name="V-Torque" unit="%" collectionMode="MAINTE" isContext="false" conv="1 0 100 0">
+		<DisplayName lang="en" val="Y2 Axis Torque"/>
+		<DisplayName lang="ja" val="Y2軸トルク"/>
+	</Parameter>
+	<Parameter id="00010" name="Z-Speed" unit="mm/s" collectionMode="MAINTE" isContext="false" conv="1 0 1000000 0">
+		<DisplayName lang="en" val="Z1 Axis Speed"/>
+		<DisplayName lang="ja" val="Z1軸速度"/>
+	</Parameter>
+	<Parameter id="00011" name="Z-Torque" unit="%" collectionMode="MAINTE" isContext="false" conv="1 0 100 0">
+		<DisplayName lang="en" val="Z1 Axis Torque"/>
+		<DisplayName lang="ja" val="Z1軸トルク"/>
+	</Parameter>
+	<Parameter id="00013" name="W-Speed" unit="mm/s" collectionMode="MAINTE" isContext="false" conv="1 0 1000000 0">
+		<DisplayName lang="en" val="Z2 Axis Speed"/>
+		<DisplayName lang="ja" val="Z2軸速度"/>
+	</Parameter>
+	<Parameter id="00014" name="W-Torque" unit="%" collectionMode="MAINTE" isContext="false" conv="1 0 100 0">
+		<DisplayName lang="en" val="Z2 Axis Torque"/>
+		<DisplayName lang="ja" val="Z2軸トルク"/>
+	</Parameter>
+ 	<Parameter id="00005" name="Y-Scale Contamination Level" unit="-" collectionMode="MAINTE" isContext="false" conv="1 0 1 0">
+		<DisplayName lang="en" val="Y1 Scale Contamination Level"/>
+		<DisplayName lang="ja" val="Y1軸スケール汚れ値"/>
+	</Parameter>
+ 	<Parameter id="00005" name="Y-Scale Contamination Level(Record)" unit="-" collectionMode="MAINTE" isContext="false" conv="1 0 1 0">
+		<DisplayName lang="en" val="Y1　Scale Contamination Level Condition score"/>
+		<DisplayName lang="ja" val="Y1軸スケール汚れ値コンディションスコア"/>
+	</Parameter>
+ 	<Parameter id="00005" name="V-Scale Contamination Level" unit="-" collectionMode="MAINTE" isContext="false" conv="1 0 1 0">
+		<DisplayName lang="en" val="Y2 Scale Contamination Level"/>
+		<DisplayName lang="ja" val="Y2軸スケール汚れ値"/>
+	</Parameter>
+ 	<Parameter id="00005" name="V-Scale Contamination Level(Record)" unit="-" collectionMode="MAINTE" isContext="false" conv="1 0 1 0">
+		<DisplayName lang="en" val="Y2　Scale Contamination Level Condition score"/>
+		<DisplayName lang="ja" val="Y2軸スケール汚れ値コンディションスコア"/>
+	</Parameter>
+ 	<Parameter id="00005" name="Axis Condition Score(Record)" unit="-" collectionMode="MAINTE" isContext="false" conv="1 0 1 0">
+		<DisplayName lang="en" val="Axis Condition score"/>
+		<DisplayName lang="ja" val="軸コンディションスコア"/>
+	</Parameter>
+ 	<Parameter id="00005" name="Z1 Spindle Air Flow(Record)" unit="L/min" collectionMode="MAINTE" isContext="false" conv="100 0 818 205">
+		<DisplayName lang="en" val="Z1 Spindle Air Flow"/>
+		<DisplayName lang="ja" val="Z1 スピンドルエア流量"/>
+	</Parameter>
+ 	<Parameter id="00005" name="Z2 Spindle Air Flow(Record)" unit="L/min" collectionMode="MAINTE" isContext="false" conv="100 0 818 205">
+		<DisplayName lang="en" val="Z2 Spindle Air Flow"/>
+		<DisplayName lang="ja" val="Z2 スピンドルエア流量"/>
+	</Parameter>
+ 	<Parameter id="00005" name="Z1-Spindle-Current(NO)" unit="A" collectionMode="MAINTE" isContext="false" conv="1 0 1 0">
+		<DisplayName lang="en" val="Z1 No Water"/>
+		<DisplayName lang="ja" val="Z1 水なし"/>
+	</Parameter>
+ 	<Parameter id="00005" name="Z2-Spindle-Current(NO)" unit="A" collectionMode="MAINTE" isContext="false" conv="1 0 1 0">
+		<DisplayName lang="en" val="Z2 No Water"/>
+		<DisplayName lang="ja" val="Z2 水なし"/>
+	</Parameter>
+ 	<Parameter id="00005" name="Z1-Spindle-Current(BC)" unit="A" collectionMode="MAINTE" isContext="false" conv="1 0 1 0">
+		<DisplayName lang="en" val="Z1 Blade Cooler Only"/>
+		<DisplayName lang="ja" val="Z1 ﾌﾞﾚｰﾄﾞｸｰﾗｰのみ"/>
+	</Parameter>
+ 	<Parameter id="00005" name="Z2-Spindle-Current(BC)" unit="A" collectionMode="MAINTE" isContext="false" conv="1 0 1 0">
+		<DisplayName lang="en" val="Z2 Blade Cooler Only"/>
+		<DisplayName lang="ja" val="Z2 ﾌﾞﾚｰﾄﾞｸｰﾗｰのみ"/>
+	</Parameter>
+ 	<Parameter id="00005" name="Z1-Spindle-Current(SH)" unit="A" collectionMode="MAINTE" isContext="false" conv="1 0 1 0">
+		<DisplayName lang="en" val="Z1 Shower Only"/>
+		<DisplayName lang="ja" val="Z1 ｼｬﾜｰのみ"/>
+	</Parameter>
+ 	<Parameter id="00005" name="Z2-Spindle-Current(SH)" unit="A" collectionMode="MAINTE" isContext="false" conv="1 0 1 0">
+		<DisplayName lang="en" val="Z2 Shower Only"/>
+		<DisplayName lang="ja" val="Z2 ｼｬﾜｰのみ"/>
+	</Parameter>
+ 	<Parameter id="00005" name="Z1-BC-Flow(BC)" unit="L" collectionMode="MAINTE" isContext="false" conv="1 0 1 0">
+		<DisplayName lang="en" val="Z1 Blade Cooler-blade cooler only"/>
+		<DisplayName lang="ja" val="Z1 ﾌﾞﾚｰﾄﾞｸｰﾗｰ-blade cooler only"/>
+	</Parameter>
+ 	<Parameter id="00005" name="Z2-BC-Flow(BC)" unit="L" collectionMode="MAINTE" isContext="false" conv="1 0 1 0">
+		<DisplayName lang="en" val="Z2 Blade Cooler-blade cooler only"/>
+		<DisplayName lang="ja" val="Z2 ﾌﾞﾚｰﾄﾞｸｰﾗｰ-blade cooler only"/>
+	</Parameter>
+ 	<Parameter id="00005" name="Z1-SH-Flow(SH)" unit="L" collectionMode="MAINTE" isContext="false" conv="1 0 1 0">
+		<DisplayName lang="en" val="Z1 Shower-shower only"/>
+		<DisplayName lang="ja" val="Z1 ｼｬﾜｰ-shower only"/>
+	</Parameter>
+ 	<Parameter id="00005" name="Z2-SH-Flow(SH)" unit="L" collectionMode="MAINTE" isContext="false" conv="1 0 1 0">
+		<DisplayName lang="en" val="Z2 Shower-shower only"/>
+		<DisplayName lang="ja" val="Z2 ｼｬﾜｰ-shower only"/>
+	</Parameter>
+ 	<Parameter id="00005" name="Z1-BC-Flow(NO)" unit="L" collectionMode="MAINTE" isContext="false" conv="1 0 1 0">
+		<DisplayName lang="en" val="Z1 Blade Cooler-no water"/>
+		<DisplayName lang="ja" val="Z1 ﾌﾞﾚｰﾄﾞｸｰﾗｰ-no water"/>
+	</Parameter>
+ 	<Parameter id="00005" name="Z2-BC-Flow(NO)" unit="L" collectionMode="MAINTE" isContext="false" conv="1 0 1 0">
+		<DisplayName lang="en" val="Z2 Blade Cooler-no water"/>
+		<DisplayName lang="ja" val="Z2 ﾌﾞﾚｰﾄﾞｸｰﾗｰ-no water"/>
+	</Parameter>
+ 	<Parameter id="00005" name="Z1-SH-Flow(NO)" unit="L" collectionMode="MAINTE" isContext="false" conv="1 0 1 0">
+		<DisplayName lang="en" val="Z1 Shower-no water"/>
+		<DisplayName lang="ja" val="Z1 ｼｬﾜｰ-no water"/>
+	</Parameter>
+ 	<Parameter id="00005" name="Z2-SH-Flow(NO)" unit="L" collectionMode="MAINTE" isContext="false" conv="1 0 1 0">
+		<DisplayName lang="en" val="Z2 Shower-no water"/>
+		<DisplayName lang="ja" val="Z2 ｼｬﾜｰ-no water"/>
+	</Parameter>
+ 	<Parameter id="00005" name="Z1-SP-Flow(NO)" unit="L" collectionMode="MAINTE" isContext="false" conv="1 0 1 0">
+		<DisplayName lang="en" val="Z1 Spray-no water"/>
+		<DisplayName lang="ja" val="Z1 ｽﾌﾟﾚｰ-no water"/>
+	</Parameter>
+ 	<Parameter id="00005" name="Z2-SP-Flow(NO)" unit="L" collectionMode="MAINTE" isContext="false" conv="1 0 1 0">
+		<DisplayName lang="en" val="Z2 Spray-no water"/>
+		<DisplayName lang="ja" val="Z2 ｽﾌﾟﾚｰ-no water"/>
+	</Parameter>
+ 	<Parameter id="00005" name="Z1-BC-Flow(SH)" unit="L" collectionMode="MAINTE" isContext="false" conv="1 0 1 0">
+		<DisplayName lang="en" val="Z1 Blade Cooler-shower only"/>
+		<DisplayName lang="ja" val="Z1 ﾌﾞﾚｰﾄﾞｸｰﾗｰ-shower only"/>
+	</Parameter>
+ 	<Parameter id="00005" name="Z2-BC-Flow(SH)" unit="L" collectionMode="MAINTE" isContext="false" conv="1 0 1 0">
+		<DisplayName lang="en" val="Z2 Blade Cooler-shower only"/>
+		<DisplayName lang="ja" val="Z2 ﾌﾞﾚｰﾄﾞｸｰﾗｰ-shower only"/>
+	</Parameter>
+ 	<Parameter id="00005" name="Z1-SP-Flow(SH)" unit="L" collectionMode="MAINTE" isContext="false" conv="1 0 1 0">
+		<DisplayName lang="en" val="Z1 Blade Cooler-shower only"/>
+		<DisplayName lang="ja" val="Z1 ﾌﾞﾚｰﾄﾞｸｰﾗｰ-shower only"/>
+	</Parameter>
+ 	<Parameter id="00005" name="Z2-SP-Flow(SH)" unit="L" collectionMode="MAINTE" isContext="false" conv="1 0 1 0">
+		<DisplayName lang="en" val="Z2 Spray-shower only"/>
+		<DisplayName lang="ja" val="Z2 ｽﾌﾟﾚｰ-shower only"/>
+	</Parameter>
+ 	<Parameter id="00005" name="Z1-SH-Flow(BC)" unit="L" collectionMode="MAINTE" isContext="false" conv="1 0 1 0">
+		<DisplayName lang="en" val="Z1 Shower-blade cooler only"/>
+		<DisplayName lang="ja" val="Z1 ｼｬﾜｰ-blade cooler only"/>
+	</Parameter>
+ 	<Parameter id="00005" name="Z2-SH-Flow(BC)" unit="L" collectionMode="MAINTE" isContext="false" conv="1 0 1 0">
+		<DisplayName lang="en" val="Z2 Shower-blade cooler only"/>
+		<DisplayName lang="ja" val="Z2 ｼｬﾜｰ-blade cooler only"/>
+	</Parameter>
+ 	<Parameter id="00005" name="Z1-SP-Flow(BC)" unit="L" collectionMode="MAINTE" isContext="false" conv="1 0 1 0">
+		<DisplayName lang="en" val="Z1 Spray-blade cooler only"/>
+		<DisplayName lang="ja" val="Z1 ｽﾌﾟﾚｰ-blade cooler only"/>
+	</Parameter>
+ 	<Parameter id="00005" name="Z2-SP-Flow(BC)" unit="L" collectionMode="MAINTE" isContext="false" conv="1 0 1 0">
+		<DisplayName lang="en" val="Z2 Spray-blade cooler only"/>
+		<DisplayName lang="ja" val="Z2 ｽﾌﾟﾚｰ-blade cooler only"/>
+	</Parameter>
+ 	<Parameter id="00005" name="Z1-BC-Apet(NO)" unit="%" collectionMode="MAINTE" isContext="false" conv="1 0 1 0">
+		<DisplayName lang="en" val="Z1 Blade Cooler Aperture-no water"/>
+		<DisplayName lang="ja" val="Z1 ﾌﾞﾚｰﾄﾞｸｰﾗｰ開度-no water"/>
+	</Parameter>
+ 	<Parameter id="00005" name="Z1-BC-Apet(BC)" unit="%" collectionMode="MAINTE" isContext="false" conv="1 0 1 0">
+		<DisplayName lang="en" val="Z1 Blade Cooler Aperture-blade cooler only"/>
+		<DisplayName lang="ja" val="Z1 ﾌﾞﾚｰﾄﾞｸｰﾗｰ開度-blade cooler only"/>
+	</Parameter>
+ 	<Parameter id="00005" name="Z1-BC-Apet(SH)" unit="%" collectionMode="MAINTE" isContext="false" conv="1 0 1 0">
+		<DisplayName lang="en" val="Z1 Blade Cooler Aperture-shower only"/>
+		<DisplayName lang="ja" val="Z1 ﾌﾞﾚｰﾄﾞｸｰﾗｰ開度-shower only"/>
+	</Parameter>
+ 	<Parameter id="00005" name="Z2-BC-Apet(NO)" unit="%" collectionMode="MAINTE" isContext="false" conv="1 0 1 0">
+		<DisplayName lang="en" val="Z2 Blade Cooler Aperture-no water"/>
+		<DisplayName lang="ja" val="Z2 ﾌﾞﾚｰﾄﾞｸｰﾗｰ開度-no water"/>
+	</Parameter>
+ 	<Parameter id="00005" name="Z2-BC-Apet(BC)" unit="%" collectionMode="MAINTE" isContext="false" conv="1 0 1 0">
+		<DisplayName lang="en" val="Z2 Blade Cooler Aperture-blade cooler only"/>
+		<DisplayName lang="ja" val="Z2 ﾌﾞﾚｰﾄﾞｸｰﾗｰ開度-blade cooler only"/>
+	</Parameter>
+ 	<Parameter id="00005" name="Z2-BC-Apet(SH)" unit="%" collectionMode="MAINTE" isContext="false" conv="1 0 1 0">
+		<DisplayName lang="en" val="Z2 Blade Cooler Aperture-shower only"/>
+		<DisplayName lang="ja" val="Z2 ﾌﾞﾚｰﾄﾞｸｰﾗｰ開度-shower only"/>
+	</Parameter>
+ 	<Parameter id="00005" name="Z1-SH-Apet(NO)" unit="%" collectionMode="MAINTE" isContext="false" conv="1 0 1 0">
+		<DisplayName lang="en" val="Z1 Shower Aperture-no water"/>
+		<DisplayName lang="ja" val="Z1 ｼｬﾜｰ開度-no water"/>
+	</Parameter>
+ 	<Parameter id="00005" name="Z1-SH-Apet(BC)" unit="%" collectionMode="MAINTE" isContext="false" conv="1 0 1 0">
+		<DisplayName lang="en" val="Z1 Shower Aperture-blade cooler only"/>
+		<DisplayName lang="ja" val="Z1 ｼｬﾜｰ開度-blade cooler only"/>
+	</Parameter>
+ 	<Parameter id="00005" name="Z1-SH-Apet(SH)" unit="%" collectionMode="MAINTE" isContext="false" conv="1 0 1 0">
+		<DisplayName lang="en" val="Z1 Shower Aperture-shower only"/>
+		<DisplayName lang="ja" val="Z1 ｼｬﾜｰ開度-shower only"/>
+	</Parameter>
+ 	<Parameter id="00005" name="Z2-SH-Apet(NO)" unit="%" collectionMode="MAINTE" isContext="false" conv="1 0 1 0">
+		<DisplayName lang="en" val="Z2 Shower Aperture-no water"/>
+		<DisplayName lang="ja" val="Z2 ｼｬﾜｰ開度-no water"/>
+	</Parameter>
+ 	<Parameter id="00005" name="Z2-SH-Apet(BC)" unit="%" collectionMode="MAINTE" isContext="false" conv="1 0 1 0">
+		<DisplayName lang="en" val="Z2 Shower Aperture-blade cooler only"/>
+		<DisplayName lang="ja" val="Z2 ｼｬﾜｰ開度-blade cooler only"/>
+	</Parameter>
+ 	<Parameter id="00005" name="Z2-SH-Apet(SH)" unit="%" collectionMode="MAINTE" isContext="false" conv="1 0 1 0">
+		<DisplayName lang="en" val="Z2 Shower Aperture-shower only"/>
+		<DisplayName lang="ja" val="Z2 ｼｬﾜｰ開度-shower only"/>
+	</Parameter>
+ 	<Parameter id="00005" name="Z1-SP-Apet(NO)" unit="%" collectionMode="MAINTE" isContext="false" conv="1 0 1 0">
+		<DisplayName lang="en" val="Z1 Spray Aperture-no water"/>
+		<DisplayName lang="ja" val="Z1 ｽﾌﾟﾚｰ開度-no water"/>
+	</Parameter>
+ 	<Parameter id="00005" name="Z1-SP-Apet(BC)" unit="%" collectionMode="MAINTE" isContext="false" conv="1 0 1 0">
+		<DisplayName lang="en" val="Z1 Spray Aperture-blade cooler only"/>
+		<DisplayName lang="ja" val="Z1 ｽﾌﾟﾚｰ開度-blade cooler only"/>
+	</Parameter>
+ 	<Parameter id="00005" name="Z1-SP-Apet(SH)" unit="%" collectionMode="MAINTE" isContext="false" conv="1 0 1 0">
+		<DisplayName lang="en" val="Z1 Spray Aperture-shower only"/>
+		<DisplayName lang="ja" val="Z1 ｽﾌﾟﾚｰ開度-shower only"/>
+	</Parameter>
+ 	<Parameter id="00005" name="Z2-SP-Apet(NO)" unit="%" collectionMode="MAINTE" isContext="false" conv="1 0 1 0">
+		<DisplayName lang="en" val="Z2 Spray Aperture-no water"/>
+		<DisplayName lang="ja" val="Z2 ｽﾌﾟﾚｰ開度-no water"/>
+	</Parameter>
+ 	<Parameter id="00005" name="Z2-SP-Apet(BC)" unit="%" collectionMode="MAINTE" isContext="false" conv="1 0 1 0">
+		<DisplayName lang="en" val="Z2 Spray Aperture-blade cooler only"/>
+		<DisplayName lang="ja" val="Z2 ｽﾌﾟﾚｰ開度-blade cooler only"/>
+	</Parameter>
+ 	<Parameter id="00005" name="Z2-SP-Apet(SH)" unit="%" collectionMode="MAINTE" isContext="false" conv="1 0 1 0">
+		<DisplayName lang="en" val="Z2 Spray Aperture-shower only"/>
+		<DisplayName lang="ja" val="Z2 ｽﾌﾟﾚｰ開度-shower only"/>
+	</Parameter>
+</ParameterList>

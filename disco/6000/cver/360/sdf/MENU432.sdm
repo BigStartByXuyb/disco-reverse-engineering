@@ -1,0 +1,89 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=MENUKEY
+!
+!ボタンのみ記述する事
+!
+!	＜制限＞
+!	ボタン  ：１０
+!	フレーム：１
+!
+@FIELD
+^L1,,   5,  1, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L2,,   5,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L3,,1105,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L4,,1265,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L5,,   5,170, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+
+!C/T Z1,F1
+^B01,^F01,  58,  15, 134,  70,"",FONT7,20280,1001
+!C/T Z2,F2
+^B02,^F01, 228,  15, 134,  70,"",FONT7,20300,1002
+!C/T Z1&Z2,F3
+^B03,^F01, 398,  15, 134,  70,"",FONT7,20290,1003
+?if SCMP $OP_SUAREA YES
+^B04,^F01, 568,  15, 134,  70,"",FONT7,25180,1004
+^B05,^F01, 738,  15, 134,  70,"",FONT7,25182,1005
+!SP1
+^B101,, 908,  15, 134,  70,"",FONT7
+?else
+^B04,^F01, 568,  15, 134,  70,"",FONT7,
+^B05,^F01, 738,  15, 134,  70,"",FONT7,
+!SP1
+^B101,, 908,  15, 134,  70,"",FONT7
+?endif
+^B06,^F01,  58,  90, 134,  70,"",
+^B07,^F01, 228,  90, 134,  70,"",
+^B08,^F01, 398,  90, 134,  70,"",
+?if SCMP $OP_SUAREA YES
+^B09,^F01, 568,  90, 134,  70,"",FONT7,25181,1009
+?else
+^B09,^F01, 568,  90, 134,  70,"",FONT7,
+?endif
+^B10,^F01, 738,  90, 134,  70,"",
+!SP2
+^B102,, 908,  90, 134,  70,"",FONT7
+
+! ここに追加ボタン
+
+!
+!  該当ボタンの処理を記述
+!
+@FKEY
+! ＾B101,^B102ボタンは　^B101,=^*0A,^B102,=^*0B で定義
+
+
+!両軸、かつナビの場合、両軸実行したかをチェックにLCL_GO_SETUP_Zxを使用
+?if NCMP #LCL_BLDNV_SETUP 1
+^*01,%%0 ComClr,%%0 S_CLASS_CHK MENU43.SDF,%%0 WMAuto "CTVAC CHK",%%0 CtSizeChk 1,NSET LCL_GO_SETUP_Z1 1,%%0 MAuto "SETUP /T"
+^*02,%%0 ComClr,%%0 S_CLASS_CHK MENU43.SDF,%%0 WMAuto "CTVAC CHK",%%0 CtSizeChk 2,NSET LCL_GO_SETUP_Z2 1,%%0 MAuto "SETUP /T2"
+^*03,%%0 ComClr,%%0 S_CLASS_CHK MENU43.SDF,%%0 WMAuto "CTVAC CHK",%%0 CtSizeChk 3,NSET LCL_GO_SETUP_Z1Z2 1,%%0 MAuto "SETUP /T3"
+!一般画面から従来通り
+?else
+^*01,%%0 ComClr,%%0 S_CLASS_CHK MENU43.SDF,%%0 WMAuto "CTVAC CHK",%%0 CtSizeChk 1,%%0 MAuto "SETUP /T"
+^*02,%%0 ComClr,%%0 S_CLASS_CHK MENU43.SDF,%%0 WMAuto "CTVAC CHK",%%0 CtSizeChk 2,%%0 MAuto "SETUP /T2"
+^*03,%%0 ComClr,%%0 S_CLASS_CHK MENU43.SDF,%%0 WMAuto "CTVAC CHK",%%0 CtSizeChk 3,%%0 MAuto "SETUP /T3"
+?endif
+
+?if SCMP $OP_SUAREA YES
+^*04,%%0 ComClr ,%%0 S_CLASS_CHK MENU43.SDF,KEYSIM ^*84
+^*84,SCMP $CT_SHAPE SQUARE && %%0 WMAuto "COMMON HOME_Z", %%0 WMAuto "SETUP /I1" || NSET COMMENT 1418
+^*05,%%0 ComClr ,%%0 S_CLASS_CHK MENU47.SDF,KEYSIM ^*85
+^*85,SCMP $CT_SHAPE SQUARE && %%0 ManuFlag,SSET MENU474R_BACK $PRESENT_SDF,MENU MENU474R.SDF || NSET COMMENT 1418
+^*09,%%0 ComClr ,%%0 S_CLASS_CHK MENU43.SDF,KEYSIM ^*89
+^*89,SCMP $CT_SHAPE SQUARE && %%0 WMAuto "COMMON HOME_Z", %%0 WMAuto "SETUP /I2" || NSET COMMENT 1418
+?else
+^*04,
+^*05,
+^*09,
+?endif
+
+^B01,=^*01
+^B02,=^*02
+^B03,=^*03
+^B04,=^*04
+^B05,=^*05
+^B09,=^*09
+
+@END
+

@@ -1,0 +1,78 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=BASIC.SDM
+INCLUDE=$INC_AUX_INIT_ENA:1
+
+NSET RECCCSF 0
+%%5 CmdToIPU "wndset hide" , %%5 livestop
+%%0 SendToSh "CCSETUP" "EXIT"
+
+%%6 SetDirPanel		! DirectÉ{É^Éì
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE  *01,*02,*03,*04,*05,*06
+DISABLE *08,*09,*10
+
+DISABLE *54,*55,*56
+DISABLE ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"ÉGÉâÅ[ÉäÉJÉoÉäÅ[   (É`ÉáÉbÉpÅ[ ÉJÉbÉg ÉZÉbÉgÉAÉbÉv)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"¥ÌŒÛª÷∏¥   (∂œ–¯«–∏Ó≤‚∏ﬂ)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"ø˘ª~´Ï¥_   (™ø¥π§˘±µƒ≤¶°¥˙∞™)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"ø°∑Ø ∏Æƒøπˆ∏Æ  (√›∆€ƒ∆ º¬æ˜)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Error Recovery   (Chopper Cut Setup)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!Retry (All Point),F1
+^B01,^F01,110, 80, 160, 160,"",FONT1,25066,1001
+!Interrrupt FullAuto,F2
+^B02,^F01,310, 80, 160, 160,"",,31240,1002
+!Auto Setup Pass,F3
+?if SCMP $AUTO_STUP_PASS_BAN YES {OR} #LCL_RET_PASS_OK == 0
+?else
+^B03,^F01,510, 80, 160, 160,"",FONT7,31260,1003
+?endif
+!,F4
+^B04,^F01,710, 80, 160, 160,"",FONT7,30100,1004
+!,F5
+^B05,^F01,910, 80, 160, 160,"",FONT1,25072,1005
+!,F6
+^B06,^F01,110,280, 160, 160,"",FONT1,25064,1006
+
+!!Start/Stop
+!^B11,^F02,872, 20,134, 70,"",,1217
+
+
+@FKEY
+^*01,%%0 LogW "ERRRCV recccs F1:Retry-CCS",NCMP #RECCCSF 0 , NSET RECCCSF 1 , MENU $ERRSDF
+^*02,%%0 LogW "ERRRCV recccs F2:Abort-fullauto",NCMP #RECCCSF 0 , NSET FULL_BREAK 1 , NSET RECCCSF 2 , MENU $ERRSDF
+?if SCMP $AUTO_STUP_PASS_BAN YES  {OR} #LCL_RET_PASS_OK == 0
+^*03,
+?else
+^*03,%%0 LogW "ERRRCV recccs F3:AutosetupPass",NCMP #RECCCSF 0 , NSET RECCCSF 3 , MENU $ERRSDF
+?endif
+^*04,%%0 LogW "ERRRCV recccs F4:Bladeinfo",SSET SDFBLD $PRESENT_SDF,MENU MENU46.SDF
+^*05,%%0 StIdle, %%0 LogW "ERRRCV recccs F5:SubCT-Si-Replace",NCMP #RECCCSF 0 , NSET RECCCSF 5 , NSET CT_PAUSE 1,SSET CCSBKSDF $PRESENT_SDF,SSET CCSERRSDF $ERRSDF,MENU CHGSUBCT.SDF
+^*06,%%0 LogW "ERRRCV recccs F6:RetryAfterNCS",NCMP #RECCCSF 0 , NSET RECCCSF 6 , MENU $ERRSDF
+
+^B01,=^*01
+^B02,=^*02
+^B03,=^*03
+^B04,=^*04
+^B05,=^*05
+^B06,=^*06
+
+@END

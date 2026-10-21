@@ -1,0 +1,376 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=DRS_STOP.SDM
+INCLUDE=$INC_INDEX_ENA:1
+INCLUDE=$INC_SDS_ENA:1
+
+! FN_FLAT_DRS >>>>>
+?if SCMP $OP_FLAT_DRS YES {AND} SCMP $DRS_MODE SPECIAL
+%%5 CmdToIPU "wndset show",%%5 CmdToIPU "wndsize -1"
+?else
+%%0 RunCmd "DISP MAG HI_CUR",%%5 CmdToIPU "wndset show",%%5 CmdToIPU "wndsize -1"
+?endif
+! FN_FLAT_DRS <<<<<
+%%5 CmdToIPU "DISPLAY 0 0 1",%%5 drawHairLine "2 C"
+! _CT_W_CURTAIN
+?if %%0 DBGCheck "MCM"
+NSET #TMP_CT_W_CURTAIN_OK 0
+?else
+SCMP $OP_CT_W_CURTAIN YES, SCMP $CT_W_CURTAIN_PASS YES, SCMP $WATER_PAUSE[3] ON && NSET #TMP_CT_W_CURTAIN_OK 1 || NSET #TMP_CT_W_CURTAIN_OK 0
+?endif
+NCMP #TMP_CT_W_CURTAIN_OK 1 && %%0 RunProc "WATER ON m" || %%0 RunProc "WATER ON cm"
+%%0 MAuto "COMMON MOVE_DISPAXIS INIT"
+
+@MAIN
+DISABLE *0A,*0B
+! FN_FLAT_DRS >>>>>
+ENABLE	*01,*02,*03,*04,*06,*07,*08,*09
+?if SCMP $OP_FLAT_DRS YES {AND} SCMP $DRS_MODE SPECIAL
+ENABLE	*10
+DISABLE	*05
+?else
+ENABLE	*05
+DISABLE	*10
+?endif
+! FN_FLAT_DRS <<<<<
+ENABLE	*11,*12,*13,*16,*17,*18
+DISABLE *14,*15,*19,*20
+
+ENABLE  *54,*55,*56
+DISABLE ENT
+
+ENABLE	*80,*81
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"僗僩僢僾曗惓 (僪儗僗)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+! FN_FLAT_DRS >>>>>
+?if SCMP $OP_FLAT_DRS YES {AND} SCMP $DRS_MODE SPECIAL	
+^L02,^F01,660, 60, 125,  20,"愗傝崬傒検",
+?elseif NCMP #EP_FLATDF 1 ! _PB_SUBCT_FLAT
+^L02,^F01,660, 60, 125,  20,"愗傝崬傒検",
+?elseif %%0 DBGCheck "DRSDEV"
+^L02,^F01,660, 60, 125,  20,"愗傝崬傒検",
+?else
+^L02,^F01,660, 60, 125,  20,"僽儗乕僪僴僀僩",
+?endif
+! FN_FLAT_DRS <<<<<
+^L03,^L02,855, 85,  45,  20,MM[0],
+^L04,^L02,720, 85,  30,  20,"Z1",
+^L05,^L04,720,115,  30,  20,"Z2",
+^L06,^L05,855,115,  45,  20,MM[0],
+
+! FN_FLAT_DRS >>>>>
+?if SCMP $OP_FLAT_DRS YES {AND} SCMP $DRS_MODE SPECIAL
+^L07,^L02,660,150, 125,  20,"Y幉憲傝懍搙",
+^L08,^L07,855,175,  65,  20,MMS[0],
+
+^L09,^L07,660,210, 150,  20,"崌寁憲傝夞悢",
+?elseif NCMP #EP_FLATDF 1 ! _PB_SUBCT_FLAT
+^L07,^L02,660,150, 125,  20,"Y幉憲傝懍搙",
+^L08,^L07,855,175,  65,  20,MMS[0],
+
+^L09,^L07,660,210, 150,  20,"崌寁憲傝夞悢",
+?else
+^L07,^L02,660,150, 125,  20,"憲傝懍搙",
+^L08,^L07,855,175,  65,  20,MMS[0],
+
+^L09,^L07,660,210, 150,  20,"僇僢僩埵抲",
+?endif
+! FN_FLAT_DRS <<<<<
+^L10,^L09,815,235,  20,  20,"/",
+
+^L11,^L09,660,270, 145,  20,"僽儗乕僪攋懝忬懺",
+^L12,^L11,800,295,  20,  20,"%",
+^L13,^L11,720,295,  30,  20,"Z1",
+^L14,^L13,720,325,  30,  20,"Z2",
+^L15,^L14,800,325,  20,  20,"%",
+
+^L16,^L11,660,360, 225,  25,"僿傾儔僀儞暆",
+^L17,^L16,855,385,  45,  20,MM[0],
+
+! FN_FLAT_DRS >>>>>
+?if SCMP $OP_FLAT_DRS YES {AND} SCMP $DRS_MODE SPECIAL
+^L18,^L16,660,420, 150,  20,"尠旝嬀攞棪",
+?elseif NCMP #EP_FLATDF 1 ! _PB_SUBCT_FLAT
+^L18,^L16,660,420, 150,  20,"尠旝嬀攞棪",
+?endif
+! FN_FLAT_DRS <<<<<
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"暂停校正 （修整）",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+! FN_FLAT_DRS >>>>>
+?if SCMP $OP_FLAT_DRS YES {AND} SCMP $DRS_MODE SPECIAL
+^L02,^F01,660, 60, 125,  20,"切入量",
+?elseif NCMP #EP_FLATDF 1 ! _PB_SUBCT_FLAT
+^L02,^F01,660, 60, 125,  20,"切入量",
+?elseif %%0 DBGCheck "DRSDEV"
+^L02,^F01,660, 60, 125,  20,"切入量",
+?else
+^L02,^F01,660, 60, 125,  20,"刀片高度",
+?endif
+! FN_FLAT_DRS <<<<<
+^L03,^L02,855, 85,  45,  20,MM[0],
+^L04,^L02,720, 85,  30,  20,"Z1",
+^L05,^L04,720,115,  30,  20,"Z2",
+^L06,^L05,855,115,  45,  20,MM[0],
+
+! FN_FLAT_DRS >>>>>
+?if SCMP $OP_FLAT_DRS YES {AND} SCMP $DRS_MODE SPECIAL
+^L07,^L02,660,150, 125,  20,"Y 轴进刀速度",
+^L08,^L07,855,175,  65,  20,MMS[0],
+
+^L09,^L07,660,210, 150,  20,"进刀次数的总和",
+?elseif NCMP #EP_FLATDF 1		! _PB_SUBCT_FLAT
+^L07,^L02,660,150, 125,  20,"Y 轴进刀速度",
+^L08,^L07,855,175,  65,  20,MMS[0],
+
+^L09,^L07,660,210, 150,  20,"进刀次数的总和",
+?else
+^L07,^L02,660,150, 125,  20,"进刀速度",
+^L08,^L07,855,175,  65,  20,MMS[0],
+
+^L09,^L07,660,210, 150,  20,"切割位置",
+?endif
+! FN_FLAT_DRS <<<<<
+^L10,^L09,815,235,  20,  20,"/",
+
+^L11,^L09,660,270, 145,  20,"刀片破损状态",
+^L12,^L11,800,295,  20,  20,"%",
+^L13,^L11,720,295,  30,  20,"Z1",
+^L14,^L13,720,325,  30,  20,"Z2",
+^L15,^L14,800,325,  20,  20,"%",
+
+^L16,^L11,660,360, 225,  25,"基准线宽度",
+^L17,^L16,855,385,  45,  20,MM[0],
+
+! FN_FLAT_DRS >>>>>
+?if SCMP $OP_FLAT_DRS YES {AND} SCMP $DRS_MODE SPECIAL
+^L18,^L16,660,420, 150,  20,"显微镜倍率",
+?elseif NCMP #EP_FLATDF 1	! _PB_SUBCT_FLAT
+^L18,^L16,660,420, 150,  20,"显微镜倍率",
+?endif
+! FN_FLAT_DRS <<<<<
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"既氨タ 俱",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+! FN_FLAT_DRS >>>>>
+?if SCMP $OP_FLAT_DRS YES {AND} SCMP $DRS_MODE SPECIAL
+^L02,^F01,660, 60, 125,  20,"ち秖",
+?elseif NCMP #EP_FLATDF 1	! _PB_SUBCT_FLAT
+^L02,^F01,660, 60, 125,  20,"ち秖",
+?elseif %%0 DBGCheck "DRSDEV"
+^L02,^F01,660, 60, 125,  20,"ち秖",
+?else
+^L02,^F01,660, 60, 125,  20,"蔼",
+?endif
+! FN_FLAT_DRS <<<<<
+^L03,^L02,855, 85,  45,  20,MM[0],
+^L04,^L02,720, 85,  30,  20,"Z1",
+^L05,^L04,720,115,  30,  20,"Z2",
+^L06,^L05,855,115,  45,  20,MM[0],
+
+! FN_FLAT_DRS >>>>>
+?if SCMP $OP_FLAT_DRS YES {AND} SCMP $DRS_MODE SPECIAL
+^L07,^L02,660,150, 125,  20,"Y 禸秈硉",
+^L08,^L07,855,175,  65,  20,MMS[0],
+
+^L09,^L07,660,210, 150,  20,"秈Ω计羆㎝",
+?elseif NCMP #EP_FLATDF 1		! _PB_SUBCT_FLAT
+^L07,^L02,660,150, 125,  20,"Y 禸秈硉",
+^L08,^L07,855,175,  65,  20,MMS[0],
+
+^L09,^L07,660,210, 150,  20,"秈Ω计羆㎝",
+?else
+^L07,^L02,660,150, 125,  20,"秈硉",
+^L08,^L07,855,175,  65,  20,MMS[0],
+
+^L09,^L07,660,210, 150,  20,"ち澄竚",
+?endif
+! FN_FLAT_DRS <<<<<
+^L10,^L09,815,235,  20,  20,"/",
+
+^L11,^L09,660,270, 145,  20,"瘆穕篈",
+^L12,^L11,800,295,  20,  20,"%",
+^L13,^L11,720,295,  30,  20,"Z1",
+^L14,^L13,720,325,  30,  20,"Z2",
+^L15,^L14,800,325,  20,  20,"%",
+
+^L16,^L11,660,360, 225,  25,"膀非絬糴",
+^L17,^L16,855,385,  45,  20,MM[0],
+
+! FN_FLAT_DRS >>>>>
+?if SCMP $OP_FLAT_DRS YES {AND} SCMP $DRS_MODE SPECIAL
+^L18,^L16,660,420, 150,  20,"陪稬描瞯",
+?elseif NCMP #EP_FLATDF 1		! _PB_SUBCT_FLAT
+^L18,^L16,660,420, 150,  20,"陪稬描瞯",
+?endif
+! FN_FLAT_DRS <<<<<
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"胶砰 焊沥 (靛饭胶)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+! FN_FLAT_DRS >>>>>
+?if SCMP $OP_FLAT_DRS YES {AND} SCMP $DRS_MODE SPECIAL
+^L02,^F01,660, 60, 125,  20,"目泼 表捞",
+?elseif NCMP #EP_FLATDF 1		! _PB_SUBCT_FLAT
+^L02,^F01,660, 60, 125,  20,"目泼 表捞",
+?elseif %%0 DBGCheck "DRSDEV"
+^L02,^F01,660, 60, 125,  20,"目泼 表捞",
+?else
+^L02,^F01,660, 60, 125,  20,"喉饭捞靛 窍捞飘",
+?endif
+! FN_FLAT_DRS <<<<<
+^L03,^L02,855, 85,  45,  20,MM[0],
+^L04,^L02,720, 85,  30,  20,"Z1",
+^L05,^L04,720,115,  30,  20,"Z2",
+^L06,^L05,855,115,  45,  20,MM[0],
+
+! FN_FLAT_DRS >>>>>
+?if SCMP $OP_FLAT_DRS YES {AND} SCMP $DRS_MODE SPECIAL
+^L07,^L02,660,150, 125,  20,"Y绵 目泼 加档",
+^L08,^L07,855,175,  65,  20,MMS[0],
+
+^L09,^L07,660,210, 150,  20,"醚 目泼 冉荐",
+?elseif NCMP #EP_FLATDF 1		! _PB_SUBCT_FLAT
+^L07,^L02,660,150, 125,  20,"Y绵 目泼 加档",
+^L08,^L07,855,175,  65,  20,MMS[0],
+
+^L09,^L07,660,210, 150,  20,"醚 目泼 冉荐",
+?else
+^L07,^L02,660,150, 125,  20,"目泼 加档",
+^L08,^L07,855,175,  65,  20,MMS[0],
+
+^L09,^L07,660,210, 150,  20,"目泼 困摹",
+?endif
+! FN_FLAT_DRS <<<<<
+^L10,^L09,815,235,  20,  20,"/",
+
+^L11,^L09,660,270, 145,  20,"喉饭捞靛 颇颊惑怕",
+^L12,^L11,800,295,  20,  20,"%",
+^L13,^L11,720,295,  30,  20,"Z1",
+^L14,^L13,720,325,  30,  20,"Z2",
+^L15,^L14,800,325,  20,  20,"%",
+
+^L16,^L11,660,360, 225,  25,"庆绢扼牢 气",
+^L17,^L16,855,385,  45,  20,MM[0],
+
+! FN_FLAT_DRS >>>>>
+?if SCMP $OP_FLAT_DRS YES {AND} SCMP $DRS_MODE SPECIAL
+^L18,^L16,660,420, 150,  20,"泅固版 硅啦",
+?elseif NCMP #EP_FLATDF 1		! _PB_SUBCT_FLAT
+^L18,^L16,660,420, 150,  20,"泅固版 硅啦",
+?endif
+! FN_FLAT_DRS <<<<<
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Stop Correction (Dress)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+! FN_FLAT_DRS >>>>>
+?if SCMP $OP_FLAT_DRS YES {AND} SCMP $DRS_MODE SPECIAL
+^L02,^F01,660, 60, 125,  20,"Cutting depth",
+?elseif NCMP #EP_FLATDF 1		! _PB_SUBCT_FLAT
+^L02,^F01,660, 60, 125,  20,"Cutting depth",
+?elseif %%0 DBGCheck "DRSDEV"
+^L02,^F01,660, 60, 125,  20,"Cutting depth",
+?else
+^L02,^F01,660, 60, 125,  20,"Blade Height",
+?endif
+! FN_FLAT_DRS <<<<<
+^L03,^L02,855, 85,  45,  20,MM[0],
+^L04,^L02,720, 85,  30,  20,"Z1",
+^L05,^L04,720,115,  30,  20,"Z2",
+^L06,^L05,855,115,  45,  20,MM[0],
+
+! FN_FLAT_DRS >>>>>
+?if SCMP $OP_FLAT_DRS YES {AND} SCMP $DRS_MODE SPECIAL
+^L07,^L02,660,150, 125,  20,"Y Feed Speed",
+^L08,^L07,855,175,  65,  20,MMS[0],
+
+^L09,^L07,660,210, 150,  20,"Total Feed Times",
+?elseif NCMP #EP_FLATDF 1		! _PB_SUBCT_FLAT
+^L07,^L02,660,150, 125,  20,"Y Feed Speed",
+^L08,^L07,855,175,  65,  20,MMS[0],
+
+^L09,^L07,660,210, 150,  20,"Total Feed Times",
+?else
+^L07,^L02,660,150, 125,  20,"Feed Speed",
+^L08,^L07,855,175,  65,  20,MMS[0],
+
+^L09,^L07,660,210, 150,  20,"Cut Position",
+?endif
+! FN_FLAT_DRS <<<<<
+^L10,^L09,815,235,  20,  20,"/",
+
+^L11,^L09,660,270, 145,  20,"Blade Breakage",
+^L12,^L11,800,295,  20,  20,"%",
+^L13,^L11,720,295,  30,  20,"Z1",
+^L14,^L13,720,325,  30,  20,"Z2",
+^L15,^L14,800,325,  20,  20,"%",
+
+^L16,^L11,660,360, 225,  25,"Hairline Width",
+^L17,^L16,855,385,  45,  20,MM[0],
+
+! FN_FLAT_DRS >>>>>
+?if SCMP $OP_FLAT_DRS YES {AND} SCMP $DRS_MODE SPECIAL
+^L18,^L16,660,420, 150,  20,"Magnification",
+?elseif NCMP #EP_FLATDF 1		! _PB_SUBCT_FLAT
+^L18,^L16,660,420, 150,  20,"Magnification",
+?endif
+! FN_FLAT_DRS <<<<<
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!IPU榞忋曈,嵍曈,壓曈,塃曈
+^L70,, 91, 50,  562,    9,"",,0,,,"NBK"
+^L71,^L70, 91, 50,   25,  498,"",,0,,,"NBK"
+^L72,^L70, 91,539,  562,    9,"",,0,,,"NBK"
+^L73,^L70,628, 50,   25,  498,"",,0,,,"NBK"
+
+!Start
+^B11,^F02,1118, 50, 134,  70,"",FONT7,1211
+! 昞帵幉愗姺偊儃僞儞(22001)偑昁梫偐偼専摙仛
+!^B12,^F02,872,100,134, 70,"",FONT7,1212
+!^B13,^F02,872,180,134, 70,"",FONT7
+!^B14,^F02,872,260,134, 70,"",FONT7
+!Enter
+!^B15,^F02,872,340,134, 70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+^T01,^L04,750, 80, 100,  25,NOW_HEIGHT ,N,7.3,MM,2,,RYL,,,FONT0
+^T02,^L05,750,110, 100,  25,NOW_HEIGHT2,N,7.3,MM,2,,RYL,,,FONT0
+^T03,^L07,750,170, 100,  25,NOW_SPEED  ,N,7.3,MM,2,,RYL,,,FONT0
+^T04,^L09,750,230,  55,  25,NOW_CUT_L  ,N,3  ,* ,2,,RYL,,,FONT0
+^T05,^L09,835,230,  55,  25,TOTAL_CUT_L,N,3  ,* ,2,,RYL,,,FONT0
+^T06,^L13,750,290,  45,  25,BBD_TOUKA1 ,N,3  ,* ,2,,RYL,,,FONT0
+^T07,^L14,750,320,  45,  25,BBD_TOUKA2,N,3,*,2,,RYL,,,FONT0
+^T08,^L16,750,380, 100,  25,HAIR_W_NM, N ,7.4,MM,2,,RYL
+
+! FN_FLAT_DRS >>>>>
+?if SCMP $OP_FLAT_DRS YES {AND} SCMP $DRS_MODE SPECIAL
+^T09,^L18,750,440,  40,  25,ALU_MAG_NOW,S,2,*,2,,,
+?elseif NCMP #EP_FLATDF 1		! _PB_SUBCT_FLAT
+^T09,^L18,750,440,  40,  25,ALU_MAG_NOW,S,2,*,2,,,
+?endif
+! FN_FLAT_DRS <<<<<
+
+!DEBUG
+!^B01,    , 15, 15,512,480,"512亊480",FONT2,
+
+@FKEY
+^*56,NNCP #PAUSE_H 1,%%0 Err,%%0 Initial,NSET HAIRLINF 0,%%0 RunCmd "DISP CAMERA HI",%%0 RunCmd "WATER OFF cm",NSET START_STOP 1
+^*54,NSET HAIRLINF 0,%%0 RunCmd "DISP CAMERA HI",%%0 WMAuto "COMMON MSPOS",NSET EXIT 1
+
+^B11,=^*56
+^B16,=^*54
+@LOOP
+NCMP #AUTO_FLAG 0 , NCMP #AUTO_CT_FLAG 0 && MENU $BACKSDF
+NNCP #CT_STAT 3 && MENU $STOPBAK
+
+@END

@@ -1,0 +1,134 @@
+! Created with toSDsfm(ver.1.00)
+!*******************************************************************************
+!*
+!* FILE NAME : MENU_CJPJ00.SDF
+!*
+!*	■[コントロールジョブ／プロセスジョブ 関連画面] メイン・メニュー画面
+!*
+!*		◎更新履歴◎
+!*		 [日付]				[名前]				[理由]
+!*		------------------------------------------------------------------------
+!*		　2009/10/27		 m.kitahira			 新規作成
+!*		------------------------------------------------------------------------
+!*
+!*******************************************************************************
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=MENU_CJPJ00.SDM
+
+INCLUDE=CJPJMENU.inc
+INCLUDE=CJPJError.inc
+
+!*** 初期化 ********** Start *
+SSET L_CtrlJobID:5	""
+SSET NMA_L_CtrlJobID_NMA[0] ""
+SSET NMA_L_CtrlJobID_NMA[1] ""
+
+SSET L_PRJOBID:5	""
+SSET NMA_L_PRJOBID_NMA[0] ""
+SSET NMA_L_PRJOBID_NMA[1] ""
+
+SSET L_CARRIERID:5	""
+SSET NMA_L_CARRIERID_NMA[0] ""
+SSET NMA_L_CARRIERID_NMA[1] ""
+
+?if SCMP $ListFilePath:5 ""
+SSET ListFilePath:5 ".\"
+?endif
+
+NSET F_BTN_CJRefresh:5 0
+!*** 初期化 ************ End *
+
+!MainMenuﾎﾞﾀﾝ以外を有効
+NSET F_BTN_CJOpe:5 0
+NSET F_BTN_CJEdit:5 0
+NSET F_BTN_PJOpe:5 0
+NSET F_BTN_PJEdit:5 0
+NSET F_BTN_CJPJEdit:5 0
+NSET F_BTN_STS:5 0
+NSET F_BTN_Main:5 1
+
+@MAIN
+ENABLE *F0 ,*F1 ,*F2 ,*F3 ,*F4 ,*F5 ,*F6 ,*F7 ,*F8 ,*F9 ,*FA ,*FB ,*FC ,*FD ,*FE ,*FF
+ENABLE *21,*16
+
+DISABLE *55,*56
+!Exit ﾎﾞﾀﾝ処理
+ENABLE *54
+!GEM からの要求ｺｰﾄﾞ
+ENABLE *F9 ,*FA
+!GEM からの応答ｺｰﾄﾞ
+ENABLE *FE ,*FF
+
+@FIELD.JAPANESE
+
+@FIELD.S_CHINESE
+
+@FIELD.T_CHINESE
+
+@FIELD
+
+@FIELD.COMMON
+!****************************
+!* Frame
+!****************************
+^L00,,  5,  0,1260,  40,"Main Menu",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!****************************
+!* Label & List
+!****************************
+!Control Job List
+^F02,,105,105, 475, 260,"Control Job List"
+^L01,^F02,115,135, 318,  25," CtrlJobID"				,font1,0,"NWH",4,"RGB",0,,,,0,0,160
+^L02,^L01,435,135, 125,  25," Status"					,font1,0,"NWH",4,"RGB",0,,,,0,0,160
+^A01,^F02,115,160, 445, 190,$ListFilePath:5			,$LISTFILE_M_CJ:5,2,L_CtrlJobID:5,1,FONT19,25,1,10,25,0
+
+!Process Job List
+^F03,,595,105, 475, 260,"Process Job List"
+^L03,^F03,605,135, 318,  25," PRJobID"				,font1,0,"NWH",4,"RGB",0,,,,0,0,160
+^L04,^L03,925,135, 125,  25," PRJobState"				,font1,0,"NWH",4,"RGB",0,,,,0,0,160
+^A02,^F03,605,160, 445, 190,$ListFilePath:5			,$LISTFILE_M_PJ:5,2,L_PRJOBID:5,1,FONT19,25,1,10,25,0
+
+!Carrier Management
+^F04,,105,380, 965, 260,"Carrier Management"
+^L05,^F04,115,410,  78,  25," PortID"					,font1,0,"NWH",4,"RGB",0,,,,0,0,160
+^L06,^L05,195,410, 228,  25," CarrierID"				,font1,0,"NWH",4,"RGB",0,,,,0,0,160
+^L07,^L06,425,410,  48,  25," Cap."					,font1,0,"NWH",4,"RGB",0,,,,0,0,160
+^L08,^L07,475,410, 163,  25," PortTransferState"		,font1,0,"NWH",4,"RGB",0,,,,0,0,160
+^L09,^L08,640,410, 153,  25," CarrierIDStatus"		,font1,0,"NWH",4,"RGB",0,,,,0,0,160
+^L10,^L09,795,410, 255,  25," SlotMapStatus"			,font1,0,"NWH",4,"RGB",0,,,,0,0,160
+^A03,^F04,115,435, 935, 190,$ListFilePath:5			,$LISTFILE_M_CARRIER:5,6,L_CARRIERID:5,2,FONT19,25,1,10,25,0
+
+!****************************
+!* Button
+!****************************
+!Refresh
+^B20,^F01,965, 55, 110,  50,"Refresh"					,FONT1,,,,#F_BTN_CJRefresh:5
+
+!Exit
+^B16,^F02,1118,596, 134,  70,""						,FONT7,1216,,,#F_BTN_CJPJEdit:5
+
+@FKEY
+!Refresh
+^B20,UPDATE_VM, NSET F_BTN_CJRefresh:5 1, KEYSIM ^N101, NSET F_BTN_CJRefresh:5 0
+^N101, %%10 CreateCTLJobList #LISTTYPE_CJ_MAINMENU:5 $LISTFILE_M_CJ:5 "ErrorMsg" && KEYSIM ^N102 || UPDATE_VM, NSET CJPJ_ErrNo:5 2, KEYSIM ^N902
+^N102, %%10 CreatePRJobList #LISTTYPE_PJ_MAINMENU:5 $LISTFILE_M_PJ:5 "ErrorMsg" && KEYSIM ^N103 || UPDATE_VM, NSET CJPJ_ErrNo:5 1, KEYSIM ^N903
+^N103, %%10 CreatePortCarrierIDList $LISTFILE_M_CARRIER:5 "ErrorMsg" && KEYSIM ^N104 || UPDATE_VM, NSET CJPJ_ErrNo:5 1, KEYSIM ^N904
+^N104, KEYSIM ^N505, MENU MENU_CJPJ00.SDF
+
+!Exit
+!^*54,%%11 PipeClose && SECSEVT 77, MENU $PJCJEXITSDF:5 || UPDATE_VM, NSET CJPJ_ErrNo:5 2, KEYSIM ^N901
+!>>> iGEM300組込(iGEM/DSDGEMセレクタブル) By H.Imano
+?if SCMP $OP_IGEM YES
+^*54,MENU $PJCJEXITSDF || UPDATE_VM, NSET CJPJ_ErrNo:5 2, KEYSIM ^N901
+?else
+^*54,%%11 PipeClose && MENU $PJCJEXITSDF || UPDATE_VM, NSET CJPJ_ErrNo:5 2, KEYSIM ^N901
+?endif
+!<<< iGEM300組込(iGEM/DSDGEMセレクタブル) By H.Imano
+
+
+@LOOP
+
+
+@END

@@ -1,0 +1,54 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>E0015: 水箱水太満。<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>检出内容</h4></th>
+				<td width="500">水箱内的水位超过规定水位，溢流传感器接收到了相关信号</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>检测时机</h4></th>
+				<td width="500">常时检测</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>检出后机器的动作</h4></th>
+				<td width="500">Z轴退避到上端，主轴停止旋转。X、Y、θ轴立即停止驱动。切割水停止供给</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>异常内容及<br/>确认部位</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">异常情况</th>
+							<th width="150">原因</th>
+							<th width="150">处理</th>
+						</tr>
+						<tr>
+							<td>水箱内的排水情况较差</td>
+							<td>排水口的垃圾过滤网堵塞</td>
+							<td>清洗垃圾过滤网（参阅E章3-1节）</td>
+						</tr>
+						<tr>
+							<td rowspan="2">水箱内的水位没有超过规定水位，但仍然发生了错误</td>
+							<td>溢流传感器不良</td>
+							<td>更换传感器。<br/>与本公司服务部联系</td>
+						</tr>
+						<tr>
+							<td>溢流传感器的接线断线</td>
+							<td>与本公司服务部联系</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>错误发生后的<br/>恢复步骤</h4></th>
+				<td width="500">（1）取消警报<br/>（2）清洗水箱内的垃圾过滤网<br/>（3）仅将切割水设置为ON，确认排水情况是否良好<br/>（4）按『START』按钮继续作业或『EXIT』按钮中止作业</td>
+			</tr>
+		</table>
+	</body>
+</html>

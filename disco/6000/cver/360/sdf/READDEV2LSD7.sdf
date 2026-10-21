@@ -1,0 +1,579 @@
+! Created with toSDsfm(ver.1.00)
+! >>>>>>>>>> _HEIGHT_ORDER (New File)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=READDEV2LSD7.SDM
+%%0 ComClr
+%%5 CmdToIPU "DISPLAY -1",%%5 CmdToIPU "wndset hide"
+SSET UNIT:1 $UNIT_DEV:1
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE	*01,*02,*03,*06
+DISABLE	*04,*05,*07,*08,*09,*10
+
+ENABLE	*13,*16
+ENABLE *DEV_OPEN
+DISABLE	*11,*12,*14,*15,*17,*18,*19,*20
+
+DISABLE *21,*22,*23,*24,*25,*26,*27,*28,*29,*30
+DISABLE *31,*32,*33,*34,*35,*36,*37,*38,*39,*40
+DISABLE	*41,*42,*43,*44
+
+ENABLE  *54
+DISABLE *55,*56
+DISABLE	ENT
+
+
+@FIELD.JAPANESE
+!__HEIGHT_ATSUMI ->
+?if SCMP $OP_LSD_THICK YES
+?if SCMP $LSD_KIND THICK
+^L00,,  5,  0, 1100,  40,"ＬＳＤ ワーク厚み測定　データ ５",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?else
+^L00,,  5,  0, 1100,  40,"ＬＳＤ ワーク上面測定　データ ５",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+?else
+^L00,,  5,  0, 1100,  40,"ＬＳＤ ワーク上面測定　データ ５",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+!__HEIGHT_ATSUMI <-
+
+?if SCMP $OP_LSD_THICK YES
+?if SCMP $LSD_KIND THICK
+^L01,^F01,115, 75, 180,  20,"屈折率",
+^L02,^F01,115,115, 180,  20,"基準面",
+?else
+?if NCMP #PEAK_MODE 1
+^L01,^F01,115, 75, 180,  20,"屈折率",
+?endif
+?endif
+?else
+?if NCMP #PEAK_MODE 1
+!_LSD_HIDE
+?if NCMP #THICK_VIEW 1
+^L01,^F01,115, 75, 180,  20,"屈折率",
+?endif
+?endif
+?endif
+
+
+?if SCMP $OP_LSD_THICK YES
+?if SCMP $LSD_KIND THICK
+?else
+! セレクトピーク機能は厚みモードと共存しない
+?if NCMP #PEAK_MODE 1
+^L03,^F01,115,155, 225,  20,"基準ピーク",
+^L04,^F01,115,195, 225,  20,"膜厚許容値(±)",
+?endif
+?endif
+?else
+?if NCMP #PEAK_MODE 1
+^L03,^F01,115,155, 225,  20,"基準ピーク",
+!_LSD_HIDE
+?if NCMP #THICK_VIEW 1
+^L04,^F01,115,195, 225,  20,"膜厚許容値(±)",
+?endif
+?endif
+?endif
+
+!_CT_MEASURE >>>>>>
+?if SCMP $OP_LSD_CT_SEQUACCUT YES
+^F02,^F01,115,235, 275, 170,"CT追従カット"
+^K01,^F02,130,255, 225,  40,"CT追従カット",CT_SEQUAC_CUT:1,S,"YES","NO",,2,,
+!_ONE_POINT_MES >>>>
+^F03,^F02,130,295, 250, 100,"カット前一点測定"
+^K02,^F03,140,315, 255,  40,"カット前一点測定",CTMES_ONE_BEF_CUT:1,S,"YES","NO",,2,,
+^L05,^F03,140,360, 145,  40,"許容値"
+!_ONE_POINT_MES <<<<
+?endif
+!_CT_MEASURE <<<<<<
+
+! _HEIGHT_TARGET_OFFSET_MEASURE >>>
+?if SCMP $OP_LSD_POINT_TARGET YES
+?if SCMP $LSD_MODE POINT
+^F04,    ,530, 50, 560, 300,"指定座標付近のミクロターゲット位置測定モード",
+^L10,^F04,540, 90,  45,  20,"使用",
+^L11,^L10,540,130, 110,  20,"オフセット(X/Y)",
+
+! _LSD_POINT_TEACH >>>
+^L14,^L11,540,170, 270, 20,"膜厚 許容範囲(いずれか0=off)",
+^L15,^L14,885,170, 270, 20,"+",
+^L16,^L15,885,210, 270, 20,"-",
+^L17,^L14,540,250, 300, 20,"膜厚 ばらつき許容値(0=off)",
+^L18,^L17,540,290, 330, 20,"膜厚 標準偏差の許容値(0=off)",
+! _LSD_POINT_TEACH <<<
+?endif
+?endif
+! _HEIGHT_TARGET_OFFSET_MEASURE <<<
+
+@FIELD.S_CHINESE
+?if SCMP $OP_LSD_THICK YES
+?if SCMP $LSD_KIND THICK
+^L00,,  5,  0, 1100,  40,"LSD Workpiece Thickness Measurement Data 5",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?else
+^L00,,  5,  0, 1100,  40,"LSD Workpiece Surface Measurement Data 5",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+?else
+^L00,,  5,  0, 1100,  40,"LSD Workpiece Surface Measurement Data 5",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+
+?if SCMP $OP_LSD_THICK YES
+?if SCMP $LSD_KIND THICK
+! 屈折率
+^L01,^F01,115, 75, 180,  20,"Refractive index",
+! 基準面
+^L02,^F01,115,115, 180,  20,"Reference",
+?else
+?if NCMP #PEAK_MODE 1
+! 屈折率
+^L01,^F01,115, 75, 180,  20,"Refractive index",
+?endif
+?endif
+?else
+?if NCMP #PEAK_MODE 1
+! 屈折率
+!_LSD_HIDE
+?if NCMP #THICK_VIEW 1
+^L01,^F01,115, 75, 180,  20,"Refractive index",
+?endif
+?endif
+?endif
+
+?if SCMP $OP_LSD_THICK YES
+?if SCMP $LSD_KIND THICK
+?else
+! セレクトピーク機能は厚みモードと共存しない
+?if NCMP #PEAK_MODE 1
+! 基準ﾋﾟｰｸ
+^L03,^F01,115,155, 225,  20,"Target peak",
+! 膜厚許容値(±)
+^L04,^F01,115,195, 225,  20,"THK VAR limit(｡ﾀ)",
+?endif
+?endif
+?else
+?if NCMP #PEAK_MODE 1
+! 基準ﾋﾟｰｸ
+^L03,^F01,115,155, 225,  20,"Target peak",
+! 膜厚許容値(±)
+!_LSD_HIDE
+?if NCMP #THICK_VIEW 1
+!			^L04,"THK VAR limit(｡ﾀ)",
+?endif
+?endif
+?endif
+
+!_CT_MEASURE >>>>>>
+?if SCMP $OP_LSD_CT_SEQUACCUT YES
+^F02,^F01,115,235, 275, 170,"CT Sequac Cut"
+^K01,^F02,130,255, 225,  40,"CT Sequac Cut",CT_SEQUAC_CUT:1,S,"YES","NO",,2,,
+!_ONE_POINT_MES >>>>
+^F03,^F02,130,295, 250, 100,"One Point Measurement"
+^K02,^F03,140,315, 255,  40,"One Point Measurement",CTMES_ONE_BEF_CUT:1,S,"YES","NO",,2,,
+!許容値
+^L05,^F03,140,360, 145,  40,"Tolerance"
+!_ONE_POINT_MES <<<<
+?endif
+!_CT_MEASURE <<<<<<
+
+! _HEIGHT_TARGET_OFFSET_MEASURE >>>
+?if SCMP $OP_LSD_POINT_TARGET YES
+?if SCMP $LSD_MODE POINT
+! 指定座標付近のミクロターゲット位置測定モード
+^F04,    ,530, 50, 560, 300,"Micro-targeted position measurement mode near designated coordinates",
+^L10,^F04,540, 90,  45,  20,"Used",
+^L11,^L10,540,130, 110,  20,"Offset(X/Y)",
+
+! _LSD_POINT_TEACH >>>
+^L14,^L11,540,170, 270, 20,"Film thick tolerance(either0=off)",
+^L15,^L14,885,170, 270, 20,"+",
+^L16,^L15,885,210, 270, 20,"-",
+^L17,^L14,540,250, 300, 20,"Film thick variation tolerance(0=off)",
+^L18,^L17,540,290, 330, 20,"Film thick standard deviation tolerance(0=off)",
+! _LSD_POINT_TEACH <<<
+?endif
+?endif
+! _HEIGHT_TARGET_OFFSET_MEASURE <<<
+
+
+@FIELD.T_CHINESE
+?if SCMP $OP_LSD_THICK YES
+?if SCMP $LSD_KIND THICK
+^L00,,  5,  0, 1100,  40,"LSD Workpiece Thickness Measurement Data 5",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?else
+^L00,,  5,  0, 1100,  40,"LSD Workpiece Surface Measurement Data 5",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+?else
+^L00,,  5,  0, 1100,  40,"LSD Workpiece Surface Measurement Data 5",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+
+?if SCMP $OP_LSD_THICK YES
+?if SCMP $LSD_KIND THICK
+! 屈折率
+^L01,^F01,115, 75, 180,  20,"Refractive index",
+! 基準面
+^L02,^F01,115,115, 180,  20,"Reference",
+?else
+?if NCMP #PEAK_MODE 1
+! 屈折率
+^L01,^F01,115, 75, 180,  20,"Refractive index",
+?endif
+?endif
+?else
+?if NCMP #PEAK_MODE 1
+! 屈折率
+!_LSD_HIDE
+?if NCMP #THICK_VIEW 1
+^L01,^F01,115, 75, 180,  20,"Refractive index",
+?endif
+?endif
+?endif
+
+?if SCMP $OP_LSD_THICK YES
+?if SCMP $LSD_KIND THICK
+?else
+! セレクトピーク機能は厚みモードと共存しない
+?if NCMP #PEAK_MODE 1
+! 基準ﾋﾟｰｸ
+^L03,^F01,115,155, 225,  20,"Target peak",
+! 膜厚許容値(±)
+^L04,^F01,115,195, 225,  20,"THK VAR limit(｡ﾓ)",
+?endif
+?endif
+?else
+?if NCMP #PEAK_MODE 1
+! 基準ﾋﾟｰｸ
+^L03,^F01,115,155, 225,  20,"Target peak",
+! 膜厚許容値(±)
+!_LSD_HIDE
+?if NCMP #THICK_VIEW 1
+^L04,^F01,115,195, 225,  20,"THK VAR limit(｡ﾓ)",
+?endif
+?endif
+?endif
+
+!_CT_MEASURE >>>>>>
+?if SCMP $OP_LSD_CT_SEQUACCUT YES
+^F02,^F01,115,235, 275, 170,"CT Sequac Cut"
+^K01,^F02,130,255, 225,  40,"CT Sequac Cut",CT_SEQUAC_CUT:1,S,"YES","NO",,2,,
+!_ONE_POINT_MES >>>>
+^F03,^F02,130,295, 250, 100,"One Point Measurement"
+^K02,^F03,140,315, 255,  40,"One Point Measurement",CTMES_ONE_BEF_CUT:1,S,"YES","NO",,2,,
+!許容値
+^L05,^F03,140,360, 145,  40,"Tolerance"
+!_ONE_POINT_MES <<<<
+?endif
+!_CT_MEASURE <<<<<<
+
+! _HEIGHT_TARGET_OFFSET_MEASURE >>>
+?if SCMP $OP_LSD_POINT_TARGET YES
+?if SCMP $LSD_MODE POINT
+! 指定座標付近のミクロターゲット位置測定モード
+^F04,    ,530, 50, 560, 300,"Micro-targeted position measurement mode near designated coordinates",
+^L10,^F04,540, 90,  45,  20,"Used",
+^L11,^L10,540,130, 110,  20,"Offset(X/Y)",
+
+! _LSD_POINT_TEACH >>>
+^L14,^L11,540,170, 270, 20,"Film thick tolerance(either0=off)",
+^L15,^L14,885,170, 270, 20,"+",
+^L16,^L15,885,210, 270, 20,"-",
+^L17,^L14,540,250, 300, 20,"Film thick variation tolerance(0=off)",
+^L18,^L17,540,290, 330, 20,"Film thick standard deviation tolerance(0=off)",
+! _LSD_POINT_TEACH <<<
+?endif
+?endif
+! _HEIGHT_TARGET_OFFSET_MEASURE <<<
+
+@FIELD.KOREAN
+?if SCMP $OP_LSD_THICK YES
+?if SCMP $LSD_KIND THICK
+^L00,,  5,  0, 1100,  40,"LSD Workpiece Thickness Measurement Data 5",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?else
+^L00,,  5,  0, 1100,  40,"LSD Workpiece Surface Measurement Data 5",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+?else
+^L00,,  5,  0, 1100,  40,"LSD Workpiece Surface Measurement Data 5",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+
+?if SCMP $OP_LSD_THICK YES
+?if SCMP $LSD_KIND THICK
+! 屈折率
+^L01,^F01,115, 75, 180,  20,"Refractive index",
+! 基準面
+^L02,^F01,115,115, 180,  20,"Reference",
+?else
+?if NCMP #PEAK_MODE 1
+! 屈折率
+^L01,^F01,115, 75, 180,  20,"Refractive index",
+?endif
+?endif
+?else
+?if NCMP #PEAK_MODE 1
+! 屈折率
+!_LSD_HIDE
+?if NCMP #THICK_VIEW 1
+^L01,^F01,115, 75, 180,  20,"Refractive index",
+?endif
+?endif
+?endif
+
+?if SCMP $OP_LSD_THICK YES
+?if SCMP $LSD_KIND THICK
+?else
+! セレクトピーク機能は厚みモードと共存しない
+?if NCMP #PEAK_MODE 1
+! 基準ﾋﾟｰｸ
+^L03,^F01,115,155, 225,  20,"Target peak",
+! 膜厚許容値(±)
+^L04,^F01,115,195, 225,  20,"THK VAR limit(｡ｾ)",
+?endif
+?endif
+?else
+?if NCMP #PEAK_MODE 1
+! 基準ﾋﾟｰｸ
+^L03,^F01,115,155, 225,  20,"Target peak",
+! 膜厚許容値(±)
+!_LSD_HIDE
+?if NCMP #THICK_VIEW 1
+^L04,^F01,115,195, 225,  20,"THK VAR limit(｡ｾ)",
+?endif
+?endif
+?endif
+
+!_CT_MEASURE >>>>>>
+?if SCMP $OP_LSD_CT_SEQUACCUT YES
+^F02,^F01,115,235, 275, 170,"CT Sequac Cut"
+^K01,^F02,130,255, 225,  40,"CT Sequac Cut",CT_SEQUAC_CUT:1,S,"YES","NO",,2,,
+!_ONE_POINT_MES >>>>
+^F03,^F02,130,295, 250, 100,"One Point Measurement"
+^K02,^F03,140,315, 255,  40,"One Point Measurement",CTMES_ONE_BEF_CUT:1,S,"YES","NO",,2,,
+!許容値
+^L05,^F03,140,360, 145,  40,"Tolerance"
+!_ONE_POINT_MES <<<<
+?endif
+!_CT_MEASURE <<<<<<
+
+! _HEIGHT_TARGET_OFFSET_MEASURE >>>
+?if SCMP $OP_LSD_POINT_TARGET YES
+?if SCMP $LSD_MODE POINT
+! 指定座標付近のミクロターゲット位置測定モード
+^F04,    ,530, 50, 560, 300,"Micro-targeted position measurement mode near designated coordinates",
+^L10,^F04,540, 90,  45,  20,"Used",
+^L11,^L10,540,130, 110,  20,"Offset(X/Y)",
+
+! _LSD_POINT_TEACH >>>
+^L14,^L11,540,170, 270, 20,"Film thick tolerance(either0=off)",
+^L15,^L14,885,170, 270, 20,"+",
+^L16,^L15,885,210, 270, 20,"-",
+^L17,^L14,540,250, 300, 20,"Film thick variation tolerance(0=off)",
+^L18,^L17,540,290, 330, 20,"Film thick standard deviation tolerance(0=off)",
+! _LSD_POINT_TEACH <<<
+?endif
+?endif
+! _HEIGHT_TARGET_OFFSET_MEASURE <<<
+
+@FIELD
+?if SCMP $OP_LSD_THICK YES
+?if SCMP $LSD_KIND THICK
+^L00,,  5,  0, 1100,  40,"LSD Workpiece Thickness Measurement Data 5",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?else
+^L00,,  5,  0, 1100,  40,"LSD Workpiece Surface Measurement Data 5",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+?else
+^L00,,  5,  0, 1100,  40,"LSD Workpiece Surface Measurement Data 5",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+
+?if SCMP $OP_LSD_THICK YES
+?if SCMP $LSD_KIND THICK
+! 屈折率
+^L01,^F01,115, 75, 180,  20,"Refractive index",
+! 基準面
+^L02,^F01,115,115, 180,  20,"Reference",
+?else
+?if NCMP #PEAK_MODE 1
+! 屈折率
+^L01,^F01,115, 75, 180,  20,"Refractive index",
+?endif
+?endif
+?else
+?if NCMP #PEAK_MODE 1
+! 屈折率
+!_LSD_HIDE
+?if NCMP #THICK_VIEW 1
+^L01,^F01,115, 75, 180,  20,"Refractive index",
+?endif
+?endif
+?endif
+
+?if SCMP $OP_LSD_THICK YES
+?if SCMP $LSD_KIND THICK
+?else
+! セレクトピーク機能は厚みモードと共存しない
+?if NCMP #PEAK_MODE 1
+! 基準ﾋﾟｰｸ
+^L03,^F01,115,155, 225,  20,"Target peak",
+! 膜厚許容値(±)
+^L04,^F01,115,195, 225,  20,"THK VAR limit(±)",
+?endif
+?endif
+?else
+?if NCMP #PEAK_MODE 1
+! 基準ﾋﾟｰｸ
+^L03,^F01,115,155, 225,  20,"Target peak",
+! 膜厚許容値(±)
+!_LSD_HIDE
+?if NCMP #THICK_VIEW 1
+^L04,^F01,115,195, 225,  20,"THK VAR limit(±)",
+?endif
+?endif
+?endif
+
+!_CT_MEASURE >>>>>>
+?if SCMP $OP_LSD_CT_SEQUACCUT YES
+^F02,^F01,115,235, 275, 170,"CT Sequac Cut"
+^K01,^F02,130,255, 225,  40,"CT Sequac Cut",CT_SEQUAC_CUT:1,S,"YES","NO",,2,,
+!_ONE_POINT_MES >>>>
+^F03,^F02,130,295, 250, 100,"One Point Measurement"
+^K02,^F03,140,315, 255,  40,"One Point Measurement",CTMES_ONE_BEF_CUT:1,S,"YES","NO",,2,,
+!許容値
+^L05,^F03,140,360, 145,  40,"Tolerance"
+!_ONE_POINT_MES <<<<
+?endif
+!_CT_MEASURE <<<<<<
+
+! _HEIGHT_TARGET_OFFSET_MEASURE >>>
+?if SCMP $OP_LSD_POINT_TARGET YES
+?if SCMP $LSD_MODE POINT
+! 指定座標付近のミクロターゲット位置測定モード
+^F04,    ,530, 50, 560, 300,"Micro-targeted position measurement mode near designated coordinates",
+^L10,^F04,540, 90,  45,  20,"Used",
+^L11,^L10,540,130, 110,  20,"Offset(X/Y)",
+
+! _LSD_POINT_TEACH >>>
+^L14,^L11,540,170, 270, 20,"Film thick tolerance(either0=off)",
+^L15,^L14,885,170, 270, 20,"+",
+^L16,^L15,885,210, 270, 20,"-",
+^L17,^L14,540,250, 300, 20,"Film thick variation tolerance(0=off)",
+^L18,^L17,540,290, 330, 20,"Film thick standard deviation tolerance(0=off)",
+! _LSD_POINT_TEACH <<<
+?endif
+?endif
+! _HEIGHT_TARGET_OFFSET_MEASURE <<<
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,0,$TITLE_C,5,$TITLE_BACK_C
+
+!Enter
+!^B15,^F02,872,340,134, 70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+! _LSD_MULTI_LAYER >>
+?if SCMP $OP_LSD_THICK YES
+?if SCMP $LSD_KIND THICK
+! 屈折率
+^T01,^F01,320, 70, 100,  25,REFRACTIVE_VAL:1,N,8.3,UM,1,,RYL,GE=1000,
+
+! 基準面
+^C01,^F01,320,110, 140, 175,CUT_TARGET:1,S,5,*,,,,,,1
+^D02,^C01,"PATTERN","PATTERN"
+^D02,^C01,"SURFACE","SURFACE"
+?else
+?if NCMP #PEAK_MODE 1
+! 屈折率
+^T01,^F01,320, 70, 100,  25,REFRACTIVE_VAL:1,N,8.3,UM,1,,RYL,GE=1000,
+?endif
+?endif
+?else
+?if NCMP #PEAK_MODE 1
+! 屈折率
+!_LSD_HIDE
+?if NCMP #THICK_VIEW 1
+^T01,^F01,320, 70, 100,  25,REFRACTIVE_VAL:1,N,8.3,UM,1,,RYL,GE=1000,
+?endif
+?endif
+?endif
+
+?if SCMP $OP_LSD_THICK YES
+?if SCMP $LSD_KIND THICK
+! セレクトピーク機能は厚みモードと共存しない
+?else
+?if NCMP #PEAK_MODE 1
+! 基準ﾋﾟｰｸ
+^C02,^F01,320,150, 140, 175,PEAK_CUT:1,N,5,*,,,,,,1
+^D01,^C02,"FIRST",0
+^D02,^C02,"SECOND",1
+! 膜厚許容値(±)
+^T04,^F01,320,190, 100,  25,THK_THRESHOLD:1,N,9.3,MM,1,,RYL,,,
+^L04,^F01,435,195,  40,  20,MM[0]
+?endif
+?endif
+?else
+?if NCMP #PEAK_MODE 1
+!基準ﾋﾟｰｸ
+!_LSD_HIDE
+?if NCMP #THICK_VIEW 1
+^C02,^F01,320,150, 140, 175,PEAK_CUT:1,N,5,*,,,,,,1
+?else
+^C02,^F01,320,150, 140, 175,PEAK_CUT:1,N,5,*,,,,,,1
+?endif
+^D01,^C02,"FIRST",0
+^D02,^C02,"SECOND",1
+! 膜厚許容値(±)
+!_LSD_HIDE
+?if NCMP #THICK_VIEW 1
+^T04,^F01,320,190, 100,  25,THK_THRESHOLD:1,N,9.3,MM,1,,RYL,,,
+^L04,^F01,435,195,  40,  20,MM[0]
+?endif
+?endif
+?endif
+
+!_CT_MEASURE >>>>>>
+?if SCMP $OP_LSD_CT_SEQUACCUT YES
+!_ONE_POINT_MES >>>>
+!ｶｯﾄ前一点測定
+!許容値
+^L20,^F07,345,360, 145,  40,"um"
+^T19,^F07,255,355,  80,  25,ONE_POINT_MES_THRES:0,N,5.2,UM,0,,RYL,GE=0,LE=20000,
+!_ONE_POINT_MES <<<<
+?endif
+!_CT_MEASURE <<<<<<
+
+! _HEIGHT_TARGET_OFFSET_MEASURE >>>
+?if SCMP $OP_LSD_POINT_TARGET YES
+?if SCMP $LSD_MODE POINT
+!"指定座標付近のミクロターゲット位置測定モード",
+!"使用",
+^C70,^L10,660, 85, 110, 175,LSD_TAR_MEA_OFFS_F:1,S,5,*,,,,,,1
+^D80,^C70,"YES","YES"
+^D81,^C70,"NO","NO"
+
+! オフセット(X/Y)
+^T11,^L11,660,125, 110,  25,LSD_TAR_MEA_OFFS_X:0,N,8.3,MM,1,,RYL,,,
+^L12,^T11,780,130,  45,  20,MM[0],
+
+^T12,^L11,840,125, 110,  25,LSD_TAR_MEA_OFFS_Y:0,N,8.3,MM,1,,RYL,,,
+^L13,^T12,960,130,  45,  20,MM[0],
+
+! _LSD_POINT_TEACH >>>
+^T15,^L15,905,165, 100, 25,LAYER_UPL,N,7.3,MM,0,,RYL,GE=0,
+^L19,^T15,1010,170,  50, 20,MM[0],
+^T16,^L16,905,205, 100, 25,LAYER_LOWL,N,7.3,MM,0,,RYL,GE=0,
+
+^L20,^T16,1010,210,  50, 20,MM[0],
+^T17,^L17,905,245, 100, 25,LAYER_DEVIA,,7.3,MM,0,,RYL,,
+^L21,^T17,1010,250,  50, 20,MM[0],
+^T18,^L18,905,285, 100, 25,LAYER_STDDEVIA,,7.3,MM,0,,RYL,,
+^L22,^T18,1010,290,  50, 20,MM[0],
+! _LSD_POINT_TEACH <<<
+?endif
+?endif
+! _HEIGHT_TARGET_OFFSET_MEASURE <<<
+
+
+@FKEY
+^*54,MENU READDEV2.SDF
+^B16,=^*54
+^B15,=^ENT
+
+@END

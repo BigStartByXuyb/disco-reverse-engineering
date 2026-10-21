@@ -1,0 +1,45 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>A0539: 此加工物已被切割过。<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>检出内容</h4></th>
+				<td width="500">进行自动对准的切割道调整时，如果切割道上存在切割线，会显示故障</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>检测时机</h4></th>
+				<td width="500">自动对准的切割道调整时检测。<br/>在用户设定参数画面[7.4]的『对准时的已切割检测』项目中设定为“FIRST”或“ALWAYS”时发挥功能</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>检出后机器的动作</h4></th>
+				<td width="500">自动对准动作中断</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>异常内容及<br/>确认部位</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">异常情况</th>
+							<th width="150">原因</th>
+							<th width="150">处理</th>
+						</tr>
+						<tr>
+							<td>切割道上存在直线图案，造成误识别</td>
+							<td>切割道调整时的光量及位置不合适</td>
+							<td>再次进行目标识别作业</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>错误发生后的<br/>恢复步骤</h4></th>
+				<td width="500">（1）取消警报后显示故障排除（对准）画面<br/>（2）依照故障排除画面的指示进行作业</td>
+			</tr>
+		</table>
+	</body>
+</html>

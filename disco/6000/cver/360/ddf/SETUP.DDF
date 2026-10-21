@@ -1,0 +1,210 @@
+;
+;	セットアップデファインデータ（共通）
+;
+UNIT_SET	= "" $Now				;  ユニットモード(ｾｯﾄｱｯﾌﾟﾃﾞｰﾀ)
+CT_SIZE     = 0 $Now					;　チャックテーブルサイズ
+SETUP_LIM_L = 0 $Now					;　セットアップ時消耗量チェック（減少リミット）
+SETUP_LIM_G = 0 $Now					;　                            （増加リミット）
+SETUP_LI2_L = 0 $Now					;　セットアップ時消耗量チェック（減少リミット）
+SETUP_LI2_G = 0 $Now					;　                            （増加リミット）
+SETUP_RETRY = 0 $Now					;　リトライ回数（オートセットアップ時）
+SETUP_RTY2	= 0 $Now					;　リトライ回数（C/Tセットアップ時）
+SETUP_MODE  = "" $Now				;　オートセットアップモード
+PRE_CUT_UN  = "" $Now				;　非接触セットアップ後プリカット"
+SETUPT_U    = "" $Now				;　セットアップ優先機能"
+UNSET_LIM	= 0 $Now					;　非接触セットアップ許容値（２回の差）
+CT_LIM		= 0 $Now					;　C/Tセットアップ許容値（２回の差）
+BLADE_SAFE  = 0 $Now					;　摩耗チェック余裕量
+BLADE_BLOW	= 0 $Now					;　ﾌﾞﾚｰﾄﾞﾌﾞﾛｰ時間（接触）
+BLADE_BLOWN	= 0 $Now					;　ﾌﾞﾚｰﾄﾞﾌﾞﾛｰ時間（非接触）
+UNSET_BWAIT	= 0 $Now					;  非接触時ﾌﾞﾚｰﾄﾞﾌﾞﾛｰ後の待ち時間
+NCS_BLOW    = 0 $Now					;  非接触ブロックのブロー時間
+SPNDL_REV	= 0 $Now					;　ｽﾋﾟﾝﾄﾞﾙ回転数
+SPNDL_REV2	= 0 $Now					;　ｽﾋﾟﾝﾄﾞﾙ回転数
+DOWN_SPDZ   = 0 $Now					;　高速ダウンスピード
+DOWN_SPDZ2  = 0 $Now					;　高速ダウンスピード
+SETUP_SPDZ  = 0 $Now					;　低速ダウンスピード
+SETUP_SPDZ2 = 0 $Now					;　低速ダウンスピード
+SETUP_SAFE  = 0 $Now					;　セットアップ動作開始余裕
+SETUP_SAFE2 = 0 $Now					;　セットアップ動作開始余裕
+SETUP_IDXT  = 0 $Now					;　セットアップごとのθ軸インデックス
+SETUP_POSTS = 0 $Now					;　θ軸セットアップ範囲 ＳＴＡＲＴ
+SETUP_POSTE = 0 $Now					;　                     ＥＮＤ
+;SETUP_CNT   = 0 $Now					;  セットアップθ軸位置繰り返し回数
+FULL_START_SETUP = "" $Now				;　フルオート開始時のセットアップ
+AFTER_DRESS_SETUP = "" $Now				;　ドレス後のセットアップ
+DEV_CHG_SETUP = "" $Now					;　デバイスデータ切り替え時のセットアップ
+SPNDL_OFF_SETUP = "" $Now				;　スピンドルOFF後のセットアップ
+SETUP_BY_REV1 = 0 $Now					;　ｵｰﾄｾｯﾄｱｯﾌﾟ実行ｽﾋﾟﾝﾄﾞﾙ回転数変化量
+SETUP_BY_REV2 = 0 $Now					;　ｵｰﾄｾｯﾄｱｯﾌﾟ実行ｽﾋﾟﾝﾄﾞﾙ回転数変化量
+BLD_ERR_RANGEZ = 0 $Now					;ブレード交換時の外径誤差許容値（Z1）
+BLD_ERR_RANGEW = 0 $Now					;ブレード交換時の外径誤差許容値（Z2）
+
+NOTCUT_REV = 0 $Now						;　カット禁止回転数変化量
+NOTCUT_REV2 = 0 $Now					;　カット禁止回転数変化量
+;
+;		非接触ｾｯﾄｱｯﾌﾟ用ﾃﾞｰﾀ
+;
+NCS_CNVTBL[20] = {4000, 2380, 4500, 2690, 5000, 3000, 5500, 3310, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0} $Now
+NCS_SERR = 4500 $Now
+NCS_VHOLD = "NO" $Now
+CTS_NSCHK = 4800 $Now
+CTS_SERR = 4500 $Now
+CTS_NGAP = 600 $Now
+NCS_TOUKA_DIFFMAX = 50 $Now
+NCS_VOLGAP = 0 $Now
+SNCS_ZW_UP_DIS	= 1500000 $Now			; 待避時上昇距離(標準[従来]NCS時)
+NCS_T_AFT_BLOW	= 300 $Now				; NCSﾌﾟﾘｽﾞﾑﾌﾞﾛｰOFF後､安定待ち時間
+NCS_CLEAN_WARN = 4800 $Now				; NCS清掃ﾀｲﾐﾝｸﾞ電圧:未満=ｴﾗｰ/0=機能無効
+;
+;	NCS高速化データ
+;
+;FNCS_FUNC		= "NO" $Now				; 高速NCSの機能を使うか?
+; _NCS_3 >
+;NCS_ECCENTRIC	= "NO" $Now				; NCS偏芯補正
+; _NCS_3 <
+FNCS_TIMES		= 3 $Now				; ｾﾝｼﾝｸﾞ回数(回数-1の平均値で求める)
+FNCS_MID_SPDZ	= 4000000 $Now			; 中速移動速度
+FNCS_MID_DIS	= 5000000 $Now			; 中速移動範囲
+FNCS_SLOW_SPDZ	= 50000 $Now			; 低速移動速度
+FNCS_SLOW_DIS1	= 50000 $Now			; 低速移動範囲（１回目）
+FNCS_SLOW_DIS2	= 50000 $Now			; 低速移動範囲（２回目以降）
+FNCS_VOL_DIS0	= 50 $Now				; 電圧安定許容値（１回目）
+FNCS_VOL_DIS1	= 20 $Now				; 電圧安定許容値（２回目以降）
+FNCS_VOL_DIS2	= 50 $Now				; 電圧安定許容値（トータル）
+FNCS_ZW_UP_DIS	= 3000000 $Now			; 待避時上昇距離
+; _NCS_3 >
+NCS_ECC_MEAS	= "NO" $Now				; NCS偏芯測定ﾓｰﾄﾞ&実偏芯補正
+BLOW_ZW_UP_DIS	= 0 $Now				; 水切り動作時の待避時上昇距離:0=無効
+NCS_BLOW_ON_BEF	= 0 $Now				; 機能選択:ﾌﾞﾛｰ位置移動開始時からﾌﾞﾛｰON
+NCS_BLD_BLOW_ON_BEF	= 0 $Now			; 機能選択:ﾌﾞﾛｰ位置移動開始時から
+MIST_SER_NUM	= 5 $Now				; 連続OK回数
+MIST_SER_LMT	= 2 $Now				; 100ms置きに取得する値の判定閾値
+MIST_END_LMT	= 4 $Now				; 最終判定閾値:N～N-1
+MIST_SUM_LMT	= 3 $Now				; 最終判定閾値:1～N和
+MIST_WATCH_T	= 15 $Now				; 監視時間
+MIST_LOG_DTL	= 0 $Now				; ﾛｸﾞ詳細有無
+NCS_ECC_MIN_CHK	= 0 $Now				; 最下点補正_誤補正改善用ﾁｪｯｸ有無
+NCS_BLOW_IN_CUT	= "NO" $Now				; ｶｯﾄ中のNCS直前のNCSﾌﾞﾛｰ
+FNCS_BOTH_YV_MV	= 0 $Now				; 6560のみ単軸動作でも両軸移動有無
+FNCS_ECCDIS	= 1 $Now					; 最終ﾁｪｯｸ距離許容値
+FNCS_RETRY_WASH_TIME = 0 $Now			; ﾘﾄﾗｲ後洗浄水
+FNCS_BLDECCREG = 0 $Now					; ﾌﾞﾚｰﾄﾞ偏芯量記録処理
+
+;追加機能分
+FNCS_NCSBLOW_RATE    = 50 $Now		; 水除去比率
+FNCS_ABNORMAL_VOL_TH = 0 $Now		; 異常電圧ﾁｪｯｸしきい値(mV)
+FNCS_DRAIN_WTIME     = 0 $Now		; 非接触WATER配管内の水抜き待ち時間
+;ﾘﾓｰﾄｱﾝﾌﾟｼｽﾃﾑ関連
+FNCS_RMTTUN_LMTU     = 0 $Now		; 電圧特性ﾁｪｯｸしきい値（上側）
+FNCS_RMTTUN_LMTL     = 0 $Now		;       〃            （下側）
+FNCS_RMTTUN_BLOWT    = 4 $Now		; 電圧特性取得時ﾌﾞﾛｰ時間
+FNCS_RMTTUN_RETRY    = 0 $Now		;       〃      NCS3ﾘﾄﾗｲ回数
+FNCS_RMTAMP_SYS      = "NO" $Now	; ﾘﾓｰﾄｱﾝﾌﾟｼｽﾃﾑ使用切替(MENU743)
+FNCS_RMTAMP_OPE      = "NO" $Now	; NCSｾﾝｻ清掃画面(4.8)でﾘﾓｰﾄ調整機能有無
+FNCS_RMTTUN_UD_BTN   = 0 $Now		; 電圧ﾚﾍﾞﾙUP/DOWNボタン有効(1)/無効(0)
+FNCS_RMTAMP_CLN_X    = 0 $Now		; 0:手前(原点)､1:奥(ﾘﾐｯﾄ)
+FNCS_RMT_CUT_REM     = 0 $Now		; ﾌﾙｵｰﾄｶｯﾄ中の｢200mVｽﾞﾚ｣｢4.5~5.3以外｣の
+									; ｴﾗｰ発生時､ｶｯﾄ終了時､ｾｯﾄｱｯﾌﾟﾌﾗｸﾞ落とす
+									; ﾌﾗｸﾞがONするがﾘﾄﾗｲ成功時､ﾌﾗｸﾞをOFFするか
+									; 否かの設定 0:OFFする､1:OFFしない｡
+;_NCS_3 < 
+;
+; 接触セットアップ範囲用データ
+;
+CT_SHAPE		= "ROUND" $Now			;ﾁｬｯｸﾃｰﾌﾞﾙ形状
+SELECT_BAR		= 1	$Now				;ｾｯﾄｱｯﾌﾟﾊﾞｰの選択
+BAR_SIZE_X[6]	= {0,0,0,0,0,0} $Now		;ｾｯﾄｱｯﾌﾟﾊﾞｰｻｲｽﾞＸ
+BAR_SIZE_Y[6]	= {0,0,0,0,0,0} $Now		;ｾｯﾄｱｯﾌﾟﾊﾞｰｻｲｽﾞＹ
+BAR_START_X[6]	= {0,0,0,0,0,0} $Now		;ｾｯﾄｱｯﾌﾟﾊﾞｰ開始Ｘ
+BAR_START_Y[6]	= {0,0,0,0,0,0} $Now		;ｾｯﾄｱｯﾌﾟﾊﾞｰ開始Ｙ
+BAR_END_X[6]	= {0,0,0,0,0,0} $Now		;ｾｯﾄｱｯﾌﾟﾊﾞｰ終了Ｘ
+BAR_END_Y[6]	= {0,0,0,0,0,0} $Now		;ｾｯﾄｱｯﾌﾟﾊﾞｰ終了Ｙ
+BAR_T[6]  		= {0,0,0,0,0,0} $Now		;ｾｯﾄｱｯﾌﾟﾊﾞｰθ
+BAR_ADJ[6]		= {0,0,0,0,0,0} $Now		;ｾｯﾄｱｯﾌﾟﾊﾞｰ高さ補正
+BAR_ROOM_X[6] 	= {0,0,0,0,0,0} $Now			;ｾｯﾄｱｯﾌﾟﾊﾞｰ余裕幅Ｘ
+BAR_ROOM_Y[6]  	= {0,0,0,0,0,0} $Now			;ｾｯﾄｱｯﾌﾟﾊﾞｰ余裕幅Ｙ
+BAR_PITCHX[6]	= {0,0,0,0,0,0} $Now			;ｾｯﾄｱｯﾌﾟのずらし量<X>
+BAR_PITCHY[6]	= {0,0,0,0,0,0} $Now			;ｾｯﾄｱｯﾌﾟのずらし量<Y>
+CT_KIND[28]	= {"","","","","","","","","","","","","","","","","","","","","","","","","","","",""} $Now		;ｾｯﾄｱｯﾌﾟﾊﾞｰｻｲｽﾞＸ
+
+;
+;		ブレードケース色設定
+;
+BLDCHG_DISP_TYPE = 1 $Now
+;軸毎の色設定
+AXS_BLDCHG_COL = 0 $Now
+AXS_BLDCHG_COL2 = 0 $Now
+
+;	--- DBG --------------------------------------------
+;	ＤＢＧ用チョッパーセットアップデータ (_DBG)
+;
+;CHOP_KERF_W	= 0 	; 6000で廃止
+;CHOP_DEP	= 0			; 6000で廃止
+CHOP_DIR	= 0
+CHOP_OBL	= 0
+;CHOP_SLICE	= 0			; 6000で廃止
+CCS_FOCUS	= "NSD"		; フォーカスをＮＳＤでするか？
+SUB_FCS_LNG = 1000000			; オートフォーカス時のストローク
+SUB_DEPTH   = 30000				; チョッパーカットの切り込み量
+SUB_HDOWN_Z	= 10000000			; 高速領域移動速度
+SUB_DOWN_Z	= 1000000			; 低速領域移動速度
+SUB_SAFE	= 1000000			; 上面からの低速領域
+SUB_POST    = 45000000
+A_SETUPT_U  = "CHOPPER"			;  オートセットアップ優先機能
+CCS_LIM_L = 0					;　CCS時消耗量チェック（減少リミット）
+CCS_LIM_G = 0					;　                   （増加リミット）
+CCS_LI2_L = 0					;　CCS時消耗量チェック（減少リミット）
+CCS_LI2_G = 0					;　                   （増加リミット）
+CCS_ADJ1  = 0					;　CCS時の補正値
+CCS_ADJ2  = 0					;　CCS時の補正値
+; _FLAT_DRS >>>>>>>>>>>>>>>>>>>>>>>>>>>>
+;下での定義に変更
+;CCS_KERF_X1 = 0
+; _FLAT_DRS <<<<<<<<<<<<<<<<<<<<<<<<<<<<
+CCS_KERF_Y1 = 0
+; _FLAT_DRS >>>>>>>>>>>>>>>>>>>>>>>>>>>>
+;下での定義に変更
+;CCS_KERF_X2 = 0
+; _FLAT_DRS <<<<<<<<<<<<<<<<<<<<<<<<<<<<
+CCS_KERF_Y2 = 0
+CCS_NSD_UPL = 50000
+CCS_NSD_DNL = 50000
+CCS_TWX1 = 400
+CCS_TWY1 = 100
+CCS_TWX2 = 400
+CCS_TWY2 = 100
+; CCSカーフチェックの際のブロー時間を追加(_CCS_KC_BLOW_TIME)
+CCS_KC_BLOW_TIME = 0 $Now					; CCSカーフチェックのブロー時間
+
+; フラットドレス
+; _FLAT_DRS >>>>>>>>>>>>>>>>>>>>>>>>>>>>
+CCS_KERF_X1		= 0 $Now				;	スピンドルオフセット調整値（Y1軸）※DBGは標準
+CCS_KERF_X2		= 0 $Now				;	スピンドルオフセット調整値（Y2軸）※DBGは標準
+; _FLAT_DRS <<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+
+;		チップカケ検出
+NCS_CHIP_OFF = 0 $Now 
+NCS_CNDCHCK_RNG		= 20 $Now
+NCS_CRACK_DIFF 		= 5 $Now
+NCS_CRACK_OFFSET	= 5 $Now
+NCS_CHIPLOG_ALL		= 0 $Now 
+NCS_CHIP_GRAPH		= 0 $Now 
+
+; _HEIGHT_ORDER >>>
+;
+; NSD+CCS
+; (_NSD_CCS_FUNC >>>)
+
+; _CCS_TWICE
+SAVE_CCS_KERF_IMAGE = "YES";	$Now
+TWICE_CCS_PASS = "NO";			$Now
+TWICE_GAP = 0;					$Now
+; (_NSD_CCS_FUNC <<<)
+
+;-----     Laser		----------------------
+;ﾁｮｯﾊﾟｰｶｯﾄ ﾃﾞｰﾀ(_HEIGHT_ORDER)
+;
+CCS_LSD_UPL = 50000
+; _HEIGHT_ORDER <<<

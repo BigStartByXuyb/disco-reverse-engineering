@@ -1,0 +1,117 @@
+! Created with toSDsfm(ver.1.00)
+!*******************************************************************************
+!*
+!* FILE NAME : CTRLJOB013.SDF
+!*
+!*	■[コントロールジョブ／プロセスジョブ 関連画面] プロセス・ジョブ／操作画面[Stop：ストップコマンド]
+!*																			  [Cancel：キャンセルコマンド]
+!*																			  [Abort：アボートコマンド]
+!*
+!*		◎更新履歴◎
+!*		 [日付]				[名前]				[理由]
+!*		------------------------------------------------------------------------
+!*		　2009/12/09		 m.kitahira			 新規作成
+!*		------------------------------------------------------------------------
+!*
+!*******************************************************************************
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=CTLJOB013.SDM
+
+INCLUDE=CJPJMENU.inc
+INCLUDE=CJPJError.inc
+
+INCLUDE=$INC_ALL_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+
+?if SCMP $DEF_CJ_CPVAL ""
+SSET DEF_CJ_CPVAL "0"
+?endif
+SSET CJ_CPVAL $DEF_CJ_CPVAL
+
+
+@MAIN
+ENABLE *F0 ,*F1 ,*F2 ,*F3 ,*F4 ,*F5 ,*F6 ,*F7 ,*F8 ,*F9 ,*FA ,*FB ,*FC ,*FD ,*FE ,*FF
+
+!Exit ﾎﾞﾀﾝ処理
+ENABLE *54
+!GEM からの要求ｺｰﾄﾞ
+ENABLE *F9 ,*FA
+!GEM からの応答ｺｰﾄﾞ
+ENABLE *FE ,*FF
+
+
+@FIELD.JAPANESE
+
+@FIELD.S_CHINESE
+
+@FIELD.T_CHINESE
+
+@FIELD
+
+@FIELD.COMMON
+!****************************
+!* Frame
+!****************************
+^L00,,  5,  0,1260,  40,$TITLE_CTLJOB013,FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^F02,,105,110, 830, 395,"Parameter"
+^F03,,115,135, 810, 100,"Action"
+
+!****************************
+!* Label (Item Name)
+!****************************
+^L01,^F01,105, 60, 120,  25," CtrlJobID"
+
+!****************************
+!* Label (Value)
+!****************************
+^L21,^L01,235, 55, 690,  25,$CJ_OC_CtrlJobID:5		,FONT1,0,"",4,"NWH",3
+
+!****************************
+!* OptionButton
+!****************************
+^O01,^F03,135,165, 660,  25,"SAVEJOBS"				,CJ_CPVAL, S, "0", FONT4
+^O02,^F03,135,195, 660,  25,"REMOVEJOBS"				,CJ_CPVAL, S, "1", FONT4
+
+
+!****************************
+!* Button
+!****************************
+!Back
+^B20,^F01,965,600, 110,  50,"Back"					,FONT1,,,,#F_BTN_CJBACK:5
+!OK
+^B21,^F01,965, 55, 110,  50,"OK"						,FONT1,,,,#F_BTN_CJOK:5
+
+
+@FKEY
+!Back
+!>>> iGEM300組込(iGEM/DSDGEMセレクタブル) By H.Imano
+?if SCMP $OP_IGEM YES
+^B20,KEYSIM ^N160
+^N160, NSET F_BTN_CJRefresh:5 0, KEYSIM ^N161
+^N161, NSET F_BTN_CJCreate:5 0, NSET F_BTN_CJDelete:5 0, NSET F_BTN_CJStart:5 0, KEYSIM ^N162
+^N162, NSET F_BTN_CJPause:5 0, NSET F_BTN_CJResume:5 0, NSET F_BTN_CJStop:5 0, KEYSIM ^N163
+^N163, NSET F_BTN_CJCancel:5 0, NSET F_BTN_CJAbort:5 0, NSET F_BTN_CJDeselect:5 0, KEYSIM ^N164
+^N164, NSET F_BTN_CJHOQ:5 0, NSET F_BTN_CJDetails:5 0, UPDATE_VM, KEYSIM ^N600
+?else
+^B20,KEYSIM ^N600, KEYSIM ^N510, MENU CTLJOB01.SDF
+?endif
+!<<< iGEM300組込(iGEM/DSDGEMセレクタブル) By H.Imano
+
+!OK
+^B21,UPDATE_VM, KEYSIM ^N150
+!ｺﾏﾝﾄﾞ実行
+!>>> iGEM300組込(iGEM/DSDGEMセレクタブル) By H.Imano
+?if SCMP $OP_IGEM YES
+^N150, DLLRTN GemFunc SendCtrlJobRequestEx $CJ_CMD_NAME:5 $CJ_OC_CtrlJobID:5 5 "Action" $CJ_CPVAL && KEYSIM ^N600, READ_VM || UPDATE_VM, NSET CJPJ_ErrNo:5 7, KEYSIM ^N902
+?else
+^N150, %%11 PipeSend $CJ_CMD_NAME:5 $CJ_OC_CtrlJobID:5 #JOBTYPE_CJ:5 5 "Action" $CJ_CPVAL && KEYSIM ^N600, READ_VM || UPDATE_VM, NSET CJPJ_ErrNo:5 7, KEYSIM ^N902
+?endif
+!<<< iGEM300組込(iGEM/DSDGEMセレクタブル) By H.Imano
+
+
+@LOOP
+
+
+@END

@@ -1,0 +1,59 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>K0041: 커프체크 : 커프폭이 좁습니다.<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>검출내용</h4></th>
+				<td width="500">커프 폭이 커프체크 데이터 화면［3.1.8.2］에 설정되어 있는『KERF WIDTH (WITHOUT CHIPPING): MIN』의 값보다도 작게 검출되면 에러가 발생한다</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>검출 타이밍</h4></th>
+				<td width="500">커프체크 실행 시</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>검출 후 기계동작</h4></th>
+				<td width="500">커프체크 정지. X축은 현미경 밑에서 대기（일시 정지 상태）</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>이상 내용이나<br/>확인 사항</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">이럴 때는</th>
+							<th width="150">이런 이유로</th>
+							<th width="150">이렇게 합니다</th>
+						</tr>
+						<tr>
+							<td>화면을 확인하면 커프라인이 넓다</td>
+							<td>광량이 많아 밝으면 커프가 좁게 보인다</td>
+							<td>스톱보정화면에서『F4』 버튼을 눌러, 커프체크 데이터1 화면을 불러낸다. 『F7』버튼으로 광량 조정 화면을 불러 내어 광량 조정을 실행한다</td>
+						</tr>
+						<tr>
+							<td rowspan="2">화면을 확인하면 커프라인이 보이지 않는다</td>
+							<td>워크에 블레이드 가 꽂혀져 있지 않다</td>
+							<td>디바이스 데이터 의 블레이드 하이트량을 확인 한다</td>
+						</tr>
+						<tr>
+							<td>블레이드 파손</td>
+							<td>블레이드를 교환한다</td>
+						</tr>
+						<tr>
+							<td>에러가 자주 발생한다</td>
+							<td>커프체크데이터 화면［3.1.8.2］의『KERF WIDTH (WITHOUT CHIPPING): MIN』의 값이 작다</td>
+							<td>커프체크데이터 화면［3.1.8.2］의『KERF WIDTH (WITHOUT CHIPPING): MIN』의 값을 수정한다</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>에러 발생 후<br/>복귀 순서</h4></th>
+				<td width="500">(1)알람 캔슬 후, 에러리커버리（커프체크）화면을 표시한다<br/>(2)리커버리 화면에 따라 작업한다</td>
+			</tr>
+		</table>
+	</body>
+</html>

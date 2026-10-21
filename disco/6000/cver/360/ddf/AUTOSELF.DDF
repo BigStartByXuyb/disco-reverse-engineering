@@ -1,0 +1,10 @@
+;
+;		オートティーチ用 デファインデータ
+;------------------------------------------------------------------------------
+AUTOT_LIGHT	=	"DIR" $Now											;  自動光量
+AUTOT_FOCUS	=	"YES" $Now											;  オートフォーカス
+AUTOT_SEQ	=	"AUTO" $Now											;  マクロ／ミクロ倍率
+M_DIR_MAC	=	17 $Now												;  MANUAL設定時のマクロ落射光量
+M_OBL_MAC	=	0 $Now												;  MANUAL設定時のマクロ斜光光量
+M_DIR_MIC	=	17 $Now												;  MANUAL設定時のミクロ落射光量
+M_OBL_MIC	=	0 $Now												;  MANUAL設定時のミクロ斜光光量

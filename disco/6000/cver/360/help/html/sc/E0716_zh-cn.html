@@ -1,0 +1,62 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>E0716: Z2轴切割水流量（SP）下限限度故障。<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>检出内容</h4></th>
+				<td width="500">Z2轴的切割水流量(SPRAY)低于规定的设定流量<br/>・流量设定有两种，一种取决于切割参数，另一种是在供水程序维护画面中进行设定。</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>检测时机</h4></th>
+				<td width="500">Z2轴切割水ON时常时检测</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>检出后机器的动作</h4></th>
+				<td width="500">Z1、Z2轴退避到上端，X轴返回到显微镜下。<br/>Y、θ轴减速停止。切割水停止供给。</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>异常内容及<br/>确认部位</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">异常情况</th>
+							<th width="150">原因</th>
+							<th width="150">处理</th>
+						</tr>
+						<tr>
+							<td rowspan="3">切割水不能上升到规定的设定值</td>
+							<td>流量控制器故障</td>
+							<td>更换流量控制器</td>
+						</tr>
+						<tr>
+							<td>供给水的压力低下</td>
+							<td>确认供给水的管路有无折断、堵塞</td>
+						</tr>
+						<tr>
+							<td>线内过滤器中混入异物</td>
+							<td>更换线内过滤器内的过滤网（参阅F章5-6节）</td>
+						</tr>
+						<tr>
+							<td rowspan="2">切割水流量可以上升到规定的设定值，但仍然发生了故障</td>
+							<td>流量控制器内的流量传感器故障</td>
+							<td>更换流量控制器</td>
+						</tr>
+						<tr>
+							<td>流量传感器的接线断线</td>
+							<td>与本公司服务部联系</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>错误发生后的<br/>恢复步骤</h4></th>
+				<td width="500">（1）取消警报<br/>（2）按下画面中的『传感器』按钮，显示传感器状况画面<br/>（3）在『WATER』页面中确认『SPRAY Z1』以及『SPRAY Z2』的流量<br/>（4）将切割水设置为ON，重新进行操作</td>
+			</tr>
+		</table>
+	</body>
+</html>

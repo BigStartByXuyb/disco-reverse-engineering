@@ -1,0 +1,269 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=PB_CST_SLOT.SDM
+%%0 ComClr
+! ’ˆÓ
+! ƒXƒƒbƒg‚Ìó‘Ô‚ðƒAƒbƒvƒf[ƒg‚ª•K—v‚Å‚·
+
+
+?if SCMP $OP_PB_CST YES
+NSET PB_CST_MAX #FRAME_NO[#FRAME_SIZE]*#CASSET_FNO[#FRAME_SIZE]
+INCLUDE_SCROLL=PB_CST_SLOT1.SDF 180 120 300 400 0 490 100 10 175
+INCLUDE_SCROLL=PB_CST_SLOT2.SDF 680 120 300 400 0 490 100 10 175
+?endif
+
+@MAIN
+ENABLE  *03
+ENABLE  *05
+DISABLE *01,*02,*04,*06,*07,*08,*09,*10
+
+DISABLE	*11,*12,*13,*14,*17,*18,*19,*20
+DISABLE	*15,*16
+
+DISABLE *23,*24,*25,*26,*27,*28
+DISABLE *31,*32,*33,*34,*35,*36,*39,*40
+ENABLE  *21,*22,*29,*30,*37,*38
+DISABLE	*41,*42,*43,*44
+
+ENABLE  *54
+DISABLE *55,*56
+ENABLE  ENT
+
+@FIELD.JAPANESE
+?if SCMP $OP_PB_CST YES
+^L00,,  5,  0, 1260,  40,"ƒRƒ“ƒfƒBƒVƒ‡ƒjƒ“ƒOƒ{[ƒhŒðŠ·(ƒJƒZƒbƒg)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?else
+^L00,,  5,  0, 1260,  40,"ƒRƒ“ƒfƒBƒVƒ‡ƒjƒ“ƒOƒ{[ƒhŒðŠ·(ê—pƒXƒƒbƒg)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+
+!------------------------------------------------------------------------
+^L01,^F01,205, 90, 110,  20,"Ý’u’i”",
+?if SCMP $OP_PB_CST YES
+^F03,^F01,110, 70, 455, 460,"Z1‘¤",
+^F05,^F01,610, 70, 455, 460,"Z2‘¤",
+?else
+^F04,^F01,110, 70, 455, 160,"Z1‘¤",
+^F06,^F01,610, 70, 455, 160,"Z2‘¤",
+?endif
+^L02,^F01,705, 90, 110,  20,"Ý’u’i”",
+
+^L03,^F02,1120,180, 145,  60,"ŒðŠ·‘¤",,,,7
+
+?if SCMP $OP_PB_CST YES
+?else
+^L04,^F04,110,250, 480,  20,"PBSTG1 : ê—pƒXƒƒbƒg‚Ìã‚©‚ç2’i–Ú",
+^L05,^L04,110,270, 480,  20,"PBSTG2 : ê—pƒXƒƒbƒg‚Ìã‚©‚ç3’i–Ú",
+^L06,^L05,110,290, 480,  20,"PBSTG3 : ê—pƒXƒƒbƒg‚Ìã‚©‚ç4’i–Ú",
+?endif
+
+@FIELD.S_CHINESE
+?if SCMP $OP_PB_CST YES
+^L00,,  5,  0, 1260,  40,"½»»»Ä¥µ¶°å(¾§Æ¬ºÐ)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?else
+^L00,,  5,  0, 1260,  40,"½»»»Ä¥µ¶°å(×¨ÓÃ²å²Û)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+
+!------------------------------------------------------------------------
+^L01,^F01,205, 90, 110,  20,"¿ÉÉèÖÃ²ãÊý",
+?if SCMP $OP_PB_CST YES
+^F03,^F01,110, 70, 455, 460,"Z1²à",
+^F05,^F01,610, 70, 455, 460,"Z2²à",
+?else
+^F04,^F01,110, 70, 455, 160,"Z1²à",
+^F06,^F01,610, 70, 455, 160,"Z2²à",
+?endif
+^L02,^F01,705, 90, 110,  20,"¿ÉÉèÖÃ²ãÊý",
+
+^L03,^F02,1120,180, 145,  60,"½»»»²à",,,,7
+
+?if SCMP $OP_PB_CST YES
+?else
+^L04,^F04,110,250, 480,  20,"PBSTG1 : ×¨ÓÃ²å²Û¶¥²¿µÄµÚ¶þ²ã",
+^L05,^L04,110,270, 480,  20,"PBSTG2 : ×¨ÓÃ²å²Û¶¥²¿µÄµÚÈý²ã",
+^L06,^L05,110,290, 480,  20,"PBSTG3 : ×¨ÓÃ²å²Û¶¥²¿µÄµÚËÄ²ã",
+?endif
+
+@FIELD.T_CHINESE
+?if SCMP $OP_PB_CST YES
+^L00,,  5,  0, 1260,  40,"¥æ´«¿i¤MªO(´¹¤ù²°)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?else
+^L00,,  5,  0, 1260,  40,"¥æ´«¿i¤MªO(±M¥Î´¡¼Ñ)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+
+!------------------------------------------------------------------------
+^L01,^F01,205, 90, 110,  20,"¥i³]¸m¼h¼Æ",
+?if SCMP $OP_PB_CST YES
+^F03,^F01,110, 70, 455, 460,"Z1°¼",
+^F05,^F01,610, 70, 455, 460,"Z2°¼",
+?else
+^F04,^F01,110, 70, 455, 160,"Z1°¼",
+^F06,^F01,610, 70, 455, 160,"Z2°¼",
+?endif
+^L02,^F01,705, 90, 110,  20,"¥i³]¸m¼h¼Æ",
+
+^L03,^F02,1120,180, 145,  60,"¥æ´«°¼",,,,7
+
+?if SCMP $OP_PB_CST YES
+?else
+^L04,^F04,110,250, 480,  20,"PBSTG1 : ±M¥Î´¡¼Ñ³»³¡ªº²Ä¤G¼h",
+^L05,^L04,110,270, 480,  20,"PBSTG2 : ±M¥Î´¡¼Ñ³»³¡ªº²Ä¤T¼h",
+^L06,^L05,110,290, 480,  20,"PBSTG3 : ±M¥Î´¡¼Ñ³»³¡ªº²Ä¥|¼h",
+?endif
+
+@FIELD.KOREAN
+?if SCMP $OP_PB_CST YES
+^L00,,  5,  0, 1260,  40,"ÄÁµð¼Å´× º¸µå ±³È¯(Ä«¼¼Æ®)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?else
+^L00,,  5,  0, 1260,  40,"ÄÁµð¼Å´× º¸µå ±³È¯(Àü¿ë ½½·Ô)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+
+!------------------------------------------------------------------------
+^L01,^F01,205, 90, 110,  20,"½½·Ô No.",
+?if SCMP $OP_PB_CST YES
+^F03,^F01,110, 70, 455, 460,"Z1 Ãà",
+^F05,^F01,610, 70, 455, 460,"Z2 Ãà",
+?else
+^F04,^F01,110, 70, 455, 160,"Z1 Ãà",
+^F06,^F01,610, 70, 455, 160,"Z2 Ãà",
+?endif
+^L02,^F01,705, 90, 110,  20,"½½·Ô No.",
+
+^L03,^F02,1120,180, 145,  60,"±³È¯ Ãø",,,,7
+
+?if SCMP $OP_PB_CST YES
+?else
+^L04,^F04,110,250, 480,  20,"PBSTG1 : Àü¿ë ½½·Ô À§¿¡¼­ 2¹øÂ° ½½·Ô",
+^L05,^L04,110,270, 480,  20,"PBSTG2 : Àü¿ë ½½·Ô À§¿¡¼­ 3¹øÂ° ½½·Ô",
+^L06,^L05,110,290, 480,  20,"PBSTG3 : Àü¿ë ½½·Ô À§¿¡¼­ 4¹øÂ° ½½·Ô",
+?endif
+
+@FIELD
+?if SCMP $OP_PB_CST YES
+^L00,,  5,  0, 1260,  40,"Conditioning Board Replacement(Cassette)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?else
+^L00,,  5,  0, 1260,  40,"Conditioning Board Replacement(Dedicated Slot)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+
+!------------------------------------------------------------------------
+^L01,^F01,205, 90, 110,  20,"Slot No.",
+?if SCMP $OP_PB_CST YES
+^F03,^F01,110, 70, 455, 460,"Z1 Axis",
+^F05,^F01,610, 70, 455, 460,"Z2 Axis",
+?else
+^F04,^F01,110, 70, 455, 160,"Z1 Axis",
+^F06,^F01,610, 70, 455, 160,"Z2 Axis",
+?endif
+^L02,^F01,705, 90, 110,  20,"Slot No.",
+
+^L03,^F02,1120,180, 145,  60,"Side to replacement",,,,7
+
+?if SCMP $OP_PB_CST YES
+?else
+^L04,^F04,110,250, 480,  20,"PBSTG1 : The 2nd dedicated slot from the top.",
+^L05,^L04,110,270, 480,  20,"PBSTG2 : The 3rd dedicated slot from the top.",
+^L06,^L05,110,290, 480,  20,"PBSTG3 : The 4th dedicated slot from the top.",
+?endif
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!=======================================================================
+!^F06,"Z1‘¤",
+?if SCMP $OP_PB_CST YES
+! ƒJƒZƒbƒg‚ÍƒXƒNƒ[ƒ‹•\Ž¦‚Å‚·
+?else
+!ê—pƒXƒe[ƒW(ƒCƒ“ƒXƒyƒNƒVƒ‡ƒ“ƒXƒe[ƒW)
+! 6363‚Å‚ÍDBG‚Å‚ ‚Á‚Ä‚àInspection1’i+ê—pƒXƒe[ƒW3’i‚Å‚·B
+!SEQ1
+^L07,^L01,135,125,  30,  20,"1.",
+^C01,^L07,170,120, 170, 200,PRECUT_WORK1[0],N,4,*,,20,,,,#IS_FULLAUTO
+^D01,^C01,"NOT USE",-1,
+^D51,^C01,"PBSTG1",2002,
+^D52,^C01,"PBSTG2",2003,
+^D53,^C01,"PBSTG3",2004,
+
+! 6363‚Å‚ÍDBG‚Å‚ ‚Á‚Ä‚àInspection1’i+ê—pƒXƒe[ƒW3’i‚Å‚·B
+
+!SEQ2
+^L08,^L07,135,160,  30,  20,"2.",
+^C02,^L08,170,155, 170, 200,PRECUT_WORK1[1],N,4,*,,20,,,,#IS_FULLAUTO
+^D01,^C02,"NOT USE",-1,
+^D51,^C02,"PBSTG1",2002,
+^D52,^C02,"PBSTG2",2003,
+^D53,^C02,"PBSTG3",2004,
+
+!SEQ3
+^L09,^L08,135,195,  30,  20,"3.",
+^C03,^L09,170,190, 170, 200,PRECUT_WORK1[2],N,4,*,,20,,,,#IS_FULLAUTO
+^D01,^C03,"NOT USE",-1,
+^D51,^C03,"PBSTG1",2002,
+^D52,^C03,"PBSTG2",2003,
+^D53,^C03,"PBSTG3",2004,
+
+?endif
+!=======================================================================
+
+!=======================================================================
+!^F07,"Z2‘¤",
+?if SCMP $OP_PB_CST YES
+! ƒJƒZƒbƒg‚ÍƒXƒNƒ[ƒ‹•\Ž¦‚Å‚·
+?else
+!ê—pƒXƒe[ƒW(ƒCƒ“ƒXƒyƒNƒVƒ‡ƒ“ƒXƒe[ƒW)
+! 6363‚Å‚ÍDBG‚Å‚ ‚Á‚Ä‚àInspection1’i+ê—pƒXƒe[ƒW3’i‚Å‚·B
+!SEQ1
+^L10,^L02,635,125,  30,  20,"1.",
+^C04,^L10,670,120, 170, 200,PRECUT_WORK2[0],N,4,*,,20,,,,#IS_FULLAUTO
+^D01,^C04,"NOT USE",-1,
+^D51,^C04,"PBSTG1",2002,
+^D52,^C04,"PBSTG2",2003,
+^D53,^C04,"PBSTG3",2004,
+
+! 6363‚Å‚ÍDBG‚Å‚ ‚Á‚Ä‚àInspection1’i+ê—pƒXƒe[ƒW3’i‚Å‚·B
+!SEQ2
+^L11,^L10,635,160,  30,  20,"2.",
+^C05,^L11,670,155, 170, 200,PRECUT_WORK2[1],N,4,*,,20,,,,#IS_FULLAUTO
+^D01,^C05,"NOT USE",-1,
+^D51,^C05,"PBSTG1",2002,
+^D52,^C05,"PBSTG2",2003,
+^D53,^C05,"PBSTG3",2004,
+
+!SEQ3
+^L12,^L11,635,195,  30,  20,"3.",
+^C06,^L12,670,190, 170, 200,PRECUT_WORK2[2],N,4,*,,20,,,,#IS_FULLAUTO
+^D01,^C06,"NOT USE",-1,
+^D51,^C06,"PBSTG1",2002,
+^D52,^C06,"PBSTG2",2003,
+^D53,^C06,"PBSTG3",2004,
+
+?endif
+!=======================================================================
+
+^C07,^L03,1120,245, 135, 200,PRECUT_RESET_JIKU,S,4,*,,20
+^D01,^C07,"Z1","Z1"
+^D02,^C07,"Z2","Z2"
+^D03,^C07,"Z1Z2","Z1Z2"
+
+!------------------------------------------------------------------------
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+!------------------------------------------------------------------------
+@FKEY
+! >>>>> _PB_BC
+?if SCMP $PB_BARCODE YES
+^ENT,UPDATE_VM,%%0 RunCmd "PBCOMMON REMOVE_BOARD CT $PRECUT_RESET_JIKU" ,%%1 DmWrite "$ENV_DATA MACHINE DAT $ENV_DDF MACHINE DDF" , %%0 RunCmd "PBCOMMON RESET_PRECUT_ALL"
+?else
+^ENT,UPDATE_VM,%%1 DmWrite "$ENV_DATA MACHINE DAT $ENV_DDF MACHINE DDF" , %%0 RunCmd "PBCOMMON RESET_PRECUT_ALL"
+?endif
+! <<<<< _PB_BC
+
+^*54,%%1 DmRead "$ENV_DATA MACHINE DAT", NSET PB_CST_REC_EXIT 1, SCMP $PRIV_MENU REC_PB_CST.SDF && MENU $ERRSDF || MENU $PB_CST_SLOT_BACKSDF
+
+^B16,=^*54
+^B15,=^ENT
+
+@END

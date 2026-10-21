@@ -1,0 +1,54 @@
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+%%6 SetMinPanel
+SSET UNIT $UNIT_MODE
+@MAIN
+DISABLE *01,*02,*03,*04,*05,*06,*07,*08,*09,*10,*55,*56,*80,*81,*96,ENT
+ENABLE *54
+@FIELD.JAPANESE
+
+^L00,    ,  5,  0,1260,  40,"U V 調 整     (6.10.4)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L02,^F01,155, 60, 300,  25,"センサ照度",FONT3
+^L03,^L02,155,150, 300,  25," 出力"     ,FONT3
+
+^L04,^L03,225,300, 800,  25,"センサ照度が100%になるように、調整して下さい。"        ,FONT8
+^L05,^L04,225,330, 800,  25,"※出力を100%にしても、センサ値が100%を超えない場合は、",FONT9
+^L06,^L05,225,350, 800,  25,"   ユニットを交換する必要があります。"                 ,FONT9
+
+!	@FIELD.S_CHINESE
+!	@FIELD.T_CHINESE
+!	@FIELD.KOREAN
+@FIELD
+
+^L00,    ,  5,  0,1260,  40,"UV Adjustment (6.10.4)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L02,^F01,155, 60, 300,  25,"Sensor Illuminance",FONT3
+^L03,^L02,155,150, 300,  25,"Power",FONT3
+
+^L04,^L03,225,300, 800,  25,"Please adjust so that the sensor illuminance reaches 100%."         ,FONT8
+^L05,^L04,225,330, 800,  25,"*The unit must be replaced if the sensor value does not exceed 100%",FONT9
+^L06,^L05,225,350, 800,  25,"  even when the output is set at 100%."                             ,FONT9
+
+@FIELD.COMMON
+^LOF,,5,0,1260,40,"OFFLINE UV LED - VIEW ONLY",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+!DEBUG
+!^B01,    , 15, 15,512,480,"512×480",FONT2,
+!右側バー
+^B11,^B15,1118, 50, 134,  70,"",FONT7,#ICON_UV_TGL
+
+!メーター
+^M01,^L02,100, 90, 980,  45,S_UVL_ILLUMI_NOW,2,0,0,120,ILLUMI_STD,UVL_ILLUMI_NOW,"NYL,1,"NBK,1,100,"NRD,100,"NYL,4,
+^M02,^L03,100,180, 980,  45,S_UVL_POW_NOW   ,2,0,0,100,PEEK,UVL_POW_NOW,"NYL,0,"NBK,1,100,"NYL,100,"NYL,4,
+
+
+^B16,^F02,1118,596,134,70,"",FONT7,1216
+@FKEY
+^*54,MENU ER10.SDF
+^B16,=^*54
+@END

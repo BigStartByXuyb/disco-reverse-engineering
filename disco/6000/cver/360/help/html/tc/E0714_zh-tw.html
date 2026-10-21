@@ -1,0 +1,62 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>E0714: 切割水流量（SP）下限限度故障。<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>檢出內容</h4></th>
+				<td width="500">切割水流量（SPRAY）低於規定的設定流量<br/>·流量設定有兩種，一種取決於切割參數，另一種在供水程序維護畫面［5.3.5］中進行設定</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>檢測時機</h4></th>
+				<td width="500">切割水ON時</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>檢出後機器的動作</h4></th>
+				<td width="500">Z軸退避到上端，X軸返回到顯微鏡下。<br/>Y、θ軸減速停止。切割水停止。</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>異常內容及<br/>確認部位</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">異常情況</th>
+							<th width="150">原因</th>
+							<th width="150">處理</th>
+						</tr>
+						<tr>
+							<td rowspan="3">切割水流量不能上昇到規定的設定值</td>
+							<td>流量控制器故障</td>
+							<td>更換流量控制器。</td>
+						</tr>
+						<tr>
+							<td>供給水的壓力低下</td>
+							<td>確認供給水的管路有無折斷或堵塞</td>
+						</tr>
+						<tr>
+							<td>線內過濾器中混入異物</td>
+							<td>更換線內過濾器內的過濾網（參閱F章5-6節）</td>
+						</tr>
+						<tr>
+							<td rowspan="2">切割水流量可以上昇到規定的設定值，但仍然發生故障</td>
+							<td>流量控制器內的流量傳感器故障</td>
+							<td>更換流量控制器。</td>
+						</tr>
+						<tr>
+							<td>流量傳感器的接線斷線</td>
+							<td>與本公司服務部門聯繫<br/></td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>故障發生後的<br/>恢復步驟</h4></th>
+				<td width="500">（1）取消警報<br/>（2）按下畫面的『傳感器』按鈕，顯示傳感器狀況畫面<br/>（3）在『WATER』頁面確認『SPRAY』的流量<br/>（4）將切割水設置為ON，重新進行作業</td>
+			</tr>
+		</table>
+	</body>
+</html>

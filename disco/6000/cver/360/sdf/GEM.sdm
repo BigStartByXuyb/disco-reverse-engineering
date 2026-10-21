@@ -1,0 +1,80 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=MENU
+
+@MAIN
+
+!ボタンのみ記述する事
+!
+!	＜制限＞
+!	ボタン	：１０
+!	フレーム：１
+!
+@FIELD
+^L1,,   5,  1, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L2,,   5,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L3,,1105,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L4,,1265,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L5,,   5,170, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+
+!F1: Gem-Para,
+^B01,^F1,  58,  15, 134,  70,"",,21700,1001
+!F2: SECE-I Para",
+^B02,^F1, 228,  15, 134,  70,"",,21810,1002
+!F3: HSMS Para",
+^B03,^F1, 398,  15, 134,  70,"",,21710,1003
+!F4: Spool Para",
+^B04,^F1, 568,  15, 134,  70,"",,21820,1004
+!F5: Com-Mode",
+^B05,^F1, 738,  15, 134,  70,"",,21640,1005
+!SP1
+^B101,^F1, 908,  15, 134,  70,"",FONT7
+^B06,^F1,  58,  90, 134,  70,"",,
+^B07,^F1, 228,  90, 134,  70,"",,
+^B08,^F1, 398,  90, 134,  70,"",,
+^B09,^F1, 568,  90, 134,  70,"",,
+^B10,^F1, 738,  90, 134,  70,"",,
+! _GEM300(_ALARM_S6F11) >> オフセット問題の方針が決まるまで機能対応延期
+!?if SCMP $OP_GEM300 YES
+!^B10,^F1, 738,  90, 134,  70,"Option",,21560,1010
+!?endif
+! _GEM300(_ALARM_S6F11) <<
+
+!SP2
+?if %%0 ChkCndBdCheck "ALL"
+^B102,^F1, 908,  90, 134,  70,"",FONT7,21490,32426
+?else
+^B102,^F1, 908,  90, 134,  70,"",FONT7
+?endif
+
+! ここに追加ボタン
+
+!^B01,^F1, 60, 15,134, 70,"",FONT7,"GEM-PARA.bmp"
+!^B02,^F1,250, 15,134, 70,"",FONT7,"SECSI-PARA.bmp"
+!^B03,^F1,440, 15,134, 70,"",FONT7,"HSMS-PARA.bmp"
+!^B04,^F1,630, 15,134, 70,"",FONT7,"SPOOL-PARA.bmp"
+!^B05,^F1,820, 15,134, 70,"",FONT7,"COM-MODE.bmp"
+!
+!  該当ボタンの処理を記述
+!
+@FKEY
+! ＾B101,^B102ボタンは　^B101,=^*0A,^B102,=^*0B で定義
+^*01, NCMP #InitCommState 1 && MENU GEM2.SDF || MENU GEM.SDF
+^*02, NCMP #InitCommState 1 && MENU SECS12.SDF || MENU SECS1.SDF
+^*03, NCMP #InitCommState 1 && MENU HSMSSS2.SDF || MENU HSMSSS.SDF
+^*04, NCMP #InitCommState 1 && MENU SPOOL2.SDF || MENU SPOOL.SDF
+^*05, MENU SECSMODE.SDF
+!^*10, MENU GEM_OPTION.SDF
+?if %%0 ChkCndBdCheck "ALL"
+!_PB_S7F17
+!^*0B, NCMP #InitCommState 1 && MENU SECSSP2.SDF || MENU SECSSP.SDF
+?endif
+
+^B01,=^*01
+^B02,=^*02
+^B03,=^*03
+^B04,=^*04
+^B05,=^*05
+!^B10,=^*10
+^B102,=^*0B
+

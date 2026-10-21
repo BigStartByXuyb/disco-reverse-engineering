@@ -1,0 +1,54 @@
+! Created with toSDsfm(ver.1.00)
+!_PB_S7F17 (NewFile) ===============================
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=GEM.SDM
+
+%%6 SetMinPanel
+SSET UPER_MENU_SDF MENU00.SDF
+SSET GEMMODE_PRIV SECSSP2.SDF
+
+@MAIN
+ENABLE  *01,*02,*03,*04,*05,*06,*07,*08,*09
+?if SCMP $OP_GEM300 YES
+ENABLE *10
+?else
+DISABLE *10
+?endif
+DISABLE *0A,*0B
+ENABLE ENT
+
+@FIELD
+!
+!	ècï˚å¸ÅF1005
+!	â°ï˚å¸ÅF508
+!
+^L00,,  5,  0, 1260,  40,"Special parameter",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F02,,100, 60, 400, 100,"Blade Conditioning Cut ",
+^L01,^F02,130, 80, 200,  30,"Processing Device Data",
+^L02,^F02,120,110, 200,  30,"Delete by S7F17",
+^L03,^F02,120,130, 200,  30,"List up by S7F19",
+^C01,^F02,340,110, 140, 200,PbRcpDel[0],S,,*,,25,,,,0
+^D01,^C01,"ENABLE"
+^D02,^C01,"DISABLE"
+
+^F03,,100,165, 400, 100,"Device Data Download Prohibit",
+^L04,^F02,120,195, 200,  30,"Load Inquire by S7F1",
+^L05,^F02,120,215, 200,  30,"Send by S7F3",
+^C02,^F02,340,195, 140, 200,RecipeDlProhibit[0],S,,*,,25,,,,1
+^D01,^C02,"ONLY_USE"
+^D02,^C02,"ALL"
+
+^B15,^F11,1118,518, 134, 70,"",,1215
+^B16,^F11,1118,596, 134, 70,"",,1216
+
+@FKEY
+^*54, NCMP #InitCommState 1 && MENU GEM2.SDF || MENU GEM.SDF
+^ENT,%%0 SecsParaSet,UPDATE_VM,%%1 DmWrite "$ENV_DATA GEM DAT $ENV_DDF GEM DDF",  DLLNORTN GEMini GEMini W COMM
+
+^B15,=^ENT
+^B16,=^*54
+@END

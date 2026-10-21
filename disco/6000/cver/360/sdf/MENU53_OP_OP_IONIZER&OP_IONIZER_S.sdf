@@ -1,0 +1,372 @@
+! Created with toSDsfm(ver.1.00)
+! XXX_WAIT_POS偺LE巜掕偼L/A偲U/A偺巊梡曽朄偑曄傢傞応崌偵偼僨乕僞傪曄峏偡傞昁梫偑偁傝傑偡
+! U/A -> POSP  L/A -> POSO
+! P/P -> POSC  L/A -> POSB
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=MENU53_OP.SDM
+INCLUDE=$INC_INDEX_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+SSET UNIT $UNIT_MODE
+%%0 ComClr
+
+@MAIN
+ENABLE *0A,*0B
+ENABLE *01,*02,*03,*04,*05,*06,*07,*08,*09,*10
+ENABLE	*13,*16
+DISABLE	*11,*12,*14,*15,*17,*18,*19,*20
+
+ENABLE  *54,*55
+DISABLE *56
+ENABLE	ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"僆僾僔儑儞僨乕僞 儊儞僥僫儞僗   (5.3.SP1)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+
+?if SCMP $OP_IONIZER YES
+^F03,^F01,100, 50, 950, 270,"儘乕僪晹僀僆僫僀僓"
+?if %%0 DBGCheck "OPTION"
+^L55,^F03,355, 70, 100,  20,"僼儗乕儉斃憲",,,,2
+^L56,^L55,460, 70, 100,  20,"儚乕僋斃憲",,,,2
+?endif
+^L01,^F03,125, 95, 225,  40,"傾儞儘乕僪懍搙"
+^L02,^L01,125,135, 225,  40,"懸婡帪娫"
+^L03,^L02,115,175, 225,  20,"儚乕僋to僋儕乕儞"
+^L04,^L03,125,200, 225,  40,"懸婡帪娫"
+^L05,^L04,125,240, 225,  40,"懸婡埵抲(to僋儕乕儞傾乕儉)"
+
+^L10,^F03,680, 70, 170,  20,"僽儘乕僞僀儈儞僌"
+?if %%0 DBGCheck "OPTION"
+^L51,^L10,855, 70, 100,  20,"僼儗乕儉斃憲",,,,2
+^L52,^L51,955, 70, 100,  20,"儚乕僋斃憲",,,,2
+?endif
+^L11,^L10,700,100, 170,  20,"僼儖僆乕僩僗僞乕僩"
+^L12,^L11,700,130, 170,  20,"儘乕僪"
+^L13,^L12,700,160, 170,  20,"儚乕僋to僋儕乕儞"
+^L14,^L13,700,190, 170,  20,"傾儞儘乕僪"
+?endif
+
+?if SCMP $OP_IONIZER_S YES
+^F04,^F03,100,340, 950, 235,"僗僺儞僫晹僀僆僫僀僓"
+?if %%0 DBGCheck "OPTION"
+^L57,^F04,355,360, 100,  20,"僼儗乕儉斃憲",,,,2
+^L58,^L57,460,360, 100,  20,"儚乕僋斃憲",,,,2
+?endif
+^L20,^F04,125,385, 225,  40,"懸婡帪娫(忋抜)"
+^L21,^L20,125,425, 225,  40,"懸婡帪娫(拞抜)"
+^L22,^L21,125,465, 225,  40,"懸婡埵抲(拞抜/儘乕僟乕傾乕儉)"
+^L23,^L22,125,505, 225,  40,"Arm摦嶌懍搙"
+
+^L30,^F04,680,360, 170,  20,"僽儘乕僞僀儈儞僌"
+?if %%0 DBGCheck "OPTION"
+^L53,^L30,855,360, 100,  20,"僼儗乕儉斃憲",,,,2
+^L54,^L53,955,360, 100,  20,"儚乕僋斃憲",,,,2
+?endif
+^L31,^L30,700,390, 170,  20,"僼儖僆乕僩僗僞乕僩"
+^L32,^L31,700,420, 170,  20,"傾儞儘乕僪"
+?endif
+
+
+
+?if NCMP #LCL_BBLOW_DISP 1
+^L40,^F04,115,590, 215,  40,"棤柺僽儘乕捠夁懍搙 (傾儞儘乕僪)"
+?endif
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"Option参数维护   (5.3.SP1)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+?if SCMP $OP_IONIZER YES
+^F03,^F01,100, 50, 950, 270,"离子发生器"
+?if %%0 DBGCheck "OPTION"
+^L55,^F03,355, 70, 100,  20,"框架搬送",,,,2
+^L56,^L55,460, 70, 100,  20,"加工物搬送",,,,2
+?endif
+^L01,^F03,125, 95, 225,  40,"卸片速度"
+^L02,^L01,125,135, 225,  40,"待机时间"
+^L03,^L02,115,175, 225,  20,"C/T to S/T"
+^L04,^L03,125,200, 225,  40,"待机时间"
+^L05,^L04,125,240, 225,  40,"待机位置(to S/T Arm)"
+
+^L10,^F03,680, 70, 170,  20,"Blow Timing"
+?if %%0 DBGCheck "OPTION"
+^L51,^L10,855, 70, 100,  20,"框架搬送",,,,2
+^L52,^L51,955, 70, 100,  20,"加工物搬送",,,,2
+?endif
+^L11,^L10,700,100, 170,  20,"FullAuto"
+^L12,^L11,700,130, 170,  20,"Load"
+^L13,^L12,700,160, 170,  20,"C/T to S/T"
+^L14,^L13,700,190, 170,  20,"Unload"
+?endif
+
+?if SCMP $OP_IONIZER_S YES
+^F04,^F03,100,340, 950, 235,"洗浄部离子发生器"
+?if %%0 DBGCheck "OPTION"
+^L57,^F04,355,360, 100,  20,"框架搬送",,,,2
+^L58,^L57,460,360, 100,  20,"加工物搬送",,,,2
+?endif
+^L20,^F04,125,385, 225,  40,"待机时间(上段)"
+^L21,^L20,125,425, 225,  40,"待机时间(中段)"
+^L22,^L21,125,465, 225,  40,"待机位置(中段 /Loader Arm)"
+^L23,^L22,125,505, 225,  40,"Arm速度"
+
+^L30,^F04,680,360, 170,  20,"Blow Timing"
+?if %%0 DBGCheck "OPTION"
+^L53,^L30,855,360, 100,  20,"框架搬送",,,,2
+^L54,^L53,955,360, 100,  20,"加工物搬送",,,,2
+?endif
+^L31,^L30,700,390, 170,  20,"FullAuto"
+^L32,^L31,700,420, 170,  20,"Unload"
+?endif
+
+
+?if NCMP #LCL_BBLOW_DISP 1
+^L40,^F04,115,590, 215,  40,"Back Blow through Speed  (Unload)"
+?endif
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"Option把计蝴臔   (5.3.SP1)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+?if SCMP $OP_IONIZER YES
+^F03,^F01,100, 50, 950, 270,"瞒祇ネ竟"
+?if %%0 DBGCheck "OPTION"
+^L55,^F03,355, 70, 100,  20,"臟穐癳",,,,2
+^L56,^L55,460, 70, 100,  20,"穐癳",,,,2
+?endif
+^L01,^F03,125, 95, 225,  40,"硉"
+^L02,^L01,125,135, 225,  40,"诀丁"
+^L03,^L02,115,175, 225,  20,"C/T to S/T"
+^L04,^L03,125,200, 225,  40,"诀丁"
+^L05,^L04,125,240, 225,  40,"诀竚(to S/T Arm)"
+
+^L10,^F03,680, 70, 170,  20,"Blow Timing"
+?if %%0 DBGCheck "OPTION"
+^L51,^L10,855, 70, 100,  20,"臟穐癳",,,,2
+^L52,^L51,955, 70, 100,  20,"穐癳",,,,2
+?endif
+^L11,^L10,700,100, 170,  20,"FullAuto"
+^L12,^L11,700,130, 170,  20,"Load"
+^L13,^L12,700,160, 170,  20,"C/T to S/T"
+^L14,^L13,700,190, 170,  20,"Unload"
+?endif
+
+?if SCMP $OP_IONIZER_S YES
+^F04,^F03,100,340, 950, 235,"瑍瞓场瞒祇ネ竟"
+?if %%0 DBGCheck "OPTION"
+^L57,^F04,355,360, 100,  20,"臟穐癳",,,,2
+^L58,^L57,460,360, 100,  20,"穐癳",,,,2
+?endif
+^L20,^F04,125,385, 225,  40,"诀丁(琿)"
+^L21,^L20,125,425, 225,  40,"诀丁(い琿)"
+^L22,^L21,125,465, 225,  40,"诀竚(い琿 /Loader Arm)"
+^L23,^L22,125,505, 225,  40,"Arm硉"
+
+^L30,^F04,680,360, 170,  20,"Blow Timing"
+?if %%0 DBGCheck "OPTION"
+^L53,^L30,855,360, 100,  20,"臟穐癳",,,,2
+^L54,^L53,955,360, 100,  20,"穐癳",,,,2
+?endif
+^L31,^L30,700,390, 170,  20,"FullAuto"
+^L32,^L31,700,420, 170,  20,"Unload"
+?endif
+
+?if NCMP #LCL_BBLOW_DISP 1
+^L40,^F04,115,590, 215,  40,"Back Blow through Speed  (Unload)"
+?endif
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"Option 单捞磐 皋牢磐惩胶   (5.3.SP1)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+
+?if SCMP $OP_IONIZER YES
+^F03,^F01,100, 50, 950, 270,"捞坷唱捞历"
+?if %%0 DBGCheck "OPTION"
+^L55,^F03,355, 70, 100,  20,"橇饭烙",,,,2
+^L56,^L55,460, 70, 100,  20,"况农",,,,2
+?endif
+^L01,^F03,125, 95, 225,  40,"攫肺靛加档"
+^L02,^L01,125,135, 225,  40,"措扁 矫埃"
+^L03,^L02,115,175, 225,  20,"傀捞欺to努赴"
+^L04,^L03,125,200, 225,  40,"措扁 矫埃"
+^L05,^L04,125,240, 225,  40,"措扁 困摹(to S/T Arm)"
+
+^L10,^F03,680, 70, 170,  20,"喉肺快 鸥捞怪"
+?if %%0 DBGCheck "OPTION"
+^L51,^L10,855, 70, 100,  20,"橇饭烙",,,,2
+^L52,^L51,955, 70, 100,  20,"况农",,,,2
+?endif
+^L11,^L10,700,100, 170,  20,"钱 坷配 矫累"
+^L12,^L11,700,130, 170,  20,"肺靛"
+^L13,^L12,700,160, 170,  20,"傀捞欺to努赴"
+^L14,^L13,700,190, 170,  20,"攫肺靛"
+?endif
+
+?if SCMP $OP_IONIZER_S YES
+^F04,^F03,100,340, 950, 235,"胶乔呈何 捞坷唱捞历"
+?if %%0 DBGCheck "OPTION"
+^L57,^F04,355,360, 100,  20,"橇饭烙",,,,2
+^L58,^L57,460,360, 100,  20,"况农",,,,2
+?endif
+^L20,^F04,125,385, 225,  40,"措扁 矫埃(窍窜)"
+^L21,^L20,125,425, 225,  40,"措扁 矫埃(吝窜)"
+^L22,^L21,125,465, 225,  40,"措扁 矫埃(吝窜 /Loader Arm)"
+^L23,^L22,125,505, 225,  40,"Arm悼累 加档"
+
+^L30,^F04,680,360, 170,  20,"喉肺快 鸥捞怪"
+?if %%0 DBGCheck "OPTION"
+^L53,^L30,855,360, 100,  20,"橇饭烙",,,,2
+^L54,^L53,955,360, 100,  20,"况农",,,,2
+?endif
+^L31,^L30,700,390, 170,  20,"钱 坷配 矫累"
+^L32,^L31,700,420, 170,  20,"攫肺靛"
+?endif
+
+
+?if NCMP #LCL_BBLOW_DISP 1
+^L40,^F04,115,590, 215,  40,"Back Blow through Speed  (Unload)"
+?endif
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Option Data Maintenance   (5.3.SP1)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+?if SCMP $OP_IONIZER YES
+^F03,^F01,100, 50, 950, 270,"Ionizer"
+?if %%0 DBGCheck "OPTION"
+^L55,^F03,355, 70, 100,  20,"frame trans.",,,,2
+^L56,^L55,460, 70, 100,  20,"work trans.",,,,2
+?endif
+^L01,^F03,125, 95, 225,  40,"Unload speed"
+^L02,^L01,125,135, 225,  40,"Wait time"
+^L03,^L02,115,175, 225,  20,"C/T to S/T"
+^L04,^L03,125,200, 225,  40,"Wait time"
+^L05,^L04,125,240, 225,  40,"Wait Pos.(to S/T Arm)"
+
+^L10,^F03,680, 70, 170,  20,"Blow Timing"
+?if %%0 DBGCheck "OPTION"
+^L51,^L10,855, 70, 100,  20,"frame trans.",,,,2
+^L52,^L51,955, 70, 100,  20,"work trans.",,,,2
+?endif
+^L11,^L10,700,100, 170,  20,"FullAuto"
+^L12,^L11,700,130, 170,  20,"Load"
+^L13,^L12,700,160, 170,  20,"C/T to S/T"
+^L14,^L13,700,190, 170,  20,"Unload"
+?endif
+
+?if SCMP $OP_IONIZER_S YES
+^F04,^F03,100,340, 950, 235,"Spinner Ionizer"
+?if %%0 DBGCheck "OPTION"
+^L57,^F04,355,360, 100,  20,"frame trans.",,,,2
+^L58,^L57,460,360, 100,  20,"work trans.",,,,2
+?endif
+^L20,^F04,125,385, 225,  40,"Wait time(Upper)"
+^L21,^L20,125,425, 225,  40,"Wait time(Middle)"
+^L22,^L21,125,465, 225,  40,"Wait Pos.(Middle /Loader Arm)"
+^L23,^L22,125,505, 225,  40,"Arm Speed"
+
+^L30,^F04,680,360, 170,  20,"Blow Timing"
+?if %%0 DBGCheck "OPTION"
+^L53,^L30,855,360, 100,  20,"frame trans.",,,,2
+^L54,^L53,955,360, 100,  20,"work trans.",,,,2
+?endif
+^L31,^L30,700,390, 170,  20,"FullAuto"
+^L32,^L31,700,420, 170,  20,"Unload"
+?endif
+
+?if NCMP #LCL_BBLOW_DISP 1
+^L40,^F04,115,590, 215,  40,"Back Blow through Speed  (Unload)"
+?endif
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!^B11,^F02,872, 20,134, 70,"Start",FONT7
+!^B12,^F02,872,100,134, 70,"Stop",FONT7
+!^B13,^F02,872,180,134, 70,"",FONT7
+!^B14,^F02,872,260,134, 70,"",FONT7
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+?if SCMP $OP_IONIZER YES
+
+^T15,^L01,345, 90, 100,  25,ION_UNLOAD_SPD,N,6.2,MM,0,,RYL,GE=0,LE=#MAX_SPEED[#AXIS_DOKO_B]
+^T16,^L02,345,130, 100,  25,ION_WAIT_SEC,N,3,*,0,,RYL,GE=0,LE=999
+^T17,^L04,345,195, 100,  25,ION_WAIT_SEC2,N,3,*,0,,RYL,GE=0,LE=999
+^T18,^L05,345,235, 100,  25,ION_WAIT_POS,N,8.3,MM,0,,RYL,GE=0,LE=#CT_WORK_POSP
+
+?if %%0 DBGCheck "OPTION"
+^T25,^T15,455, 90, 100,  25,ION_UNLOAD_SPD[1],N,6.2,MM,0,,RYL,GE=0,LE=#MAX_SPEED[#AXIS_DOKO_B]
+^T26,^T16,455,130, 100,  25,ION_WAIT_SEC[1],N,3,*,0,,RYL,GE=0,LE=999
+^T27,^T17,455,195, 100,  25,ION_WAIT_SEC2[1],N,3,*,0,,RYL,GE=0,LE=999
+^T28,^T18,455,235, 100,  25,ION_WAIT_POS[1],N,8.3,MM,0,,RYL,GE=0,LE=#CT_WORK_POSO_HC
+
+^L50,^T25,565, 95,  65,  25,MMS[0]
+^L51,^T26,565,135,  45,  25,"s"
+^L52,^T27,565,200,  45,  25,"s"
+^L53,^T28,565,240,  45,  25,"mm"
+?else
+^L55,^T15,455, 95,  65,  25,MMS[0]
+^L56,^T16,455,135,  45,  25,"s"
+^L57,^T17,455,200,  45,  25,"s"
+^L58,^T18,455,240,  45,  25,"mm"
+?endif
+
+^K01,^L11,870, 95,  95, 40,"ON",ION_BLOW_FAUTOS,S,"ON","OFF",
+^K02,^L12,870,125,  95,  40,"ON",ION_BLOW_LOAD,S,"ON","OFF",
+^K03,^L13,870,155,  95,  40,"ON",ION_BLOW_WTOC,S,"ON","OFF",
+^K04,^L14,870,185,  95,  40,"ON",ION_BLOW_UNLOAD,S,"ON","OFF",
+
+?if %%0 DBGCheck "OPTION"
+^K11,^K01,965, 95,  80,  40,"ON",ION_BLOW_FAUTOS[1],S,"ON","OFF",
+^K12,^K02,965,125,  80,  40,"ON",ION_BLOW_LOAD[1],S,"ON","OFF",
+^K13,^K03,965,155,  80,  40,"ON",ION_BLOW_WTOC[1],S,"ON","OFF",
+^K14,^K04,965,185,  80,  40,"ON",ION_BLOW_UNLOAD[1],S,"ON","OFF",
+?endif
+?endif
+
+?if SCMP $OP_IONIZER_S YES
+^T19,^L20,345,380, 100,  25,SPN_WAIT_SEC_U,N,3,*,0,,RYL,GE=0,LE=999
+^T20,^L21,345,420, 100,  25,SPN_WAIT_SEC_M,N,3,*,0,,RYL,GE=0,LE=999
+^T21,^L22,345,460, 100,  25,SPN_WAIT_POS,N,8.3,MM,0,,RYL,GE=0,LE=#ST_WORK_POSO
+^T23,^L23,345,500, 100,  25,ION_FROMST_SPD,N,6.2,MM,0,,RYL,GE=0,LE=#MAX_SPEED[#AXIS_DOKO_O]
+?if %%0 DBGCheck "OPTION"
+^T29,^T19,455,380, 100,  25,SPN_WAIT_SEC_U[1],N,3,*,0,,RYL,GE=0,LE=999
+^T30,^T20,455,420, 100,  25,SPN_WAIT_SEC_M[1],N,3,*,0,,RYL,GE=0,LE=999
+^T31,^T21,455,460, 100,  25,SPN_WAIT_POS[1],N,8.3,MM,0,,RYL,GE=0,LE=#ST_WORK_POSP_HC
+^T33,^T23,455,500, 100,  25,ION_FROMST_SPD[1],N,6.2,MM,0,,RYL,GE=0,LE=#MAX_SPEED[#AXIS_DOKO_O]
+^L34,^T29,565,385,  45,  25,"s"
+^L35,^T30,565,425,  45,  25,"s"
+^L36,^T31,565,465,  45,  25,"mm"
+^L37,^T33,565,505,  60,  25 ,MMS[0]
+?else
+^L34,^T19,455,385,  45,  25,"s"
+^L35,^T20,455,425,  45,  25,"s"
+^L36,^T21,455,465,  45,  25,"mm"
+^L37,^T23,455,505,  60,  25 ,MMS[0]
+?endif
+
+^K21,^L31,870,385, 100,  40,"ON",SPN_BLOW_FAUTOS,S,"ON","OFF",
+^K22,^L32,870,415, 100,  40,"ON",SPN_BLOW_UNLOAD,S,"ON","OFF",
+
+?if %%0 DBGCheck "OPTION"
+^K31,^K21,970,385,  80,  40,"ON",SPN_BLOW_FAUTOS[1],S,"ON","OFF",
+^K32,^K22,970,415,  80,  40,"ON",SPN_BLOW_UNLOAD[1],S,"ON","OFF",
+?endif
+?endif
+
+
+?if NCMP #LCL_BBLOW_DISP 1
+^T41,^L40,325,585, 100,  25,BACKBLOW_UNLOADSPD,N,6.2,MM,0,,RYL,GE=0,LE=#MAX_SPEED[AXIS_DOKO_B]
+^L42,^T41,435,590,  65,  25,MMS[0]
+?endif
+
+@FKEY
+^*54,MENU $OPSP_RETURN_SDF
+^ENT,UPDATE_VM,%%1 DmWrite "$ENV_DATA MACHINE DAT $ENV_DDF MACHINE DDF"
+
+^B16,=^*54
+^B15,=^ENT
+
+@END
+

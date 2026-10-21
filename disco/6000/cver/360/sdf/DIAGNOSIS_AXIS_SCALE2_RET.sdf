@@ -1,0 +1,232 @@
+! Created with toSDsfm(ver.1.00)
+! >>> _SELF_DIAGNOSIS
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=DIAGNOSIS_AXIS_SCALE2_RET.SDM
+
+%%6 SetMinPanel
+NSET COVER_PASS 1
+SSET UNIT $UNIT_MODE
+SSET DIAG_AXIS SCALE2
+
+
+SSET DC_PXML_FILE "Parameter_Diagnosis.xml"
+!NSET DIAG_ONLY_F[#AXIS_DOKO_X] 1
+!NSET DIAG_SEQ_F[#AXIS_DOKO_X] 0
+!NSET DIAG_REP_NUM[#AXIS_DOKO_X] 0
+
+DLLRTN GraphModule2 CreateWnd "95 220 540 480 NORM CTRL_L"
+SSET DC_SELNAME "V_HIST_SCALE"
+SSET DC_SEL_DIR $DX_AXIS_HPATH
+DLLRTN GraphModule2 SetDir
+DLLRTN GraphModule2 SetFile
+DLLRTN GraphModule2 DrawGraph "NORM Time SMIN 0 SMAX 100"
+SSET DX_BACKSDF DIAGNOSIS_AXIS_SCALE2_RET.SDF
+
+%%0 SendMSGMMsg "SELFDIAG" "UPDATE"
+
+@MAIN
+ENABLE	*54
+ENABLE	*56
+DISABLE	ENT
+ENABLE  *01,*02,*06,*07
+DISABLE *03,*04,*05,*08,*09,*10
+DISABLE *11,*12,*13,*14,*15,*16,*17,*18,*19,*20
+DISABLE *21,*22,*23,*24,*25,*26,*27,*28,*29,*30
+DISABLE *31,*32,*33,*34,*35,*36,*37,*38,*39,*40
+DISABLE *41,*42,*43,*44
+ENABLE *87
+ENABLE *88
+ENABLE *89
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"Y2幉僗働乕儖墭傟恌抐 (悇堏) ",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F03,    ,1120,140, 130, 110,"恌抐寢壥",
+
+^L11,^L00,660, 80, 100,  25,"恌抐擔帪",
+^L12,^L11,660,120, 300,  25,"僗働乕儖墭傟忬懺",
+
+! 偟偒偄抣(懳墳)
+^F04,    ,650,150, 450, 130,"偟偒偄抣",
+^L13,^F04,660,180, 300,  25,"偟偒偄抣(寈崘)",
+^L14,^L13,660,210, 300,  25,"偟偒偄抣(僄儔乕)",
+^L15,^L14,660,240, 300,  25,"偟偒偄抣偺僠僃僢僋",
+
+! 偟偒偄抣偺僠僃僢僋
+^C11,^L15,830,235, 260, 210,DIAG_SCALE_AUTOCHK,N,,*,FONT0,,,,,1
+^D01,^C11,"桳岠 (寈崘/僄儔乕 ON)",1
+^D02,^C11,"柍岠 (寈崘/僄儔乕 OFF)",0
+
+^F07,    ,650,485, 450, 165,"帺摦應掕",
+^L24,^F07,660,515, 315,  25,"尰嵼偺摦嶌愝掕",
+^L25,^L24,660,545, 315,  25,"慜夞恌抐擔帪",
+^L26,^L25,660,575, 315,  25,"恌抐寢壥",
+^L27,^L26,660,600, 315,  25,"宱夁擔悢 / ",
+^L28,^L26,660,625, 315,  25,"    恌抐娫妘(擔)",
+^L29,^L27,995,610, 315,  25,"/",
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"Y2轴刻度污垢诊断（变化）",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F03,    ,1120,140, 130, 110,"诊断结果",
+
+^L11,^L00,660, 80, 100,  25,"诊断日",
+^L12,^L11,660,120, 300,  25,"刻度污垢状况",
+
+! 偟偒偄抣(懳墳)
+^F04,    ,650,150, 450, 130,"阈值",
+^L13,^F04,660,180, 300,  25,"阈值警告",
+^L14,^L13,660,210, 300,  25,"阈值错误",
+^L15,^L14,660,240, 300,  25,"阈值检查",
+
+! 偟偒偄抣偺僠僃僢僋
+^C11,^L15,830,235, 260, 210,DIAG_SCALE_AUTOCHK,N,,*,FONT0,,,,,1
+^D01,^C11,"有效  (警告/错误 ON)",1
+^D02,^C11,"无效 (警告/错误 OFF)",0
+
+^F07,    ,650,485, 450, 165,"自动测量",
+^L24,^F07,660,515, 315,  25,"当前操作设置",
+^L25,^L24,660,545, 315,  25,"上次诊断日期",
+^L26,^L25,660,575, 315,  25,"诊断结果",
+^L27,^L26,660,600, 315,  25,"经过的天数 / ",
+^L28,^L26,660,625, 315,  25,"    诊断间隔（天）",
+^L29,^L27,995,610, 315,  25,"/",
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"Y2禸ㄨγ禘耞跑て",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F03,    ,1120,140, 130, 110,"禘耞挡狦",
+
+^L11,^L00,660, 80, 100,  25,"禘耞ら",
+^L12,^L11,660,120, 300,  25,"ㄨγ猵",
+
+! 偟偒偄抣(懳墳)
+^F04,    ,650,150, 450, 130,"霩",
+^L13,^F04,660,180, 300,  25,"霩牡",
+^L14,^L13,660,210, 300,  25,"霩岿粇",
+^L15,^L14,660,240, 300,  25,"霩浪琩",
+
+! 偟偒偄抣偺僠僃僢僋
+^C11,^L15,830,235, 260, 210,DIAG_SCALE_AUTOCHK,N,,*,FONT0,,,,,1
+^D01,^C11,"Τ  (牡/岿粇 ON)",1
+^D02,^C11,"礚 (牡/岿粇 OFF)",0
+
+^F07,    ,650,485, 450, 165,"笆代秖",
+^L24,^F07,660,515, 315,  25,"讽玡巨砞竚",
+^L25,^L24,660,545, 315,  25,"Ω禘耞ら戳",
+^L26,^L25,660,575, 315,  25,"禘耞挡狦",
+^L27,^L26,660,600, 315,  25,"竒筁ぱ计 /",
+^L28,^L26,660,625, 315,  25,"    禘耞丁筳ぱ",
+^L29,^L27,995,610, 315,  25,"/",
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"Y2 绵 胶纳老 坷堪 柳窜 (眠捞)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F03,    ,1120,140, 130, 110,"柳窜 搬苞",
+
+^L11,^L00,660, 80, 100,  25,"柳窜 老矫",
+^L12,^L11,660,120, 300,  25,"胶纳老 坷堪 惑怕",
+
+! 偟偒偄抣(懳墳)
+^F04,    ,650,150, 450, 130,"茄拌摹",
+^L13,^F04,660,180, 300,  25,"茄拌摹(版绊)",
+^L14,^L13,660,210, 300,  25,"茄拌摹(俊矾)",
+^L15,^L14,660,240, 300,  25,"茄拌摹 犬牢",
+
+! 偟偒偄抣偺僠僃僢僋
+^C11,^L15,830,235, 260, 210,DIAG_SCALE_AUTOCHK,N,,*,FONT0,,,,,1
+^D01,^C11,"蜡瓤(版绊/俊矾 ON)",1
+^D02,^C11,"公瓤(版绊/俊矾 OFF)",0
+
+^F07,    ,650,485, 450, 165,"磊悼 螟沥",
+^L24,^F07,660,515, 315,  25,"泅犁 悼累 汲沥",
+^L25,^L24,660,545, 315,  25,"捞傈 柳窜 老矫",
+^L26,^L25,660,575, 315,  25,"柳窜 搬苞",
+^L27,^L26,660,600, 315,  25,"版苞 老荐 / ",
+^L28,^L26,660,625, 315,  25,"    柳窜 埃拜 (老)",
+^L29,^L27,995,610, 315,  25,"/",
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Y2-Scale Contamination Level Diagnosis (Record) ",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F03,    ,1120,140, 130, 110,"Result",
+
+^L11,^L00,660, 80, 100,  25,"Date",
+^L12,^L11,660,120, 300,  25,"Scale Contamination",
+
+! 偟偒偄抣(懳墳)
+^F04,    ,650,150, 450, 130,"Threshold",
+^L13,^F04,660,180, 300,  25,"Warning Threshold",
+^L14,^L13,660,210, 300,  25,"Error Threshold",
+^L15,^L14,660,240, 300,  25,"Threshold check",
+
+! 偟偒偄抣偺僠僃僢僋
+^C11,^L15,830,235, 260, 210,DIAG_SCALE_AUTOCHK,N,,*,FONT0,,,,,1
+^D01,^C11,"Enable  (Warning/Error ON)",1
+^D02,^C11,"Disable (Warning/Error OFF)",0
+
+^F07,    ,650,485, 450, 165,"Automatic measurement",
+^L24,^F07,660,515, 315,  25,"Current operating setting",
+^L25,^L24,660,545, 315,  25,"Last diagnosis",
+^L26,^L25,660,575, 315,  25,"Result",
+^L27,^L26,660,600, 315,  25,"Since last check / ",
+^L28,^L26,660,625, 315,  25,"    Interval (days)",
+^L29,^L27,995,610, 315,  25,"/",
+
+@FIELD.COMMON
+
+!恌抐擔帪
+!		儅僯儏傾儖應掕傪幚峴偡傞偲DX_SCALE_LASTDATE_M[幉扨埵]偵應掕擔抣偑愝掕偝傟傑偡丅
+!		憰抲偱曐懚偟側偄偺偱婲摦屻丄幚峴偝傟傞傑偱偼嬻敀偱偡丅
+^T11,^L11,920, 75, 160,  25,DX_SCALE_LASTDATE_M[1],S,16,*,2,,,,,FONT1
+^T12,^L12,920,115,  95,  25,DX_SCALE_VVALUE_M[1],N,4,*,2,,RYL,
+
+!Y幉/V幉偱僗働乕儖偼嫟捠側偺偱嫋梕抣傕嫟捠偱偡丅
+^T13,^L13,920,175,  95,  25,DX_SCALE_WRN_THR[0],N,,*,1,,
+^T14,^L14,920,205,  95,  25,DX_SCALE_ERR_THR[0],N,,*,1,,
+
+^T17,^F01,1130,165, 110,  25,DX_SCALE_RES_M[1],S,4,*,2,,,
+
+! 僼儖僆乕僩帪偺應掕
+^C01,^L24,920,510, 160, 210,DIAG_SCALE_AUTOMEAS,N,,*,FONT0,,,,,1
+^D01,^C01,"Enable",1
+^D02,^C01,"Disable",0
+
+!慜夞恌抐擔帪
+^T21,^L25,920,540, 160,  25,DX_LASTDATE[1],S,16,*,031,,,,,FONT1
+!恌抐寢壥
+^T22,^L26,920,570, 110,  25,DIAG_AUTO_SCL_RES[0],S,4,*,2,,,
+!宱夁擔悢
+!		帺摦應掕傪幚峴偡傞偲DX_LASTDATE[1]偵應掕擔帪偑曐懚偝傟傑偡丅
+!		應掕幉偑慡偰惓忢廔椆偟偨偲偒偵曐懚偝傟傑偡丅
+!		傑偨丄SelfDiag偵UPDATE僐儅儞僪傪憲傞偲丄慜夞應掕偐傜偺宱夁擔悢偑DX_PSD[1]偵曐懚偝傟傑偡丅
+^T23,^L27,920,605,  60,  25,DX_PSD[1],N,,*,1,,,
+!應掕娫妘(擔)
+^T24,^L27,1020,605,  60,  25,DIAG_AUTO_INTERVAL[1],N,2,*,1,,RYL,GE=0,LE=99
+
+^B04,^F01,1118,518, 134,  70,"",,21950
+!Start
+^B11,^F02,1118, 50, 134,  70,"",FONT7,1211
+!Exit
+^B16,^F02,1118,596, 134,  70,"",,1216
+
+@FKEY
+!Start
+^*56,%%0 Initial,%%0 Err,%%1 DmRead "$ENV_DATA DIAGNOSIS DAT",DLLRTN GraphModule2 DeleteWnd,KEYSIM ^*88
+^*88,%%0 ComClr,%%0 AutoFlag,%%0 LogW "MANU SelfDiagnosis Scale Start",%%0 CAuto "SelfDiagnosis SCALE_DIAG V",MENU DIAGNOSIS_STAT.SDF
+!Set
+^*87,%%1 DmRead "$ENV_DATA DIAGNOSIS DAT",DLLRTN GraphModule2 DeleteWnd,KEYSIM ^*89
+^*89, %%1 DmRead "$ENV_DATA DIAGNOSIS DAT",MENU DIAGNOSIS_AXIS_SCALE_SET.SDF
+!Exit
+^*54, DLLRTN GraphModule2 DeleteWnd,MENU MENU7A6.SDF
+
+^B11,=^*56
+^B16,=^*54
+!^B15,=^ENT
+
+^B04,=^*87
+
+@END
+

@@ -1,0 +1,344 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=DRS_STAT.SDM
+INCLUDE=$INC_INDEX_ENA:1
+INCLUDE=$INC_SDS_ENA:1
+
+SSET STOPBAK $PRESENT_SDF
+%%5 CmdToIPU "CLEAR 1",%%5 CmdToIPU "wndset show",%%5 CmdToIPU "wndsize -1"
+%%4 Disp "M2"
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE	*01,*02,*03,*04,*05,*06,*07,*08
+DISABLE *09,*10
+ENABLE	*12,*13,*16
+DISABLE	*11,*14,*15,*17,*18,*19,*20
+
+ENABLE  *55,*56
+DISABLE *54
+ENABLE ENT
+
+@FIELD.JAPANESE
+! FN_FLAT_DRS >>>>>
+?if SCMP $OP_FLAT_DRS YES {AND} SCMP $DRS_MODE SPECIAL
+^L00,,  5,  0,1260,  40,"ÉtÉâÉbÉgÉhÉåÉX ÉXÉeÅ[É^ÉX",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L02,^F01,660, 60, 125,  20,"êÿÇËçûÇ›ó ",
+?else
+^L00,,  5,  0,1260,  40,"ÉhÉåÉX ÉXÉeÅ[É^ÉX",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+?if %%0 DBGCheck "OPTION" {AND}  $DRS_DEV_KIND_H_F == "YES"
+^L02,^F01,660, 60, 125,  20,"êÿÇËçûÇ›ó ",
+?else
+^L02,^F01,660, 60, 125,  20,"ÉuÉåÅ[ÉhÉnÉCÉg",
+?endif
+?endif
+! FN_FLAT_DRS <<<<<
+^L03,^L02,855, 85,  45,  20,MM[0],
+^L04,^L02,720, 85,  30,  20,"Z1",
+^L05,^L04,720,115,  30,  20,"Z2",
+^L06,^L05,855,115,  45,  20,MM[0],
+
+! FN_FLAT_DRS >>>>>
+?if SCMP $OP_FLAT_DRS YES {AND} SCMP $DRS_MODE SPECIAL
+^L17,^L02,660,150, 150,  20,"çáåvëóÇËâÒêî",
+
+^L18,^L17,660,210, 125,  20,"Seq.",
+
+^L19,^L18,690,270, 125,  20,"Yé≤ëóÇËë¨ìx",
+
+^L20,^L19,690,330, 215,  20,"ÉXÉpÅ[ÉNÉAÉEÉgâÒêî",
+
+^L21,^L20,690,390, 125,  20,"Zé≤ëóÇËâÒêî",
+
+^L22,^L21,660,450, 145,  20,"ÉuÉåÅ[ÉhîjëπèÛë‘",
+^L23,^L22,720,475,  30,  20,"Z1",
+^L24,^L23,720,505,  30,  20,"Z2",
+?else
+^L07,^L02,660,150, 125,  20,"ëóÇËë¨ìx",
+^L08,^L07,855,175,  65,  20,MMS[0],
+
+^L09,^L07,660,210, 135,  20,"ÉJÉbÉgà íu",
+^L10,^L09,815,235,  20,  20,"/",
+
+^L11,^L09,660,270, 145,  20,"ÉuÉåÅ[ÉhîjëπèÛë‘",
+^L12,^L11,800,295,  20,  20,"%",
+^L13,^L11,720,295,  30,  20,"Z1",
+^L14,^L13,720,325,  30,  20,"Z2",
+^L15,^L14,800,325,  20,  20,"%",
+?endif
+! FN_FLAT_DRS <<<<<
+
+@FIELD.S_CHINESE
+! FN_FLAT_DRS >>>>>
+?if SCMP $OP_FLAT_DRS YES {AND} SCMP $DRS_MODE SPECIAL
+^L00,,  5,  0,1260,  40,"Flat Dress Status",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L02,^F01,660, 60, 125,  20,"Cutting depth",
+?else
+^L00,,  5,  0,1260,  40,"–ﬁ’˚◊¥Ã¨",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+?if %%0 DBGCheck "OPTION" {AND}  $DRS_DEV_KIND_H_F == "YES"
+^L02,^F01,660, 60, 125,  20,"Cutting depth",
+?else
+^L02,^F01,660, 60, 125,  20,"µ∂∆¨∏ﬂ∂»",
+?endif
+?endif
+! FN_FLAT_DRS <<<<<
+^L03,^L02,855, 85,  45,  20,MM[0],
+^L04,^L02,720, 85,  30,  20,"Z1",
+^L05,^L04,720,115,  30,  20,"Z2",
+^L06,^L05,855,115,  45,  20,MM[0],
+
+! FN_FLAT_DRS >>>>>
+?if SCMP $OP_FLAT_DRS YES {AND} SCMP $DRS_MODE SPECIAL
+^L17,^L02,660,150, 150,  20,"Total Feed Times",
+
+^L18,^L17,660,210, 125,  20,"Seq.",
+
+^L19,^L18,690,270, 125,  20,"Y Feed Speed",
+
+^L20,^L19,690,330, 215,  20,"Repeat",
+
+^L21,^L20,690,390, 125,  20,"Z Index Times",
+
+^L22,^L21,660,450, 145,  20,"Blade Breakage",
+^L23,^L22,720,475,  30,  20,"Z1",
+^L24,^L23,720,505,  30,  20,"Z2",
+?else
+^L07,^L02,660,150, 125,  20,"Ω¯µ∂ÀŸ∂»",
+^L08,^L07,855,175,  65,  20,MMS[0],
+
+^L09,^L07,660,210, 135,  20,"«–∏ÓŒª÷√",
+^L10,^L09,815,235,  20,  20,"/",
+
+^L11,^L09,660,270, 145,  20,"µ∂∆¨∆∆À◊¥Ã¨",
+^L12,^L11,800,295,  20,  20,"%",
+^L13,^L11,720,295,  30,  20,"Z1",
+^L14,^L13,720,325,  30,  20,"Z2",
+^L15,^L14,800,325,  20,  20,"%",
+?endif
+! FN_FLAT_DRS <<<<<
+
+@FIELD.T_CHINESE
+! FN_FLAT_DRS >>>>>
+?if SCMP $OP_FLAT_DRS YES {AND} SCMP $DRS_MODE SPECIAL
+^L00,,  5,  0,1260,  40,"Flat Dress Status",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L02,^F01,660, 60, 125,  20,"Cutting depth",
+?else
+^L00,,  5,  0,1260,  40,"≠◊æ„™¨∫A",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+?if %%0 DBGCheck "OPTION" {AND}  $DRS_DEV_KIND_H_F == "YES"
+^L02,^F01,660, 60, 125,  20,"Cutting depth",
+?else
+^L02,^F01,660, 60, 125,  20,"§M§˘∞™´◊",
+?endif
+?endif
+! FN_FLAT_DRS <<<<<
+^L03,^L02,855, 85,  45,  20,MM[0],
+^L04,^L02,720, 85,  30,  20,"Z1",
+^L05,^L04,720,115,  30,  20,"Z2",
+^L06,^L05,855,115,  45,  20,MM[0],
+
+! FN_FLAT_DRS >>>>>
+?if SCMP $OP_FLAT_DRS YES {AND} SCMP $DRS_MODE SPECIAL
+^L17,^L02,660,150, 150,  20,"Total Feed Times",
+
+^L18,^L17,660,210, 125,  20,"Seq.",
+
+^L19,^L18,690,270, 125,  20,"Y Feed Speed",
+
+^L20,^L19,690,330, 215,  20,"Repeat",
+
+^L21,^L20,690,390, 125,  20,"Z Index Times",
+
+^L22,^L21,660,450, 145,  20,"Blade Breakage",
+^L23,^L22,720,475,  30,  20,"Z1",
+^L24,^L23,720,505,  30,  20,"Z2",
+?else
+^L07,^L02,660,150, 125,  20,"∂i§M≥t´◊",
+^L08,^L07,855,175,  65,  20,MMS[0],
+
+^L09,^L07,660,210, 135,  20,"§¡≥Œ¶Ï∏m",
+^L10,^L09,815,235,  20,  20,"/",
+
+^L11,^L09,660,270, 145,  20,"§M§˘Ø}∑l™¨∫A",
+^L12,^L11,800,295,  20,  20,"%",
+^L13,^L11,720,295,  30,  20,"Z1",
+^L14,^L13,720,325,  30,  20,"Z2",
+^L15,^L14,800,325,  20,  20,"%",
+?endif
+! FN_FLAT_DRS <<<<<
+
+@FIELD.KOREAN
+! FN_FLAT_DRS >>>>>
+?if SCMP $OP_FLAT_DRS YES {AND} SCMP $DRS_MODE SPECIAL
+^L00,,  5,  0,1260,  40,"Flat Dress Status",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L02,^F01,660, 60, 125,  20,"Cutting depth",
+?else
+^L00,,  5,  0,1260,  40,"µÂ∑πΩ∫ Ω∫≈◊≈∏Ω∫",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+?if %%0 DBGCheck "OPTION" {AND}  $DRS_DEV_KIND_H_F == "YES"
+^L02,^F01,660, 60, 125,  20,"Cutting depth",
+?else
+^L02,^F01,660, 60, 125,  20,"∫Ì∑π¿ÃµÂ «œ¿Ã∆Æ",
+?endif
+?endif
+! FN_FLAT_DRS <<<<<
+^L03,^L02,855, 85,  45,  20,MM[0],
+^L04,^L02,720, 85,  30,  20,"Z1",
+^L05,^L04,720,115,  30,  20,"Z2",
+^L06,^L05,855,115,  45,  20,MM[0],
+
+! FN_FLAT_DRS >>>>>
+?if SCMP $OP_FLAT_DRS YES {AND} SCMP $DRS_MODE SPECIAL
+^L17,^L02,660,150, 150,  20,"Total Feed Times",
+
+^L18,^L17,660,210, 125,  20,"Seq.",
+
+^L19,^L18,690,270, 125,  20,"Y Feed Speed",
+
+^L20,^L19,690,330, 215,  20,"Repeat",
+
+^L21,^L20,690,390, 125,  20,"Z Index Times",
+
+^L22,^L21,660,450, 145,  20,"Blade Breakage",
+^L23,^L22,720,475,  30,  20,"Z1",
+^L24,^L23,720,505,  30,  20,"Z2",
+?else
+^L07,^L02,660,150, 125,  20,"ƒø∆√º”µµ",
+^L08,^L07,855,175,  65,  20,MMS[0],
+
+^L09,^L07,660,210, 135,  20,"ƒø∆Æ¿ßƒ°",
+^L10,^L09,815,235,  20,  20,"/",
+
+^L11,^L09,660,270, 145,  20,"∫Ì∑π¿ÃµÂ ∆ƒº’ªÛ≈¬",
+^L12,^L11,800,295,  20,  20,"%",
+^L13,^L11,720,295,  30,  20,"Z1",
+^L14,^L13,720,325,  30,  20,"Z2",
+^L15,^L14,800,325,  20,  20,"%",
+?endif
+! FN_FLAT_DRS <<<<<
+
+@FIELD
+! FN_FLAT_DRS >>>>>
+?if SCMP $OP_FLAT_DRS YES {AND} SCMP $DRS_MODE SPECIAL
+^L00,,  5,  0,1260,  40,"Flat Dress Status",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L02,^F01,660, 60, 125,  20,"Cutting depth",
+?else
+^L00,,  5,  0,1260,  40,"Dress Status",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+?if %%0 DBGCheck "OPTION" {AND}  $DRS_DEV_KIND_H_F == "YES"
+^L02,^F01,660, 60, 125,  20,"Cutting depth",
+?else
+^L02,^F01,660, 60, 125,  20,"Blade Height",
+?endif
+?endif
+! FN_FLAT_DRS <<<<<
+^L03,^L02,855, 85,  45,  20,MM[0],
+^L04,^L02,720, 85,  30,  20,"Z1",
+^L05,^L04,720,115,  30,  20,"Z2",
+^L06,^L05,855,115,  45,  20,MM[0],
+
+! FN_FLAT_DRS >>>>>
+?if SCMP $OP_FLAT_DRS YES {AND} SCMP $DRS_MODE SPECIAL
+^L17,^L02,660,150, 150,  20,"Total Feed Times",
+
+^L18,^L17,660,210, 125,  20,"Seq.",
+
+^L19,^L18,690,270, 125,  20,"Y Feed Speed",
+
+^L20,^L19,690,330, 215,  20,"Repeat",
+
+^L21,^L20,690,390, 125,  20,"Z Index Times",
+
+^L22,^L21,660,450, 145,  20,"Blade Breakage",
+^L23,^L22,720,475,  30,  20,"Z1",
+^L24,^L23,720,505,  30,  20,"Z2",
+?else
+^L07,^L02,660,150, 125,  20,"Feed Speed",
+^L08,^L07,855,175,  65,  20,MMS[0],
+
+^L09,^L07,660,210, 135,  20,"Cut Position",
+^L10,^L09,815,235,  20,  20,"/",
+
+^L11,^L09,660,270, 145,  20,"Blade Breakage",
+^L12,^L11,800,295,  20,  20,"%",
+^L13,^L11,720,295,  30,  20,"Z1",
+^L14,^L13,720,325,  30,  20,"Z2",
+^L15,^L14,800,325,  20,  20,"%",
+?endif
+! FN_FLAT_DRS <<<<<
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!IPUògè„ï”,ç∂ï”,â∫ï”,âEï”
+^L70,, 91, 50,  562,    9,"",,0,,,"NBK"
+^L71,^L70, 91, 50,   25,  498,"",,0,,,"NBK"
+^L72,^L70, 91,539,  562,    9,"",,0,,,"NBK"
+^L73,^L70,628, 50,   25,  498,"",,0,,,"NBK"
+
+!Start
+!^B11,^F02,872, 20,134, 70,"",FONT7,1211
+^B12,^F02,1118,128, 134,  70,"",FONT7,1212
+!^B13,^F02,872,180,134, 70,"",FONT7
+!^B14,^F02,872,260,134, 70,"",FONT7
+!Enter
+!^B15,^F02,872,340,134, 70,"",FONT7,1215
+!Exit
+!^B16,^F02,872,420,134, 70,"",FONT7,1216
+
+^T01,^L04,750, 80, 100,  25,NOW_HEIGHT,N,7.3,MM,2,,RYL,,,FONT0
+^T02,^L05,750,110, 100,  25,NOW_HEIGHT2,N,7.3,MM,2,,RYL,,,FONT0
+! FN_FLAT_DRS >>>>>
+?if SCMP $OP_FLAT_DRS YES {AND} SCMP $DRS_MODE SPECIAL
+^T13,^L17,750,170,  55,  25,NOW_CUT_L,N,3,*,2,,RYL,,,FONT0
+^L25,^T13,815,175,  20,  20,"/",
+^T14,^L25,835,170,  55,  25,TOTAL_CUT_L,N,3,*,2,,RYL,,,FONT0
+^T15,^L18,750,230,  55,  25,FD_SEQ_NOW,N,1,*,2,,RYL,,,FONT0
+^T16,^L19,750,290, 100,  25,NOW_SPEED,N,7.3,MM,2,,RYL,,,FONT0
+^L26,^T16,855,295,  65,  20,MMS[0],
+^T17,^L20,750,350,  55,  25,FD_RPT_NOW,N,3,*,2,,RYL,,,FONT0
+^L27,^T17,815,355,  20,  20,"/",
+^T18,^L27,835,350,  55,  25,FD_RPT_SET,N,3,*,2,,RYL,,,FONT0
+^T19,^L21,750,410,  55,  25,FD_ZTI_NOW,N,3,*,2,,RYL,,,FONT0
+^L28,^T19,815,415,  20,  20,"/",
+^T20,^L28,835,410,  55,  25,FD_ZTI_SET,N,3,*,2,,RYL,,,FONT0
+^T21,^L22,750,470,  45,  25,BBD_TOUKA1,N,3,*,2,,RYL,,,FONT0
+^L29,^T21,800,475,  20,  20,"%",
+^T22,^L24,750,500,  45,  25,BBD_TOUKA2,N,3,*,2,,RYL,,,FONT0
+^L30,^T22,800,505,  20,  20,"%",
+?else
+^T03,^L07,750,170, 100,  25,NOW_SPEED,N,7.3,MM,2,,RYL,,,FONT0
+^T04,^L09,750,230,  55,  25,NOW_CUT_L,N,3,*,2,,RYL,,,FONT0
+^T05,^L09,835,230,  55,  25,TOTAL_CUT_L,N,3,*,2,,RYL,,,FONT0
+^T06,^L13,750,290,  45,  25,BBD_TOUKA1,N,3,*,2,,RYL,,,FONT0
+^T07,^L14,750,320,  45,  25,BBD_TOUKA2,N,3,*,2,,RYL,,,FONT0
+?endif
+! FN_FLAT_DRS <<<<<
+
+!DEBUG
+!^B01,    , 15, 15,512,480,"512Å~480",FONT2,
+
+!^L22,^F01,555,460,300, 30,"Press START key to start cutting.",FONT5
+
+@FKEY
+!^*54,%%5 CmdToIPU "wndset hide",%%5 livestop,MENU MENU44.SDF
+^*56,NSET START_STOP 1
+
+^B12,=^*56
+!^B16,=^*54
+!^B15,=^ENT
+
+@LOOP
+NCMP #CT_STAT 3 && MENU DRS_STOP.SDF
+NCMP #AUTO_FLAG 0 , NCMP #AUTO_CT_FLAG 0 && %%5 CmdToIPU "wndset hide",%%5 livestop,MENU $BACKSDF
+
+@END

@@ -1,0 +1,150 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=BASIC.SDM
+INCLUDE=$INC_ALL_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+
+NSET RECHANF 0
+SCMP $AUX_SDF MENU41.SDF && NSET FROM_BSEL 1
+%%5 CmdToIPU "wndset hide" , %%5 livestop
+DLLNORTN TargetViewDll ExitTargetView
+
+! >>>>> _GEM300
+SSET AUX_DEV_BACK $PRESENT_SDF
+! >>>>> _GEM300
+%%6 SetMinPanel		! Directƒ{ƒ^ƒ“
+
+@MAIN
+DISABLE *0A,*0B
+! FN_RAID >>>>>
+!ENABLE *01,*02
+!DISABLE *03,*04,*05,*06,*07,*08,*09,*10
+ENABLE *01,*02,*03,*04
+DISABLE *05,*06,*07,*08,*09,*10
+! FN_RAID <<<<<
+
+DISABLE *55,*56
+ENABLE *54
+
+! >>>>> _GEM300
+DISABLE *F0 ,*F1 ,*F2 ,*F3 ,*F4 ,*F5 ,*F6 ,*F7 ,*F8 ,*F9 ,*FA ,*FB ,*FC ,*FD ,*FE ,*FF
+DISABLE *F9 ,*FA
+DISABLE *FE ,*FF
+! >>>>> _GEM300
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"•â•ƒƒjƒ…[",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"¸¨Öú²Ëµ¥",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"»²§Uµæ³æ",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"º¸Á¶ ¸Þ´º",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Auxiliary Menu",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!SystemInfo
+^B01,^F01,110, 80, 160, 160,"",FONT1,32092,
+
+!Anti-virus_2
+?if SCMP $OP_DAV YES
+^B02,^F01,310, 80, 160, 160,"",FONT1,25318,
+?endif
+! FN_RAID >>>>>
+?if SCMP $OP_RAID YES
+^B03,^F01,510, 80, 160, 160,"RAID",FONT6,,
+?endif
+! FN_RAID <<<<<
+^B04,^F01,710, 80, 160, 160,"License",FONT6,,
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+?if SCMP $OP_IGEM YES
+!SECS/GEM LogViewer
+^B30,^F11,1118, 80, 135,  70, "",,32489,,, 
+?endif
+
+!	^L01,^F02,1110, 305, 150,  15,"Software Version",FONT1
+!	^T01,^F02,1100, 320, 135,  25,SOFTREV,S,10,*,1,,RYL,,
+
+!	^L02,^F02,1110, 355, 150,  15,"Manufactured No.",FONT1
+!	^T02,^F02,1100, 370, 135,  25,MAC_NO,S,10,*,1,,RYL,,
+
+!	^L03,^F02,1110, 405, 150,  15,"Machine ID",FONT1
+!	^T03,^F02,1100, 420, 135,  25,MAC_ID,S,10,*,1,,RYL,,
+
+?if SCMP $OP_GEM300 "YES"
+!Job Management
+^B11,^F01,110,480, 160, 160,"",,32481,
+!Load/Unload Status
+^B12,^F01,310,480, 160, 160,"",,32482,
+!Recipe
+^B13,^F01,510,480, 160, 160,"",,32483,
+!^B14,^F01, 710, 480, 160, 160,"",FONT1,,		! RESERVE For GEM300
+! _E84_N/A
+?if NCMP #OP_ACCESS_NO_CHANGE 1
+?else
+?if SCMP $LANG JAPANESE
+^B15,^F01,910,480, 160, 160,"E84’ÊMI/O",FONT1,,
+?else
+^B15,^F01,910,480, 160, 160,"E84 Comm.",FONT1,,
+?endif
+?endif
+?endif
+
+@FKEY
+^*01,MENU SYSINFO.SDF
+!Anti-virus_2
+?if SCMP $OP_DAV YES
+^*02,DLLRTN davclient "PostMmmMessage" "SHOW" "" ""
+?endif
+! FN_RAID >>>>>
+?if SCMP $OP_RAID YES
+^*03,SSET SDFRAID $PRESENT_SDF,MENU HARDRAID.SDF
+?endif
+^*04,MENU AUX_LICENSE.SDF
+
+! FN_RAID <<<<<
+^*54,MENU $AUX_SDF
+
+! Job Mng
+?if SCMP $OP_GEM300 "YES"
+^B11, KEYSIM ^N101
+^N101, %%10 CreateCTLJobList #LISTTYPE_CJ_MAINMENU:5 $LISTFILE_M_CJ:5 "ErrorMsg" && KEYSIM ^N102 || UPDATE_VM
+^N102, %%10 CreatePRJobList #LISTTYPE_PJ_MAINMENU:5 $LISTFILE_M_PJ:5 "ErrorMsg" && KEYSIM ^N103 || UPDATE_VM
+^N103, %%10 CreatePortCarrierIDList $LISTFILE_M_CARRIER:5 "ErrorMsg" && KEYSIM ^N104 || UPDATE_VM
+^N104, KEYSIM ^N550, SSET PJCJEXITSDF $PRESENT_SDF, MENU MENU_CJPJ00.SDF
+! Load/Unload
+^B12, MENU AUX_LOAD.sdf
+! _E84_N/A
+?if NCMP #OP_ACCESS_NO_CHANGE 1
+?else
+^B15, MENU E84_IO.SDF
+?endif
+! Recipe
+^B13, MENU AUX_DEV.sdf
+?endif
+
+?if SCMP $OP_IGEM YES
+^B30,PROCESS "iGEMLogViewer.exe -top -convoff"
+?endif
+
+^B01,=^*01
+^B02,=^*02
+! FN_RAID >>>>>
+^B03,=^*03
+! FN_RAID <<<<<
+^B04,=^*04
+
+^B16,=^*54
+
+@END

@@ -1,0 +1,376 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=MENU74.SDM
+INCLUDE=$INC_INDEX_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+
+%%6 SetMinPanel
+SSET UNIT $UNIT_MODE
+DLLNORTN CMN Get_IconRes
+
+SSET OLD_PASSWORD_ID $PASSWORD_ID
+%%0 SpecialPasswordChk || NCMP #LOGIN_F 1,%%0 USER_LOG_OUT
+
+@MAIN
+ENABLE	*0A,*0B
+! _WATER_ES >>>>>
+!ENABLE	*02,*03,*05,*06,*07,*08,*09
+!DISABLE *01,*04,*10
+ENABLE	*02,*03,*05,*06,*07,*08,*09,*10
+DISABLE *01,*04
+! _WATER_ES <<<<<
+ENABLE	*13,*16
+DISABLE	*11,*12,*14,*15,*17,*18,*19,*20
+
+ENABLE  *54,*55
+DISABLE *56
+ENABLE	ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"儐乕僓乕愝掕僨乕僞(憰抲慡斒)     (7.4)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F03,^F01,100, 85, 460, 320,"僷僗儚乕僪",
+^K21,^F03,115,105, 345,  40,"屄暿儐乕僓乕僷僗儚乕僪",PASSWORD_ID,S,"YES","NO"
+?if %%0 SpecialPasswordChk
+?else
+^L01,^F03,115,145, 345,  20,"僨乕僞   (2.2.1 3.0 4.0 Screen)",
+^L02,^L01,115,195, 285,  20,"婡擻   (5.0 Screen)",
+^L03,^L01,115,245, 285,  20,"儐乕僓乕  (6.0 Screen)",
+^L04,^L01,115,295, 285,  20,"僄儞僕僯傾 (7.0 Screen)",
+^L05,^L01,115,345, 400,  20,"壛岺忦審偺曄峏",
+?endif
+
+^F04,^F01,600, 50, 490,  95,"夋柺昞帵",
+^L21,^F04,620, 80, 170,  20,"尵岅愗傝懼偊",
+
+^F05,^F04,600,155, 490,  95,"儊儞僥僫儞僗",
+^L22,^F05,615,185, 305,  20,"抂柺廋惓屻曽埵抲",
+^L23,^L22,615,215, 305,  20,"抂柺廋惓Z幉壓崀儕儈僢僩",
+
+^F06,^F05,600,260, 490, 110,"MTBA",
+^L24,^F06,615,290, 200,  20,"MTBA婡擻",
+^L25,^L24,615,325, 460,  20,"(DISABLE->ENABLE丄ENABLE->DISABLE偵曄峏偡傞応崌偼",
+^L35,^L25,615,345, 460,  20,"嵞婲摦偑昁梫偱偡)",,,,3
+
+^K11,^F03,105,415, 345,  40," 僀儞僗僞儞僩 僇乕僼僠僃僢僋",INSTANT_KC_USE,S,"YES","NO",
+
+^L51,^K11,105,465, 240,  30,"僿傾儔僀儞&僇僢僩埵抲曗惓傾僔僗僩",
+^C10,^L51,360,460, 180, 350,ADJ_MISS_PREV_USE,S, 10,*,,25
+^D51,^C10,"嫮惂曗惓嬛巭","YES"
+^D52,^C10,"寈崘昞帵","WARNING"
+^D53,^C10,"偟側偄","NO"
+
+!>>>_NCS_3
+^L26,^F06,605,385, 285,  20,"徣僄僱儌乕僪奐巒帪娫",
+
+!	俶俠俽僼儗乕儉
+^F07,^L26,600,415, 490,  125,"NCS 僨乕僞",
+^L27,^F07,615,445, 205,  20,"NCS僽儘僢僋愻忩帪娫",
+^L28,^L27,615,475, 500,  20,"仸 0傪擖椡偡傞偲丄愻忩悈忢帪ON偲側傝傑偡丅0埲奜傪擖椡偟偨応崌丄",FONT1
+^L29,^L28,615,495, 500,  20,"    僙儞僒乕偺墭傟偵傛傝丄惛搙偵塭嬁傪媦傏偡壜擻惈偑偁傝傑偡丅" ,FONT1
+^L30,^L29,615,515, 500,  20,"    抣傪曄峏偡傞応崌偼丄嵞婲摦偑昁梫偱偡丅"                     ,FONT1
+!<<<_NCS_3
+
+! _FFU_ERR >>>>>
+?if SCMP $OP_FFU_SW YES
+^K31,^L51,105,495, 380,  40,"斃憲晹FFU儐僯僢僩(僄儔乕娔帇)",SP_FFU_ERR,S,"YES","NO",
+! _FFU_ERR_EL >>>>>
+^K32,^K31,105,525, 380,  40,"EL晹FFU儐僯僢僩(僄儔乕娔帇)",SP_FFU_EL_ERR,S,"YES","NO",
+! _FFU_ERR_EL <<<<<
+?endif
+! _FFU_ERR <<<<<
+
+!------------------------------------------------------------------
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"用户设定数据(装置全般)     (7.4)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F03,^F01,100, 85, 460, 320,"密码",
+^K21,^F03,115,105, 345,  40,"个别用户密码",PASSWORD_ID,S,"YES","NO"
+?if %%0 SpecialPasswordChk
+?else
+^L01,^F03,115,145, 345,  20,"数据   (2.2.1 3.0 4.0 Screen)",
+^L02,^L01,115,195, 285,  20,"功能   (5.0 Screen)",
+^L03,^L01,115,245, 285,  20,"用户 (6.0 Screen)",
+^L04,^L01,115,295, 285,  20,"工程师 (7.0 Screen)",
+^L05,^L01,115,345, 400,  20,"加工条件的变更",
+?endif
+^F04,^F01,600, 50, 490,  95,"画面表示",
+^L21,^F04,620, 80, 170,  20,"语种更换",
+
+^F05,^F04,600,155, 490,  95,"维修",
+^L22,^F05,615,185, 305,  20,"整面研磨退后位置",
+^L23,^L22,615,215, 305,  20,"整面研磨Z轴下降极限值",
+
+^F06,^F05,600,260, 490, 110,"MTBA",
+^L24,^F06,615,290, 200,  20,"MTBA功能",
+^L25,^L24,615,325, 460,  20,"(DISABLE->ENABLE，ENABLE->DISABLE变更时需要重启)",
+^L35,^L25,615,345, 460,  20,"",,,,3
+
+^K11,^F03,105,415, 345,  40," 即时刀痕检测",INSTANT_KC_USE,S,"YES","NO",
+
+^L51,^K11,105,465, 240,  30,"基准线&切割位置校正协助",
+^C10,^L51,360,460, 180, 350,ADJ_MISS_PREV_USE,S, 10,*,,25
+^D51,^C10,"禁止强制校正","YES"
+^D52,^C10,"警告显示","WARNING"
+^D53,^C10,"不执行","NO"
+
+!>>>_NCS_3
+^L26,^F06,605,385, 285,  20,"节能模式开始时间",FONT1
+
+!	俶俠俽僼儗乕儉
+^F07,^L26,600,415, 490,  125,"NCS 参数",
+^L27,^F07,615,445, 205,  20,"NCS 部清洗时间",
+^L28,^L27,615,475, 500,  20,"输入0的话清洗水一直处于开启。输入0以外的话，"        ,FONT2
+^L29,^L28,615,495, 500,  20,"根据传感器的污渍，有可能对精度产生影响。",FONT2
+^L30,^L29,615,515, 500,  20,"变更数值时需要重启。"        ,FONT2
+!<<<_NCS_3
+
+! _FFU_ERR >>>>>
+?if SCMP $OP_FFU_SW YES
+^K31,^L51,105,495, 380,  40,"FFU unit(Error surveillance)",SP_FFU_ERR,S,"YES","NO",
+! _FFU_ERR_EL >>>>>
+^K32,^K31,105,525, 380,  40,"EL-FFU unit(Error surveillance)",SP_FFU_EL_ERR,S,"YES","NO",
+! _FFU_ERR_EL <<<<<
+?endif
+! _FFU_ERR <<<<<
+
+!------------------------------------------------------------------
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"ノめ砞﹚计沮(杆竚)     (7.4)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F03,^F01,100, 85, 460, 320,"盞絏",
+^K21,^F03,115,105, 345,  40,"ノめ盞絏",PASSWORD_ID,S,"YES","NO"
+?if %%0 SpecialPasswordChk
+?else
+^L01,^F03,115,145, 345,  20,"计沮   (2.2.1 3.0 4.0 Screen)",
+^L02,^L01,115,195, 285,  20,"   (5.0 Screen)",
+^L03,^L01,115,245, 285,  20,"ノめ   (6.0 Screen)",
+^L04,^L01,115,295, 285,  20,"祘畍 (7.0 Screen)",
+^L05,^L01,115,345, 400,  20,"兵ン跑",
+?endif
+^F04,^F01,600, 50, 490,  95,"礶ボ",
+^L21,^F04,620, 80, 170,  20,"粂贺传",
+
+^F05,^F04,600,155, 490,  95,"蝴",
+^L22,^F05,615,185, 305,  20,"狠タ癶竚",
+^L23,^L22,615,215, 305,  20,"狠タZ禸伐",
+^F06,^F05,600,260, 490, 110,"MTBA",
+^L24,^F06,615,290, 200,  20,"MTBA",
+^L25,^L24,615,325, 460,  20,"(DISABLE->ENABLEENABLE->DISABLE跑惠璶币)",
+^L35,^L25,615,345, 460,  20,"",,,,3
+
+^K11,^F03,105,415, 345,  40," 勃浪代",INSTANT_KC_USE,S,"YES","NO",
+
+^L51,^K11,105,465, 240,  30,"膀非絬&ち澄竚タ",
+^C10,^L51,360,460, 180, 350,ADJ_MISS_PREV_USE,S, 10,*,,25
+^D51,^C10,"窽ゎ?タ","YES"
+^D52,^C10,"牡ボ","WARNING"
+^D53,^C10,"ぃ磅︽","NO"
+
+!>>>_NCS_3
+^L26,^F06,605,385, 285,  20,"竊家Α秨﹍丁",
+
+!	俶俠俽僼儗乕儉
+^F07,^L26,600,415, 490,  125,"NCS 把计",
+^L27,^F07,615,445, 205,  20,"NCS 场睲瑍丁",
+^L28,^L27,615,475, 500,  20,"块0杠睲瑍矪秨币块0杠"        ,FONT2
+^L29,^L28,615,495, 500,  20,"沮肚稰竟γ簕Τ癸弘玻ネ紇臫",FONT2
+^L30,^L29,615,515, 500,  20,"跑计惠璶币"        ,FONT2
+!<<<_NCS_3
+
+! _FFU_ERR >>>>>
+?if SCMP $OP_FFU_SW YES
+^K31,^L51,105,495, 380,  40,"FFU unit(Error surveillance)",SP_FFU_ERR,S,"YES","NO",
+! _FFU_ERR_EL >>>>>
+^K32,^K31,105,525, 380,  40,"EL-FFU unit(Error surveillance)",SP_FFU_EL_ERR,S,"YES","NO",
+! _FFU_ERR_EL <<<<<
+?endif
+! _FFU_ERR <<<<<
+
+!------------------------------------------------------------------
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"蜡历 汲沥单捞磐(厘厚傈馆)     (7.4)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F03,^F01,100, 85, 460, 320,"菩胶况靛",
+^K21,^F03,115,105, 345,  40,"俺喊 蜡历 菩胶况靛",PASSWORD_ID,S,"YES","NO"
+?if %%0 SpecialPasswordChk
+?else
+^L01,^F03,115,145, 345,  20,"单捞磐   (2.2.1 3.0 4.0 Screen)",
+^L02,^L01,115,195, 285,  20,"扁瓷   (5.0 Screen)",
+^L03,^L01,115,245, 285,  20,"蜡历  (6.0 Screen)",
+^L04,^L01,115,295, 285,  20,"浚瘤聪绢 (7.0 Screen)",
+^L05,^L01,115,345, 400,  20,"啊傍炼扒 函版",
+?endif
+
+^F04,^F01,600, 50, 490,  95,"拳搁钎矫",
+^L21,^F04,620, 80, 170,  20,"攫绢傈券",
+
+^F05,^F04,600,155, 490,  95,"皋牢磐惩胶",
+^L22,^F05,615,185, 305,  20,"窜搁荐沥 第率 困摹",
+^L23,^L22,615,215, 305,  20,"窜搁荐沥 Z绵 窍碍 窍茄摹",
+
+^F06,^F05,600,260, 490, 110,"MTBA",
+^L24,^F06,615,290, 200,  20,"MTBA 扁瓷",
+^L25,^L24,615,325, 460,  20,"(DISABLE->ENABLE 趣篮 ENABLE->DISABLE肺",
+^L35,^L25,615,345, 460,  20,"函版窍绰 版快俊绰 犁何泼捞 鞘夸钦聪促.)",,,,3
+
+^K11,^F03,105,415, 345,  40,"牢胶畔飘 目橇 眉农",INSTANT_KC_USE,S,"YES","NO",
+
+^L51,^K11,105,465, 240,  30,"庆绢扼牢 & 目飘 困摹 焊沥 绢矫胶飘",
+^C10,^L51,360,460, 180, 350,ADJ_MISS_PREV_USE,S, 10,*,,25
+^D51,^C10,"碍力 焊沥 陛瘤","YES"
+^D52,^C10,"版绊 钎矫","WARNING"
+^D53,^C10,"窍瘤 臼澜","NO"
+
+!>>>_NCS_3
+^L26,^F06,605,385, 285,  20,"例傈葛靛 矫累 矫埃",
+
+!	俶俠俽???
+^F07,^L26,600,415, 490,  125,"NCS 单捞磐",
+^L27,^F07,615,445, 205,  20,"NCS 喉废 技沥矫埃",
+^L28,^L27,615,475, 500,  20,"0阑 涝仿窍搁 技沥荐啊 惑矫 难笼聪促. 0 捞寇狼 箭磊甫 涝仿且 版快\,",FONT2
+^L29,^L28,615,495, 500,  20,"季辑 坷堪栏肺 牢秦 例昏 沥犬档俊 康氢阑 固磨 啊瓷己捞 乐嚼聪促." ,FONT2
+^L30,^L29,615,515, 500,  20,"蔼阑 函版窍角 版快\, 犁何泼捞 鞘夸钦聪促."                   ,FONT2
+!<<<_NCS_3
+
+! _FFU_ERR >>>>>
+?if SCMP $OP_FFU_SW YES
+^K31,^L51,105,495, 380,  40,"FFU unit(Error surveillance)",SP_FFU_ERR,S,"YES","NO",
+! _FFU_ERR_EL >>>>>
+^K32,^K31,105,525, 380,  40,"EL-FFU unit(Error surveillance)",SP_FFU_EL_ERR,S,"YES","NO",
+! _FFU_ERR_EL <<<<<	
+?endif
+! _FFU_ERR <<<<<
+
+!------------------------------------------------------------------
+@FIELD
+^L00,,  5,  0,1260,  40,"User Define Data(General Setting)   (7.4)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F03,^F01,100, 85, 460, 320,"Password",
+^K21,^F03,115,105, 345,  40," Individual User's Password",PASSWORD_ID,S,"YES","NO"
+?if %%0 SpecialPasswordChk
+?else
+^L01,^F03,115,145, 345,  20,"Data  (2.2.1 3.0 4.0 Screen)",
+^L02,^L01,115,195, 285,  20,"Function  (5.0 Screen)",
+^L03,^L01,115,245, 285,  20,"User  (6.0 Screen)",
+^L04,^L01,115,295, 285,  20,"Engineer (7.0 Screen)",
+^L05,^L01,115,345, 400,  20,"Change Cut Condition",
+?endif
+^F04,^F01,600, 50, 490,  95,"Display",
+^L21,^F04,620, 80, 170,  20,"Language",
+
+^F05,^F04,600,155, 490,  95,"Maintenance",
+^L22,^F05,615,185, 305,  20,"Pos. after edge dress",
+^L23,^L22,615,215, 305,  20,"Flange Dressing Z-axis down limit",
+
+^F06,^F05,600,260, 490, 110,"MTBA",
+^L24,^F06,615,290, 200,  20,"MTBA ON/OFF",
+^L25,^L24,615,325, 460,  20,"(Changing status between DISABLE and ENABLE",
+^L35,^L25,615,345, 460,  20,"needs power restart)",,,,3
+
+^K11,^F03,105,415, 345,  40," Instant Kerfcheck",INSTANT_KC_USE,S,"YES","NO",
+
+^L51,^K11,105,465, 240,  30,"Adjustment error proofing",
+^C10,^L51,360,460, 180, 350,ADJ_MISS_PREV_USE,S, 10,*,,25
+^D51,^C10,"Prohibition","YES"
+^D52,^C10,"Warning","WARNING"
+^D53,^C10,"Nothing","NO"
+
+!>>>_NCS_3
+^L26,^F06,605,385, 285,  20,"Waittime for energysaving",
+
+!	俶俠俽僼儗乕儉
+^F07,^L26,600,415, 490,  125,"NCS Data",
+^L27,^F07,615,445, 205,  20,"NCS Block Wash Time",
+^L28,^L27,615,475, 500,  20,"0 means NCS water is always ON. A reboot is required after change."      ,FONT1
+^L29,^L28,615,495, 500,  20,"When it is not 0\, due to dirt on the sensor\, there's a possibility that",FONT1
+^L30,^L29,615,515, 500,  20,"accuracy may be affected."                                               ,FONT1
+!<<<_NCS_3
+
+! _FFU_ERR >>>>>
+?if SCMP $OP_FFU_SW YES
+^K31,^L51,105,495, 380,  40,"FFU unit(Error surveillance)",SP_FFU_ERR,S,"YES","NO",
+! _FFU_ERR_EL >>>>>
+^K32,^K31,105,525, 380,  40,"EL-FFU unit(Error surveillance)",SP_FFU_EL_ERR,S,"YES","NO",
+! _FFU_ERR_EL <<<<<
+?endif
+! _FFU_ERR <<<<<
+
+!------------------------------------------------------------------
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!^B11,^F02,872, 20,134, 70,"Start",
+!^B12,^F02,872,100,134, 70,"Stop",
+!^B13,^F02,872,180,134, 70,"",
+!^B14,^F02,872,260,134, 70,"",
+!Enter
+^B15,^F02,1118,518, 134,  70,"",,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",,1216
+
+^L31,^F01,100, 60, 170,  20,"Machine ID",
+^T01,^L31,270, 55, 125,  25,MAC_ID,S,10,*,0,,RYL,,
+?if %%0 SpecialPasswordChk
+?else
+!^F03,^F01, 20, 60,380,220,"PassWord",
+!^L02,^F03, 30, 80,250, 20,"Data  (3.0 4.0 Screen)",
+^T02,^L01,120,165, 420,  25,DATA_PASS,S,30,*,0,,RYL,,
+!^L03,^F03, 30,130,250, 20,"Function  (5.0 Screen)",
+^T03,^L02,120,215, 420,  25,FUNC_PASS,S,30,*,0,,RYL,,
+!^L04,^F03, 30,180,250, 20,"User  (6.0 Screen)",
+^T04,^L03,120,265, 420,  25,USER_PASS,S,30,*,0,,RYL,,
+!^L05,^F03, 30,230,250, 20,"Engineer (7.0 Screen)",
+^T05,^L04,120,315, 420,  25,ENGN_PASS,S,30,*,0,,RYL,,
+^T06,^L05,120,365, 420,  25,IMP_OPE_PASS,S,30,*,0,,RYL,,
+?endif
+
+!^L21,^F01, 455, 55,150, 20,"尵岅愗傝懼偊",
+^C01,^L21,815, 65, 220, 350,LANG,S, 10,*,,35
+^D01,^C01,"JAPANESE"
+^D02,^C01,"ENGLISH"
+^D25,^C01,"T_CHINESE"
+^D26,^C01,"S_CHINESE"
+^D27,^C01,"KOREAN"
+
+!^L24,^F01,465,290,235, 20,"MTBA ON/OFF",
+^C02,^L24,810,275, 220, 350,MTBA_USE:0,S,6,*,FONT0,35,,,,0
+^D28,^C02,"ENABLE (SCREEN ON)","MTBA_RUN_ALL"
+^D29,^C02,"ENABLE (SCREEN OFF)","MTBA_RUN_ONLY"
+^D30,^C02,"DISABLE","MTBA_RUN_OFF"
+
+?if SCMP $KIND_OF_OS WindowsXP
+^K01,^L21,620,110, 225,  30," XIS",GURI2MAP_PASS,S,"YES","NO",
+?endif
+
+!^L07,^F01, 455,295,235, 20,"抂柺廋惓屻曽埵抲",
+^T22,^L22,920,180, 110,  25,FDRS_BACK,N,8.3,MM,0,,RYL,,
+^L52,^T22,1035,185,  45,  20,MM[0],
+
+!^L08,^F01, 455,325,235, 20,"抂柺廋惓Z幉壓崀匦",
+^T23,^L23,920,210, 110,  25,JOG_LIMZW,N,8.3,MM,0,,RYL,GE=0,
+^L53,^T23,1035,215,  45,  20,MM[0],
+
+!^L26,^F01,450,395,250, 20,"徣慈影霓奐巒帪娫",
+!>>>_NCS_3
+!	^T24,^L26, , ,100, 25,ENERGYSAVE_TIME,N,6,*,0,,RYL,,GE=0,
+!	^L54,^F01,805,400, 40, 40,"min",
+^T24,^L26,890,380, 110,  25,ENERGYSAVE_TIME,N,6,*,0,,RYL,,GE=0,
+^L54,^T24,1005,385,  45,  20,"min",
+
+!	俶俠俽僼儗乕儉
+^T20,^L27,820,440,  55,  25,NCS_WATER_TIME,N,3,1000,0,,RYL,GE=0,LE=15000
+^L21,^T20,880,445,  30,  20,"Sec",
+!<<<_NCS_3
+
+!------------------------------------------------------------------
+
+@FKEY
+^*54,MENU MENU70.SDF
+^ENT,UPDATE_VM,%%1 DmWrite "$ENV_DATA MACHINE DAT $ENV_DDF MACHINE DDF",NSET #USRPW_CHG_SETTING 1,%%0 SendMSGMMsg "K6_MTBA" "MTBA_SETTING",%%0 Sdf_ChgLang,%%1 DmRead $FONT_DAT_FILE, %%6 OpeLangChk,RESDLL $LANG_RES,%%0 RunCmd "COMMON CHG_LANG",MENUF MENU74.SDF || SNCP $PASSWORD_ID $OLD_PASSWORD_ID,MENU MENU74.SDF
+
+^B16,=^*54
+^B15,=^ENT
+
+@END

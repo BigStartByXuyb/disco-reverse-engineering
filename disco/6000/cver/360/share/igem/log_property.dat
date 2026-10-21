@@ -1,0 +1,13 @@
+[LOG_PROPERTY]
+LogID = 0x0
+LogFileName = "iGEMLOG"
+LogLatestDir = "C:\disco\6000\cver\360\log\iGEMLog\Latest"
+LogArchiveDir = "C:\disco\6000\cver\360\log\iGEMLog\Archive"
+LogLatestMaxKB = 1024
+LogArchiveMaxMB = 10
+LogArchiverDll = "C:\disco\6000\cver\360\Bin\7-zip32.dll"
+LogArchiveType = "Zip"
+LogPortNum = 50000
+LogPasswd = "igem"
+LogDataQueMax = 1000
+LogArchiveQueMax = 5

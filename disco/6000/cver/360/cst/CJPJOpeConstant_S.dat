@@ -1,0 +1,127 @@
+; ---> (_GEM300)
+;***********************************************************
+;* CJ/PJ Operation 画面用　定数
+;***********************************************************
+
+;***********************************************************
+;* [CJ/PJ 関連] MainMenu 画面用 定数定義 *********** start *
+;***********************************************************
+;生成済み Control Job ID 一覧
+LISTFILE_M_CJ 			= "MENU_CJList.lst"
+;生成済み Process Job ID 一覧
+LISTFILE_M_PJ 			= "MENU_PJList.lst"
+;生成済み Carrier ID 一覧
+LISTFILE_M_CARRIER		= "MENU_CarrierList.lst"
+;* end ************* [CJ/PJ 関連] MainMenu 画面用 定数定義 *
+
+
+
+;***********************************************************
+;* [Control Job 関連] ｺﾏﾝﾄﾞ名 定数定義 ************* start *
+;***********************************************************
+CMD_CJ_NONE 			= ""
+CMD_CJ_CREATE 			= "Create"
+CMD_CJ_DELETE 			= "Delete"
+CMD_CJ_ABORT 			= "Abort"
+CMD_CJ_STOP 			= "Stop"
+CMD_CJ_CANCEL 			= "Cancel"
+CMD_CJ_PAUSE 			= "Pause"
+CMD_CJ_RESUME 			= "Resume"
+CMD_CJ_START 			= "Start"
+CMD_CJ_DESELECT 		= "Deselect"
+CMD_CJ_HOQ 				= "HOQ"
+;* end *************** [Control Job 関連] ｺﾏﾝﾄﾞ名 定数定義 *
+
+;***********************************************************
+;* ControlJobOperation 画面用　定数定義 ************ start *
+;***********************************************************
+;生成済み Control Job ID 一覧
+LISTFILE_CJ_OPEMAIN		= "CJ_OPE_CTLJobList.lst"
+;* end ************** ControlJobOperation 画面用　定数定義 *
+
+;***********************************************************
+;* ControlJobOperation/Create 画面用　定数定義 ***** start *
+;***********************************************************
+;Control Job ﾌｧｲﾙ一覧（左）
+LISTFILE_CJ_C_FILE		= "CJ_OPE_CREATE_CTLJobFileList.lst"
+;生成する Control Job ﾌｧｲﾙ一覧（右）
+LISTFILE_CJ_C_CJ		= "CJ_OPE_CREATE_CTLJobList.lst"
+;* end ******* ControlJobOperation/Create 画面用　定数定義 *
+
+;***********************************************************************
+;* ControlJobOperation/Create/EditCarrierID 画面用　定数定義 *** start *
+;***********************************************************************
+;Carrier ID 一覧
+LISTFILE_CJ_E_CARR		= "CJ_OPE_EDIT_CarrierIDList.lst"
+;* end ******* ControlJobOperation/Create 画面用　定数定義 *
+
+;***********************************************************
+;* ControlJobOperation/Datails 画面用　定数定義 **** start *
+;***********************************************************
+;ATTRID/ATTRDATA 一覧
+LISTFILE_CJ_D_PCS		= "CJ_OPE_DATAILS_ProcessingCtrlSpecList.lst"
+LISTFILE_CJ_D_CIS		= "CJ_OPE_DATAILS_CarrierInputSpecList.lst"
+LISTFILE_CJ_D_MOS		= "CJ_OPE_DATAILS_MtrlOutSpecList.lst"
+LISTFILE_CJ_D_PE		= "CJ_OPE_DATAILS_PauseEventList.lst"
+;* end ****** ControlJobOperation/Datails 画面用　定数定義 *
+
+
+
+;***********************************************************
+;* [Process Job 関連] ｺﾏﾝﾄﾞ名 定数定義 ************* start *
+;***********************************************************
+CMD_PJ_NONE 			= ""
+CMD_PJ_CREATE 			= "Create"
+CMD_PJ_ALLDEQUEUE 		= "AllDequeue"
+CMD_PJ_DEQUEUE 			= "Dequeue"
+CMD_PJ_ABORT 			= "Abort"
+CMD_PJ_STOP 			= "Stop"
+CMD_PJ_CANCEL 			= "Cancel"
+CMD_PJ_PAUSE 			= "Pause"
+CMD_PJ_RESUME 			= "Resume"
+CMD_PJ_START 			= "Start"
+;* end *************** [Process Job 関連] ｺﾏﾝﾄﾞ名 定数定義 *
+
+;***********************************************************
+;* ProcessJobOperation 画面用　定数定義 ************ start *
+;***********************************************************
+;生成済み Process Job ID 一覧
+LISTFILE_PJ_OPEMAIN		= "PJ_OPE_PRJobList.lst"
+;* end ************** ProcessJobOperation 画面用　定数定義 *
+
+;***********************************************************
+;* ProcessJobOperation/Create 画面用　定数定義 ***** start *
+;***********************************************************
+;Process Job ﾌｧｲﾙ一覧（左）
+LISTFILE_PJ_C_FILE		= "PJ_OPE_CREATE_PRJobFileList.lst"
+;生成する Process Job ﾌｧｲﾙ一覧（右）
+LISTFILE_PJ_C_PJ		= "PJ_OPE_CREATE_PRJobList.lst"
+;* end ******* ProcessJobOperation/Create 画面用　定数定義 *
+
+;***********************************************************************
+;* ProcessJobOperation/Create/EditCarrierID 画面用　定数定義 *** start *
+;***********************************************************************
+;Carrier ID 一覧
+LISTFILE_PJ_E_CARR		= "PJ_OPE_EDIT_CarrierIDList.lst"
+;* end ******* ControlJobOperation/Create 画面用　定数定義 *
+
+;***********************************************************
+;* ProcessJobOperation/Dequeue 画面用　定数定義 **** start *
+;***********************************************************
+;Process Job ﾌｧｲﾙ一覧（左）
+LISTFILE_PJ_D_PJ		= "PJ_OPE_DEQUEUE_PRJobList.lst"
+;削除する Process Job ﾌｧｲﾙ一覧（右）
+LISTFILE_PJ_D_DeqPJ		= "PJ_OPE_DEQUEUE_DeqPRJobList.lst"
+;* end ****** ProcessJobOperation/Dequeue 画面用　定数定義 *
+
+;***********************************************************
+;* ProcessJobOperation/Datails 画面用　定数定義 **** start *
+;***********************************************************
+;CARRIERID/SLOTID 一覧
+LISTFILE_PJ_D_CARR		= "PJ_OPE_DATAILS_CarrierSlotList.lst"
+;RCPPARNM/RCPPARVAL 一覧
+LISTFILE_PJ_D_RCP		= "PJ_OPE_DATAILS_RecipeParList.lst"
+;PAUSEEVENT 一覧
+LISTFILE_PJ_D_PAUSE		= "PJ_OPE_DATAILS_PauseEvtList.lst"
+;* end ****** ProcessJobOperation/Datails 画面用　定数定義 *
+; <--- (_GEM300)

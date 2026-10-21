@@ -1,0 +1,77 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=MENUKEY
+!
+!ボタンのみ記述する事
+!
+!	＜制限＞
+!	ボタン  ：１０
+!	フレーム：１
+!
+@FIELD
+^L1,,   5,  1, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L2,,   5,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L3,,1105,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L4,,1265,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L5,,   5,170, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+
+!F1
+^B01,^F1,  58,  15, 134,  70,"",FONT7,
+!F2                      
+^B02,^F1, 228,  15, 134,  70,"",FONT7,
+!F3                         
+^B03,^F1, 398,  15, 134,  70,"",FONT7,
+!F4
+^B04,^F1, 568,  15, 134,  70,"",FONT7,
+!F5
+^B05,^F1, 738,  15, 134,  70,"",FONT7,
+!SP1
+^B101,^F1, 908,  15, 134,  70,"",FONT7
+!F6
+^B06,^F1,  58,  90, 134,  70,"",FONT7,
+!Light
+^B07,^F1, 228,  90, 134,  70,"",FONT7,20560,2007
+!Focus,F8
+^B08,^F01, 398,  90, 134,  70,"",FONT7,20460,1008
+!Reteach POS.,F9
+^B09,^F1, 568,  90, 134,  70,"",FONT7,
+!Now POS. Chk,F10
+^B10,^F1, 738,  90, 134,  70,"",FONT7,
+!SP2
+^B102,^F1, 908,  90, 134,  70,"",FONT7
+
+! ここに追加ボタン
+!
+!  該当ボタンの処理を記述
+!
+@FKEY
+! ＾B101,^B102ボタンは　^B101,=^*0A,^B102,=^*0B で定義
+
+^*01,
+^*02,
+^*03,
+^*04,
+^*05,
+^*06,
+! _OP_IR_KCTEACH >>>>>
+!^*07,%%0 KerfLight "R KC_DIR_MAE KC_OBL_MAE KC_OBL_XY_MAE",%%0 Err,NCMP #AUTO_L_FLAG 0 && %%0 KeepDown "" "LIGHT AUTO" "W=2", MENU LIGHT.SDF || NCMP #AUTO_L_FLAG 1, NSET AUTO_L_FLAG 2
+^*07,%%0 KerfLight "R KC_DIR_MAE KC_OBL_MAE KC_OBL_XY_MAE",%%0 Err,NCMP #AUTO_L_FLAG 0 && %%0 KeepDown "" "LIGHT AUTO" "W=2", NSET IR_DEVWRITE_READY 1, MENU LIGHT.SDF || NCMP #AUTO_L_FLAG 1, NSET AUTO_L_FLAG 2
+! _OP_IR_KCTEACH <<<<<
+^*08,%%0 ManuFlag,%%0 KeepDown "" "FOCUS SUPER 50000 #FOCUS_LONG" "W=0", MENU FOCUS.SDF
+^*09,
+^*10,
+
+
+!	^B01,=^*01
+!	^B02,=^*02
+!	^B03,=^*03
+!	^B04,=^*04
+!	^B05,=^*05
+!	^B06,=^*06
+^B07D,=^*07
+^B08D,=^*08
+!	^B09,=^*09
+!	^B10,=^*10
+
+@END
+

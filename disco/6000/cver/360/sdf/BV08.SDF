@@ -1,0 +1,106 @@
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+%%6 SetMinPanel
+@MAIN
+DISABLE *01,*02,*03,*04,*05,*06,*07,*08,*09,*10,*55,*56,*96,ENT
+ENABLE *54
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"旕愙怗僙僢僩傾僢僾僙儞僒乕惔憒        (4.8)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,100,340, 225,  25,"僙儞僒乕揹埑儗儀儖    Z1",
+^L02,^L01,100,430, 225,  25,"僙儞僒乕揹埑儗儀儖    Z2",
+^L03,^L01,615,340, 125,  25,"(婎弨揹埑",
+^L04,^L03,615,430, 125,  25,"(婎弨揹埑",
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"非接触测高传感器清扫     (4.8)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,100,340, 225,  25,"传感器电压等级   Z1",
+^L02,^L01,100,430, 225,  25,"传感器电压等级   Z2",
+^L03,^L01,615,340, 125,  25,"(基准电压",
+^L04,^L03,615,430, 125,  25,"(基准电压",
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"獶钡牟代蔼肚稰竟睲苯    (4.8)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,100,340, 225,  25,"肚稰竟筿溃单   Z1",
+^L02,^L01,100,430, 225,  25,"肚稰竟筿溃单   Z2",
+^L03,^L01,615,340, 125,  25,"(膀非筿溃",
+^L04,^L03,615,430, 125,  25,"(膀非筿溃",
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"厚立盟 悸诀 季辑 没家      (4.8)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,100,340, 225,  25,"季辑 傈拘饭骇    Z1",
+^L02,^L01,100,430, 225,  25,"季辑 傈拘饭骇    Z2",
+^L03,^L01,615,340, 125,  25,"(扁霖 傈拘",
+^L04,^L03,615,430, 125,  25,"(扁霖 傈拘",
+
+@FIELD
+^L00,,  5,  0,1260,  40,"N.C.S. Sensor Cleaning        (4.8)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,100,340, 225,  25,"Sensor voltage level  Z1",
+^L02,^L01,100,430, 225,  25,"Sensor voltage level  Z2",
+^L03,^L01,615,340, 125,  25,"(Ref voltage",
+^L04,^L03,615,430, 125,  25,"(Ref voltage",
+
+@FIELD.COMMON
+^LOF,,5,0,1260,40,"OFFLINE BLADE F8 - VIEW ONLY",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!Exit
+
+
+!F1:
+^B01,^F01,110, 80, 160, 160,"",,#ICON_NCS_W,1001
+!F2:
+^B02,^F01,310, 80, 160, 160,"",,#ICON_NCS_A,1002
+
+^T01,^L01,385,335, 100,  25,L_NO[0],N,6.2,1000,2,,,,,FONT0
+^L11,^T01,500,340,  30,  25,"V",
+
+^T02,^L03,730,335,  90,  25,B_NCS_VOLREF_Z1,B,6.3,UM,2,,RYL,,,
+^L12,^T02,835,340,  30,  25,"V)",
+
+^T03,^L02,385,425, 100,  25,L_NO2[0],N,6.2,1000,2,,,,,FONT0
+^L13,^T03,500,430,  30,  25,"V",
+^T04,^L04,730,425,  90,  25,B_NCS_VOLREF_Z2,B,6.3,UM,2,,RYL,,,
+^L14,^T04,835,430,  30,  25,"V)",
+
+!Bar Display
+^M01,^L01,100,370,500,30,S_NCS_VOL_PER,2,0,0,6500,PEEK,L_NO[0],"NYL",1,"NBK",0,4900,"NGR",5100,"NYL",4,
+
+^M02,^L02,100,460,500,30,S_NCS_VOL_PER2,2,0,0,6500,PEEK,L_NO2[0],"NYL",1,"NBK",0,4900,"NGR",5100,"NYL",4,
+
+! _ABC_ >>>
+?if SCMP $OP_ABC YES
+^B86,^F01,1118,205, 134,  70,"",FONT1,32623,
+?endif
+! _ABC_ <<<
+
+!   ^M01,^F01,x,y,w,h,TEXT,textPos,Type,rangeMin,rangeMax,peekData,barData,barColor,
+!                   peekFlag,peekColor,peekResetTime,
+!                   borderPoint1,borderPoint1Color,borderPoint2,borderPoint2Color,lineCount
+!
+!       昗弨倁俵僨乕僞      :   昞帵僥僉僗僩僨乕僞
+!       textPos             :   0:旕昞帵 1:塃拞墰丄2:拞墰拞墰丄3:嵍拞墰丄4:塃忋
+!       type                :   0:墶 1:廲 2:嶰妏
+!       rangeMin            :
+!       rangeMax            :
+!       peekData            :   -> 曐懚
+!       barData             :
+!       barColor            :   def:SysColor NRD, NBL, NGR, NYL, NWT, NPL, NWH, NBK
+!       peekFlag            :   0:OFF  0埲奜:ON
+!       peekColor           :   def:SysColor NRD, NBL, NGR, NYL, NWT, NPL, NWH, NBK
+!       peekResetTime       :   1-    (100ms)
+!       borderPoint1        :   1-
+!       borderPoint1Color   :   def:SysColor NRD, NBL, NGR, NYL, NWT, NPL, NWH, NBK
+!       borderPoint2        :   1-
+!       borderPoint2Color   :   def:SysColor NRD, NBL, NGR, NYL, NWT, NPL, NWH, NBK
+!       lineCount           :   0-
+
+!
+!  奩摉儃僞儞偺張棟傪婰弎
+!
+
+^B16,^F02,1118,596,134,70,"",FONT7,1216
+@FKEY
+^*54,MENU BLADEOF.SDF
+^B16,=^*54
+@END

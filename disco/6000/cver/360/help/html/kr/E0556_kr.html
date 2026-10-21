@@ -1,0 +1,54 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>E0556: Z1축 스핀들 냉각수 에러입니다. .<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>검출내용</h4></th>
+				<td width="500">Z1축 냉각수 유량（1.0 L/min이상）이 부족하여 유량 센서에 신호가 입력되면 에러가 발생한다.</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>검출 타이밍</h4></th>
+				<td width="500">아무 때나</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>검출 후 기계동작</h4></th>
+				<td width="500">Z1,Z2축이 업 엔드까지물러나고,스핀들 정지.X축은 현미경 밑에까지 돌아온다. Y,θ축은 감속 정지. 절삭수는 정지.</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>이상 내용이나<br/>확인 사항</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">이럴 때는</th>
+							<th width="150">이런 이유로</th>
+							<th width="150">이렇게 합니다</th>
+						</tr>
+						<tr>
+							<td>공급수가 1.0 L/min 미만에서 에러 발생</td>
+							<td>공급수 압력이 저하</td>
+							<td>공급수의 배관이 꺾였는지 또는 막혔는지 확인한다</td>
+						</tr>
+						<tr>
+							<td rowspan="2">공급수가 1.0 L/min 이상이지만 에러 발생</td>
+							<td>유량 센서 불량</td>
+							<td>센서를 교환한다</td>
+						</tr>
+						<tr>
+							<td>유량 센서 라인의 단선</td>
+							<td>폐사 서비스 부문에 연락.</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>에러 발생 후<br/>복귀 순서</h4></th>
+				<td width="500">(1)알람 캔슬<br/>(2)스핀들냉각수의 유량이 1.0 L/min이상인지 확인한다<br/>(3)다시 작업한다</td>
+			</tr>
+		</table>
+	</body>
+</html>

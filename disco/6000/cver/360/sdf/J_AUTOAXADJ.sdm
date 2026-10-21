@@ -1,0 +1,80 @@
+!-------------------------------------------------------------------------
+! J_AUTOAXADJ.SSR
+!	自動測定システム用軸動作・調整画面
+!	MENU72.SSR を参照
+!-------------------------------------------------------------------------
+@INIT
+SCRNTYPE=MENUKEY
+!
+!ボタンのみ記述する事
+!
+!	＜制限＞
+!	ボタン  ：１０
+!	フレーム：１
+!
+@FIELD
+^L1,,   5,  1, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L2,,   5,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L3,,1105,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L4,,1265,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L5,,   5,170, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+
+!F1
+^B01,^F1,  58,  15, 140,  70,"",,
+!Minus Slow Index,F2
+^B02,^F1, 228,  15, 140,  70,"",,20630,1102
+!Minus Index,F3
+!	^B03,^F1,365, 15,140, 70,"",,20610,1103
+^B03,^F1, 398,  15, 140,  70,"",,
+!Minus Slow Scan,F4
+^B04,^F1, 568,  15, 140,  70,"",,20640,1104
+!Minus Scan,F5
+^B05,^F1, 738,  15, 140,  70,"",,20620,1105
+!SP1
+^B101,^F1, 908,  15, 134,  70,"",FONT7
+!Initial,F6
+^B06,^F1,  58,  90, 140,  70,"",,20510,1106
+!Plus Slow Index,F7
+^B07,^F1, 228,  90, 140,  70,"",,20780,1107
+!Plus Index,F8
+!	^B08,^F1,365, 90,140, 70,"",,20760,1108
+^B08,^F1, 398,  90, 140,  70,"",,
+!Plus Slow Scan,F9
+^B09,^F1, 568,  90, 140,  70,"",,20790,1109
+!Plus Scan,F10
+^B10,^F1, 738,  90, 140,  70,"",,20770,1110
+!SP2
+^B102,^F1, 908,  90, 134,  70,"",FONT7
+
+! ここに追加ボタン
+
+!
+!  該当ボタンの処理を記述
+!
+@FKEY
+! OPEPANE を押したときのｺﾏﾝﾄﾞ
+! その後の状態はCMN.DLLで見張ります
+^*02,UPDATE_VM ,%%0 JogKey "INDEX CHECK $JIKUNAME STEP L-"
+!	^*03,UPDATE_VM ,%%0 JogKey "INDEX CHECK $JIKUNAME STEP H-"
+^*04,UPDATE_VM ,%%0 ScanKey "INDEX CHECK $JIKUNAME JOG L-" "INDEX CHECK $JIKUNAME SLOW"
+^*05,UPDATE_VM ,%%0 ScanKey "INDEX CHECK $JIKUNAME JOG H-" "INDEX CHECK $JIKUNAME SLOW"
+!	^*06,UPDATE_VM ,%%0 JogKey "INDEX CHECK $JIKUNAME INIT"
+!^*06,UPDATE_VM ,%%0 JogKey "INDEX CHECK $JIKUNAME INIT",NSET J_AXINI_F 1
+^*06,UPDATE_VM ,%%0 JogKey "INDEX CHECK $JIKUNAME INIT",NSET JATM_AXINI_F 1
+^*07,UPDATE_VM ,%%0 JogKey "INDEX CHECK $JIKUNAME STEP L+"
+!	^*08,UPDATE_VM ,%%0 JogKey "INDEX CHECK $JIKUNAME STEP H+"
+^*09,UPDATE_VM ,%%0 ScanKey "INDEX CHECK $JIKUNAME JOG L+" "INDEX CHECK $JIKUNAME SLOW"
+^*10,UPDATE_VM ,%%0 ScanKey "INDEX CHECK $JIKUNAME JOG H+" "INDEX CHECK $JIKUNAME SLOW"
+
+! 画面のボタンを押したときのｺﾏﾝﾄﾞ
+^B02D,=^*02
+^B03D,=^*03
+^B04D,=^*04
+^B05D,=^*05
+^B06D,=^*06
+^B07D,=^*07
+^B08D,=^*08
+^B09D,=^*09
+^B10D,=^*10
+
+@END

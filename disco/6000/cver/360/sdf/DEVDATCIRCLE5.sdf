@@ -1,0 +1,326 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=DEVDATCIRCLE5.SDM
+INCLUDE=$INC_INDEX_DIS:1
+
+%%5 CmdToIPU "DISPLAY -1",%%5 CmdToIPU "wndset hide"
+SSET UNIT:0 $UNIT_DEV:0
+
+@MAIN
+!ÉfÉoÉCÉXÉAÉCÉRÉìÉ{É^ÉìÇ≈ÇÃÉIÅ[ÉvÉìNGÇ≈ÉNÉçÅ[ÉYOK
+DISABLE	*DEV_OPEN
+ENABLE	*DEV_CLOSE
+
+DISABLE *0A,*0B
+ENABLE  *01,*02,*03,*04
+DISABLE *05,*06,*07,*08,*09,*10
+
+ENABLE	*13,*16
+DISABLE	*11,*12,*14,*15,*17,*18,*19,*20
+
+ENABLE  *54
+DISABLE *55,*56
+DISABLE	ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,$D_SUBIDX_TITLE,FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,110,105, 180,  20,"ÉJÉbÉgÉÇÅ[Éh"
+^L02,^L01,110,155, 180,  20,"ÉJÉbÉgà íu"
+^L03,^L02,110,205, 180,  20,"ÉJÉbÉgï˚ñ@",
+^L04,^L03,110,250, 180,  20,"É`ÉáÉbÉpÅ[ë¨ìx"
+^L05,^L04,110,285, 180,  20,"ÉgÉäÉÄïù"
+^L06,^L05,110,320, 180,  20,"ÉJÉbÉgñ{êî"
+^L07,^L06,440,320,  55,  20,"ñ{",
+^F04,^L06,105,350, 440, 105,"ÉJÉbÉgäJénÉèÅ[ÉNÉTÉCÉY",
+^L08,^F04,130,380, 180,  20,"égópÇ∑ÇÈÉfÅ[É^ëIë"
+^L09,^L08,130,425, 180,  20,"éwíËÉèÅ[ÉNÉTÉCÉY"
+
+^L10,^F01,720, 65, 200,  20,"ÉJÉbÉgèáèò(É`ÉÉÉìÉlÉã)",,,,3,
+?if SCMP $DEV_KIND_H_F:0 "YES"
+^L11,^F01,620,100, 100,  20,"êÿÇËçûÇ›ó ",,,,2,
+?else
+^L11,^F01,620,100, 100,  20,"ÉnÉCÉg",,,,2,
+?endif
+^L12,^L11,735,100, 100,  20,"ëóÇËë¨ìx",,,,2,
+^L13,^L12,845,100, 120,  20,"RÉCÉìÉfÉbÉNÉX",,,,2,
+^L14,^L13,965,100,  55,  20,"âÒêî",,,,2,
+^L15,^L12,755,125,  55,  20,"Åã/s",,,,5,
+
+^C01,^L02,345,145, 190, 210,D_EDGE_CUT_POS[#D_CH_N]:0,S,6,*,,35,,,,1
+^D01,^C01,"éËëO","NEAR"
+^D02,^C01,"âú","FAR"
+
+^C02,^L08,345,370, 190, 105,D_EDGE_DIA_SEL[#D_CH_N]:0,S,8,*,,35,,,,1
+^D01,^C02,"ÉAÉâÉCÉÅÉìÉgåãâ ","AUTO"
+^D02,^C02,"éwíËÉèÅ[ÉNÉTÉCÉY","MANUAL"
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,$D_SUBIDX_TITLE,FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,110,105, 180,  20,"Cut mode"
+^L02,^L01,110,155, 180,  20,"Cutting position"
+^L03,^L02,110,205, 180,  20,"Cut method",
+^L04,^L03,110,250, 180,  20,"Chopper speed"
+^L05,^L04,110,285, 180,  20,"Cut width"
+^L06,^L05,110,320, 180,  20,"Cut"
+^L07,^L06,440,320,  55,  20,"lines",
+^F04,^L06,105,350, 440, 105,"Cut start work size",
+^L08,^F04,130,380, 180,  20,"Size data selection"
+^L09,^L08,130,425, 180,  20,"Specified data"
+
+^L10,^F01,720, 65, 200,  20,"Cutting ch seq.",,,,3,
+?if SCMP $DEV_KIND_H_F:0 "YES"
+^L11,^F01,620,100, 100,  20,"Depth",,,,2,
+?else
+^L11,^F01,620,100, 100,  20,"Height",,,,2,
+?endif
+^L12,^L11,735,100, 100,  20,"Feed spd",,,,2,
+^L13,^L12,845,100, 120,  20,"R-index",,,,2,
+^L14,^L13,965,100,  55,  20,"Times",,,,2,
+^L15,^L12,755,125,  55,  20,"°„/s",,,,5,
+
+^C01,^L02,345,145, 190, 210,D_EDGE_CUT_POS[#D_CH_N]:0,S,6,*,,35,,,,1
+^D01,^C01,"NEAR","NEAR"
+^D02,^C01,"FAR","FAR"
+
+^C02,^L08,345,370, 190, 105,D_EDGE_DIA_SEL[#D_CH_N]:0,S,8,*,,35,,,,1
+^D01,^C02,"Ali. result","AUTO"
+^D02,^C02,"Specified data","MANUAL"
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,$D_SUBIDX_TITLE,FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,110,105, 180,  20,"Cut mode"
+^L02,^L01,110,155, 180,  20,"Cutting position"
+^L03,^L02,110,205, 180,  20,"Cut method",
+^L04,^L03,110,250, 180,  20,"Chopper speed"
+^L05,^L04,110,285, 180,  20,"Cut width"
+^L06,^L05,110,320, 180,  20,"Cut"
+^L07,^L06,440,320,  55,  20,"lines",
+^F04,^L06,105,350, 440, 105,"Cut start work size",
+^L08,^F04,130,380, 180,  20,"Size data selection"
+^L09,^L08,130,425, 180,  20,"Specified data"
+
+^L10,^F01,720, 65, 200,  20,"Cutting ch seq.",,,,3,
+?if SCMP $DEV_KIND_H_F:0 "YES"
+^L11,^F01,620,100, 100,  20,"Depth",,,,2,
+?else
+^L11,^F01,620,100, 100,  20,"Height",,,,2,
+?endif
+^L12,^L11,735,100, 100,  20,"Feed spd",,,,2,
+^L13,^L12,845,100, 120,  20,"R-index",,,,2,
+^L14,^L13,965,100,  55,  20,"Times",,,,2,
+^L15,^L12,755,125,  55,  20,"¢X/s",,,,5,
+
+^C01,^L02,345,145, 190, 210,D_EDGE_CUT_POS[#D_CH_N]:0,S,6,*,,35,,,,1
+^D01,^C01,"NEAR","NEAR"
+^D02,^C01,"FAR","FAR"
+
+^C02,^L08,345,370, 190, 105,D_EDGE_DIA_SEL[#D_CH_N]:0,S,8,*,,35,,,,1
+^D01,^C02,"Ali. result","AUTO"
+^D02,^C02,"Specified data","MANUAL"
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,$D_SUBIDX_TITLE,FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,110,105, 180,  20,"Cut mode"
+^L02,^L01,110,155, 180,  20,"Cutting position"
+^L03,^L02,110,205, 180,  20,"Cut method",
+^L04,^L03,110,250, 180,  20,"Chopper speed"
+^L05,^L04,110,285, 180,  20,"Cut width"
+^L06,^L05,110,320, 180,  20,"Cut"
+^L07,^L06,440,320,  55,  20,"lines",
+^F04,^L06,105,350, 440, 105,"Cut start work size",
+^L08,^F04,130,380, 180,  20,"Size data selection"
+^L09,^L08,130,425, 180,  20,"Specified data"
+
+^L10,^F01,720, 65, 200,  20,"Cutting ch seq.",,,,3,
+?if SCMP $DEV_KIND_H_F:0 "YES"
+^L11,^F01,620,100, 100,  20,"Depth",,,,2,
+?else
+^L11,^F01,620,100, 100,  20,"Height",,,,2,
+?endif
+^L12,^L11,735,100, 100,  20,"Feed spd",,,,2,
+^L13,^L12,845,100, 120,  20,"R-index",,,,2,
+^L14,^L13,965,100,  55,  20,"Times",,,,2,
+^L15,^L12,755,125,  55,  20,"°∆/s",,,,5,
+
+^C01,^L02,345,145, 190, 210,D_EDGE_CUT_POS[#D_CH_N]:0,S,6,*,,35,,,,1
+^D01,^C01,"NEAR","NEAR"
+^D02,^C01,"FAR","FAR"
+
+^C02,^L08,345,370, 190, 105,D_EDGE_DIA_SEL[#D_CH_N]:0,S,8,*,,35,,,,1
+^D01,^C02,"Ali. result","AUTO"
+^D02,^C02,"Specified data","MANUAL"
+
+@FIELD
+^L00,,  5,  0,1260,  40,$D_SUBIDX_TITLE,FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,110,105, 180,  20,"Cut mode"
+^L02,^L01,110,155, 180,  20,"Cutting position"
+^L03,^L02,110,205, 180,  20,"Cut method",
+^L04,^L03,110,250, 180,  20,"Chopper speed"
+^L05,^L04,110,285, 180,  20,"Cut width"
+^L06,^L05,110,320, 180,  20,"Cut"
+^L07,^L06,440,320,  55,  20,"lines",
+^F04,^L06,105,350, 440, 105,"Cut start work size",
+^L08,^F04,130,380, 180,  20,"Size data selection"
+^L09,^L08,130,425, 180,  20,"Specified data"
+
+^L10,^F01,720, 65, 200,  20,"Cutting ch seq.",,,,3,
+?if SCMP $DEV_KIND_H_F:0 "YES"
+^L11,^F01,620,100, 100,  20,"Depth",,,,2,
+?else
+^L11,^F01,620,100, 100,  20,"Height",,,,2,
+?endif
+^L12,^L11,735,100, 100,  20,"Feed spd",,,,2,
+^L13,^L12,845,100, 120,  20,"R-index",,,,2,
+^L14,^L13,965,100,  55,  20,"Times",,,,2,
+^L15,^L12,755,125,  55,  20,"Åã/s",,,,5,
+
+^C01,^L02,345,145, 190, 210,D_EDGE_CUT_POS[#D_CH_N]:0,S,6,*,,35,,,,1
+^D01,^C01,"NEAR","NEAR"
+^D02,^C01,"FAR","FAR"
+
+^C02,^L08,345,370, 190, 105,D_EDGE_DIA_SEL[#D_CH_N]:0,S,8,*,,35,,,,1
+^D01,^C02,"Ali. result","AUTO"
+^D02,^C02,"Specified data","MANUAL"
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!^B11,^F02,872, 20,134, 70,"",FONT7,1211
+!^B12,^F02,872,100,134, 70,"",FONT7,1212
+!^B13,^F02,872,180,134, 70,"",FONT7,1213
+!^B14,^F02,872,260,134, 70,"",FONT7,1214
+!Enter
+!^B15,^F02,872,340,134, 70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+!-----------------------------------------------------
+
+^L21,^F01,110, 60,  90,  30,$D_CH_S:0,FONT4
+
+!^L36,^F01, 25, 90,100, 20,"∂Øƒ”∞ƒﬁ"
+^C03,^L01,345, 95, 190, 105,D_EDGE_CUT_MODE[#D_CH_N]:0,S,8,*,,35,,,,1
+^D01,^C03,"A","A"
+^D03,^C03,"A_UP","A_UP"
+
+^C04,^L03,345,195, 190, 210,D_EDGE_CUT_PROC[#D_CH_N]:0,S,5,*,,35,,,,1
+^D01,^C04,"Z1","Z1"
+^D02,^C04,"Z2","Z2"
+^D03,^C04,"Z1 chopper","Z1_CHOPPER"
+^D04,^C04,"Z2 chopper","Z2_CHOPPER"
+
+!^L05,^F01, 30,175,150, 20,"Cut Speed Z1"
+?if SCMP $D_EDGE_CUT_PROC[#D_CH_N]:0 Z1_CHOPPER
+^T01,^L04,345,245,  90,  25,#D_EDGE_CUT_SPDZ[#D_CH_N]:0,N,6.3,MM,1,,RYL,GE=1,LE=500000,
+?elseif SCMP $D_EDGE_CUT_PROC[#D_CH_N]:0 Z2_CHOPPER
+^T01,^L04,345,245,  90,  25,#D_EDGE_CUT_SPDZ[#D_CH_N]:0,N,6.3,MM,1,,RYL,GE=1,LE=500000,
+?else
+^T01,^L04,345,245,  90,  25,"     -",S,6.3,MM,1,,RYL,GE=1,LE=500000,
+?endif
+^L22,^T01,440,250,  55,  20,MMS[0]:0
+
+!^L12,^F01, 30,280,150, 20,"Cut width"
+^T02,^L05,345,280,  90,  25,#D_EDGE_TRIM_WIDTH[#D_CH_N]:0,N,6.3,MM,1,,RYL,GE=-5000000,LE=100000000,
+^L23,^T02,440,285,  50,  20,MM[0]:0
+
+!^L40,^F01, 30,330,150, 20,"∂Øƒñ{êî"
+^T03,^L06,345,315,  90,  25,D_EDGE_TOTAL_LINE[#D_CH_N]:0,N,4,*,1,,RYL,GE=0,LE=999,
+!^L05,^F01,320,330, 50, 20,"ñ{",
+
+!^L10,^F01, 45,455,150, 20,"Specified data"
+?if SCMP $D_EDGE_DIA_SEL[#D_CH_N]:0 AUTO
+^T04,^L09,345,420,  90,  25,"     -",S,7.3,MM,1,,RYL,GE=0,LE=#WORK_SIZER,
+?else
+^T04,^L09,345,420,  90,  25,#D_EDGE_CUT_SIZE[#D_CH_N]:0,N,7.3,MM,1,,RYL,GE=0,LE=#WORK_SIZER,
+?endif
+^L24,^T04,440,425,  50,  20,MM[0]:0
+
+!------------------------------------------------
+!^L13,^F01,620, 30,170, 20,"∂Øƒèáèò(¡¨›»Ÿ)",
+^T05,^L10,930, 60,  90,  25,EDGE_CUT_CH:0,S,4,*,1,,RYL,"NOTNULL",
+
+!--------------------------------------------------------
+
+!^L14,^F01,390, 60, 90, 20," ≤ƒ1",
+!^L15,^F01,490, 60, 90, 20," ≤ƒ2",
+!^L16,^F01,590, 60, 90, 20,"ëóÇËë¨ìx",
+!^L17,^F01,690, 60, 90, 20,"Y≤›√ﬁØ∏Ω",
+!^L18,^F01,800, 60, 50, 20,"âÒêî",
+
+^L27,^F01,580,125,  30,  20,"No.",
+
+^L28,^L27,620,125,   30,  20,"[",,,,6,
+^L29,^L28,650,125,   40,  20,MM[0]:0,,,,5,
+^L30,^L29,690,125,   30,  20,"]",,,,4,
+
+^L34,^L28,735,125,  20,  20,"[",,,,6,
+^L36,^L34,810,125,  20,  20,"]",,,,4,
+
+^L37,^L34,850,125,  30,  20,"[",,,,6,
+^L38,^L37,880,125,  40,  20,MM[0]:0,,,,5,
+^L39,^L38,920,125,  30,  20,"]",,,,4,
+
+^L41,^L27,590,160,  20,  20,"1",
+^L42,^L41,590,195,  20,  20,"2",
+^L43,^L41,590,230,  20,  20,"3",
+^L44,^L41,590,265,  20,  20,"4",
+^L45,^L41,590,300,  20,  20,"5",
+^L46,^L41,590,335,  20,  20,"6",
+^L47,^L41,590,370,  20,  20,"7",
+^L48,^L41,590,405,  20,  20,"8",
+?if SCMP $DEV_KIND_H_F:0 "YES"
+?if NCMP #LCL_STD_WORNING_COM 3469
+^L84,^L11,620,115, 100,  3,"",FONT0,,"",,"NYL"
+?endif
+^T07,^L41,620,155, 100,  25,D_EDGE_CHX_HEI[0]:0,N,8.3,MM,1,,RYL,GE=-9999999,LE=5000000,
+^T08,^L42,620,190, 100,  25,D_EDGE_CHX_HEI[1]:0,N,8.3,MM,1,,RYL,GE=-9999999,LE=5000000,
+^T09,^L43,620,225, 100,  25,D_EDGE_CHX_HEI[2]:0,N,8.3,MM,1,,RYL,GE=-9999999,LE=5000000,
+^T10,^L44,620,260, 100,  25,D_EDGE_CHX_HEI[3]:0,N,8.3,MM,1,,RYL,GE=-9999999,LE=5000000,
+^T11,^L45,620,295, 100,  25,D_EDGE_CHX_HEI[4]:0,N,8.3,MM,1,,RYL,GE=-9999999,LE=5000000,
+^T12,^L46,620,330, 100,  25,D_EDGE_CHX_HEI[5]:0,N,8.3,MM,1,,RYL,GE=-9999999,LE=5000000,
+^T13,^L47,620,365, 100,  25,D_EDGE_CHX_HEI[6]:0,N,8.3,MM,1,,RYL,GE=-9999999,LE=5000000,
+^T14,^L48,620,400, 100,  25,D_EDGE_CHX_HEI[7]:0,N,8.3,MM,1,,RYL,GE=-9999999,LE=5000000,
+?else
+^T07,^L41,620,155, 100,  25,D_EDGE_CHX_HEI[0]:0,N,8.3,MM,1,,RYL,GE=0,LE=5000000,
+^T08,^L42,620,190, 100,  25,D_EDGE_CHX_HEI[1]:0,N,8.3,MM,1,,RYL,GE=0,LE=5000000,
+^T09,^L43,620,225, 100,  25,D_EDGE_CHX_HEI[2]:0,N,8.3,MM,1,,RYL,GE=0,LE=5000000,
+^T10,^L44,620,260, 100,  25,D_EDGE_CHX_HEI[3]:0,N,8.3,MM,1,,RYL,GE=0,LE=5000000,
+^T11,^L45,620,295, 100,  25,D_EDGE_CHX_HEI[4]:0,N,8.3,MM,1,,RYL,GE=0,LE=5000000,
+^T12,^L46,620,330, 100,  25,D_EDGE_CHX_HEI[5]:0,N,8.3,MM,1,,RYL,GE=0,LE=5000000,
+^T13,^L47,620,365, 100,  25,D_EDGE_CHX_HEI[6]:0,N,8.3,MM,1,,RYL,GE=0,LE=5000000,
+^T14,^L48,620,400, 100,  25,D_EDGE_CHX_HEI[7]:0,N,8.3,MM,1,,RYL,GE=0,LE=5000000,
+?endif
+^T23,^T07,735,155, 100,  25,D_EDGE_CHX_SPD[0]:0,N,8.3,MM,1,,RYL,GE=0,LE=#MAX_SPEED[#AXIS_DOKO_T],
+^T24,^T08,735,190, 100,  25,D_EDGE_CHX_SPD[1]:0,N,8.3,MM,1,,RYL,GE=0,LE=#MAX_SPEED[#AXIS_DOKO_T],
+^T25,^T09,735,225, 100,  25,D_EDGE_CHX_SPD[2]:0,N,8.3,MM,1,,RYL,GE=0,LE=#MAX_SPEED[#AXIS_DOKO_T],
+^T26,^T10,735,260, 100,  25,D_EDGE_CHX_SPD[3]:0,N,8.3,MM,1,,RYL,GE=0,LE=#MAX_SPEED[#AXIS_DOKO_T],
+^T27,^T11,735,295, 100,  25,D_EDGE_CHX_SPD[4]:0,N,8.3,MM,1,,RYL,GE=0,LE=#MAX_SPEED[#AXIS_DOKO_T],
+^T28,^T12,735,330, 100,  25,D_EDGE_CHX_SPD[5]:0,N,8.3,MM,1,,RYL,GE=0,LE=#MAX_SPEED[#AXIS_DOKO_T],
+^T29,^T13,735,365, 100,  25,D_EDGE_CHX_SPD[6]:0,N,8.3,MM,1,,RYL,GE=0,LE=#MAX_SPEED[#AXIS_DOKO_T],
+^T30,^T14,735,400, 100,  25,D_EDGE_CHX_SPD[7]:0,N,8.3,MM,1,,RYL,GE=0,LE=#MAX_SPEED[#AXIS_DOKO_T],
+^T31,^T23,850,155, 100,  25,D_EDGE_CHX_IDX[0]:0,N,8.4,MM,1,,RYL,GE=-100000000,LE=100000000,
+^T32,^T24,850,190, 100,  25,D_EDGE_CHX_IDX[1]:0,N,8.4,MM,1,,RYL,GE=-100000000,LE=100000000,
+^T33,^T25,850,225, 100,  25,D_EDGE_CHX_IDX[2]:0,N,8.4,MM,1,,RYL,GE=-100000000,LE=100000000,
+^T34,^T26,850,260, 100,  25,D_EDGE_CHX_IDX[3]:0,N,8.4,MM,1,,RYL,GE=-100000000,LE=100000000,
+^T35,^T27,850,295, 100,  25,D_EDGE_CHX_IDX[4]:0,N,8.4,MM,1,,RYL,GE=-100000000,LE=100000000,
+^T36,^T28,850,330, 100,  25,D_EDGE_CHX_IDX[5]:0,N,8.4,MM,1,,RYL,GE=-100000000,LE=100000000,
+^T37,^T29,850,365, 100,  25,D_EDGE_CHX_IDX[6]:0,N,8.4,MM,1,,RYL,GE=-100000000,LE=100000000,
+^T38,^T30,850,400, 100,  25,D_EDGE_CHX_IDX[7]:0,N,8.4,MM,1,,RYL,GE=-100000000,LE=100000000,
+^T39,^T31,965,155,  55,  25,D_EDGE_CHX_REP[0]:0,N,3,*,1,,RYL,GE=0,LE=999,
+^T40,^T32,965,190,  55,  25,D_EDGE_CHX_REP[1]:0,N,3,*,1,,RYL,GE=0,LE=999,
+^T41,^T33,965,225,  55,  25,D_EDGE_CHX_REP[2]:0,N,3,*,1,,RYL,GE=0,LE=999,
+^T42,^T34,965,260,  55,  25,D_EDGE_CHX_REP[3]:0,N,3,*,1,,RYL,GE=0,LE=999,
+^T43,^T35,965,295,  55,  25,D_EDGE_CHX_REP[4]:0,N,3,*,1,,RYL,GE=0,LE=999,
+^T44,^T36,965,330,  55,  25,D_EDGE_CHX_REP[5]:0,N,3,*,1,,RYL,GE=0,LE=999,
+^T45,^T37,965,365,  55,  25,D_EDGE_CHX_REP[6]:0,N,3,*,1,,RYL,GE=0,LE=999,
+^T46,^T38,965,400,  55,  25,D_EDGE_CHX_REP[7]:0,N,3,*,1,,RYL,GE=0,LE=999,	
+
+@FKEY
+!ÉfÉoÉCÉXÉfÅ[É^âÊñ ÇÃEXITÇ≈èàóùÇ™Ç†ÇÈèÍçáÇÕ@CLOSEãLì¸ÅAEXITÇ≈Ç´Ç»Ç¢îªíËÇ™Ç†ÇÈÇ»ÇÁÉfÉoÉCÉXÉAÉCÉRÉìÇ≈ÉNÉçÅ[ÉY(*DEV_CLOS)ÇDISABLEÇ…ÇµÇƒÇ≠ÇæÇ≥Ç¢
+^*54,MENU DEVDATCIRCLE.SDF
+
+^B16,=^*54
+^B15,=^ENT
+
+@END

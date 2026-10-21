@@ -1,0 +1,50 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>E1198: 누수를 검출했습니다. （고압/승압펌프부）<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>검출내용</h4></th>
+				<td width="500">고압 펌프부에 장착된 누수검출기가 누수를 검출</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>검출 타이밍</h4></th>
+				<td width="500">아무 때나</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>검출 후 기계동작</h4></th>
+				<td width="500">Z축이 업 엔드까지 물러나고 스핀들은 정지.전 축이 구동을 즉각 정지하고 시스템 초기화를 기다리는 상태가 된다.</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>이상 내용이나<br/>확인 사항</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">이럴 때는</th>
+							<th width="150">이런 이유로</th>
+							<th width="150">이렇게 합니다</th>
+						</tr>
+						<tr>
+							<td>워터케이스의 배수가 나쁘다</td>
+							<td>워터게이스가 이물질로 막혀 있다</td>
+							<td>워터케이스를 청소한다</td>
+						</tr>
+						<tr>
+							<td>물은 새지 않는데 에러가 발생한다</td>
+							<td>누수 센서라인 단서</td>
+							<td>폐사 서비스 부문에 연락.</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>에러 발생 후<br/>복귀 순서</h4></th>
+				<td width="500">(1)알람 캔슬<br/>(2)장비 전원을 OFF한다<br/>(3)고압 펌프 주변에 이물질이 있으면 청소한다<br/>(4)전원을 넣는다<br/>(5)시스템 초기화를 실행한다<br/>(6)스피너 세정을 실행하고,배수가 적당한지 확인한다<br/>(7)동작을 재개한다</td>
+			</tr>
+		</table>
+	</body>
+</html>

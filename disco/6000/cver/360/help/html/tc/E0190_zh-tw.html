@@ -1,0 +1,55 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>E0190: 有漏水被檢出（X 軸部）<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>檢出內容</h4></th>
+				<td width="500">安裝於X軸上的漏水檢測器檢測到漏水</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>檢測時機</h4></th>
+				<td width="500">常時檢測</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>檢出後機器的動作</h4></th>
+				<td width="500">Z軸退避到上端，主軸停止旋轉。所有軸的驅動立即停止，進入等待系統初始化的狀態</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>異常內容及<br/>確認部位</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">異常情況</th>
+							<th width="150">原因</th>
+							<th width="150">處理</th>
+						</tr>
+						<tr>
+							<td>水箱的排水情況較差</td>
+							<td>排水口的垃圾過濾網堵塞</td>
+							<td>清洗垃圾過濾網（參閱E章3-1節）</td>
+						</tr>
+						<tr>
+							<td>波紋管破損</td>
+							<td>顆粒等刺入波紋管，形成開孔</td>
+							<td>更換波紋管<br/>（參閱F章3-1節）</td>
+						</tr>
+						<tr>
+							<td>沒有漏水，但仍然發生故障</td>
+							<td>漏水傳感器的接線斷線</td>
+							<td>與本公司服務部門聯繫</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>故障發生後的<br/>恢復步驟</h4></th>
+				<td width="500">（1）取消警報<br/>（2）將機器的電源設置為OFF<br/>（3）水箱的垃圾過濾網上如有顆粒，對其進行清掃<br/>（4）確認X軸滑塊部的傳感器部，如有漏水，對其進行擦拭<br/>（5）確認波紋管有無破損。如有破損，更換波紋管<br/>（6）電源切斷後等待1分鐘以上，然後接通電源<br/>（7）執行系統初始化<br/>（8）將切割水設置為ON，確認排水情況是否良好<br/>（9）重新開始動作</td>
+			</tr>
+		</table>
+	</body>
+</html>

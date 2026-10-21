@@ -1,0 +1,157 @@
+! Created with toSDsfm(ver.1.00)
+!最初にﾏｸﾛの定義をします。
+@MACRO
+%%0 = DLLRTN CMN
+%%1 = DLLRTN DMD
+%%2 = DLLRTN DevOffline
+%%3 = DLLRTN DDL
+%%4 = DLLRTN IPD
+%%5 = DLLNORTN IPD
+%%6 = DLLNORTN OPEDLL
+%%7 = DLLRTNBRK CMN
+
+?if SCMP $OP_GEM300 YES
+%%10 = DLLRTN MMMStandardGEM300
+%%11 = DLLRTN MMMPipeTool
+?endif
+!%%12 = DLLRTN GeneralPurposeMsgBox GeneralPurposeMsgBox
+%%13 = DLLRTN GemFunc
+! <--- (_GEM300)
+!EAD Reserved
+%%17 = DLLRTN EAD_CMN
+!%%18 = DLLRTN CSP_SubIndexDll
+!%%19 = DLLNORTN CSP_SubIndexDll
+
+@INIT
+SCRNTYPE=WORK
+STATUS=STARTUP.SDS
+MENUKEY=STARTUP.SDM
+
+!ICONの設定
+RESDLL ICON.DLL
+SCMP $LANG JAPANESE && RESDLL "ICON_J.DLL"
+SCMP $LANG CHINESE  && RESDLL "ICON_C.DLL"
+SCMP $LANG S_CHINESE  && RESDLL "ICON_SC.DLL"
+SCMP $LANG T_CHINESE  && RESDLL "ICON_TC.DLL"
+SCMP $LANG KOREAN   && RESDLL "ICON_K.DLL"
+
+%%0 SetTopWnd
+
+!%%0 CWAuto "COMMON COVER_OFF"
+!PROCESS IPU5.EXE
+!%%3 MKList D_ALL
+%%3 MKList P
+%%3 MKList R
+%%3 MKList F
+%%0 PowerOnLogW
+NSET TERM_IMG 1804
+SSET TAB_LIST_NAME "DEV.LST"
+!------> ﾊﾝﾄﾞﾙ１の単位表示用
+SSET M[0]:1 "m"
+SSET M[1]:1 "feet"
+SSET MM[0]:1 "mm"
+SSET MM[1]:1 "inch"
+SSET MS[0]:1 "m/s"
+SSET MS[1]:1 "feet/s"
+SSET MMS[0]:1 "mm/s"
+SSET MMS[1]:1 "inch/s"
+!------< ここまで
+?if SCMP $OP_BCR_DEV YES
+DLLNORTN BcrDll BcrDllWndInit
+DLLRTN BcrDll BcrFileRead "BCR_DEV_FILE_NAME"
+?else
+?if SCMP $OP_BCR_BLD YES
+DLLNORTN BcrDll BcrDllWndInit
+?endif
+?endif
+
+?if SCMP $AUTODEBUG_USE YES
+PROCESS AutoDebug.EXE
+?if SCMP $DEBUG_MODE RUN
+DLLNORTN AutoDbgDll ExecScript
+?endif
+?endif
+
+!パスワードロック表示
+DLLNORTN LoginLogoutDll PasswordLevel "1110 94"
+
+%%2 DriveInit
+%%0 RunCmd "VERINF DeEtAeSuFpNc"
+
+%%0 RunCmd "RTEXCHKSH BINFO"
+
+!DeviceSearch
+DLLRTN DeviceSearch MakeSearchDB
+
+!SDSのデバイス表示初期化
+SSET $SELECT_DEV_NO ""
+SSET $SELECT_DEV_ID "No device data."
+SSET $SELECT_DEV_ICON ""
+
+! INCLUDEファイル設定
+SSET INC_KERFC:1 "EDS_OpeAllKerfc.SDF"
+SSET INC_CUT_DURING:1 "EDS_OpeAllCut.SDF"
+SSET INC_CUT_STOP:1 "EDS_OpeAllCutStop.SDF"
+SSET INC_ALL_ENA:1 "EDS_OpeAllEna.SDF"
+SSET INC_ALL_DIS:1 "EDS_OpeAllDis.SDF"
+SSET INC_INIT_ONLY:1 "EDS_OpeInitOnly.SDF"
+SSET INC_AUX_ONLY:1 "EDS_OpeAuxOnly.SDF"
+SSET INC_DIR_ALL_ENA:1 "EDS_OpeDirEna.SDF"
+SSET INC_DIR_ALL_DIS:1 "EDS_OpeDirDis.SDF"
+SSET INC_DIR_CUT_DURING:1 "EDS_OpeDirCut.SDF"
+SSET INC_DIR_CUT_STOP:1 "EDS_OpeDirCutStop.SDF"
+SSET INC_INDEX_CUT_STOP:1 "EDS_OpeIndexCutStop.SDF"
+SSET INC_INDEX_DIS:1 "EDS_OpeIndexDis.SDF"
+SSET INC_INDEX_ENA:1 "EDS_OpeIndexEna.SDF"
+SSET INC_LOG_DIS:1 "EDS_OpeDirLogDis.SDF"
+SSET INC_LOG_ENA:1 "EDS_OpeDirLogEna.SDF"
+SSET INC_SDS_ENA:1 "EDS_SdsAllEna.SDF"
+SSET INC_SDS_DIS:1 "EDS_SdsAllDis.SDF"
+SSET INC_AUX_INIT_ENA:1 "EDS_OpeAuxInitEna.SDF"
+! パーツ
+SSET INC_INDEX_CST_DIS:1 "EDS_OpeIndexCstDis.SDF"
+SSET INC_INDEX_CST_ENA:1 "EDS_OpeIndexCstEna.SDF"
+SSET INC_INDEX_THETA_DIS:1 "EDS_OpeIndexThetaDis.SDF"
+SSET INC_INDEX_THETA_ENA:1 "EDS_OpeIndexThetaEna.SDF"
+SSET INC_INDEX_JOG_DIS:1 "EDS_OpeIndexJogDis.SDF"
+SSET INC_INDEX_JOG_ENA:1 "EDS_OpeIndexJogEna.SDF"
+
+! _SPINNER_TRQ_CHK >>>
+%%0 CreateDTempDir
+! _SPINNER_TRQ_CHK <<<
+
+! _S2F15
+! SECS S2F15対応
+! データファイルを作業ハンドルに展開します。
+DLLRTN VidMake DataReadStartUpS2F15
+
+!輸送振動
+%%0 RunCmd "TransVibCheck SET_TIME"
+! OFFLINE_TEST: %%0 ToShell "PROC TransVibCheck LOG_WRITE"
+
+!起動時に展示会モードなら強制的にOFF。もしOFFできなければエラー発砲する
+%%0 ChangeExhibitionMode OFF "DISP_ERR"
+
+! カセットサイズ設定
+%%2 FrameWrite 0
+
+@MAIN
+DISABLE *0A,*0B
+
+@FIELD
+^F01,,  5,  0,1260, 672,"",FONT3
+^L01,^F01,280,220, 400,  50,"Now  Final  Loading ....",FONT3
+
+!ログファイルの最適化中のみコメント表示
+?ifn DLLRTN LogDll CompactFinished
+^L02,^F01,280,300, 600,  50,"Please wait\, Now Log File Under Optimization ....",FONT3
+^L03,^F01,280,330, 600,  50,"(A maximum of 2\, 3 minutes)",FONT3
+?endif
+
+@FKEY
+
+@LOOP
+!ログファイルの最適化終了までMENU00に進まない様にした
+DLLRTN LogDll CompactFinished, MENU MENUOF.SDF
+
+@END

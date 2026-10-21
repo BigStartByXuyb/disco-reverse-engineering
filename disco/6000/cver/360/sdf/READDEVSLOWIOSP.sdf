@@ -1,0 +1,238 @@
+! Created with toSDsfm(ver.1.00)
+! _MULTI_SPEED_SP new file
+! 昗弨偺MENU312_OP_OP_SLOW_IO傪夵廋偟偰偄傑偡
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+INCLUDE=$INC_ALL_DIS:1
+!%%0 ComClr
+%%5 CmdToIPU "DISPLAY -1",%%5 CmdToIPU "wndset hide"
+SSET UNIT:1 $UNIT_DEV:1
+
+@MAIN
+!僨僶僀僗傾僀僐儞儃僞儞偱偺僆乕僾儞NG偱僋儘乕僘OK
+DISABLE	*DEV_OPEN
+ENABLE	*DEV_CLOSE
+
+ENABLE *0A,*0B
+ENABLE *01,*02,*03,*04,*05,*06,*07,*08,*09,*10
+
+ENABLE  *54
+DISABLE *55,*56
+DISABLE	ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"僗儘乕僀儞 僗儘乕傾僂僩",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!_CHG_ACCEL
+^F02,^F01,100, 60, 525, 100,"壛尭懍嫍棧"
+^L01,^F02,120, 90, 285,  20,"憲傝懍搙偺壛懍嫍棧"
+^L02,^L01,120,130, 285,  20,"憲傝懍搙偺尭懍嫍棧"
+
+!_MULTI_SPEED
+^F03,^F01,100,180, 525, 220,"掅懍嬫娫"
+^L03,^F03,120,210, 285,  20,"壛懍慜偺憲傝懍搙"
+! _MULTI_SPEED_SP 曄峏 >>>>>
+^L21,^L03,120,250, 285,  40,"尭懍奐巒仺儚乕僋僄僢僕傑偱偺嫍棧"
+^L22,^L21,120,290, 285,  40,"儚乕僋僄僢僕仺尭懍廔椆傑偱偺嫍棧"
+^L05,^L22,120,330, 285,  20,"尭懍屻偺憲傝懍搙"
+! _MULTI_SPEED_SP 曄峏 <<<<<
+^L06,^L05,120,370, 285,  20,"丂丂丂丂丂丂嫍棧"
+
+! _MULTI_SPEED_SP 捛壛 >>>>>
+!僇僢僩慜偺崅懍
+^F05,^F01,660, 60, 400,  60,"僇僢僩慜嬫娫"
+^L23,^F05,680, 90, 185,  20,"憲傝懍搙"
+
+!儚乕僋僒僀僘偺嶲徠
+^F06,^F01,660,140, 400, 200,"尰嵼愝掕偝傟偰偄傞儚乕僋宍忬偲僒僀僘",
+^L24,^F06,680,180, 185,  20,"儚乕僋宍忬"
+^L25,^L24,680,220, 185,  20,"墌宍儚乕僋"
+^L26,^L25,680,260, 185,  20,"曽宍儚乕僋",
+! _MULTI_SPEED_SP 捛壛 <<<<<
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"Slow In Slow Out",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!_CHG_ACCEL
+^F02,^F01,100, 60, 525, 100,"加减速距离"
+^L01,^F02,120, 90, 285,  20,"进刀加速距离"
+^L02,^L01,120,130, 285,  20,"进刀减速距离"
+
+!_MULTI_SPEED
+^F03,^F01,100,180, 525, 220,"低速区间"
+^L03,^F03,120,210, 285,  20,"加速前进刀速度"
+! _MULTI_SPEED_SP 曄峏 >>>>>
+^L21,^L03,120,250, 285,  40,"Distance from Deceleration start point to WorkEdge"
+^L22,^L21,120,290, 285,  40,"Distance from WorkEdge to Deceleration end point"
+! _MULTI_SPEED_SP 曄峏 >>>>>
+^L05,^L22,120,330, 285,  20,"减速后进刀速度"
+^L06,^L05,120,370, 285,  20,"          距离"
+
+! _MULTI_SPEED_SP 捛壛 >>>>>
+!僇僢僩慜偺崅懍
+^F05,^F01,660, 60, 400,  60,"Before cutting period"
+^L23,^F05,680, 90, 185,  20,"Feed speed"
+
+!儚乕僋僒僀僘偺嶲徠
+^F06,^F01,660,140, 400, 200,"Work Shape and size",
+^L24,^F06,680,180, 185,  20,"Work Shape"
+^L25,^L24,680,220, 185,  20,"Round"
+^L26,^L25,680,260, 185,  20,"Square",
+! _MULTI_SPEED_SP 捛壛 <<<<<
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"Slow In Slow Out",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!_CHG_ACCEL
+^F02,^F01,100, 60, 525, 100,"搭硉禯瞒"
+^L01,^F02,120, 90, 285,  20,"秈硉禯瞒"
+^L02,^L01,120,130, 285,  20,"秈搭硉禯瞒"
+
+!_MULTI_SPEED
+^F03,^F01,100,180, 525, 220,"硉跋丁"
+^L03,^F03,120,210, 285,  20,"硉玡秈硉"
+! _MULTI_SPEED_SP 曄峏 >>>>>
+^L21,^L03,120,250, 285,  40,"Distance from Deceleration start point to WorkEdge"
+^L22,^L21,120,290, 285,  40,"Distance from WorkEdge to Deceleration end point"
+! _MULTI_SPEED_SP 曄峏 >>>>>
+^L05,^L22,120,330, 285,  20,"搭硉秈硉"
+^L06,^L05,120,370, 285,  20,"          禯瞒"
+
+! _MULTI_SPEED_SP 捛壛 >>>>>
+!僇僢僩慜偺崅懍
+^F05,^F01,660, 60, 400,  60,"Before cutting period"
+^L23,^F05,680, 90, 185,  20,"Feed speed"
+
+!儚乕僋僒僀僘偺嶲徠
+^F06,^F01,660,140, 400, 200,"Work Shape and size",
+^L24,^F06,680,180, 185,  20,"Work Shape"
+^L25,^L24,680,220, 185,  20,"Round"
+^L26,^L25,680,260, 185,  20,"Square",
+! _MULTI_SPEED_SP 捛壛 <<<<<
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"Slow In Slow Out",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!_CHG_ACCEL
+^F02,^F01,100, 60, 525, 100,"啊皑加 芭府"
+^L01,^F02,120, 90, 285,  20,"目泼 加档狼 啊加 芭府"
+^L02,^L01,120,130, 285,  20,"目泼 加档狼 皑加 芭府"
+
+!_MULTI_SPEED
+^F03,^F01,100,180, 525, 220,"历加 备埃"
+^L03,^F03,120,210, 285,  20,"啊加傈狼 目泼 加档"
+! _MULTI_SPEED_SP 曄峏 >>>>>
+^L21,^L03,120,250, 285,  40,"Distance from Deceleration start point to WorkEdge"
+^L22,^L21,120,290, 285,  40,"Distance from WorkEdge to Deceleration end point"
+! _MULTI_SPEED_SP 曄峏 >>>>>
+^L05,^L22,120,330, 285,  20,"皑加饶狼 目泼 加档"
+^L06,^L05,120,370, 285,  20,"　　　　　　芭府"
+
+! _MULTI_SPEED_SP 捛壛 >>>>>
+!僇僢僩慜偺崅懍
+^F05,^F01,660, 60, 400,  60,"Before cutting period"
+^L23,^F05,680, 90, 185,  20,"Feed speed"
+
+!儚乕僋僒僀僘偺嶲徠
+^F06,^F01,660,140, 400, 200,"Work Shape and size",
+^L24,^F06,680,180, 185,  20,"Work Shape"
+^L25,^L24,680,220, 185,  20,"Round"
+^L26,^L25,680,260, 185,  20,"Square",
+! _MULTI_SPEED_SP 捛壛 <<<<<
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Slow In Slow Out",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!_CHG_ACCEL
+^F02,^F01,100, 60, 525, 100,"Acceleration distance"
+^L01,^F02,120, 90, 285,  20,"The acceleration distance of the feed speed"
+^L02,^L01,120,130, 285,  20,"The deceleration distance of the feed speed"
+
+!_MULTI_SPEED
+^F03,^F01,100,180, 525, 220,"Low speed period"
+^L03,^F03,120,210, 285,  20,"Feed speed before acceleration"
+! _MULTI_SPEED_SP 曄峏 >>>>>
+^L21,^L03,120,250, 285,  40,"Distance from Deceleration start point to WorkEdge"
+^L22,^L21,120,290, 285,  40,"Distance from WorkEdge to Deceleration end point"
+! _MULTI_SPEED_SP 曄峏 >>>>>
+^L05,^L22,120,330, 285,  20,"Feed speed after deceleration"
+^L06,^L05,120,370, 285,  20,"Distance after deceleration"
+
+! _MULTI_SPEED_SP 捛壛 >>>>>
+!僇僢僩慜偺崅懍
+^F05,^F01,660, 60, 400,  60,"Before cutting period"
+^L23,^F05,680, 90, 185,  20,"Feed speed"
+
+!儚乕僋僒僀僘偺嶲徠
+^F06,^F01,660,140, 400, 200,"Work Shape and size",
+^L24,^F06,680,180, 185,  20,"Work Shape"
+^L25,^L24,680,220, 185,  20,"Round"
+^L26,^L25,680,260, 185,  20,"Square",
+! _MULTI_SPEED_SP 捛壛 <<<<<
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!^B11,^F02,872, 20,134, 70,"Start",FONT7
+!^B12,^F02,872,100,134, 70,"Stop",FONT7
+!^B13,^F02,872,180,134, 70,"",FONT7
+!^B14,^F02,872,260,134, 70,"",FONT7
+!Enter
+!^B15,^F02,872,340,134, 70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+!_CHG_ACCEL
+^T01,^L01,405, 85, 100,  25,CHG_ACCEL_DIS:1,N,7.3,MM,1,,RYL,GE=0,LE=#WORK_MAX,
+^L07,^T01,510, 90,  45,  20,MM[0],
+^T02,^L02,405,125, 100,  25,CHG_DECEL_DIS:1,N,7.3,MM,1,,RYL,GE=0,LE=#WORK_MAX,
+^L08,^T02,510,130,  45,  20,MM[0],
+
+!_MULTI_SPEED
+^T03,^L03,405,205, 100,  25,BEFORE_ACCEL_SPD:1,N,7.3,MM,1,,RYL,GE=0,LE=#MAX_SPEED[0],
+^L09,^T03,510,210,  80,  20,MMS[0],
+! _MULTI_SPEED_SP 曄峏 >>>>>
+!掅懍嬫娫 尭懍奐巒偐傜僄僢僕傑偱偺嫍棧
+^T11,^L21,405,245, 100,  25,START_TO_EDGE_DIS:1,N,7.3,MM,1,,RYL,GE=0,LE=#WORK_MAX,
+^L27,^T11,510,250,  45,  20,MM[0]:1,
+
+!掅懍嬫娫 僄僢僕偐傜尭懍廔椆傑偱偺嫍棧
+^T12,^L22,405,285, 100,  25,EDGE_TO_END_DIS:1,N,7.3,MM,1,,RYL,GE=0,LE=#WORK_MAX,
+^L28,^T12,510,290,  45,  20,MM[0]:1,
+! _MULTI_SPEED_SP 曄峏 <<<<<
+^T05,^L05,405,325, 100,  25,AFTER_DECEL_SPD:1,N,7.3,MM,1,,RYL,GE=0,LE=#MAX_SPEED[0],
+^L11,^T05,510,330,  80,  20,MMS[0],
+^T06,^L06,405,365, 100,  25,AFTER_DECEL_DIS:1,N,7.3,MM,1,,RYL,GE=0,LE=#WORK_MAX,
+^L12,^T06,510,370,  45,  20,MM[0],
+
+! _MULTI_SPEED_SP 捛壛 >>>>>
+!僇僢僩慜 崅懍嬫娫
+^T13,^L23,865, 85, 100,  25,BEFORE_CUT_SPD:1,N,7.3,MM,1,,RYL,GE=0,LE=#MAX_SPEED[0],
+^L29,^T13,970, 90,  80,  20,MMS[0]:1,
+
+!儚乕僋宍忬
+^T14,^L24,865,175, 160,  25,CUT_PAT:1,S,10,*,1,,RYL,,,
+
+!墌宍儚乕僋
+^T15,^L25,865,215, 100,  25,WORK_SIZER:1,N,7.3,MM,1
+^L30,^T15,970,220,  45,  20,MM[0]:1,
+
+!曽宍儚乕僋
+^L31,^L26,835,260,  30,  20,"Ch1",
+^T16,^L31,865,255, 100,  25,WORK_SIZE1[0]:1,N,7.3,MM,1
+^L32,^T16,970,260,  45,  20,MM[0]:1,
+
+^L33,^L31,835,300,  30,  20,"Ch2",
+^T17,^L33,865,295, 100,  25,WORK_SIZE2[0]:1,N,7.3,MM,1
+^L34,^T17,970,300,  45,  20,MM[0]:1,
+! _MULTI_SPEED_SP 捛壛 <<<<<
+
+@FKEY
+!僨僶僀僗僨乕僞夋柺偺EXIT偱張棟偑偁傞応崌偼@CLOSE婰擖丄EXIT偱偒側偄敾掕偑偁傞側傜僨僶僀僗傾僀僐儞偱僋儘乕僘(*DEV_CLOS)傪DISABLE偵偟偰偔偩偝偄
+^*54,MENU READDEV22.SDF
+
+^B16,=^*54
+^B15,=^ENT
+
+@END

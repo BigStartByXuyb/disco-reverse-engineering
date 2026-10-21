@@ -1,0 +1,289 @@
+! Created with toSDsfm(ver.1.00)
+! _SPINNER_TRQ_CHK (New File)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+INCLUDE=$INC_INDEX_ENA:1
+INCLUDE=$INC_SDS_DIS:1
+
+SSET UNIT $UNIT_DEV
+%%5 CmdToIPU "wndset hide"
+%%6 SetMinPanel		! Opepaneè¡Ç∑
+
+SSET JIKUNAME S
+
+SSET SPINNER_BACKSDF $PRESENT_SDF
+SSET SPINNER_NOW_STAT ""
+
+?if NCMP #CT_SIZE 8
+?if SCMP $LCL_ST_SIZE_SELECT ""
+SSET LCL_ST_SIZE_SELECT 8inch
+MENU SPINNERTORQUEMAKERTEACH.SDF
+?endif
+?elseif NCMP #CT_SIZE 12
+?if SCMP $LCL_ST_SIZE_SELECT ""
+SSET LCL_ST_SIZE_SELECT 12inch
+MENU SPINNERTORQUEMAKERTEACH.SDF
+?endif
+?endif
+
+
+@MAIN
+ENABLE	*01,*02,*03,*04,*05,*06,*07,*08,*09,*10
+
+ENABLE	*16
+DISABLE	*11,*12,*13,*14,*15,*17,*18,*19,*20
+
+ENABLE  *54,*55,*56,ENT
+!DISABLE *55
+
+ENABLE	*80, *81, *82, *83
+
+@FIELD.JAPANESE
+^F01,,100, 70, 180,  60,"åªç›ÇÃÉ`ÉÉÉbÉNÉeÅ[ÉuÉã",
+
+! === 2íiñ⁄ ===
+^F02,^F01,100,150, 260, 130,"îªíËËáíl",
+^L01,^F02,120,220, 200,  20,"ç≈ëÂ",
+^L02,^L01,330,220,  20,  20,"%",
+^L03,^L01,120,250, 200,  20,"ç≈è¨",
+^L04,^L03,330,250,  20,  20,"%",
+
+! === 3íiñ⁄ ===
+^F04,^F02,100,300,370, 120,"",
+^L30,^F04,110,330,285,  20,"ë™íËìÆçÏäpìx",
+^L31,^L30,420,330, 55,  20,"Åã",
+^L32,^L30,110,360,225,  20,"ë™íËë¨ìx",
+^L33,^L32,420,360, 55,  20,"Åã/s",
+^L34,^L32,110,390,225,  20,"äJénà íuë“Çøéûä‘",
+^L35,^L34,420,390, 55,  20,"msec",
+
+! === 2óÒñ⁄ ===
+^F03,^F02,400,150,460,100,"ÉgÉãÉNë™íËåãâ ",
+^L20,^F03,410,185,250, 20,"ÉgÉãÉNïù",
+^L21,^L20,675,185, 20, 20,"%",
+
+^L22,^L20,410,215,  80,  20,"É}Å[ÉWÉì",
+^L23,^L22,530,215,  35,  20,"Å}",
+^L24,^L22,675,215,  20,  20,"%",
+
+@FIELD.S_CHINESE
+
+^F01,,100, 70, 180,  60,"Chuck table",
+
+! === 2íiñ⁄ ===
+! îªíËËáíl
+^F02,^F01,100,150, 260, 130,"Threshold",
+! ç≈ëÂ
+^L01,^F02,120,220, 200,  20,"Maximum",
+^L02,^L01,330,220,  20,  20,"%",
+! ç≈è¨
+^L03,^L01,120,250, 200,  20,"Minimum",
+^L04,^L03,330,250,  20,  20,"%",
+
+! === 2íiñ⁄ â∫íi ===
+^F04,^F02,100,300,370, 120,"",
+^L30,^F04,110,330,285,  20,"End Position",
+^L31,^L30,420,330, 55,  20,"°„",
+^L32,^L30,110,360,225,  20,"Measurement Speed",
+^L33,^L32,420,360, 55,  20,"°„/s",
+^L34,^L32,110,390,225,  20,"Waiting time at Start pos",
+^L35,^L34,420,390, 55,  20,"msec",
+
+! === 2óÒñ⁄ ===
+^F03,^F02,400,150,460,100,"Result",
+^L20,^F03,410,185,250, 20,"Torque width",
+^L21,^L20,675,185, 20, 20,"%",
+
+^L22,^L20,410,215,  80,  20,"Margin",
+^L23,^L22,530,215,  35,  20,"°¿",
+^L24,^L22,675,215,  20,  20,"%",
+
+@FIELD.T_CHINESE
+
+^F01,,100, 70, 180,  60,"Chuck table",
+
+! === 2íiñ⁄ ===
+! îªíËËáíl
+^F02,^F01,100,150, 260, 130,"Threshold",
+! ç≈ëÂ
+^L01,^F02,120,220, 200,  20,"Maximum",
+^L02,^L01,330,220,  20,  20,"%",
+! ç≈è¨
+^L03,^L01,120,250, 200,  20,"Minimum",
+^L04,^L03,330,250,  20,  20,"%",
+
+! === 2íiñ⁄ â∫íi ===
+^F04,^F02,100,300,370, 120,"",
+^L30,^F04,110,330,285,  20,"End Position",
+^L31,^L30,420,330, 55,  20,"¢X",
+^L32,^L30,110,360,225,  20,"Measurement Speed",
+^L33,^L32,420,360, 55,  20,"¢X/s",
+^L34,^L32,110,390,225,  20,"Waiting time at Start pos",
+^L35,^L34,420,390, 55,  20,"msec",
+
+! === 2óÒñ⁄ ===
+^F03,^F02,400,150,460,100,"Result",
+^L20,^F03,410,185,250, 20,"Torque width",
+^L21,^L20,675,185, 20, 20,"%",
+
+^L22,^L20,410,215,  80,  20,"Margin",
+^L23,^L22,530,215,  35,  20,"°”",
+^L24,^L22,675,215,  20,  20,"%",
+
+@FIELD.KOREAN
+^F01,,100, 70, 180,  60,"Chuck table",
+
+! === 2íiñ⁄ ===
+! îªíËËáíl
+^F02,^F01,100,150, 260, 130,"Threshold",
+! ç≈ëÂ
+^L01,^F02,120,220, 200,  20,"Maximum",
+^L02,^L01,330,220,  20,  20,"%",
+! ç≈è¨
+^L03,^L01,120,250, 200,  20,"Minimum",
+^L04,^L03,330,250,  20,  20,"%",
+
+! === 2íiñ⁄ â∫íi ===
+^F04,^F02,100,300,370, 120,"",
+^L30,^F04,110,330,285,  20,"End Position",
+^L31,^L30,420,330, 55,  20,"°∆",
+^L32,^L30,110,360,225,  20,"Measurement Speed",
+^L33,^L32,420,360, 55,  20,"°∆/s",
+^L34,^L32,110,390,225,  20,"Waiting time at Start pos",
+^L35,^L34,420,390, 55,  20,"msec",
+
+! === 2óÒñ⁄ ===
+^F03,^F02,400,150,460,100,"Result",
+^L20,^F03,410,185,250, 20,"Torque width",
+^L21,^L20,675,185, 20, 20,"%",
+
+^L22,^L20,410,215,  80,  20,"Margin",
+^L23,^L22,530,215,  35,  20,"°æ",
+^L24,^L22,675,215,  20,  20,"%",
+
+@FIELD
+^F01,,100, 70, 180,  60,"Chuck table",
+
+! === 2íiñ⁄ ===
+! îªíËËáíl
+^F02,^F01,100,150, 260, 130,"Threshold",
+! ç≈ëÂ
+^L01,^F02,120,220, 200,  20,"Maximum",
+^L02,^L01,330,220,  20,  20,"%",
+! ç≈è¨
+^L03,^L01,120,250, 200,  20,"Minimum",
+^L04,^L03,330,250,  20,  20,"%",
+
+! === 2íiñ⁄ â∫íi ===
+^F04,^F02,100,300,370, 120,"",
+^L30,^F04,110,330,285,  20,"End Position",
+^L31,^L30,420,330, 55,  20,"Åã",
+^L32,^L30,110,360,225,  20,"Measurement Speed",
+^L33,^L32,420,360, 55,  20,"Åã/s",
+^L34,^L32,110,390,225,  20,"Waiting time at Start pos",
+^L35,^L34,420,390, 55,  20,"msec",
+
+! === 2óÒñ⁄ ===
+^F03,^F02,400,150,460,100,"Result",
+^L20,^F03,410,185,250, 20,"Torque width",
+^L21,^L20,675,185, 20, 20,"%",
+
+^L22,^L20,410,215,  80,  20,"Margin",
+^L23,^L22,530,215,  35,  20,"Å}",
+^L24,^L22,675,215,  20,  20,"%",
+
+@FIELD.COMMON
+^L00,,  5,  0,1260,  40,"Spinner axis Torque Teach ",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+! === 3óÒñ⁄ ===
+! åªç›ÇÃÉ`ÉÉÉbÉNÉeÅ[ÉuÉã
+^T01,^F01,140, 90, 100,  35,CT_KIND[#CT_SIZE],S,10,*,2,,RYL,,,FONT3
+
+
+! === 2íiñ⁄ ===
+^C01,^F02,110,180,120, 80,LCL_ST_SIZE_SELECT,S,,*,FONT1,25,0,1,,,MENU SPINNERTORQUEMAKERTEACH.SDF
+^D01,^C01,"200mm","8inch"
+^D02,^C01,"300mm","12inch"
+
+?if SCMP $LCL_ST_SIZE_SELECT 8inch
+! îªíËËáíl 8inch
+! ç≈ëÂïù
+^T02,^L01,210,215, 110,  25,LCL_TMP_SPNTRQ_MAX[8],N,9.2,10,2,,RYL,,,
+! ç≈è¨
+^T03,^L03,210,245, 110,  25,LCL_TMP_SPNTRQ_MIN[8],N,9.2,10,2,,RYL,,,
+?elseif SCMP $LCL_ST_SIZE_SELECT 12inch
+! îªíËËáíl 12inch
+! ç≈ëÂïù
+^T02,^L01,210,215, 110,  25,LCL_TMP_SPNTRQ_MAX[12],N,9.2,10,2,,RYL,,,
+! ç≈è¨
+^T03,^L03,210,245, 110,  25,LCL_TMP_SPNTRQ_MIN[12],N,9.2,10,2,,RYL,,,
+?endif
+
+
+! === 3íiñ⁄ ===
+! ë™íËìÆçÏäpìx
+^T10,^L30,300,325, 110,  25,TRQ_ENDPOS_S,N,9.3,1000,0,,RYL,,,
+! ë™íËë¨ìx
+^T11,^L32,300,355, 110,  25,TRQ_END_SPEED_S,N,9.3,1000,0,,RYL,GE=0,LE=#MAX_SPEED[#AXIS_DOKO_S],
+! äJénà íuë“Çøéûä‘
+^T12,^L34,300,385, 110,  25,TRQ_START_WAIT,N,4,*,0,,RYL,,,
+
+
+! === 2óÒñ⁄ ===
+! ÉgÉãÉNïù
+?if SCMP $LCL_ST_SIZE_SELECT 8inch
+^T09,^L20,555,180, 110,  25,SPINNER_TRQ_WIDTH[8],N,9.2,10,2,,RYL,,,
+?elseif SCMP $LCL_ST_SIZE_SELECT 12inch
+^T09,^L20,555,180, 110,  25,SPINNER_TRQ_WIDTH[12],N,9.2,10,2,,RYL,,,
+?endif
+! É}Å[ÉWÉì
+^T04,^L22,555,210, 110,  25,TRQ_MARGIN,N,9.2,10,,,RYL,,,
+
+
+! === âEë§ ===
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+! Start
+^B11,^F02,1118, 50, 134,  70,"",FONT7,1211
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+! ∏ﬁ◊Ãï\é¶
+^B27,^F02,1118,128, 134,  70,"Graph",,21560
+
+! Default
+^B29,^B27,1118,228, 134,  70,"Default",,21560
+
+
+! UPDATE
+^B28,^L24,715,170, 134,  70,"Update",,21560
+
+@FKEY
+! Exit
+^*54,%%0 ManuFlag, MENU $SPINNER_TORQUESDF
+
+! Start
+^*56,%%0 Initial, %%0 ManuFlag, %%0 AutoFlag,UPDATE_VM , %%0 ClearSpinnerTrqResult, %%0 CAuto "SPINTRQCHK MESEXE S TEACH", MENU SPINNER_STAT.SDF
+
+! Enter
+^ENT, %%0 RunCmd "SPINTRQCHK CHECK" && UPDATE_VM,%%0 SpinnerTrqTeachUpdateEnter, %%1 DmWrite "$ENV_DATA MACHINE DAT $ENV_DDF MACHINE DDF", READ_VMTEXT || NSET COMMENT 1578
+
+!∏ﬁ◊Ãï\é¶
+^B27, MENU SPINNER_GRAPH_VIEW.SDF
+
+! Default
+^B29, NSET LCL_TMP_SPNTRQ_MAX[8] #SP_TRQ_DEF_MAX_8, NSET LCL_TMP_SPNTRQ_MIN[8] #SP_TRQ_DEF_MIN_8, NSET LCL_TMP_SPNTRQ_MAX[12] #SP_TRQ_DEF_MAX_12, NSET LCL_TMP_SPNTRQ_MIN[12] #SP_TRQ_DEF_MIN_12,UPDATE_VM, READ_VMTEXT
+
+! UPDATE
+^B28, UPDATE_VM,%%0 SpinnerTrqTeachUpdate,READ_VMTEXT
+
+^B11,=^*56
+
+^B16,=^*54
+^B15,=^ENT
+
+@END
+

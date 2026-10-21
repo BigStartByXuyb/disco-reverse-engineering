@@ -1,0 +1,58 @@
+! Created with toSDsfm(ver.1.00)
+! _SPINNER_TRQ_CHK 新規作成ﾌｧｲﾙ
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+INCLUDE=$INC_ALL_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+
+%%6 SetMinPanel
+NSET COVER_PASS 1
+SSET UNIT $UNIT_MODE
+
+SSET DC_XML_PATH "C:\disco\6000\cver\360\DC\"
+SSET DC_PXML_FILE "Parameter_SPINNER.xml"
+
+SSET DC_DATA_DEV "D:\TEMP\"
+SSET DC_SEL_DIR "D:\TEMP\"
+
+
+!DLLRTN GraphModule2 CreateWnd "110 350 540 480 NORM CTRL_L"
+DLLRTN GraphModule2 CreateWnd "110 225 950 610 NORM CTRL_L"
+
+!グラフモジュールにディレクトリを通知するために設定する必要あり。
+SSET DC_SELNAME "SpinnerTorque"
+DLLRTN GraphModule2 SetDir
+DLLRTN GraphModule2 SetFile
+
+!DLLRTN GraphModule2 CreateWnd "10 120 540 480 NORM CTRL_L"
+!DLLRTN GraphModule2 CreateFileReverseList "*.csv"
+!DLLRTN GraphModule2 DrawGraph "NORM Time SMIN -10"
+!DLLRTN GraphModule2 DrawGraph "NORM Time"
+DLLRTN GraphModule2 DrawGraph "CONV"
+
+@MAIN
+ENABLE	*54,*56
+ENABLE	ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0, 1260,  40,"測定結果",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD
+^L00,,  5,  0, 1260,  40,"Measurement result",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!Exit
+^B16,^F02,1118,596, 134,  70,"",,1216
+
+@FKEY
+!	^*54, DLLRTN GraphModule2 DeleteWnd, MENU TorqueMesS.SDF
+^*54, DLLRTN GraphModule2 DeleteWnd, MENU $SPINNER_BACKSDF
+^B16,=^*54
+!^B20, MENU TRIAL_CALC_VIEW.SDF
+
+@END
+

@@ -1,0 +1,378 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=CUTSTAT.SDM
+INCLUDE=$INC_CUT_DURING:1
+
+%%6 SetMinPanel
+SSET STOPBAK $PRESENT_SDF
+
+?if %%0 ChkCndBdCheck "SUBCT"
+SSET DRS_STOPBAK $PRESENT_SDF
+SSET DRS_BACKSDF STOP.SDF
+?endif
+
+%%5 CmdToIPU "wndset show",%%5 CmdToIPU "wndsize -1"
+?if SNCP $ADJ_MISS_PREV_USE NO
+NCMP #KC_LIVESTOP 0 && %%4 Disp "M2", %%5 drawHairLine "2 C" || %%5 CmdToIPU "livestop hide"
+?else
+NCMP #KC_LIVESTOP 0 && %%4 Disp "M2" || %%5 CmdToIPU "livestop hide"
+?endif
+SSET UNIT $UNIT_DEV
+
+!Device Search
+!	DLLRTN DeviceSearch CreateThunbnail "0" #MMM_HWND "560 135 60" $NOW_ICON "77"
+@CLOSE
+DLLRTN DeviceSearch DeleteThumbnail "0"
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE	*02,*03,*04,*07,*08,*09
+DISABLE	*01,*05,*06
+?if SCMP $OP_ALICSP YES
+ENABLE	*10
+?else
+DISABLE *10
+?endif
+
+ENABLE	*55,*56,*77
+DISABLE *54
+!>>>_TERM_BTN_VALID
+ENABLE  *60
+!>>>_TERM_BTN_VALID
+DISABLE ENT
+
+ENABLE *102,*107
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"ÉJÉbÉg ÉXÉeÅ[É^ÉX",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,660, 55,  150,  20,"É`ÉÉÉìÉlÉã",
+^L02,^L01,660,115, 150,  20,"ÉJÉbÉgÉâÉCÉì",
+?if NCMP #EP_FLATDF 1 ! _PB_SUBCT_FLAT
+^L03,^L02,660,195, 150,  20,"êÿÇËçûÇ›ó ",
+?elseif %%0 DBGCheck "DEV"
+^L03,^L02,660,195, 150,  20,"êÿÇËçûÇ›ó ",
+?else
+^L03,^L02,660,195, 150,  20,"ÉuÉåÅ[ÉhÉnÉCÉg",
+?endif
+^L04,^L03,660,275, 150,  20,"ëóÇËë¨ìx",
+! FN_CUT_CIRCLE >>>>>
+^L05,^L04,660,355, 220,  20,"ÉuÉåÅ[Éhåä∑Ç©ÇÁ",
+! FN_CUT_CIRCLE <<<<<
+^L06,^L05,690,375, 100,  20,"ñ{êî",FONT1,,,5
+^L07,^L06,890,375, 150,  20,"ÉuÉå-ÉhîjëπèÛë‘",FONT1,,,5
+?if NCMP #EP_FLATDF 1 ! _PB_SUBCT_FLAT
+^L08,^L03,820,195, 170,  20,"êÿÇËçûÇ›ó ï‚ê≥",
+?elseif %%0 DBGCheck "DEV"
+^L08,^L03,820,195, 170,  20,"êÿÇËçûÇ›ó ï‚ê≥",
+?else
+^L08,^L03,820,195, 170,  20,"ÉnÉCÉgï‚ê≥",
+?endif
+^L09,^L04,820,275, 170,  20,"ïœçXëóÇËë¨ìx",
+^L10,^L05,660,455, 250,  20,"ÉAÉâÉCÉÅÉìÉg Qíl",
+^L11,^L10,690,475,  55,  20,"É}ÉNÉç",FONT1,,,5
+^L12,^L11,980,475,  80,  20,"éûä‘",FONT1,,,5
+?if SCMP $OP_ALICSP YES
+! _ALI_CSPí«â¡
+^L16,^L01,660, 85, 150,  20,"èàóùÉèÅ[ÉN"
+?endif
+! FN_CUT_CIRCLE >>>>>
+?if %%0 IsExistCutCircle
+^L17,^L04,795,330,  45,  20,"Åã/s",
+?endif
+! FN_CUT_CIRCLE <<<<<
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"«–∏Ó◊¥Ã¨",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,660, 55,  150,  20,"«–∏Ó∑ΩœÚ",
+^L02,^L01,660,115, 150,  20,"«–∏ÓÃı ˝",
+?if NCMP #EP_FLATDF 1 ! _PB_SUBCT_FLAT
+^L03,^L02,660,195, 150,  20,"«–»Î¡ø",
+?elseif %%0 DBGCheck "DEV"
+^L03,^L02,660,195, 150,  20,"«–»Î¡ø",
+?else
+^L03,^L02,660,195, 150,  20,"µ∂∆¨∏ﬂ∂»",
+?endif
+^L04,^L03,660,275, 150,  20,"Ω¯µ∂ÀŸ∂»",
+^L05,^L04,660,355, 220,  20,"¥”µ∂∆¨∏¸ªªø™ º",
+^L06,^L05,690,375, 100,  20,"Ãı",FONT1,,,5
+^L07,^L06,890,375, 150,  20,"µ∂∆¨∆∆À◊¥Ã¨",FONT1,,,5
+?if NCMP #EP_FLATDF 1 ! _PB_SUBCT_FLAT
+^L08,^L03,820,195, 170,  20,"«–»Î¡ø–£’˝",
+?elseif %%0 DBGCheck "DEV"
+^L08,^L03,820,195, 170,  20,"«–»Î¡ø–£’˝",
+?else
+^L08,^L03,820,195, 170,  20,"µ∂∆¨∏ﬂ∂»–£’˝",
+?endif
+^L09,^L04,820,275, 170,  20,"Ω¯µ∂ÀŸ∂»∏¸–¬",
+^L10,^L05,660,455, 250,  20,"∂‘◊ºQ÷µ",
+^L11,^L10,690,475,  55,  20,"µÕ±∂",FONT1,,,5
+^L12,^L11,980,475,  80,  20," ±º‰",FONT1,,,5
+?if SCMP $OP_ALICSP YES
+! _ALI_CSPí«â¡
+^L16,^L01,660, 85, 150,  20,"º”π§ŒÔ"
+?endif
+! FN_CUT_CIRCLE >>>>>
+?if %%0 IsExistCutCircle
+^L17,^L04,795,330,  45,  20,"°„/s",
+?endif
+! FN_CUT_CIRCLE <<<<<
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"§¡≥Œ™¨∫A",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,660, 55,  150,  20,"§¡≥Œ§Ë¶V",
+^L02,^L01,660,115, 150,  20,"§¡≥Œ±¯º∆",
+?if NCMP #EP_FLATDF 1 ! _PB_SUBCT_FLAT
+^L03,^L02,660,195, 150,  20,"§¡§J∂q",
+?elseif %%0 DBGCheck "DEV"
+^L03,^L02,660,195, 150,  20,"§¡§J∂q",
+?else
+^L03,^L02,660,195, 150,  20,"§M§˘∞™´◊",
+?endif
+^L04,^L03,660,275, 150,  20,"∂i§M≥t´◊",
+^L05,^L04,660,355, 220,  20,"±q§M§˘ßÛ¥´∂}©l",
+^L06,^L05,690,375, 100,  20,"±¯",FONT1,,,5
+^L07,^L06,890,375, 150,  20,"§M§˘Ø}∑l™¨∫A",FONT1,,,5
+?if NCMP #EP_FLATDF 1 ! _PB_SUBCT_FLAT
+^L08,^L03,820,195, 170,  20,"§¡§JÆ’•ø∂q",
+?elseif %%0 DBGCheck "DEV"
+^L08,^L03,820,195, 170,  20,"§¡§JÆ’•ø∂q",
+?else
+^L08,^L03,820,195, 170,  20,"§M§˘∞™´◊Æ’•ø",
+?endif
+^L09,^L04,820,275, 170,  20,"∂i§M≥t´◊ßÛ∑s",
+^L10,^L05,660,455, 250,  20,"πÔ∑«Q≠» ",
+^L11,^L10,690,475,  55,  20,"ßC≠ø",FONT1,,,5
+^L12,^L11,980,475,  80,  20,"Æ…∂°",FONT1,,,5
+?if SCMP $OP_ALICSP YES
+! _ALI_CSPí«â¡
+^L16,^L01,660, 85, 150,  20,"•[§u™´"
+?endif
+! FN_CUT_CIRCLE >>>>>
+?if %%0 IsExistCutCircle
+^L17,^L04,795,330,  45,  20,"¢X/s",
+?endif
+! FN_CUT_CIRCLE <<<<<
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"ƒø∆Æ Ω∫≈◊¿Ã≈ÕΩ∫",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,660, 55,  150,  20,"√§≥Œ",
+^L02,^L01,660,115, 150,  20,"ƒø∆Æ∂Û¿Œ",
+?if NCMP #EP_FLATDF 1 ! _PB_SUBCT_FLAT
+^L03,^L02,660,195, 150,  20,"ƒø∆√ ±Ì¿Ã",
+?elseif %%0 DBGCheck "DEV"
+^L03,^L02,660,195, 150,  20,"ƒø∆√ ±Ì¿Ã",
+?else
+^L03,^L02,660,195, 150,  20,"∫Ì∑π¿ÃµÂ «œ¿Ã∆Æ",
+?endif
+^L04,^L03,660,275, 150,  20,"ƒø∆√º”µµ",
+^L05,^L04,660,355, 220,  20,"∫Ì∑π¿ÃµÂ ±≥»Ø∫Œ≈Õ",
+^L06,^L05,690,375, 100,  20,"∂Û¿Œºˆ",FONT1,,,5
+^L07,^L06,890,375, 150,  20,"∫Ì∑π¿ÃµÂ ∆ƒº’ªÛ≈¬",FONT1,,,5
+?if NCMP #EP_FLATDF 1 ! _PB_SUBCT_FLAT
+^L08,^L03,820,195, 170,  20,"Depth adj",
+?elseif %%0 DBGCheck "DEV"
+^L08,^L03,820,195, 170,  20,"Depth adj",
+?else
+^L08,^L03,820,195, 170,  20,"«œ¿Ã∆Æ ∫∏¡§",
+?endif
+^L09,^L04,820,275, 170,  20,"∫Ø∞Êµ» ƒø∆√º”µµ",
+^L10,^L05,660,455, 250,  20,"æÛ∂Û¿Œ∏‡∆Æ Q∞™",
+^L11,^L10,690,475,  55,  20,"∏∂≈©∑Œ",FONT1,,,5
+^L12,^L11,980,475,  80,  20,"Ω√∞£",FONT1,,,5
+?if SCMP $OP_ALICSP YES
+! _ALI_CSP??
+^L16,^L01,660, 85, 150,  20,"√≥∏Æøˆ≈©"
+?endif
+! FN_CUT_CIRCLE >>>>>
+?if %%0 IsExistCutCircle
+^L17,^L04,795,330,  45,  20,"°∆/s",
+?endif
+! FN_CUT_CIRCLE <<<<<
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Cut status",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,660, 55,  150,  20,"Channel",
+^L02,^L01,660,115, 150,  20,"Cut line",
+?if NCMP #EP_FLATDF 1 ! _PB_SUBCT_FLAT
+^L03,^L02,660,195, 150,  20,"Cutting depth",
+?elseif %%0 DBGCheck "DEV"
+^L03,^L02,660,195, 150,  20,"Cutting depth",
+?else
+^L03,^L02,660,195, 150,  20,"Height",
+?endif
+^L04,^L03,660,275, 150,  20,"Feed speed",
+^L05,^L04,660,355, 220,  20,"Since Blade replacement",
+^L06,^L05,690,375, 100,  20,"lines",FONT1,,,5
+^L07,^L06,890,375, 150,  20,"Blade breakage",FONT1,,,5
+?if NCMP #EP_FLATDF 1 ! _PB_SUBCT_FLAT
+^L08,^L03,820,195, 170,  20,"Depth adj",
+?elseif %%0 DBGCheck "DEV"
+^L08,^L03,820,195, 170,  20,"Depth adj",
+?else
+^L08,^L03,820,195, 170,  20,"Height adjust",
+?endif
+^L09,^L04,820,275, 170,  20,"Change speed",
+^L10,^L05,660,455, 250,  20,"Alignment Q value",
+^L11,^L10,690,475,  55,  20,"Macro",FONT1,,,5
+^L12,^L11,980,475,  80,  20,"Time",FONT1,,,5
+?if SCMP $OP_ALICSP YES
+! _ALI_CSPí«â¡
+^L16,^L01,660, 85, 150,  20,"Workpiece"
+?endif
+! FN_CUT_CIRCLE >>>>>
+?if %%0 IsExistCutCircle
+^L17,^L04,795,330,  45,  20,"Åã/s",
+?endif
+! FN_CUT_CIRCLE <<<<<
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!IPUògè„ï”,ç∂ï”,â∫ï”,âEï”
+^L70,, 91, 50,  562,    9,"",,0,,,"NBK"
+^L71,^L70, 91, 50,   25,  498,"",,0,,,"NBK"
+^L72,^L70, 91,539,  562,    9,"",,0,,,"NBK"
+^L73,^L70,628, 50,   25,  498,"",,0,,,"NBK"
+
+^B11,^F02,1118, 50, 134,  70,"",FONT7,1217
+!Stop
+!^B12,^F02,872,100,134, 70,"",FONT7,1212
+!^B13,^F02,872,180,134, 70,"",FONT7
+!^B14,^F02,872,260,134, 70,"",FONT7
+!^B15,^F02,872,340,134, 70,"Enter",FONT7
+!Exit
+!^B16,^F02,872,420,134, 70,"",FONT7,1216
+
+
+!^L05,^F01,560,155, 70, 20,"¡¨›»Ÿ",
+^T01,^L01,810, 50,  45,  25,ALU_CH_NOW, S ,5,*,2,,RYL
+
+
+!^L05,^F01,720,105, 80, 20,"∂Øƒ◊≤›",
+^T03,^L02,735,135,  55,  25,NOW_CUT_L[0], N ,4,*,2,,RYL
+^T04,^T03,735,165,  55,  25,NOW_CUT_L[1], N ,4,*,2,,RYL
+^L22,^T03,710,140,  30,  20,"Z1",
+^L23,^T04,710,170,  30,  20,"Z2",
+^T02,^L02,810,145,  55,  25,TOTAL_CUT_L, N ,4,*,2,,RYL
+^L21,^T02,795,150,  25,  20,"/",FONT4
+
+
+!^L07,^F01,560,180,100, 20,"Ãﬁ⁄∞ƒﬁ ≤ƒ",
+^T05,^L03,690,215, 100,  25,NOW_HEIGHT, N ,6.3,MM,2,,RYL
+! FN_CUT_CIRCLE >>>>>
+^L33,^T05,795,220,  45,  20,MM[0],
+! FN_CUT_CIRCLE <<<<<
+^L24,^T05,665,220,  30,  20,"Z1",
+^T06,^T05,690,245, 100,  25,NOW_HEIGHT2, N ,6.3,MM,2,,RYL
+^L25,^T06,665,250,  30,  20,"Z2",
+! FN_CUT_CIRCLE >>>>>
+^L34,^T06,795,250,  45,  20,MM[0],
+! FN_CUT_CIRCLE <<<<<
+
+!^L12,^F01,560,270,100, 20,"ëóÇËë¨ìx",
+^T07,^L04,690,295, 100,  25,NOW_SPEED, N ,7.3,MM,2,,RYL
+! FN_CUT_CIRCLE >>>>>
+^L35,^T07,795,300,  65,  20,MMS[0],
+! FN_CUT_CIRCLE <<<<<
+
+!^L14,^F01,560,320,150, 20,"Ãﬁ⁄∞ƒﬁåä∑Ç©ÇÁ",FONT1
+!^L18,^F01,600,340, 50, 15,"ñ{êî",FONT1
+^T10,^L06,690,395, 90,  25,COUNT_BLADE, B ,8,*,2,,RYL,,,FONT1
+^L26,^T10,665,400,  30,  20,"Z1",
+^T11,^T10,690,425, 90,  25,COUNT_BLAD2, B ,8,*,2,,RYL,,,FONT1
+^L27,^T11,665,430,  30,  20,"Z2",
+
+^L28,^L06,790,375,  90,  20,M[0],,,,5
+^T12,^L28,790,395,  90,  25,BLADE_L1,B,7.1,M,2,,RYL,,,FONT1
+^T13,^T12,790,425,  90,  25,BLADE_L12,B,7.1,M,2,,RYL,,,FONT1
+
+!^L14,^F01,740,340,150, 20,"Ãﬁ⁄-ƒﬁîjëπèÛë‘",FONT1
+^M01,^L07,905,395,120, 25,S_BBD_TOUKA1,2,0,0,100,PEEK,BBD_TOUKA1,"NYL",0,"NBK",1,100,"NYL",100,"NYL",4,
+^M02,^L07,905,425,120, 25,S_BBD_TOUKA2,2,0,0,100,PEEK,BBD_TOUKA2,"NYL",0,"NBK",1,100,"NYL",100,"NYL",4,
+
+!^L19,^F01,710,180,120, 20," ≤ƒï‚ê≥",
+^T14,^L08,850,215, 100,  25,B_TMP_HEIGHT,B,7.3,MM,0,,RYL,GE=-100000,LE=100000
+^L29,^T14,955,220,  45,  20,MM[0],
+^T15,^T14,850,245, 100,  25,B_TMP_HEIGHT2,B,7.3,MM,0,,RYL,GE=-100000,LE=100000
+^L30,^T15,955,250,  45,  20,MM[0],
+
+!^L24,^F01,710,270,120, 20,"ïœçXëóÇËë¨ìx",
+^T16,^L09,850,295, 100,  25,TMP_SPEED[0],N,7.3,MM,0,,RYL,GE=0,LE=#MAX_SPEED[0]
+^L31,^T16,955,300,  65,  20,MMS[0],
+
+!^L25,^F01,560,410,200, 20,"±◊≤“›ƒ Qíl",FONT1
+^T17,^L11,690,495,  55,  25,CH_Q[0], N ,3,*,2,,RYL,,,
+^T18,^T17,745,495,  55,  25,CH_Q[1], N ,3,*,2,,RYL,,,
+^L27,^T18,745,475,  55,  20,"Ch1",FONT1,,,5
+^T19,^T18,800,495,  55,  25,CH_Q[2], N ,3,*,2,,RYL,,,
+^L28,^T19,800,475,  55,  20,"Ch2",FONT1,,,5
+^T20,^T19,855,495,  55,  25,CH_Q[3], N ,3,*,2,,RYL,,,
+^L29,^T20,855,475,  55,  20,"Ch3",FONT1,,,5
+^T21,^T20,910,495,  55,  25,CH_Q[4], N ,3,*,2,,RYL,,,
+^L30,^T21,910,475,  55,  20,"Ch4",FONT1,,,5
+^T22,^L12,980,495,  80,  25,ALI_TIME, N ,5.1,1000,2,,RYL,,,
+^L31,^T22,1065,500,  55,  20,"s",
+
+?if SCMP $OP_ALICSP YES
+! _ALI_CSPí«â¡
+!^L32,^F01,560,125, 80, 20,"èàóù‹∞∏No."
+^T32,^L16,810, 80,  45,  25,CSP_WORK, S ,1,*,2,,RYL
+^L32,^T32,775, 85,  30,  20,"No."
+?endif
+
+! FN_CUT_CIRCLE >>>>>
+?if %%0 IsExistCutCircle
+^T33,^T07,690,325, 100,  25,NOW_SPEED_DEG,N,7.3,DEG,2,,RYL
+?endif
+! FN_CUT_CIRCLE <<<<<
+
+?if SCMP $OP_DWR_COMM YES
+^L40,^F02,1110,145, 150,  20,"DWR",,,,5,,1,
+^L41,^L40,1110,185,  75,  20,"Status",FONT1
+^L42,^L41,1185,170,  75,  20,"Water",FONT1
+^L43,^L42,1185,185,  75,  20,"Quality",FONT1
+?if NCMP #ENABLE_DWR_COMM 1
+^L44,^L40,1110,200, 75,  20,S_DWR_STAT,FONT1,1,,5,$S_DWRSTATCLR,3,
+^L45,^L44,1185,200,  75,  20,S_DWR_WQ_STAT,FONT1,1,,5,$S_DWRWQCLR,3,
+?else
+^L44,^L40,1110,200, 75,  20,S_DWR_STAT,FONT1,1,,5,,3,
+^L45,^L44,1185,200, 75,  20,S_DWR_WQ_STAT,FONT1,1,,5,,3,
+?endif
+?endif
+
+!_LSD_ZDISP
+?if NCMP #LSD_ZDISP 1
+^F03,^B11,1118,150, 135, 140,"NowPosition.",
+^L52,^F03,1123,175, 30, 20,"Z1",
+^L53,^L52,1128,230, 30, 20,"Z2",
+^T51,^L52,1128,195,80,  25,DISP_ZPOS[0], N ,6.3,MM,2,,RYL
+^T52,^L53,1133,250,80,  25,DISP_ZPOS2[0], N ,6.3,MM,2,,RYL
+^L54,^T51,1213,200, 45, 20,MM[0],
+^L55,^T52,1218,255, 45, 20,MM[0],
+?endif
+
+@FKEY
+^*56,NSET START_STOP 1
+
+!DeviceSearch
+^*77,%%6 SetMinPanel,SSET $DEVSDF2 $PRESENT_SDF,MENU DEVDAT2.SDF
+
+^B11,=^*56
+
+@LOOP
+!NCMP #CT_STAT 3 && %%0 RunCmd "LIGHT SET", %%0 RunCmd "DISP CAMERA HI",NSET BLDDSPF 0 , MENU STOP.SDF
+!åıó ÇïœçXÇµÇ‹ÇπÇÒÅi600Ç™ÇªÇ§Ç»ÇÃÇ≈Åj
+NCMP #CT_STAT 3 && %%0 RunCmd "DISP CAMERA HI",NSET BLDDSPF 0 , MENU STOP.SDF
+NCMP #AUTO_FLAG 0 , NCMP #AUTO_CT_FLAG 0 && NSET BLDDSPF 0 , NSET KC_LIVESTOP 0, MENU $BACKSDF
+NCMP #SDF_REVIEW_F 1 && NSET SDF_REVIEW_F 0,READ_VMTEXT
+
+?if %%0 ChkCndBdCheck "SUBCT"
+NCMP #EP_DRESSF 1, NCMP #SUB_CT_STAT 3 && MENU PB_STOP.SDF
+?endif
+! _SONY_KUMA_BBDERRWET >>>>>
+NCMP #JCLN_WAIT 3 && NSET JCLN_WAIT 0,SSET ERRSDF $PRESENT_SDF , MENU $RECSDF
+! _SONY_KUMA_BBDERRWET <<<<<
+
+@END

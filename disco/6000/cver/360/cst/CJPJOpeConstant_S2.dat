@@ -1,0 +1,16 @@
+; ---> (_GEM300)
+;***********************************************************
+;* CJ/PJ Operation âÊñ ópÅ@íËêî
+;***********************************************************
+
+LISTFILE_CJ_PE			= "CreateCJPauseEvent.lst"
+LISTFILE_CJ_PJSEL		= "CreateCJSelectedList.lst"
+LISTFILE_PJ_PE			= "CreatePJPauseEvent.lst"
+LISTFILE_PJ_RT			= "CreatePJRecipeTuneList.lst"
+LISTFILE_PJ_SLSEL		= "CreatePJSelectedSlotList.lst"
+LISTFILE_PJ_SL			= "CreatePJSlotList.lst"
+LISTFILE_PJ_RTLST		= "RcpTune.lst"
+LISTFILE_SUBST			= "Substrate.lst"
+LISTFILE_SUBSTLOC		= "SubstLoc.lst"
+CJPJEDITFOLDER			= "C:\disco\6000\CVer\360\tmp\"
+; <--- (_GEM300)

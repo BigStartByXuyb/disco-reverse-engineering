@@ -1,0 +1,62 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>E0715: Z1軸切削水流量（SP）下限リミットエラー<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>検出内容</h4></th>
+				<td width="500">Z1軸の切削水流量（SPRAY）が所定の設定流量を下回った<br/>・流量設定はデバイスデータによるものとウォータプログラムメンテナンス画面［5.3.5］内での設定の2種類が存在する</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>検出のタイミング</h4></th>
+				<td width="500">Z1軸切削水ON時に常時検知</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>検出後の機械動作</h4></th>
+				<td width="500">Z1、Z2軸がアップエンドまで退避し、X軸は顕微鏡下まで戻る。<br/>Y、θ軸は減速停止。切削水は停止。</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>異常内容や<br/>確認箇所</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">こんなときは</th>
+							<th width="150">こんな理由で</th>
+							<th width="150">こうします</th>
+						</tr>
+						<tr>
+							<td rowspan="3">切削水流量が所定の設定値に上昇しない</td>
+							<td>流量コントローラの故障</td>
+							<td>流量コントローラを交換する。</td>
+						</tr>
+						<tr>
+							<td>供給水の圧力の低下</td>
+							<td>供給水の配管折れ、またはつまりがないか確認する</td>
+						</tr>
+						<tr>
+							<td>インラインフィルタへの異物混入</td>
+							<td>インラインフィルタ内のメッシュフィルタを交換する（F章5-7項参照）</td>
+						</tr>
+						<tr>
+							<td rowspan="2">切削水流量が所定の設定値に上昇するがエラーが発生する</td>
+							<td>流量コントローラ内の流量センサの故障</td>
+							<td>流量コントローラを交換する。</td>
+						</tr>
+						<tr>
+							<td>流量センサラインの断線</td>
+							<td>弊社サービス部門に連絡<br/></td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>エラー発生後の<br/>復帰手順</h4></th>
+				<td width="500">（1）アラームキャンセル<br/>（2）画面の『センサ』ボタンを押して、センサステータス画面を表示させる<br/>（3）『WATER』のページで『SPRAY Z1』、および『SPRAY Z2』の流量を確認する<br/>（4）切削水をONし、再度作業を行う</td>
+			</tr>
+		</table>
+	</body>
+</html>

@@ -1,0 +1,155 @@
+;
+;		ブレード交換データ
+;
+UNIT_BLD	= "" $Now				;　ユニットモード（ﾌﾞﾚｰﾄﾞ交換）
+CHG_BLADE	= "" $Now				;　交換するブレード
+BLADE_LOT   = "" $Now				;　ブレードＩＤ
+BLADE_LOT2  = "" $Now				;　ブレードＩＤ
+BLADE_ID    = "" $Now				;　ブレード名
+BLADE_ID2	= "" $Now				;
+; _ABC_ >>>
+BLADE_PNO   = "" $Now				;　ブレード品目番号
+BLADE_PNO2  = "" $Now				;　ブレード品目番号
+; _ABC_ <<<
+XCHG_REASON	= 0 $Now					;　ブレード交換理由
+XCHG_REASO2	= 0 $Now					;　ブレード交換理由
+BL_OLD_NEW  = "" $Now				;　新・旧ブレード
+BL_OLD_NEW2 = "" $Now				;
+BLADE_DIA	= 0 $Now					;　ブレード直径（フランジ タイプ）
+BLADE_DIA2	= 0 $Now					;
+BLADE_THICK	= 0 $Now					;　ブレード刃厚
+BLADE_THIC2	= 0 $Now					;
+BLADE_COU   = 0 $Now					;　ブレード使用限界ライン
+BLADE_COU2	= 0 $Now					;
+BLADE_LEN   = 0 $Now					;　ブレード使用限界長
+BLADE_LEN2	= 0 $Now					;
+BLADE_LIM_P	= 0 $Now					;　ブレード使用限界警告
+BLADE_TYPE  = 0 $Now					;　ブレード タイプ
+BLADE_TYPE2	= 0 $Now					;
+HAB_TIP     = 0 $Now					;　ハブタイプ刃先出し量
+HAB_TIP2    = 0 $Now					;
+FLANGE_DIA  = 0 $Now					;　フランジ直径
+FLANGE_DIA2 = 0 $Now					;
+WASTE_LIMIT = 0 $Now					;　摩耗量ﾘﾐｯﾄ
+WASTE_LIMIT2 = 0 $Now					;
+BLADE_BCR   = "" $Now					;　バーコードＩＤ
+BLADE_BCR2	= "" $Now					;
+
+;BLADE_MAX_REV
+BLADE_MAX_REV = 0 $Now					;ブレード毎最高回転数
+BLADE_MAX_REV2 = 0 $Now					;ブレード毎最高回転数
+;品種毎の色設定
+SPC_BLDCHG_COL = 0 $Now
+SPC_BLDCHG_COL2 = 0 $Now
+Z1_BLADE_CHG_TIM = "" $Now				;ブレード交換時間
+Z2_BLADE_CHG_TIM = "" $Now				;ブレード交換時間
+;
+;	_PB_SUBCT用
+;
+EP_BOARD_MARGIN_R[2] = {0,0} $Now				;ドレスボード余白(REAR側)
+EP_BOARD_MARGIN_F[2] = {0,0} $Now				;ドレスボード余白(FRONT側)
+CHG_BOARD_SIDE = "" $Now						; 交換ドレスボード
+PB_MC_PB_KIND[2] = {"",""} $Now
+
+;
+; _PB_SUBCT_FLAT
+;
+PB_FLAT_OFFSETX[2] = {0,0} $Now					;ドレスボードオフセット(フラットドレス時)
+
+; _ABC_ >>>>>
+;
+; ABCブレードストックデータ
+;
+ABC_UNIT_BLD = "" $Now						;　ユニットモード（ﾌﾞﾚｰﾄﾞ交換）
+ABC_BLADE_LOT[6] = {"","","","","",""} $Now	;　ブレードロットＩＤ
+ABC_BLADE_LOT2[6]= {"","","","","",""} $Now	;　ブレードロットＩＤ
+ABC_BLADE_ID[6]  = {"","","","","",""} $Now	;　ブレード名
+ABC_BLADE_ID2[6] = {"","","","","",""} $Now	;　ブレード名
+ABC_BLADE_PNO[6]  = {"","","","","",""} $Now	;　ブレード品目番号
+ABC_BLADE_PNO2[6] = {"","","","","",""} $Now	;　ブレード品目番号
+ABC_BLADE_BCR[6]  = {"","","","","",""} $Now	;　ブレードバーコードID (
+ABC_BLADE_BCR2[6] = {"","","","","",""} $Now	;　ブレードバーコードID
+ABC_XCHG_REASON[6] = {0,0,0,0,0,0} $Now		;　ブレード交換理由
+ABC_XCHG_REASO2[6] = {0,0,0,0,0,0} $Now		;　ブレード交換理由
+ABC_BL_OLD_NEW[6]  = {"","","","","",""} $Now	;　新・旧ブレード
+ABC_BL_OLD_NEW2[6] = {"","","","","",""} $Now	;
+ABC_BLADE_DIA[6]   = {0,0,0,0,0,0} $Now		;　ブレード外径
+ABC_BLADE_DIA2[6]  = {0,0,0,0,0,0} $Now		;
+ABC_BLADE_THICK[6] = {0,0,0,0,0,0} $Now		;　ブレード刃厚
+ABC_BLADE_THIC2[6] = {0,0,0,0,0,0} $Now		;
+ABC_BLADE_COU[6]   = {0,0,0,0,0,0} $Now		;　ブレード使用限界ライン
+ABC_BLADE_COU2[6]  = {0,0,0,0,0,0} $Now		;
+ABC_BLADE_LEN[6]   = {0,0,0,0,0,0} $Now		;　ブレード使用限界長
+ABC_BLADE_LEN2[6]  = {0,0,0,0,0,0} $Now		;
+ABC_BLADE_LIM_P[6] = {0,0,0,0,0,0} $Now		;　ブレード使用限界警告
+ABC_BLADE_TYPE[6]  = {0,0,0,0,0,0} $Now		;　ブレード タイプ
+ABC_BLADE_TYPE2[6] = {0,0,0,0,0,0} $Now		;
+ABC_HAB_TIP[6]     = {0,0,0,0,0,0} $Now		;　ハブタイプ刃先出し量
+ABC_HAB_TIP2[6]    = {0,0,0,0,0,0} $Now		;
+ABC_FLANGE_DIA[6]  = {0,0,0,0,0,0} $Now		;　フランジ直径
+ABC_FLANGE_DIA2[6] = {0,0,0,0,0,0} $Now		;
+ABC_BLADE_EXPOLIM[6]  = {0,0,0,0,0,0} $Now		;　刃先出し限界量
+ABC_BLADE_EXPOLIM2[6]  = {0,0,0,0,0,0} $Now		;　刃先出し限界量
+
+ABC_COUNT_BLADE[6]	   = {0,0,0,0,0,0} $Now		;　OLDブレードライフ　本数
+ABC_COUNT_BLAD2[6]	   = {0,0,0,0,0,0} $Now		;　OLDブレードライフ　本数
+;ABC_BLADE_L0[6]	   = {0,0,0,0,0,0} $Now		;　OLDブレードライフ　距離
+;ABC_BLADE_L02[6]	   = {0,0,0,0,0,0} $Now		;　OLDブレードライフ　距離
+ABC_BLADE_L1[6]	   = {0,0,0,0,0,0} $Now		;　OLDブレードライフ　距離
+ABC_BLADE_L12[6]	   = {0,0,0,0,0,0} $Now		;　OLDブレードライフ　距離
+ABC_PRE_CUT_SPD[6]	   = {0,0,0,0,0,0} $Now		;　OLDプリカット速度
+ABC_PRE_CUT_SP2[6]	   = {0,0,0,0,0,0} $Now		;　OLDプリカット速度
+; FN_CUT_CIRCLE >>>>>
+ABC_RPRE_CUT_SPD[6]	   = {0,0,0,0,0,0} $Now		;　OLDラウンドプリカット速度
+ABC_RPRE_CUT_SP2[6]	   = {0,0,0,0,0,0} $Now		;　OLDラウンドプリカット速度
+; FN_CUT_CIRCLE <<<<<
+
+ABC_BLADE_WASTE[6]		= {0,0,0,0,0,0} $Now		; 摩耗量
+ABC_BLADE_WAST2[6]		= {0,0,0,0,0,0} $Now		; 摩耗量
+ABC_WASTE_LIMIT[6]		= {0,0,0,0,0,0} $Now		; 摩耗量ﾘﾐｯﾄ
+ABC_WASTE_LIMIT2[6]		= {0,0,0,0,0,0} $Now		; 摩耗量ﾘﾐｯﾄ
+
+ABC_SPC_BLDCHG_COL[6] = {0,0,0,0,0,0} $Now			;品種毎の色設定
+ABC_SPC_BLDCHG_COL2[6] = {0,0,0,0,0,0} $Now			;品種毎の色設定
+
+
+ABC_STOCK_NUM[2]   = {0,0} $Now				;　ストック枚数(データ)
+ABC_LED_LIGHT[2]      = {0,0} $Now					;　LED光量
+ABC_INTERIOR_R[2]      = {0,0} $Now					;　2次元ｺｰﾄﾞ読み取り用の内枠（内径）PIX
+ABC_EXTERIOR_R[2]      = {0,0} $Now					;　2次元ｺｰﾄﾞ読み取り用の外枠（外径）PIX
+
+ABC_LED_RETRY_LEVEL[2] ={0,0} $Now					;リトライ時LEDレベル
+
+;
+; ABCデータ設定用テンポラリデータ
+;
+TMP_BLADE_PNO	   = "" $Now				;　ブレード品目番号
+TMP_BLADE_LOT	   = "" $Now				;　ブレードロットＩＤ
+TMP_BLADE_ID	   = "" $Now				;　ブレードＩＤ
+TMP_BL_OLD_NEW	   = "" $Now				;　新・旧ブレード
+TMP_XCHG_REASON    = 0 $Now					;　ブレード交換理由
+TMP_BLADE_DIA	   = 0 $Now					;　ブレード外形
+TMP_BLADE_THICK	   = 0 $Now					;　ブレード刃厚
+TMP_BLADE_COU      = 0 $Now					;　ブレード使用限界ライン
+TMP_BLADE_LEN	   = 0 $Now					;　ブレード使用限界長
+TMP_BLADE_LIM_P	   = 0 $Now					;　ブレード使用限界警告
+TMP_BLADE_TYPE	   = 0 $Now					;　ブレード タイプ
+TMP_HAB_TIP		   = 0 $Now					;　ハブタイプ刃先出し量
+TMP_FLANGE_DIA	   = 0 $Now					;　フランジ直径
+TMP_BLADE_EXPOLIM  = 0 $Now					;　刃先出し限界量
+TMP_BLADE_L1    = 0 $Now					;　ブレードライフ　本数
+TMP_BLADE_COU    = 0 $Now					;　ブレードライフ　距離
+TMP_BLADE_PRE_SPD    = 0 $Now					;　プリカット速度
+TMP_BLADE_WASTE = 0 $Now					;　摩耗量
+TMP_WASTE_LIMIT = 0 $Now					;　摩耗量ﾘﾐｯﾄ
+TMP_BLADE_CHG_COL = 0 $Now					;　ブレードカラー
+; FN_CUT_CIRCLE >>>>>
+TMP_BLADE_RPRE_SPD    = 0 $Now					;　ラウンドプリカット速度
+; FN_CUT_CIRCLE <<<<<
+; _ABC_ <<<<<
+
+; スピンドル負荷電流値監視	(_SONY_KUMA_SPNDL_CUR_MONITOR)
+SK_SPNDL1_H			= 0 $Now													; Z1軸Highの設定
+SK_SPNDL1_L			= 0 $Now													; Z1軸Lowの設定
+SK_SPNDL2_H			= 0 $Now													; Z2軸Highの設定
+SK_SPNDL2_L			= 0 $Now													; Z2軸Lowの設定

@@ -1,0 +1,194 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+
+?if %%0 ChkCndBdCheck "ALL"
+MENUKEY=status.SDM
+?else
+MENUKEY=NOBUTTON.SDM
+?endif
+
+INCLUDE=$INC_ALL_DIS:1
+%%5 CmdToIPU "DISPLAY -1",%%5 CmdToIPU "wndset hide"
+
+?if %%0 ChkCndBdCheck "ALL"
+SSET PB_RSVBAK $PRESENT_SDF
+?endif
+
+@MAIN
+DISABLE *0A,*0B
+DISABLE *01,*03,*04,*05,*06,*07,*08,*09,*10
+?if %%0 ChkCndBdCheck "ALL"
+ENABLE  *02
+?else
+DISABLE *02
+?endif
+ENABLE	*16
+DISABLE *DEV_OPEN
+
+ENABLE  *54
+DISABLE *55,*56
+DISABLE ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"僇僢僩 僗僥乕僞僗俀",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,^F01,120, 80, 180,  20,"僇僢僩奐巒帪娫"
+!^L01,^F01, 30, 70,150, 20,"Estimated finish"
+!^L01,^F01, 30,100,200, 20,"Process completed"
+^L02,^F01,120,110, 180,  20,"僇僢僩廔椆梊掕"
+^L03,^F01,120,140, 180,  20,"僇僢僩恑捇忬嫷"
+
+^L04,^F01,580, 80, 205,  20,"僗僺儞僪儖夞揮悢"
+^L06,^F01,580,140, 250,  20,"X幉懍搙"
+
+?if SCMP $OP_CDU YES
+^L07,^F01,580,175, 320,  20,"(CO2僀儞僕僃僋僞) 尰嵼偺斾掞峈抣"
+^L08,^F01,1000,175, 155,  20,"M兌cm",
+^L09,^F01,580,210, 320,  20,"(CO2僀儞僕僃僋僞) 尰嵼偺僶儖僽奐搙"
+?endif
+
+?if SCMP $OP_SCI YES
+^L10,^F02,580,245, 320,  20,"(僗僥僀僋儕儞僀儞僕僃僋僞) 尰嵼偺摫揹棪",
+?endif
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"切割状态2",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,^F01,120, 80, 180,  20,"切割开始时间"
+!^L01,^F01, 30, 70,150, 20,"Estimated finish"
+!^L01,^F01, 30,100,200, 20,"Process completed"
+^L02,^F01,120,110, 180,  20,"切割结束预定时间"
+^L03,^F01,120,140, 180,  20,"切割进展状况"
+
+^L04,^F01,580, 80, 205,  20,"主轴转速"
+^L06,^F01,580,140, 250,  20,"X轴速度"
+
+?if SCMP $OP_CDU YES
+^L07,^F01,580,175, 320,  20,"(二氧化碳溶解器)现在的电阻率"
+^L08,^F01,1000,175, 155,  20,"MΩcm",
+^L09,^F01,580,210, 320,  20,"(二氧化碳溶解器)现在的阀开放度"
+?endif
+
+?if SCMP $OP_SCI YES
+^L10,^F02,580,245, 320,  20,"(StayClean Inj.)现在的导电率",
+?endif
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"ち澄篈2",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,^F01,120, 80, 180,  20,"ち澄秨﹍丁"
+!^L01,^F01, 30, 70,150, 20,"Estimated finish"
+!^L01,^F01, 30,100,200, 20,"Process completed"
+^L02,^F01,120,110, 180,  20,"ち澄挡箇﹚丁"
+^L03,^F01,120,140, 180,  20,"ち澄秈甶猵"
+
+^L04,^F01,580, 80, 205,  20,"禸锣硉"
+^L06,^F01,580,140, 250,  20,"X禸硉"
+
+?if SCMP $OP_CDU YES
+^L07,^F01,580,175, 320,  20,"(て阂坊秆竟)瞷筿瞯"
+^L08,^F01,1000,175, 155,  20,"Mcm",
+^L09,^F01,580,210, 320,  20,"(て阂坊秆竟)瞷恢秨"
+?endif
+
+?if SCMP $OP_SCI YES
+^L10,^F02,580,245, 320,  20,"(StayClean Inj.)瞷筿旧瞯",
+?endif
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"目泼 胶抛捞磐胶２",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,^F01,120, 80, 180,  20,"目泼 矫累矫埃"
+!^L01,^F01, 30, 70,150, 20,"Estimated finish"
+!^L01,^F01, 30,100,200, 20,"Process completed"
+^L02,^F01,120,110, 180,  20,"目泼 辆丰抗沥"
+^L03,^F01,120,140, 180,  20,"目泼 柳么惑炔"
+
+^L04,^F01,580, 80, 205,  20,"胶巧甸 雀傈荐"
+^L06,^F01,580,140, 250,  20,"X绵 加档"
+
+?if SCMP $OP_CDU YES
+^L07,^F01,580,175, 320,  20,"(CO2牢璃飘) 泅犁狼 历亲摹"
+^L08,^F01,1000,175, 155,  20,"Mヘcm",
+^L09,^F01,580,210, 320,  20,"(CO2牢璃飘) 泅犁狼 闺宏阿档"
+?endif
+
+?if SCMP $OP_SCI YES
+^L10,^F02,580,245, 320,  20,"(胶抛捞努赴 牢璃飘) 泅犁狼 档傈啦",
+?endif
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Cut Status2",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,^F01,120, 80, 180,  20,"Start at"
+!^L01,^F01, 30, 70,150, 20,"Estimated finish"
+!^L01,^F01, 30,100,200, 20,"Process completed"
+^L02,^F01,120,110, 180,  20,"Cutting finish"
+^L03,^F01,120,140, 180,  20,"Process completed"
+
+^L04,^F01,580, 80, 205,  20,"Spindle revolution"
+^L06,^F01,580,140, 250,  20,"X axis speed"
+
+?if SCMP $OP_CDU YES
+^L07,^F01,580,175, 320,  20,"(CO2inj.) Current Resistivity"
+^L08,^F01,1000,175, 155,  20,"M兌cm",
+^L09,^F01,580,210, 320,  20,"(CO2inj.) Current Valve Open"
+?endif
+
+?if SCMP $OP_SCI YES
+^L10,^F02,580,245, 320,  20,"(SC inj.) Current Conduct",
+?endif
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!^B11,^F02,872, 20,134, 70,"Start",,Start.bmp
+!^B12,^F02,872,100,134, 70,"Stop",,Stop.bmp
+!^B13,^F02,872,180,134, 70,"",
+!^B14,^F02,872,260,134, 70,"",
+!^B15,^F02,872,340,134, 70,"Enter",
+!Exit
+^B16,^F02,1118,596, 134,  70,"",,1216
+
+!^L01,^F01, 30, 40,150, 20,"Start at"
+^T01,^L01,300, 75, 180,  25,TM_CUT_STR,S,9,*,2,,,,,
+!^L01,^F01, 30, 70,150, 20,"Estimated finish"
+!^T01,^F01,250, 60,150, 25,TM_FULL_END,S,9,*,2,,,,,
+!^L01,^F01, 30,100,200, 20,"Process completed"
+!^M01,^F01,250, 90,150, 25,TM_FULL_PAR_S,2,0,0,100,PEEK,TM_FULL_PAR,"NYL",0,"NBK",1,100,"NYL",100,"NYL",4,
+!^L01,^F01, 30, 70,200, 20,"Cutting finish"
+^T02,^L02,300,105, 180, 25,TM_CUT_END,S,9,*,2,,,,,
+!^L01,^F01, 30,100,200, 20,"Process completed"
+^M01,^L03,300,135,150, 25,TM_CUT_PAR_S,2,0,0,100,PEEK,TM_CUT_PAR,"NYL",0,"NBK",1,100,"NYL",100,"NYL",4,
+
+!^L01,^F01,430, 40,220, 20,"Spindle revolution   Z1:"
+^L01,^F02,800, 80,  45,  20,"Z1:"
+^T01,^F01,835, 70, 100,  25,DCBL_REV,N,5,*,2,,,,,
+^L01,^F01,945, 80,  55,  20,"/min"
+^L01,^F01,800,110,  45,  20,"Z2:"
+^T01,^F01,835,100, 100,  25,DCBL_REV2,N,5,*,2,,,,,
+^L01,^F01,945,110,  55,  20,"/min"
+!^L01,^F01,430,100,220, 20,"X axis speed"
+^T01,^F01,835,130, 100,  25,X_CUR_SPEED,N,7.3,MM,2,,,,,
+^L01,^F01,945,140,  65,  20,MMS[0]
+
+?if SCMP $OP_CDU YES
+^T04,^F01,890,170, 100,  25,CDU_UNITSTAT[2],N,5.2,1000,2,,RYL,,,
+^T04,^F01,890,205, 100,  25,CDU_UNITSTAT[3],N,4,*,2,,RYL,,,
+^L01,^F01,1000,210, 155,  20,"%",
+?endif
+
+?if SCMP $OP_SCI YES
+^T05,^F01,890,240, 100,  25,SCI_N_PARAM[2],N,5.1,10,2,,RYL,,,
+^L01,^F01,1000,245, 155,  20,"uS/cm",
+?endif
+
+@FKEY
+^*54,MENU CUTSTAT.SDF
+
+^B16,=^*54
+
+@LOOP
+
+@END

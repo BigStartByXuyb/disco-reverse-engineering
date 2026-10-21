@@ -1,0 +1,66 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=BASIC.SDM
+INCLUDE=$INC_INDEX_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+
+NSET RECHANF 0
+%%5 CmdToIPU "wndset hide" , %%5 livestop
+DLLNORTN TargetViewDll ExitTargetView
+
+%%6 SetDirPanel		! DirectÉ{É^Éì
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE  *01
+DISABLE *02,*03,*04,*05,*06,*07,*08,*09,*10
+
+ENABLE	*13,*16
+DISABLE	*11,*12,*14,*15,*17,*18,*19,*20
+
+ENABLE *56
+DISABLE *54,*55
+DISABLE ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"ÉGÉâÅ[ÉäÉJÉoÉäÅ[   (î¿ëó)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"π ’œ≈≈≥˝£®∞·‘À£©",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"¨GªŸ±∆∞£°]∑hπB°^",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"ø°∑Ø ∏Æƒøπˆ∏Æ   (π›º€)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Error Recovery   (Handling)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!Continue,F1
+^B01,^F01,110, 80, 160, 160,"",,30220,1001
+
+!Start/Stop
+^B11,^F02,1118, 50, 134,  70,"",,1217
+
+?if %%0 DBGCheck "CST"
+?if NCMP #PICK_VAC_ENABLE 1
+^B20,^F02,1118,206, 134,  70,"",,25105
+?endif
+?if NCMP #PT_VAC_ENABLE 1
+^B21,^F02,1118,284, 134,  70,"",,25040
+?endif
+?endif
+
+@FKEY
+^*01,NSET RECHANF 1 ,%%0 LogW "ERRRCV handling_2 F1:Continue", MENU $ERRSDF
+^*56,%%0 LogW "ERRRCV handling_2 StartStop",NSET START_STOP 1
+^B01,=^*01
+^B11,=^*56
+^B20,%%0 RunCmd "COMMON PICK_VAC" 
+^B21,%%0 RunCmd "COMMON PT_VAC"
+
+@END

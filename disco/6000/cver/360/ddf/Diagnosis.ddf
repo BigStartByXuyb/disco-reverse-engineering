@@ -1,0 +1,85 @@
+;自己診断機能に関するデータ #define _SELF_DIAGNOSIS
+
+DX_PATH = "D:\TEMP\SELFDIAG\" $Now																; 自己診断	ファイル保存先ルートパス
+DX_AXIS_PATHX = "D:\TEMP\SELFDIAG\AXIS\X\" $Now													; 自己診断	X軸  データファイル保存先パス
+DX_AXIS_PATHY = "D:\TEMP\SELFDIAG\AXIS\Y\" $Now													; 自己診断	Y軸  データファイル保存先パス
+DX_AXIS_PATHV = "D:\TEMP\SELFDIAG\AXIS\V\" $Now													; 自己診断	V軸  データファイル保存先パス
+DX_AXIS_PATHZ = "D:\TEMP\SELFDIAG\AXIS\Z\" $Now													; 自己診断	Z軸  データファイル保存先パス
+DX_AXIS_PATHW = "D:\TEMP\SELFDIAG\AXIS\W\" $Now													; 自己診断	W軸  データファイル保存先パス
+DX_AXIS_PATHSCALE = "D:\TEMP\SELFDIAG\AXIS\SCALE\" $Now											; 自己診断	SCALEデータファイル保存先パス(Y1軸)
+DX_AXIS_PATHSCALE2 = "D:\TEMP\SELFDIAG\AXIS\SCALE2\" $Now										; 自己診断	SCALEデータファイル保存先パス(Y2軸)
+DX_AXIS_HPATH = "D:\TEMP\SELFDIAG\AXIS\HISTORY\" $Now											; 自己診断	HISTORYファイル保存先パス
+DX_AXIS_PATHPARAM = "D:\TEMP\SELFDIAG\AXIS\PARAM\" $Now											; 自己診断	PARAM  ファイル保存先パス
+
+DX_LASTDATE[10] = {"","","","","","","","","",""} $Now											; 自己診断	最終診断日時（YYYY/MM/DD HH:MM）
+DX_RES[10] = {"","","","","","","","","",""} $Now												; 自己診断	結果(OK,ALERT,ERROR)
+DX_MANU[10] = {0,0,0,0,0,0,0,0,0,0} $Now														; 自己診断	マニュアル実行するかどうか(1:する、0:しない)
+DX_SCHE[10] = {0,0,0,0,0,0,0,0,0,0} $Now														; 自己診断	定期実行するかどうか（1:する、0：しない）
+DX_ITVL[10] = {0,0,0,0,0,0,0,0,0,0} $Now														; 自己診断	定期実行の実行間隔（日）
+
+DIAG_DISTANCE[20] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now								; 自己診断	移動距離
+DIAG_REP_NUM[20] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now								; 自己診断	繰り返し回数
+DIAG_SEQ_F[20] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now									; 自己診断	速度フラグ
+DIAG_ONLY_F[20] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now								; 自己診断	速度フラグ
+DIAG_DIR_REV[20] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now								; 自己診断	逆方向フラグ
+DIAG_EXE_SPD[20] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now								; 自己診断	実施速度
+DIAG_SPD_X[10] = {0,0,0,0,0,0,0,0,0,0} $Now														; 自己診断	速度 X
+DIAG_SPD_Y[10] = {0,0,0,0,0,0,0,0,0,0} $Now														; 自己診断	速度 Y
+DIAG_SPD_V[10] = {0,0,0,0,0,0,0,0,0,0} $Now														; 自己診断	速度 V
+DIAG_SPD_Z[10] = {0,0,0,0,0,0,0,0,0,0} $Now														; 自己診断	速度 Z
+DIAG_SPD_W[10] = {0,0,0,0,0,0,0,0,0,0} $Now														; 自己診断	速度 W
+;不要		DIAG_SPD_T[10] = {0,0,0,0,0,0,0,0,0,0} $Now											; 自己診断	速度 T
+
+DX_AXIS_WRN_THR[20] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now							; 自己診断	
+DX_AXIS_WRN_THR_DEF[20] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now						; 自己診断	
+DX_AXIS_ERR_THR[20] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now							; 自己診断	
+DX_AXIS_ERR_THR_DEF[20] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now						; 自己診断	
+DX_SCALE_WRN_THR = 0 $Now
+DX_SCALE_WRN_THR_DEF = 0 $Now
+DX_SCALE_ERR_THR = 0 $Now
+DX_SCALE_ERR_THR_DEF = 0 $Now
+
+DIAG_AUTO_MEAS = 0 $Now																			; 自己診断	測定タイミング(0:しない / 1:イニシャル時)
+DIAG_AUTO_INTERVAL[20] = {30,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now						; 自己診断	測定間隔(日)
+DIAG_AUTO_TRQ_RES[20] = {"","","","","","","","","","","","","","","","","","","",""} $Now		; 自己診断	自動測定の結果(トルク診断)
+DIAG_AUTO_SCL_RES = "" $Now																		; 自己診断	自動測定の結果(スケール診断)
+
+DIAG_SCALE_AUTOMEAS = 0 $Now																	; 自己診断	スケール汚れ診断 フルオート前測定(0:無効 / 1:有効)
+DIAG_SCALE_AUTOCHK = 0 $Now																		; 自己診断	スケール汚れ診断 エラー表示(0:無効 / 1:有効)
+
+DIAG_AXIS_AUTOCHK = 0 $Now																		; 自己診断	軸トルク診断 エラー表示(0:無効 / 1:有効)
+
+DX_AXIS_VVALUE_DEF[20] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} $Now							; 自己診断	基準コンディションスコア
+;不要		DX_SPNDL_PATH = "" $Now																; 自己診断	
+;不要		DX_SPNDL_HPATH = "" $Now															; 自己診断	
+DX_SCALE_VVALUE_DEF = 0 $Now																	; 自己診断	
+
+;不要		DX_SPNDL_WRN_THR[2] = {0,0} $Now													; ｽﾋﾟﾝﾄﾞﾙ
+;不要		DX_SPNDL_WRN_THR_DEF[2] = {0,0} $Now												; ｽﾋﾟﾝﾄﾞﾙ
+;不要		DX_SPNDL_ERR_THR[2] = {0,0} $Now													; ｽﾋﾟﾝﾄﾞﾙ
+;不要		DX_SPNDL_ERR_THR_DEF[2] = {0,0} $Now												; ｽﾋﾟﾝﾄﾞﾙ
+;不要		DX_SPNDL_PRES_THR[2] = {0,0} $Now													; ｽﾋﾟﾝﾄﾞﾙ
+;不要		DX_BCNZL_WRN_LWTHR[2] = {0,0} $Now													; ﾉｽﾞﾙ
+;不要		DX_BCNZL_WRN_LWTHR_DEF[2] = {0,0} $Now												; ﾉｽﾞﾙ
+;不要		DX_BCNZL_ERR_LWTHR[2] = {0,0} $Now													; ﾉｽﾞﾙ
+;不要		DX_BCNZL_ERR_LWTHR_DEF[2] = {0,0} $Now												; ﾉｽﾞﾙ
+;不要		DX_SHNZL_WRN_LWTHR[2] = {0,0} $Now													; ﾉｽﾞﾙ
+;不要		DX_SHNZL_WRN_LWTHR_DEF[2] = {0,0} $Now												; ﾉｽﾞﾙ
+;不要		DX_SHNZL_ERR_LWTHR[2] = {0,0} $Now													; ﾉｽﾞﾙ
+;不要		DX_SHNZL_ERR_LWTHR_DEF[2] = {0,0} $Now												; ﾉｽﾞﾙ
+;不要		DX_BCNZL_WRN_UPTHR[2] = {0,0} $Now													; ﾉｽﾞﾙ
+;不要		DX_BCNZL_WRN_UPTHR_DEF[2] = {0,0} $Now												; ﾉｽﾞﾙ
+;不要		DX_BCNZL_ERR_UPTHR[2] = {0,0} $Now													; ﾉｽﾞﾙ
+;不要		DX_BCNZL_ERR_UPTHR_DEF[2] = {0,0} $Now												; ﾉｽﾞﾙ
+;不要		DX_SHNZL_WRN_UPTHR[2] = {0,0} $Now													; ﾉｽﾞﾙ
+;不要		DX_SHNZL_WRN_UPTHR_DEF[2] = {0,0} $Now												; ﾉｽﾞﾙ
+;不要		DX_SHNZL_ERR_UPTHR[2] = {0,0} $Now													; ﾉｽﾞﾙ
+;不要		DX_SHNZL_ERR_UPTHR_DEF[2] = {0,0} $Now												; ﾉｽﾞﾙ
+;不要		DX_NZL_PATH = "" $Now																; ﾉｽﾞﾙ
+;不要		DX_NZL_REV[2] = {0,0} $Now															; ﾉｽﾞﾙ　スピンドル回転数
+;不要		DX_NZLBCFLOW[2] = {0,0} $Now														; ﾉｽﾞﾙ　ブレードクーラー流量
+;不要		DX_NZLSHFLOW[2] = {0,0} $Now														; ﾉｽﾞﾙ　シャワー流量
+;不要		DX_NZLFLOWMARGIN = 0 $Now															; ﾉｽﾞﾙ　切削水流量許容幅
+;不要		DX_NZL_WAIT_TIME = 0 $Now															; ﾉｽﾞﾙ　切削水落ち着き待ち時間
+;不要		DX_NZL_MES_TIME = 0 $Now															; ﾉｽﾞﾙ　測定時間
+;不要		DX_NZL_DETAIL = 0 $Now																; ﾉｽﾞﾙ　詳細データを削除するかどうか

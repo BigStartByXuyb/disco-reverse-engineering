@@ -1,0 +1,57 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>E0019: 淨化氣供給壓力不足<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>檢出內容</h4></th>
+				<td width="500">潔淨空氣的供給壓力低於傳感器臨界值設定畫面［6.6］的潔淨空氣壓力下限值</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>檢測時機</h4></th>
+				<td width="500">常時檢測</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>檢出後機器的動作</h4></th>
+				<td width="500">Z軸退避到上端，主軸停止旋轉。<br/>X軸返回到顯微鏡下。Y、θ軸減速停止。切割水停止。</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>異常內容及<br/>確認部位</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">異常情況</th>
+							<th width="150">原因</th>
+							<th width="150">處理</th>
+						</tr>
+						<tr>
+							<td rowspan="2">當供給的潔淨空氣壓力低於潔淨空氣壓力下限值時，檢測出故障</td>
+							<td rowspan="2">供給潔淨空氣的壓力降低</td>
+							<td>確認供給的潔淨空氣壓力</td>
+						</tr>
+						<tr>
+							<td>確認潔淨空氣供給管路有無堵塞或折斷</td>
+						</tr>
+						<tr>
+							<td rowspan="2">當供給的潔淨空氣壓力在潔淨空氣壓力下限值以上時，發生故障</td>
+							<td>潔淨空氣壓力下限值不良</td>
+							<td>將潔淨空氣壓力下限值的設定值修改為0.2 MPa</td>
+						</tr>
+						<tr>
+							<td>壓力傳感器不良</td>
+							<td>更換壓力傳感器</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>故障發生後的<br/>恢復步驟</h4></th>
+				<td width="500">（1）取消警報<br/>（2）按下畫面的『傳感器』按鈕，顯示傳感器狀況畫面<br/>（3）確認潔淨空氣壓力是否為0.5 MPa<br/>（4）執行系統初始化</td>
+			</tr>
+		</table>
+	</body>
+</html>

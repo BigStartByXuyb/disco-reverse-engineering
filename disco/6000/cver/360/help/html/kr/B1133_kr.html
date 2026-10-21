@@ -1,0 +1,57 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>B1133: 투과 체크 에러입니다.（Z1）<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>검출내용</h4></th>
+				<td width="500">Z1축 비접촉셋업용 광파이버의 투과량을 체크하여 일정한 투과량 이하이면 에러가 발생한다.</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>검출 타이밍</h4></th>
+				<td width="500">비접촉셋업 동작 전에 발생</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>검출 후 기계동작</h4></th>
+				<td width="500">X,Y축은 원점으로 이동하고 알람을 표시한다.<br/>셋업 데이터값은 등록하지 않는다</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>이상 내용이나<br/>확인 사항</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">이럴 때는</th>
+							<th width="150">이런 이유로</th>
+							<th width="150">이렇게 합니다</th>
+						</tr>
+						<tr>
+							<td rowspan="4">비접촉셋업 동작을 반복해도 에러 발생</td>
+							<td>셋업 동작 중 비접촉셋업 센서부에 물기가 있으면 오검출</td>
+							<td>셋업 데이터1화면 [4.7]의『Blade blow time』、및『Blow time at NCS block』를 길게 수정한다</td>
+						</tr>
+						<tr>
+							<td>비접촉셋업 센서 오염</td>
+							<td>비접촉셋업 센서 를 청소하고 위치 맞춤 셋업을 실행한다</td>
+						</tr>
+						<tr>
+							<td>비접촉셋업 센서의 파이버가 부러짐</td>
+							<td>폐사 서비스 부문에 연락</td>
+						</tr>
+						<tr>
+							<td>셋업 보드의 전압 설정이 잘못됨</td>
+							<td>폐사 서비스 부문에 연락</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>에러 발생 후<br/>복귀 순서</h4></th>
+				<td width="500">(1)알람 캔슬<br/>(2)다시 비접촉셋업 동작을 선택한다<br/><br/>오토셋업 중<br/>(1)알람 캔슬 후 에러 리커버리（오토셋업）화면을 표시한다<br/>(2)리커버리 화면에 따라 작업을 실행한다</td>
+			</tr>
+		</table>
+	</body>
+</html>

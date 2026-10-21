@@ -1,0 +1,59 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>K1855: 刀痕宽度相对刀片厚度过小［参考刀痕检测参数］<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>检出内容</h4></th>
+				<td width="500">识别为刀痕宽度小于刀刃厚度且刀痕宽度与刀刃厚度之差大于刀痕检测Easy设定画面［3.1.8］的『刀刃厚度±』</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>检测时机</h4></th>
+				<td width="500">执行刀痕检测时</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>检出后机器的动作</h4></th>
+				<td width="500">刀痕检测停止。<br/>X轴在显微镜下待机（暂停状态）</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>异常内容及<br/>确认部位</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">异常情况</th>
+							<th width="150">原因</th>
+							<th width="150">处理</th>
+						</tr>
+						<tr>
+							<td>对画面进行确认后发现，刀痕线较窄</td>
+							<td>光量大，刀痕看上去比较窄</td>
+							<td>在暂停校正画面中按『F4』按钮，调出刀痕检测Easy设定1画面。通过『F7』按钮调出光量调整画面，对光量进行调整</td>
+						</tr>
+						<tr>
+							<td rowspan="2">对画面进行确认后没有找到刀痕线</td>
+							<td>刀片没有切入到加工物中</td>
+							<td>确认切割参数的刀片高度量</td>
+						</tr>
+						<tr>
+							<td>刀片破损</td>
+							<td>更换刀片</td>
+						</tr>
+						<tr>
+							<td>故障频繁发生</td>
+							<td>刀痕检测Easy设定画面[3.1.8]中『刀刃厚度±』值过小</td>
+							<td>修改刀痕检测Easy设定画面[3.1.8]中『刀刃厚度±』值</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>错误发生后的<br/>恢复步骤</h4></th>
+				<td width="500">（1）取消警报后显示故障排除（刀痕检测）画面<br/>（2）依照故障排除画面的指示进行作业</td>
+			</tr>
+		</table>
+	</body>
+</html>

@@ -1,0 +1,50 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>V0502: カセットにワークがありません。<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>検出内容</h4></th>
+				<td width="500">フレームをクランプ時に、クランプNGセンサに入力があった</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>検出のタイミング</h4></th>
+				<td width="500">ロード時にフレーム有／無センサにてフレームを検出したにも関わらず、ロアアームがフレームを取りに行った時にフレームをクランプできなかった場合</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>検出後の機械動作</h4></th>
+				<td width="500">ロアアームが待機位置に移動後</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>異常内容や<br/>確認箇所</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">こんなときは</th>
+							<th width="150">こんな理由で</th>
+							<th width="150">こうします</th>
+						</tr>
+						<tr>
+							<td>カセットにワークが無いのにクランプしようとした</td>
+							<td>ワーク有／無センサの誤検出</td>
+							<td>エレベータ原点位置を再調整する。<br/>弊社サービス部門に連絡</td>
+						</tr>
+						<tr>
+							<td>ワークをクランプしているのにエラーが発生する</td>
+							<td>クランプOK/NGセンサの誤検出</td>
+							<td>クランプOK/NGセンサを再調整する。<br/>弊社サービス部門に連絡</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>エラー発生後の<br/>復帰手順</h4></th>
+				<td width="500">（1）アラームキャンセル後、エラーリカバリ（搬送）画面を表示する<br/>（2）フレームが無い場合は「取り除き後続行」を、フレームがある場合は「リトライ」を選択する</td>
+			</tr>
+		</table>
+	</body>
+</html>

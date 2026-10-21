@@ -1,0 +1,1201 @@
+; MinusA5Aóp ÉpÉâÉÅÅ[É^íËã`
+; îzóÒí∑Ç≠ÅAàÍóÒÇæÇ∆ï™Ç©ÇËÇ√ÇÁÇ¢ÇÃÇ≈ÅAå¬ï Ç…íËã`ÇµÇ‹Ç∑ÅB
+; ì«ÇﬁÇ∆Ç´ÇÕÉnÉìÉhÉã1Ç≈ì«ÇÒÇ≈Ç≠ÇæÇ≥Ç¢ÅB
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; ñ≥å¯Ç»êî
+DRVPARAM__PARAM_NO[1000]	= 0 $Now
+DRVPARAM____ITEM_J[1000]	= "" $Now
+DRVPARAM____ITEM_E[1000]	= "" $Now
+DRVPARAM_DISP_TYPE[1000]	= 1 $Now
+DRVPARAM_LIMIT_STR[1000]	= "" $Now
+DRVPARAM__LIMIT_GE[1000]	= 0 $Now
+DRVPARAM__LIMIT_LE[1000]	= 0 $Now
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; ÉfÅ[É^èIí[
+DRVPARAM__PARAM_NO[148]	= -1 $Now
+
+
+DRVPARAM__PARAM_NO[000]	= 0 $Now
+DRVPARAM____ITEM_J[000]	= " 0-0     #âÒì]ï˚å¸ê›íË" $Now
+DRVPARAM____ITEM_E[000]	= " 0-0     #Rotational direction setup" $Now
+DRVPARAM_DISP_TYPE[000]	= 0 $Now
+DRVPARAM_LIMIT_STR[000]	= " 0 - 1" $Now
+DRVPARAM__LIMIT_GE[000]	= 0 $Now
+DRVPARAM__LIMIT_LE[000]	= 1 $Now
+
+DRVPARAM__PARAM_NO[001]	= 1 $Now
+DRVPARAM____ITEM_J[001]	= " 0-1     #êßå‰”∞ƒﬁê›íË" $Now
+DRVPARAM____ITEM_E[001]	= " 0-1     #Control mode setup" $Now
+DRVPARAM_DISP_TYPE[001]	= 0 $Now
+DRVPARAM_LIMIT_STR[001]	= " 0 or 6" $Now
+DRVPARAM__LIMIT_GE[001]	= -2147483648 $Now
+DRVPARAM__LIMIT_LE[001]	= 2147483647 $Now
+
+DRVPARAM__PARAM_NO[002]	= 2 $Now
+DRVPARAM____ITEM_J[002]	= " 0-2     #ÿ±Ÿ¿≤—µ∞ƒ¡≠∞∆›∏ﬁê›íË" $Now
+DRVPARAM____ITEM_E[002]	= " 0-2     #Real-time auto tuning setup" $Now
+DRVPARAM_DISP_TYPE[002]	= 0 $Now
+DRVPARAM_LIMIT_STR[002]	= " 0 - 6" $Now
+DRVPARAM__LIMIT_GE[002]	= 0 $Now
+DRVPARAM__LIMIT_LE[002]	= 6 $Now
+
+DRVPARAM__PARAM_NO[003]	= 3 $Now
+DRVPARAM____ITEM_J[003]	= " 0-3     #ÿ±Ÿ¿≤—µ∞ƒ¡≠∞∆›∏ﬁã@äBçÑê´ê›íË" $Now
+DRVPARAM____ITEM_E[003]	= " 0-3     #Machine stiffness at real-time auto tuning" $Now
+DRVPARAM_DISP_TYPE[003]	= 0 $Now
+DRVPARAM_LIMIT_STR[003]	= " 0 - 31" $Now
+DRVPARAM__LIMIT_GE[003]	= 0 $Now
+DRVPARAM__LIMIT_LE[003]	= 31 $Now
+
+DRVPARAM__PARAM_NO[004]	= 4 $Now
+DRVPARAM____ITEM_J[004]	= " 0-4     #≤≈∞º¨î‰" $Now
+DRVPARAM____ITEM_E[004]	= " 0-4     #Inertia ratio" $Now
+DRVPARAM_DISP_TYPE[004]	= 0 $Now
+DRVPARAM_LIMIT_STR[004]	= " 0 - 10000" $Now
+DRVPARAM__LIMIT_GE[004]	= 0 $Now
+DRVPARAM__LIMIT_LE[004]	= 10000 $Now
+
+DRVPARAM__PARAM_NO[005]	= 8 $Now
+DRVPARAM____ITEM_J[005]	= " 0-8     #”∞¿ÇPâÒì]Ç†ÇΩÇËéwóﬂ ﬂŸΩêî" $Now
+DRVPARAM____ITEM_E[005]	= " 0-8     #Command pulse counts per motor revolution" $Now
+DRVPARAM_DISP_TYPE[005]	= 0 $Now
+DRVPARAM_LIMIT_STR[005]	= " 0 - 1048576" $Now
+DRVPARAM__LIMIT_GE[005]	= 0 $Now
+DRVPARAM__LIMIT_LE[005]	= 1048576 $Now
+
+DRVPARAM__PARAM_NO[006]	= 9 $Now
+DRVPARAM____ITEM_J[006]	= " 0-9     #ìdéq∑ﬁ±ï™éq" $Now
+DRVPARAM____ITEM_E[006]	= " 0-9     #Numerator of electronic gear" $Now
+DRVPARAM_DISP_TYPE[006]	= 0 $Now
+DRVPARAM_LIMIT_STR[006]	= " 0 - 1073741824" $Now
+DRVPARAM__LIMIT_GE[006]	= 0 $Now
+DRVPARAM__LIMIT_LE[006]	= 1073741824 $Now
+
+DRVPARAM__PARAM_NO[007]	= 10 $Now
+DRVPARAM____ITEM_J[007]	= " 0-10    #ìdéq∑ﬁ±ï™ïÍ" $Now
+DRVPARAM____ITEM_E[007]	= " 0-10    #Denominator of electronic gear" $Now
+DRVPARAM_DISP_TYPE[007]	= 0 $Now
+DRVPARAM_LIMIT_STR[007]	= " 1 - 1073741824" $Now
+DRVPARAM__LIMIT_GE[007]	= 1 $Now
+DRVPARAM__LIMIT_LE[007]	= 1073741824 $Now
+
+DRVPARAM__PARAM_NO[008]	= 11 $Now
+DRVPARAM____ITEM_J[008]	= " 0-11    #”∞¿ÇPâÒì]Ç†ÇΩÇËèoóÕ ﬂŸΩêî" $Now
+DRVPARAM____ITEM_E[008]	= " 0-11    #Output pulse counts per motor revolution" $Now
+DRVPARAM_DISP_TYPE[008]	= 0 $Now
+DRVPARAM_LIMIT_STR[008]	= " 1 - 262144" $Now
+DRVPARAM__LIMIT_GE[008]	= 1 $Now
+DRVPARAM__LIMIT_LE[008]	= 262144 $Now
+
+DRVPARAM__PARAM_NO[009]	= 12 $Now
+DRVPARAM____ITEM_J[009]	= " 0-12    # ﬂŸΩèoóÕò_óùîΩì]" $Now
+DRVPARAM____ITEM_E[009]	= " 0-12    #Reversal of pulse output logic" $Now
+DRVPARAM_DISP_TYPE[009]	= 0 $Now
+DRVPARAM_LIMIT_STR[009]	= " 0 - 3" $Now
+DRVPARAM__LIMIT_GE[009]	= 0 $Now
+DRVPARAM__LIMIT_LE[009]	= 3 $Now
+
+DRVPARAM__PARAM_NO[010]	= 13 $Now
+DRVPARAM____ITEM_J[010]	= " 0-13    #ëÊÇPƒŸ∏ÿ–Øƒ" $Now
+DRVPARAM____ITEM_E[010]	= " 0-13    #1st torque limit" $Now
+DRVPARAM_DISP_TYPE[010]	= 0 $Now
+DRVPARAM_LIMIT_STR[010]	= " 0 - 500" $Now
+DRVPARAM__LIMIT_GE[010]	= 0 $Now
+DRVPARAM__LIMIT_LE[010]	= 500 $Now
+
+DRVPARAM__PARAM_NO[011]	= 14 $Now
+DRVPARAM____ITEM_J[011]	= " 0-14    #à íuïŒç∑âﬂëÂê›íË" $Now
+DRVPARAM____ITEM_E[011]	= " 0-14    #Position deviation excess setup" $Now
+DRVPARAM_DISP_TYPE[011]	= 0 $Now
+DRVPARAM_LIMIT_STR[011]	= " 0 - 134217728" $Now
+DRVPARAM__LIMIT_GE[011]	= 0 $Now
+DRVPARAM__LIMIT_LE[011]	= 134217728 $Now
+
+DRVPARAM__PARAM_NO[012]	= 15 $Now
+DRVPARAM____ITEM_J[012]	= " 0-15    #±Ãﬁøÿ≠∞ƒê›íË" $Now
+DRVPARAM____ITEM_E[012]	= " 0-15    #Absolute setup" $Now
+DRVPARAM_DISP_TYPE[012]	= 0 $Now
+DRVPARAM_LIMIT_STR[012]	= " 0 - 2" $Now
+DRVPARAM__LIMIT_GE[012]	= 0 $Now
+DRVPARAM__LIMIT_LE[012]	= 2 $Now
+
+DRVPARAM__PARAM_NO[013]	= 16 $Now
+DRVPARAM____ITEM_J[013]	= " 0-16    #âÒê∂íÔçRäOïtÇØê›íË" $Now
+DRVPARAM____ITEM_E[013]	= " 0-16    #External regenerative resistor setup" $Now
+DRVPARAM_DISP_TYPE[013]	= 0 $Now
+DRVPARAM_LIMIT_STR[013]	= " 0 - 3" $Now
+DRVPARAM__LIMIT_GE[013]	= 0 $Now
+DRVPARAM__LIMIT_LE[013]	= 3 $Now
+
+DRVPARAM__PARAM_NO[014]	= 17 $Now
+DRVPARAM____ITEM_J[014]	= " 0-17    #äOïtÇØâÒê∂íÔçRïââ◊ó¶ëIë" $Now
+DRVPARAM____ITEM_E[014]	= " 0-17    #Load factor of external regenerative resistor" $Now
+DRVPARAM_DISP_TYPE[014]	= 0 $Now
+DRVPARAM_LIMIT_STR[014]	= " 0 - 4" $Now
+DRVPARAM__LIMIT_GE[014]	= 0 $Now
+DRVPARAM__LIMIT_LE[014]	= 4 $Now
+
+DRVPARAM__PARAM_NO[015]	= 1000 $Now
+DRVPARAM____ITEM_J[015]	= " 1-0     #ëÊÇPà íuŸ∞Ãﬂπﬁ≤›" $Now
+DRVPARAM____ITEM_E[015]	= " 1-0     #1st gain of position loop" $Now
+DRVPARAM_DISP_TYPE[015]	= 0 $Now
+DRVPARAM_LIMIT_STR[015]	= " 0 - 30000" $Now
+DRVPARAM__LIMIT_GE[015]	= 0 $Now
+DRVPARAM__LIMIT_LE[015]	= 30000 $Now
+
+DRVPARAM__PARAM_NO[016]	= 1001 $Now
+DRVPARAM____ITEM_J[016]	= " 1-1     #ëÊÇPë¨ìxŸ∞Ãﬂπﬁ≤›" $Now
+DRVPARAM____ITEM_E[016]	= " 1-1     #1st gain of velocity loop" $Now
+DRVPARAM_DISP_TYPE[016]	= 0 $Now
+DRVPARAM_LIMIT_STR[016]	= " 1 - 32767" $Now
+DRVPARAM__LIMIT_GE[016]	= 1 $Now
+DRVPARAM__LIMIT_LE[016]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[017]	= 1002 $Now
+DRVPARAM____ITEM_J[017]	= " 1-2     #ëÊÇPë¨ìxŸ∞Ãﬂêœï™éûíËêî" $Now
+DRVPARAM____ITEM_E[017]	= " 1-2     #1st time constant of velocity loop integration" $Now
+DRVPARAM_DISP_TYPE[017]	= 0 $Now
+DRVPARAM_LIMIT_STR[017]	= " 1 - 10000" $Now
+DRVPARAM__LIMIT_GE[017]	= 1 $Now
+DRVPARAM__LIMIT_LE[017]	= 10000 $Now
+
+DRVPARAM__PARAM_NO[018]	= 1003 $Now
+DRVPARAM____ITEM_J[018]	= " 1-3     #ëÊÇPë¨ìxåüèoÃ®Ÿ¿" $Now
+DRVPARAM____ITEM_E[018]	= " 1-3     #1st filter of speed detection" $Now
+DRVPARAM_DISP_TYPE[018]	= 0 $Now
+DRVPARAM_LIMIT_STR[018]	= " 0 - 5" $Now
+DRVPARAM__LIMIT_GE[018]	= 0 $Now
+DRVPARAM__LIMIT_LE[018]	= 5 $Now
+
+DRVPARAM__PARAM_NO[019]	= 1004 $Now
+DRVPARAM____ITEM_J[019]	= " 1-4     #ëÊÇPƒŸ∏Ã®Ÿ¿éûíËêî" $Now
+DRVPARAM____ITEM_E[019]	= " 1-4     #1st time constant of torque filter" $Now
+DRVPARAM_DISP_TYPE[019]	= 0 $Now
+DRVPARAM_LIMIT_STR[019]	= " 0 - 2500" $Now
+DRVPARAM__LIMIT_GE[019]	= 0 $Now
+DRVPARAM__LIMIT_LE[019]	= 2500 $Now
+
+DRVPARAM__PARAM_NO[020]	= 1005 $Now
+DRVPARAM____ITEM_J[020]	= " 1-5     #ëÊÇQà íuŸ∞Ãﬂπﬁ≤›" $Now
+DRVPARAM____ITEM_E[020]	= " 1-5     #2nd gain of position loop" $Now
+DRVPARAM_DISP_TYPE[020]	= 0 $Now
+DRVPARAM_LIMIT_STR[020]	= " 0 - 30000" $Now
+DRVPARAM__LIMIT_GE[020]	= 0 $Now
+DRVPARAM__LIMIT_LE[020]	= 30000 $Now
+
+DRVPARAM__PARAM_NO[021]	= 1006 $Now
+DRVPARAM____ITEM_J[021]	= " 1-6     #ëÊÇQë¨ìxŸ∞Ãﬂπﬁ≤›" $Now
+DRVPARAM____ITEM_E[021]	= " 1-6     #2nd gain of velocity loop" $Now
+DRVPARAM_DISP_TYPE[021]	= 0 $Now
+DRVPARAM_LIMIT_STR[021]	= " 1 - 32767" $Now
+DRVPARAM__LIMIT_GE[021]	= 1 $Now
+DRVPARAM__LIMIT_LE[021]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[022]	= 1007 $Now
+DRVPARAM____ITEM_J[022]	= " 1-7     #ëÊÇQë¨ìxŸ∞Ãﬂêœï™éûíËêî" $Now
+DRVPARAM____ITEM_E[022]	= " 1-7     #2nd time constant of velocity loop integration" $Now
+DRVPARAM_DISP_TYPE[022]	= 0 $Now
+DRVPARAM_LIMIT_STR[022]	= " 1 - 10000" $Now
+DRVPARAM__LIMIT_GE[022]	= 1 $Now
+DRVPARAM__LIMIT_LE[022]	= 10000 $Now
+
+DRVPARAM__PARAM_NO[023]	= 1008 $Now
+DRVPARAM____ITEM_J[023]	= " 1-8     #ëÊÇQë¨ìxåüèoÃ®Ÿ¿" $Now
+DRVPARAM____ITEM_E[023]	= " 1-8     #2nd filter of speed detection" $Now
+DRVPARAM_DISP_TYPE[023]	= 0 $Now
+DRVPARAM_LIMIT_STR[023]	= " 0 - 5" $Now
+DRVPARAM__LIMIT_GE[023]	= 0 $Now
+DRVPARAM__LIMIT_LE[023]	= 5 $Now
+
+DRVPARAM__PARAM_NO[024]	= 1009 $Now
+DRVPARAM____ITEM_J[024]	= " 1-9     #ëÊÇQƒŸ∏Ã®Ÿ¿éûíËêî" $Now
+DRVPARAM____ITEM_E[024]	= " 1-9     #2nd time constant of torque filter" $Now
+DRVPARAM_DISP_TYPE[024]	= 0 $Now
+DRVPARAM_LIMIT_STR[024]	= " 0 - 2500" $Now
+DRVPARAM__LIMIT_GE[024]	= 0 $Now
+DRVPARAM__LIMIT_LE[024]	= 2500 $Now
+
+DRVPARAM__PARAM_NO[025]	= 1010 $Now
+DRVPARAM____ITEM_J[025]	= " 1-10    #ë¨ìxÃ®∞ƒﬁÃ´‹∞ƒﬁπﬁ≤›" $Now
+DRVPARAM____ITEM_E[025]	= " 1-10    #Velocity feed forward gain" $Now
+DRVPARAM_DISP_TYPE[025]	= 0 $Now
+DRVPARAM_LIMIT_STR[025]	= " 0 - 2000" $Now
+DRVPARAM__LIMIT_GE[025]	= 0 $Now
+DRVPARAM__LIMIT_LE[025]	= 2000 $Now
+
+DRVPARAM__PARAM_NO[026]	= 1011 $Now
+DRVPARAM____ITEM_J[026]	= " 1-11    #ë¨ìxÃ®∞ƒﬁÃ´‹∞ƒﬁÃ®Ÿ¿" $Now
+DRVPARAM____ITEM_E[026]	= " 1-11    #Velocity feed forward filter" $Now
+DRVPARAM_DISP_TYPE[026]	= 0 $Now
+DRVPARAM_LIMIT_STR[026]	= " 0 - 6400" $Now
+DRVPARAM__LIMIT_GE[026]	= 0 $Now
+DRVPARAM__LIMIT_LE[026]	= 6400 $Now
+
+DRVPARAM__PARAM_NO[027]	= 1012 $Now
+DRVPARAM____ITEM_J[027]	= " 1-12    #ƒŸ∏Ã®∞ƒﬁÃ´‹∞ƒﬁπﬁ≤›" $Now
+DRVPARAM____ITEM_E[027]	= " 1-12    #Torque feed forward gain" $Now
+DRVPARAM_DISP_TYPE[027]	= 0 $Now
+DRVPARAM_LIMIT_STR[027]	= " 0 - 2000" $Now
+DRVPARAM__LIMIT_GE[027]	= 0 $Now
+DRVPARAM__LIMIT_LE[027]	= 2000 $Now
+
+DRVPARAM__PARAM_NO[028]	= 1013 $Now
+DRVPARAM____ITEM_J[028]	= " 1-13    #ƒŸ∏Ã®∞ƒﬁÃ´‹∞ƒﬁÃ®Ÿ¿" $Now
+DRVPARAM____ITEM_E[028]	= " 1-13    #Torque feed forward filter" $Now
+DRVPARAM_DISP_TYPE[028]	= 0 $Now
+DRVPARAM_LIMIT_STR[028]	= " 0 - 6400" $Now
+DRVPARAM__LIMIT_GE[028]	= 0 $Now
+DRVPARAM__LIMIT_LE[028]	= 6400 $Now
+
+DRVPARAM__PARAM_NO[029]	= 1014 $Now
+DRVPARAM____ITEM_J[029]	= " 1-14    #ëÊÇQπﬁ≤›ê›íË" $Now
+DRVPARAM____ITEM_E[029]	= " 1-14    #2nd gain setup" $Now
+DRVPARAM_DISP_TYPE[029]	= 0 $Now
+DRVPARAM_LIMIT_STR[029]	= " 0 - 1" $Now
+DRVPARAM__LIMIT_GE[029]	= 0 $Now
+DRVPARAM__LIMIT_LE[029]	= 1 $Now
+
+DRVPARAM__PARAM_NO[030]	= 1015 $Now
+DRVPARAM____ITEM_J[030]	= " 1-15    #à íuêßå‰êÿë÷”∞ƒﬁ" $Now
+DRVPARAM____ITEM_E[030]	= " 1-15    #Mode of position control switching" $Now
+DRVPARAM_DISP_TYPE[030]	= 0 $Now
+DRVPARAM_LIMIT_STR[030]	= " 0 - 10" $Now
+DRVPARAM__LIMIT_GE[030]	= 0 $Now
+DRVPARAM__LIMIT_LE[030]	= 10 $Now
+
+DRVPARAM__PARAM_NO[031]	= 1016 $Now
+DRVPARAM____ITEM_J[031]	= " 1-16    #à íuêßå‰êÿë÷íxâÑéûä‘" $Now
+DRVPARAM____ITEM_E[031]	= " 1-16    #Delay time of position control switching" $Now
+DRVPARAM_DISP_TYPE[031]	= 0 $Now
+DRVPARAM_LIMIT_STR[031]	= " 0 - 10000" $Now
+DRVPARAM__LIMIT_GE[031]	= 0 $Now
+DRVPARAM__LIMIT_LE[031]	= 10000 $Now
+
+DRVPARAM__PARAM_NO[032]	= 1017 $Now
+DRVPARAM____ITEM_J[032]	= " 1-17    #à íuêßå‰êÿë÷⁄ÕﬁŸ" $Now
+DRVPARAM____ITEM_E[032]	= " 1-17    #Level of position control switching" $Now
+DRVPARAM_DISP_TYPE[032]	= 0 $Now
+DRVPARAM_LIMIT_STR[032]	= " 0 - 20000" $Now
+DRVPARAM__LIMIT_GE[032]	= 0 $Now
+DRVPARAM__LIMIT_LE[032]	= 20000 $Now
+
+DRVPARAM__PARAM_NO[033]	= 1018 $Now
+DRVPARAM____ITEM_J[033]	= " 1-18    #à íuêßå‰êÿë÷ÀΩ√ÿºΩ" $Now
+DRVPARAM____ITEM_E[033]	= " 1-18    #Hysteresis at position control switching" $Now
+DRVPARAM_DISP_TYPE[033]	= 0 $Now
+DRVPARAM_LIMIT_STR[033]	= " 0 - 20000" $Now
+DRVPARAM__LIMIT_GE[033]	= 0 $Now
+DRVPARAM__LIMIT_LE[033]	= 20000 $Now
+
+DRVPARAM__PARAM_NO[034]	= 1019 $Now
+DRVPARAM____ITEM_J[034]	= " 1-19    #à íuπﬁ≤›êÿë÷éûä‘" $Now
+DRVPARAM____ITEM_E[034]	= " 1-19    #Position gain switching time" $Now
+DRVPARAM_DISP_TYPE[034]	= 0 $Now
+DRVPARAM_LIMIT_STR[034]	= " 0 - 10000" $Now
+DRVPARAM__LIMIT_GE[034]	= 0 $Now
+DRVPARAM__LIMIT_LE[034]	= 10000 $Now
+
+DRVPARAM__PARAM_NO[035]	= 2000 $Now
+DRVPARAM____ITEM_J[035]	= " 2-0     #ìKâûÃ®Ÿ¿”∞ƒﬁê›íË" $Now
+DRVPARAM____ITEM_E[035]	= " 2-0     #Adaptive filter mode setup" $Now
+DRVPARAM_DISP_TYPE[035]	= 0 $Now
+DRVPARAM_LIMIT_STR[035]	= " 0 - 4" $Now
+DRVPARAM__LIMIT_GE[035]	= 0 $Now
+DRVPARAM__LIMIT_LE[035]	= 4 $Now
+
+DRVPARAM__PARAM_NO[036]	= 2001 $Now
+DRVPARAM____ITEM_J[036]	= " 2-1     #ëÊÇP…Ø¡é¸îgêî" $Now
+DRVPARAM____ITEM_E[036]	= " 2-1     #1st notch frequency" $Now
+DRVPARAM_DISP_TYPE[036]	= 0 $Now
+DRVPARAM_LIMIT_STR[036]	= " 50 - 5000" $Now
+DRVPARAM__LIMIT_GE[036]	= 50 $Now
+DRVPARAM__LIMIT_LE[036]	= 5000 $Now
+
+DRVPARAM__PARAM_NO[037]	= 2002 $Now
+DRVPARAM____ITEM_J[037]	= " 2-2     #ëÊÇP…Ø¡ïùëIë" $Now
+DRVPARAM____ITEM_E[037]	= " 2-2     #1st notch width selection" $Now
+DRVPARAM_DISP_TYPE[037]	= 0 $Now
+DRVPARAM_LIMIT_STR[037]	= " 0 - 20" $Now
+DRVPARAM__LIMIT_GE[037]	= 0 $Now
+DRVPARAM__LIMIT_LE[037]	= 20 $Now
+
+DRVPARAM__PARAM_NO[038]	= 2003 $Now
+DRVPARAM____ITEM_J[038]	= " 2-3     #ëÊÇP…Ø¡ê[Ç≥ëIë" $Now
+DRVPARAM____ITEM_E[038]	= " 2-3     #1st notch depth selection" $Now
+DRVPARAM_DISP_TYPE[038]	= 0 $Now
+DRVPARAM_LIMIT_STR[038]	= " 0 - 99" $Now
+DRVPARAM__LIMIT_GE[038]	= 0 $Now
+DRVPARAM__LIMIT_LE[038]	= 99 $Now
+
+DRVPARAM__PARAM_NO[039]	= 2004 $Now
+DRVPARAM____ITEM_J[039]	= " 2-4     #ëÊÇQ…Ø¡é¸îgêî" $Now
+DRVPARAM____ITEM_E[039]	= " 2-4     #2nd notch frequency" $Now
+DRVPARAM_DISP_TYPE[039]	= 0 $Now
+DRVPARAM_LIMIT_STR[039]	= " 50 - 5000" $Now
+DRVPARAM__LIMIT_GE[039]	= 50 $Now
+DRVPARAM__LIMIT_LE[039]	= 5000 $Now
+
+DRVPARAM__PARAM_NO[040]	= 2005 $Now
+DRVPARAM____ITEM_J[040]	= " 2-5     #ëÊÇQ…Ø¡ïùëIë" $Now
+DRVPARAM____ITEM_E[040]	= " 2-5     #2nd notch width selection" $Now
+DRVPARAM_DISP_TYPE[040]	= 0 $Now
+DRVPARAM_LIMIT_STR[040]	= " 0 - 20" $Now
+DRVPARAM__LIMIT_GE[040]	= 0 $Now
+DRVPARAM__LIMIT_LE[040]	= 20 $Now
+
+DRVPARAM__PARAM_NO[041]	= 2006 $Now
+DRVPARAM____ITEM_J[041]	= " 2-6     #ëÊÇQ…Ø¡ê[Ç≥ëIë" $Now
+DRVPARAM____ITEM_E[041]	= " 2-6     #2nd notch depth selection" $Now
+DRVPARAM_DISP_TYPE[041]	= 0 $Now
+DRVPARAM_LIMIT_STR[041]	= " 0 - 99" $Now
+DRVPARAM__LIMIT_GE[041]	= 0 $Now
+DRVPARAM__LIMIT_LE[041]	= 99 $Now
+
+DRVPARAM__PARAM_NO[042]	= 2007 $Now
+DRVPARAM____ITEM_J[042]	= " 2-7     #ëÊÇR…Ø¡é¸îgêî" $Now
+DRVPARAM____ITEM_E[042]	= " 2-7     #3rd notch frequency" $Now
+DRVPARAM_DISP_TYPE[042]	= 0 $Now
+DRVPARAM_LIMIT_STR[042]	= " 50 - 5000" $Now
+DRVPARAM__LIMIT_GE[042]	= 50 $Now
+DRVPARAM__LIMIT_LE[042]	= 5000 $Now
+
+DRVPARAM__PARAM_NO[043]	= 2008 $Now
+DRVPARAM____ITEM_J[043]	= " 2-8     #ëÊÇR…Ø¡ïùëIë" $Now
+DRVPARAM____ITEM_E[043]	= " 2-8     #3rd notch width selection" $Now
+DRVPARAM_DISP_TYPE[043]	= 0 $Now
+DRVPARAM_LIMIT_STR[043]	= " 0 - 20" $Now
+DRVPARAM__LIMIT_GE[043]	= 0 $Now
+DRVPARAM__LIMIT_LE[043]	= 20 $Now
+
+DRVPARAM__PARAM_NO[044]	= 2009 $Now
+DRVPARAM____ITEM_J[044]	= " 2-9     #ëÊÇR…Ø¡ê[Ç≥ëIë" $Now
+DRVPARAM____ITEM_E[044]	= " 2-9     #3rd notch depth selection" $Now
+DRVPARAM_DISP_TYPE[044]	= 0 $Now
+DRVPARAM_LIMIT_STR[044]	= " 0 - 99" $Now
+DRVPARAM__LIMIT_GE[044]	= 0 $Now
+DRVPARAM__LIMIT_LE[044]	= 99 $Now
+
+DRVPARAM__PARAM_NO[045]	= 2010 $Now
+DRVPARAM____ITEM_J[045]	= " 2-10    #ëÊÇS…Ø¡é¸îgêî" $Now
+DRVPARAM____ITEM_E[045]	= " 2-10    #4th notch frequency" $Now
+DRVPARAM_DISP_TYPE[045]	= 0 $Now
+DRVPARAM_LIMIT_STR[045]	= " 50 - 5000" $Now
+DRVPARAM__LIMIT_GE[045]	= 50 $Now
+DRVPARAM__LIMIT_LE[045]	= 5000 $Now
+
+DRVPARAM__PARAM_NO[046]	= 2011 $Now
+DRVPARAM____ITEM_J[046]	= " 2-11    #ëÊÇS…Ø¡ïùëIë" $Now
+DRVPARAM____ITEM_E[046]	= " 2-11    #4th notch width selection" $Now
+DRVPARAM_DISP_TYPE[046]	= 0 $Now
+DRVPARAM_LIMIT_STR[046]	= " 0 - 20" $Now
+DRVPARAM__LIMIT_GE[046]	= 0 $Now
+DRVPARAM__LIMIT_LE[046]	= 20 $Now
+
+DRVPARAM__PARAM_NO[047]	= 2012 $Now
+DRVPARAM____ITEM_J[047]	= " 2-12    #ëÊÇS…Ø¡ê[Ç≥ëIë" $Now
+DRVPARAM____ITEM_E[047]	= " 2-12    #4th notch depth selection" $Now
+DRVPARAM_DISP_TYPE[047]	= 0 $Now
+DRVPARAM_LIMIT_STR[047]	= " 0 - 99" $Now
+DRVPARAM__LIMIT_GE[047]	= 0 $Now
+DRVPARAM__LIMIT_LE[047]	= 99 $Now
+
+DRVPARAM__PARAM_NO[048]	= 2013 $Now
+DRVPARAM____ITEM_J[048]	= " 2-13    #êßêUÃ®Ÿ¿êÿë÷ëIë" $Now
+DRVPARAM____ITEM_E[048]	= " 2-13    #Selection of damping filter switching" $Now
+DRVPARAM_DISP_TYPE[048]	= 0 $Now
+DRVPARAM_LIMIT_STR[048]	= " 0 - 3" $Now
+DRVPARAM__LIMIT_GE[048]	= 0 $Now
+DRVPARAM__LIMIT_LE[048]	= 3 $Now
+
+DRVPARAM__PARAM_NO[049]	= 2014 $Now
+DRVPARAM____ITEM_J[049]	= " 2-14    #ëÊÇPêßêUé¸îgêî" $Now
+DRVPARAM____ITEM_E[049]	= " 2-14    #1st damping frequency" $Now
+DRVPARAM_DISP_TYPE[049]	= 0 $Now
+DRVPARAM_LIMIT_STR[049]	= " 0 - 2000" $Now
+DRVPARAM__LIMIT_GE[049]	= 0 $Now
+DRVPARAM__LIMIT_LE[049]	= 2000 $Now
+
+DRVPARAM__PARAM_NO[050]	= 2015 $Now
+DRVPARAM____ITEM_J[050]	= " 2-15    #ëÊÇPêßêUÃ®Ÿ¿ê›íË" $Now
+DRVPARAM____ITEM_E[050]	= " 2-15    #1st damping filter setup" $Now
+DRVPARAM_DISP_TYPE[050]	= 0 $Now
+DRVPARAM_LIMIT_STR[050]	= " 0 - 1000" $Now
+DRVPARAM__LIMIT_GE[050]	= 0 $Now
+DRVPARAM__LIMIT_LE[050]	= 1000 $Now
+
+DRVPARAM__PARAM_NO[051]	= 2016 $Now
+DRVPARAM____ITEM_J[051]	= " 2-16    #ëÊÇQêßêUé¸îgêî" $Now
+DRVPARAM____ITEM_E[051]	= " 2-16    #2nd damping frequency" $Now
+DRVPARAM_DISP_TYPE[051]	= 0 $Now
+DRVPARAM_LIMIT_STR[051]	= " 0 - 2000" $Now
+DRVPARAM__LIMIT_GE[051]	= 0 $Now
+DRVPARAM__LIMIT_LE[051]	= 2000 $Now
+
+DRVPARAM__PARAM_NO[052]	= 2017 $Now
+DRVPARAM____ITEM_J[052]	= " 2-17    #ëÊÇQêßêUÃ®Ÿ¿ê›íË" $Now
+DRVPARAM____ITEM_E[052]	= " 2-17    #2nd damping filter setup" $Now
+DRVPARAM_DISP_TYPE[052]	= 0 $Now
+DRVPARAM_LIMIT_STR[052]	= " 0 - 1000" $Now
+DRVPARAM__LIMIT_GE[052]	= 0 $Now
+DRVPARAM__LIMIT_LE[052]	= 1000 $Now
+
+DRVPARAM__PARAM_NO[053]	= 2018 $Now
+DRVPARAM____ITEM_J[053]	= " 2-18    #ëÊÇRêßêUé¸îgêî" $Now
+DRVPARAM____ITEM_E[053]	= " 2-18    #3rd damping frequency" $Now
+DRVPARAM_DISP_TYPE[053]	= 0 $Now
+DRVPARAM_LIMIT_STR[053]	= " 0 - 2000" $Now
+DRVPARAM__LIMIT_GE[053]	= 0 $Now
+DRVPARAM__LIMIT_LE[053]	= 2000 $Now
+
+DRVPARAM__PARAM_NO[054]	= 2019 $Now
+DRVPARAM____ITEM_J[054]	= " 2-19    #ëÊÇRêßêUÃ®Ÿ¿ê›íË" $Now
+DRVPARAM____ITEM_E[054]	= " 2-19    #3rd damping filter setup" $Now
+DRVPARAM_DISP_TYPE[054]	= 0 $Now
+DRVPARAM_LIMIT_STR[054]	= " 0 - 1000" $Now
+DRVPARAM__LIMIT_GE[054]	= 0 $Now
+DRVPARAM__LIMIT_LE[054]	= 1000 $Now
+
+DRVPARAM__PARAM_NO[055]	= 2020 $Now
+DRVPARAM____ITEM_J[055]	= " 2-20    #ëÊÇSêßêUé¸îgêî" $Now
+DRVPARAM____ITEM_E[055]	= " 2-20    #4th damping frequency" $Now
+DRVPARAM_DISP_TYPE[055]	= 0 $Now
+DRVPARAM_LIMIT_STR[055]	= " 0 - 2000" $Now
+DRVPARAM__LIMIT_GE[055]	= 0 $Now
+DRVPARAM__LIMIT_LE[055]	= 2000 $Now
+
+DRVPARAM__PARAM_NO[056]	= 2021 $Now
+DRVPARAM____ITEM_J[056]	= " 2-21    #ëÊÇSêßêUÃ®Ÿ¿ê›íË" $Now
+DRVPARAM____ITEM_E[056]	= " 2-21    #4th damping filter setup" $Now
+DRVPARAM_DISP_TYPE[056]	= 0 $Now
+DRVPARAM_LIMIT_STR[056]	= " 0 - 1000" $Now
+DRVPARAM__LIMIT_GE[056]	= 0 $Now
+DRVPARAM__LIMIT_LE[056]	= 1000 $Now
+
+DRVPARAM__PARAM_NO[057]	= 2022 $Now
+DRVPARAM____ITEM_J[057]	= " 2-22    #à íuéwóﬂΩ—∞ºﬁ›∏ﬁÃ®Ÿ¿" $Now
+DRVPARAM____ITEM_E[057]	= " 2-22    #Position command smoothing filter" $Now
+DRVPARAM_DISP_TYPE[057]	= 0 $Now
+DRVPARAM_LIMIT_STR[057]	= " 0 - 10000" $Now
+DRVPARAM__LIMIT_GE[057]	= 0 $Now
+DRVPARAM__LIMIT_LE[057]	= 10000 $Now
+
+DRVPARAM__PARAM_NO[058]	= 2023 $Now
+DRVPARAM____ITEM_J[058]	= " 2-23    #à íuéwóﬂÇeÇhÇqÃ®Ÿ¿" $Now
+DRVPARAM____ITEM_E[058]	= " 2-23    #Position command FIR filter" $Now
+DRVPARAM_DISP_TYPE[058]	= 0 $Now
+DRVPARAM_LIMIT_STR[058]	= " 0 - 10000" $Now
+DRVPARAM__LIMIT_GE[058]	= 0 $Now
+DRVPARAM__LIMIT_LE[058]	= 10000 $Now
+
+DRVPARAM__PARAM_NO[059]	= 3023 $Now
+DRVPARAM____ITEM_J[059]	= " 3-23    #äOïîΩπ∞Ÿ¿≤ÃﬂëIë" $Now
+DRVPARAM____ITEM_E[059]	= " 3-23    #External scale selection" $Now
+DRVPARAM_DISP_TYPE[059]	= 0 $Now
+DRVPARAM_LIMIT_STR[059]	= " 0 - 5" $Now
+DRVPARAM__LIMIT_GE[059]	= 0 $Now
+DRVPARAM__LIMIT_LE[059]	= 5 $Now
+
+DRVPARAM__PARAM_NO[060]	= 3024 $Now
+DRVPARAM____ITEM_J[060]	= " 3-24    #äOïîΩπ∞Ÿï™é¸ï™éq" $Now
+DRVPARAM____ITEM_E[060]	= " 3-24    #Numerator of external scale division" $Now
+DRVPARAM_DISP_TYPE[060]	= 0 $Now
+DRVPARAM_LIMIT_STR[060]	= " 0 - 1048576" $Now
+DRVPARAM__LIMIT_GE[060]	= 0 $Now
+DRVPARAM__LIMIT_LE[060]	= 1048576 $Now
+
+DRVPARAM__PARAM_NO[061]	= 3025 $Now
+DRVPARAM____ITEM_J[061]	= " 3-25    #äOïîΩπ∞Ÿï™é¸ï™ïÍ" $Now
+DRVPARAM____ITEM_E[061]	= " 3-25    #Denominator of external scale division" $Now
+DRVPARAM_DISP_TYPE[061]	= 0 $Now
+DRVPARAM_LIMIT_STR[061]	= " 0 - 1048576" $Now
+DRVPARAM__LIMIT_GE[061]	= 0 $Now
+DRVPARAM__LIMIT_LE[061]	= 1048576 $Now
+
+DRVPARAM__PARAM_NO[062]	= 3026 $Now
+DRVPARAM____ITEM_J[062]	= " 3-26    #äOïîΩπ∞Ÿï˚å¸îΩì]" $Now
+DRVPARAM____ITEM_E[062]	= " 3-26    #Reversal of external scale direction" $Now
+DRVPARAM_DISP_TYPE[062]	= 0 $Now
+DRVPARAM_LIMIT_STR[062]	= " 0 - 1" $Now
+DRVPARAM__LIMIT_GE[062]	= 0 $Now
+DRVPARAM__LIMIT_LE[062]	= 1 $Now
+
+DRVPARAM__PARAM_NO[063]	= 3028 $Now
+DRVPARAM____ITEM_J[063]	= " 3-28    # ≤ÃﬁÿØƒﬁïŒç∑âﬂëÂê›íË" $Now
+DRVPARAM____ITEM_E[063]	= " 3-28    #Hybrid deviation excess setup" $Now
+DRVPARAM_DISP_TYPE[063]	= 0 $Now
+DRVPARAM_LIMIT_STR[063]	= " 0 - 134217728" $Now
+DRVPARAM__LIMIT_GE[063]	= 0 $Now
+DRVPARAM__LIMIT_LE[063]	= 134217728 $Now
+
+DRVPARAM__PARAM_NO[064]	= 3029 $Now
+DRVPARAM____ITEM_J[064]	= " 3-29    # ≤ÃﬁÿØƒﬁïŒç∑∏ÿ±ê›íË" $Now
+DRVPARAM____ITEM_E[064]	= " 3-29    #Hybrid deviation clear setup" $Now
+DRVPARAM_DISP_TYPE[064]	= 0 $Now
+DRVPARAM_LIMIT_STR[064]	= " 0 - 100" $Now
+DRVPARAM__LIMIT_GE[064]	= 0 $Now
+DRVPARAM__LIMIT_LE[064]	= 100 $Now
+
+DRVPARAM__PARAM_NO[065]	= 4000 $Now
+DRVPARAM____ITEM_J[065]	= " 4-0     #ÇrÇhÇPì¸óÕëIë" $Now
+DRVPARAM____ITEM_E[065]	= " 4-0     #SI1 input selection" $Now
+DRVPARAM_DISP_TYPE[065]	= 0 $Now
+DRVPARAM_LIMIT_STR[065]	= " 0 - 16777215" $Now
+DRVPARAM__LIMIT_GE[065]	= 0 $Now
+DRVPARAM__LIMIT_LE[065]	= 16777215 $Now
+
+DRVPARAM__PARAM_NO[066]	= 4001 $Now
+DRVPARAM____ITEM_J[066]	= " 4-1     #ÇrÇhÇQì¸óÕëIë" $Now
+DRVPARAM____ITEM_E[066]	= " 4-1     #SI2 input selection" $Now
+DRVPARAM_DISP_TYPE[066]	= 0 $Now
+DRVPARAM_LIMIT_STR[066]	= " 0 - 16777215" $Now
+DRVPARAM__LIMIT_GE[066]	= 0 $Now
+DRVPARAM__LIMIT_LE[066]	= 16777215 $Now
+
+DRVPARAM__PARAM_NO[067]	= 4002 $Now
+DRVPARAM____ITEM_J[067]	= " 4-2     #ÇrÇhÇRì¸óÕëIë" $Now
+DRVPARAM____ITEM_E[067]	= " 4-2     #SI3 input selection" $Now
+DRVPARAM_DISP_TYPE[067]	= 0 $Now
+DRVPARAM_LIMIT_STR[067]	= " 0 - 16777215" $Now
+DRVPARAM__LIMIT_GE[067]	= 0 $Now
+DRVPARAM__LIMIT_LE[067]	= 16777215 $Now
+
+DRVPARAM__PARAM_NO[068]	= 4003 $Now
+DRVPARAM____ITEM_J[068]	= " 4-3     #ÇrÇhÇSì¸óÕëIë" $Now
+DRVPARAM____ITEM_E[068]	= " 4-3     #SI4 input selection" $Now
+DRVPARAM_DISP_TYPE[068]	= 0 $Now
+DRVPARAM_LIMIT_STR[068]	= " 0 - 16777215" $Now
+DRVPARAM__LIMIT_GE[068]	= 0 $Now
+DRVPARAM__LIMIT_LE[068]	= 16777215 $Now
+
+DRVPARAM__PARAM_NO[069]	= 4004 $Now
+DRVPARAM____ITEM_J[069]	= " 4-4     #ÇrÇhÇTì¸óÕëIë" $Now
+DRVPARAM____ITEM_E[069]	= " 4-4     #SI5 input selection" $Now
+DRVPARAM_DISP_TYPE[069]	= 0 $Now
+DRVPARAM_LIMIT_STR[069]	= " 0 - 16777215" $Now
+DRVPARAM__LIMIT_GE[069]	= 0 $Now
+DRVPARAM__LIMIT_LE[069]	= 16777215 $Now
+
+DRVPARAM__PARAM_NO[070]	= 4005 $Now
+DRVPARAM____ITEM_J[070]	= " 4-5     #ÇrÇhÇUì¸óÕëIë" $Now
+DRVPARAM____ITEM_E[070]	= " 4-5     #SI6 input selection" $Now
+DRVPARAM_DISP_TYPE[070]	= 0 $Now
+DRVPARAM_LIMIT_STR[070]	= " 0 - 16777215" $Now
+DRVPARAM__LIMIT_GE[070]	= 0 $Now
+DRVPARAM__LIMIT_LE[070]	= 16777215 $Now
+
+DRVPARAM__PARAM_NO[071]	= 4006 $Now
+DRVPARAM____ITEM_J[071]	= " 4-6     #ÇrÇhÇVì¸óÕëIë" $Now
+DRVPARAM____ITEM_E[071]	= " 4-6     #SI7 input selection" $Now
+DRVPARAM_DISP_TYPE[071]	= 0 $Now
+DRVPARAM_LIMIT_STR[071]	= " 0 - 16777215" $Now
+DRVPARAM__LIMIT_GE[071]	= 0 $Now
+DRVPARAM__LIMIT_LE[071]	= 16777215 $Now
+
+DRVPARAM__PARAM_NO[072]	= 4007 $Now
+DRVPARAM____ITEM_J[072]	= " 4-7     #ÇrÇhÇWì¸óÕëIë" $Now
+DRVPARAM____ITEM_E[072]	= " 4-7     #SI8 input selection" $Now
+DRVPARAM_DISP_TYPE[072]	= 0 $Now
+DRVPARAM_LIMIT_STR[072]	= " 0 - 16777215" $Now
+DRVPARAM__LIMIT_GE[072]	= 0 $Now
+DRVPARAM__LIMIT_LE[072]	= 16777215 $Now
+
+DRVPARAM__PARAM_NO[073]	= 4010 $Now
+DRVPARAM____ITEM_J[073]	= " 4-10    #ÇrÇnÇPèoóÕëIë" $Now
+DRVPARAM____ITEM_E[073]	= " 4-10    #SO1 output selection" $Now
+DRVPARAM_DISP_TYPE[073]	= 0 $Now
+DRVPARAM_LIMIT_STR[073]	= " 0 - 16777215" $Now
+DRVPARAM__LIMIT_GE[073]	= 0 $Now
+DRVPARAM__LIMIT_LE[073]	= 16777215 $Now
+
+DRVPARAM__PARAM_NO[074]	= 4012 $Now
+DRVPARAM____ITEM_J[074]	= " 4-12    #ÇrÇnÇRèoóÕëIë" $Now
+DRVPARAM____ITEM_E[074]	= " 4-12    #SO3 output selection" $Now
+DRVPARAM_DISP_TYPE[074]	= 0 $Now
+DRVPARAM_LIMIT_STR[074]	= " 0 - 16777215" $Now
+DRVPARAM__LIMIT_GE[074]	= 0 $Now
+DRVPARAM__LIMIT_LE[074]	= 16777215 $Now
+
+DRVPARAM__PARAM_NO[075]	= 4016 $Now
+DRVPARAM____ITEM_J[075]	= " 4-16    #±≈€∏ﬁ”∆¿ÇPéÌóﬁ" $Now
+DRVPARAM____ITEM_E[075]	= " 4-16    #Analog monitor 1 type" $Now
+DRVPARAM_DISP_TYPE[075]	= 0 $Now
+DRVPARAM_LIMIT_STR[075]	= " 0 - 24" $Now
+DRVPARAM__LIMIT_GE[075]	= 0 $Now
+DRVPARAM__LIMIT_LE[075]	= 24 $Now
+
+DRVPARAM__PARAM_NO[076]	= 4017 $Now
+DRVPARAM____ITEM_J[076]	= " 4-17    #±≈€∏ﬁ”∆¿ÇPèoóÕπﬁ≤›" $Now
+DRVPARAM____ITEM_E[076]	= " 4-17    #Analog monitor 1 output gain" $Now
+DRVPARAM_DISP_TYPE[076]	= 0 $Now
+DRVPARAM_LIMIT_STR[076]	= " 0 - 214748364" $Now
+DRVPARAM__LIMIT_GE[076]	= 0 $Now
+DRVPARAM__LIMIT_LE[076]	= 214748364 $Now
+
+DRVPARAM__PARAM_NO[077]	= 4018 $Now
+DRVPARAM____ITEM_J[077]	= " 4-18    #±≈€∏ﬁ”∆¿ÇQéÌóﬁ" $Now
+DRVPARAM____ITEM_E[077]	= " 4-18    #Analog monitor 2 type" $Now
+DRVPARAM_DISP_TYPE[077]	= 0 $Now
+DRVPARAM_LIMIT_STR[077]	= " 0 - 24" $Now
+DRVPARAM__LIMIT_GE[077]	= 0 $Now
+DRVPARAM__LIMIT_LE[077]	= 24 $Now
+
+DRVPARAM__PARAM_NO[078]	= 4019 $Now
+DRVPARAM____ITEM_J[078]	= " 4-19    #±≈€∏ﬁ”∆¿ÇQèoóÕπﬁ≤›" $Now
+DRVPARAM____ITEM_E[078]	= " 4-19    #Analog monitor 2 output gain" $Now
+DRVPARAM_DISP_TYPE[078]	= 0 $Now
+DRVPARAM_LIMIT_STR[078]	= " 0 - 214748364" $Now
+DRVPARAM__LIMIT_GE[078]	= 0 $Now
+DRVPARAM__LIMIT_LE[078]	= 214748364 $Now
+
+DRVPARAM__PARAM_NO[079]	= 4021 $Now
+DRVPARAM____ITEM_J[079]	= " 4-21    #±≈€∏ﬁ”∆¿èoóÕê›íË" $Now
+DRVPARAM____ITEM_E[079]	= " 4-21    #Analog monitor output setup" $Now
+DRVPARAM_DISP_TYPE[079]	= 0 $Now
+DRVPARAM_LIMIT_STR[079]	= " 0 - 2" $Now
+DRVPARAM__LIMIT_GE[079]	= 0 $Now
+DRVPARAM__LIMIT_LE[079]	= 2 $Now
+
+DRVPARAM__PARAM_NO[080]	= 4031 $Now
+DRVPARAM____ITEM_J[080]	= " 4-31    #à íuåàÇﬂäÆóπîÕàÕ" $Now
+DRVPARAM____ITEM_E[080]	= " 4-31    #In-position range" $Now
+DRVPARAM_DISP_TYPE[080]	= 0 $Now
+DRVPARAM_LIMIT_STR[080]	= " 0 - 262144" $Now
+DRVPARAM__LIMIT_GE[080]	= 0 $Now
+DRVPARAM__LIMIT_LE[080]	= 262144 $Now
+
+DRVPARAM__PARAM_NO[081]	= 4032 $Now
+DRVPARAM____ITEM_J[081]	= " 4-32    #à íuåàÇﬂäÆóπèoóÕê›íË" $Now
+DRVPARAM____ITEM_E[081]	= " 4-32    #In-position output setup" $Now
+DRVPARAM_DISP_TYPE[081]	= 0 $Now
+DRVPARAM_LIMIT_STR[081]	= " 0 - 4" $Now
+DRVPARAM__LIMIT_GE[081]	= 0 $Now
+DRVPARAM__LIMIT_LE[081]	= 4 $Now
+
+DRVPARAM__PARAM_NO[082]	= 4033 $Now
+DRVPARAM____ITEM_J[082]	= " 4-33    #ÇhÇmÇoŒ∞Ÿƒﬁéûä‘" $Now
+DRVPARAM____ITEM_E[082]	= " 4-33    #INP hold time" $Now
+DRVPARAM_DISP_TYPE[082]	= 0 $Now
+DRVPARAM_LIMIT_STR[082]	= " 0 - 30000" $Now
+DRVPARAM__LIMIT_GE[082]	= 0 $Now
+DRVPARAM__LIMIT_LE[082]	= 30000 $Now
+
+DRVPARAM__PARAM_NO[083]	= 4037 $Now
+DRVPARAM____ITEM_J[083]	= " 4-37    #í‚é~éû“∂Ãﬁ⁄∞∑ìÆçÏê›íË" $Now
+DRVPARAM____ITEM_E[083]	= " 4-37    #Mechanical brake action in stop" $Now
+DRVPARAM_DISP_TYPE[083]	= 0 $Now
+DRVPARAM_LIMIT_STR[083]	= " 0 - 10000" $Now
+DRVPARAM__LIMIT_GE[083]	= 0 $Now
+DRVPARAM__LIMIT_LE[083]	= 10000 $Now
+
+DRVPARAM__PARAM_NO[084]	= 4038 $Now
+DRVPARAM____ITEM_J[084]	= " 4-38    #ìÆçÏéû“∂Ãﬁ⁄∞∑ìÆçÏê›íË" $Now
+DRVPARAM____ITEM_E[084]	= " 4-38    #Mechanical brake action in motion" $Now
+DRVPARAM_DISP_TYPE[084]	= 0 $Now
+DRVPARAM_LIMIT_STR[084]	= " 0 - 10000" $Now
+DRVPARAM__LIMIT_GE[084]	= 0 $Now
+DRVPARAM__LIMIT_LE[084]	= 10000 $Now
+
+DRVPARAM__PARAM_NO[085]	= 4039 $Now
+DRVPARAM____ITEM_J[085]	= " 4-39    #Ãﬁ⁄∞∑âèúë¨ìxê›íË" $Now
+DRVPARAM____ITEM_E[085]	= " 4-39    #Brake release speed setup" $Now
+DRVPARAM_DISP_TYPE[085]	= 0 $Now
+DRVPARAM_LIMIT_STR[085]	= " 30 - 3000" $Now
+DRVPARAM__LIMIT_GE[085]	= 30 $Now
+DRVPARAM__LIMIT_LE[085]	= 3000 $Now
+
+DRVPARAM__PARAM_NO[086]	= 5003 $Now
+DRVPARAM____ITEM_J[086]	= " 5-3     # ﬂŸΩèoóÕï™é¸ï™ïÍ" $Now
+DRVPARAM____ITEM_E[086]	= " 5-3     #Denominator of pulse output division" $Now
+DRVPARAM_DISP_TYPE[086]	= 0 $Now
+DRVPARAM_LIMIT_STR[086]	= " 0 - 262144" $Now
+DRVPARAM__LIMIT_GE[086]	= 0 $Now
+DRVPARAM__LIMIT_LE[086]	= 262144 $Now
+
+DRVPARAM__PARAM_NO[087]	= 5004 $Now
+DRVPARAM____ITEM_J[087]	= " 5-4     #ãÏìÆã÷é~ì¸óÕê›íË" $Now
+DRVPARAM____ITEM_E[087]	= " 5-4     #Over-travel inhibit input setup" $Now
+DRVPARAM_DISP_TYPE[087]	= 0 $Now
+DRVPARAM_LIMIT_STR[087]	= " 0 - 1" $Now
+DRVPARAM__LIMIT_GE[087]	= 0 $Now
+DRVPARAM__LIMIT_LE[087]	= 1 $Now
+
+DRVPARAM__PARAM_NO[088]	= 5005 $Now
+DRVPARAM____ITEM_J[088]	= " 5-5     #ãÏìÆã÷é~éûº∞π›Ω" $Now
+DRVPARAM____ITEM_E[088]	= " 5-5     #Sequence at over-travel inhibit" $Now
+DRVPARAM_DISP_TYPE[088]	= 0 $Now
+DRVPARAM_LIMIT_STR[088]	= " 0 - 5" $Now
+DRVPARAM__LIMIT_GE[088]	= 0 $Now
+DRVPARAM__LIMIT_LE[088]	= 5 $Now
+
+DRVPARAM__PARAM_NO[089]	= 5006 $Now
+DRVPARAM____ITEM_J[089]	= " 5-6     #ª∞ŒﬁµÃéûº∞π›Ω" $Now
+DRVPARAM____ITEM_E[089]	= " 5-6     #Sequence at servo-off" $Now
+DRVPARAM_DISP_TYPE[089]	= 0 $Now
+DRVPARAM_LIMIT_STR[089]	= " 0 - 9" $Now
+DRVPARAM__LIMIT_GE[089]	= 0 $Now
+DRVPARAM__LIMIT_LE[089]	= 9 $Now
+
+DRVPARAM__PARAM_NO[090]	= 5007 $Now
+DRVPARAM____ITEM_J[090]	= " 5-7     #éÂìdåπµÃéûº∞π›Ω" $Now
+DRVPARAM____ITEM_E[090]	= " 5-7     #Sequence at main power off" $Now
+DRVPARAM_DISP_TYPE[090]	= 0 $Now
+DRVPARAM_LIMIT_STR[090]	= " 0 - 9" $Now
+DRVPARAM__LIMIT_GE[090]	= 0 $Now
+DRVPARAM__LIMIT_LE[090]	= 9 $Now
+
+DRVPARAM__PARAM_NO[091]	= 5008 $Now
+DRVPARAM____ITEM_J[091]	= " 5-8     #éÂìdåπµÃéûÇkÇuƒÿØÃﬂëIë" $Now
+DRVPARAM____ITEM_E[091]	= " 5-8     #LV trip selection at main power off" $Now
+DRVPARAM_DISP_TYPE[091]	= 0 $Now
+DRVPARAM_LIMIT_STR[091]	= " 0 - 3" $Now
+DRVPARAM__LIMIT_GE[091]	= 0 $Now
+DRVPARAM__LIMIT_LE[091]	= 3 $Now
+
+DRVPARAM__PARAM_NO[092]	= 5009 $Now
+DRVPARAM____ITEM_J[092]	= " 5-9     #éÂìdåπµÃåüèoéûä‘" $Now
+DRVPARAM____ITEM_E[092]	= " 5-9     #Detection time of main power off" $Now
+DRVPARAM_DISP_TYPE[092]	= 0 $Now
+DRVPARAM_LIMIT_STR[092]	= " 70 - 2000" $Now
+DRVPARAM__LIMIT_GE[092]	= 70 $Now
+DRVPARAM__LIMIT_LE[092]	= 2000 $Now
+
+DRVPARAM__PARAM_NO[093]	= 5010 $Now
+DRVPARAM____ITEM_J[093]	= " 5-10    #±◊∞—éûº∞π›Ω" $Now
+DRVPARAM____ITEM_E[093]	= " 5-10    #Sequence at alarm" $Now
+DRVPARAM_DISP_TYPE[093]	= 0 $Now
+DRVPARAM_LIMIT_STR[093]	= " 0 - 7" $Now
+DRVPARAM__LIMIT_GE[093]	= 0 $Now
+DRVPARAM__LIMIT_LE[093]	= 7 $Now
+
+DRVPARAM__PARAM_NO[094]	= 5011 $Now
+DRVPARAM____ITEM_J[094]	= " 5-11    #ë¶éûí‚é~éûƒŸ∏ê›íË" $Now
+DRVPARAM____ITEM_E[094]	= " 5-11    #Torque setup for quick stop" $Now
+DRVPARAM_DISP_TYPE[094]	= 0 $Now
+DRVPARAM_LIMIT_STR[094]	= " 0 - 500" $Now
+DRVPARAM__LIMIT_GE[094]	= 0 $Now
+DRVPARAM__LIMIT_LE[094]	= 500 $Now
+
+DRVPARAM__PARAM_NO[095]	= 5012 $Now
+DRVPARAM____ITEM_J[095]	= " 5-12    #µ∞ ﬁ∞€∞ƒﬁ⁄ÕﬁŸê›íË" $Now
+DRVPARAM____ITEM_E[095]	= " 5-12    #Over-load level setup" $Now
+DRVPARAM_DISP_TYPE[095]	= 0 $Now
+DRVPARAM_LIMIT_STR[095]	= " 0 - 500" $Now
+DRVPARAM__LIMIT_GE[095]	= 0 $Now
+DRVPARAM__LIMIT_LE[095]	= 500 $Now
+
+DRVPARAM__PARAM_NO[096]	= 5013 $Now
+DRVPARAM____ITEM_J[096]	= " 5-13    #âﬂë¨ìx⁄ÕﬁŸê›íË" $Now
+DRVPARAM____ITEM_E[096]	= " 5-13    #Over-speed level setup" $Now
+DRVPARAM_DISP_TYPE[096]	= 0 $Now
+DRVPARAM_LIMIT_STR[096]	= " 0 - 20000" $Now
+DRVPARAM__LIMIT_GE[096]	= 0 $Now
+DRVPARAM__LIMIT_LE[096]	= 20000 $Now
+
+DRVPARAM__PARAM_NO[097]	= 5014 $Now
+DRVPARAM____ITEM_J[097]	= " 5-14    #”∞¿â¬ìÆîÕàÕê›íË" $Now
+DRVPARAM____ITEM_E[097]	= " 5-14    #Motor working range setup" $Now
+DRVPARAM_DISP_TYPE[097]	= 0 $Now
+DRVPARAM_LIMIT_STR[097]	= " 0 - 1000" $Now
+DRVPARAM__LIMIT_GE[097]	= 0 $Now
+DRVPARAM__LIMIT_LE[097]	= 1000 $Now
+
+DRVPARAM__PARAM_NO[098]	= 5015 $Now
+DRVPARAM____ITEM_J[098]	= " 5-15    #êßå‰ì¸óÕêMçÜì«çûÇ›ê›íË" $Now
+DRVPARAM____ITEM_E[098]	= " 5-15    #Control input reading setup" $Now
+DRVPARAM_DISP_TYPE[098]	= 0 $Now
+DRVPARAM_LIMIT_STR[098]	= " 0 - 3" $Now
+DRVPARAM__LIMIT_GE[098]	= 0 $Now
+DRVPARAM__LIMIT_LE[098]	= 3 $Now
+
+DRVPARAM__PARAM_NO[099]	= 5020 $Now
+DRVPARAM____ITEM_J[099]	= " 5-20    #à íuê›íËíPà ëIë" $Now
+DRVPARAM____ITEM_E[099]	= " 5-20    #Position unit selection" $Now
+DRVPARAM_DISP_TYPE[099]	= 0 $Now
+DRVPARAM_LIMIT_STR[099]	= " 0 - 1" $Now
+DRVPARAM__LIMIT_GE[099]	= 0 $Now
+DRVPARAM__LIMIT_LE[099]	= 1 $Now
+
+DRVPARAM__PARAM_NO[100]	= 5021 $Now
+DRVPARAM____ITEM_J[100]	= " 5-21    #ƒŸ∏ÿ–ØƒëIë" $Now
+DRVPARAM____ITEM_E[100]	= " 5-21    #Torque limit selection" $Now
+DRVPARAM_DISP_TYPE[100]	= 0 $Now
+DRVPARAM_LIMIT_STR[100]	= " 1 - 4" $Now
+DRVPARAM__LIMIT_GE[100]	= 1 $Now
+DRVPARAM__LIMIT_LE[100]	= 4 $Now
+
+DRVPARAM__PARAM_NO[101]	= 5022 $Now
+DRVPARAM____ITEM_J[101]	= " 5-22    #ëÊÇQƒŸ∏ÿ–Øƒ" $Now
+DRVPARAM____ITEM_E[101]	= " 5-22    #2nd torque limit" $Now
+DRVPARAM_DISP_TYPE[101]	= 0 $Now
+DRVPARAM_LIMIT_STR[101]	= " 0 - 500" $Now
+DRVPARAM__LIMIT_GE[101]	= 0 $Now
+DRVPARAM__LIMIT_LE[101]	= 500 $Now
+
+DRVPARAM__PARAM_NO[102]	= 5033 $Now
+DRVPARAM____ITEM_J[102]	= " 5-33    # ﬂŸΩçƒê∂èoóÕå¿äEê›íË" $Now
+DRVPARAM____ITEM_E[102]	= " 5-33    #Pulse regenerative output limit setup" $Now
+DRVPARAM_DISP_TYPE[102]	= 0 $Now
+DRVPARAM_LIMIT_STR[102]	= " 0 - 1" $Now
+DRVPARAM__LIMIT_GE[102]	= 0 $Now
+DRVPARAM__LIMIT_LE[102]	= 1 $Now
+
+DRVPARAM__PARAM_NO[103]	= 6002 $Now
+DRVPARAM____ITEM_J[103]	= " 6-2     #ë¨ìxïŒç∑âﬂëÂê›íË" $Now
+DRVPARAM____ITEM_E[103]	= " 6-2     #Velocity deviation excess setup" $Now
+DRVPARAM_DISP_TYPE[103]	= 0 $Now
+DRVPARAM_LIMIT_STR[103]	= " 0 - 20000" $Now
+DRVPARAM__LIMIT_GE[103]	= 0 $Now
+DRVPARAM__LIMIT_LE[103]	= 20000 $Now
+
+DRVPARAM__PARAM_NO[104]	= 6005 $Now
+DRVPARAM____ITEM_J[104]	= " 6-5     #à íuëÊÇRπﬁ≤›óLå¯éûä‘" $Now
+DRVPARAM____ITEM_E[104]	= " 6-5     #Position 3rd gain valid time" $Now
+DRVPARAM_DISP_TYPE[104]	= 0 $Now
+DRVPARAM_LIMIT_STR[104]	= " 0 - 10000" $Now
+DRVPARAM__LIMIT_GE[104]	= 0 $Now
+DRVPARAM__LIMIT_LE[104]	= 10000 $Now
+
+DRVPARAM__PARAM_NO[105]	= 6006 $Now
+DRVPARAM____ITEM_J[105]	= " 6-6     #à íuëÊÇRπﬁ≤›î{ó¶" $Now
+DRVPARAM____ITEM_E[105]	= " 6-6     #Position 3rd gain scaling factor" $Now
+DRVPARAM_DISP_TYPE[105]	= 0 $Now
+DRVPARAM_LIMIT_STR[105]	= " 50 - 1000" $Now
+DRVPARAM__LIMIT_GE[105]	= 50 $Now
+DRVPARAM__LIMIT_LE[105]	= 1000 $Now
+
+DRVPARAM__PARAM_NO[106]	= 6007 $Now
+DRVPARAM____ITEM_J[106]	= " 6-7     #ƒŸ∏éwóﬂâ¡éZíl" $Now
+DRVPARAM____ITEM_E[106]	= " 6-7     #Torque command additional value" $Now
+DRVPARAM_DISP_TYPE[106]	= 0 $Now
+DRVPARAM_LIMIT_STR[106]	= " -100 - 100" $Now
+DRVPARAM__LIMIT_GE[106]	= -100 $Now
+DRVPARAM__LIMIT_LE[106]	= 100 $Now
+
+DRVPARAM__PARAM_NO[107]	= 6008 $Now
+DRVPARAM____ITEM_J[107]	= " 6-8     #ê≥ï˚å¸ƒŸ∏ï‚èûíl" $Now
+DRVPARAM____ITEM_E[107]	= " 6-8     #Positive direction torque compensation" $Now
+DRVPARAM_DISP_TYPE[107]	= 0 $Now
+DRVPARAM_LIMIT_STR[107]	= " -100 - 100" $Now
+DRVPARAM__LIMIT_GE[107]	= -100 $Now
+DRVPARAM__LIMIT_LE[107]	= 100 $Now
+
+DRVPARAM__PARAM_NO[108]	= 6009 $Now
+DRVPARAM____ITEM_J[108]	= " 6-9     #ïâï˚å¸ƒŸ∏ï‚èûíl" $Now
+DRVPARAM____ITEM_E[108]	= " 6-9     #Negative direction torque compensation" $Now
+DRVPARAM_DISP_TYPE[108]	= 0 $Now
+DRVPARAM_LIMIT_STR[108]	= " -100 - 100" $Now
+DRVPARAM__LIMIT_GE[108]	= -100 $Now
+DRVPARAM__LIMIT_LE[108]	= 100 $Now
+
+DRVPARAM__PARAM_NO[109]	= 6010 $Now
+DRVPARAM____ITEM_J[109]	= " 6-10    #ã@î\ägí£ê›íË" $Now
+DRVPARAM____ITEM_E[109]	= " 6-10    #Function expansion setup" $Now
+DRVPARAM_DISP_TYPE[109]	= 0 $Now
+DRVPARAM_LIMIT_STR[109]	= " 0 - 2047" $Now
+DRVPARAM__LIMIT_GE[109]	= 0 $Now
+DRVPARAM__LIMIT_LE[109]	= 2047 $Now
+
+DRVPARAM__PARAM_NO[110]	= 6011 $Now
+DRVPARAM____ITEM_J[110]	= " 6-11    #ìdó¨âûìöê›íË" $Now
+DRVPARAM____ITEM_E[110]	= " 6-11    #Current response setup" $Now
+DRVPARAM_DISP_TYPE[110]	= 0 $Now
+DRVPARAM_LIMIT_STR[110]	= " 0 - 100" $Now
+DRVPARAM__LIMIT_GE[110]	= 0 $Now
+DRVPARAM__LIMIT_LE[110]	= 100 $Now
+
+DRVPARAM__PARAM_NO[111]	= 6014 $Now
+DRVPARAM____ITEM_J[111]	= " 6-14    #±◊∞—éûë¶éûí‚é~éûä‘" $Now
+DRVPARAM____ITEM_E[111]	= " 6-14    #Quick stop time at alarm" $Now
+DRVPARAM_DISP_TYPE[111]	= 0 $Now
+DRVPARAM_LIMIT_STR[111]	= " 0 - 1000" $Now
+DRVPARAM__LIMIT_GE[111]	= 0 $Now
+DRVPARAM__LIMIT_LE[111]	= 1000 $Now
+
+DRVPARAM__PARAM_NO[112]	= 6015 $Now
+DRVPARAM____ITEM_J[112]	= " 6-15    #ëÊÇQâﬂë¨ìx⁄ÕﬁŸê›íË" $Now
+DRVPARAM____ITEM_E[112]	= " 6-15    #2nd over-speed level setup" $Now
+DRVPARAM_DISP_TYPE[112]	= 0 $Now
+DRVPARAM_LIMIT_STR[112]	= " 0 - 20000" $Now
+DRVPARAM__LIMIT_GE[112]	= 0 $Now
+DRVPARAM__LIMIT_LE[112]	= 20000 $Now
+
+DRVPARAM__PARAM_NO[113]	= 6018 $Now
+DRVPARAM____ITEM_J[113]	= " 6-18    #ìdåπìäì¸≥™≤ƒéûä‘" $Now
+DRVPARAM____ITEM_E[113]	= " 6-18    #Power-up wait time" $Now
+DRVPARAM_DISP_TYPE[113]	= 0 $Now
+DRVPARAM_LIMIT_STR[113]	= " 0 - 100" $Now
+DRVPARAM__LIMIT_GE[113]	= 0 $Now
+DRVPARAM__LIMIT_LE[113]	= 100 $Now
+
+DRVPARAM__PARAM_NO[114]	= 6023 $Now
+DRVPARAM____ITEM_J[114]	= " 6-23    #äOóêƒŸ∏ï‚èûπﬁ≤›" $Now
+DRVPARAM____ITEM_E[114]	= " 6-23    #Disturbance torque compensating gain" $Now
+DRVPARAM_DISP_TYPE[114]	= 0 $Now
+DRVPARAM_LIMIT_STR[114]	= " -100 - 100" $Now
+DRVPARAM__LIMIT_GE[114]	= -100 $Now
+DRVPARAM__LIMIT_LE[114]	= 100 $Now
+
+DRVPARAM__PARAM_NO[115]	= 6024 $Now
+DRVPARAM____ITEM_J[115]	= " 6-24    #äOóêµÃﬁªﬁ∞ ﬁÃ®Ÿ¿" $Now
+DRVPARAM____ITEM_E[115]	= " 6-24    #Disturbance observer filter" $Now
+DRVPARAM_DISP_TYPE[115]	= 0 $Now
+DRVPARAM_LIMIT_STR[115]	= " 10 - 2500" $Now
+DRVPARAM__LIMIT_GE[115]	= 10 $Now
+DRVPARAM__LIMIT_LE[115]	= 2500 $Now
+
+DRVPARAM__PARAM_NO[116]	= 6027 $Now
+DRVPARAM____ITEM_J[116]	= " 6-27    #åxçê◊Ø¡èÛë‘ê›íË" $Now
+DRVPARAM____ITEM_E[116]	= " 6-27    #Warning latch setup" $Now
+DRVPARAM_DISP_TYPE[116]	= 0 $Now
+DRVPARAM_LIMIT_STR[116]	= " 0 - 3" $Now
+DRVPARAM__LIMIT_GE[116]	= 0 $Now
+DRVPARAM__LIMIT_LE[116]	= 3 $Now
+
+DRVPARAM__PARAM_NO[117]	= 6031 $Now
+DRVPARAM____ITEM_J[117]	= " 6-31    #ÿ±Ÿ¿≤—µ∞ƒ¡≠∞∆›∏ﬁêÑíËë¨ìx" $Now
+DRVPARAM____ITEM_E[117]	= " 6-31    #Real-time auto tuning estimation speed" $Now
+DRVPARAM_DISP_TYPE[117]	= 0 $Now
+DRVPARAM_LIMIT_STR[117]	= " 0 - 3" $Now
+DRVPARAM__LIMIT_GE[117]	= 0 $Now
+DRVPARAM__LIMIT_LE[117]	= 3 $Now
+
+DRVPARAM__PARAM_NO[118]	= 6032 $Now
+DRVPARAM____ITEM_J[118]	= " 6-32    #ÿ±Ÿ¿≤—µ∞ƒ¡≠∞∆›∏ﬁ∂Ω¿—ê›íË" $Now
+DRVPARAM____ITEM_E[118]	= " 6-32    #Real-time auto tuning custom setup" $Now
+DRVPARAM_DISP_TYPE[118]	= 0 $Now
+DRVPARAM_LIMIT_STR[118]	= " -32768 - 32767" $Now
+DRVPARAM__LIMIT_GE[118]	= -32768 $Now
+DRVPARAM__LIMIT_LE[118]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[119]	= 6034 $Now
+DRVPARAM____ITEM_J[119]	= " 6-34    # ≤ÃﬁÿØƒﬁêUìÆó}êßπﬁ≤›" $Now
+DRVPARAM____ITEM_E[119]	= " 6-34    #Hybrid vibration suppression gain" $Now
+DRVPARAM_DISP_TYPE[119]	= 0 $Now
+DRVPARAM_LIMIT_STR[119]	= " 0 - 30000" $Now
+DRVPARAM__LIMIT_GE[119]	= 0 $Now
+DRVPARAM__LIMIT_LE[119]	= 30000 $Now
+
+DRVPARAM__PARAM_NO[120]	= 6035 $Now
+DRVPARAM____ITEM_J[120]	= " 6-35    # ≤ÃﬁÿØƒﬁêUìÆó}êßÃ®Ÿ¿" $Now
+DRVPARAM____ITEM_E[120]	= " 6-35    #Hybrid vibration suppression filter" $Now
+DRVPARAM_DISP_TYPE[120]	= 0 $Now
+DRVPARAM_LIMIT_STR[120]	= " 0 - 6400" $Now
+DRVPARAM__LIMIT_GE[120]	= 0 $Now
+DRVPARAM__LIMIT_LE[120]	= 6400 $Now
+
+DRVPARAM__PARAM_NO[121]	= 6037 $Now
+DRVPARAM____ITEM_J[121]	= " 6-37    #î≠êUåüèo⁄ÕﬁŸ" $Now
+DRVPARAM____ITEM_E[121]	= " 6-37    #Oscillation detecting level" $Now
+DRVPARAM_DISP_TYPE[121]	= 0 $Now
+DRVPARAM_LIMIT_STR[121]	= " 0 - 1000" $Now
+DRVPARAM__LIMIT_GE[121]	= 0 $Now
+DRVPARAM__LIMIT_LE[121]	= 1000 $Now
+
+DRVPARAM__PARAM_NO[122]	= 6038 $Now
+DRVPARAM____ITEM_J[122]	= " 6-38    #åxçêœΩ∏ê›íË" $Now
+DRVPARAM____ITEM_E[122]	= " 6-38    #Warning mask setup" $Now
+DRVPARAM_DISP_TYPE[122]	= 0 $Now
+DRVPARAM_LIMIT_STR[122]	= " -32768 - 32767" $Now
+DRVPARAM__LIMIT_GE[122]	= -32768 $Now
+DRVPARAM__LIMIT_LE[122]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[123]	= 6041 $Now
+DRVPARAM____ITEM_J[123]	= " 6-41    #ëÊÇPêßêUê[Ç≥" $Now
+DRVPARAM____ITEM_E[123]	= " 6-41    #1st damping filter depth" $Now
+DRVPARAM_DISP_TYPE[123]	= 0 $Now
+DRVPARAM_LIMIT_STR[123]	= " 0 - 1000" $Now
+DRVPARAM__LIMIT_GE[123]	= 0 $Now
+DRVPARAM__LIMIT_LE[123]	= 1000 $Now
+
+DRVPARAM__PARAM_NO[124]	= 6042 $Now
+DRVPARAM____ITEM_J[124]	= " 6-42    #ÇQíiƒŸ∏Ã®Ÿ¿éûíËêî" $Now
+DRVPARAM____ITEM_E[124]	= " 6-42    #2 stage torque filter" $Now
+DRVPARAM_DISP_TYPE[124]	= 0 $Now
+DRVPARAM_LIMIT_STR[124]	= " 0 - 2500" $Now
+DRVPARAM__LIMIT_GE[124]	= 0 $Now
+DRVPARAM__LIMIT_LE[124]	= 2500 $Now
+
+DRVPARAM__PARAM_NO[125]	= 6043 $Now
+DRVPARAM____ITEM_J[125]	= " 6-43    #ÇQíiƒŸ∏Ã®Ÿ¿å∏êäçÄ" $Now
+DRVPARAM____ITEM_E[125]	= " 6-43    #2 stage torque filter damping" $Now
+DRVPARAM_DISP_TYPE[125]	= 0 $Now
+DRVPARAM_LIMIT_STR[125]	= " 0 - 1000" $Now
+DRVPARAM__LIMIT_GE[125]	= 0 $Now
+DRVPARAM__LIMIT_LE[125]	= 1000 $Now
+
+DRVPARAM__PARAM_NO[126]	= 6047 $Now
+DRVPARAM____ITEM_J[126]	= " 6-47    #ã@î\ägí£ê›íËÇQ" $Now
+DRVPARAM____ITEM_E[126]	= " 6-47    #Function expansion setup 2" $Now
+DRVPARAM_DISP_TYPE[126]	= 0 $Now
+DRVPARAM_LIMIT_STR[126]	= " 0 - 1" $Now
+DRVPARAM__LIMIT_GE[126]	= 0 $Now
+DRVPARAM__LIMIT_LE[126]	= 1 $Now
+
+DRVPARAM__PARAM_NO[127]	= 6048 $Now
+DRVPARAM____ITEM_J[127]	= " 6-48    #í≤êÆÃ®Ÿ¿éûíËêî" $Now
+DRVPARAM____ITEM_E[127]	= " 6-48    #Tuning filter " $Now
+DRVPARAM_DISP_TYPE[127]	= 0 $Now
+DRVPARAM_LIMIT_STR[127]	= " 0 - 2000" $Now
+DRVPARAM__LIMIT_GE[127]	= 0 $Now
+DRVPARAM__LIMIT_LE[127]	= 2000 $Now
+
+DRVPARAM__PARAM_NO[128]	= 6049 $Now
+DRVPARAM____ITEM_J[128]	= " 6-49    #éwóﬂÃ®Ÿ¿Å^í≤êÆÃ®Ÿ¿å∏êäçÄ" $Now
+DRVPARAM____ITEM_E[128]	= " 6-49    #Command / tuning filter damping" $Now
+DRVPARAM_DISP_TYPE[128]	= 0 $Now
+DRVPARAM_LIMIT_STR[128]	= " 0 - 99" $Now
+DRVPARAM__LIMIT_GE[128]	= 0 $Now
+DRVPARAM__LIMIT_LE[128]	= 99 $Now
+
+DRVPARAM__PARAM_NO[129]	= 6050 $Now
+DRVPARAM____ITEM_J[129]	= " 6-50    #îSê´ñÄéCï‚èûπﬁ≤›" $Now
+DRVPARAM____ITEM_E[129]	= " 6-50    #Viscous friction compensating gain" $Now
+DRVPARAM_DISP_TYPE[129]	= 0 $Now
+DRVPARAM_LIMIT_STR[129]	= " 0 - 10000" $Now
+DRVPARAM__LIMIT_GE[129]	= 0 $Now
+DRVPARAM__LIMIT_LE[129]	= 10000 $Now
+
+DRVPARAM__PARAM_NO[130]	= 6051 $Now
+DRVPARAM____ITEM_J[130]	= " 6-51    #ë¶éûí‚é~äÆóπ≥™≤ƒéûä‘" $Now
+DRVPARAM____ITEM_E[130]	= " 6-51    #Wait time for emergency stop completion" $Now
+DRVPARAM_DISP_TYPE[130]	= 0 $Now
+DRVPARAM_LIMIT_STR[130]	= " 0 - 1000" $Now
+DRVPARAM__LIMIT_GE[130]	= 0 $Now
+DRVPARAM__LIMIT_LE[130]	= 1000 $Now
+
+DRVPARAM__PARAM_NO[131]	= 7000 $Now
+DRVPARAM____ITEM_J[131]	= " 7-0     #LEDï\é¶ì‡óe" $Now
+DRVPARAM____ITEM_E[131]	= " 7-0     #LED display" $Now
+DRVPARAM_DISP_TYPE[131]	= 0 $Now
+DRVPARAM_LIMIT_STR[131]	= " 0 - 32767" $Now
+DRVPARAM__LIMIT_GE[131]	= 0 $Now
+DRVPARAM__LIMIT_LE[131]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[132]	= 7001 $Now
+DRVPARAM____ITEM_J[132]	= " 7-1     #ìdåπìäì¸éû±ƒﬁ⁄Ωï\é¶éûä‘ê›íË" $Now
+DRVPARAM____ITEM_E[132]	= " 7-1     #Address indicated time at power-up" $Now
+DRVPARAM_DISP_TYPE[132]	= 0 $Now
+DRVPARAM_LIMIT_STR[132]	= " 0 - 1000" $Now
+DRVPARAM__LIMIT_GE[132]	= 0 $Now
+DRVPARAM__LIMIT_LE[132]	= 1000 $Now
+
+DRVPARAM__PARAM_NO[133]	= 7014 $Now
+DRVPARAM____ITEM_J[133]	= " 7-14    #éÂìdåπµÃåxçêåüèoéûä‘" $Now
+DRVPARAM____ITEM_E[133]	= " 7-14    #Detection time of main power off warning" $Now
+DRVPARAM_DISP_TYPE[133]	= 0 $Now
+DRVPARAM_LIMIT_STR[133]	= " 0 - 2000" $Now
+DRVPARAM__LIMIT_GE[133]	= 0 $Now
+DRVPARAM__LIMIT_LE[133]	= 2000 $Now
+
+DRVPARAM__PARAM_NO[134]	= 7016 $Now
+DRVPARAM____ITEM_J[134]	= " 7-16    #ƒŸ∏ñOòaàŸèÌï€åÏâÒêî" $Now
+DRVPARAM____ITEM_E[134]	= " 7-16    #Torque saturation error protection frequency" $Now
+DRVPARAM_DISP_TYPE[134]	= 0 $Now
+DRVPARAM_LIMIT_STR[134]	= " 0 - 30000" $Now
+DRVPARAM__LIMIT_GE[134]	= 0 $Now
+DRVPARAM__LIMIT_LE[134]	= 30000 $Now
+
+DRVPARAM__PARAM_NO[135]	= 7041 $Now
+DRVPARAM____ITEM_J[135]	= " 7-41    #AE-LINKã@î\ägí£ê›íËÇP" $Now
+DRVPARAM____ITEM_E[135]	= " 7-41    #AE-LINK function expansion 1" $Now
+DRVPARAM_DISP_TYPE[135]	= 0 $Now
+DRVPARAM_LIMIT_STR[135]	= " 0 - 31" $Now
+DRVPARAM__LIMIT_GE[135]	= 0 $Now
+DRVPARAM__LIMIT_LE[135]	= 31 $Now
+
+DRVPARAM__PARAM_NO[136]	= 7042 $Now
+DRVPARAM____ITEM_J[136]	= " 7-42    #AE-LINKí êMŒﬁ∞⁄∞ƒê›íË" $Now
+DRVPARAM____ITEM_E[136]	= " 7-42    #AE-LINK communication baud rate setup" $Now
+DRVPARAM_DISP_TYPE[136]	= 0 $Now
+DRVPARAM_LIMIT_STR[136]	= " 0 - 5" $Now
+DRVPARAM__LIMIT_GE[136]	= 0 $Now
+DRVPARAM__LIMIT_LE[136]	= 5 $Now
+
+DRVPARAM__PARAM_NO[137]	= 7043 $Now
+DRVPARAM____ITEM_J[137]	= " 7-43    #é≤ñº" $Now
+DRVPARAM____ITEM_E[137]	= " 7-43    #Axis name" $Now
+DRVPARAM_DISP_TYPE[137]	= 1 $Now
+DRVPARAM_LIMIT_STR[137]	= " 0 - 255" $Now
+DRVPARAM__LIMIT_GE[137]	= 0 $Now
+DRVPARAM__LIMIT_LE[137]	= 255 $Now
+
+DRVPARAM__PARAM_NO[138]	= 7044 $Now
+DRVPARAM____ITEM_J[138]	= " 7-44    #åªç›à íuµ∞ ﬁ∞Ã€∞¥◊∞ê›íË" $Now
+DRVPARAM____ITEM_E[138]	= " 7-44    #Set current position overflow error" $Now
+DRVPARAM_DISP_TYPE[138]	= 0 $Now
+DRVPARAM_LIMIT_STR[138]	= " 0 - 1" $Now
+DRVPARAM__LIMIT_GE[138]	= 0 $Now
+DRVPARAM__LIMIT_LE[138]	= 1 $Now
+
+DRVPARAM__PARAM_NO[139]	= 7045 $Now
+DRVPARAM____ITEM_J[139]	= " 7-45    #ëﬁîìÆçÏà⁄ìÆó " $Now
+DRVPARAM____ITEM_E[139]	= " 7-45    #Saving operation amount of movement" $Now
+DRVPARAM_DISP_TYPE[139]	= 0 $Now
+DRVPARAM_LIMIT_STR[139]	= " -1048576 - 1048576" $Now
+DRVPARAM__LIMIT_GE[139]	= -1048576 $Now
+DRVPARAM__LIMIT_LE[139]	= 1048576 $Now
+
+DRVPARAM__PARAM_NO[140]	= 7046 $Now
+DRVPARAM____ITEM_J[140]	= " 7-46    #ëﬁîìÆçÏë¨ìx" $Now
+DRVPARAM____ITEM_E[140]	= " 7-46    #Saving operation speed" $Now
+DRVPARAM_DISP_TYPE[140]	= 0 $Now
+DRVPARAM_LIMIT_STR[140]	= " 0 - 104857600" $Now
+DRVPARAM__LIMIT_GE[140]	= 0 $Now
+DRVPARAM__LIMIT_LE[140]	= 104857600 $Now
+
+DRVPARAM__PARAM_NO[141]	= 7047 $Now
+DRVPARAM____ITEM_J[141]	= " 7-47    #å¥ì_ïúãAéûà íuåàÇﬂäÆóπîÕàÕ" $Now
+DRVPARAM____ITEM_E[141]	= " 7-47    #Homing when positioning is completed range" $Now
+DRVPARAM_DISP_TYPE[141]	= 0 $Now
+DRVPARAM_LIMIT_STR[141]	= " 0 - 32767" $Now
+DRVPARAM__LIMIT_GE[141]	= 0 $Now
+DRVPARAM__LIMIT_LE[141]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[142]	= 7048 $Now
+DRVPARAM____ITEM_J[142]	= " 7-48    #SETUPì¸óÕêMçÜì«çûÇ›ê›íË" $Now
+DRVPARAM____ITEM_E[142]	= " 7-48    #SETUP input signal Scan Settings" $Now
+DRVPARAM_DISP_TYPE[142]	= 0 $Now
+DRVPARAM_LIMIT_STR[142]	= " 0 - 3" $Now
+DRVPARAM__LIMIT_GE[142]	= 0 $Now
+DRVPARAM__LIMIT_LE[142]	= 3 $Now
+
+DRVPARAM__PARAM_NO[143]	= 7049 $Now
+DRVPARAM____ITEM_J[143]	= " 7-49    #ãÏìÆã÷é~ì¸óÕÅiPOT/NOT)ì«çûÇ›ê›íË" $Now
+DRVPARAM____ITEM_E[143]	= " 7-49    #Drive inhibit input (POT/NOT) Scan Settings" $Now
+DRVPARAM_DISP_TYPE[143]	= 0 $Now
+DRVPARAM_LIMIT_STR[143]	= " 0 - 3" $Now
+DRVPARAM__LIMIT_GE[143]	= 0 $Now
+DRVPARAM__LIMIT_LE[143]	= 3 $Now
+
+DRVPARAM__PARAM_NO[144]	= 7050 $Now
+DRVPARAM____ITEM_J[144]	= " 7-50    #EnDatΩπ∞ŸêfífåxçêËáíl" $Now
+DRVPARAM____ITEM_E[144]	= " 7-50    #EnDat scale check warning threshold" $Now
+DRVPARAM_DISP_TYPE[144]	= 0 $Now
+DRVPARAM_LIMIT_STR[144]	= " 0 - 255" $Now
+DRVPARAM__LIMIT_GE[144]	= 0 $Now
+DRVPARAM__LIMIT_LE[144]	= 255 $Now
+
+DRVPARAM__PARAM_NO[145]	= 7051 $Now
+DRVPARAM____ITEM_J[145]	= " 7-51    #EnDatΩπ∞ŸêfífàŸèÌËáíl" $Now
+DRVPARAM____ITEM_E[145]	= " 7-51    #EnDat scale check error threshold" $Now
+DRVPARAM_DISP_TYPE[145]	= 0 $Now
+DRVPARAM_LIMIT_STR[145]	= " 0 - 255" $Now
+DRVPARAM__LIMIT_GE[145]	= 0 $Now
+DRVPARAM__LIMIT_LE[145]	= 255 $Now
+
+DRVPARAM__PARAM_NO[146]	= 7053 $Now
+DRVPARAM____ITEM_J[146]	= " 7-53    #±Ãﬁøå¥ì_à íuµÃæØƒëIë" $Now
+DRVPARAM____ITEM_E[146]	= " 7-53    #Home offset selection for absolute encoder" $Now
+DRVPARAM_DISP_TYPE[146]	= 0 $Now
+DRVPARAM_LIMIT_STR[146]	= " 0 - 2" $Now
+DRVPARAM__LIMIT_GE[146]	= 0 $Now
+DRVPARAM__LIMIT_LE[146]	= 2 $Now
+
+DRVPARAM__PARAM_NO[147]	= 7054 $Now
+DRVPARAM____ITEM_J[147]	= " 7-54    #±Ãﬁøå¥ì_à íuµÃæØƒï\é¶" $Now
+DRVPARAM____ITEM_E[147]	= " 7-54    #Home offset monitor for absolute encoder" $Now
+DRVPARAM_DISP_TYPE[147]	= 1 $Now
+DRVPARAM_LIMIT_STR[147]	= "-1073741823-1073741823" $Now
+DRVPARAM__LIMIT_GE[147]	= -1073741823 $Now
+DRVPARAM__LIMIT_LE[147]	= 1073741823 $Now

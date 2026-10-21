@@ -1,0 +1,1481 @@
+﻿PON		:電源ＯＮ
+PON		:POWER ON
+PON		:電源接通
+PON		:电源接通
+PON		:전원 온
+POFF		:電源断
+POFF		:POWER OFF
+POFF		:電源斷開
+POFF		:电源断开
+POFF		:전원 오프
+EMO		:緊急停止
+EMO		:EMERGENCY STOP
+EMO		:緊急停止 
+EMO		:紧急停止
+EMO		:긴급 정지 
+INI		:システムイニシャル,事象=%s
+INI		:SYSTEM INITIALIZATION,EVENT=%s
+INI		:系統初始化,事件 =%s
+INI		:系统初始化,事件=%s
+INI		:시스템 이니셜,이벤트=%s
+FAS		:フルオートスタート
+FAS		:FULL AUTOMATION START
+FAS		:全自動開始
+FAS		:全自动开始
+FAS		:풀오토 스타트
+FAE		:フルオートエンド,結果=%s,処理枚数=%d,未処理枚数=%d,総処理枚数=%d
+FAE		:FULL AUTOMATION END,Result=%s,Processed=%d,Not processed=%d,Total no of work processed=%d
+FAE		:全自動完畢,結果=%s,切割枚數=%d,未切割枚數=%d,總切割枚數=%d
+FAE		:全自动完毕,结果 =%s,切割枚数=%d,未切割枚数=%d,总切割枚数=%d
+FAE		:풀오토 엔드,결과=%s,처리장수=%d,미처리장수=%d,총처리장수=%d
+CUTPAU		:カット一時停止
+CUTPAU		:CUT PAUSE
+CUTPAU		:CUT PAUSE
+CUTPAU		:CUT PAUSE
+CUTPAU		:CUT PAUSE
+FASTP		:フルオート中止,チャックワーク=%d
+FASTP		:EXIT FULLAUTO,C/T Work=%d
+FASTP		:EXIT FULLAUTO,C/T Work=%d
+FASTP		:EXIT FULLAUTO,C/T Work=%d
+FASTP		:EXIT FULLAUTO,C/T Work=%d
+FAWPS		:現在のワークをパス,チャックワーク=%d
+FAWPS		:PASS NOW WORKPIECE,C/T Work=%d
+FAWPS		:PASS NOW WORKPIECE,C/T Work=%d
+FAWPS		:PASS NOW WORKPIECE,C/T Work=%d
+FAWPS		:PASS NOW WORKPIECE,C/T Work=%d
+PRO		:プロセススタート,デバイスＮＯ=%s,デバイスＩＤ=%s,ワーク段数=%d,インデックスＣＨ１=%dum,インデックスＣＨ２=%dum,円形ワークサイズ=%dum
+PRO		:PROCESS START,Device No=%s,Device ID=%s,Work position=%d,Index CH1=%dum,Index CH2=%dum,Round work size=%dum
+PRO		:開始處理,切割參數No=%s,切割參數 ID=%s,加工物層數=%d,步進CH1=%dum,步進CH2=%dum,圓形加工物尺寸=%dum
+PRO		:开始处理 ,切割参数No=%s,切割参数 ID=%s,加工物层数=%d,步进CH1=%dum,步进CH2=%dum,圆形加工物尺寸 =%dum
+PRO		:프로세스 스타트,디바이스 No=%s,디바이스 ID=%s,워크 단수=%d,인덱스 CH1=%dum,인덱스 CH2=%dum,원형 워크 사이즈=%dum
+CUTSTP		:カット動作中止,チャックワーク=%d
+CUTSTP		:ABORT CUTTING,C/T Work=%d
+CUTSTP		:ABORT CUTTING,C/T Work=%d
+CUTSTP		:ABORT CUTTING,C/T Work=%d
+CUTSTP		:ABORT CUTTING,C/T Work=%d
+CUT		:カット,デバイスＮＯ=%s,処理時間=%d秒,総カットライン長（１軸）=%dmm,総カットライン数（１軸）=%d,総カットライン長（２軸）=%dmm,総カットライン数（２軸）=%d,結果=%s,MAXスピード=%1dmm/s,ハイト（１軸）=%3dmm,ハイト（２軸）=%3dmm,モード=%s
+CUT		:CUTTING,Device No=%s,Process time=%dsec,Cut line length(1-AXIS)=%dmm,No of line(1-AXIS)=%d,Cut line length(2-AXIS)=%dmm,No of line(2-AXIS)=%d,Result=%s,Max speed=%1dmm/s,Height(1-Axis)=%3dmm,Height(2-Axis)=%3dmm,mode=%s
+CUT		:切割,切割參數No=%s,處理時間=%d秒 ,總切割線長度(1軸)=%dmm,總切割線數(1軸)=%d,總切割線長度(2軸)=%dmm,總切割線數(2軸)=%d,結果=%s,最大速度=%1dmm/s,刀片高度(1軸)=%3dmm,刀片高度(2軸)=%3dmm,模式=%s
+CUT		:切割 ,切割参数No=%s,处理时间 =%d秒 ,总切割线长度(1轴)=%dmm,总切割线数(1轴)=%d,总切割线长度(2轴)=%dmm,总切割线数(2轴) =%d,结果 =%s,最大速度=%1dmm/s,刀片高度(1轴)=%3dmm,刀片高度(2轴)=%3dmm,模式=%s
+CUT		:컷팅,디바이스 No=%s,처리시간=%d초,총커트라인길이（１축）=%dmm,총커트라인수（１축）=%d,총커트라인길이（2축）=%dmm,총커트라인수（2축）=%d,결과=%s,MAX스피드=%1dmm/s,하이트（１축）=%3dmm,하이트（２축）=%3dmm,모드=%s
+CUC		:測長カット,デバイスＮＯ=%s,処理時間=%d秒,総カットライン長（１軸）=%dmm,総カットライン数（１軸）=%d,総カットライン長（２軸）=%dmm,総カットライン数（２軸）=%d,結果=%s,MAXスピード=%1dmm/s,ハイト（１軸）=%3dmm,ハイト（２軸）=%3dmm,モード=%s
+CUC		:MEASURING CUTTING,Device No=%s,Process time=%dsec,Cut line length(1-AXIS)=%dmm,No of line(1-AXIS)=%d,Cut line length(2-AXIS)=%dmm,No of line(2-AXIS)=%d,Result=%s,Max speed=%1dmm/s,Height(1-Axis)=%3dmm,Height(2-Axis)=%3dmm,mode=%s
+CUC		:測長切割,切割參數No=%s,處理時間=%d秒 ,總切割線長度(1軸)=%dmm,總切割線數(1軸)=%d,總切割線長度(2軸)=%dmm,總切割線數(2軸)=%d,結果=%s,最大速度=%1dmm/s,刀片高度(1軸)=%3dmm,刀片高度(2軸)=%3dmm,模式=%s
+CUC		:测长切割 ,切割参数No=%s,处理时间 =%d秒 ,总切割线长度(1轴)=%dmm,总切割线数(1轴)=%d,总切割线长度(2轴)=%dmm,总切割线数(2轴)=%d,结果 =%s,最大速度=%1dmm/s,刀片高度(1轴)=%3dmm,刀片高度(2轴)=%3dmm,模式=%s
+CUC		:측장컷팅,디바이스 No=%s,처리시간=%d초,총커트라인길이（1축）=%dmm,총커트라인수（1축）=%d,총커트라인길이（2축）=%dmm,총커트라인수（2축）=%d,결과=%s,MAX스피드=%1dmm/s,하이트（１축）=%3dmm,하이트（２축）=%3dmm,모드=%s
+ALI		:アライメント,デバイスＮＯ=%s,処理時間=%1d秒,マクロＱ値=%d,ＣＨ１ Ｑ値=%d,ＣＨ２ Ｑ値=%d,ＣＨ３ Ｑ値=%d,ＣＨ４ Ｑ値=%d,結果=%s,Image=%l
+ALI		:ALIGNMENT,Device No=%s,Process time=%1dsec,Macro Q-value=%d,CH1 Q-value=%d,CH2 Q-value=%d,CH3 Q-value=%d,CH4 Q-value=%d,Result=%s,Image=%l
+ALI		:對準,切割參數No =%s,處理時間=%1d秒 ,低倍Q值=%d,CH1 Q值=%d,CH2 Q值=%d,CH3 Q值=%d,CH4 Q值=%d,結果=%s,Image=%l
+ALI		:对准,切割参数No =%s,处理时间 =%1d秒 ,低倍Q值=%d,CH1 Q值=%d,CH2 Q值=%d,CH3 Q值=%d,CH4 Q值=%d,结果 =%s,Image=%l
+ALI		:얼라인먼트,디바이스 No=%s,처리시간=%1d초,마크로Ｑ값=%d,CH1 Q값=%d,CH2 Q값=%d,CH3 Q값=%d,CH4 Q값=%d,결과=%s,Image=%l
+ALF		:高速アライメント,デバイスＮＯ=%s,処理時間=%1d秒,マクロＱ値=%d,ＣＨ１ Ｑ値=%d,ＣＨ２ Ｑ値=%d,ＣＨ３ Ｑ値=%d,ＣＨ４ Ｑ値=%d,結果=%s,Image=%l
+ALF		:FAST ALIGNMENT,Device No=%s,Process time=%1dsec,Macro Q-value=%d,CH1 Q-value=%d,CH2 Q-value=%d,CH3 Q-value=%d,CH4 Q-value=%d,Result=%s,Image=%l
+ALF		:高速對準,切割參數No =%s,處理時間=%1d秒 ,低倍Q值=%d,CH1 Q值=%d,CH2 Q值=%d,CH3 Q值=%d,CH4 Q值=%d,結果=%s,Image=%l
+ALF		:高速对准,切割参数No =%s,处理时间 =%1d秒 ,低倍Q值=%d,CH1 Q值=%d,CH2 Q值=%d,CH3 Q值=%d,CH4 Q值=%d,结果 =%s,Image=%l
+ALF		:고속얼라인먼트,디바이스 No=%s,처리시간=%1d초,마크로Ｑ값=%d,CH1 Q값=%d,CH2 Q값=%d,CH3 Q값=%d,CH4 Q값=%d,결과=%s,Image=%l
+AL2		:ﾃﾞｭｱﾙ顕微鏡ｱﾗｲﾒﾝﾄ,デバイスＮＯ=%s,処理時間=%1d秒,マクロＱ値=%d,ＣＨ１ Ｑ値=%d,ＣＨ２ Ｑ値=%d,ＣＨ３ Ｑ値=%d,ＣＨ４ Ｑ値=%d,結果=%s
+AL2		:DUAL SCOPE ALIGNMENT,Device No=%s,Process time=%1dsec,Macro Q-value=%d,CH1 Q-value=%d,CH2 Q-value=%d,CH3 Q-value=%d,CH4 Q-value=%d,Result=%s
+AL2		:雙顯微鏡對準,切割參數No =%s,處理時間=%1d秒 ,低倍Q值=%d,CH1 Q值=%d,CH2 Q值=%d,CH3 Q值=%d,CH4 Q值=%d,結果=%s
+AL2		:双显微镜对准,切割参数No =%s,处理时间 =%1d秒 ,低倍Q值=%d,CH1 Q值=%d,CH2 Q值=%d,CH3 Q值=%d,CH4 Q值=%d,结果 =%s
+AL2		:듀얼 현미경 얼라인먼트,디바이스 No=%s,처리시간=%1d초,마크로Ｑ값=%d,CH1 Q값=%d,CH2 Q값=%d,CH3 Q값=%d,CH4 Q값=%d,결과=%s
+ALC		:測長アライメント,デバイスＮＯ=%s,処理時間=%1d秒,マクロＱ値=%d,ＣＨ１ Ｑ値=%d,ＣＨ２ Ｑ値=%d,ＣＨ３ Ｑ値=%d,ＣＨ４ Ｑ値=%d,結果=%s,Image=%l
+ALC		:MEASURING ALIGNMENT,Device No=%s,Process time=%1dsec,Macro Q-value=%d,CH1 Q-value=%d,CH2 Q-value=%d,CH3 Q-value=%d,CH4 Q-value=%d,Result=%s,Image=%l
+ALC		:測長對準,切割參數No =%s,處理時間=%1d秒 ,低倍Q值=%d,CH1 Q值=%d,CH2 Q值=%d,CH3 Q值=%d,CH4 Q值=%d,結果=%s,Image=%l
+ALC		:测长对准,切割参数No =%s,处理时间 =%1d秒 ,低倍Q值=%d,CH1 Q值=%d,CH2 Q值=%d,CH3 Q值=%d,CH4 Q值=%d,结果 =%s,Image=%l
+ALC		:측장얼라인먼트,디바이스 No=%s,처리시간=%1d초,마크로Ｑ값=%d,CH1 Q값=%d,CH2 Q값=%d,CH3 Q값=%d,CH4 Q값=%d,결과=%s,Image=%l
+ALD		:ﾘﾌｧﾚﾝｽﾀﾞｲｱﾗｲﾒﾝﾄ,デバイスＮＯ=%s,処理時間=%1d秒,マクロＱ値=%s,ＣＨ１ Ｑ値=%d,ＣＨ２ Ｑ値=%d,ＣＨ３ Ｑ値=%d,ＣＨ４ Ｑ値=%d,結果=%s
+ALD		:REFDIE ALIGNMENT,Device No=%s,Process time=%1dsec,Macro Q-value=%s,CH1 Q-value=%d,CH2 Q-value=%d,CH3 Q-value=%d,CH4 Q-value=%d,Result=%s
+ALD		:晶片參照對準,切割參數No=%s,處理時間=%1d秒 ,低倍Q值=%d,CH1 Q值=%d,CH2 Q值=%d,CH3 Q值=%d,CH4 Q值=%d,結果=%s
+ALD		:晶片参照对准,切割参数No=%s,处理时间 =%1d秒 ,低倍Q值=%d,CH1 Q值=%d,CH2 Q值=%d,CH3 Q值=%d,CH4 Q值=%d,结果 =%s
+ALD		:리퍼런스다이 얼라인먼트,디바이스 No=%s,처리시간=%1d초,마크로Ｑ값=%d,CH1 Q값=%d,CH2 Q값=%d,CH3 Q값=%d,CH4 Q값=%d,결과=%s
+ALS		:特殊アライメント,デバイスＮＯ=%s,処理時間=%1d秒,マクロＱ値=%d,ＣＨ１ Ｑ値=%d,ＣＨ２ Ｑ値=%d,ＣＨ３ Ｑ値=%d,ＣＨ４ Ｑ値=%d,結果=%s
+ALS		:SPECIAL ALIGNMENT,Device No=%s,Process time=%1dsec,Macro Q-value=%d,CH1 Q-value=%d,CH2 Q-value=%d,CH3 Q-value=%d,CH4 Q-value=%d,Result=%s
+ALS		:特殊對準,切割參數No =%s,處理時間=%1d秒 ,低倍Q值=%d,CH1 Q值=%d,CH2 Q值=%d,CH3 Q值=%d,CH4 Q值=%d,結果=%s
+ALS		:特殊对准,切割参数No =%s,处理时间 =%1d秒 ,低倍Q值=%d,CH1 Q值=%d,CH2 Q值=%d,CH3 Q值=%d,CH4 Q值=%d,结果 =%s
+ALS		:특수 얼라인먼트,디바이스 No=%s,처리시간=%1d초,마크로Ｑ값=%d,CH1 Q값=%d,CH2 Q값=%d,CH3 Q값=%d,CH4 Q값=%d,결과=%s
+ALIFRONT		:Yフロントアライメント,デバイスＮＯ=%s,処理時間=%1d秒,マクロＱ値=%d,ＣＨ１ Ｑ値=%d,ＣＨ２ Ｑ値=%d,ＣＨ３ Ｑ値=%d,ＣＨ４ Ｑ値=%d,結果=%s
+ALIFRONT		:Y FRONT ALIGNMENT,Device No=%s,Process time=%1dsec,Macro Q-value=%d,CH1 Q-value=%d,CH2 Q-value=%d,CH3 Q-value=%d,CH4 Q-value=%d,Result=%s
+ALIFRONT		:Y前方對準,切割參數No =%s,處理時間=%1d秒 ,低倍Q值=%d,CH1 Q值=%d,CH2 Q值=%d,CH3 Q值=%d,CH4 Q值=%d,結果=%s
+ALIFRONT		:Y前方对准,切割参数No =%s,处理时间 =%1d秒 ,低倍Q值=%d,CH1 Q值=%d,CH2 Q值=%d,CH3 Q值=%d,CH4 Q值=%d,结果 =%s
+ALIFRONT		:Y프론트 얼라인먼트,디바이스 No=%s,처리시간=%1d초,마크로Ｑ값=%d,CH1 Q값=%d,CH2 Q값=%d,CH3 Q값=%d,CH4 Q값=%d,결과=%s
+ALIFRADJ:Y FRONT ALIGNMENT ADJ,CH1 R=%1dum,CH2 R=%1dum,CH3 R=%1dum,CH4 R=%1dum,CH1 F=%1dum,CH2 F=%1dum,CH3 F=%1dum,CH4 F=%1dum
+ALIFRADJ:Y FRONT ALIGNMENT ADJ,CH1 R=%1dum,CH2 R=%1dum,CH3 R=%1dum,CH4 R=%1dum,CH1 F=%1dum,CH2 F=%1dum,CH3 F=%1dum,CH4 F=%1dum
+ALIFRADJ:Y FRONT ALIGNMENT ADJ,CH1 R=%1dum,CH2 R=%1dum,CH3 R=%1dum,CH4 R=%1dum,CH1 F=%1dum,CH2 F=%1dum,CH3 F=%1dum,CH4 F=%1dum
+ALIFRADJ:Y FRONT ALIGNMENT ADJ,CH1 R=%1dum,CH2 R=%1dum,CH3 R=%1dum,CH4 R=%1dum,CH1 F=%1dum,CH2 F=%1dum,CH3 F=%1dum,CH4 F=%1dum
+ALIFRADJ:Y FRONT ALIGNMENT ADJ,CH1 R=%1dum,CH2 R=%1dum,CH3 R=%1dum,CH4 R=%1dum,CH1 F=%1dum,CH2 F=%1dum,CH3 F=%1dum,CH4 F=%1dum
+ALM		:マニュアルアライメント,デバイスＮＯ=%s,ダミー1=%d,ＣＨ=%d,アライメント時Ｙ=%6dmm,アライメント時θ=%6d°,ダミー2=%d,ダミー3=%d,結果=%s,image=%l
+ALM		:MANUAL ALIGNMENT,Device No=%s,Dummy1=%d,CH=%d,Alignment Y=%6dmm,Alignment Theta=%6ddeg,Dummy2=%d,Dummy3=%d,Result=%s,image=%l
+ALM		:手動對準,切割參數No=%s,模擬1=%d,CH=%d,Alignment Y=%6dmm,Alignment Theta=%6d°,模擬2=%d,模擬3=%d,結果=%s,image=%l
+ALM		:手动对准,切割参数No=%s,模拟1=%d,CH=%d,Alignment Y=%6dmm,Alignment Theta=%6d° ,模拟2=%d,模拟3=%d,结果=%s,image=%l
+ALM		:매뉴얼 얼라인먼트,디바이스 No=%s,더미1=%d,CH=%d,얼라인먼트시Ｙ=%6dmm,얼라인먼트시θ=%6d°,더미2=%d,더미3=%d,결과=%s,image=%l
+INCHC		:インチサイズ確認,結果=%s,入力サイズ=%dum,測定位置=%dum,Ｑ値=%d
+INCHC		:INCH CHECK,Result=%s,Input size=%dum,Measure point=%dum,Q-value=%d
+INCHC		:INCH CHECK,Result=%s,Input size=%dum,Measure point=%dum,Q-value=%d
+INCHC		:INCH CHECK,Result=%s,Input size=%dum,Measure point=%dum,Q-value=%d
+INCHC		:인치사이즈 확인,결과=%s,입력사이즈=%dum,측정위치=%dum,Ｑ값=%d
+BCR		:バーコード認識,デバイスＮＯ=%s,処理時間=%1d秒,データ=%s,結果=%s
+BCR		:BARCODE RECOGNITION,Devide No=%s,Process time=%1dsec,Data=%s,Result=%s
+BCR		:條形碼識別,切割參數No=%s,處理時間=%d秒 ,參數=%s,結果=%s
+BCR		:条形码识别 ,切割参数No=%s,处理时间 =%d秒 ,参数=%s,结果 =%s
+BCR		:바코드 인식,디바이스 No=%s,처리시간=%1d초,데이터=%s,결과=%s
+LDSTA		:供給再開
+LDSTA		:LOAD RESTART
+LDSTA		:LOAD RESTART
+LDSTA		:LOAD RESTART
+LDSTA		:LOAD RESTART
+LDPAU		:供給停止
+LDPAU		:LOAD PAUSE
+LDPAU		:LOAD PAUSE
+LDPAU		:LOAD PAUSE
+LDPAU		:LOAD PAUSE
+LIG		:Q値判定自動光量,デバイスＮＯ=%s,チャンネル=%s,落射=%d,斜光=%d,Ｑ値=%d,Ｑしきい値=%d
+LIG		:AUTO LIGHT BY Q-VALUE,Device No=%s,Channel=%s,Direct=%d,Oblique=%d,Q-value=%d,Q-level=%d
+LIG		:Q值判定自動光量,切割參數No=%s,切割向=%s,直射=%d,斜射=%d,Q值=%d,臨界Q值=%d
+LIG		:Q值判定自动光量,切割参数No=%s,切割向=%s,直射 =%d,斜射 =%d,Q值=%d,临界Q值=%d
+LIG		:Q치판정 자동광량,디바이스 No=%s,채널=%s,낙사=%d,사광=%d,Ｑ값=%d,Q레벨=%d
+NWCST		:ニュー・カセット,セットカセット数=%d,カセット段数開始=%d,カセット段数終了=%d
+NWCST		:NEW CASSETTE,Cassette Set=%d,Cassette Start=%d,Cassette End=%d
+NWCST		:NEW CASSETTE,Cassette Set=%d,Cassette Start=%d,Cassette End=%d
+NWCST		:NEW CASSETTE,Cassette Set=%d,Cassette Start=%d,Cassette End=%d
+NWCST		:NEW CASSETTE,Cassette Set=%d,Cassette Start=%d,Cassette End=%d
+ALA		:角度認識,デバイスＮＯ=%s,処理時間=%1d秒,認識角度=%2d°,ポイント数=%d,結果=%s
+ALA		:ANGLE RECOGNITION,Device No=%s,Process time=%1dsec,Rocognition angle=%2ddeg,Point number=%d,Result=%s
+ALA		:ANGLE RECOGNITION,Device No=%s,Process time=%1dsec,Rocognition angle=%2d°,Point number=%d,Result=%s
+ALA		:ANGLE RECOGNITION,Device No=%s,Process time=%1dsec,Rocognition angle=%2d°,Point number=%d,Result=%s
+ALA		:각도인식,디바이스 No=%s,처리시간=%1d초,인식각도=%2d°,포인트수=%d,결과=%s
+FRM		:形状認識,デバイスＮＯ=%s,ワーク段数=%d,処理時間=%1d秒,最大面積=%1d％,認識面積=%dmm x mm,スライスレベル=%d,結果=%s
+FRM		:SHAPE RECOGNITION,Device No=%s,Work position=%d,Process time=%1dsec,Max Area=%1d％,Recog Area=%dmm x mm,Slice level=%d,Result=%s
+FRM		:SHAPE RECOGNITION,Device No=%s,Work position=%d,Process time=%1dsec,Max Area=%1d％,Recog Area=%dmm x mm,Slice level=%d,Result=%s
+FRM		:SHAPE RECOGNITION,Device No=%s,Work position=%d,Process time=%1dsec,Max Area=%1d％,Recog Area=%dmm x mm,Slice level=%d,Result=%s
+FRM		:형상인식,디바이스 No=%s,워크위치=%d,처리시간=%1d초,최대면적=%1d％,인식면적=%dmm x mm,슬라이스레벨=%d,결과=%s
+CLN		:洗浄,デバイスＮＯ=%s,洗浄時間=%d秒,洗浄回転数=%drpm ,リンス時間=%d秒,リンス回転数=%drpm,乾燥時間=%d秒,乾燥回転数=%drpm
+CLN		:WASH,Device No=%s,Wash time=%dsec,Wash rev=%drpm,Rinse time=%dsec,Rinse rev=%drpm,Dry time=%dsec,Dry rev=%drpm
+CLN		:清洗,切割參數No=%s,清洗時間=%d秒 ,清洗轉速=%drpm,清洗液=%d秒 ,漂清轉速=%drpm,干燥時間=%d秒 ,干燥轉速=%drpm
+CLN		:清洗,切割参数No=%s,清洗时间 =%d秒 ,清洗转速=%drpm,清洗液=%d秒 ,漂清转速=%drpm,干燥时间 =%d秒 ,干燥转速=%drpm
+CLN		:세정,디바이스 No=%s,세정시간=%d초,세정회전수=%drpm ,린스시간=%d초,린스회전수=%drpm,건조시간=%d초,건조회전수=%drpm
+TBLCLN		:テーブル洗浄,デバイスＮＯ=%s,洗浄時間=%d秒,洗浄回転数=%drpm,乾燥時間=%d秒,乾燥回転数=%drpm
+TBLCLN		:TABLE WASH,Device No=%s,Wash time=%dsec,Wash rev=%drpm,Dry time=%dsec,Dry rev=%drpm
+TBLCLN		:TABLE WASH,Device No=%s,Wash time=%dsec,Wash rev=%drpm,Dry time=%dsec,Dry rev=%drpm
+TBLCLN		:TABLE WASH,Device No=%s,Wash time=%dsec,Wash rev=%drpm,Dry time=%dsec,Dry rev=%drpm
+TBLCLN		:TABLE WASH,Device No=%s,Wash time=%dsec,Wash rev=%drpm,Dry time=%dsec,Dry rev=%drpm
+UVL		:ＵＶ照射,照射時間=%d秒
+UVL		:UV LIGHTING,Lighting time=%dsec
+UVL		:紫外線照射,照射時間=%d秒 
+UVL		:紫外线照射 ,照射时间 =%d秒 
+UVL		:UV조사,조사시간=%d초
+ADJCAL		:ストリートアジャスト確認,結果=%s,カセット段数=%d,ワーク番号=%d
+ADJCAL		:STREET ADJUST CALL,Result=%s,Cassette slot=%d,Work no=%d
+ADJCAL		:STREET ADJUST CALL,Result=%s,Cassette slot=%d,Work no=%d
+ADJCAL		:STREET ADJUST CALL,Result=%s,Cassette slot=%d,Work no=%d
+ADJCAL		:스트리트 어저스트 확인,결과=%s,카세트 슬롯=%d,워크번호=%d
+KC1		:カーフチェック(１軸),処理時間=%1d秒,結果/チェック位置=%s,ライン長=%3dm,カーフ幅=%1dum,オフセンター=%1dum,チッピング=%1dum,片側 MAX=%1dum,ターゲット位置=%1dum,ターゲットＱ値=%d,カーフ点数=%d,カーフチェックポイント=%s,Image=%l
+KC1		:KERF Check(Z1-AXIS),Proc time=%1dsec,Result/Check pos=%s,Length=%3dm,Width=%1dum,Off center=%1dum,Chipping=%1dum,Center-Chipping=%1dum,Target pos=%1dum,Target Q-value=%d,Kerf score=%d,Kerf check Point=%s,Image=%l
+KC1		:刀痕檢測(Z1軸),處理時間=%1d秒 ,結果/檢測位置=%s,刀痕長度=%3dm,刀痕寬度=%1dum,偏離中心=%1dum,崩邊 =%1dum,單側最大=%1dum,目標位置=%1dum,目標Q值=%d,刀痕點數=%d,Kerf check Point=%s,Image=%l
+KC1		:刀痕检测(Z1轴),处理时间 =%1d秒 ,结果/检测位置=%s,刀痕长度=%3dm,刀痕宽度=%1dum,偏离中心=%1dum,崩边=%1dum,单侧最大 =%1dum,目标位置=%1dum,目标Q值=%d,刀痕点数=%d,Kerf check Point=%s,Image=%l
+KC1		:커프체크(1축),처리시간=%1d초,결과/체크위치=%s,라인길이=%3dm,커프폭=%1dum,오프센터=%1dum,칩핑=%1dum,편측 MAX=%1dum,타켓위치=%1dum,타겟Ｑ값=%d,커프점갯수=%d,커프체크포인트=%s,Image=%l
+KC2		:カーフチェック(２軸),処理時間=%1d秒,結果/チェック位置=%s,ライン長=%3dm,カーフ幅=%1dum,オフセンター=%1dum,チッピング=%1dum,片側 MAX=%1dum,ターゲット位置=%1dum,ターゲットＱ値=%d,カーフ点数=%d,カーフチェックポイント=%s,Image=%l
+KC2		:KERF Check(Z2-AXIS),Proc time=%1dsec,Result/Check pos=%s,Length=%3dm,Width=%1dum,Off center=%1dum,Chipping=%1dum,Center-Chipping=%1dum,Target pos=%1dum,Target Q-value=%d,Kerf score=%d,Kerf check Point=%s,Image=%l
+KC2		:刀痕檢測(Z2軸),處理時間=%1d秒 ,結果/檢測位置=%s,刀痕長度=%3dm,刀痕寬度=%1dum,偏離中心=%1dum,崩邊 =%1dum,單側最大=%1dum,目標位置=%1dum,目標Q值=%d,刀痕點數=%d,Kerf check Point=%s,Image=%l
+KC2		:刀痕检测(Z2轴),处理时间 =%1d秒 ,结果/检测位置=%s,刀痕长度=%3dm,刀痕宽度=%1dum,偏离中心=%1dum,崩边=%1dum,单侧最大 =%1dum,目标位置=%1dum,目标Q值=%d,刀痕点数=%d,Kerf check Point=%s,Image=%l
+KC2		:커프체크(2축),처리시간=%1d초,결과/체크위치=%s,라인길이=%3dm,커프폭=%1dum,오프센터=%1dum,칩핑=%1dum,편측 MAX=%1dum,타켓위치=%1dum,타겟Ｑ값=%d,커프점갯수=%d,커프체크포인트=%s,Image=%l
+LGKC1	:Z1レーザーグルービングカーフチェック,グルービング幅=%1dum,グルービングオフセンター=%1dum,センター補正値=%1dum,Image=%l
+LGKC1	:Laser Grooving Kerf Check(Z1-AXIS),Grooving Width=%1dum,Grooving Off center=%1dum,Center adjust pos=%1dum,Image=%l
+LGKC1	:Laser Grooving Kerf Check(Z1-AXIS),Grooving Width=%1dum,Grooving Off center=%1dum,Center adjust pos=%1dum,Image=%l
+LGKC1	:Laser Grooving Kerf Check(Z1-AXIS),Grooving Width=%1dum,Grooving Off center=%1dum,Center adjust pos=%1dum,Image=%l
+LGKC1	:Laser Grooving Kerf Check(Z1-AXIS),Grooving Width=%1dum,Grooving Off center=%1dum,Center adjust pos=%1dum,Image=%l
+LGKC2	:Z2レーザーグルービングカーフチェック,グルービング幅=%1dum,グルービングオフセンター=%1dum,センター補正値=%1dum,Image=%l
+LGKC2	:Laser Grooving Kerf Check(Z2-AXIS),Grooving Width=%1dum,Grooving Off center=%1dum,Center adjust pos=%1dum,Image=%l
+LGKC2	:Laser Grooving Kerf Check(Z2-AXIS),Grooving Width=%1dum,Grooving Off center=%1dum,Center adjust pos=%1dum,Image=%l
+LGKC2	:Laser Grooving Kerf Check(Z2-AXIS),Grooving Width=%1dum,Grooving Off center=%1dum,Center adjust pos=%1dum,Image=%l
+LGKC2	:Laser Grooving Kerf Check(Z2-AXIS),Grooving Width=%1dum,Grooving Off center=%1dum,Center adjust pos=%1dum,Image=%l
+PBKC1	:PBカーフチェック(１軸),処理時間=%1d秒,結果/チェック位置=%s,カーフ幅=%1dum,オフセンター=%1dum,カーフ点数=%d,カーフチェックポイント=%s,Image=%l
+PBKC1	:PB KERF Check(Z1-AXIS),Proc time=%1dsec,Result/Check pos=%s,Width=%1dum,Off center=%1dum,Kerf score=%d,Kerf check Point=%s,Image=%l
+PBKC1	:PB刀痕檢測(Z1軸),處理時間=%1d秒 ,結果/檢測位置=%s,刀痕寬度=%1dum,偏離中心=%1dum,Kerf check Point=%s,Image=%l
+PBKC1	:PB刀痕检测(Z1轴),处理时间 =%1d秒 ,结果/检测位置=%s,刀痕宽度=%1dum,偏离中心=%1dum,Kerf check Point=%s,Image=%l
+PBKC1	:PB커프체크(1축),처리시간=%1d초,결과/체크위치=%s,커프폭=%1dum,오프센터=%1dum,커프점갯수=%d,커프체크포인트=%s,Image=%l
+PBKC2	:PBカーフチェック(２軸),処理時間=%1d秒,結果/チェック位置=%s,カーフ幅=%1dum,オフセンター=%1dum,カーフ点数=%d,カーフチェックポイント=%s,Image=%l
+PBKC2	:PB KERF Check(Z2-AXIS),Proc time=%1dsec,Result/Check pos=%s,Width=%1dum,Off center=%1dum,Kerf score=%d,Kerf check Point=%s,Image=%l
+PBKC2	:PB刀痕檢測(Z2軸),處理時間=%1d秒 ,結果/檢測位置=%s,刀痕寬度=%1dum,偏離中心=%1dum,Kerf check Point=%s,Image=%l
+PBKC2	:PB刀痕检测(Z2轴),处理时间 =%1d秒 ,结果/检测位置=%s,刀痕宽度=%1dum,偏离中心=%1dum,Kerf check Point=%s,Image=%l
+PBKC2	:PB커프체크(2축),처리시간=%1d초,결과/체크위치=%s,커프폭=%1dum,오프센터=%1dum,커프점갯수=%d,커프체크포인트=%s,Image=%l
+ERR		:エラー,アラーム クリア時刻=%s,復旧時刻=%s,エラー コード=%d,コメント=%s
+ERR		:ERROR,Clear time=%s,Recover time=%s,Err code=%d,comment=%s
+ERR		:故障 ,錯誤排除時間=%s,恢復生產時間=%s,故障號碼=%d,建議=%s
+ERR		:故障,错误排除时间 =%s,恢复生产时间 =%s,故障号码 =%d,建议 =%s
+ERR		:에러,알람 클리어시각=%s,복구시각=%s,에러코드=%d,코멘트=%s
+WAIT		:一時停止,一時停止の時間=%d秒
+WAIT		:PAUSE,Stop time=%dsec
+WAIT		:暫時停止 ,暫時停止時間=%d秒 
+WAIT		:暂时停止,暂时停止时间 =%d秒 
+WAIT		:일시정지,일시정시 시간=%d초
+STP		:停止事由イベント
+STP		:FACTOR OF STOPPAGE
+STP		:停止理由
+STP		:停止理由
+STP		:정지 사유 이벤트
+HEI		:ハイト補正,変更ハイト量Ｚ1=%dum,変更ハイト量Ｚ2=%dum
+HEI		:HEIGHT ADJUST,Change height Z1=%dum,Change height Z2=%dum
+HEI		:刀片高度校正,Z1刀片高度更新量=%dum,Z2刀片高度更新量=%dum
+HEI		:刀片高度校正,Z1刀片高度更新量=%dum,Z2刀片高度更新量=%dum
+HEI		:하이트 보정,변경하이트량Ｚ1=%dum,변경하이트량Ｚ2=%dum
+INSP		:インスペクション・ログ,操作=%s,状態=%s,インスペクション初回= %d,インスペクション段毎=%d,現在ワーク=%d
+INSP		:INSPECTION LOG,Operation=%s,Status=%s,Inspection Start= %d,Inspection Next=%d,Now work=%d
+INSP		:INSPECTION LOG,Operation=%s,Status=%s,Inspection Start= %d,Inspection Next=%d,Now work=%d
+INSP		:INSPECTION LOG,Operation=%s,Status=%s,Inspection Start= %d,Inspection Next=%d,Now work=%d
+INSP		:INSPECTION LOG,Operation=%s,Status=%s,Inspection Start= %d,Inspection Next=%d,Now work=%d
+SPD		:カット速度変更,変更後の速度=%3dmm/sec,変更前の速度=%3dmm/sec
+SPD		:CUT SPEED CHANGE,New speed=%3dmm/sec,Old speed=%3dmm/sec
+SPD		:切割速度更新,更新後=%3dmm/sec,更新前=%3dmm/sec
+SPD		:切割速度更新,更新后=%3dmm/sec,更新前=%3dmm/sec
+SPD		:컷팅속도변경,변경후 속도=%3dmm/sec,변경전 속도=%3dmm/sec
+BL1		:ブレード交換（１軸）,ブレードＮＯ=%s,ブレードロットＩＤ=%s,交換理由=%s,総カットライン長=%3dm,総カットライン数=%d,総摩耗量=%3dum
+BL1		:BLADE REPLACEMENT (1-AXIS),Blade No=%s,Blade log ID=%s,Change reason=%s,Total cut line length=%3dm,Total cut line No=%d,Total blade waste=%3dum
+BL1		:刀片交換(Z1軸),刀片No=%s,刀片批量ID=%s,交換理由=%s,總切割線長 =%3dm,總切割線數=%d,總磨損量=%3dum
+BL1		:刀片交换(Z1轴),刀片No=%s,刀片批量ID=%s,交换理由=%s,总切割线长=%3dm,总切割线数=%d,总磨损量=%3dum
+BL1		:블레이드교환(1축),블레이드 No=%s,블레이드 로그ID=%s,교환이유=%s,총커트라인길이=%3dm,총커트라인수=%d,총마모량=%3dum
+BL2		:ブレード交換（２軸）,ブレードＮＯ=%s,ブレードロットＩＤ=%s,交換理由=%s,総カットライン長=%3dm,総カットライン数=%d,総摩耗量=%3dum
+BL2		:BLADE REPLACEMENT (2-AXIS),Blade No=%s,Blade log ID=%s,Change reason=%s,Total cut line length=%3dm,Total cut line No=%d,Total blade waste=%3dum
+BL2		:刀片交換(Z2軸),刀片No=%s,刀片批量ID=%s,交換理由=%s,總切割線長 =%3dm,總切割線數=%d,總磨損量=%3dum
+BL2		:刀片交换(Z2轴),刀片No=%s,刀片批量ID=%s,交换理由=%s,总切割线长=%3dm,总切割线数=%d,总磨损量=%3dum
+BL2		:블레이드교환(2축),블레이드 No=%s,블레이드 로그ID=%s,교환이유=%s,총커트라인길이=%3dm,총커트라인수=%d,총마모량=%3dum
+ST1		:セットアップ(１軸),モード=%s,ブレードＩＤ=%s,オートダウン量=%dum,刃先出し量=%3dum,総カットライン長=%3dm,総カットライン数=%d,Ｃ／Ｔ位置=%dum,Ｃ／Ｔ⇔センサー距離=%3dum,Ｃ／Ｔ位置(スピンドル中心)=%dum,スピンドル回転数=%drpm,結果=%s
+ST1		:SETUP(1-AXIS),Mode=%s,Blade ID=%s,Autodown=%dum,Blade exposed=%3dum,Total length=%3dm,Total line No=%d,C/T position=%dum,C/T<->Sensor Dist=%3dum,C/T pos (Spndl center)=%dum,Spindle rev=%drpm,Result=%s
+ST1		:測高(Z1軸),模式=%s,刀片ID=%s,自動下降量=%dum,刀刃露出量=%3dum,總切割線長 =%3dm,總切割線數=%d,C/T位置=%dum,工作台傳感器間距=%3dum,C/T位置(Spindle center)=%dum,主軸轉速=%drpm,結果=%s
+ST1		:测高(Z1轴),模式=%s,刀片ID=%s,自动下降量=%dum,刀刃露出量=%3dum,总切割线长=%3dm,总切割线数=%d,C/T位置=%dum,工作台传感器间距 =%3dum,C/T位置(Spindle center)=%dum,主轴转速=%drpm,结果 =%s
+ST1		:셋업(1축),모드=%s,블레이드ID=%s,오토다운량=%dum,날길이량=%3dum,총커트라인길이=%3dm,총커트라인수=%d,C/T 위치=%dum,C/T<->센서 거리=%3dum,C/T 위치(스핀들중심)=%dum,스핀들회전수=%drpm,결과=%s
+ST2		:セットアップ(２軸),モード=%s,ブレードＩＤ=%s,オートダウン量=%dum,刃先出し量=%3dum,総カットライン長=%3dm,総カットライン数=%d,Ｃ／Ｔ位置=%dum,Ｃ／Ｔ⇔センサー距離=%3dum,Ｃ／Ｔ位置(スピンドル中心)=%dum,スピンドル回転数=%drpm,結果=%s
+ST2		:SETUP(2-AXIS),Mode=%s,Blade ID=%s,Autodown=%dum,Blade exposed=%3dum,Total length=%3dm,Total line No=%d,C/T position=%dum,C/T<->Sensor Dist=%3dum,C/T pos (Spndl center)=%dum,Spindle rev=%drpm,Result=%s
+ST2		:測高(Z2軸),模式=%s,刀片ID=%s,自動下降量=%dum,刀刃露出量=%3dum,總切割線長 =%3dm,總切割線數=%d,C/T位置=%dum,工作台傳感器間距=%3dum,C/T位置(Spindle center)=%dum,主軸轉速=%drpm,結果=%s
+ST2		:测高(Z2轴),模式=%s,刀片ID=%s,自动下降量=%dum,刀刃露出量=%3dum,总切割线长=%3dm,总切割线数=%d,C/T位置=%dum,工作台传感器间距 =%3dum,C/T位置(Spindle center)=%dum,主轴转速=%drpm,结果 =%s
+ST2		:셋업(2축),모드=%s,블레이드ID=%s,오토다운량=%dum,날길이량=%3dum,총커트라인길이=%3dm,총커트라인수=%d,C/T 위치=%dum,C/T<->센서 거리=%3dum,C/T 위치(스핀들중심)=%dum,스핀들회전수=%drpm,결과=%s
+STD		:セットアップ軸位置,Ｃ／Ｔ位置=%dum,センサー間距離=%dum,ＮＣＳ位置=%dum
+STD		:SETUP AXIS POSITION,C/T position=%dum,C/T - NCS=%dum,NCS Pos=%dum
+STD		:測高軸位置,C/T位置=%dum,C/T – NCS間距=%dum,NCS位置=%dum
+STD		:测高轴位置,C/T位置=%dum,C/T – NCS间距 =%dum,NCS位置=%dum
+STD		:셋업축위치,C/T 위치=%dum,센서간 거리=%dum,NCS 위치=%dum
+HA1		:ヘアライン合せ（１軸）,へアライン補正量=%dum,旧補正量=%dum,Image=%l
+HA1		:HAIRLINE ADJUSTMENT (1-AXIS),Hairline adjustment amount=%dum,Old value=%dum,Image=%l
+HA1		:基準線調準(1軸),基準線補償值=%dum,舊補償值=%dum,Image=%l
+HA1		:基准线调准(1轴),基准线补偿值=%dum,旧补偿值=%dum,Image=%l
+HA1		:헤어라인 맞춤(1축),헤어라인 보정량=%dum,구 보정량=%dum,Image=%l
+HA2		:ヘアライン合せ（２軸）,へアライン補正量=%dum,旧補正量=%dum,Image=%l
+HA2		:HAIRLINE ADJUSTMENT (2-AXIS),Hairline adjustment amount=%dum,Old value=%dum,Image=%l
+HA2		:基準線調準(2軸),基準線補償值=%dum,舊補償值=%dum,Image=%l
+HA2		:基准线调准(2轴),基准线补偿值=%dum,旧补偿值=%dum,Image=%l
+HA2		:헤어라인 맞춤(2축),헤어라인 보정량=%dum,구 보정량=%dum,Image=%l
+HA3		:ヘアライン合せ（Ｚ２軸顕微鏡）,へアライン補正量=%dum,旧補正量=%dum,Image=%l
+HA3		:HAIRLINE ADJUSTMENT (2-AXIS Z2Scope),Hairline adjustment amount=%dum,Old value=%dum,Image=%l
+HA3		:HAIRLINE ADJUSTMENT (2-AXIS Z2Scope),Hairline adjustment amount=%dum,Old value=%dum,Image=%l
+HA3		:HAIRLINE ADJUSTMENT (2-AXIS Z2Scope),Hairline adjustment amount=%dum,Old value=%dum,Image=%l
+HA3		:헤어라인 맞춤(Z2축현미경),헤어라인 보정량=%dum,구 보정량=%dum,Image=%l
+HA1K		:自動ヘアライン合せ（１軸）,へアライン補正量=%dum,旧補正量=%dum
+HA1K		:AUTO HAIRLINE ADJUSTMENT (1-AXIS),Hairline adjustment amount=%dum,Old value=%dum
+HA1K		:基準線自動調準(1軸),基準線補償值=%dum,舊補償值=%dum
+HA1K		:基准线自动调准(1轴),基准线补偿值=%dum,旧补偿值=%dum
+HA1K		:오토 헤어라인 맞춤(1축),헤어라인 보정량=%dum,구 보정량=%dum
+HA2K		:自動ヘアライン合せ（２軸）,へアライン補正量=%dum,旧補正量=%dum
+HA2K		:AUTO HAIRLINE ADJUSTMENT (2-AXIS),Hairline adjustment amount=%dum,Old value=%dum
+HA2K		:基準線自動調準(2軸),基準線補償值=%dum,舊補償值=%dum
+HA2K		:基准线自动调准(2轴),基准线补偿值=%dum,旧补偿值=%dum
+HA2K		:오토 헤어라인 맞춤(2축),헤어라인 보정량=%dum,구 보정량=%dum
+HA3K		:自動ヘアライン合せ（２軸、Ｚ２軸顕微鏡）,へアライン補正量=%dum,旧補正量=%dum
+HA3K		:AUTO HAIRLINE ADJUSTMENT (2-AXIS_Z2Scope),Hairline adjustment amount=%dum,Old value=%dum
+HA3K		:基準線自動調準(2軸，Z2顯微鏡),基準線補償值=%dum,舊補償值=%dum
+HA3K		:基准线自动调准(2轴，Z2显微镜),基准线补偿值=%dum,旧补偿值=%dum
+HA3K		:오토 헤어라인 맞춤(2축，Z2축 현미경),헤어라인 보정량=%dum,구 보정량=%dum
+HASTA		:ヘアライン補正,画面=%s
+HASTA		:HAIRLINE ADJ START,Screen=%s
+HASTA		:HAIRLINE ADJ START,Screen=%s
+HASTA		:HAIRLINE ADJ START,Screen=%s
+HASTA		:HAIRLINE ADJ START,Screen=%s
+POS		:カット位置補正,デバイスＮＯ=%s,補正量=%dum,image=%l
+POS		:CUT POSITION ADJUSTMENT,Device No=%s,Adjustment amount=%dum,image=%l
+POS		:切割位置校正,切割參數No=%s,補償值=%dum,image=%l
+POS		:切割位置校正,切割参数No=%s,补偿值=%dum,image=%l
+POS		:컷팅 위치보정,디바이스 No=%s,보정량=%dum,image=%l
+POS2		:Z2軸 カット位置補正,デバイスＮＯ=%s,補正量=%dum,image=%l
+POS2		:Z2 CUT POSITION ADJUSTMENT,Device No=%s,Adjustment amount=%dum,image=%l
+POS2		:Z2軸切割位置校正,切割參數No=%s,補償值=%dum,image=%l
+POS2		:Z2轴切割位置校正,切割参数No=%s,补偿值=%dum,image=%l
+POS2		:Z2축 컷팅 위치보정,디바이스 No=%s,보정량=%dum,image=%l
+POSK		:自動カット位置補正,デバイスＮＯ=%s,補正量=%dum
+POSK		:AUTO CUT POSITION ADJUSTMENT,Device No=%s,Adjustment amount=%dum
+POSK		:切割位置自動校正,切割參數No=%s,補償值=%dum
+POSK		:切割位置自动校正,切割参数No=%s,补偿值=%dum
+POSK		:오토 컷팅 위치보정,디바이스 No=%s,보정량=%dum
+POS2K		:Z2軸 自動カット位置補正,デバイスＮＯ=%s,補正量=%dum
+POS2K		:Z2 AUTO CUT POSITION ADJUSTMENT,Device No=%s,Adjustment amount=%dum
+POS2K		:Z2軸切割位置自動校正,切割參數No=%s,補償值=%dum
+POS2K		:Z2轴切割位置自动校正,切割参数No=%s,补偿值=%dum
+POS2K		:Z2축 오토 컷팅 위치보정,디바이스 No=%s,보정량=%dum
+MNT		:ＰＭスケジューラ 更新・エラー,耐用期間=%d,項目=%s
+MNT		:PM SCHEDULER UPDATE ERROR,Life time=%d,Item=%s
+MNT		:PM日程更新‧故障,使用壽命=%d,項目=%s
+MNT		:PM日程更新·故障,使用寿命 =%d,项目=%s
+MNT		:PM스케줄러 갱신 에러,라이프타임=%d,항목=%s
+DMW		:データファイル更新,ファイル名=%s,結果=%s
+DMW		:DATA FILE WRITE,File name=%s,Result=%s
+DMW		:參數文件更新,文件名=%s,結果=%s
+DMW		:参数文件更新,文件名 =%s,结果 =%s
+DMW		:데이터 파일 갱신,파일명 =%s,결과 =%s
+DMC		:データ更新,ファイル名=%s,データ名=%s,更新前=%s,更新後=%s,説明=%s
+DMC		:DATA CHANGE,File name=%s,Data name=%s,Before=%s,After=%s,Description=%s
+DMC		:DATA CHANGE,File name=%s,Data name=%s,Before=%s,After=%s,Description=%s
+DMC		:DATA CHANGE,File name=%s,Data name=%s,Before=%s,After=%s,Description=%s
+DMC		:데이터 갱신,파일명 =%s,데이터명 =%s,변경전 =%s,변경후=%s,설명 =%s
+PAS		:パスワード入力,レベル=%s,入力=%s,使用者番号=%d,有効期限=%s
+PAS		:PASSWORD INPUT,Level=%s,Input=%s,User No=%d,Expires=%s
+PAS		:輸入密碼,等級=%s,輸入=%s,用戶帳號=%d,有效期限=%s
+PAS		:输入密码 ,等级=%s,输入 =%s,用户帐号=%d,有效期限=%s
+PAS		:패스워드 입력,레벨=%s,입력=%s,사용자번호=%d,유효기간=%s
+HA?		:へアライン合わせ注意！,軸=%s,計算値=%3dum,現在値=%3dum
+HA?		:HAIRLINE ADJUSTMENT CAUTION!,Axis=%s,Calibration data=%3dum,Now data=%3dum
+HA?		:基準線調準注意事項!,軸=%s,計算值=%3dum,目前值=%3dum
+HA?		:基准线调准注意事项!,轴 =%s,计算值=%3dum,目前值=%3dum
+HA?		:헤어라인 맞춤 주의!,축=%s,계산치=%3dum,현재값=%3dum
+PRECUT		:プリカット セット,事象=%s
+PRECUT		:PRECUT SET,EVENT=%s
+PRECUT		:預切割準備,事件 =%s
+PRECUT		:预切割准备,事件=%s
+PRECUT		:프리컷 세트,이벤트=%s
+BCLR		:バックアップＲＡＭ　クリア
+BCLR		:BACKUP RAM CLEAR
+BCLR		:RAM保存參數　清零
+BCLR		:RAM保存参数　清零 
+BCLR		:백업램 클리어 
+HCLR		:へアライン合わせ　クリア
+HCLR		:HAIRLINE DATA CLEAR
+HCLR		:基準線調準參數　清零
+HCLR		:基准线调准参数　清零 
+HCLR		:헤어라인 데이터 클리어 
+CCLR		:カット速度変更　クリア
+CCLR		:CUTSPEED CLEAR
+CCLR		:切割速度的更新無效
+CCLR		:切割速度的更新无效
+CCLR		:컷팅스피드 변경 클리어 
+ERRSET		:エラー発生,エラー番号=%d,コメント=%s
+ERRSET		:ERROR,Error No=%d,Error comment=%s
+ERRSET		:故障,故障號碼=%d,故障情報 =%s
+ERRSET		:故障,故障号码 =%d,故障情报=%s
+ERRSET		:에러 발생,에러 번호=%d,코멘트=%s
+ERRCLR		:エラー解除,エラー番号=%d
+ERRCLR		:ERROR CLEAR,Error No=%d
+ERRCLR		:故障解除,故障號碼=%d
+ERRCLR		:故障解除,故障号码 =%d
+ERRCLR		:에러 해제,에러 번호=%d
+ERRRCV		:エラーリカバリー,画面=%s,操作=%s
+ERRRCV		:Err recovery,Screen=%s,Operation=%s
+ERRRCV		:故障排除,畫面=%s,操作=%s
+ERRRCV		:故障排除,画面 =%s,操作 =%s
+ERRRCV		:에러 리커버리,화면=%s,조작=%s
+TADJ1		:温度補正（Ｚ１軸）,補正量=%3dum,ｾｯﾄｱｯﾌﾟ時補正量=%3dum,結果=%s
+TADJ1		:Temperature Adjust(1-AXIS),Adjustment amount(Now)=%3dum,(LastSetup)=%3dum,Result=%s
+TADJ1		:溫度補償(Z1軸),目前補償量=%3dum,測高時補償量=%3dum,結果=%s
+TADJ1		:温度补偿(Z1轴),目前补偿量=%3dum,测高时补偿量=%3dum,结果 =%s
+TADJ1		:온도보정(Z1축),보정량=%3dum,셋업시 보정량=%3dum,결과=%s
+TADJ2		:温度補正（Ｚ２軸）,補正量=%3dum,ｾｯﾄｱｯﾌﾟ時補正量=%3dum,結果=%s
+TADJ2		:Temperature Adjust(2-AXIS),Adjustment amount(Now)=%3dum,(LastSetup)=%3dum,Result=%s
+TADJ2		:溫度補償(Z2軸),目前補償量=%3dum,測高時補償量=%3dum,結果=%s
+TADJ2		:温度补偿(Z2轴),目前补偿量=%3dum,测高时补偿量=%3dum,结果 =%s
+TADJ2		:온도보정(Z2축),보정량=%3dum,셋업시 보정량=%3dum,결과=%s
+RADJ		:比抵抗値合わせ込み,目標比抵抗値=%d kΩ cm,最終比抵抗値=%d kΩ cm,処理時間=%d sec,結果=%s
+RADJ		:Resistivity Adjustment,Target resistivity=%d kΩ cm,Final resistivity=%d kΩ cm,Process time=%dsec,Result=%s
+RADJ		:電阻率調整完畢,預期電阻率=%d kΩ cm,實測電阻率=%d kΩ cm,處理時間=%dsec,結果=%s
+RADJ		:电阻率调整完毕,预期电阻率=%d kΩ cm,实测电阻率=%d kΩ cm,处理时间 =%dsec,结果 =%s
+RADJ		:비저항치 맟춤,목표비저항치=%d kΩ cm,최종비저항치=%d kΩ cm,처리시간=%d sec,결과=%s
+RES		:比抵抗値,比抵抗値=%d kΩ cm
+RES		:Resistivity,Resistivity=%d kΩ cm
+RES		:電阻率,電阻率=%d kΩ cm
+RES		:电阻率,电阻率=%d kΩ cm
+RES		:비저항치,비저항치=%d kΩ cm
+RESIN		:比抵抗値許容値復帰,比抵抗値=%d kΩ cm
+RESIN		:Resistivity Acceptable value,Resistivity=%d kΩ cm
+RESIN		:恢復電阻率容許值,電阻率=%d kΩ cm
+RESIN		:恢复电阻率容许值,电阻率=%d kΩ cm
+RESIN		:비저항치 허용치 복귀,비저항치=%d kΩ cm
+RESOUT		:比抵抗値許容値オーバー,比抵抗値=%d kΩ cm
+RESOUT		:Resistivity Limit Over,Resistivity=%d kΩ cm
+RESOUT		:超出電阻率容許值,電阻率=%d kΩ cm
+RESOUT		:超出电阻率容许值,电阻率=%d kΩ cm
+RESOUT		:비저항치 허용치 오버,비저항치=%d kΩ cm
+LOGWR		:ログ書き込み,ダミー=%s,ダミー1=%s,ダミー2=%s
+LOGWR		:LOG WRITE,Dummy=%s,Dummy1=%s,Dummy2=%s
+LOGWR		:操作記錄寫入,模擬=%s,模擬1=%s,模擬2=%s
+LOGWR		:操作记录写入 ,模拟 =%s,模拟1=%s,模拟2=%s
+LOGWR		:로그 저장,더미=%s,더미1=%s,더미2=%s
+TEACH		:アライメントティーチ,デバイスＮＯ=%s
+TEACH		:Alignment Teach,Device No=%s
+TEACH		:目標識別操作,切割參數No=%s
+TEACH		:目标识别操作 ,切割参数No=%s
+TEACH		:얼라인먼트 티치,디바이스 No=%s
+FRZ		:システム フリーズ,システム=%s
+FRZ		:System Freeze,System=%s
+FRZ		:系統停止運行 ,系統=%s
+FRZ		:系统停止运行,系统=%s
+FRZ		:시스템 프리즈,시스템=%s
+VOL1		:透過チェック(１軸）,透過電圧１=%d,透過電圧２=%d,透過電圧３=%d,セットアップ電圧=%d,セットアップ電圧差=%d
+VOL1		:Voltage Check(1-AXIS),Voltage1=%d,Voltage2=%d,Voltage3=%d,Setup Voltage=%d,Setup Voltage difference=%d
+VOL1		:Voltage Check(1-AXIS),Voltage1=%d,Voltage2=%d,Voltage3=%d,Setup Voltage=%d,Setup Voltage difference=%d
+VOL1		:Voltage Check(1-AXIS),Voltage1=%d,Voltage2=%d,Voltage3=%d,Setup Voltage=%d,Setup Voltage difference=%d
+VOL1		:투과 체크(1축),투과전압１=%d,투과전압２=%d,투과전압3=%d,셋업전압=%d,셋업전압차=%d
+VOL2		:透過チェック(２軸）,透過電圧１=%d,透過電圧２=%d,透過電圧３=%d,セットアップ電圧=%d,セットアップ電圧差=%d
+VOL2		:Voltage Check(2-AXIS),Voltage1=%d,Voltage2=%d,Voltage3=%d,Setup Voltage=%d,Setup Voltage difference=%d
+VOL2		:Voltage Check(2-AXIS),Voltage1=%d,Voltage2=%d,Voltage3=%d,Setup Voltage=%d,Setup Voltage difference=%d
+VOL2		:Voltage Check(2-AXIS),Voltage1=%d,Voltage2=%d,Voltage3=%d,Setup Voltage=%d,Setup Voltage difference=%d
+VOL2		:투과 체크(2축),투과전압１=%d,투과전압２=%d,투과전압3=%d,셋업전압=%d,셋업전압차=%d
+FVOL1	:透過チェック(１軸）,透過電圧１=%d,透過電圧２=%d,透過電圧３=%d,透過電圧４=%d,透過電圧５=%d,セットアップ電圧１=%d,セットアップ電圧２=%d,セットアップ電圧３=%d,セットアップ電圧４=%d,セットアップ電圧５=%d,セットアップ電圧差=%d
+FVOL1	:Voltage Check(1-AXIS),Voltage1=%d,Voltage2=%d,Voltage3=%d,Voltage4=%d,Voltage5=%d,Setup Voltage1=%d,Setup Voltage2=%d,Setup Voltage3=%d,Setup Voltage4=%d,Setup Voltage5=%d,Setup Voltage difference=%d
+FVOL1	:Voltage Check(1-AXIS),Voltage1=%d,Voltage2=%d,Voltage3=%d,Voltage4=%d,Voltage5=%d,Setup Voltage1=%d,Setup Voltage2=%d,Setup Voltage3=%d,Setup Voltage4=%d,Setup Voltage5=%d,Setup Voltage difference=%d
+FVOL1	:Voltage Check(1-AXIS),Voltage1=%d,Voltage2=%d,Voltage3=%d,Voltage4=%d,Voltage5=%d,Setup Voltage1=%d,Setup Voltage2=%d,Setup Voltage3=%d,Setup Voltage4=%d,Setup Voltage5=%d,Setup Voltage difference=%d
+FVOL1	:Voltage Check(1-AXIS),Voltage1=%d,Voltage2=%d,Voltage3=%d,Voltage4=%d,Voltage5=%d,Setup Voltage1=%d,Setup Voltage2=%d,Setup Voltage3=%d,Setup Voltage4=%d,Setup Voltage5=%d,Setup Voltage difference=%d
+FVOL2	:透過チェック(２軸）,透過電圧１=%d,透過電圧２=%d,透過電圧３=%d,透過電圧４=%d,透過電圧５=%d,セットアップ電圧１=%d,セットアップ電圧２=%d,セットアップ電圧３=%d,セットアップ電圧４=%d,セットアップ電圧５=%d,セットアップ電圧差=%d
+FVOL2	:Voltage Check(2-AXIS),Voltage1=%d,Voltage2=%d,Voltage3=%d,Voltage4=%d,Voltage5=%d,Setup Voltage1=%d,Setup Voltage2=%d,Setup Voltage3=%d,Setup Voltage4=%d,Setup Voltage5=%d,Setup Voltage difference=%d
+FVOL2	:Voltage Check(2-AXIS),Voltage1=%d,Voltage2=%d,Voltage3=%d,Voltage4=%d,Voltage5=%d,Setup Voltage1=%d,Setup Voltage2=%d,Setup Voltage3=%d,Setup Voltage4=%d,Setup Voltage5=%d,Setup Voltage difference=%d
+FVOL2	:Voltage Check(2-AXIS),Voltage1=%d,Voltage2=%d,Voltage3=%d,Voltage4=%d,Voltage5=%d,Setup Voltage1=%d,Setup Voltage2=%d,Setup Voltage3=%d,Setup Voltage4=%d,Setup Voltage5=%d,Setup Voltage difference=%d
+FVOL2	:Voltage Check(2-AXIS),Voltage1=%d,Voltage2=%d,Voltage3=%d,Voltage4=%d,Voltage5=%d,Setup Voltage1=%d,Setup Voltage2=%d,Setup Voltage3=%d,Setup Voltage4=%d,Setup Voltage5=%d,Setup Voltage difference=%d
+Ae480		:MotorDriverError,SID(Hex)=%s,DATA_H(Hex)=%s,DATA_L(Hex)=%s,NowPos(Dec)=%d,Axis=%s,ErrorId(Hex)=%s,Detail=%s
+Ae480		:MotorDriverError,SID(Hex)=%s,DATA_H(Hex)=%s,DATA_L(Hex)=%s,NowPos(Dec)=%d,Axis=%s,ErrorId(Hex)=%s,Detail=%s
+Ae480		:MotorDriverError,SID(Hex)=%s,DATA_H(Hex)=%s,DATA_L(Hex)=%s,NowPos(Dec)=%d,Axis=%s,ErrorId(Hex)=%s,Detail=%s
+Ae480		:MotorDriverError,SID(Hex)=%s,DATA_H(Hex)=%s,DATA_L(Hex)=%s,NowPos(Dec)=%d,Axis=%s,ErrorId(Hex)=%s,Detail=%s
+Ae480		:MotorDriverError,SID(Hex)=%s,DATA_H(Hex)=%s,DATA_L(Hex)=%s,NowPos(Dec)=%d,Axis=%s,ErrorId(Hex)=%s,Detail=%s
+AeMinus		:MotorDriverError,SID(Hex)=%s,ALM_NO(Dec)=%d,ALM_DETAIL(Dec)=%d,ALM_BIT(Hex)=%s,AXIS=%s,Detail=%s
+AeMinus		:MotorDriverError,SID(Hex)=%s,ALM_NO(Dec)=%d,ALM_DETAIL(Dec)=%d,ALM_BIT(Hex)=%s,AXIS=%s,Detail=%s
+AeMinus		:MotorDriverError,SID(Hex)=%s,ALM_NO(Dec)=%d,ALM_DETAIL(Dec)=%d,ALM_BIT(Hex)=%s,AXIS=%s,Detail=%s
+AeMinus		:MotorDriverError,SID(Hex)=%s,ALM_NO(Dec)=%d,ALM_DETAIL(Dec)=%d,ALM_BIT(Hex)=%s,AXIS=%s,Detail=%s
+AeMinus		:MotorDriverError,SID(Hex)=%s,ALM_NO(Dec)=%d,ALM_DETAIL(Dec)=%d,ALM_BIT(Hex)=%s,AXIS=%s,Detail=%s
+AeMinusA4	:MotorDriverError,SID(Hex)=%s,ALM_NO(Dec)=%d,ALM_DETAIL(Dec)=%d,ALM_BIT(Hex)=%s,AXIS=%s,Detail=%s
+AeMinusA4	:MotorDriverError,SID(Hex)=%s,ALM_NO(Dec)=%d,ALM_DETAIL(Dec)=%d,ALM_BIT(Hex)=%s,AXIS=%s,Detail=%s
+AeMinusA4	:MotorDriverError,SID(Hex)=%s,ALM_NO(Dec)=%d,ALM_DETAIL(Dec)=%d,ALM_BIT(Hex)=%s,AXIS=%s,Detail=%s
+AeMinusA4	:MotorDriverError,SID(Hex)=%s,ALM_NO(Dec)=%d,ALM_DETAIL(Dec)=%d,ALM_BIT(Hex)=%s,AXIS=%s,Detail=%s
+AeMinusA4	:MotorDriverError,SID(Hex)=%s,ALM_NO(Dec)=%d,ALM_DETAIL(Dec)=%d,ALM_BIT(Hex)=%s,AXIS=%s,Detail=%s
+AeMinusA4L	:MotorDriverError,SID(Hex)=%s,ALM_NO(Dec)=%d,ALM_DETAIL(Dec)=%d,ALM_BIT(Hex)=%s,AXIS=%s,Detail=%s
+AeMinusA4L	:MotorDriverError,SID(Hex)=%s,ALM_NO(Dec)=%d,ALM_DETAIL(Dec)=%d,ALM_BIT(Hex)=%s,AXIS=%s,Detail=%s
+AeMinusA4L	:MotorDriverError,SID(Hex)=%s,ALM_NO(Dec)=%d,ALM_DETAIL(Dec)=%d,ALM_BIT(Hex)=%s,AXIS=%s,Detail=%s
+AeMinusA4L	:MotorDriverError,SID(Hex)=%s,ALM_NO(Dec)=%d,ALM_DETAIL(Dec)=%d,ALM_BIT(Hex)=%s,AXIS=%s,Detail=%s
+AeMinusA4L	:MotorDriverError,SID(Hex)=%s,ALM_NO(Dec)=%d,ALM_DETAIL(Dec)=%d,ALM_BIT(Hex)=%s,AXIS=%s,Detail=%s
+AeDyna		:MotorDriverError,SID(Hex)=%s,DATA(Dec)=%d
+AeDyna		:MotorDriverError,SID(Hex)=%s,DATA(Dec)=%d
+AeDyna		:MotorDriverError,SID(Hex)=%s,DATA(Dec)=%d
+AeDyna		:MotorDriverError,SID(Hex)=%s,DATA(Dec)=%d
+AeDyna		:MotorDriverError,SID(Hex)=%s,DATA(Dec)=%d
+AeNsk		:MotorDriverError,SID(Hex)=%s,DATA_HH(Hex)=%s,DATA_HL(Hex)=%s,DATA_H(Hex)=%s,DATA_L(Hex)=%s
+AeNsk		:MotorDriverError,SID(Hex)=%s,DATA_HH(Hex)=%s,DATA_HL(Hex)=%s,DATA_H(Hex)=%s,DATA_L(Hex)=%s
+AeNsk		:MotorDriverError,SID(Hex)=%s,DATA_HH(Hex)=%s,DATA_HL(Hex)=%s,DATA_H(Hex)=%s,DATA_L(Hex)=%s
+AeNsk		:MotorDriverError,SID(Hex)=%s,DATA_HH(Hex)=%s,DATA_HL(Hex)=%s,DATA_H(Hex)=%s,DATA_L(Hex)=%s
+AeNsk		:MotorDriverError,SID(Hex)=%s,DATA_HH(Hex)=%s,DATA_HL(Hex)=%s,DATA_H(Hex)=%s,DATA_L(Hex)=%s
+AePi12		:MotorDriverError,SID(Hex)=%s,DATA(Hex)=%s
+AePi12		:MotorDriverError,SID(Hex)=%s,DATA(Hex)=%s
+AePi12		:MotorDriverError,SID(Hex)=%s,DATA(Hex)=%s
+AePi12		:MotorDriverError,SID(Hex)=%s,DATA(Hex)=%s
+AePi12		:MotorDriverError,SID(Hex)=%s,DATA(Hex)=%s
+SpndlDrv		:SpndlDriverError,port(dec)=%d,MAKER_ID(Hex)=%s,MODEL_ID(Hex)=%s,ALM_NO(Dec)=%d
+SpndlDrv		:SpndlDriverError,port(dec)=%d,MAKER_ID(Hex)=%s,MODEL_ID(Hex)=%s,ALM_NO(Dec)=%d
+SpndlDrv		:SpndlDriverError,port(dec)=%d,MAKER_ID(Hex)=%s,MODEL_ID(Hex)=%s,ALM_NO(Dec)=%d
+SpndlDrv		:SpndlDriverError,port(dec)=%d,MAKER_ID(Hex)=%s,MODEL_ID(Hex)=%s,ALM_NO(Dec)=%d
+SpndlDrv		:SpndlDriverError,port(dec)=%d,MAKER_ID(Hex)=%s,MODEL_ID(Hex)=%s,ALM_NO(Dec)=%d
+AxisDrv		:MotorDriverError,AXIS=%s,Process=%s,PID=%s,Address=%s,Command=%s,Status=%d
+AxisDrv		:MotorDriverError,AXIS=%s,Process=%s,PID=%s,Address=%s,Command=%s,Status=%d
+AxisDrv		:MotorDriverError,AXIS=%s,Process=%s,PID=%s,Address=%s,Command=%s,Status=%d
+AxisDrv		:MotorDriverError,AXIS=%s,Process=%s,PID=%s,Address=%s,Command=%s,Status=%d
+AxisDrv		:MotorDriverError,AXIS=%s,Process=%s,PID=%s,Address=%s,Command=%s,Status=%d
+CEINI		:軸復帰イニシャル,事象=%s
+CEINI		:AXIS INITIALIZATION,EVENT=%s
+CEINI		:AXIS INITIALIZATION,EVENT=%s
+CEINI		:AXIS INITIALIZATION,EVENT=%s
+CEINI		:축 복귀 이니셜,이벤트=%s
+VM_ERR		:Variable Error,Variable Name=%s
+VM_ERR		:Variable Error,Variable Name=%s
+VM_ERR		:Variable Error,Variable Name=%s
+VM_ERR		:Variable Error,Variable Name=%s
+VM_ERR		:Variable Error,Variable Name=%s
+NCSDRV2		:SetupCpu I/F Error,Command=%d,Adr=%d,status=%d,size=%d,data=%s
+NCSDRV2		:SetupCpu I/F Error,Command=%d,Adr=%d,status=%d,size=%d,data=%s
+NCSDRV2		:SetupCpu I/F Error,Command=%d,Adr=%d,status=%d,size=%d,data=%s
+NCSDRV2		:SetupCpu I/F Error,Command=%d,Adr=%d,status=%d,size=%d,data=%s
+NCSDRV2		:SetupCpu I/F Error,Command=%d,Adr=%d,status=%d,size=%d,data=%s
+CUTCH		:チャンネルカット開始,CH=%d,アライメント時θ=%6d°,カット時θ=%6d°,ハイトトラッカーZ1=%s,ハイトトラッカーZ2=%s,リストモード=%s
+CUTCH		:Start Channel Cut,CH=%d,Alignment Theta=%6ddeg,Cut Theta=%6ddeg,Height tracker Z1=%s,Height tracker Z2=%s,List mode=%s
+CUTCH		:Start Channel Cut,CH=%d,Alignment Theta=%6d°,Cut Theta=%6d°,Height tracker Z1=%s,Height tracker Z2=%s,List mode=%s
+CUTCH		:Start Channel Cut,CH=%d,Alignment Theta=%6d° ,Cut Theta=%6d°,Height tracker Z1=%s,Height tracker Z2=%s,List mode=%s
+CUTCH		:채널 커트 스타트,CH=%d,얼라인먼트시θ=%6d°,커팅시θ=%6d°,Height tracker Z1=%s,Height tracker Z2=%s,List mode=%s
+CUTP		:CutInfo,Node=%d,StartX=%d,EndX=%d,Z1AvailStartX=%d,Z1AvailEndX=%d,Z2AvailStartX=%d,Z2AvailEndX=%d,NodeFin=%d,AxisCountY1=%d,AxisCountY2=%d,AxisHeiZ1=%d,AxisHeiZ2=%d
+CUTP		:CutInfo,Node=%d,StartX=%d,EndX=%d,Z1AvailStartX=%d,Z1AvailEndX=%d,Z2AvailStartX=%d,Z2AvailEndX=%d,NodeFin=%d,AxisCountY1=%d,AxisCountY2=%d,AxisHeiZ1=%d,AxisHeiZ2=%d
+CUTP		:CutInfo,Node=%d,StartX=%d,EndX=%d,Z1AvailStartX=%d,Z1AvailEndX=%d,Z2AvailStartX=%d,Z2AvailEndX=%d,NodeFin=%d,AxisCountY1=%d,AxisCountY2=%d,AxisHeiZ1=%d,AxisHeiZ2=%d
+CUTP		:CutInfo,Node=%d,StartX=%d,EndX=%d,Z1AvailStartX=%d,Z1AvailEndX=%d,Z2AvailStartX=%d,Z2AvailEndX=%d,NodeFin=%d,AxisCountY1=%d,AxisCountY2=%d,AxisHeiZ1=%d,AxisHeiZ2=%d
+CUTP		:CutInfo,Node=%d,StartX=%d,EndX=%d,Z1AvailStartX=%d,Z1AvailEndX=%d,Z2AvailStartX=%d,Z2AvailEndX=%d,NodeFin=%d,AxisCountY1=%d,AxisCountY2=%d,AxisHeiZ1=%d,AxisHeiZ2=%d
+CUTL		:LineCut,Axis=%s,NowSeqY(Idx-Rep)=%s,NowPosY=%d,PosY=%d,Height=%d,Spd=%d,AxisRealY=%d,AxisReadHei=%d
+CUTL		:LineCut,Axis=%s,NowSeqY(Idx-Rep)=%s,NowPosY=%d,PosY=%d,Height=%d,Spd=%d,AxisRealY=%d,AxisReadHei=%d
+CUTL		:LineCut,Axis=%s,NowSeqY(Idx-Rep)=%s,NowPosY=%d,PosY=%d,Height=%d,Spd=%d,AxisRealY=%d,AxisReadHei=%d
+CUTL		:LineCut,Axis=%s,NowSeqY(Idx-Rep)=%s,NowPosY=%d,PosY=%d,Height=%d,Spd=%d,AxisRealY=%d,AxisReadHei=%d
+CUTL		:LineCut,Axis=%s,NowSeqY(Idx-Rep)=%s,NowPosY=%d,PosY=%d,Height=%d,Spd=%d,AxisRealY=%d,AxisReadHei=%d
+STD1		:Setup検出(Z1),モード=%s,検出位置(1)=%dnm,検出位置(2)=%dnm,検出位置(3)=%dnm
+STD1		:Setup Detect(Z1),Mode=%s,Setup Pos(1)=%dnm,Setup Pos(2)=%dnm,Setup Pos(3)=%dnm
+STD1		:Setup Detect(Z1),Mode=%s,Setup Pos(1)=%dnm,Setup Pos(2)=%dnm,Setup Pos(3)=%dnm
+STD1		:Setup Detect(Z1),Mode=%s,Setup Pos(1)=%dnm,Setup Pos(2)=%dnm,Setup Pos(3)=%dnm
+STD1		:셋업 검출(Z1),모드=%s,검출위치(1)=%dnm,검출위치(2)=%dnm,검출위치(3)=%dnm
+STD2		:Setup検出(Z2),モード=%s,検出位置(1)=%dnm,検出位置(2)=%dnm,検出位置(3)=%dnm
+STD2		:Setup Detect(Z2),Mode=%s,Setup Pos(1)=%dnm,Setup Pos(2)=%dnm,Setup Pos(3)=%dnm
+STD2		:Setup Detect(Z2),Mode=%s,Setup Pos(1)=%dnm,Setup Pos(2)=%dnm,Setup Pos(3)=%dnm
+STD2		:Setup Detect(Z2),Mode=%s,Setup Pos(1)=%dnm,Setup Pos(2)=%dnm,Setup Pos(3)=%dnm
+STD2		:셋업 검출(Z2),모드=%s,검출위치(1)=%dnm,검출위치(2)=%dnm,검출위치(3)=%dnm
+FSTD1	:Setup検出(Z1),モード=%s,検出位置(1)=%dnm,検出位置(2)=%dnm,検出位置(3)=%dnm,検出位置(4)=%dnm,検出位置(5)=%dnm
+FSTD1	:Setup Detect(Z1),Mode=%s,Setup Pos(1)=%dnm,Setup Pos(2)=%dnm,Setup Pos(3)=%dnm,Setup Pos(4)=%dnm,Setup Pos(5)=%dnm
+FSTD1	:Setup Detect(Z1),Mode=%s,Setup Pos(1)=%dnm,Setup Pos(2)=%dnm,Setup Pos(3)=%dnm,Setup Pos(4)=%dnm,Setup Pos(5)=%dnm
+FSTD1	:Setup Detect(Z1),Mode=%s,Setup Pos(1)=%dnm,Setup Pos(2)=%dnm,Setup Pos(3)=%dnm,Setup Pos(4)=%dnm,Setup Pos(5)=%dnm
+FSTD1	:Setup Detect(Z1),Mode=%s,Setup Pos(1)=%dnm,Setup Pos(2)=%dnm,Setup Pos(3)=%dnm,Setup Pos(4)=%dnm,Setup Pos(5)=%dnm
+FSTD2	:Setup検出(Z2),モード=%s,検出位置(1)=%dnm,検出位置(2)=%dnm,検出位置(3)=%dnm,検出位置(4)=%dnm,検出位置(5)=%dnm
+FSTD2	:Setup Detect(Z2),Mode=%s,Setup Pos(1)=%dnm,Setup Pos(2)=%dnm,Setup Pos(3)=%dnm,Setup Pos(4)=%dnm,Setup Pos(5)=%dnm
+FSTD2	:Setup Detect(Z2),Mode=%s,Setup Pos(1)=%dnm,Setup Pos(2)=%dnm,Setup Pos(3)=%dnm,Setup Pos(4)=%dnm,Setup Pos(5)=%dnm
+FSTD2	:Setup Detect(Z2),Mode=%s,Setup Pos(1)=%dnm,Setup Pos(2)=%dnm,Setup Pos(3)=%dnm,Setup Pos(4)=%dnm,Setup Pos(5)=%dnm
+FSTD2	:Setup Detect(Z2),Mode=%s,Setup Pos(1)=%dnm,Setup Pos(2)=%dnm,Setup Pos(3)=%dnm,Setup Pos(4)=%dnm,Setup Pos(5)=%dnm
+MANU		:マニュアルオペレーション,操作1=%s,操作2=%s,操作3=%s
+MANU		:Manual Operation,Operation1=%s,Operation2=%s,Operation3=%s
+MANU		:手動操作,操作1=%s,操作2=%s,操作3=%s
+MANU		:手动操作 ,操作1=%s,操作2=%s,操作3=%s
+MANU		:매뉴얼 오퍼레이션,조작1=%s,조작2=%s,조작3=%s
+CTRMV		:C/T取り外し,操作=%s
+CTRMV		:C/T Removal,Operation=%s
+CTRMV		:取下工作台,操作=%s
+CTRMV		:取下工作台,操作 =%s
+CTRMV		:C/T제거,조작=%s
+BCR_DEV		:デバイスデータ設定,バーコード=%s,デバイスデータ=%s
+BCR_DEV		:SET DEVICE DATA,BARCODE=%s,DEVICE DATA=%s
+BCR_DEV		:SET DEVICE DATA,BARCODE=%s,DEVICE DATA=%s
+BCR_DEV		:SET DEVICE DATA,BARCODE=%s,DEVICE DATA=%s
+BCR_DEV		:디바이스데이터 설정,바코드=%s,디바이스 데이터=%s
+DWR		:DWR エラー,Abnormal=%s
+DWR		:DWR Error,Abnormal=%s
+DWR		:DWR Error,Abnormal=%s
+DWR		:DWR Error,Abnormal=%s
+DWR		:DWR에러,Abnormal=%s
+SCISRT		:ステイクリン開始,デバイスＮＯ=%s,モード=%s,設定濃度=%dppm,設定導電率  上限値=%1duS/cm,設定導電率  下限値=%1duS/cm,安定待ち後  導電率=%1duS/cm,導電率安定待ち時間=%ds,結果=%s
+SCISRT		:Stayclean start,Device No=%s,Mode=%s,Concentration settings=%dppm,Conduct settings Upper=%1duS/cm,Conduct settings Lower=%1duS/cm,Conduct stabilization =%1duS/cm,Wait time stabilization=%ds,Result=%s
+SCISRT		:Stayclean start,切割參數No=%s,方式=%s,設定濃度=%dppm,設定電導率 上限值=%1duS/cm,設定電導率 下限值=%1duS/cm,穩定等待時間 電導率=%1duS/cm,電導率穩定等待時間=%ds,結果=%s
+SCISRT		:Stayclean start,切割参数No=%s,方式=%s,设定浓度=%dppm,设定导电率 上限值=%1duS/cm,设定导电率 下限值=%1duS/cm,安定等待时间后 导电率=%1duS/cm,导电率安定等待时间=%ds,结果=%s
+SCISRT		:스테이크린 스타트,디바이스ＮＯ=%s,모드=%s,설정농도=%dppm,설정도전율 상한치=%1duS/cm,설정도전율 하한치=%1duS/cm,안정후 도전율=%1duS/cm,도전율 안정대기시간=%ds,결과=%s
+SCIERR		:ステイクリン異常,デバイスＮＯ=%s,エラー=%s,設定濃度=%dppm,設定導電率  上限値=%1duS/cm,設定導電率  下限値=%1duS/cm,設定アラーム=%s,エラー時導電率=%1duS/cm
+SCIERR		:Stayclean error,Device No=%s,Error=%s,Concentration settings=%dppm,Conduct settings Upper=%1duS/cm,Conduct settings Lower=%1duS/cm,Alarm settings=%s,Conduct when the error=%1duS/cm
+SCIERR		:Stayclean error,切割參數No=%s,異常=%s,設定濃度=%dppm,設定電導率 上限值=%1duS/cm,設定電導率 下限值=%1duS/cm,設定報警=%s,出錯時的電導率=%1duS/cm
+SCIERR		:Stayclean error,切割参数No=%s,出錯=%s,设定浓度=%dppm,设定导电率 上限值=%1duS/cm,设定导电率 下限值=%1duS/cm,设定报警=%s,出代姹的导电率=%1duS/cm
+SCIERR		:스테이크린 에러,디바이스 No=%s,에러=%s,설정농도=%dppm,설정도전율 상한치=%1duS/cm,설정도전율 하한치=%1duS/cm,설정 알람=%s,에러시 도전율=%1duS/cm
+AECOMERR		:通信エラー,SID=%s,発生回数=%d
+AECOMERR		:Comminucation error,SID=%s,Error count=%d
+AECOMERR		:Comminucation error,SID=%s,Error count=%d
+AECOMERR		:Comminucation error,SID=%s,Error count=%d
+AECOMERR		:통신에러,SID=%s,발생횟수=%d
+COIN_TO			:軸停止タイムアウト,軸=%s,タイムアウト=%d
+COIN_TO			:Axis stop timeout,Axis=%s,Timeout=%d
+COIN_TO			:Axis stop timeout,Axis=%s,Timeout=%d
+COIN_TO			:Axis stop timeout,Axis=%s,Timeout=%d
+COIN_TO			:Axis stop timeout,Axis=%s,Timeout=%d
+ALX		:キセノンアライメント,デバイスＮＯ=%s,処理時間=%1d秒,マクロＱ値=%d,ＣＨ１ Ｑ値=%d,ＣＨ２ Ｑ値=%d,ＣＨ３ Ｑ値=%d,ＣＨ４ Ｑ値=%d,結果=%s
+ALX		:XENON ALIGNMENT,Device No=%s,Process time=%1dsec,Macro Q-value=%d,CH1 Q-value=%d,CH2 Q-value=%d,CH3 Q-value=%d,CH4 Q-value=%d,Result=%s
+ALX		:XENON ALIGNMENT,Device No=%s,Process time=%1dsec,Macro Q-value=%d,CH1 Q-value=%d,CH2 Q-value=%d,CH3 Q-value=%d,CH4 Q-value=%d,Result=%s
+ALX		:XENON ALIGNMENT,Device No=%s,Process time=%1dsec,Macro Q-value=%d,CH1 Q-value=%d,CH2 Q-value=%d,CH3 Q-value=%d,CH4 Q-value=%d,Result=%s
+ALX		:XENON ALIGNMENT,Device No=%s,Process time=%1dsec,Macro Q-value=%d,CH1 Q-value=%d,CH2 Q-value=%d,CH3 Q-value=%d,CH4 Q-value=%d,Result=%s
+ACX		:キセノン測長アライメント,デバイスＮＯ=%s,処理時間=%1d秒,マクロＱ値=%d,ＣＨ１ Ｑ値=%d,ＣＨ２ Ｑ値=%d,ＣＨ３ Ｑ値=%d,ＣＨ４ Ｑ値=%d,結果=%s
+ACX		:XENON MEASURING ALIGNMENT,Device No=%s,Process time=%1dsec,Macro Q-value=%d,CH1 Q-value=%d,CH2 Q-value=%d,CH3 Q-value=%d,CH4 Q-value=%d,Result=%s
+ACX		:XENON MEASURING ALIGNMENT,Device No=%s,Process time=%1dsec,Macro Q-value=%d,CH1 Q-value=%d,CH2 Q-value=%d,CH3 Q-value=%d,CH4 Q-value=%d,Result=%s
+ACX		:XENON MEASURING ALIGNMENT,Device No=%s,Process time=%1dsec,Macro Q-value=%d,CH1 Q-value=%d,CH2 Q-value=%d,CH3 Q-value=%d,CH4 Q-value=%d,Result=%s
+ACX		:XENON MEASURING ALIGNMENT,Device No=%s,Process time=%1dsec,Macro Q-value=%d,CH1 Q-value=%d,CH2 Q-value=%d,CH3 Q-value=%d,CH4 Q-value=%d,Result=%s
+AXPR	:AxisParamRead,結果=%s,軸=%s,SlaveType(Dec)=%d,詳細=%s
+AXPR	:AxisParamRead,result=%s,Axis=%s,SlaveType(Dec)=%d,detail=%s
+AXPR	:AxisParamRead,result=%s,Axis=%s,SlaveType(Dec)=%d,detail=%s
+AXPR	:AxisParamRead,result=%s,Axis=%s,SlaveType(Dec)=%d,detail=%s
+AXPR	:AxisParamRead,result=%s,Axis=%s,SlaveType(Dec)=%d,detail=%s
+AXPW	:AxisParamWrite,結果=%s,軸=%s,SlaveType(Dec)=%d,種別=%s,詳細=%s
+AXPW	:AxisParamWrite,result=%s,Axis=%s,SlaveType(Dec)=%d,kind=%s,detail=%s
+AXPW	:AxisParamWrite,result=%s,Axis=%s,SlaveType(Dec)=%d,kind=%s,detail=%s
+AXPW	:AxisParamWrite,result=%s,Axis=%s,SlaveType(Dec)=%d,kind=%s,detail=%s
+AXPW	:AxisParamWrite,result=%s,Axis=%s,SlaveType(Dec)=%d,kind=%s,detail=%s
+AeMinasA5	:MotorDriverError,SID(Hex)=%s,Alarm Main(Dec)=%d,Alarm Sub(Dec)=%d,Alarm Bit(Hex)=%s,AXIS=%s,Detail=%s
+AeMinasA5	:MotorDriverError,SID(Hex)=%s,Alarm Main(Dec)=%d,Alarm Sub(Dec)=%d,Alarm Bit(Hex)=%s,AXIS=%s,Detail=%s
+AeMinasA5	:MotorDriverError,SID(Hex)=%s,Alarm Main(Dec)=%d,Alarm Sub(Dec)=%d,Alarm Bit(Hex)=%s,AXIS=%s,Detail=%s
+AeMinasA5	:MotorDriverError,SID(Hex)=%s,Alarm Main(Dec)=%d,Alarm Sub(Dec)=%d,Alarm Bit(Hex)=%s,AXIS=%s,Detail=%s
+AeMinasA5	:MotorDriverError,SID(Hex)=%s,Alarm Main(Dec)=%d,Alarm Sub(Dec)=%d,Alarm Bit(Hex)=%s,AXIS=%s,Detail=%s
+AeMinasA5W	:MotorDriverWarning,SID(Hex)=%s,Alarm Main(Dec)=%d,Alarm Sub(Dec)=%d,Alarm Bit(Hex)=%s,Warning(Hex)=%s,Axis=%s
+AeMinasA5W	:MotorDriverWarning,SID(Hex)=%s,Alarm Main(Dec)=%d,Alarm Sub(Dec)=%d,Alarm Bit(Hex)=%s,Warning(Hex)=%s,Axis=%s
+AeMinasA5W	:MotorDriverWarning,SID(Hex)=%s,Alarm Main(Dec)=%d,Alarm Sub(Dec)=%d,Alarm Bit(Hex)=%s,Warning(Hex)=%s,Axis=%s
+AeMinasA5W	:MotorDriverWarning,SID(Hex)=%s,Alarm Main(Dec)=%d,Alarm Sub(Dec)=%d,Alarm Bit(Hex)=%s,Warning(Hex)=%s,Axis=%s
+AeMinasA5W	:MotorDriverWarning,SID(Hex)=%s,Alarm Main(Dec)=%d,Alarm Sub(Dec)=%d,Alarm Bit(Hex)=%s,Warning(Hex)=%s,Axis=%s
+AeMinasA5L	:MotorDriverError,SID(Hex)=%s,Alarm Main(Dec)=%d,Alarm Sub(Dec)=%d,Alarm Bit(Hex)=%s,AXIS=%s,Detail=%s
+AeMinasA5L	:MotorDriverError,SID(Hex)=%s,Alarm Main(Dec)=%d,Alarm Sub(Dec)=%d,Alarm Bit(Hex)=%s,AXIS=%s,Detail=%s
+AeMinasA5L	:MotorDriverError,SID(Hex)=%s,Alarm Main(Dec)=%d,Alarm Sub(Dec)=%d,Alarm Bit(Hex)=%s,AXIS=%s,Detail=%s
+AeMinasA5L	:MotorDriverError,SID(Hex)=%s,Alarm Main(Dec)=%d,Alarm Sub(Dec)=%d,Alarm Bit(Hex)=%s,AXIS=%s,Detail=%s
+AeMinasA5L	:MotorDriverError,SID(Hex)=%s,Alarm Main(Dec)=%d,Alarm Sub(Dec)=%d,Alarm Bit(Hex)=%s,AXIS=%s,Detail=%s
+AeMinasA5LW	:MotorDriverWarning,SID(Hex)=%s,Alarm Main(Dec)=%d,Alarm Sub(Dec)=%d,Alarm Bit(Hex)=%s,Warning(Hex)=%s,Axis=%s
+AeMinasA5LW	:MotorDriverWarning,SID(Hex)=%s,Alarm Main(Dec)=%d,Alarm Sub(Dec)=%d,Alarm Bit(Hex)=%s,Warning(Hex)=%s,Axis=%s
+AeMinasA5LW	:MotorDriverWarning,SID(Hex)=%s,Alarm Main(Dec)=%d,Alarm Sub(Dec)=%d,Alarm Bit(Hex)=%s,Warning(Hex)=%s,Axis=%s
+AeMinasA5LW	:MotorDriverWarning,SID(Hex)=%s,Alarm Main(Dec)=%d,Alarm Sub(Dec)=%d,Alarm Bit(Hex)=%s,Warning(Hex)=%s,Axis=%s
+AeMinasA5LW	:MotorDriverWarning,SID(Hex)=%s,Alarm Main(Dec)=%d,Alarm Sub(Dec)=%d,Alarm Bit(Hex)=%s,Warning(Hex)=%s,Axis=%s
+Ae4970		:MotorDriverError,SID(Hex)=%s,AlarmH(Hex)=%s,AlarmL(Hex)=%s,NowPos(Dec)=%d,Axis=%s,ErrorId(Hex)=%s,Detail=%s
+Ae4970		:MotorDriverError,SID(Hex)=%s,AlarmH(Hex)=%s,AlarmL(Hex)=%s,NowPos(Dec)=%d,Axis=%s,ErrorId(Hex)=%s,Detail=%s
+Ae4970		:MotorDriverError,SID(Hex)=%s,AlarmH(Hex)=%s,AlarmL(Hex)=%s,NowPos(Dec)=%d,Axis=%s,ErrorId(Hex)=%s,Detail=%s
+Ae4970		:MotorDriverError,SID(Hex)=%s,AlarmH(Hex)=%s,AlarmL(Hex)=%s,NowPos(Dec)=%d,Axis=%s,ErrorId(Hex)=%s,Detail=%s
+Ae4970		:MotorDriverError,SID(Hex)=%s,AlarmH(Hex)=%s,AlarmL(Hex)=%s,NowPos(Dec)=%d,Axis=%s,ErrorId(Hex)=%s,Detail=%s
+Ae4970W	:MotorDriverWarning,SID(Hex)=%s,Warning(Hex)=%s,Axis=%s
+Ae4970W	:MotorDriverWarning,SID(Hex)=%s,Warning(Hex)=%s,Axis=%s
+Ae4970W	:MotorDriverWarning,SID(Hex)=%s,Warning(Hex)=%s,Axis=%s
+Ae4970W	:MotorDriverWarning,SID(Hex)=%s,Warning(Hex)=%s,Axis=%s
+Ae4970W	:MotorDriverWarning,SID(Hex)=%s,Warning(Hex)=%s,Axis=%s
+WRNGCLR	:ドライバ警告クリア,ドライバType=%s,Axis=%s
+WRNGCLR	:DriverWarningClear,DriverType=%s,Axis=%s
+WRNGCLR	:DriverWarningClear,DriverType=%s,Axis=%s
+WRNGCLR	:DriverWarningClear,DriverType=%s,Axis=%s
+WRNGCLR	:DriverWarningClear,DriverType=%s,Axis=%s
+EMINT	:Hardware interrupt,Kind=%s
+EMINT	:Hardware interrupt,Kind=%s
+EMINT	:Hardware interrupt,Kind=%s
+EMINT	:Hardware interrupt,Kind=%s
+EMINT	:Hardware interrupt,Kind=%s
+CoverOpen	:CoverOpenStatus,Status=%d
+CoverOpen	:CoverOpenStatus,Status=%d
+CoverOpen	:CoverOpenStatus,Status=%d
+CoverOpen	:CoverOpenStatus,Status=%d
+CoverOpen	:CoverOpenStatus,Status=%d
+VOLERR0	:透過電圧差異常(1回目),軸=%s,N回目=%d,実行前透過電圧=%d,実行後透過電圧=%d,電圧差=%d
+VOLERR0	:Voltage Error(Before/After),Axis=%s,Number=%d,Voltage(Before)=%d,Voltage(After)=%d,difference=%d
+VOLERR0	:Voltage Error(Before/After),Axis=%s,Number=%d,Voltage(Before)=%d,Voltage(After)=%d,difference=%d
+VOLERR0	:Voltage Error(Before/After),Axis=%s,Number=%d,Voltage(Before)=%d,Voltage(After)=%d,difference=%d
+VOLERR0	:Voltage Error(Before/After),Axis=%s,Number=%d,Voltage(Before)=%d,Voltage(After)=%d,difference=%d
+VOLERR1	:透過電圧差異常(2回目以降),軸=%s,N回目=%d,実行前透過電圧=%d,実行後透過電圧=%d,電圧差=%d
+VOLERR1	:Voltage Error(Before/After),Axis=%s,Number=%d,Voltage(Before)=%d,Voltage(After)=%d,difference=%d
+VOLERR1	:Voltage Error(Before/After),Axis=%s,Number=%d,Voltage(Before)=%d,Voltage(After)=%d,difference=%d
+VOLERR1	:Voltage Error(Before/After),Axis=%s,Number=%d,Voltage(Before)=%d,Voltage(After)=%d,difference=%d
+VOLERR1	:Voltage Error(Before/After),Axis=%s,Number=%d,Voltage(Before)=%d,Voltage(After)=%d,difference=%d
+VOLERR2	:透過電圧差異常(トータル),軸=%s,N回目=%d,初回透過電圧=%d,今回透過電圧=%d,電圧差=%d
+VOLERR2	:Voltage Error(First/Now),Axis=%s,Number=%d,Voltage(First)=%d,Voltage(Now)=%d,difference=%d
+VOLERR2	:Voltage Error(First/Now),Axis=%s,Number=%d,Voltage(First)=%d,Voltage(Now)=%d,difference=%d
+VOLERR2	:Voltage Error(First/Now),Axis=%s,Number=%d,Voltage(First)=%d,Voltage(Now)=%d,difference=%d
+VOLERR2	:Voltage Error(First/Now),Axis=%s,Number=%d,Voltage(First)=%d,Voltage(Now)=%d,difference=%d
+J_NCS_NOZ1	:NCSノズル調整判定(Z1),動作回数=%d,NG回数(通常判定)=%d,NG回数(最終判定)=%d
+J_NCS_NOZ1	:NCS_JudgeNozzleAdjust(Z1),ExecCount=%d,NG_Count(Ordinary)=%d,NG_Count(LastCheck)=%d
+J_NCS_NOZ1	:NCS_JudgeNozzleAdjust(Z1),ExecCount=%d,NG_Count(Ordinary)=%d,NG_Count(LastCheck)=%d
+J_NCS_NOZ1	:NCS_JudgeNozzleAdjust(Z1),ExecCount=%d,NG_Count(Ordinary)=%d,NG_Count(LastCheck)=%d
+J_NCS_NOZ1	:NCS_JudgeNozzleAdjust(Z1),ExecCount=%d,NG_Count(Ordinary)=%d,NG_Count(LastCheck)=%d
+J_NCS_NOZ2	:NCSノズル調整判定(Z2),動作回数=%d,NG回数(通常判定)=%d,NG回数(最終判定)=%d
+J_NCS_NOZ2	:NCS_JudgeNozzleAdjust(Z2),ExecCount=%d,NG_Count(Ordinary)=%d,NG_Count(LastCheck)=%d
+J_NCS_NOZ2	:NCS_JudgeNozzleAdjust(Z2),ExecCount=%d,NG_Count(Ordinary)=%d,NG_Count(LastCheck)=%d
+J_NCS_NOZ2	:NCS_JudgeNozzleAdjust(Z2),ExecCount=%d,NG_Count(Ordinary)=%d,NG_Count(LastCheck)=%d
+J_NCS_NOZ2	:NCS_JudgeNozzleAdjust(Z2),ExecCount=%d,NG_Count(Ordinary)=%d,NG_Count(LastCheck)=%d
+BLDECCAMT1	:ブレード偏芯量(Z1),偏芯量=%3dum
+BLDECCAMT1	:Blade Eccentricity(Z1),Eccentricity Amount=%3dum
+BLDECCAMT1	:Blade Eccentricity(Z1),Eccentricity Amount=%3dum
+BLDECCAMT1	:Blade Eccentricity(Z1),Eccentricity Amount=%3dum
+BLDECCAMT1	:Blade Eccentricity(Z1),Eccentricity Amount=%3dum
+BLDECCAMT2	:ブレード偏芯量(Z2),偏芯量=%3dum
+BLDECCAMT2	:Blade Eccentricity(Z2),Eccentricity Amount=%3dum
+BLDECCAMT2	:Blade Eccentricity(Z2),Eccentricity Amount=%3dum
+BLDECCAMT2	:Blade Eccentricity(Z2),Eccentricity Amount=%3dum
+BLDECCAMT2	:Blade Eccentricity(Z2),Eccentricity Amount=%3dum
+NCS3RMTCLN1	:清掃終了(Z1),透過電圧=%dmV
+NCS3RMTCLN1	:Clean finished(Z1),Voltage=%dmV
+NCS3RMTCLN1	:Clean finished(Z1),Voltage=%dmV
+NCS3RMTCLN1	:Clean finished(Z1),Voltage=%dmV
+NCS3RMTCLN1	:Clean finished(Z1),Voltage=%dmV
+NCS3RMTCLN2	:清掃終了(Z2),透過電圧=%dmV
+NCS3RMTCLN2	:Clean finished(Z2),Voltage=%dmV
+NCS3RMTCLN2	:Clean finished(Z2),Voltage=%dmV
+NCS3RMTCLN2	:Clean finished(Z2),Voltage=%dmV
+NCS3RMTCLN2	:Clean finished(Z2),Voltage=%dmV
+DWRCON		:DWR通信接続完了
+DWRCON		:DWR CONNECTED
+DWRCON		:DWR CONNECTED
+DWRCON		:DWR CONNECTED
+DWRCON		:DWR CONNECTED
+DWRDCON		:DWR通信切断
+DWRDCON		:DWR DISCONNECTED
+DWRDCON		:DWR DISCONNECTED
+DWRDCON		:DWR DISCONNECTED
+DWRDCON		:DWR DISCONNECTED
+DWRSTART	:DWR運転開始,ステータス=%s
+DWRSTART	:DWR START,Status=%s
+DWRSTART	:DWR START,Status=%s
+DWRSTART	:DWR START,Status=%s
+DWRSTART	:DWR START,Status=%s
+DWRSTOP		:DWR運転停止,ステータス=%s
+DWRSTOP		:DWR STOP,Status=%s
+DWRSTOP		:DWR STOP,Status=%s
+DWRSTOP		:DWR STOP,Status=%s
+DWRSTOP		:DWR STOP,Status=%s
+DWRERR		:DWR エラー発生,ステータス=%s,水質=%s,冷却水水温=%1d℃,切削水水温=%1d℃,比抵抗値=%1dMΩ,TOC=%dppb,パーティクル=%dPcs/ml,濁り率=%1d%
+DWRERR		:DWR ERROR,Status=%s,WQ=%s,CoolTemp=%1d℃,CutWTemp=%1d℃,Resistivity=%1dMΩ,TOC=%dppb,Particles=%dPcs/ml,Cloudiness=%1d%
+DWRERR		:DWR ERROR,Status=%s,WQ=%s,CoolTemp=%1d℃,CutWTemp=%1d℃,Resistivity=%1dMΩ,TOC=%dppb,Particles=%dPcs/ml,Cloudiness=%1d%
+DWRERR		:DWR ERROR,Status=%s,WQ=%s,CoolTemp=%1d℃,CutWTemp=%1d℃,Resistivity=%1dMΩ,TOC=%dppb,Particles=%dPcs/ml,Cloudiness=%1d%
+DWRERR		:DWR ERROR,Status=%s,WQ=%s,CoolTemp=%1d℃,CutWTemp=%1d℃,Resistivity=%1dMΩ,TOC=%dppb,Particles=%dPcs/ml,Cloudiness=%1d%
+DWRWQ		:DWR 水質,イベント=%s,水質=%s,冷却水水温=%1d℃,切削水水温=%1d℃,比抵抗値=%1dMΩ,TOC=%dppb,パーティクル=%dPcs/ml,濁り率=%1d%
+DWRWQ		:DWR WATER QUALITY,Event=%s,WQ=%s,CoolTemp=%1d℃,CutWTemp=%1d℃,Resistivity=%1dMΩ,TOC=%dppb,Particles=%dPcs/ml,Cloudiness=%1d%
+DWRWQ		:DWR WATER QUALITY,Event=%s,WQ=%s,CoolTemp=%1d℃,CutWTemp=%1d℃,Resistivity=%1dMΩ,TOC=%dppb,Particles=%dPcs/ml,Cloudiness=%1d%
+DWRWQ		:DWR WATER QUALITY,Event=%s,WQ=%s,CoolTemp=%1d℃,CutWTemp=%1d℃,Resistivity=%1dMΩ,TOC=%dppb,Particles=%dPcs/ml,Cloudiness=%1d%
+DWRWQ		:DWR WATER QUALITY,Event=%s,WQ=%s,CoolTemp=%1d℃,CutWTemp=%1d℃,Resistivity=%1dMΩ,TOC=%dppb,Particles=%dPcs/ml,Cloudiness=%1d%
+CCS1	:チョッパセットアップ（１軸）,測定切り込み量=%dum,切り込み量との差=%dum,認識カーフ幅=%dum,ブレード先端とＮＳＤ間距離=%3dum,ＮＳＤ測定での上面位置=%3dum,X=%3dmm,Y=%3dmm,回数=%d,Image=%l
+CCS1	:CHOPPER CUT SETUP(1-AXIS),Depth=%dum,Depth adjust=%dum,Kerf width=%dum,NSD-Blade=%3dum,NSD PosZ=%3dum,X=%3dmm,Y=%3dmm,count=%d,Image=%l
+CCS1	:CHOPPER CUT SETUP(1-AXIS),Depth=%dum,Depth adjust=%dum,Kerf width=%dum,NSD-Blade=%3dum,NSD PosZ=%3dum,X=%3dmm,Y=%3dmm,count=%d,Image=%l
+CCS1	:CHOPPER CUT SETUP(1-AXIS),Depth=%dum,Depth adjust=%dum,Kerf width=%dum,NSD-Blade=%3dum,NSD PosZ=%3dum,X=%3dmm,Y=%3dmm,count=%d,Image=%l
+CCS1	:CHOPPER CUT SETUP(1-AXIS),Depth=%dum,Depth adjust=%dum,Kerf width=%dum,NSD-Blade=%3dum,NSD PosZ=%3dum,X=%3dmm,Y=%3dmm,count=%d,Image=%l
+CCS2	:チョッパセットアップ（２軸）,測定切り込み量=%dum,切り込み量との差=%dum,認識カーフ幅=%dum,ブレード先端とＮＳＤの距離=%3dum,ＮＳＤ測定での上面位置=%3dum,X=%3dmm,Y=%3dmm,回数=%d,Image=%l
+CCS2	:CHOPPER CUT SETUP(2-AXIS),Depth=%dum,Depth adjust=%dum,Kerf width=%dum,NSD-Blade=%3dum,NSD PosZ=%3dum,X=%3dmm,Y=%3dmm,count=%d,Image=%l
+CCS2	:CHOPPER CUT SETUP(2-AXIS),Depth=%dum,Depth adjust=%dum,Kerf width=%dum,NSD-Blade=%3dum,NSD PosZ=%3dum,X=%3dmm,Y=%3dmm,count=%d,Image=%l
+CCS2	:CHOPPER CUT SETUP(2-AXIS),Depth=%dum,Depth adjust=%dum,Kerf width=%dum,NSD-Blade=%3dum,NSD PosZ=%3dum,X=%3dmm,Y=%3dmm,count=%d,Image=%l
+CCS2	:CHOPPER CUT SETUP(2-AXIS),Depth=%dum,Depth adjust=%dum,Kerf width=%dum,NSD-Blade=%3dum,NSD PosZ=%3dum,X=%3dmm,Y=%3dmm,count=%d,Image=%l
+CCS_CGAP:CCSカーフ中心ズレ,ズレ量=%dpix.,カーフ左端=%d,カーフ右端=%d
+CCS_CGAP:CCS Kerf CenterGap,Gap=%dpix.,LeftPos=%d,RightPos=%d
+CCS_CGAP:CCS Kerf CenterGap,Gap=%dpix.,LeftPos=%d,RightPos=%d
+CCS_CGAP:CCS Kerf CenterGap,Gap=%dpix.,LeftPos=%d,RightPos=%d
+CCS_CGAP:CCS Kerf CenterGap,Gap=%dpix.,LeftPos=%d,RightPos=%d
+CTCLEAN	:チャックテーブル洗浄,動作=%s,実行間隔=%d枚ごと,前回からの処理枚数=%d枚
+CTCLEAN	:CT Washing,Process=%s,Per=%d Wafer,Since Last Washing=%d Wafer
+CTCLEAN	:CT Washing,Process=%s,Per=%d Wafer,Since Last Washing=%d Wafer
+CTCLEAN	:CT Washing,Process=%s,Per=%d Wafer,Since Last Washing=%d Wafer
+CTCLEAN	:CT Washing,Process=%s,Per=%d Wafer,Since Last Washing=%d Wafer
+NSD		:上面位置検出,最終電圧=%dmV,位置決め位置=%3dum,上面検出位置=%3dum
+NSD		:NSD,Last voltage=%dmV,Last Z-position=%3dum,Upper surface detection position=%3dum
+NSD		:NSD,Last voltage=%dmV,Last Z-position=%3dum,Upper surface detection position=%3dum
+NSD		:NSD,Last voltage=%dmV,Last Z-position=%3dum,Upper surface detection position=%3dum
+NSD		:NSD,Last voltage=%dmV,Last Z-position=%3dum,Upper surface detection position=%3dum
+
+;_RTEX_NSD
+NSDWT	:ワーク厚み測定,デバイスＮＯ=%s,ワーク段数=%d,CH=%d,処理時間=%3dsec,上面位置=%3dmm,平均ワーク厚み=%dum,最小ワーク厚み=%dum,最大ワーク厚み=%dum,バラツキ=%dum,結果=%s
+NSDWT	:WORK MEASUREMENT,Device No=%s,Work position=%d,CH=%d,Process time=%3dsec,Z pos=%3dmm,Work thick ave=%dum,Work thick min=%dum,Work thick max=%dum,range=%dum,Result=%s
+NSDWT	:WORK MEASUREMENT,Device No=%s,Work position=%d,CH=%d,Process time=%3dsec,Z pos=%3dmm,Work thick ave=%dum,Work thick min=%dum,Work thick max=%dum,range=%dum,Result=%s
+NSDWT	:WORK MEASUREMENT,Device No=%s,Work position=%d,CH=%d,Process time=%3dsec,Z pos=%3dmm,Work thick ave=%dum,Work thick min=%dum,Work thick max=%dum,range=%dum,Result=%s
+NSDWT	:WORK MEASUREMENT,Device No=%s,Work position=%d,CH=%d,Process time=%3dsec,Z pos=%3dmm,Work thick ave=%dum,Work thick min=%dum,Work thick max=%dum,range=%dum,Result=%s
+
+NSDP	:ワーク測定パラメータ,Device No=%s,ワーク厚み=%3dum,テープ厚み=%3dum,上限範囲=%3dum,下限範囲=%3dum,バラツキ許容値=%3dum
+NSDP	:WORK MEASURE PARAMETER,Device No=%s,Work thick=%3dum,Tape thick=%3dum,Upper range=%3dum,Lower range=%3dum,Range=%3dum
+NSDP	:WORK MEASURE PARAMETER,Device No=%s,Work thick=%3dum,Tape thick=%3dum,Upper range=%3dum,Lower range=%3dum,Range=%3dum
+NSDP	:WORK MEASURE PARAMETER,Device No=%s,Work thick=%3dum,Tape thick=%3dum,Upper range=%3dum,Lower range=%3dum,Range=%3dum
+NSDP	:WORK MEASURE PARAMETER,Device No=%s,Work thick=%3dum,Tape thick=%3dum,Upper range=%3dum,Lower range=%3dum,Range=%3dum
+NSDE1	:ワーク厚み測定詳細１,Point1=%3dum,Point2=%3dum,Point3=%3dum,Point4=%3dum,Point5=%3dum
+NSDE1	:WORK MEASURE DETAIL 1,Point1=%3dum,Point2=%3dum,Point3=%3dum,Point4=%3dum,Point5=%3dum
+NSDE1	:WORK MEASURE DETAIL 1,Point1=%3dum,Point2=%3dum,Point3=%3dum,Point4=%3dum,Point5=%3dum
+NSDE1	:WORK MEASURE DETAIL 1,Point1=%3dum,Point2=%3dum,Point3=%3dum,Point4=%3dum,Point5=%3dum
+NSDE1	:WORK MEASURE DETAIL 1,Point1=%3dum,Point2=%3dum,Point3=%3dum,Point4=%3dum,Point5=%3dum
+NSDE2	:ワーク厚み測定詳細２,Point6=%3dum,Point7=%3dum,Point8=%3dum,Point9=%3dum
+NSDE2	:WORK MEASURE DETAIL 2,Point6=%3dum,Point7=%3dum,Point8=%3dum,Point9=%3dum
+NSDE2	:WORK MEASURE DETAIL 2,Point6=%3dum,Point7=%3dum,Point8=%3dum,Point9=%3dum
+NSDE2	:WORK MEASURE DETAIL 2,Point6=%3dum,Point7=%3dum,Point8=%3dum,Point9=%3dum
+NSDE2	:WORK MEASURE DETAIL 2,Point6=%3dum,Point7=%3dum,Point8=%3dum,Point9=%3dum
+NSDE3	:ワーク厚み測定詳細３,Point10=%3dum,Point11=%3dum,Point12=%3dum,Point13=%3dum
+NSDE3	:WORK MEASURE DETAIL 3,Point10=%3dum,Point11=%3dum,Point12=%3dum,Point13=%3dum
+NSDE3	:WORK MEASURE DETAIL 3,Point10=%3dum,Point11=%3dum,Point12=%3dum,Point13=%3dum
+NSDE3	:WORK MEASURE DETAIL 3,Point10=%3dum,Point11=%3dum,Point12=%3dum,Point13=%3dum
+NSDE3	:WORK MEASURE DETAIL 3,Point10=%3dum,Point11=%3dum,Point12=%3dum,Point13=%3dum
+NSDC	:ＣＣＳ時上面測定,平均=%3dmm,中心=%3dmm,右側=%3dmm,左側=%3dmm,結果=%s
+NSDC	:CCS MEASUREMENT,Ave=%3dmm,Center=%3dmm,left=%3dmm,ligth=%3dmm,Result=%s
+NSDC	:CCS MEASUREMENT,Ave=%3dmm,Center=%3dmm,left=%3dmm,ligth=%3dmm,Result=%s
+NSDC	:CCS MEASUREMENT,Ave=%3dmm,Center=%3dmm,left=%3dmm,ligth=%3dmm,Result=%s
+NSDC	:CCS MEASUREMENT,Ave=%3dmm,Center=%3dmm,left=%3dmm,ligth=%3dmm,Result=%s
+NSDMNT	:NSD メンテナンス,Ｃ／Ｔ上面位置=%3dmm,サブＣ／Ｔ上面位置=%3dmm
+NSDMNT	:NSD MAINTENANCE,C/T Surface=%3dmm,Sub C/T Surface=%3dmm
+NSDMNT	:NSD MAINTENANCE,C/T Surface=%3dmm,Sub C/T Surface=%3dmm
+NSDMNT	:NSD MAINTENANCE,C/T Surface=%3dmm,Sub C/T Surface=%3dmm
+NSDMNT	:NSD MAINTENANCE,C/T Surface=%3dmm,Sub C/T Surface=%3dmm
+NSD_ADJPOS	:NSD ノズル位置合わせ,X方向中心位置オフセット=%3dmm,Y方向中心位置オフセット=%3dmm
+NSD_ADJPOS	:NSD NOZZLE CALIBRATION,Center Position Offset(X)=%3dmm,Center Position Offset(Y)=%3dmm
+NSD_ADJPOS	:NSD NOZZLE CALIBRATION,Center Position Offset(X)=%3dmm,Center Position Offset(Y)=%3dmm
+NSD_ADJPOS	:NSD NOZZLE CALIBRATION,Center Position Offset(X)=%3dmm,Center Position Offset(Y)=%3dmm
+NSD_ADJPOS	:NSD NOZZLE CALIBRATION,Center Position Offset(X)=%3dmm,Center Position Offset(Y)=%3dmm
+SPINTRQ	:スピンナテーブルサイズチェック,結果=%s,計測値=%d%,最大トルク=%d%,最小トルク=%d%
+SPINTRQ	:Spinner table size check,Result=%s,Value=%d%,Maximum torque=%d%,Minimum torque=%d%
+SPINTRQ	:Spinner table size check,Result=%s,Value=%d%,Maximum torque=%d%,Minimum torque=%d%
+SPINTRQ	:Spinner table size check,Result=%s,Value=%d%,Maximum torque=%d%,Minimum torque=%d%
+SPINTRQ	:Spinner table size check,Result=%s,Value=%d%,Maximum torque=%d%,Minimum torque=%d%
+APSOFS	:アナログプリアライメント,ワーク段数=%d,X方向偏芯補正量=%dum,Y方向偏芯補正量=%dum
+APSOFS	:Analog Pre-Alignment,Work position=%d,Adjustment amount(X)=%dum,Adjustment amount(Y)=%dum
+APSOFS	:Analog Pre-Alignment,Work position=%d,Adjustment amount(X)=%dum,Adjustment amount(Y)=%dum
+APSOFS	:Analog Pre-Alignment,Work position=%d,Adjustment amount(X)=%dum,Adjustment amount(Y)=%dum
+APSOFS	:Analog Pre-Alignment,Work position=%d,Adjustment amount(X)=%dum,Adjustment amount(Y)=%dum
+RtexMinasA5N		:MotorDriverError,AXIS=%s,Alarm Main(Dec)=%d,Alarm Sub(Dec)=%d,Alarm Bit(Hex)=%s
+RtexMinasA5N		:MotorDriverError,AXIS=%s,Alarm Main(Dec)=%d,Alarm Sub(Dec)=%d,Alarm Bit(Hex)=%s
+RtexMinasA5N		:MotorDriverError,AXIS=%s,Alarm Main(Dec)=%d,Alarm Sub(Dec)=%d,Alarm Bit(Hex)=%s
+RtexMinasA5N		:MotorDriverError,AXIS=%s,Alarm Main(Dec)=%d,Alarm Sub(Dec)=%d,Alarm Bit(Hex)=%s
+RtexMinasA5N		:MotorDriverError,AXIS=%s,Alarm Main(Dec)=%d,Alarm Sub(Dec)=%d,Alarm Bit(Hex)=%s
+RtexMinasA5N NC		:MotorDriverError(NC),AXIS=%s,NC Alarm(Hex)=%s,NC Warning(Hex)=%s,NC Status Bit(Hex)=%s,Status Bit(Hex)=%s
+RtexMinasA5N NC		:MotorDriverError(NC),AXIS=%s,NC Alarm(Hex)=%s,NC Warning(Hex)=%s,NC Status Bit(Hex)=%s,Status Bit(Hex)=%s
+RtexMinasA5N NC		:MotorDriverError(NC),AXIS=%s,NC Alarm(Hex)=%s,NC Warning(Hex)=%s,NC Status Bit(Hex)=%s,Status Bit(Hex)=%s
+RtexMinasA5N NC		:MotorDriverError(NC),AXIS=%s,NC Alarm(Hex)=%s,NC Warning(Hex)=%s,NC Status Bit(Hex)=%s,Status Bit(Hex)=%s
+RtexMinasA5N NC		:MotorDriverError(NC),AXIS=%s,NC Alarm(Hex)=%s,NC Warning(Hex)=%s,NC Status Bit(Hex)=%s,Status Bit(Hex)=%s
+RtexMinasA5N SV		:MotorDriverError(Servo),AXIS=%s,Servo Alarm(Dec)=%d
+RtexMinasA5N SV		:MotorDriverError(Servo),AXIS=%s,Servo Alarm(Dec)=%d
+RtexMinasA5N SV		:MotorDriverError(Servo),AXIS=%s,Servo Alarm(Dec)=%d
+RtexMinasA5N SV		:MotorDriverError(Servo),AXIS=%s,Servo Alarm(Dec)=%d
+RtexMinasA5N SV		:MotorDriverError(Servo),AXIS=%s,Servo Alarm(Dec)=%d
+RtexMinasA5N ERR_R	:RtexParamRead,AXIS=%s,Param No=%s,NC Alarm(Hex)=%s
+RtexMinasA5N ERR_R	:RtexParamRead,AXIS=%s,Param No=%s,NC Alarm(Hex)=%s
+RtexMinasA5N ERR_R	:RtexParamRead,AXIS=%s,Param No=%s,NC Alarm(Hex)=%s
+RtexMinasA5N ERR_R	:RtexParamRead,AXIS=%s,Param No=%s,NC Alarm(Hex)=%s
+RtexMinasA5N ERR_R	:RtexParamRead,AXIS=%s,Param No=%s,NC Alarm(Hex)=%s
+RtexMinasA5N ERR_W	:RtexParamWrite,AXIS=%s,Param No=%s,NC Alarm(Hex)=%s
+RtexMinasA5N ERR_W	:RtexParamWrite,AXIS=%s,Param No=%s,NC Alarm(Hex)=%s
+RtexMinasA5N ERR_W	:RtexParamWrite,AXIS=%s,Param No=%s,NC Alarm(Hex)=%s
+RtexMinasA5N ERR_W	:RtexParamWrite,AXIS=%s,Param No=%s,NC Alarm(Hex)=%s
+RtexMinasA5N ERR_W	:RtexParamWrite,AXIS=%s,Param No=%s,NC Alarm(Hex)=%s
+RtexMinasA5N LIST	:ActionList排他確認,軸=%s,命令=%s
+RtexMinasA5N LIST	:ActionList Reserved Check,Axis=%s,Command=%s
+RtexMinasA5N LIST	:ActionList Reserved Check,Axis=%s,Command=%s
+RtexMinasA5N LIST	:ActionList Reserved Check,Axis=%s,Command=%s
+RtexMinasA5N LIST	:ActionList Reserved Check,Axis=%s,Command=%s
+RtexMinasA5NW		:MotorDriverWarning,AXIS=%s,Alarm Main(Dec)=%d,Alarm Sub(Dec)=%d, Warning(Hex)=%s
+RtexMinasA5NW		:MotorDriverWarning,AXIS=%s,Alarm Main(Dec)=%d,Alarm Sub(Dec)=%d, Warning(Hex)=%s
+RtexMinasA5NW		:MotorDriverWarning,AXIS=%s,Alarm Main(Dec)=%d,Alarm Sub(Dec)=%d, Warning(Hex)=%s
+RtexMinasA5NW		:MotorDriverWarning,AXIS=%s,Alarm Main(Dec)=%d,Alarm Sub(Dec)=%d, Warning(Hex)=%s
+RtexMinasA5NW		:MotorDriverWarning,AXIS=%s,Alarm Main(Dec)=%d,Alarm Sub(Dec)=%d, Warning(Hex)=%s
+RtexMinasA5NL		:MotorDriverError,AXIS=%s,Alarm Main(Dec)=%d,Alarm Sub(Dec)=%d,Alarm Bit(Hex)=%s
+RtexMinasA5NL		:MotorDriverError,AXIS=%s,Alarm Main(Dec)=%d,Alarm Sub(Dec)=%d,Alarm Bit(Hex)=%s
+RtexMinasA5NL		:MotorDriverError,AXIS=%s,Alarm Main(Dec)=%d,Alarm Sub(Dec)=%d,Alarm Bit(Hex)=%s
+RtexMinasA5NL		:MotorDriverError,AXIS=%s,Alarm Main(Dec)=%d,Alarm Sub(Dec)=%d,Alarm Bit(Hex)=%s
+RtexMinasA5NL		:MotorDriverError,AXIS=%s,Alarm Main(Dec)=%d,Alarm Sub(Dec)=%d,Alarm Bit(Hex)=%s
+RtexMinasA5NL NC	:MotorDriverError(NC),AXIS=%s,NC Alarm(Hex)=%s,NC Warning(Hex)=%s,NC Status Bit(Hex)=%s,Status Bit(Hex)=%s
+RtexMinasA5NL NC	:MotorDriverError(NC),AXIS=%s,NC Alarm(Hex)=%s,NC Warning(Hex)=%s,NC Status Bit(Hex)=%s,Status Bit(Hex)=%s
+RtexMinasA5NL NC	:MotorDriverError(NC),AXIS=%s,NC Alarm(Hex)=%s,NC Warning(Hex)=%s,NC Status Bit(Hex)=%s,Status Bit(Hex)=%s
+RtexMinasA5NL NC	:MotorDriverError(NC),AXIS=%s,NC Alarm(Hex)=%s,NC Warning(Hex)=%s,NC Status Bit(Hex)=%s,Status Bit(Hex)=%s
+RtexMinasA5NL NC	:MotorDriverError(NC),AXIS=%s,NC Alarm(Hex)=%s,NC Warning(Hex)=%s,NC Status Bit(Hex)=%s,Status Bit(Hex)=%s
+RtexMinasA5NL SV	:MotorDriverError(Servo),AXIS=%s,Servo Alarm(Dec)=%d
+RtexMinasA5NL SV	:MotorDriverError(Servo),AXIS=%s,Servo Alarm(Dec)=%d
+RtexMinasA5NL SV	:MotorDriverError(Servo),AXIS=%s,Servo Alarm(Dec)=%d
+RtexMinasA5NL SV	:MotorDriverError(Servo),AXIS=%s,Servo Alarm(Dec)=%d
+RtexMinasA5NL SV	:MotorDriverError(Servo),AXIS=%s,Servo Alarm(Dec)=%d
+RtexMinasA5NL ERR_R	:RtexParamRead,AXIS=%s,Param No=%s,NC Alarm(Hex)=%s
+RtexMinasA5NL ERR_R	:RtexParamRead,AXIS=%s,Param No=%s,NC Alarm(Hex)=%s
+RtexMinasA5NL ERR_R	:RtexParamRead,AXIS=%s,Param No=%s,NC Alarm(Hex)=%s
+RtexMinasA5NL ERR_R	:RtexParamRead,AXIS=%s,Param No=%s,NC Alarm(Hex)=%s
+RtexMinasA5NL ERR_R	:RtexParamRead,AXIS=%s,Param No=%s,NC Alarm(Hex)=%s
+RtexMinasA5NL ERR_W	:RtexParamWrite,AXIS=%s,Param No=%s,NC Alarm(Hex)=%s
+RtexMinasA5NL ERR_W	:RtexParamWrite,AXIS=%s,Param No=%s,NC Alarm(Hex)=%s
+RtexMinasA5NL ERR_W	:RtexParamWrite,AXIS=%s,Param No=%s,NC Alarm(Hex)=%s
+RtexMinasA5NL ERR_W	:RtexParamWrite,AXIS=%s,Param No=%s,NC Alarm(Hex)=%s
+RtexMinasA5NL ERR_W	:RtexParamWrite,AXIS=%s,Param No=%s,NC Alarm(Hex)=%s
+RtexMinasA5NL LIST	:ActionList排他確認,軸=%s,命令=%s
+RtexMinasA5NL LIST	:ActionList Reserved Check,Axis=%s,Command=%s
+RtexMinasA5NL LIST	:ActionList Reserved Check,Axis=%s,Command=%s
+RtexMinasA5NL LIST	:ActionList Reserved Check,Axis=%s,Command=%s
+RtexMinasA5NL LIST	:ActionList Reserved Check,Axis=%s,Command=%s
+RtexMinasA5NLW		:MotorDriverWarning,AXIS=%s,Alarm Main(Dec)=%d,Alarm Sub(Dec)=%d, Warning(Hex)=%s
+RtexMinasA5NLW		:MotorDriverWarning,AXIS=%s,Alarm Main(Dec)=%d,Alarm Sub(Dec)=%d, Warning(Hex)=%s
+RtexMinasA5NLW		:MotorDriverWarning,AXIS=%s,Alarm Main(Dec)=%d,Alarm Sub(Dec)=%d, Warning(Hex)=%s
+RtexMinasA5NLW		:MotorDriverWarning,AXIS=%s,Alarm Main(Dec)=%d,Alarm Sub(Dec)=%d, Warning(Hex)=%s
+RtexMinasA5NLW		:MotorDriverWarning,AXIS=%s,Alarm Main(Dec)=%d,Alarm Sub(Dec)=%d, Warning(Hex)=%s
+RtexMinasA6N		:MotorDriverError,AXIS=%s,Alarm Main(Dec)=%d,Alarm Sub(Dec)=%d,Alarm Bit(Hex)=%s
+RtexMinasA6N		:MotorDriverError,AXIS=%s,Alarm Main(Dec)=%d,Alarm Sub(Dec)=%d,Alarm Bit(Hex)=%s
+RtexMinasA6N		:MotorDriverError,AXIS=%s,Alarm Main(Dec)=%d,Alarm Sub(Dec)=%d,Alarm Bit(Hex)=%s
+RtexMinasA6N		:MotorDriverError,AXIS=%s,Alarm Main(Dec)=%d,Alarm Sub(Dec)=%d,Alarm Bit(Hex)=%s
+RtexMinasA6N		:MotorDriverError,AXIS=%s,Alarm Main(Dec)=%d,Alarm Sub(Dec)=%d,Alarm Bit(Hex)=%s
+RtexMinasA6N NC		:MotorDriverError(NC),AXIS=%s,NC Alarm(Hex)=%s,NC Warning(Hex)=%s,NC Status Bit(Hex)=%s,Status Bit(Hex)=%s
+RtexMinasA6N NC		:MotorDriverError(NC),AXIS=%s,NC Alarm(Hex)=%s,NC Warning(Hex)=%s,NC Status Bit(Hex)=%s,Status Bit(Hex)=%s
+RtexMinasA6N NC		:MotorDriverError(NC),AXIS=%s,NC Alarm(Hex)=%s,NC Warning(Hex)=%s,NC Status Bit(Hex)=%s,Status Bit(Hex)=%s
+RtexMinasA6N NC		:MotorDriverError(NC),AXIS=%s,NC Alarm(Hex)=%s,NC Warning(Hex)=%s,NC Status Bit(Hex)=%s,Status Bit(Hex)=%s
+RtexMinasA6N NC		:MotorDriverError(NC),AXIS=%s,NC Alarm(Hex)=%s,NC Warning(Hex)=%s,NC Status Bit(Hex)=%s,Status Bit(Hex)=%s
+RtexMinasA6N SV		:MotorDriverError(Servo),AXIS=%s,Servo Alarm(Dec)=%d
+RtexMinasA6N SV		:MotorDriverError(Servo),AXIS=%s,Servo Alarm(Dec)=%d
+RtexMinasA6N SV		:MotorDriverError(Servo),AXIS=%s,Servo Alarm(Dec)=%d
+RtexMinasA6N SV		:MotorDriverError(Servo),AXIS=%s,Servo Alarm(Dec)=%d
+RtexMinasA6N SV		:MotorDriverError(Servo),AXIS=%s,Servo Alarm(Dec)=%d
+RtexMinasA6N ERR_R	:RtexParamRead,AXIS=%s,Param No=%s,NC Alarm(Hex)=%s
+RtexMinasA6N ERR_R	:RtexParamRead,AXIS=%s,Param No=%s,NC Alarm(Hex)=%s
+RtexMinasA6N ERR_R	:RtexParamRead,AXIS=%s,Param No=%s,NC Alarm(Hex)=%s
+RtexMinasA6N ERR_R	:RtexParamRead,AXIS=%s,Param No=%s,NC Alarm(Hex)=%s
+RtexMinasA6N ERR_R	:RtexParamRead,AXIS=%s,Param No=%s,NC Alarm(Hex)=%s
+RtexMinasA6N ERR_W	:RtexParamWrite,AXIS=%s,Param No=%s,NC Alarm(Hex)=%s
+RtexMinasA6N ERR_W	:RtexParamWrite,AXIS=%s,Param No=%s,NC Alarm(Hex)=%s
+RtexMinasA6N ERR_W	:RtexParamWrite,AXIS=%s,Param No=%s,NC Alarm(Hex)=%s
+RtexMinasA6N ERR_W	:RtexParamWrite,AXIS=%s,Param No=%s,NC Alarm(Hex)=%s
+RtexMinasA6N ERR_W	:RtexParamWrite,AXIS=%s,Param No=%s,NC Alarm(Hex)=%s
+RtexMinasA6N LIST	:ActionList排他確認,軸=%s,命令=%s
+RtexMinasA6N LIST	:ActionList Reserved Check,Axis=%s,Command=%s
+RtexMinasA6N LIST	:ActionList Reserved Check,Axis=%s,Command=%s
+RtexMinasA6N LIST	:ActionList Reserved Check,Axis=%s,Command=%s
+RtexMinasA6N LIST	:ActionList Reserved Check,Axis=%s,Command=%s
+RtexMinasA6NW		:MotorDriverWarning,AXIS=%s,Alarm Main(Dec)=%d,Alarm Sub(Dec)=%d, Warning(Hex)=%s
+RtexMinasA6NW		:MotorDriverWarning,AXIS=%s,Alarm Main(Dec)=%d,Alarm Sub(Dec)=%d, Warning(Hex)=%s
+RtexMinasA6NW		:MotorDriverWarning,AXIS=%s,Alarm Main(Dec)=%d,Alarm Sub(Dec)=%d, Warning(Hex)=%s
+RtexMinasA6NW		:MotorDriverWarning,AXIS=%s,Alarm Main(Dec)=%d,Alarm Sub(Dec)=%d, Warning(Hex)=%s
+RtexMinasA6NW		:MotorDriverWarning,AXIS=%s,Alarm Main(Dec)=%d,Alarm Sub(Dec)=%d, Warning(Hex)=%s
+RtexMinasA6NL		:MotorDriverError,AXIS=%s,Alarm Main(Dec)=%d,Alarm Sub(Dec)=%d,Alarm Bit(Hex)=%s
+RtexMinasA6NL		:MotorDriverError,AXIS=%s,Alarm Main(Dec)=%d,Alarm Sub(Dec)=%d,Alarm Bit(Hex)=%s
+RtexMinasA6NL		:MotorDriverError,AXIS=%s,Alarm Main(Dec)=%d,Alarm Sub(Dec)=%d,Alarm Bit(Hex)=%s
+RtexMinasA6NL		:MotorDriverError,AXIS=%s,Alarm Main(Dec)=%d,Alarm Sub(Dec)=%d,Alarm Bit(Hex)=%s
+RtexMinasA6NL		:MotorDriverError,AXIS=%s,Alarm Main(Dec)=%d,Alarm Sub(Dec)=%d,Alarm Bit(Hex)=%s
+RtexMinasA6NL NC	:MotorDriverError(NC),AXIS=%s,NC Alarm(Hex)=%s,NC Warning(Hex)=%s,NC Status Bit(Hex)=%s,Status Bit(Hex)=%s
+RtexMinasA6NL NC	:MotorDriverError(NC),AXIS=%s,NC Alarm(Hex)=%s,NC Warning(Hex)=%s,NC Status Bit(Hex)=%s,Status Bit(Hex)=%s
+RtexMinasA6NL NC	:MotorDriverError(NC),AXIS=%s,NC Alarm(Hex)=%s,NC Warning(Hex)=%s,NC Status Bit(Hex)=%s,Status Bit(Hex)=%s
+RtexMinasA6NL NC	:MotorDriverError(NC),AXIS=%s,NC Alarm(Hex)=%s,NC Warning(Hex)=%s,NC Status Bit(Hex)=%s,Status Bit(Hex)=%s
+RtexMinasA6NL NC	:MotorDriverError(NC),AXIS=%s,NC Alarm(Hex)=%s,NC Warning(Hex)=%s,NC Status Bit(Hex)=%s,Status Bit(Hex)=%s
+RtexMinasA6NL SV	:MotorDriverError(Servo),AXIS=%s,Servo Alarm(Dec)=%d
+RtexMinasA6NL SV	:MotorDriverError(Servo),AXIS=%s,Servo Alarm(Dec)=%d
+RtexMinasA6NL SV	:MotorDriverError(Servo),AXIS=%s,Servo Alarm(Dec)=%d
+RtexMinasA6NL SV	:MotorDriverError(Servo),AXIS=%s,Servo Alarm(Dec)=%d
+RtexMinasA6NL SV	:MotorDriverError(Servo),AXIS=%s,Servo Alarm(Dec)=%d
+RtexMinasA6NL ERR_R	:RtexParamRead,AXIS=%s,Param No=%s,NC Alarm(Hex)=%s
+RtexMinasA6NL ERR_R	:RtexParamRead,AXIS=%s,Param No=%s,NC Alarm(Hex)=%s
+RtexMinasA6NL ERR_R	:RtexParamRead,AXIS=%s,Param No=%s,NC Alarm(Hex)=%s
+RtexMinasA6NL ERR_R	:RtexParamRead,AXIS=%s,Param No=%s,NC Alarm(Hex)=%s
+RtexMinasA6NL ERR_R	:RtexParamRead,AXIS=%s,Param No=%s,NC Alarm(Hex)=%s
+RtexMinasA6NL ERR_W	:RtexParamWrite,AXIS=%s,Param No=%s,NC Alarm(Hex)=%s
+RtexMinasA6NL ERR_W	:RtexParamWrite,AXIS=%s,Param No=%s,NC Alarm(Hex)=%s
+RtexMinasA6NL ERR_W	:RtexParamWrite,AXIS=%s,Param No=%s,NC Alarm(Hex)=%s
+RtexMinasA6NL ERR_W	:RtexParamWrite,AXIS=%s,Param No=%s,NC Alarm(Hex)=%s
+RtexMinasA6NL ERR_W	:RtexParamWrite,AXIS=%s,Param No=%s,NC Alarm(Hex)=%s
+RtexMinasA6NL LIST	:ActionList排他確認,軸=%s,命令=%s
+RtexMinasA6NL LIST	:ActionList Reserved Check,Axis=%s,Command=%s
+RtexMinasA6NL LIST	:ActionList Reserved Check,Axis=%s,Command=%s
+RtexMinasA6NL LIST	:ActionList Reserved Check,Axis=%s,Command=%s
+RtexMinasA6NL LIST	:ActionList Reserved Check,Axis=%s,Command=%s
+RtexMinasA6NLW		:MotorDriverWarning,AXIS=%s,Alarm Main(Dec)=%d,Alarm Sub(Dec)=%d, Warning(Hex)=%s
+RtexMinasA6NLW		:MotorDriverWarning,AXIS=%s,Alarm Main(Dec)=%d,Alarm Sub(Dec)=%d, Warning(Hex)=%s
+RtexMinasA6NLW		:MotorDriverWarning,AXIS=%s,Alarm Main(Dec)=%d,Alarm Sub(Dec)=%d, Warning(Hex)=%s
+RtexMinasA6NLW		:MotorDriverWarning,AXIS=%s,Alarm Main(Dec)=%d,Alarm Sub(Dec)=%d, Warning(Hex)=%s
+RtexMinasA6NLW		:MotorDriverWarning,AXIS=%s,Alarm Main(Dec)=%d,Alarm Sub(Dec)=%d, Warning(Hex)=%s
+SETBBDLV	:自動摩耗レベル入力,AXIS=%s,Z1刃先出し量=%3dum,Z1摩耗レベル=%d%,Z2刃先出し量=%3dum,Z2摩耗レベル=%d%
+SETBBDLV	:AutoAbrasionLevel,AXIS=%s,Z1BladeExposed=%3dum,Z1AbrasionLevel=%d%,Z2BladeExposed=%3dum,Z2AbrasionLevel=%d%
+SETBBDLV	:AutoAbrasionLevel,AXIS=%s,Z1BladeExposed=%3dum,Z1AbrasionLevel=%d%,Z2BladeExposed=%3dum,Z2AbrasionLevel=%d%
+SETBBDLV	:AutoAbrasionLevel,AXIS=%s,Z1BladeExposed=%3dum,Z1AbrasionLevel=%d%,Z2BladeExposed=%3dum,Z2AbrasionLevel=%d%
+SETBBDLV	:AutoAbrasionLevel,AXIS=%s,Z1BladeExposed=%3dum,Z1AbrasionLevel=%d%,Z2BladeExposed=%3dum,Z2AbrasionLevel=%d%
+DX_AXIS_RUN :軸診断動作,軸=%s,診断距離=%d,診断速度=%d,方向=%d,結果=%s
+DX_AXIS_RUN :AXIS DIAG. OPE.,Axis=%s,Dist.=%d,Speed=%d,Dir=%d,Result=%s
+DX_AXIS_RUN :AXIS DIAG. OPE.,Axis=%s,Dist.=%d,Speed=%d,Dir=%d,Result=%s
+DX_AXIS_RUN :AXIS DIAG. OPE.,Axis=%s,Dist.=%d,Speed=%d,Dir=%d,Result=%s
+DX_AXIS_RUN :AXIS DIAG. OPE.,Axis=%s,Dist.=%d,Speed=%d,Dir=%d,Result=%s
+DX_AXIS : 軸診断,軸=%s,コンディシヨンスコア=%d,診断結果=%s,しきい値(警告)=%d,しきい値(エラー)=%d
+DX_AXIS : AXIS DIAGNOSIS,Axis=%s,Condition Score=%d,Result=%s,Threshold(Warning)=%d,Threshold(err)=%d
+DX_AXIS : AXIS DIAGNOSIS,Axis=%s,Condition Score=%d,Result=%s,Threshold(Warning)=%d,Threshold(err)=%d
+DX_AXIS : AXIS DIAGNOSIS,Axis=%s,Condition Score=%d,Result=%s,Threshold(Warning)=%d,Threshold(err)=%d
+DX_AXIS : AXIS DIAGNOSIS,Axis=%s,Condition Score=%d,Result=%s,Threshold(Warning)=%d,Threshold(err)=%d
+DX_AXIS_STOP :軸診断中止,エラー番号=%d
+DX_AXIS_STOP :AXIS DIAG. STOP,Error No=%d
+DX_AXIS_STOP :AXIS DIAG. STOP,Error No=%d
+DX_AXIS_STOP :AXIS DIAG. STOP,Error No=%d
+DX_AXIS_STOP :AXIS DIAG. STOP,Error No=%d
+ACC		:CONDITIONING ALIGNMENT,デバイスＮＯ=%s,処理時間=%1d秒,結果=%s
+ACC		:CONDITIONING ALIGNMENT,Device No=%s,Process time=%1dsec,Result=%s
+ACC		:CONDITIONING ALIGNMENT,Device No=%s,Process time=%1dsec,Result=%s
+ACC		:CONDITIONING ALIGNMENT,Device No=%s,Process time=%1dsec,Result=%s
+ACC		:CONDITIONING ALIGNMENT,Device No=%s,Process time=%1dsec,Result=%s
+PBS		:Blade Conditioning,タイプ=%s,デバイスNo=%s,軸=%d,タイミング=%s,処理時間=%d秒,総カットライン長=%dmm,総カットライン数=%d,速度=%1dmm/s,ハイト=%3dmm,結果=%s,処理ワーク=%s
+PBS		:Blade Conditioning,Type=%s,Device No=%s,Axis=%d,Timing=%s,Process time=%dsec,Cut line length=%dmm,No of line=%d,Speed=%1dmm/s,Height=%3dmm,Result=%s,Workpiece No=%s
+PBS		:Blade Conditioning,Type=%s,Device No=%s,Axis=%d,Timing=%s,Process time=%dsec,Cut line length=%dmm,No of line=%d,Speed=%1dmm/s,Height=%3dmm,Result=%s,Workpiece No=%s
+PBS		:Blade Conditioning,Type=%s,Device No=%s,Axis=%d,Timing=%s,Process time=%dsec,Cut line length=%dmm,No of line=%d,Speed=%1dmm/s,Height=%3dmm,Result=%s,Workpiece No=%s
+PBS		:Blade Conditioning,Type=%s,Device No=%s,Axis=%d,Timing=%s,Process time=%dsec,Cut line length=%dmm,No of line=%d,Speed=%1dmm/s,Height=%3dmm,Result=%s,Workpiece No=%s
+PBC		:Blade Conditioning,タイプ=%s,デバイスNo=%s,軸=%d,タイミング=%s,処理時間=%d秒,総カットライン長=%dmm,総カットライン数=%d,速度=%1dmm/s,ハイト=%3dmm,結果=%s,処理ワーク=%s
+PBC		:Blade Conditioning,Type=%s,Device No=%s,Axis=%d,Timing=%s,Process time=%dsec,Cut line length=%dmm,No of line=%d,Speed=%1dmm/s,Height=%3dmm,Result=%s,Workpiece No=%s
+PBC		:Blade Conditioning,Type=%s,Device No=%s,Axis=%d,Timing=%s,Process time=%dsec,Cut line length=%dmm,No of line=%d,Speed=%1dmm/s,Height=%3dmm,Result=%s,Workpiece No=%s
+PBC		:Blade Conditioning,Type=%s,Device No=%s,Axis=%d,Timing=%s,Process time=%dsec,Cut line length=%dmm,No of line=%d,Speed=%1dmm/s,Height=%3dmm,Result=%s,Workpiece No=%s
+PBC		:Blade Conditioning,Type=%s,Device No=%s,Axis=%d,Timing=%s,Process time=%dsec,Cut line length=%dmm,No of line=%d,Speed=%1dmm/s,Height=%3dmm,Result=%s,Workpiece No=%s
+PBSC	:Blade Conditioning,タイプ=%s,デバイスNo=%s,軸=%d,タイミング=%s,処理時間=%d秒,総カットライン長=%dmm,総カットライン数=%d,速度=%1dmm/s,ハイト=%3dmm,結果=%s
+PBSC	:Blade Conditioning,Type=%s,Device No=%s,Axis=%d,Timing=%s,Process time=%dsec,Cut line length=%dmm,No of line=%d,Speed=%1dmm/s,Height=%3dmm,Result=%s
+PBSC	:Blade Conditioning,Type=%s,Device No=%s,Axis=%d,Timing=%s,Process time=%dsec,Cut line length=%dmm,No of line=%d,Speed=%1dmm/s,Height=%3dmm,Result=%s
+PBSC	:Blade Conditioning,Type=%s,Device No=%s,Axis=%d,Timing=%s,Process time=%dsec,Cut line length=%dmm,No of line=%d,Speed=%1dmm/s,Height=%3dmm,Result=%s
+PBSC	:Blade Conditioning,Type=%s,Device No=%s,Axis=%d,Timing=%s,Process time=%dsec,Cut line length=%dmm,No of line=%d,Speed=%1dmm/s,Height=%3dmm,Result=%s
+PH1		:ヘアライン合せ（１軸）,補正後=%dum,補正前=%dum,補正量=%dum,Image=%l
+PH1		:HAIRLINE ADJUSTMENT (1-AXIS),Current value=%dum,Old value=%dum,Adjustment amount=%dum,Image=%l
+PH1		:HAIRLINE ADJUSTMENT (1-AXIS),Current value=%dum,Old value=%dum,Adjustment amount=%dum,Image=%l
+PH1		:HAIRLINE ADJUSTMENT (1-AXIS),Current value=%dum,Old value=%dum,Adjustment amount=%dum,Image=%l
+PH1		:HAIRLINE ADJUSTMENT (1-AXIS),Current value=%dum,Old value=%dum,Adjustment amount=%dum,Image=%l
+PH2		:ヘアライン合せ（２軸）,補正後=%dum,補正前=%dum,補正量=%dum,Image=%l
+PH2		:HAIRLINE ADJUSTMENT (2-AXIS),Current value=%dum,Old value=%dum,Adjustment amount=%dum,Image=%l
+PH2		:HAIRLINE ADJUSTMENT (2-AXIS),Current value=%dum,Old value=%dum,Adjustment amount=%dum,Image=%l
+PH2		:HAIRLINE ADJUSTMENT (2-AXIS),Current value=%dum,Old value=%dum,Adjustment amount=%dum,Image=%l
+PH2		:HAIRLINE ADJUSTMENT (2-AXIS),Current value=%dum,Old value=%dum,Adjustment amount=%dum,Image=%l
+PH3		:ヘアライン合せ（Ｚ２軸顕微鏡）,補正後=%dum,補正前=%dum,補正量=%dum,Image=%l
+PH3		:HAIRLINE ADJUSTMENT (2-AXIS Z2Scope),Current value=%dum,Old value=%dum,Adjustment amount=%dum,Image=%l
+PH3		:HAIRLINE ADJUSTMENT (2-AXIS Z2Scope),Current value=%dum,Old value=%dum,Adjustment amount=%dum,Image=%l
+PH3		:HAIRLINE ADJUSTMENT (2-AXIS Z2Scope),Current value=%dum,Old value=%dum,Adjustment amount=%dum,Image=%l
+PH3		:HAIRLINE ADJUSTMENT (2-AXIS Z2Scope),Current value=%dum,Old value=%dum,Adjustment amount=%dum,Image=%l
+PH1K	:自動ヘアライン合せ（１軸）,補正後=%dum,補正前=%dum,補正量=%dum
+PH1K	:AUTO HAIRLINE ADJUSTMENT (1-AXIS),Current value=%dum,Old value=%dum,Adjustment amount=%dum
+PH1K	:AUTO HAIRLINE ADJUSTMENT (1-AXIS),Current value=%dum,Old value=%dum,Adjustment amount=%dum
+PH1K	:AUTO HAIRLINE ADJUSTMENT (1-AXIS),Current value=%dum,Old value=%dum,Adjustment amount=%dum
+PH1K	:AUTO HAIRLINE ADJUSTMENT (1-AXIS),Current value=%dum,Old value=%dum,Adjustment amount=%dum
+PH2K	:自動ヘアライン合せ（２軸）,補正後=%dum,補正前=%dum,補正量=%dum
+PH2K	:AUTO HAIRLINE ADJUSTMENT (2-AXIS),Current value=%dum,Old value=%dum,Adjustment amount=%dum
+PH2K	:AUTO HAIRLINE ADJUSTMENT (2-AXIS),Current value=%dum,Old value=%dum,Adjustment amount=%dum
+PH2K	:AUTO HAIRLINE ADJUSTMENT (2-AXIS),Current value=%dum,Old value=%dum,Adjustment amount=%dum
+PH2K	:AUTO HAIRLINE ADJUSTMENT (2-AXIS),Current value=%dum,Old value=%dum,Adjustment amount=%dum
+PH3K	:自動ヘアライン合せ（Ｚ２軸顕微鏡）,補正後=%dum,補正前=%dum,補正量=%dum
+PH3K	:AUTO HAIRLINE ADJUSTMENT (2-AXIS Z2Scope),Current value=%dum,Old value=%dum,Adjustment amount=%dum
+PH3K	:AUTO HAIRLINE ADJUSTMENT (2-AXIS Z2Scope),Current value=%dum,Old value=%dum,Adjustment amount=%dum
+PH3K	:AUTO HAIRLINE ADJUSTMENT (2-AXIS Z2Scope),Current value=%dum,Old value=%dum,Adjustment amount=%dum
+PH3K	:AUTO HAIRLINE ADJUSTMENT (2-AXIS Z2Scope),Current value=%dum,Old value=%dum,Adjustment amount=%dum
+BCH		:ボード交換,タイプ=%s,交換側=%s
+BCH		:Change board,Type=%s,Side=%s
+BCH		:Change board,Type=%s,Side=%s
+BCH		:Change board,Type=%s,Side=%s
+BCH		:Change board,Type=%s,Side=%s
+PS1		:SUB C/T SETUP(１軸),モード=%s,ブレードＩＤ=%s,オートダウン量=%dum,刃先出し量=%3dum,総カットライン長=%3dm,総カットライン数=%d,Ｃ／Ｔ位置=%dum,Ｃ／Ｔ⇔サブＣ／Ｔ距離=%dnm,Ｃ／Ｔ位置(スピンドル中心)=%dum,スピンドル回転数=%drpm,結果=%s
+PS1		:SUB C/T SETUP(1-AXIS),Mode=%s,Blade ID=%s,Autodown=%dum,Blade exposed=%3dum,Total length=%3dm,Total line No=%d,C/T position=%dum,C/T<->Sub C/T Dist=%dum,C/T pos (Spndl center)=%dum,Spindle rev=%drpm,Result=%s
+PS1		:SUB C/T SETUP(1-AXIS),Mode=%s,Blade ID=%s,Autodown=%dum,Blade exposed=%3dum,Total length=%3dm,Total line No=%d,C/T position=%dum,C/T<->Sub C/T Dist=%dum,C/T pos (Spndl center)=%dum,Spindle rev=%drpm,Result=%s
+PS1		:SUB C/T SETUP(1-AXIS),Mode=%s,Blade ID=%s,Autodown=%dum,Blade exposed=%3dum,Total length=%3dm,Total line No=%d,C/T position=%dum,C/T<->Sub C/T Dist=%dum,C/T pos (Spndl center)=%dum,Spindle rev=%drpm,Result=%s
+PS1		:SUB C/T SETUP(1-AXIS),Mode=%s,Blade ID=%s,Autodown=%dum,Blade exposed=%3dum,Total length=%3dm,Total line No=%d,C/T position=%dum,C/T<->Sub C/T Dist=%dum,C/T pos (Spndl center)=%dum,Spindle rev=%drpm,Result=%s
+PS2		:SUB C/T SETUP(２軸),モード=%s,ブレードＩＤ=%s,オートダウン量=%dum,刃先出し量=%3dum,総カットライン長=%3dm,総カットライン数=%d,Ｃ／Ｔ位置=%dum,Ｃ／Ｔ⇔サブＣ／Ｔ距離=%dnm,Ｃ／Ｔ位置(スピンドル中心)=%dum,スピンドル回転数=%drpm,結果=%s
+PS2		:SUB C/T SETUP(2-AXIS),Mode=%s,Blade ID=%s,Autodown=%dum,Blade exposed=%3dum,Total length=%3dm,Total line No=%d,C/T position=%dum,C/T<->Sub C/T Dist=%dum,C/T pos (Spndl center)=%dum,Spindle rev=%drpm,Result=%s
+PS2		:SUB C/T SETUP(2-AXIS),Mode=%s,Blade ID=%s,Autodown=%dum,Blade exposed=%3dum,Total length=%3dm,Total line No=%d,C/T position=%dum,C/T<->Sub C/T Dist=%dum,C/T pos (Spndl center)=%dum,Spindle rev=%drpm,Result=%s
+PS2		:SUB C/T SETUP(2-AXIS),Mode=%s,Blade ID=%s,Autodown=%dum,Blade exposed=%3dum,Total length=%3dm,Total line No=%d,C/T position=%dum,C/T<->Sub C/T Dist=%dum,C/T pos (Spndl center)=%dum,Spindle rev=%drpm,Result=%s
+PS2		:SUB C/T SETUP(2-AXIS),Mode=%s,Blade ID=%s,Autodown=%dum,Blade exposed=%3dum,Total length=%3dm,Total line No=%d,C/T position=%dum,C/T<->Sub C/T Dist=%dum,C/T pos (Spndl center)=%dum,Spindle rev=%drpm,Result=%s
+PBERR	:CND Device Read Error,From=%s,To=%s,Error=%d
+PBERR	:CND Device Read Error,From=%s,To=%s,Error=%d
+PBERR	:CND Device Read Error,From=%s,To=%s,Error=%d
+PBERR	:CND Device Read Error,From=%s,To=%s,Error=%d
+PBERR	:CND Device Read Error,From=%s,To=%s,Error=%d
+PBRSV	:Conditioning Reservation,タイミング=%s,軸=%s
+PBRSV	:Conditioning Reservation,Timing=%s,Axis=%s
+PBRSV	:Conditioning Reservation,Timing=%s,Axis=%s
+PBRSV	:Conditioning Reservation,Timing=%s,Axis=%s
+PBRSV	:Conditioning Reservation,Timing=%s,Axis=%s
+PFS1	:SUB C/T FSETUP(１軸),Ｃ／Ｔ⇔サブＣ／Ｔ距離=%6dmm
+PFS1	:SUB C/T FSETUP(1-AXIS),C/T<->Sub C/T Dist=%6dmm
+PFS1	:SUB C/T FSETUP(1-AXIS),C/T<->Sub C/T Dist=%6dmm
+PFS1	:SUB C/T FSETUP(1-AXIS),C/T<->Sub C/T Dist=%6dmm
+PFS1	:SUB C/T FSETUP(1-AXIS),C/T<->Sub C/T Dist=%6dmm
+PFS2	:SUB C/T FSETUP(２軸),Ｃ／Ｔ⇔サブＣ／Ｔ距離=%6dmm
+PFS2	:SUB C/T FSETUP(2-AXIS),C/T<->Sub C/T Dist=%6dmm
+PFS2	:SUB C/T FSETUP(2-AXIS),C/T<->Sub C/T Dist=%6dmm
+PFS2	:SUB C/T FSETUP(2-AXIS),C/T<->Sub C/T Dist=%6dmm
+PFS2	:SUB C/T FSETUP(2-AXIS),C/T<->Sub C/T Dist=%6dmm
+BBCR	:ボード2次元コード読取,箇所=%s,軸=%s,シリアル番号=%s,品種=%s,製品コード=%s,使用期限=%s,サイズ=%s,厚さ=%sum,新/旧=%s
+BBCR	:Board 2D code Read,Place=%s,Side=%s,Serial No.=%s,Specification=%s,Product code=%s,Expiration=%s,Size=%s,Thickness=%s,New/Used=%s
+BBCR	:Board 2D code Read,Place=%s,Side=%s,Serial No.=%s,Specification=%s,Product code=%s,Expiration=%s,Size=%s,Thickness=%s,New/Used=%s
+BBCR	:Board 2D code Read,Place=%s,Side=%s,Serial No.=%s,Specification=%s,Product code=%s,Expiration=%s,Size=%s,Thickness=%s,New/Used=%s
+BBCR	:Board 2D code Read,Place=%s,Side=%s,Serial No.=%s,Specification=%s,Product code=%s,Expiration=%s,Size=%s,Thickness=%s,New/Used=%s
+BRMV	:ボード取外,箇所=%s,軸=%s,シリアル番号=%s,終了位置=%dnm
+BRMV	:Board Remove,Place=%s,Side=%s,Serial No.=%s,Finish position=%dnm
+BRMV	:Board Remove,Place=%s,Side=%s,Serial No.=%s,Finish position=%dnm
+BRMV	:Board Remove,Place=%s,Side=%s,Serial No.=%s,Finish position=%dnm
+BRMV	:Board Remove,Place=%s,Side=%s,Serial No.=%s,Finish position=%dnm
+BRSTRT	:ボード再開,箇所=%s,軸=%s,シリアル番号=%s,再開位置=%dnm
+BRSTRT	:Board Restart,Place=%s,Side=%s,Serial No.=%s,Restart position=%dnm
+BRSTRT	:Board Restart,Place=%s,Side=%s,Serial No.=%s,Restart position=%dnm
+BRSTRT	:Board Restart,Place=%s,Side=%s,Serial No.=%s,Restart position=%dnm
+BRSTRT	:Board Restart,Place=%s,Side=%s,Serial No.=%s,Restart position=%dnm
+ABCS		:ＡＢＣスタート
+ABCS		:ABC START
+ABCS		:ABC START
+ABCS		:ABC START
+ABCS		:ABC START
+ABCE		:ＡＢＣエンド
+ABCE		:ABC END
+ABCE		:ABC END
+ABCE		:ABC END
+ABCE		:ABC END
+ABC2DC		:ＡＢＣ２次元コード,Result=%s,Table Lot=%s,Read Lot=%s,Table Thick=%d,Read Thick=%d,Table Tip=%d,Read Tip=%d
+ABC2DC		:ABC READ 2D CODE,Result=%s,Table Lot=%s,Read Lot=%s,Table Thick=%d,Read Thick=%d,Table Tip=%d,Read Tip=%d
+ABC2DC		:ABC READ 2D CODE,Result=%s,Table Lot=%s,Read Lot=%s,Table Thick=%d,Read Thick=%d,Table Tip=%d,Read Tip=%d
+ABC2DC		:ABC READ 2D CODE,Result=%s,Table Lot=%s,Read Lot=%s,Table Thick=%d,Read Thick=%d,Table Tip=%d,Read Tip=%d
+ABC2DC		:ABC READ 2D CODE,Result=%s,Table Lot=%s,Read Lot=%s,Table Thick=%d,Read Thick=%d,Table Tip=%d,Read Tip=%d
+GB1		:交換前ブレード（１軸）,ブレードＮＯ=%s,ブレードロットＩＤ=%s,交換理由=%s,総カットライン長=%3dm,総カットライン数=%d,総摩耗量=%3dum
+GB1		:BLADE Bef Exchange (1-AXIS),Blade No=%s,Blade log ID=%s,Change reason=%s,Total cut line length=%3dm,Total cut line No=%d,Total blade waste=%3dum
+GB1		:BLADE Bef Exchange (1-AXIS),Blade No=%s,Blade log ID=%s,Change reason=%s,Total cut line length=%3dm,Total cut line No=%d,Total blade waste=%3dum
+GB1		:BLADE Bef Exchange (1-AXIS),Blade No=%s,Blade log ID=%s,Change reason=%s,Total cut line length=%3dm,Total cut line No=%d,Total blade waste=%3dum
+GB1		:BLADE Bef Exchange (1-AXIS),Blade No=%s,Blade log ID=%s,Change reason=%s,Total cut line length=%3dm,Total cut line No=%d,Total blade waste=%3dum
+GB2		:交換前ブレード（２軸）,ブレードＮＯ=%s,ブレードロットＩＤ=%s,交換理由=%s,総カットライン長=%3dm,総カットライン数=%d,総摩耗量=%3dum
+GB2		:BLADE Bef Exchange (2-AXIS),Blade No=%s,Blade log ID=%s,Change reason=%s,Total cut line length=%3dm,Total cut line No=%d,Total blade waste=%3dum
+GB2		:BLADE Bef Exchange (2-AXIS),Blade No=%s,Blade log ID=%s,Change reason=%s,Total cut line length=%3dm,Total cut line No=%d,Total blade waste=%3dum
+GB2		:BLADE Bef Exchange (2-AXIS),Blade No=%s,Blade log ID=%s,Change reason=%s,Total cut line length=%3dm,Total cut line No=%d,Total blade waste=%3dum
+GB2		:BLADE Bef Exchange (2-AXIS),Blade No=%s,Blade log ID=%s,Change reason=%s,Total cut line length=%3dm,Total cut line No=%d,Total blade waste=%3dum
+MCW		:マウントクリーニング警告,軸番号=%s
+MCW		:MountCleaningWarning,Axis=%s
+MCW		:MountCleaningWarning,Axis=%s
+MCW		:MountCleaningWarning,Axis=%s
+MCW		:MountCleaningWarning,Axis=%s
+MCC		:マウントクリーニングカウントクリア,軸番号=%s
+MCC		:MountCleaningCountClear,Axis=%s
+MCC		:MountCleaningCountClear,Axis=%s
+MCC		:MountCleaningCountClear,Axis=%s
+MCC		:MountCleaningCountClear,Axis=%s
+FSD		:FSD C/T上面測定,種類=%s,位置=%s,CH=%d,結果=%s
+FSD		:FSD C/T surface measurement,Type=%s,Position=%s,CH=%d,Result=%s
+FSD		:FSD C/T surface measurement,Type=%s,Position=%s,CH=%d,Result=%s
+FSD		:FSD C/T surface measurement,Type=%s,Position=%s,CH=%d,Result=%s
+FSD		:FSD C/T surface measurement,Type=%s,Position=%s,CH=%d,Result=%s
+HTRC	:ハイトトラッカー,動作=%s,軸=%s,CH=%d,種類=%s
+HTRC	:HeightTracker,Operation=%s,Axis=%s,CH=%d,Type=%s
+HTRC	:HeightTracker,Operation=%s,Axis=%s,CH=%d,Type=%s
+HTRC	:HeightTracker,Operation=%s,Axis=%s,CH=%d,Type=%s
+HTRC	:HeightTracker,Operation=%s,Axis=%s,CH=%d,Type=%s
+
+; GEM300
+NEWCST	:ニューカセット,カセット=%s,開始段数=%d,終了段数=%d
+NEWCST	:New Cassette,Cassette=%s,Start slot=%d,End slot=%d
+NEWCST	:New Cassette,Cassette=%s,Start slot=%d,End slot=%d
+NEWCST	:New Cassette,Cassette=%s,Start slot=%d,End slot=%d
+NEWCST	:New Cassette,Cassette=%s,Start slot=%d,End slot=%d
+
+CEID	:CEID,CEID No.=%s
+CEID	:CEID,CEID No.=%s
+CEID	:CEID,CEID No.=%s
+CEID	:CEID,CEID No.=%s
+CEID	:CEID,CEID No.=%s
+
+TRACE   :Trace log, detail=%s
+TRACE   :Trace log, detail=%s
+TRACE   :Trace log, detail=%s
+TRACE   :Trace log, detail=%s
+TRACE   :Trace log, detail=%s
+
+SBTRC	:ワークトレース,ウェーハ名=%s,ポート=%d,レシピ名=%s,処理=%s,処理時間=%s,開始日時=%s,終了日時=%s,結果=%s,モード=%s
+SBTRC	:Work Trace,WaferName=%s,PortNo=%d,Recipe=%s,Process=%s,Process Time=%s,StartDateTime=%s,EndDateTime=%s,Result=%s,Mode=%s
+SBTRC	:Work Trace,WaferName=%s,PortNo=%d,Recipe=%s,Process=%s,Process Time=%s,StartDateTime=%s,EndDateTime=%s,Result=%s,Mode=%s
+SBTRC	:Work Trace,WaferName=%s,PortNo=%d,Recipe=%s,Process=%s,Process Time=%s,StartDateTime=%s,EndDateTime=%s,Result=%s,Mode=%s
+SBTRC	:Work Trace,WaferName=%s,PortNo=%d,Recipe=%s,Process=%s,Process Time=%s,StartDateTime=%s,EndDateTime=%s,Result=%s,Mode=%s
+
+CMS		:CMS,照合=%s,ポート=%d
+CMS		:CMS,Verification=%s,Port=%d
+CMS		:CMS,Verification=%s,Port=%d
+CMS		:CMS,Verification=%s,Port=%d
+CMS		:CMS,Verification=%s,Port=%d
+
+CJM		:CJM,状態=%s,コントロールジョブID=%s
+CJM		:CJM,State=%s,Control Job ID=%s
+CJM		:CJM,State=%s,Control Job ID=%s
+CJM		:CJM,State=%s,Control Job ID=%s
+CJM		:CJM,State=%s,Control Job ID=%s
+
+STS		:STS,ポート=%d,スロット=%d,処理状態=%s
+STS		:STS,Port=%d,Slot=%d,ComleteState=%s
+STS		:STS,Port=%d,Slot=%d,ComleteState=%s
+STS		:STS,Port=%d,Slot=%d,ComleteState=%s
+STS		:STS,Port=%d,Slot=%d,ComleteState=%s
+
+PJM		:PJM,状態=%s,ジョブID=%s
+PJM		:PJM,State=%s,Job ID=%s
+PJM		:PJM,State=%s,Job ID=%s
+PJM		:PJM,State=%s,Job ID=%s
+PJM		:PJM,State=%s,Job ID=%s
+
+ENDT	:サブストレートイベント,
+ENDT	:SubStrate Event
+ENDT	:SubStrate Event
+ENDT	:SubStrate Event
+ENDT	:SubStrate Event
+
+BGNT	:サブストレートイベント,データ1,データ2,データ3
+BGNT	:SubStrate Event,Data1,Data2,Data3
+BGNT	:SubStrate Event,Data1,Data2,Data3
+BGNT	:SubStrate Event,Data1,Data2,Data3
+BGNT	:SubStrate Event,Data1,Data2,Data3
+
+E84DI	:E84 DI信号,タイミング=%s,VALID=%d,CS_0=%d,CS_1=%d,Reserved=%d,TR_REQ=%d,BUSY=%d,COMPT=%d,CONT=%d
+E84DI	:E84 DI Signal,Timing=%s,VALID=%d,CS_0=%d,CS_1=%d,Reserved=%d,TR_REQ=%d,BUSY=%d,COMPT=%d,CONT=%d
+E84DI	:E84 DI Signal,Timing=%s,VALID=%d,CS_0=%d,CS_1=%d,Reserved=%d,TR_REQ=%d,BUSY=%d,COMPT=%d,CONT=%d
+E84DI	:E84 DI Signal,Timing=%s,VALID=%d,CS_0=%d,CS_1=%d,Reserved=%d,TR_REQ=%d,BUSY=%d,COMPT=%d,CONT=%d
+E84DI	:E84 DI Signal,Timing=%s,VALID=%d,CS_0=%d,CS_1=%d,Reserved=%d,TR_REQ=%d,BUSY=%d,COMPT=%d,CONT=%d
+
+E84DO	:E84 DO信号,タイミング=%s,L_REQ=%d,U_REQ=%d,Reserved=%d,READY=%d,Reserved=%d,Reserved=%d,HO_AVBL=%d,ES=%d
+E84DO	:E84 DO Signal,Timing=%s,L_REQ=%d,U_REQ=%d,Reserved=%d,READY=%d,Reserved=%d,Reserved=%d,HO_AVBL=%d,ES=%d
+E84DO	:E84 DO Signal,Timing=%s,L_REQ=%d,U_REQ=%d,Reserved=%d,READY=%d,Reserved=%d,Reserved=%d,HO_AVBL=%d,ES=%d
+E84DO	:E84 DO Signal,Timing=%s,L_REQ=%d,U_REQ=%d,Reserved=%d,READY=%d,Reserved=%d,Reserved=%d,HO_AVBL=%d,ES=%d
+E84DO	:E84 DO Signal,Timing=%s,L_REQ=%d,U_REQ=%d,Reserved=%d,READY=%d,Reserved=%d,Reserved=%d,HO_AVBL=%d,ES=%d
+
+ALI_3EDGE	:3点エッジアライメント,デバイスＮＯ=%s,処理時間=%1d秒,結果=%s,オフセット－Ｘ=%s,オフセット－Ｙ=%s,オフセット長=%dum,ワーク直径=%3dmm,ばらつき－Ｘ=%dum,ばらつき－Ｙ=%dum,ばらつき－ワーク直径=%dum,Image=%l
+ALI_3EDGE	:3 Point Edge ALIGNMENT,Device No=%s,Process time=%1dsec,Result=%s,OFFSET-X=%s,OFFSET-Y=%s,Offset length=%dum,Diameter=%3dmm,Deviation-X=%dum,Deviation-Y=%dum,Deviation-diameter=%dum,Image=%l
+ALI_3EDGE	:3 Point Edge ALIGNMENT,Device No=%s,Process time=%1dsec,Result=%s,OFFSET-X=%s,OFFSET-Y=%s,Offset length=%dum,Diameter=%3dmm,Deviation-X=%dum,Deviation-Y=%dum,Deviation-diameter=%dum,Image=%l
+ALI_3EDGE	:3 Point Edge ALIGNMENT,Device No=%s,Process time=%1dsec,Result=%s,OFFSET-X=%s,OFFSET-Y=%s,Offset length=%dum,Diameter=%3dmm,Deviation-X=%dum,Deviation-Y=%dum,Deviation-diameter=%dum,Image=%l
+ALI_3EDGE	:3 Point Edge ALIGNMENT,Device No=%s,Process time=%1dsec,Result=%s,OFFSET-X=%s,OFFSET-Y=%s,Offset length=%dum,Diameter=%3dmm,Deviation-X=%dum,Deviation-Y=%dum,Deviation-diameter=%dum,Image=%l
+
+LOGIN	:ログイン,ID No=%s,CLASS=%s
+LOGIN	:LOGGED IN,ID No=%s,CLASS=%s
+LOGIN	:LOGGED IN,ID No=%s,CLASS=%s
+LOGIN	:LOGGED IN,ID No=%s,CLASS=%s
+LOGIN	:LOGGED IN,ID No=%s,CLASS=%s
+LOGOUT	:ログアウト,ID No=%s,CLASS=%s
+LOGOUT	:LOGGED OUT,ID No=%s,CLASS=%s
+LOGOUT	:LOGGED OUT,ID No=%s,CLASS=%s
+LOGOUT	:LOGGED OUT,ID No=%s,CLASS=%s
+LOGOUT	:LOGGED OUT,ID No=%s,CLASS=%s
+PASCLR	:パスワードクリア,入力=%s
+PASCLR	:PASSWORD CLR,Input=%s
+PASCLR	:PASSWORD CLR,輸入=%s
+PASCLR	:PASSWORD CLR,输入 =%s
+PASCLR	:PASSWORD CLR,입력=%s
+
+UV(LED)	:UV照射 (UVLED),結果=%s,モード=%s,積算光量=%dmJ/cm2,照射時間=%d秒,軸速度=%dmm/sec
+UV(LED)	:UV Lighting (UVLED),Result=%s,mode=%s,Total_uv=%dmJ/cm2,TotalTime=%dsec,AxisSpeed=%dmm/sec
+UV(LED)	:UV Lighting (UVLED),Result=%s,mode=%s,Total_uv=%dmJ/cm2,TotalTime=%dsec,AxisSpeed=%dmm/sec
+UV(LED)	:UV Lighting (UVLED),Result=%s,mode=%s,Total_uv=%dmJ/cm2,TotalTime=%dsec,AxisSpeed=%dmm/sec
+UV(LED)	:UV Lighting (UVLED),Result=%s,mode=%s,Total_uv=%dmJ/cm2,TotalTime=%dsec,AxisSpeed=%dmm/sec
+UV_CHK	:Uv照度確認,判定=%s,現照度=%d%,設定照度=%d%,閾値=%d%,ErrorCH=%s
+UV_CHK	:Uv_Illuminance_Check,Result=%s,Now Illuminance=%d%,Set Illuminance=%d%,Threshold=%d%,ErrorCH=%s
+UV_CHK	:Uv_Illuminance_Check,Result=%s,Now Illuminance=%d%,Set Illuminance=%d%,Threshold=%d%,ErrorCH=%s
+UV_CHK	:Uv_Illuminance_Check,Result=%s,Now Illuminance=%d%,Set Illuminance=%d%,Threshold=%d%,ErrorCH=%s
+UV_CHK	:Uv_Illuminance_Check,Result=%s,Now Illuminance=%d%,Set Illuminance=%d%,Threshold=%d%,ErrorCH=%s
+UV_CNG	:Uv照度変更,積算点灯時間=%d時間,出力=%d%,照度=%d
+UV_CNG	:UV Illuminance_Change,IntegratedTime=%dh,Power=%d%,Illuminance=%d
+UV_CNG	:UV Illuminance_Change,IntegratedTime=%dh,Power=%d%,Illuminance=%d
+UV_CNG	:UV Illuminance_Change,IntegratedTime=%dh,Power=%d%,Illuminance=%d
+UV_CNG	:Uv Illuminance_Change,IntegratedTime=%dh,Power=%d%,Illuminance=%d
+
+BCR_FRM		:フレームバーコード読み取り,結果=%s,カセット段数=%d,バーコード=%s,デバイスデータ=%s
+BCR_FRM		:FrameBarcodeRead,Result=%s,Cassette slot=%d,Barcode=%s,Device data=%s
+BCR_FRM		:FrameBarcodeRead,Result=%s,Cassette slot=%d,Barcode=%s,Device data=%s
+BCR_FRM		:FrameBarcodeRead,Result=%s,Cassette slot=%d,Barcode=%s,Device data=%s
+BCR_FRM		:FrameBarcodeRead,Result=%s,Cassette slot=%d,Barcode=%s,Device data=%s
+
+FDRESS	:端面修正,ステータス=%s,選択モード=%s,ファイル名=%s,タイプ=%s,動作軸=%s,回転数=%drpm,送り速度=%3dmm/s,トータル回数=%d
+FDRESS	:Flange Dressing,Status=%s,Mode=%s,File=%s,Type=%s,Axis name=%s,Spindle rev=%drpm,Feed speed=%3dmm/s,Total times=%d
+FDRESS	:Flange Dressing,Status=%s,Mode=%s,File=%s,Type=%s,Axis name=%s,Spindle rev=%drpm,Feed speed=%3dmm/s,Total times=%d
+FDRESS	:Flange Dressing,Status=%s,Mode=%s,File=%s,Type=%s,Axis name=%s,Spindle rev=%drpm,Feed speed=%3dmm/s,Total times=%d
+FDRESS	:Flange Dressing,Status=%s,Mode=%s,File=%s,Type=%s,Axis name=%s,Spindle rev=%drpm,Feed speed=%3dmm/s,Total times=%d
+
+BMPLOG	:画像ログ,C/T中心基準座標(X)=%dnm,C/T中心基準座標(Y)=%dnm,Image=%l
+BMPLOG	:Bmp Log,C/T Center Ref Pos(X)=%dnm,C/T Center Ref Pos(Y)=%dnm,Image=%l
+BMPLOG	:Bmp Log,C/T Center Ref Pos(X)=%dnm,C/T Center Ref Pos(Y)=%dnm,Image=%l
+BMPLOG	:Bmp Log,C/T Center Ref Pos(X)=%dnm,C/T Center Ref Pos(Y)=%dnm,Image=%l
+BMPLOG	:Bmp Log,C/T Center Ref Pos(X)=%dnm,C/T Center Ref Pos(Y)=%dnm,Image=%l
+
+CHGPBDEV	:コンディショニングボード用データへ変更
+CHGPBDEV	:Changing to Conditioning Board Data
+CHGPBDEV	:Changing to Conditioning Board Data
+CHGPBDEV	:Changing to Conditioning Board Data
+CHGPBDEV	:Changing to Conditioning Board Data
+
+LANCHKS	:SH通信異常,LAN Link Err Count=%d,Ping Err Count=%d
+LANCHKS	:SH Com Error,LAN Link Err Count=%d,Ping Err Count=%d
+LANCHKS	:SH Com Error,LAN Link Err Count=%d,Ping Err Count=%d
+LANCHKS	:SH Com Error,LAN Link Err Count=%d,Ping Err Count=%d
+LANCHKS	:SH Com Error,LAN Link Err Count=%d,Ping Err Count=%d
+
+TC1		:ターゲットチェック(１軸),処理時間=%1d秒,結果/チェック位置=%s,ターゲット位置=%1dum,ターゲットＱ値=%d,X位置=%d,Y位置=%d,Image=%l
+TC1		:TARGET Check(Z1-AXIS),Proc time=%1dsec,Result/Check pos=%s,Target pos=%1dum,Target Q-value=%d,X-Pos=%d,Y-Pos=%d,Image=%l
+TC1		:目標檢測(Z1軸),處理時間=%1d秒 ,結果/檢測位置=%s,目標位置=%1dum,目標Q值=%d,X位置=%d,Y位置=%d,Image=%l
+TC1		:目标检测(Z1轴),处理时间 =%1d秒 ,结果/检测位置=%s,目标位置=%1dum,目标Q值=%d,X位置=%d,Y位置=%d,Image=%l
+TC1		:타켓체크(1축),처리시간=%1d초,결과/체크위치=%s,타켓위치=%1dum,타겟Ｑ값=%d,X위치=%d,Y위치=%d,Image=%l
+TC2		:ターゲットチェック(２軸),処理時間=%1d秒,結果/チェック位置=%s,ターゲット位置=%1dum,ターゲットＱ値=%d,X位置=%d,Y位置=%d,Image=%l
+TC2		:TARGET Check(Z2-AXIS),Proc time=%1dsec,Result/Check pos=%s,Target pos=%1dum,Target Q-value=%d,X-Pos=%d,Y-Pos=%d,Image=%l
+TC2		:目標檢測(Z2軸),處理時間=%1d秒 ,結果/檢測位置=%s,目標位置=%1dum,目標Q值=%d,X位置=%d,Y位置=%d,Image=%l
+TC2		:目标检测(Z2轴),处理时间 =%1d秒 ,结果/检测位置=%s,目标位置=%1dum,目标Q值=%d,X位置=%d,Y位置=%d,Image=%l
+TC2		:타켓체크(2축),처리시간=%1d초,결과/체크위치=%s,타켓위치=%1dum,타겟Ｑ값=%d,X위치=%d,Y위치=%d,Image=%l
+
+ROTCHK	:回転軸チェック,結果=%s,事象=%s,回転軸X=%3dmm,回転軸Y=%3dmm
+ROTCHK	:Rotation Check,Result=%s,Event=%s,Axis(X)=%3dmm,Axis(Y)=%3dmm
+ROTCHK	:Rotation Check,Result=%s,Event=%s,Axis(X)=%3dmm,Axis(Y)=%3dmm
+ROTCHK	:Rotation Check,Result=%s,Event=%s,Axis(X)=%3dmm,Axis(Y)=%3dmm
+ROTCHK	:Rotation Check,Result=%s,Event=%s,Axis(X)=%3dmm,Axis(Y)=%3dmm
+
+ASLOT_CHG	:ボード交換,軸=%s,ボード品種=%s,品種No.=%d
+ASLOT_CHG	:Change board,Axis=%s,Board Spec=%s,Spec No.=%d
+ASLOT_CHG	:Change board,Axis=%s,Board Spec=%s,Spec No.=%d
+ASLOT_CHG	:Change board,Axis=%s,Board Spec=%s,Spec No.=%d
+ASLOT_CHG	:Change board,Axis=%s,Board Spec=%s,Spec No.=%d
+
+AFD		:オート フラット ドレス,デバイス NO=%s,軸=%s,処理時間=%d秒,合計切り込み量=%3dmm,切り込み量=%3dmm,結果=%s
+AFD		:Auto Flat Dress,Device Data=%s,Axis=%s,Process time=%dsec,Total of Cut depth=%3dmm,Cut depth=%3dmm,Result=%s
+AFD		:Auto Flat Dress,Device Data=%s,Axis=%s,Process time=%dsec,Total of Cut depth=%3dmm,Cut depth=%3dmm,Result=%s
+AFD		:Auto Flat Dress,Device Data=%s,Axis=%s,Process time=%dsec,Total of Cut depth=%3dmm,Cut depth=%3dmm,Result=%s
+AFD		:Auto Flat Dress,Device Data=%s,Axis=%s,Process time=%dsec,Total of Cut depth=%3dmm,Cut depth=%3dmm,Result=%s
+
+PBAFD	:オート フラット ドレス,タイプ=%s,デバイスNo=%s,軸=%d,タイミング=%s,処理時間=%d秒,設定切り込み量=%3dmm,実際の切り込み量=%3dmm,総カットライン数=%d,結果=%s
+PBAFD	:Auto Flat Dress,Type=%s,Device No=%s,Axis=%d,Timing=%s,Process time=%dsec,Setting Cut depth=%3dmm,Actual Cut depth =%3dmm,No of line=%d,Result=%s
+PBAFD	:Auto Flat Dress,Type=%s,Device No=%s,Axis=%d,Timing=%s,Process time=%dsec,Setting Cut depth=%3dmm,Actual Cut depth =%3dmm,No of line=%d,Result=%s
+PBAFD	:Auto Flat Dress,Type=%s,Device No=%s,Axis=%d,Timing=%s,Process time=%dsec,Setting Cut depth=%3dmm,Actual Cut depth =%3dmm,No of line=%d,Result=%s
+PBAFD	:Auto Flat Dress,Type=%s,Device No=%s,Axis=%d,Timing=%s,Process time=%dsec,Setting Cut depth=%3dmm,Actual Cut depth =%3dmm,No of line=%d,Result=%s
+
+YVCOL	:Y1Y2衝突判定,軸=%s,距離=%d,Y1位置=%d,Y2位置=%d
+YVCOL	:Y1Y2 Collision Check,Axis=%s,Distance=%d,Y1 Position=%d,Y2 Position=%d
+YVCOL	:Y1Y2 Collision Check,Axis=%s,Distance=%d,Y1 Position=%d,Y2 Position=%d
+YVCOL	:Y1Y2 Collision Check,Axis=%s,Distance=%d,Y1 Position=%d,Y2 Position=%d
+YVCOL	:Y1Y2 Collision Check,Axis=%s,Distance=%d,Y1 Position=%d,Y2 Position=%d
+
+PBFC	:サブC/Tフォーカスセットアップ,Z1=%6dmm,Z2=%6dmm,画像=%l
+PBFC	:SubC/T Focus Setup,Z1=%6dmm,Z2=%6dmm,Image=%l
+PBFC	:SubC/T Focus Setup,Z1=%6dmm,Z2=%6dmm,Image=%l
+PBFC	:SubC/T Focus Setup,Z1=%6dmm,Z2=%6dmm,Image=%l
+PBFC	:SubC/T Focus Setup,Z1=%6dmm,Z2=%6dmm,Image=%l
+
+UPS_OVL	:UPS過負荷:自動再洗浄,再洗浄ワーク番号=%d
+UPS_OVL	:UPS Overload:Auto ReClean,ReClean Work No.=%d
+UPS_OVL	:UPS Overload:Auto ReClean,ReClean Work No.=%d
+UPS_OVL	:UPS Overload:Auto ReClean,ReClean Work No.=%d
+UPS_OVL	:UPS Overload:Auto ReClean,ReClean Work No.=%d
+
+UPS_BTT_CHK:UPS手動バッテリーチェック,結果=%s,ローバッテリー信号=%s,アラーム(メジャー)信号=%s,アラーム(マイナー)信号=%s
+UPS_BTT_CHK:UPS Manual Battery Check,Result=%s,Battery=%s,Alarm MA=%s,Alarm MI=%s
+UPS_BTT_CHK:UPS Manual Battery Check,Result=%s,Battery=%s,Alarm MA=%s,Alarm MI=%s
+UPS_BTT_CHK:UPS Manual Battery Check,Result=%s,Battery=%s,Alarm MA=%s,Alarm MI=%s
+UPS_BTT_CHK:UPS Manual Battery Check,Result=%s,Battery=%s,Alarm MA=%s,Alarm MI=%s
+
+UPS_WATCH:UPS監視,UPS状態=%s,バックアップ信号=%s,ローバッテリー信号=%s,アラーム(メジャー)信号=%s,アラーム(マイナー)信号=%s
+UPS_WATCH:UPS Watching,UPS Status=%s,BackUp=%s,Battery=%s,Alarm MA=%s,Alarm MI=%s
+UPS_WATCH:UPS Watching,UPS Status=%s,BackUp=%s,Battery=%s,Alarm MA=%s,Alarm MI=%s
+UPS_WATCH:UPS Watching,UPS Status=%s,BackUp=%s,Battery=%s,Alarm MA=%s,Alarm MI=%s
+UPS_WATCH:UPS Watching,UPS Status=%s,BackUp=%s,Battery=%s,Alarm MA=%s,Alarm MI=%s
+
+SCLORG	:Set ABS-Scale origin,AXIS=%s,Position=%d
+SCLORG	:Set ABS-Scale origin,AXIS=%s,Position=%d
+SCLORG	:Set ABS-Scale origin,AXIS=%s,Position=%d
+SCLORG	:Set ABS-Scale origin,AXIS=%s,Position=%d
+SCLORG	:Set ABS-Scale origin,AXIS=%s,Position=%d
+
+
+JCN		:NCS精度測定結果,処理時間=%d秒,総セットアップ数（１軸）=%d,総エラー数（１軸）=%d,総セットアップ数（２軸）=%d,総エラー数（２軸）=%d
+JCN		:NCS accuracy measurement result,Process time=%d秒,No of setup counts（1-AXIS）=%d,No of error counts（1-AXIS）=%d,No of setup counts（2-AXIS）=%d,No of error counts（2-AXIS）=%d
+JCN		:NCS accuracy measurement result,Process time=%d秒,No of setup counts（1-AXIS）=%d,No of error counts（1-AXIS）=%d,No of setup counts（2-AXIS）=%d,No of error counts（2-AXIS）=%d
+JCN		:NCS accuracy measurement result,Process time=%d秒,No of setup counts（1-AXIS）=%d,No of error counts（1-AXIS）=%d,No of setup counts（2-AXIS）=%d,No of error counts（2-AXIS）=%d
+JCN		:NCS accuracy measurement result,Process time=%d秒,No of setup counts（1-AXIS）=%d,No of error counts（1-AXIS）=%d,No of setup counts（2-AXIS）=%d,No of error counts（2-AXIS）=%d
+
+DIDEB	:チャタリング検出,DI番号=%d,正常状態=%s,チャタリング時間=%d
+DIDEB	:Chattering detection,DI no=%d,Status=%s,Chattering time=%d
+DIDEB	:Chattering detection,DI no=%d,Status=%s,Chattering time=%d
+DIDEB	:Chattering detection,DI no=%d,Status=%s,Chattering time=%d
+DIDEB	:Chattering detection,DI no=%d,Status=%s,Chattering time=%d
+
+DATECHK:日付変更,種別=%s,変更前=%s,変更後=%s
+DATECHK:Date Changed,Type=%s,Bef=%s,Aft=%s
+DATECHK:Date Changed,Type=%s,Bef=%s,Aft=%s
+DATECHK:Date Changed,Type=%s,Bef=%s,Aft=%s
+DATECHK:Date Changed,Type=%s,Bef=%s,Aft=%s
+
+DEVREG	:デバイスデータ確定,旧デバイスＮｏ=%s,新デバイスＮｏ=%s
+DEVREG	:DEVICE DATA REGISTRATION,OLD DEVICE No=%s,NEW DEVICE No=%s
+DEVREG	:DEVICE DATA REGISTRATION,OLD DEVICE No=%s,NEW DEVICE No=%s
+DEVREG	:DEVICE DATA REGISTRATION,OLD DEVICE No=%s,NEW DEVICE No=%s
+DEVREG	:DEVICE DATA REGISTRATION,OLD DEVICE No=%s,NEW DEVICE No=%s
+DEVENT	:デバイスデータENTER,旧デバイスＮｏ=%s,新デバイスＮｏ=%s
+DEVENT	:DEVICE DATA ENTER,OLD DEVICE No=%s,NEW DEVICE No=%s
+DEVENT	:DEVICE DATA ENTER,OLD DEVICE No=%s,NEW DEVICE No=%s
+DEVENT	:DEVICE DATA ENTER,OLD DEVICE No=%s,NEW DEVICE No=%s
+DEVENT	:DEVICE DATA ENTER,OLD DEVICE No=%s,NEW DEVICE No=%s
+
+ANLGC1	:アナログ値,チャンネル=%dch,クーラーF(1軸)=%3dL/min,クーラーR(1軸)=%3dL/min,シャワー(1軸)=%3dL/min,メインエアー=%3dMPa,N2圧力=%3dMPa,純水圧力=%3dMPa,比抵抗値=%d kΩ cm
+ANLGC1	:Analog Value,Channel=%dch,Cooler F(1 axis)=%3dL/min,Cooler R(1 axis)=%3dL/min,Shower(1 axis)=%3dL/min,Main air=%3dMPa,N2-pressure=%3dMPa,Water pressure=%3dMPa,Resistivity=%d kΩ cm
+ANLGC1	:Analog Value,Channel=%dch,Cooler F(1 axis)=%3dL/min,Cooler R(1 axis)=%3dL/min,Shower(1 axis)=%3dL/min,Main air=%3dMPa,N2-pressure=%3dMPa,Water pressure=%3dMPa,Resistivity=%d kΩ cm
+ANLGC1	:Analog Value,Channel=%dch,Cooler F(1 axis)=%3dL/min,Cooler R(1 axis)=%3dL/min,Shower(1 axis)=%3dL/min,Main air=%3dMPa,N2-pressure=%3dMPa,Water pressure=%3dMPa,Resistivity=%d kΩ cm
+ANLGC1	:Analog Value,Channel=%dch,Cooler F(1 axis)=%3dL/min,Cooler R(1 axis)=%3dL/min,Shower(1 axis)=%3dL/min,Main air=%3dMPa,N2-pressure=%3dMPa,Water pressure=%3dMPa,Resistivity=%d kΩ cm
+ANLGC2	:アナログ値,チャンネル=%dch,クーラーF(2軸)=%3dL/min,クーラーR(2軸)=%3dL/min,シャワー(2軸)=%3dL/min,メインエアー=%3dMPa,N2圧力=%3dMPa,純水圧力=%3dMPa,比抵抗値=%d kΩ cm
+ANLGC2	:Analog Value,Channel=%dch,Cooler F(2 axis)=%3dL/min,Cooler R(2 axis)=%3dL/min,Shower(2 axis)=%3dL/min,Main air=%3dMPa,N2-pressure=%3dMPa,Water pressure=%3dMPa,Resistivity=%d kΩ cm
+ANLGC2	:Analog Value,Channel=%dch,Cooler F(2 axis)=%3dL/min,Cooler R(2 axis)=%3dL/min,Shower(2 axis)=%3dL/min,Main air=%3dMPa,N2-pressure=%3dMPa,Water pressure=%3dMPa,Resistivity=%d kΩ cm
+ANLGC2	:Analog Value,Channel=%dch,Cooler F(2 axis)=%3dL/min,Cooler R(2 axis)=%3dL/min,Shower(2 axis)=%3dL/min,Main air=%3dMPa,N2-pressure=%3dMPa,Water pressure=%3dMPa,Resistivity=%d kΩ cm
+ANLGC2	:Analog Value,Channel=%dch,Cooler F(2 axis)=%3dL/min,Cooler R(2 axis)=%3dL/min,Shower(2 axis)=%3dL/min,Main air=%3dMPa,N2-pressure=%3dMPa,Water pressure=%3dMPa,Resistivity=%d kΩ cm
+
+;#ifdef	_HEIGHT_ORDER
+LFCS	:ﾚｰｻﾞｰﾌｫｰｶｽ,Y2=%dum,X=%dum,光量=%d,Z=%dnm,変位量=%dnm,合計=%dnm,Si厚(厚みモード)=%dnm,表面膜厚=%dnm
+LFCS	:laserFocus,Y2=%dum,X=%dum,light=%d,Z=%dnm,distance=%dnm,total=%dnm,SiThick(THICK mode)=%dnm,film Thick=%dnm
+LFCS	:laserFocus,Y2=%dum,X=%dum,light=%d,Z=%dnm,distance=%dnm,total=%dnm,SiThick(THICK mode)=%dnm,film Thick=%dnm
+LFCS	:laserFocus,Y2=%dum,X=%dum,light=%d,Z=%dnm,distance=%dnm,total=%dnm,SiThick(THICK mode)=%dnm,film Thick=%dnm
+LFCS	:laserFocus,Y2=%dum,X=%dum,light=%d,Z=%dnm,distance=%dnm,total=%dnm,SiThick(THICK mode)=%dnm,film Thick=%dnm
+
+LMESZ	:ﾚｰｻﾞｰﾒｼﾞｬｰ(ﾊｲﾄ),ave=%dum,1=%dum,2=%dum,3=%dum,result=%s
+LMESZ	:lmeasure(height),ave=%dum,1=%dum,2=%dum,3=%dum,result=%s
+LMESZ	:lmeasure(height),ave=%dum,1=%dum,2=%dum,3=%dum,result=%s
+LMESZ	:lmeasure(height),ave=%dum,1=%dum,2=%dum,3=%dum,result=%s
+LMESZ	:lmeasure(height),ave=%dum,1=%dum,2=%dum,3=%dum,result=%s
+
+LMESH	:ﾚｰｻﾞｰﾒｼﾞｬｰ(変位),ave=%dnm,1=%dnm,2=%dnm,3=%dnm,result=%s
+LMESH	:lmeasure(dist),ave=%dnm,1=%dnm,2=%dnm,3=%dnm,result=%s
+LMESH	:lmeasure(dist),ave=%dnm,1=%dnm,2=%dnm,3=%dnm,result=%s
+LMESH	:lmeasure(dist),ave=%dnm,1=%dnm,2=%dnm,3=%dnm,result=%s
+LMESH	:lmeasure(dist),ave=%dnm,1=%dnm,2=%dnm,3=%dnm,result=%s
+
+LMESA	:ﾚｰｻﾞｰﾒｼﾞｬｰ(合計),ave=%dum,1=%dum,2=%dum,3=%dum,result=%s
+LMESA	:lmeasure(total),ave=%dum,1=%dum,2=%dum,3=%dum,result=%s
+LMESA	:lmeasure(total),ave=%dum,1=%dum,2=%dum,3=%dum,result=%s
+LMESA	:lmeasure(total),ave=%dum,1=%dum,2=%dum,3=%dum,result=%s
+LMESA	:lmeasure(total),ave=%dum,1=%dum,2=%dum,3=%dum,result=%s
+
+LMESL	:ﾚｰｻﾞｰﾒｼﾞｬｰ(光量),ave=%d,1=%d,2=%d,3=%d,result=%s
+LMESL	:lmeasure(light),ave=%d,1=%d,2=%d,3=%d,result=%s
+LMESL	:lmeasure(light),ave=%d,1=%d,2=%d,3=%d,result=%s
+LMESL	:lmeasure(light),ave=%d,1=%d,2=%d,3=%d,result=%s
+LMESL	:lmeasure(light),ave=%d,1=%d,2=%d,3=%d,result=%s
+
+LINES	:ﾗｲﾝｽｷｬﾝ,height=%dnm,light=%d,Y=%dum,X_s=%dum,X_e=%dum,result=%s
+LINES	:linescan,height=%dnm,light=%d,Y=%dum,X_s=%dum,X_e=%dum,result=%s
+LINES	:linescan,height=%dnm,light=%d,Y=%dum,X_s=%dum,X_e=%dum,result=%s
+LINES	:linescan,height=%dnm,light=%d,Y=%dum,X_s=%dum,X_e=%dum,result=%s
+LINES	:linescan,height=%dnm,light=%d,Y=%dum,X_s=%dum,X_e=%dum,result=%s
+
+WCS		:WCS,Mode=%s,Axis=%s,ハイト補正値=%dum
+WCS		:WCS,Mode=%s,Axis=%s,Height Adjust=%dum
+WCS		:WCS,Mode=%s,Axis=%s,Height Adjust=%dum
+WCS		:WCS,Mode=%s,Axis=%s,Height Adjust=%dum
+WCS		:WCS,Mode=%s,Axis=%s,Height Adjust=%dum
+
+WCSLSD	:Setup,Mode=%s,Axis=%s,測定切り込み量=%dum,ハイト補正値=%dum,認識カーフ幅=%dum,ブレード先端とＮＳＤ間距離=%3dum,ＮＳＤ測定での上面位置=%3dum,Center offset=%dum
+WCSLSD	:Setup,Mode=%s,Axis=%s,Depth=%dum,Height Adjust=%dum,Kerf width=%dum,NSD-Blade=%3dum,NSD PosZ=%3dum,Center offset=%dum
+WCSLSD	:Setup,Mode=%s,Axis=%s,Depth=%dum,Height Adjust=%dum,Kerf width=%dum,NSD-Blade=%3dum,NSD PosZ=%3dum,Center offset=%dum
+WCSLSD	:Setup,Mode=%s,Axis=%s,Depth=%dum,Height Adjust=%dum,Kerf width=%dum,NSD-Blade=%3dum,NSD PosZ=%3dum,Center offset=%dum
+WCSLSD	:Setup,Mode=%s,Axis=%s,Depth=%dum,Height Adjust=%dum,Kerf width=%dum,NSD-Blade=%3dum,NSD PosZ=%3dum,Center offset=%dum
+
+WCSHEI	:WCS,Mode=%s,height=%d,変位=%d,blade-laser=%dnm,z=%dnm
+WCSHEI	:WCS,Mode=%s,height=%d,dist=%d,blade-laser=%dnm,z=%dnm
+WCSHEI	:WCS,Mode=%s,height=%d,変位=%d,blade-laser=%dnm,z=%dnm
+WCSHEI	:WCS,Mode=%s,height=%d,変位=%d,blade-laser=%dnm,z=%dnm
+WCSHEI	:WCS,Mode=%s,height=%d,変位=%d,blade-laser=%dnm,z=%dnm
+
+LINE_NERROR	:補正回数,補正回数=%d
+LINE_NERROR	:CORRECT_COUNT,Correct Num=%d
+LINE_NERROR	:CORRECT_COUNT,Correct Num=%d
+LINE_NERROR	:CORRECT_COUNT,Correct Num=%d
+LINE_NERROR	:CORRECT_COUNT,Correct Num=%d
+
+LINE_CERROR	:中央部バラツキ,変化量=%dnm
+LINE_CERROR	:Variability Of Center,amout of change=%dnm
+LINE_CERROR	:Variability Of Center,amout of change=%dnm
+LINE_CERROR	:Variability Of Center,amout of change=%dnm
+LINE_CERROR	:Variability Of Center,amout of change=%dnm
+
+LINE_E	:測定結果,実測=%d,理想=%d
+LINE_E	:Measurement Result,Actual =%d,Ideal=%d
+LINE_E	:Measurement Result,Actual =%d,Ideal=%d
+LINE_E	:Measurement Result,Actual =%d,Ideal=%d
+LINE_E	:Measurement Result,Actual =%d,Ideal=%d
+
+LSDTE	:LSD ミクロターゲットが見つかりません,座標番号=%d
+LSDTE	:LSD micro target not found,Coordinate number=%d
+LSDTE	:LSD micro target not found,Coordinate number=%d
+LSDTE	:LSD micro target not found,Coordinate number=%d
+LSDTE	:LSD micro target not found,Coordinate number=%d
+
+LSDPE	:LSD ピーク取得エラー,リトライ回数=%d,変位量=%6dmm
+LSDPE	:LSD peak get error,Retry=%d,Henni=%6dmm
+LSDPE	:LSD peak get error,Retry=%d,Henni=%6dmm
+LSDPE	:LSD peak get error,Retry=%d,Henni=%6dmm
+LSDPE	:LSD peak get error,Retry=%d,Henni=%6dmm
+
+LAYRE	:LSD 膜厚 範囲チェックエラー,リトライ回数=%d,変位量=%6dmm,上限=%6dmm,下限=%6dmm
+LAYRE	:LSD thick range check error,Retry=%d,Henni=%6dmm,Upper limit=%6dmm,Lower Limit=%6dmm
+LAYRE	:LSD thick range check error,Retry=%d,Henni=%6dmm,Upper limit=%6dmm,Lower Limit=%6dmm
+LAYRE	:LSD thick range check error,Retry=%d,Henni=%6dmm,Upper limit=%6dmm,Lower Limit=%6dmm
+LAYRE	:LSD thick range check error,Retry=%d,Henni=%6dmm,Upper limit=%6dmm,Lower Limit=%6dmm
+
+LAYMME	:LSD 膜厚 最大と最小の差チェックエラー,最大=%6dmm,最小=%6dmm,最大-最小=%6dmm,許容値=%6dmm
+LAYMME	:LSD thick maximum and minimum difference check error,Max=%6dmm,Min=%6dmm,Max-Min=%6dmm,Tolerance=%6dmm
+LAYMME	:LSD thick maximum and minimum difference check error,Max=%6dmm,Min=%6dmm,Max-Min=%6dmm,Tolerance=%6dmm
+LAYMME	:LSD thick maximum and minimum difference check error,Max=%6dmm,Min=%6dmm,Max-Min=%6dmm,Tolerance=%6dmm
+LAYMME	:LSD thick maximum and minimum difference check error,Max=%6dmm,Min=%6dmm,Max-Min=%6dmm,Tolerance=%6dmm
+
+LAYDE	:LSD 膜厚 標準偏差チェックエラー,標準偏差=%6dmm,許容値=%6dmm
+LAYDE	:LSD thick standard deviation check error,Standard deviation=%6dmm,Tolerance=%6dmm
+LAYDE	:LSD thick standard deviation check error,Standard deviation=%6dmm,Tolerance=%6dmm
+LAYDE	:LSD thick standard deviation check error,Standard deviation=%6dmm,Tolerance=%6dmm
+LAYDE	:LSD thick standard deviation check error,Standard deviation=%6dmm,Tolerance=%6dmm
+
+CTMES:一点測定,補正値=%dum,許容値=%dum,ﾃｰﾌﾟ厚(測定値)=%dum, ﾃｰﾌﾟ厚(ﾃﾞﾊﾞｲｽﾃﾞｰﾀ値)=%dum,結果=%s
+CTMES:One point mesasurement, offset=%dum,Tolerance=%dum,Tape thickness(Mesasurement)=%dum,Tape thickness(Device data)=%dum,Result=%s
+CTMES:One point mesasurement, offset=%dum,Tolerance=%dum,Tape thickness(Mesasurement)=%dum,Tape thickness(Device data)=%dum,Result=%s
+CTMES:One point mesasurement, offset=%dum,Tolerance=%dum,Tape thickness(Mesasurement)=%dum,Tape thickness(Device data)=%dum,Result=%s
+CTMES:One point mesasurement, offset=%dum,Tolerance=%dum,Tape thickness(Mesasurement)=%dum,Tape thickness(Device data)=%dum,Result=%s
+
+TAPE_MES:LSDﾃｰﾌﾟ厚測定結果,平均値=%dum,測定値(1回目)=%dum,測定値(2回目)=%dum,測定値(3回目)=%dum
+TAPE_MES:LSD Tape thickness,Ave=%dum,Mesasurement value(1st)=%dum,Mesasurement value(2nd)=%dum,Mesasurement value(3rd)=%dum
+TAPE_MES:LSD Tape thickness,Ave=%dum,Mesasurement value(1st)=%dum,Mesasurement value(2nd)=%dum,Mesasurement value(3rd)=%dum
+TAPE_MES:LSD Tape thickness,Ave=%dum,Mesasurement value(1st)=%dum,Mesasurement value(2nd)=%dum,Mesasurement value(3rd)=%dum
+TAPE_MES:LSD Tape thickness,Ave=%dum,Mesasurement value(1st)=%dum,Mesasurement value(2nd)=%dum,Mesasurement value(3rd)=%dum
+
+SCANSPD:自動ｽｷｬﾝ速度,Seq=%d,ｶｯﾄ長=%dnm,速度=%dnm/s,余裕幅=%dnm
+SCANSPD:Auto Scan Speed,Seq=%d,Cut length=%dnm,Speed=%dnm/s,Room=%dnm
+SCANSPD:Auto Scan Speed,Seq=%d,Cut length=%dnm,Speed=%dnm/s,Room=%dnm
+SCANSPD:Auto Scan Speed,Seq=%d,Cut length=%dnm,Speed=%dnm/s,Room=%dnm
+SCANSPD:Auto Scan Speed,Seq=%d,Cut length=%dnm,Speed=%dnm/s,Room=%dnm
+
+LCENTX:LSD中心合わせ(X),結果=%d,実施前=%dnm,差分=%dnm
+LCENTX:LSD center adjust(X),result=%d,bef=%dnm,diff=%dnm
+LCENTX:LSD center adjust(X),result=%d,bef=%dnm,diff=%dnm
+LCENTX:LSD center adjust(X),result=%d,bef=%dnm,diff=%dnm
+LCENTX:LSD center adjust(X),result=%d,bef=%dnm,diff=%dnm
+
+LCENTY:LSD中心合わせ(Y),結果=%d,実施前=%dnm,差分=%dnm
+LCENTY:LSD center adjust(Y),result=%d,bef=%dnm,diff=%dnm
+LCENTY:LSD center adjust(Y),result=%d,bef=%dnm,diff=%dnm
+LCENTY:LSD center adjust(Y),result=%d,bef=%dnm,diff=%dnm
+LCENTY:LSD center adjust(Y),result=%d,bef=%dnm,diff=%dnm
+
+@END

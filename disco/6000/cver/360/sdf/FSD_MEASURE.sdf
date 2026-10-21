@@ -1,0 +1,240 @@
+! Created with toSDsfm(ver.1.00)
+!!!_RTEX_FSD
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=FSD_MEASURE.SDM
+
+SSET UNIT $UNIT_MODE
+%%6 SetMinPanel
+
+%%5 CmdToIPU "wndset show",%%5 CmdToIPU "wndsize -1"
+
+!ƒŠƒJƒoƒŠ‰æ–Ê‚©‚ç–ß‚Á‚½‚Æ‚«‚ÍŽÀs‚µ‚È‚¢
+?if NCMP #MANU_FLAG 0
+%%0 RunCmd "DISP CAMERA HI"
+%%5 CmdToIPU "DISPLAY 0 0 1"
+
+!‰Šú’l
+!‘ª’èƒ^ƒCƒv=FSD
+SSET LCL_FSD_MODE[0] "F"
+!ƒZƒ“ƒTŽæ‚è•t‚¯ˆÊ’u="MY1"
+SSET LCL_FSD_MODE[1] "M"
+!‘ª’èƒ`ƒƒƒ“ƒlƒ‹=ALL
+SSET LCL_FSD_MODE[2] "255"
+!ON/OFF‚·‚é•â³ƒf[ƒ^=FSD (”O‚Ì‚½‚ß)
+SSET LCL_FSD_MODE[3] "R"
+!ŒJ‚è•Ô‚µ‰ñ”=0
+SSET LCL_FSD_MODE[4] "0"
+
+!“o˜^ƒ`ƒFƒbƒNƒtƒ‰ƒO
+NSET LCL_FSD_REGCHK 1
+
+!À•W‚ÌƒNƒŠƒA
+NSET LCL_FSD_PPOS[0] 0
+NSET LCL_FSD_PPOS[1] 0
+NSET LCL_FSD_PPOS[2] 0
+NSET LCL_FSD_PPOS[3] 0
+NSET LCL_FSD_PRGR[0] 0
+NSET LCL_FSD_PRGR[1] 0
+
+!Œõ—ÊÝ’è‚Í‰‰ñ‚¾‚¯
+?if NCMP #LCL_FSD_AUTOLIGHT 1
+NSET ALU_DIR_NOW 80
+NSET ALU_OBL_NOW 0
+%%0 WMAuto "LIGHT NOW"
+!_OP_IR >>>
+?if SCMP $OP_IR YES
+%%0 WMAuto "DISP IR STD"
+?endif
+!_OP_IR <<<
+%%0 MAuto "FSD MENT AUTOLIGHT"
+?endif
+?else
+%%5 CmdToIPU "DISPLAY 0 0 1 0"
+?endif
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE	*01,*02,*03,*04,*05,*06,*07,*08,*09,*10
+DISABLE	*11,*12,*13,*14,*15,*16,*17,*18,*19,*20
+
+!ƒIƒyƒpƒlƒ{ƒ^ƒ“‚ª“®‚­‚æ‚¤‚É
+ENABLE *23,*24,*25,*26,*27,*28
+ENABLE *31,*32,*33,*34,*35,*36
+ENABLE *39,*40,*41,*42,*43,*44
+
+DISABLE *21,*22,*29,*30
+DISABLE *37,*38,
+
+ENABLE  *54,*55,ENT
+DISABLE	*56
+
+ENABLE  *85
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"FSD C/Tã–Ê‘ª’è",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,    ,660, 90, 170,  20,"Œ°”÷‹¾”{—¦",
+^L02,^L01,660,130, 345,  20,"C/Tã–ÊƒtƒH[ƒJƒXˆÊ’u"
+
+^L03,    ,660,250, 150,  20 ,"Œ»Œõ—Ê",
+^L04,^L03,680,280,  40,  20 ,"—ŽŽË"  ,
+^L05,^L04,680,310,  40,  20 ,"ŽÎŒõ"  ,
+
+^L06,    ,660,360, 300,  20,"‘ª’èó‹µ"
+
+^L07,    ,660,400, 300,  20,"‘ª’è“_À•W"
+
+^L08,    ,1118,250, 134,  20,"‘ª’èƒ‚[ƒh"
+^C01,^L08,1118,275, 134, 200,LCL_FSD_MODE[0],S,9,*,FONT0,25,,1,,,
+^D01,^C01,"‘ª’è"    ,"F"
+^D02,^C01,"•â³Šm”F","M"
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"FSD ¹¤×÷Ì¨±íÃæ²â¶¨",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,    ,660, 90, 170,  20,"ÏÔÎ¢¾µ±¶ÂÊ",
+^L02,^L01,660,130, 345,  20,"¹¤×÷Ì¨±íÃæ¶Ô½¹Î»ÖÃ"
+
+^L03,    ,660,250, 150,  20 ,"ÏÖ¹âÁ¿",
+^L04,^L03,680,280,  40,  20 ,"Ö±Éä",
+^L05,^L04,680,310,  40,  20 ,"Ð±Éä",
+
+^L06,    ,660,360, 300,  20,"²â¶¨×´¿ö"
+^L07,    ,660,400, 300,  20,"²â¶¨µã×ø±ê"
+
+^L08,    ,1118,250, 134,  20,"²â¶¨Ä£Ê½"
+^C01,^L08,1118,275, 134, 200,LCL_FSD_MODE[0],S,9,*,FONT0,25,,1,,,
+^D01,^C01,"²â¶¨","F"
+^D02,^C01,"Ð£ÕýÈ·ÈÏ"  ,"M"
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"FSD ¤u§@¥xªí­±´ú©w",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,    ,660, 90, 170,  20,"Åã·LÃè­¿²v",
+^L02,^L01,660,130, 345,  20,"¤u§@¥xªí­±¹ïµJ¦ì¸m"
+
+^L03,    ,660,250, 150,  20 ,"¥Ø«e¥ú¶q",
+^L04,^L03,680,280,  40,  20 ,"ª½®g",
+^L05,^L04,680,310,  40,  20 ,"±×®g",
+
+^L06,    ,660,360, 300,  20,"´ú©wª¬ªp"
+^L07,    ,660,400, 300,  20,"´ú©wÂI§¤¼Ð"
+
+^L08,    ,1118,250, 134,  20,"´ú©w¼Ò¦¡"
+^C01,^L08,1118,275, 134, 200,LCL_FSD_MODE[0],S,9,*,FONT0,25,,1,,,
+^D01,^C01,"´ú©w","F"
+^D02,^C01,"®Õ¥¿½T»{"  ,"M"
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"FSD C/T Ç¥¸é ÃøÁ¤",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,    ,660, 90, 170,  20,"Çö¹Ì°æ ¹èÀ²",
+^L02,^L01,660,130, 345,  20,"C/T Ç¥¸é Æ÷Ä¿½º À§Ä¡"
+
+^L03,    ,660,250, 150,  20 ,"ÇöÀç ±¤·®",
+^L04,^L03,680,280,  40,  20 ,"³«»ç",
+^L05,^L04,680,310,  40,  20 ,"»ç±¤",
+
+^L06,    ,660,360, 300,  20,"ÃøÁ¤»óÈ²"
+^L07,    ,660,400, 300,  20,"ÃøÁ¤ ÁÂÇ¥"
+
+^L08,    ,1118,250, 134,  20,"ÃøÁ¤ ¸ðµå"
+^C01,^L08,1118,275, 134, 200,LCL_FSD_MODE[0],S,9,*,FONT0,25,,1,,,
+^D01,^C01,"ÃøÁ¤","F"
+^D02,^C01,"º¸Á¤È®ÀÎ"  ,"M"
+
+@FIELD
+^L00,,  5,  0,1260,  40,"FSD C/T surface measurement",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,    ,660, 90, 170,  20,"Magnification",
+^L02,^L01,660,130, 345,  20,"C/T Focus position"
+
+^L03,    ,660,250, 150,  20 ,"Now level",
+^L04,^L03,680,280,  40,  20 ,"Dir",
+^L05,^L04,680,310,  40,  20 ,"Obl",
+
+^L06,    ,660,360, 300,  20,"Progress"
+^L07,    ,660,400, 300,  20,"Measurement coordinate"
+
+^L08,    ,1118,250, 134,  20,"Measure mode"
+^C01,^L08,1118,275, 134, 200,LCL_FSD_MODE[0],S,9,*,FONT0,25,,1,,,
+^D01,^C01,"Measure","F"
+^D02,^C01,"Check"  ,"M"
+
+@FIELD.COMMON
+^L3,^L99 ,1105,  0, 160,  40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!IPU˜gã•Ó,¶•Ó,‰º•Ó,‰E•Ó
+^L70,, 91, 50, 562,   9,"",,0,,,"NBK"
+^L71,^L70, 91, 50,  25, 498,"",,0,,,"NBK"
+^L72,^L70, 91,539, 562,   9,"",,0,,,"NBK"
+^L73,^L70,628, 50,  25, 498,"",,0,,,"NBK"
+
+^T01,^L01,835, 85,  45,  25,ALU_MAG_NOW,S,2,*,2,,,
+
+^L20,^L02,800,170,  35,  20,"Z1"
+^T02,^L20,835,165,  90,  25,B_MSPOSZ,B,7.3,MM,2,,,
+^L21,^T02,935,170,  45,  20,MM[0],
+
+?if SCMP $OP_Z2SCOPE YES
+^L22,^L20,800,210,  45,  20,"Z2"
+^T03,^L22,835,205,  90,  25,B_MSPOSZ2,B,7.3,MM,2,,,
+^L23,^T03,935,210,  45,  20,MM[0],
+?endif
+
+^M01,^L04,725,275, 200,  25,S_ALU_DIR_NOW,2,0,0,100,PEEK,ALU_DIR_NOW,"NYL",0,"NBK",1,100,"NYL",100,"NYL",4,
+^M02,^L05,725,305, 200,  25,S_ALU_OBL_NOW,2,0,0,100,PEEK,ALU_OBL_NOW,"NYL",0,"NBK",1,100,"NYL",100,"NYL",4,
+
+!^L06,,660,350,300,20,"i’»"
+^T04,^L06,725,355, 45,  25,LCL_FSD_PRGR[0],N,3,,2,
+^L24,^T04,770,360, 20,  20,"/",,,,5
+^T05,^L24,790,355, 45,  25,LCL_FSD_PRGR[1],N,3,,2,
+
+!^L07,,660,380,300,20,"‘ª’è“_À•W"
+^L25,^L07,680,430, 30,  20,"X:"
+^T06,^L25,725,425, 90,  25,LCL_FSD_PPOS[0],N,7.3,MM ,2,
+^L26,^T06,825,430, 40,  20,MM
+^L27,^L07,680,460, 30,  20,"Y:"
+^T07,^L27,725,455, 90,  25,LCL_FSD_PPOS[1],N,7.3,MM ,2,
+^L28,^T07,825,460, 40,  20,MM
+^L29,^L07,680,490, 30,  20,"Z:"
+^T08,^L29,725,485, 90,  25,LCL_FSD_PPOS[2],N,8.4,MM ,2,
+^L30,^T08,825,490, 40,  20,MM
+^L31,^L07,680,520, 30,  20,"T:"
+^T09,^L31,725,515, 90,  25,LCL_FSD_PPOS[3],N,7.3,DEG,2,
+^L32,^T09,825,520, 40,  20,"deg"
+
+?if SCMP $LCL_FSD_PREV J_FSD.SDF
+^L09,,1118,310, 134,  20,"Repeat"
+^C02,^L09,1118,335, 134, 200,LCL_FSD_MODE[4],S,1,*,FONT0,25,,1,,,
+^D01,^C02,"1","0"
+^D02,^C02,"2","1"
+^D03,^C02,"3","2"
+^D04,^C02,"4","3"
+^D05,^C02,"5","4"
+?endif
+
+!Start
+^B11,^F02,1118, 50,134,  70,"",FONT7,1211
+!Stop
+^B12,^F02,1118,130,134,  70,"",FONT7,1212
+!Enter
+^B15,^F02,1118,518,134,  70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596,134,  70,"",FONT7,1216
+
+@FKEY
+^B11,NCMP #MANU_FLAG 0, UPDATE_VM, %%0 MAuto "FSD MEASURE"
+^B12,NSET START_STOP 1
+
+^ENT,UPDATE_VM, %%0 WMAuto "FSD DATA REG F", %%1 DmWrite "$ENV_DATA MACHINE DAT $ENV_DDF MACHINE DDF"
+^*54,NCMP #MANU_FLAG 0, %%0 WMAuto "FSD CHK ME", %%0 WMAuto "COMMON HOME", KEYSIM ^*85, MENU $LCL_FSD_PREV
+
+^*85,%%0 RunCmd "DISP MAG HI_Z1", %%5 CmdToIPU "wndset hide", %%5 livestop, %%0 RunProc "WATER OFF cm",
+
+^B16,=^*54
+^B15,=^ENT
+
+@END

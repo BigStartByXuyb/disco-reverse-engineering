@@ -1,0 +1,90 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=EL_PARA_SEL.SDM
+INCLUDE=$INC_ALL_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+
+?if NCMP #LCL_SLAVE_NO 40
+INCLUDE_SCROLL=EL_PARA_SEL_SUB_A4.SDF 100 80 1000 560 0 0 0 0 0 0
+?elseif NCMP #LCL_SLAVE_NO 23
+INCLUDE_SCROLL=EL_PARA_SEL_SUB.SDF 100 80 1000 560 0 0 0 0 0 0
+?else
+INCLUDE_SCROLL=EL_PARA_SEL_SUB_VM.SDF 100 80 1000 560 0 0 0 0 0 0
+?endif
+
+SSET UNIT:#DEV_VM_HANDLE $UNIT_DEV:#DEV_VM_HANDLE
+
+NSET ALL_PARA_SET 0
+NSET JIK_PARA_SET 0
+
+SSET J_AXISPSDF $PRESENT_SDF
+NSET AXP_LOG_PAT 2
+
+@MAIN
+DISABLE *0A,*0B
+DISABLE	*01,*02,*03,*04,*05,*06,*07,*08,*09,*10
+DISABLE	*55,*56
+ENABLE	ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"EL-AXIS PARAMETER SETTINGS",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+?if NCMP #LCL_SLAVE_NO 40
+^L110,     ,105, 60,  40,  20,"番号"        ,
+^L111,^L110,150, 60, 200,  20,"パラメータ"  ,
+^L210,^L110,495, 60, 120,  20,"設定範囲"    ,
+^L310,^L210,750, 60,  95,  20,"デフォルト値",,,,2
+^L410,^L310,855, 60,  95,  20,"設定値"      ,,,,2
+?elseif NCMP #LCL_SLAVE_NO 23
+^L120,     ,105, 60,  40,  20,"番号"        ,
+^L121,^L120,150, 60, 200,  20,"パラメータ"  ,
+^L220,^L120,495, 60, 120,  20,"設定範囲"    ,
+^L320,^L220,750, 60,  95,  20,"デフォルト値",,,,2
+^L420,^L320,855, 60,  95,  20,"設定値"      ,,,,2
+?else
+^L130,     ,105, 60,  40,  20,"番号"        ,
+^L131,^L130,150, 60, 200,  20,"パラメータ"  ,
+^L230,^L130,695, 60, 120,  20,"デフォルト値",,,,2
+^L330,^L230,815, 60,  95,  20,"変更前"      ,,,,2
+^L430,^L330,925, 60,  95,  20,"変更後"      ,,,,2
+?endif
+
+@FIELD
+^L00,,  5,  0,1260,  40,"EL-AXIS PARAMETER SETTINGS",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+?if NCMP #LCL_SLAVE_NO 40
+^L110,     ,105, 60,  40,  20," No."           ,
+^L111,^L110,150, 60, 200,  20,"Parameter title",
+^L210,^L110,495, 60, 120,  20,"Setting Range"  ,
+^L310,^L210,750, 60,  95,  20,"Default"        ,,,,2
+^L410,^L310,855, 60,  95,  20,"Settings"       ,,,,2
+?elseif NCMP #LCL_SLAVE_NO 23
+^L120,     ,105, 60,  40,  20," No."           ,
+^L121,^L120,150, 60, 200,  20,"Parameter title",
+^L220,^L120,495, 60, 120,  20,"Setting Range"  ,
+^L320,^L220,750, 60,  95,  20,"Default"        ,,,,2
+^L420,^L320,855, 60,  95,  20,"Settings"       ,,,,2
+?else
+^L130,     ,105, 60,  40,  20," No."           ,
+^L131,^L130,150, 60, 200,  20,"Parameter title",
+^L230,^L130,695, 60, 120,  20,"Default"        ,,,,2
+^L330,^L230,815, 60,  95,  20,"NowValue"       ,,,,2
+^L430,^L330,925, 60,  95,  20,"Settings"       ,,,,2
+?endif
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+@FKEY
+^ENT,UPDATE_VM,%%0 AxisDrvInfoSet "E",%%1 DmWrite "$ENV_DATA AXIS_PARA DAT $ENV_DDF AXIS_PARA DDF",NSET COMMENT 158,%%0 AxisParamWR "WRITE E",NSET ALL_PARA_SET 0,NSET JIK_PARA_SET 0,%%0 AxisParamWR "READ E",MENU $PRESENT_SDF
+
+^B15,=^ENT
+^B16,MENU J_AXISPARAM.SDF
+
+@END

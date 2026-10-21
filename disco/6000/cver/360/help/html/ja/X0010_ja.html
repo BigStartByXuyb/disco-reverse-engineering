@@ -1,0 +1,54 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>X0010: Y軸スケールエラーです。イニシャルしてください。<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>検出内容</h4></th>
+				<td width="500">機械がY軸の位置を認識できなくなったことを検出</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>検出のタイミング</h4></th>
+				<td width="500">軸動作時中に常時検知</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>検出後の機械動作</h4></th>
+				<td width="500">全軸即停止</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>異常内容や<br/>確認箇所</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">こんなときは</th>
+							<th width="150">こんな理由で</th>
+							<th width="150">こうします</th>
+						</tr>
+						<tr>
+							<td rowspan="2">エラーが頻繁に発生する</td>
+							<td>モータコントロール基板の不良</td>
+							<td>弊社サービス部門に連絡</td>
+						</tr>
+						<tr>
+							<td>軸の故障</td>
+							<td>弊社サービス部門に連絡</td>
+						</tr>
+						<tr>
+							<td>非接触セットアップを実行した際に、セットアップ位置が定まらない</td>
+							<td>メーカデータの不具合</td>
+							<td>弊社サービス部門に連絡</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>エラー発生後の<br/>復帰手順</h4></th>
+				<td width="500">（1）アラームキャンセル<br/>（2）システムイニシャルを行う</td>
+			</tr>
+		</table>
+	</body>
+</html>

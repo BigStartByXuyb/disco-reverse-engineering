@@ -1,0 +1,548 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=MENU53.SDM
+INCLUDE=$INC_INDEX_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+
+%%6 SetMinPanel
+%%0 ComClr
+
+! MENU531‚Ìu— –Êƒuƒ[’Ê‰ß‘¬“xv•\Ž¦‚·‚é‚©‚µ‚È‚¢‚©
+NSET LCL_BBLOW_DISP 0
+SCMP $OP_BACK_BLOW YES    ,NSET LCL_BBLOW_DISP 1
+
+!_GEM300_E90_WAFER_ID_READER >>>
+SSET ExWaferIDReaderAvail:2 $FRM_BCR_PASS
+!_GEM300_E90_WAFER_ID_READER <<<
+
+!OPƒtƒ‰ƒO‚ðŒ©‚ÄƒOƒŒ[ƒAƒEƒg•\Ž¦‚É‚µ‚Ü‚·
+SCMP $OP_BLBRAKE YES,                       NSET LCL_OP_DISP[0] 0 || NSET LCL_OP_DISP[0] 2	!DETCT_PASS
+SCMP $OP_UNSETUP YES,                       NSET LCL_OP_DISP[1] 0 || NSET LCL_OP_DISP[1] 2	!UNSET_PASS
+SCMP $OP_UV YES,                            NSET LCL_OP_DISP[2] 0 || NSET LCL_OP_DISP[2] 2	!UV_PASS
+SNCP $OP_BCR_DEV YES, SNCP $OP_BCR_BLD YES, NSET LCL_OP_DISP[3] 2 || NSET LCL_OP_DISP[3] 0	!BCR_PASS
+SCMP $OP_IONIZER YES,                       NSET LCL_OP_DISP[4] 0 || NSET LCL_OP_DISP[4] 2	!IONIZER_PASS
+SCMP $OP_IONIZER_S YES,                     NSET LCL_OP_DISP[5] 0 || NSET LCL_OP_DISP[5] 2	!SP_IONIZER_PASS
+SCMP $OP_CT_W_CURTAIN YES,                  NSET LCL_OP_DISP[6] 0 || NSET LCL_OP_DISP[6] 2	!CT_W_CURTAIN_PASS
+SCMP $OP_Z2SCOPE YES,                       NSET LCL_OP_DISP[7] 0 || NSET LCL_OP_DISP[7] 2	!SCOPE_Z2_PASS
+
+@MAIN
+ENABLE	*0A,*0B
+! _SONY_KUMA_SP >>>>>
+!ENABLE	*01,*02,*03,*04,*05,*09
+!DISABLE *06,*07
+ENABLE	*01,*02,*03,*04,*05,*06,*09
+DISABLE *07
+! _SONY_KUMA_SP <<<<<
+?if SCMP $OP_DBG YES
+ENABLE  *08,*10
+?else
+DISABLE *08,*10
+?endif
+ENABLE	*13,*16
+DISABLE	*11,*12,*14,*15,*17,*18,*19,*20
+
+ENABLE  *54,*55
+DISABLE *56
+ENABLE	ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"‹@”\ƒf[ƒ^ ƒƒ“ƒeƒiƒ“ƒX     (5.3)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^K01,^F01,100, 50, 205,  40,"ƒAƒ‰ƒCƒƒ“ƒg"                ,ALI_PASS         ,S,"YES","NO",
+^K02,^K01,100, 90, 205,  40,"ƒJƒbƒg"                      ,CUT_PASS         ,S,"YES","NO",
+^K03,^K02,100,130, 205,  40,"ƒNƒŠ[ƒ“"                    ,CLEAN_PASS       ,S,"YES","NO",
+^K04,^K03,100,170, 240,  40,"ƒXƒsƒ“ƒhƒ‹ 1"                ,SPNDL1_PASS      ,S,"YES","NO",
+^K05,^K04,100,210, 240,  40,"ƒXƒsƒ“ƒhƒ‹ 2"                ,SPNDL2_PASS      ,S,"YES","NO",
+^K06,^K05,100,250, 240,  40,"ƒuƒŒ[ƒh”j‘¹ŒŸo Z1"         ,DETCT_PASS       ,S,"YES","NO",,,#LCL_OP_DISP[0]
+^K07,^K06,100,290, 240,  40,"ƒuƒŒ[ƒh”j‘¹ŒŸo Z2"         ,DETCT2_PASS      ,S,"YES","NO",,,#LCL_OP_DISP[0]
+^K08,^K07,100,330, 240,  40,"”ñÚGƒZƒbƒgƒAƒbƒv"          ,UNSET_PASS       ,S,"YES","NO",,,#LCL_OP_DISP[1]
+^K09,^K08,100,370, 240,  40,"UVÆŽËƒVƒXƒeƒ€"              ,UV_PASS          ,S,"YES","NO",,,#LCL_OP_DISP[2]
+?if SCMP $OP_BCR_FRM YES
+^K10,^K09,100,410, 240,  40,"ƒnƒ“ƒfƒBƒo[ƒR[ƒhƒŠ[ƒ_["  ,BCR_PASS         ,S,"YES","NO",,,#LCL_OP_DISP[3]
+?else
+^K10,^K09,100,410, 240,  40,"ƒo[ƒR[ƒhƒŠ[ƒ_["          ,BCR_PASS         ,S,"YES","NO",,,#LCL_OP_DISP[3]
+?endif
+^K18,^K10,100,450, 240,  40,"ƒCƒIƒiƒCƒU["                ,IONIZER_PASS     ,S,"YES","NO",,,#LCL_OP_DISP[4]
+^K19,^K18,100,490, 240,  40,"ƒXƒsƒ“ƒi•”ƒCƒIƒiƒCƒU["      ,SP_IONIZER_PASS  ,S,"YES","NO",,,#LCL_OP_DISP[5]
+^K20,^K19,100,530, 240,  40,"C/TƒEƒH[ƒ^ƒJ[ƒeƒ“"         ,CT_W_CURTAIN_PASS,S,"YES","NO",,,#LCL_OP_DISP[6]
+^K15,^K20,100,570, 240,  40,"ƒe[ƒvƒJƒbƒgƒwƒAƒ‰ƒCƒ“‡‚í‚¹",THAIR_PASS       ,S,"YES","NO",
+^K16,^K15,100,610, 240,  40,"Z2Ž²‘¤Œ°”÷‹¾"                ,SCOPE_Z2_PASS    ,S,"YES","NO",,,#LCL_OP_DISP[7]
+
+
+
+
+!---------------------------------------------------------------
+^L01,^K01,365, 55, 205,  20,"”À‘—ƒV[ƒPƒ“ƒX",
+
+^K11,^L01,365,125, 280,  40,"ƒAƒ‰ƒCƒƒ“ƒgƒI[ƒgƒŠƒWƒFƒNƒg",REJECT_PASS,S,"YES","NO",
+
+^L02,^K11,365,175, 110,  20,"ƒŠƒgƒ‰ƒC‰ñ”",
+^L03,^L02,390,205, 160,  20,"ƒtƒŒ[ƒ€”À“üo",
+
+^L04,^L03,390,245, 135,  20,"ã’iƒA[ƒ€",
+
+^L05,^L04,390,285, 135,  20,"‰º’iƒA[ƒ€",
+
+?if %%0 DBGCheck "OPTION"
+^L06,^L05,365,325, 275, 20,"ƒJƒZƒbƒg‘I‘ð",
+?else
+^L06,^L05,365,325, 275, 20,"ƒtƒŒ[ƒ€‘I‘ð",
+?endif
+^L09,^L06,465,345,   80,  20,$ARM_KIND[ARM_SIZE],,,,2
+^L10,^L09,545,345,  20,  20,")"
+^L11,^L09,365,345, 100, 20,"( ƒA[ƒ€ƒTƒCƒY",,,,3
+
+?if SCMP $OP_DBG YES	
+^L07,^L11,355,380,  95, 20,"ƒtƒŒ[ƒ€”À‘——p",FONT1,,,3
+^L08,^L11,355,420,  95, 20,"ƒ[ƒN”À‘——p",FONT1,,,3
+?endif
+
+?if %%0 DBGCheck "OPTION"
+^K17,^K18,365,450, 300,  40,"ƒJƒZƒbƒgƒTƒCƒYƒ`ƒFƒbƒN(ƒtƒŒ[ƒ€”À‘——p)"  ,CST_CHK_PASS[0],S,"YES","NO",
+^K27,^K17,365,490, 340,  40,"ƒJƒZƒbƒgƒTƒCƒYƒ`ƒFƒbƒN(ƒ[ƒN”À‘——p)",CST_CHK_PASS[1],S,"YES","NO",
+?else
+^K17,^K18,365,450, 300,  40,"ƒJƒZƒbƒgƒTƒCƒYƒ`ƒFƒbƒN"         ,CST_CHK_PASS   ,S,"YES","NO",
+?endif
+?if SCMP $OP_BCR_FRM YES
+^K28,^K27,365,530, 285,  40,"ŒÅ’èŽ®ƒo[ƒR[ƒhƒŠ[ƒ_["       ,FRM_BCR_PASS   ,S,"YES","NO",
+?endif
+
+!-----------------------------------------------------------------------
+^K21,^L01,690, 50, 295,  40,"ƒJ[ƒtƒ`ƒFƒbƒN"                 ,KERFC_NEXT     ,S,"YES","NO",
+^L22,^F01,735, 90, 295,  20,"Ž©“®ƒwƒAƒ‰ƒCƒ“Œã‚ÌƒŠƒgƒ‰ƒC"     
+^K23,^K21,690,115, 295,  40,"Ž²ƒOƒŠƒXƒƒ“ƒeƒiƒ“ƒX"           ,OIL_PASS       ,S,"YES","NO",
+^K24,^K23,690,160, 295,  40,"ƒ[ƒNŠ£‘‡–hŽ~“®ì"             ,KC_ERR_PASS    ,S,"YES","NO",
+^K25,^K24,690,205, 295,  40,"ƒNƒŠ[ƒ“‘Ò‚¿ƒ[ƒNŠ£‘‡–hŽ~"     ,CLNWET         ,S,"YES","NO",
+
+! FN_INTVL_IDLING >>>>>
+?if SNCP $OP_INTVL_IDLING YES
+^L13,^K25,690,260, 225,  20,"ƒXƒsƒ“ƒhƒ‹ƒAƒCƒhƒŠƒ“ƒOŽžŠÔ",
+^L14,^L13,1005,260,  30,  20,"min",
+?endif
+! FN_INTVL_IDLING <<<<<
+
+^L15,^L13,690,310, 205,  20,"‰Šúƒ†ƒjƒbƒg",
+
+^L16,^L15,690,350, 145,  20,"ƒtƒ‹ƒI[ƒg",
+^L17,^L16,690,370, 145,  20,"  ’âŽ~ƒ‚[ƒh",
+
+^L30,^L17,690,400, 145,  20,"ƒL[ƒ{[ƒh",
+^L31,^L30,690,420, 145,  20,"  ‚Ì”z’u",
+
+^K26,^L31,690,450, 400,  40,"ƒtƒ‹ƒI[ƒgI—¹Œã ƒfƒoƒCƒXNo.ƒNƒŠƒA",CLR_DEV_NO,S,"YES","NO",
+^L32,^K26,730,485, 300,  25," (ƒo[ƒR[ƒh‹@”\—LŒøŽž)"
+
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"¹¦ÄÜ²ÎÊýÎ¬»¤   (5.3)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^K01,^F01,100, 50, 205,  40,"¶Ô×¼",ALI_PASS,S,"YES","NO",
+^K02,^K01,100, 90, 205,  40,"ÇÐ¸î",CUT_PASS,S,"YES","NO",
+^K03,^K02,100,130, 205,  40,"ÇåÏ´",CLEAN_PASS,S,"YES","NO",
+^K04,^K03,100,170, 240,  40,"Ö÷Öá1"          ,SPNDL1_PASS            ,S,"YES","NO",
+^K05,^K04,100,210, 240,  40,"Ö÷Öá2"          ,SPNDL2_PASS            ,S,"YES","NO",
+^K06,^K05,100,250, 240,  40,"µ¶Æ¬ÆÆËð¼ì²â Z1",DETCT_PASS             ,S,"YES","NO",,,#LCL_OP_DISP[0]
+^K07,^K06,100,290, 240,  40,"µ¶Æ¬ÆÆËð¼ì²â Z2",DETCT2_PASS            ,S,"YES","NO",,,#LCL_OP_DISP[0]
+^K08,^K07,100,330, 240,  40,"·Ç½Ó´¥²â¸ß"     ,UNSET_PASS             ,S,"YES","NO",,,#LCL_OP_DISP[1]
+^K09,^K08,100,370, 240,  40,"UVÕÕÉäÏµÍ³"     ,UV_PASS                ,S,"YES","NO",,,#LCL_OP_DISP[2]
+?if SCMP $OP_BCR_FRM YES
+^K10,^K09,100,410, 240,  40,"HANDY—l´a’ßÃè",BCR_PASS               ,S,"YES","NO",,,#LCL_OP_DISP[3]
+?else
+^K10,^K09,100,410, 240,  40,"—l´a’ßÃè"     ,BCR_PASS               ,S,"YES","NO",,,#LCL_OP_DISP[3]
+?endif
+^K18,^K10,100,450, 240,  40,"Àë×Ó·¢ÉúÆ÷"     ,IONIZER_PASS           ,S,"YES","NO",,,#LCL_OP_DISP[4]
+^K20,^K19,100,530, 240,  40,"C/TË®Ä»"        ,CT_W_CURTAIN_PASS      ,S,"YES","NO",,,#LCL_OP_DISP[6]
+
+^K15,^K20,100,570, 240,  40,"½ºÆ¬ÇÐ¸î»ù×¼Ïßµ÷×¼"   ,THAIR_PASS     ,S,"YES","NO",
+^K16,^K15,100,610, 240,  40,"Z2ÖáÏÔÎ¢¾µ"             ,SCOPE_Z2_PASS  ,S,"YES","NO",,,#LCL_OP_DISP[7]
+?if %%0 DBGCheck "OPTION"
+^K17,^K18,365,450, 300,  40,"¾§Æ¬ºÐ³ß´ç¼ì²é(¿ò¼Ü trans.)",CST_CHK_PASS[0],S,"YES","NO",
+^K27,^K17,365,490, 340,  40,"¾§Æ¬ºÐ³ß´ç¼ì²é(¼Ó¹¤Îï trans. )",CST_CHK_PASS[1],S,"YES","NO",
+?else
+^K17,^K18,365,450, 300,  40,"¾§Æ¬ºÐ³ß´ç¼ì²é"         ,CST_CHK_PASS   ,S,"YES","NO",
+?endif
+^K19,^K18,100,490, 240,  40,"Ï´›·²¿Àë×Ó·¢ÉúÆ÷"       ,SP_IONIZER_PASS,S,"YES","NO",,,#LCL_OP_DISP[5]
+?if SCMP $OP_BCR_FRM YES
+^K28,^K27,365,530, 285,  40,"FIXED—l´a’ßÃè"        ,FRM_BCR_PASS   ,S,"YES","NO",
+?endif
+
+!---------------------------------------------------------------
+^L01,^K01,365, 55, 205,  20,"°áËÍ·½Ê½",
+
+^K11,^L01,365,125, 280,  40,"¶Ô×¼Ê§°Ü×Ô¶¯ÅÅ³ö",REJECT_PASS,S,"YES","NO",
+
+^L02,^K11,365,175, 110,  20,"ÖØÊÔ´ÎÊý",
+^L03,^L02,390,205, 160,  20,"¿ò¼Ü°áÈë³ö",
+
+^L04,^L03,390,245, 135,  20,"ÉÏ¶Î±Û",
+
+^L05,^L04,390,285, 135,  20,"ÏÂ¶Î±Û",
+
+?if %%0 DBGCheck "OPTION"
+^L06,^L05,365,325, 275, 20,"¾§Æ¬ºÐÑ¡Ôñ",
+?else
+^L06,^L05,365,325, 275, 20,"¿ò¼ÜÑ¡Ôñ",
+?endif
+
+^L09,^L06,465,345,   80,  20,$ARM_KIND[ARM_SIZE],,,,2
+^L10,^L09,545,345,  20,  20,")"
+^L11,^L09,365,345, 100, 20,"( ÊÖ±Û³ß´ç",,,,3
+?if SCMP $OP_DBG YES	
+^L07,^L11,355,380,  95, 20,"¿ò¼Ü°áËÍ",FONT1,,,3
+^L08,^L11,355,420,  95, 20,"¼Ó¹¤Îï°áËÍ",FONT1,,,3
+?endif
+
+
+!-----------------------------------------------------------------------
+^K21,^L01,690, 50, 295,  40,"µ¶ºÛ¼ì²â"                    ,KERFC_NEXT ,S,"YES","NO",
+^L22,^F01,735, 90, 295,  20,"×Ô¶¯»ù×¼Ïßµ÷×¼ºóµÄÖØÊÔ"
+^K23,^K21,690,115, 295,  40,"ÖáÈó»¬ÓÍ±£Ñø"                  ,OIL_PASS   ,S,"YES","NO",
+^K24,^K23,690,160, 295,  40,"¼Ó¹¤Îï¸ÉÔï·ÀÖ¹»úÄÜ"          ,KC_ERR_PASS,S,"YES","NO",
+^K25,^K24,690,205, 295,  40,"µÈ´ýÇåÏ´Ê±¼Ó¹¤Îï¸ÉÔï·ÀÖ¹»úÄÜ",CLNWET     ,S,"YES","NO",
+
+! FN_INTVL_IDLING >>>>>
+?if SNCP $OP_INTVL_IDLING YES
+^L13,^K25,690,260, 225,  20,"Ö÷Öá¿Õ×ªÊ±¼ä",
+^L14,^L13,1005,260,  30,  20,"min",
+?endif
+! FN_INTVL_IDLING <<<<<
+
+^L15,^L13,690,310, 205,  20,"³õÆÚµ¥Î»",
+
+^L16,^L15,690,350, 145,  20,"È«×Ô¶¯",
+^L17,^L16,690,370, 145,  20,"  Í£Ö¹Ä£Ê½",
+
+^L30,^L17,690,400, 145,  20,"¼üÅÌ¼üµÄÅäÖÃ",
+^L31,^L30,690,420, 145,  20," ",
+
+^K26,^L31,690,450, 400,  40," È«×Ô¶¯ÇÐ¸î½áÊøºóÇå³ý¼Ó¹¤²ÎÊýNo.",CLR_DEV_NO,S,"YES","NO",
+^L32,^K26,730,485, 300,  25," (½öÊÊÓÃÓÚÌõÐÍÂë»úÄÜÓÐÐ§Ê±)"
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"¥\¯à°Ñ¼ÆºûÅ@   (5.3)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^K01,^F01,100, 50, 205,  40,"¹ï·Ç",ALI_PASS,S,"YES","NO",
+^K02,^K01,100, 90, 205,  40,"¤Á³Î",CUT_PASS,S,"YES","NO",
+^K03,^K02,100,130, 205,  40,"²M¬~",CLEAN_PASS,S,"YES","NO",
+^K04,^K03,100,170, 240,  40,"¥D¶b1"          ,SPNDL1_PASS            ,S,"YES","NO",
+^K05,^K04,100,210, 240,  40,"¥D¶b2"          ,SPNDL2_PASS            ,S,"YES","NO",
+^K06,^K05,100,250, 240,  40,"¤M¤ù¯}·lÀË´úZ1" ,DETCT_PASS             ,S,"YES","NO",,,#LCL_OP_DISP[0]
+^K07,^K06,100,290, 240,  40,"¤M¤ù¯}·lÀË´úZ2" ,DETCT2_PASS            ,S,"YES","NO",,,#LCL_OP_DISP[0]
+^K08,^K07,100,330, 240,  40,"«D±µÄ²´ú°ª"     ,UNSET_PASS             ,S,"YES","NO",,,#LCL_OP_DISP[1]
+^K09,^K08,100,370, 240,  40,"UV·Ó®g¨t²Î"     ,UV_PASS                ,S,"YES","NO",,,#LCL_OP_DISP[2]
+?if SCMP $OP_BCR_FRM YES
+^K10,^K09,100,410, 240,  40,"HANDY±ø½X±½´y",BCR_PASS               ,S,"YES","NO",,,#LCL_OP_DISP[3]
+?else
+^K10,^K09,100,410, 240,  40,"±ø½X±½´y"     ,BCR_PASS               ,S,"YES","NO",,,#LCL_OP_DISP[3]
+?endif
+^K18,^K10,100,450, 240,  40,"Â÷¤lµo¥Í¾¹"     ,IONIZER_PASS           ,S,"YES","NO",,,#LCL_OP_DISP[4]
+^K20,^K19,100,530, 240,  40,"C/T¤ô¹õ"        ,CT_W_CURTAIN_PASS      ,S,"YES","NO",,,#LCL_OP_DISP[6]
+
+^K15,^K20,100,570, 240,  40,"½¦¤ù¤Á³Î°ò·Ç½u½Õ·Ç"   ,THAIR_PASS     ,S,"YES","NO",
+^K16,^K15,100,610, 240,  40,"Z2¶bÅã·LÃè"             ,SCOPE_Z2_PASS  ,S,"YES","NO",,,#LCL_OP_DISP[7]
+?if %%0 DBGCheck "OPTION"
+^K17,^K18,365,450, 300,  40,"´¹¤ù²°¤Ø¤oÀË¬d(®Ø¬[ trans.)",CST_CHK_PASS[0],S,"YES","NO",
+^K27,^K17,365,490, 340,  40,"´¹¤ù²°¤Ø¤oÀË¬d(¥[¤uª« trans.)",CST_CHK_PASS[1],S,"YES","NO",
+?else
+^K17,^K18,365,450, 300,  40,"´¹¤ù²°¤Ø¤oÀË¬d"         ,CST_CHK_PASS   ,S,"YES","NO",
+?endif
+^K19,^K18,100,490, 240,  40,"¬~²b³¡Â÷¤lµo¥Í¾¹"       ,SP_IONIZER_PASS,S,"YES","NO",,,#LCL_OP_DISP[5]
+?if SCMP $OP_BCR_FRM YES
+^K28,^K27,365,530, 285,  40,"FIXED±ø½X±½´y"        ,FRM_BCR_PASS   ,S,"YES","NO",
+?endif
+
+!---------------------------------------------------------------
+^L01,^K01,365, 55, 205,  20,"·h°e¤è¦¡",
+
+^K11,^L01,365,125, 280,  40,"¹ï·Ç¥¢±Ñ¦Û°Ê±Æ¥X",REJECT_PASS,S,"YES","NO",
+
+^L02,^K11,365,175, 110,  20,"­«¸Õ¦¸¼Æ",
+^L03,^L02,390,205, 160,  20,"ÅK®Ø·h¤J¥X",
+
+^L04,^L03,390,245, 135,  20,"¤W¬qÁu",
+
+^L05,^L04,390,285, 135,  20,"¤U¬qÁu",
+
+?if %%0 DBGCheck "OPTION"
+^L06,^L05,365,325, 275, 20,"´¹¤ù²°¿ï¾Ü",
+?else
+^L06,^L05,365,325, 275, 20,"®Ø¬[¿ï¾Ü",
+?endif
+
+^L09,^L06,465,345,   80,  20,$ARM_KIND[ARM_SIZE],,,,2
+^L10,^L09,545,345,  20,  20,")"
+^L11,^L09,365,345, 100, 20,"( ¤âÁu¤Ø¤o",,,,3
+?if SCMP $OP_DBG YES	
+^L07,^L11,355,380,  95, 20,"ÅK®Ø·h°e",FONT1,,,3
+^L08,^L11,355,420,  95, 20,"¥[¤uª«·h°e",FONT1,,,3
+?endif
+
+!-----------------------------------------------------------------------
+^K21,^L01,690, 50, 295,  40,"¤M²ªÀË´ú",KERFC_NEXT,S,"YES","NO",
+^L22,^F01,735, 90, 295,  20,"¦Û°Ê°ò·Ç½u½Õ·Ç«áªº­«¸Õ"
+^K23,^K21,690,115, 295,  40,"¶b¼í·Æªo«O¾i",OIL_PASS,S,"YES","NO",
+^K24,^K23,690,160, 295,  40,"¥[¤uª«°®Àê¨¾¤î¾÷¯à",KC_ERR_PASS,S,"YES","NO",
+^K25,^K24,690,205, 295,  40,"µ¥«Ý²M¬~®É¥[¤uª«°®Àê¨¾¤î¾÷¯à",CLNWET,S,"YES","NO",
+
+! FN_INTVL_IDLING >>>>>
+?if SNCP $OP_INTVL_IDLING YES
+^L13,^K25,690,260, 225,  20,"¥D¶bªÅÂà®É¶¡",
+^L14,^L13,1005,260,  30,  20,"min",
+?endif
+! FN_INTVL_IDLING <<<<<
+
+^L15,^L13,690,310, 205,  20,"ªì´Á³æ¦ì",
+
+^L16,^L15,690,350, 145,  20,"¥þ¦Û°Ê",
+^L17,^L16,690,370, 145,  20," °±¤î¼Ò¦¡",
+
+^L30,^L17,690,400, 145,  20,"Áä½LÁäªº°t¸m",
+^L31,^L30,690,420, 145,  20," °t¸m",
+
+^K26,^L31,690,450, 400,  40," ¥þ¦Û°Ê¤Á³Îµ²§ô«á²M°£¥[¤u°Ñ¼ÆNo.",CLR_DEV_NO,S,"YES","NO",
+^L32,^K26,730,485, 300,  25," (¶È¾A¥Î©ó±ø½X¾÷¯à¦³®Ä®É)"
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"±â´É µ¥ÀÌÅÍ ¸ÞÀÎÅÍ³Í½º     (5.3)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^K01,^F01,100, 50, 205,  40,"¾ó¶óÀÎ¸ÕÆ®",ALI_PASS,S,"YES","NO",
+^K02,^K01,100, 90, 205,  40,"Ä¿ÆÃ",CUT_PASS,S,"YES","NO",
+^K03,^K02,100,130, 205,  40,"Å¬¸°",CLEAN_PASS,S,"YES","NO",
+^K04,^K03,100,170, 240,  40,"½ºÇÉµé 1"                                  ,SPNDL1_PASS      ,S,"YES","NO",
+^K05,^K04,100,210, 240,  40,"½ºÇÉµé 2"                                  ,SPNDL2_PASS      ,S,"YES","NO",
+^K06,^K05,100,250, 240,  40,"ºí·¹ÀÌµå ÆÄ¼Õ °ËÃâ Z1"                     ,DETCT_PASS       ,S,"YES","NO",,,#LCL_OP_DISP[0]
+^K07,^K06,100,290, 240,  40,"ºí·¹ÀÌµå ÆÄ¼Õ °ËÃâ Z2"                     ,DETCT2_PASS      ,S,"YES","NO",,,#LCL_OP_DISP[0]
+^K08,^K07,100,330, 240,  40,"ºñÁ¢ÃË ¼Â¾÷"                               ,UNSET_PASS       ,S,"YES","NO",,,#LCL_OP_DISP[1]
+^K09,^K08,100,370, 240,  40,"UVÁ¶»ç ½Ã½ºÅÛ"                             ,UV_PASS          ,S,"YES","NO",,,#LCL_OP_DISP[2]
+?if SCMP $OP_BCR_FRM YES
+^K10,^K09,100,410, 240,  40,"ÇÚµð ¹ÙÄÚµå ¸®´õ"                          ,BCR_PASS         ,S,"YES","NO",,,#LCL_OP_DISP[3]
+?else
+^K10,^K09,100,410, 240,  40,"¹ÙÄÚµå ¸®´õ"                               ,BCR_PASS         ,S,"YES","NO",,,#LCL_OP_DISP[3]
+?endif
+^K18,^K10,100,450, 240,  40,"ÀÌ¿À³ªÀÌÀú"                                ,IONIZER_PASS     ,S,"YES","NO",,,#LCL_OP_DISP[4]
+^K20,^K19,100,530, 240,  40,"C/T¿öÅÍ Ä¿Æ°"                              ,CT_W_CURTAIN_PASS,S,"YES","NO",,,#LCL_OP_DISP[6]
+
+^K15,^K20,100,570, 240,  40,"Å×ÀÌÇÁ Ä¿ÆÃ Çì¾î¶óÀÎ ¸ÂÃã"  ,THAIR_PASS     ,S,"YES","NO",
+^K16,^K15,100,610, 240,  40,"Z2ÃàÃø Çö¹Ì°æ"              ,SCOPE_Z2_PASS  ,S,"YES","NO",,,#LCL_OP_DISP[7]
+?if %%0 DBGCheck "OPTION"
+^K17,^K18,365,450, 300,  40,"Ä«¼¼Æ® »çÀÌÁî Ã¼Å©(ÇÁ·¹ÀÓ trans.)",CST_CHK_PASS[0],S,"YES","NO",
+^K27,^K17,365,490, 340,  40,"Ä«¼¼Æ® »çÀÌÁî Ã¼Å©(¿öÅ© trans.)",CST_CHK_PASS[1],S,"YES","NO",
+?else
+^K17,^K18,365,450, 300,  40,"Ä«¼¼Æ® »çÀÌÁî Ã¼Å©"         ,CST_CHK_PASS   ,S,"YES","NO",
+?endif
+^K19,^K18,100,490, 240,  40,"½ºÇÇ³ÊºÎ ÀÌ¿À³ªÀÌÀú"        ,SP_IONIZER_PASS,S,"YES","NO",,,#LCL_OP_DISP[5]
+?if SCMP $OP_BCR_FRM YES
+^K28,^K27,365,530, 285,  40,"°íÁ¤½Ä ¹ÙÄÚµå ¸®´õ"           ,FRM_BCR_PASS   ,S,"YES","NO",
+?endif
+
+!---------------------------------------------------------------
+^L01,^K01,365, 55, 205,  20,"¹Ý¼Û ½ÃÄö½º",
+
+^K11,^L01,365,125, 280,  40,"¾ó¶óÀÎ¸ÕÆ® ¿ÀÅä ¸®Á§Æ®",REJECT_PASS,S,"YES","NO",
+
+^L02,^K11,365,175, 110,  20,"Àç½Ãµµ È½¼ö",
+^L03,^L02,390,205, 160,  20,"ÇÁ·¹ÀÓ ¹ÝÀÔÃâ",
+
+^L04,^L03,390,245, 135,  20,"»ó´Ü ¾Ï",
+
+^L05,^L04,390,285, 135,  20,"ÇÏ´Ü ¾Ï",
+
+?if %%0 DBGCheck "OPTION"
+^L06,^L05,365,325, 275, 20,"Ä«¼¼Æ® ¼±ÅÃ",
+?else
+^L06,^L05,365,325, 275, 20,"ÇÁ·¹ÀÓ ¼±ÅÃ",
+?endif
+
+^L09,^L06,465,345,   80,  20,$ARM_KIND[ARM_SIZE],,,,2
+^L10,^L09,545,345,  20,  20,")"
+^L11,^L09,365,345, 100, 20,"( ¾Ï »çÀÌÁî",,,,3
+?if SCMP $OP_DBG YES	
+^L07,^L11,355,380,  95, 20,"ÇÁ·¹ÀÓ",FONT1,,,3
+^L08,^L11,355,420,  95, 20,"¿öÅ©",FONT1,,,3
+?endif
+
+!-----------------------------------------------------------------------
+^K21,^L01,690, 50, 295,  40,"Ä¿ÇÁ Ã¼Å©"               ,KERFC_NEXT ,S,"YES","NO",
+^L22,^F01,735, 90, 295,  20,"ÀÚµ¿ Çì¾î ¶óÀÎÈÄÀÇ Àç½Ãµµ"
+^K23,^K21,690,115, 295,  40,"Ãà ±×¸®½º ¸ÞÀÎÅÍ³Í½º"    ,OIL_PASS   ,S,"YES","NO",
+^K24,^K23,690,160, 295,  40,"¿öÅ© °ÇÁ¶ ¹æÁö µ¿ÀÛ"     ,KC_ERR_PASS,S,"YES","NO",
+^K25,^K24,690,205, 295,  40,"Å¬¸° ´ë±â ¿öÅ© °ÇÁ¶ ¹æÁö",CLNWET     ,S,"YES","NO",
+
+! FN_INTVL_IDLING >>>>>
+?if SNCP $OP_INTVL_IDLING YES
+^L13,^K25,690,260, 225,  20,"½ºÇÉµé ¾ÆÀÌµé¸µ ½Ã°£",
+^L14,^L13,1005,260,  30,  20,"min",
+?endif
+! FN_INTVL_IDLING <<<<<
+
+^L15,^L13,690,310, 205,  20,"ÃÊ±â À¯´Ö",
+
+^L16,^L15,690,350, 145,  20,"Ç® ¿ÀÅä",
+^L17,^L16,690,370, 145,  20,"  Á¤Áö ¸ðµå",
+
+^L30,^L17,690,400, 145,  20,"Å°º¸µå",
+^L31,^L30,690,420, 145,  20,"  ¹èÄ¡",
+
+^K26,^L31,690,450, 400,  40," Ç®¿ÀÅä Á¾·á ÈÄ µð¹ÙÀÌ½º No. Å¬¸®¾î",CLR_DEV_NO,S,"YES","NO",
+^L32,^K26,730,485, 300,  25," (¹ÙÄÚµå ±â´É À¯È¿ ½Ã)"
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Function Data Maintenance     (5.3)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^K01,^F01,100, 50, 205,  40,"Alignment",ALI_PASS,S,"YES","NO",
+^K02,^K01,100, 90, 205,  40,"Cut",CUT_PASS,S,"YES","NO",
+^K03,^K02,100,130, 205,  40,"Clean",CLEAN_PASS,S,"YES","NO",
+^K04,^K03,100,170, 240,  40,"Spindle 1"                              ,SPNDL1_PASS      ,S,"YES","NO",
+^K05,^K04,100,210, 240,  40,"Spindle 2"                              ,SPNDL2_PASS      ,S,"YES","NO",
+^K06,^K05,100,250, 240,  40,"Z1 B.B.D"                               ,DETCT_PASS       ,S,"YES","NO",,,#LCL_OP_DISP[0]
+^K07,^K06,100,290, 240,  40,"Z2 B.B.D"                               ,DETCT2_PASS      ,S,"YES","NO",,,#LCL_OP_DISP[0]
+^K08,^K07,100,330, 240,  40,"Non Contact setup"                      ,UNSET_PASS       ,S,"YES","NO",,,#LCL_OP_DISP[1]
+^K09,^K08,100,370, 240,  40,"UV lighting system"                     ,UV_PASS          ,S,"YES","NO",,,#LCL_OP_DISP[2]
+?if SCMP $OP_BCR_FRM YES
+^K10,^K09,100,410, 240,  40,"Handy Bar-code reader"                  ,BCR_PASS         ,S,"YES","NO",,,#LCL_OP_DISP[3]
+?else
+^K10,^K09,100,410, 240,  40,"Bar-code reader"                        ,BCR_PASS         ,S,"YES","NO",,,#LCL_OP_DISP[3]
+?endif
+^K18,^K10,100,450, 240,  40,"Ionizer"                                ,IONIZER_PASS     ,S,"YES","NO",,,#LCL_OP_DISP[4]
+^K20,^K19,100,530, 240,  40,"C/T Water curtain"                      ,CT_W_CURTAIN_PASS,S,"YES","NO",,,#LCL_OP_DISP[6]
+
+^K15,^K20,100,570, 240,  40,"Tape cut hairline adj."      ,THAIR_PASS     ,S,"YES","NO",
+^K16,^K15,100,610, 240,  40,"Z2 Scope"                    ,SCOPE_Z2_PASS  ,S,"YES","NO",,,#LCL_OP_DISP[7]
+?if %%0 DBGCheck "OPTION"
+^K17,^K18,365,450, 300,  40,"Cassette Size Check(frame trans.)",CST_CHK_PASS[0],S,"YES","NO",
+^K27,^K17,365,490, 340,  40,"Cassette Size Check(workpiece trans.)",CST_CHK_PASS[1],S,"YES","NO",
+?else
+^K17,^K18,365,450, 300,  40,"Cassette Size Check"         ,CST_CHK_PASS   ,S,"YES","NO",
+?endif
+^K19,^K18,100,490, 240,  40,"Spinner Ionizer"             ,SP_IONIZER_PASS,S,"YES","NO",,,#LCL_OP_DISP[5]
+?if SCMP $OP_BCR_FRM YES
+^K28,^K27,365,530, 285,  40,"Fixed Bar-code reader"       ,FRM_BCR_PASS   ,S,"YES","NO",
+?endif
+!---------------------------------------------------------------
+^L01,^K01,365, 55, 205,  20,"Handling seq.",
+
+^K11,^L01,365,125, 280,  40,"Alignment reject",REJECT_PASS,S,"YES","NO",
+
+^L02,^K11,365,175, 110,  20,"Retry No.",
+^L03,^L02,390,205, 160,  20,"Frame handling",
+
+^L04,^L03,390,245, 135,  20,"Upper arm",
+
+^L05,^L04,390,285, 135,  20,"Lower arm",
+
+?if %%0 DBGCheck "OPTION"
+^L06,^L05,365,325, 275, 20,"Cassette select",
+?else
+^L06,^L05,365,325, 275, 20,"Frame select",
+?endif
+
+^L09,^L06,465,345,   80,  20,$ARM_KIND[ARM_SIZE],,,,2
+^L10,^L09,545,345,  20,  20,")"
+^L11,^L09,365,345, 100, 20,"( Arm Size",,,,3
+?if SCMP $OP_DBG YES	
+^L07,^L11,355,380,  95, 20,"frame trans.",FONT1,,,3
+^L08,^L11,355,420,  95, 20,"work trans.",FONT1,,,3
+?endif
+
+!-----------------------------------------------------------------------
+^K21,^L01,690, 50, 295,  40,"Kerf check retry"             ,KERFC_NEXT ,S,"YES","NO",
+^L22,^F01,735, 90, 295,  20," after hair line adjustment"
+^K23,^K21,690,115, 295,  40,"Greasing for axis maintenance",OIL_PASS   ,S,"YES","NO",
+^K24,^K23,690,160, 295,  40,"Keep work wet"                ,KC_ERR_PASS,S,"YES","NO",
+^K25,^K24,690,205, 295,  40,"Keep work wet during cleaning",CLNWET     ,S,"YES","NO",
+
+! FN_INTVL_IDLING >>>>>
+?if SNCP $OP_INTVL_IDLING YES
+^L13,^K25,690,260, 225,  20,"Spindle idling time",
+^L14,^L13,1005,260,  30,  20,"min",
+?endif
+! FN_INTVL_IDLING <<<<<
+
+^L15,^L13,690,310, 205,  20,"Default unit",
+
+^L16,^L15,690,350, 145,  20,"Fullauto",
+^L17,^L16,690,370, 145,  20,"  stop mode",
+
+^L30,^L17,690,400, 145,  20,"Layout",
+^L31,^L30,690,420, 145,  20,"  of keyboard",
+
+^K26,^L31,690,450, 400,  40," Clear the device data No. after fullauto",CLR_DEV_NO,S,"YES","NO",
+^L32,^K26,730,485, 300,  25," (Barcode function only)"
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!^B11,^F02,872, 20,134, 70,"Start",FONT7
+!^B12,^F02,872,100,134, 70,"Stop",FONT7
+!^B13,^F02,872,180,134, 70,"",FONT7
+!^B14,^F02,872,260,134, 70,"",FONT7
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+!---------------------------------------------------------------
+^C01,^L01,455, 85, 205, 100,HAN_MODE,S, 5,*,FONT0,25
+^D01,^C01,"OPEN"
+^D02,^C01,"SAME"
+
+^T01,^F01,570,200,  80,  25,FRAME_RET,N,1,*,0,,RYL,GE=1,LE=10,
+
+^T02,^F01,570,240,  80,  25,ARMU_RET ,N,1,*,0,,RYL,GE=1,LE=10,
+
+^T03,^F01,570,280,  80,  25,ARML_RET ,N,1,*,0,,RYL,GE=1,LE=10,
+
+^C03,^L11,455,375, 205, 480,FRAME_SIZE_FC,N,1,*,,25
+^D11,^C03,$FSIZE[ 1],1
+^D12,^C03,$FSIZE[ 2],2
+^D13,^C03,$FSIZE[ 3],3
+^D14,^C03,$FSIZE[ 4],4
+^D15,^C03,$FSIZE[ 5],5
+^D16,^C03,$FSIZE[ 6],6
+
+?if SCMP $OP_DBG YES	
+^C04,^C03,455,415, 205, 480,FRAME_SIZE_HC,N,1,*,,25
+^D17,^C04,$FSIZE[ 7],7
+^D18,^C04,$FSIZE[ 8],8
+^D19,^C04,$FSIZE[ 9],9
+^D20,^C04,$FSIZE[10],10
+^D21,^C04,$FSIZE[11],11
+^D22,^C04,$FSIZE[12],12
+?endif
+
+!-----------------------------------------------------------------------
+
+! FN_INTVL_IDLING >>>>>
+?if SNCP $OP_INTVL_IDLING YES
+^T11,^L13,920,255,  80,  25,SPNDL_IDLE ,N,2 ,*,0,,RYL,GE=0,
+?endif
+! FN_INTVL_IDLING <<<<<
+
+!^T12,^F01,720,245, 70, 25,AFTER_TIMER   ,N,4 ,*,0,,RYL,,,
+
+^C05,^L15,810,305, 205, 100,UNIT_MODE ,S,5 ,*,FONT0,25
+^D03,^C05,"INCH"
+^D04,^C05,"MM"  
+
+^C06,^L16,810,345, 205, 100,BREAK_MODE,S,11,*,     ,25
+^D05,^C06,"STOP"       
+^D06,^C06,"LOADER_STOP"
+
+^C07,^L30,810,395, 205, 100,KEY_LAYOUT,S,7 ,*,FONT0,25
+^D13,^C07,"ABC"   ,"ABC"
+^D14,^C07,"QWERTY","QWE"
+
+
+@FKEY
+^*54,MENU MENU50.SDF
+!^ENT,UPDATE_VM,%%0 CstSet,%%1 DmWrite "$ENV_DATA MACHINE DAT $ENV_DDF MACHINE DDF",%%2 FrameWrite 0,%%0 CtrlScreenSaver,%%6 ChkOpeAbcQwe
+!_GEM300_E90_WAFER_ID_READER >>>
+^ENT,UPDATE_VM,%%0 CstSet,%%1 DmWrite "$ENV_DATA MACHINE DAT $ENV_DDF MACHINE DDF",%%2 FrameWrite 0,%%0 CtrlScreenSaver,%%6 ChkOpeAbcQwe,KEYSIM *90
+^*90,DLLNORTN GemFunc CheckWaferIDAvail, SSET ExWaferIDReaderAvail:2 $FRM_BCR_PASS
+!_GEM300_E90_WAFER_ID_READER <<<
+
+^B16,=^*54
+^B15,=^ENT
+
+@END

@@ -1,0 +1,53 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>A0551: 加工物厚度与设定参数不一致。<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>检出内容</h4></th>
+				<td width="500">在自动对准时的自动对焦中测定加工物厚度，如果超过加工物厚度的允许值，会显示故障</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>检测时机</h4></th>
+				<td width="500">自动对准时最初的自动对焦结束时检测</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>检出后机器的动作</h4></th>
+				<td width="500">自动对准动作中断</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>异常内容及<br/>确认部位</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">异常情况</th>
+							<th width="150">原因</th>
+							<th width="150">处理</th>
+						</tr>
+						<tr>
+							<td rowspan="3">故障频繁发生</td>
+							<td>加工物厚度的偏差较大</td>
+							<td>研究动作参数维护画面[5.3.1]的『自动对焦加工物厚度检测极限值』</td>
+						</tr>
+						<tr>
+							<td>加工物厚度的输入值错误及允许值过小</td>
+							<td>确认切割参数的加工物厚度值。<br/>确认动作参数维护画面[5.3.1]的自动对焦加工物厚度检测极限值</td>
+						</tr>
+						<tr>
+							<td>没有对焦</td>
+							<td>执行焦距维护</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>错误发生后的<br/>恢复步骤</h4></th>
+				<td width="500">（1）取消警报后显示故障排除（对准）画面<br/>（2）依照故障排除画面的指示进行作业</td>
+			</tr>
+		</table>
+	</body>
+</html>

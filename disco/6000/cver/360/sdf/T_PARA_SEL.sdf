@@ -1,0 +1,110 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=T_PARA_SEL.SDM
+INCLUDE=$INC_ALL_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+
+! #LCL_SLAVE_NO と比較する値は SlaveId.h を参照
+?if NCMP #LCL_SLAVE_NO 17
+INCLUDE_SCROLL=T_PARA_SEL_SUB_YKG.SDF 100 80 990 570 0 0 0 0 0 25
+SSET LCL_T_PARA_NAME T_PARA_DATA_YKG
+?elseif NCMP #LCL_SLAVE_NO 27
+INCLUDE_SCROLL=T_PARA_SEL_SUB_NSK.SDF 100 80 990 570 0 0 0 0 0 25
+SSET LCL_T_PARA_NAME T_PARA_DATA_NSK
+?elseif NCMP #LCL_SLAVE_NO 46
+INCLUDE_SCROLL=T_PARA_SEL_SUB_A4L.SDF 100 80 990 570 0 0 0 0 0 25
+SSET LCL_T_PARA_NAME T_PARA_DATA_A4L
+?else
+INCLUDE_SCROLL=T_PARA_SEL_SUB_VM.SDF  100 80 990 570 0 0 0 0 0 25
+SSET LCL_T_PARA_NAME T_PARA_DATA
+?endif
+
+SSET UNIT:#DEV_VM_HANDLE $UNIT_DEV:#DEV_VM_HANDLE
+
+NSET ALL_PARA_SET 0
+NSET JIK_PARA_SET 0
+
+SSET J_AXISPSDF $PRESENT_SDF
+NSET AXP_LOG_PAT 2
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE                  *05
+DISABLE *01,*02,*03,*04    ,*06,*07,*08,*09,*10
+DISABLE *55,*56
+ENABLE  ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"θ-AXIS PARAMETER SETTINGS",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+?if NCMP #LCL_SLAVE_NO 17
+^L110,     ,105, 60,  40,  20,"番号"        ,
+^L111,^L110,143, 60, 200,  20,"パラメータ"  ,
+^L210,^L110,628, 60, 120,  20,"設定範囲"    ,
+^L310,^L210,868, 60,  95,  20,"デフォルト値",,,,2
+^L410,^L310,968, 60,  95,  20,"設定値"      ,,,,2
+?elseif NCMP #LCL_SLAVE_NO 27
+^L120,     ,105, 60,  40,  20,"番号"        ,
+^L121,^L120,143, 60, 200,  20,"パラメータ"  ,
+^L220,^L120,628, 60, 120,  20,"設定範囲"    ,
+^L320,^L220,868, 60,  95,  20,"デフォルト値",,,,2
+^L420,^L320,968, 60,  95,  20,"設定値"      ,,,,2
+?elseif NCMP #LCL_SLAVE_NO 46
+^L130,     ,105, 60,  40,  20,"番号"        ,
+^L131,^L130,143, 60, 200,  20,"パラメータ"  ,
+^L230,^L130,628, 60, 120,  20,"設定範囲"    ,
+^L330,^L230,868, 60,  95,  20,"デフォルト値",,,,2
+^L430,^L330,968, 60,  95,  20,"設定値"      ,,,,2
+?else
+^L140,     ,105, 60,  40,  20,"番号"        ,
+^L141,^L140,150, 60, 200,  20,"パラメータ"  ,
+^L240,^L140,695, 60, 120,  20,"デフォルト値",,,,2
+^L340,^L240,815, 60,  95,  20,"変更前"      ,,,,2
+^L440,^L340,925, 60,  95,  20,"変更後"      ,,,,2
+?endif
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Theta-AXIS PARAMETER SETTINGS",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+?if NCMP #LCL_SLAVE_NO 17
+^L110,     ,105, 60,  40,  20," No."           ,
+^L111,^L110,143, 60, 200,  20,"Parameter title",
+^L210,^L110,628, 60, 120,  20,"Setting Range"  ,
+^L310,^L210,868, 60,  95,  20,"Default"        ,,,,2
+^L410,^L310,968, 60,  95,  20,"Settings"       ,,,,2
+?elseif NCMP #LCL_SLAVE_NO 27
+^L120,     ,105, 60,  40,  20," No."           ,
+^L121,^L120,143, 60, 200,  20,"Parameter title",
+^L220,^L120,628, 60, 120,  20,"Setting Range"  ,
+^L320,^L220,868, 60,  95,  20,"Default"        ,,,,2
+^L420,^L320,968, 60,  95,  20,"Settings"       ,,,,2
+?elseif NCMP #LCL_SLAVE_NO 46
+^L130,     ,105, 60,  40,  20," No."           ,
+^L131,^L130,143, 60, 200,  20,"Parameter title",
+^L230,^L130,628, 60, 120,  20,"Setting Range"  ,
+^L330,^L230,868, 60,  95,  20,"Default"        ,,,,2
+^L430,^L330,968, 60,  95,  20,"Settings"       ,,,,2
+?else
+^L140,     ,105, 60,  40,  20," No."           ,
+^L141,^L140,150, 60, 200,  20,"Parameter title",
+^L240,^L140,695, 60, 120,  20,"Default"        ,,,,2
+^L340,^L240,815, 60,  95,  20,"NowValue"       ,,,,2
+^L440,^L340,925, 60,  95,  20,"Settings"       ,,,,2
+?endif
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+@FKEY
+^ENT,UPDATE_VM,%%0 AxisDrvInfoSet "T",%%1 DmWrite "$ENV_DATA AXIS_PARA DAT $ENV_DDF AXIS_PARA DDF",NSET COMMENT 158,%%0 AxisParamWR "WRITE T",NSET ALL_PARA_SET 0,NSET JIK_PARA_SET 0,%%0 AxisParamWR "READ T",MENU $PRESENT_SDF
+
+^B16,MENU J_AXISPARAM.SDF
+^B15,=^ENT
+
+@END

@@ -1,0 +1,3338 @@
+; RtexMinasA6NL用 パラメータ定義
+; 配列長く、一列だと分かりづらいので、個別に定義します。
+; 読むときはハンドル1で読んでください。
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; 無効な数
+DRVPARAM__PARAM_NO[1000]	= 0 $Now
+DRVPARAM____ITEM_J[1000]	= "" $Now
+DRVPARAM____ITEM_E[1000]	= "" $Now
+DRVPARAM_DISP_TYPE[1000]	= 1 $Now
+DRVPARAM_LIMIT_STR[1000]	= "" $Now
+DRVPARAM__LIMIT_GE[1000]	= 0 $Now
+DRVPARAM__LIMIT_LE[1000]	= 0 $Now
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; データ終端
+DRVPARAM__PARAM_NO[415]	= -1 $Now
+
+
+DRVPARAM__PARAM_NO[000]	= 0 $Now
+DRVPARAM____ITEM_J[000]	= " 0-0   #動作方向設定" $Now
+DRVPARAM____ITEM_E[000]	= " 0-0   #Operating direction setup" $Now
+DRVPARAM_DISP_TYPE[000]	= 0 $Now
+DRVPARAM_LIMIT_STR[000]	= "0 - 1" $Now
+DRVPARAM__LIMIT_GE[000]	= 0 $Now
+DRVPARAM__LIMIT_LE[000]	= 1 $Now
+
+DRVPARAM__PARAM_NO[001]	= 1 $Now
+DRVPARAM____ITEM_J[001]	= " 0-1   #メーカ使用" $Now
+DRVPARAM____ITEM_E[001]	= " 0-1   #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[001]	= 0 $Now
+DRVPARAM_LIMIT_STR[001]	= "0 - 6" $Now
+DRVPARAM__LIMIT_GE[001]	= 0 $Now
+DRVPARAM__LIMIT_LE[001]	= 6 $Now
+
+DRVPARAM__PARAM_NO[002]	= 2 $Now
+DRVPARAM____ITEM_J[002]	= " 0-2   #リアルタイムオートチューニング設定" $Now
+DRVPARAM____ITEM_E[002]	= " 0-2   #Real-time auto-gain tuning setup" $Now
+DRVPARAM_DISP_TYPE[002]	= 0 $Now
+DRVPARAM_LIMIT_STR[002]	= "0 - 6" $Now
+DRVPARAM__LIMIT_GE[002]	= 0 $Now
+DRVPARAM__LIMIT_LE[002]	= 6 $Now
+
+DRVPARAM__PARAM_NO[003]	= 3 $Now
+DRVPARAM____ITEM_J[003]	= " 0-3   #リアルタイムオートチューニング機械剛性設定" $Now
+DRVPARAM____ITEM_E[003]	= " 0-3   #Selection of machine stiffness at real-time auto-gain tuni" $Now
+DRVPARAM_DISP_TYPE[003]	= 0 $Now
+DRVPARAM_LIMIT_STR[003]	= "0 - 31" $Now
+DRVPARAM__LIMIT_GE[003]	= 0 $Now
+DRVPARAM__LIMIT_LE[003]	= 31 $Now
+
+DRVPARAM__PARAM_NO[004]	= 4 $Now
+DRVPARAM____ITEM_J[004]	= " 0-4   #イナーシャ比" $Now
+DRVPARAM____ITEM_E[004]	= " 0-4   #Inertia ratio" $Now
+DRVPARAM_DISP_TYPE[004]	= 0 $Now
+DRVPARAM_LIMIT_STR[004]	= "0 - 10000" $Now
+DRVPARAM__LIMIT_GE[004]	= 0 $Now
+DRVPARAM__LIMIT_LE[004]	= 10000 $Now
+
+DRVPARAM__PARAM_NO[005]	= 8 $Now
+DRVPARAM____ITEM_J[005]	= " 0-8   #メーカ使用" $Now
+DRVPARAM____ITEM_E[005]	= " 0-8   #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[005]	= 0 $Now
+DRVPARAM_LIMIT_STR[005]	= "0 - 8388608" $Now
+DRVPARAM__LIMIT_GE[005]	= 0 $Now
+DRVPARAM__LIMIT_LE[005]	= 8388608 $Now
+
+DRVPARAM__PARAM_NO[006]	= 9 $Now
+DRVPARAM____ITEM_J[006]	= " 0-9   #電子ギア分子" $Now
+DRVPARAM____ITEM_E[006]	= " 0-9   #Numerator of electronic gear" $Now
+DRVPARAM_DISP_TYPE[006]	= 0 $Now
+DRVPARAM_LIMIT_STR[006]	= "0 - 1073741824" $Now
+DRVPARAM__LIMIT_GE[006]	= 0 $Now
+DRVPARAM__LIMIT_LE[006]	= 1073741824 $Now
+
+DRVPARAM__PARAM_NO[007]	= 10 $Now
+DRVPARAM____ITEM_J[007]	= " 0-10  #電子ギア分母" $Now
+DRVPARAM____ITEM_E[007]	= " 0-10  #Denominator of electronic gear" $Now
+DRVPARAM_DISP_TYPE[007]	= 0 $Now
+DRVPARAM_LIMIT_STR[007]	= "1 - 1073741824" $Now
+DRVPARAM__LIMIT_GE[007]	= 1 $Now
+DRVPARAM__LIMIT_LE[007]	= 1073741824 $Now
+
+DRVPARAM__PARAM_NO[008]	= 11 $Now
+DRVPARAM____ITEM_J[008]	= " 0-11  #パルス出力分周分子" $Now
+DRVPARAM____ITEM_E[008]	= " 0-11  #Numerator of pulse output division" $Now
+DRVPARAM_DISP_TYPE[008]	= 0 $Now
+DRVPARAM_LIMIT_STR[008]	= "1 - 2097152" $Now
+DRVPARAM__LIMIT_GE[008]	= 1 $Now
+DRVPARAM__LIMIT_LE[008]	= 2097152 $Now
+
+DRVPARAM__PARAM_NO[009]	= 12 $Now
+DRVPARAM____ITEM_J[009]	= " 0-12  #パルス出力論理反転" $Now
+DRVPARAM____ITEM_E[009]	= " 0-12  #Reversal of pulse output logic/output source selection" $Now
+DRVPARAM_DISP_TYPE[009]	= 0 $Now
+DRVPARAM_LIMIT_STR[009]	= "0 - 3" $Now
+DRVPARAM__LIMIT_GE[009]	= 0 $Now
+DRVPARAM__LIMIT_LE[009]	= 3 $Now
+
+DRVPARAM__PARAM_NO[010]	= 13 $Now
+DRVPARAM____ITEM_J[010]	= " 0-13  #第1トルクリミット" $Now
+DRVPARAM____ITEM_E[010]	= " 0-13  #1st torque limit" $Now
+DRVPARAM_DISP_TYPE[010]	= 0 $Now
+DRVPARAM_LIMIT_STR[010]	= "0 - 500" $Now
+DRVPARAM__LIMIT_GE[010]	= 0 $Now
+DRVPARAM__LIMIT_LE[010]	= 500 $Now
+
+DRVPARAM__PARAM_NO[011]	= 14 $Now
+DRVPARAM____ITEM_J[011]	= " 0-14  #位置偏差過大設定" $Now
+DRVPARAM____ITEM_E[011]	= " 0-14  #Position deviation excess setup" $Now
+DRVPARAM_DISP_TYPE[011]	= 0 $Now
+DRVPARAM_LIMIT_STR[011]	= "0 - 1073741824" $Now
+DRVPARAM__LIMIT_GE[011]	= 0 $Now
+DRVPARAM__LIMIT_LE[011]	= 1073741824 $Now
+
+DRVPARAM__PARAM_NO[012]	= 15 $Now
+DRVPARAM____ITEM_J[012]	= " 0-15  #メーカ使用" $Now
+DRVPARAM____ITEM_E[012]	= " 0-15  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[012]	= 0 $Now
+DRVPARAM_LIMIT_STR[012]	= "0 - 4" $Now
+DRVPARAM__LIMIT_GE[012]	= 0 $Now
+DRVPARAM__LIMIT_LE[012]	= 4 $Now
+
+DRVPARAM__PARAM_NO[013]	= 16 $Now
+DRVPARAM____ITEM_J[013]	= " 0-16  #回生抵抗外付け設定" $Now
+DRVPARAM____ITEM_E[013]	= " 0-16  #External regenerative resistor setup" $Now
+DRVPARAM_DISP_TYPE[013]	= 0 $Now
+DRVPARAM_LIMIT_STR[013]	= "0 - 3" $Now
+DRVPARAM__LIMIT_GE[013]	= 0 $Now
+DRVPARAM__LIMIT_LE[013]	= 3 $Now
+
+DRVPARAM__PARAM_NO[014]	= 17 $Now
+DRVPARAM____ITEM_J[014]	= " 0-17  #外付け回生抵抗負荷率選択" $Now
+DRVPARAM____ITEM_E[014]	= " 0-17  #Load factor of external regenerative resistor selection" $Now
+DRVPARAM_DISP_TYPE[014]	= 0 $Now
+DRVPARAM_LIMIT_STR[014]	= "0 - 4" $Now
+DRVPARAM__LIMIT_GE[014]	= 0 $Now
+DRVPARAM__LIMIT_LE[014]	= 4 $Now
+
+DRVPARAM__PARAM_NO[015]	= 18 $Now
+DRVPARAM____ITEM_J[015]	= " 0-18  #メーカ使用" $Now
+DRVPARAM____ITEM_E[015]	= " 0-18  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[015]	= 0 $Now
+DRVPARAM_LIMIT_STR[015]	= "0 - 1" $Now
+DRVPARAM__LIMIT_GE[015]	= 0 $Now
+DRVPARAM__LIMIT_LE[015]	= 1 $Now
+
+DRVPARAM__PARAM_NO[016]	= 1000 $Now
+DRVPARAM____ITEM_J[016]	= " 1-0   #第1位置ループゲイン" $Now
+DRVPARAM____ITEM_E[016]	= " 1-0   #1st gain of position loop" $Now
+DRVPARAM_DISP_TYPE[016]	= 0 $Now
+DRVPARAM_LIMIT_STR[016]	= "0 - 30000" $Now
+DRVPARAM__LIMIT_GE[016]	= 0 $Now
+DRVPARAM__LIMIT_LE[016]	= 30000 $Now
+
+DRVPARAM__PARAM_NO[017]	= 1001 $Now
+DRVPARAM____ITEM_J[017]	= " 1-1   #第1速度ループゲイン" $Now
+DRVPARAM____ITEM_E[017]	= " 1-1   #1st gain of velocity loop" $Now
+DRVPARAM_DISP_TYPE[017]	= 0 $Now
+DRVPARAM_LIMIT_STR[017]	= "1 - 32767" $Now
+DRVPARAM__LIMIT_GE[017]	= 1 $Now
+DRVPARAM__LIMIT_LE[017]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[018]	= 1002 $Now
+DRVPARAM____ITEM_J[018]	= " 1-2   #第1速度ループ積分時定数" $Now
+DRVPARAM____ITEM_E[018]	= " 1-2   #1st time constant of velocity loop integration" $Now
+DRVPARAM_DISP_TYPE[018]	= 0 $Now
+DRVPARAM_LIMIT_STR[018]	= "1 - 10000" $Now
+DRVPARAM__LIMIT_GE[018]	= 1 $Now
+DRVPARAM__LIMIT_LE[018]	= 10000 $Now
+
+DRVPARAM__PARAM_NO[019]	= 1003 $Now
+DRVPARAM____ITEM_J[019]	= " 1-3   #第1速度検出フィルタ" $Now
+DRVPARAM____ITEM_E[019]	= " 1-3   #1st filter of velocity detection" $Now
+DRVPARAM_DISP_TYPE[019]	= 0 $Now
+DRVPARAM_LIMIT_STR[019]	= "0 - 5" $Now
+DRVPARAM__LIMIT_GE[019]	= 0 $Now
+DRVPARAM__LIMIT_LE[019]	= 5 $Now
+
+DRVPARAM__PARAM_NO[020]	= 1004 $Now
+DRVPARAM____ITEM_J[020]	= " 1-4   #第1トルクフィルタ時定数" $Now
+DRVPARAM____ITEM_E[020]	= " 1-4   #1st time constant of torque filter" $Now
+DRVPARAM_DISP_TYPE[020]	= 0 $Now
+DRVPARAM_LIMIT_STR[020]	= "0 - 2500" $Now
+DRVPARAM__LIMIT_GE[020]	= 0 $Now
+DRVPARAM__LIMIT_LE[020]	= 2500 $Now
+
+DRVPARAM__PARAM_NO[021]	= 1005 $Now
+DRVPARAM____ITEM_J[021]	= " 1-5   #第2位置ループゲイン" $Now
+DRVPARAM____ITEM_E[021]	= " 1-5   #2nd gain of position loop" $Now
+DRVPARAM_DISP_TYPE[021]	= 0 $Now
+DRVPARAM_LIMIT_STR[021]	= "0 - 30000" $Now
+DRVPARAM__LIMIT_GE[021]	= 0 $Now
+DRVPARAM__LIMIT_LE[021]	= 30000 $Now
+
+DRVPARAM__PARAM_NO[022]	= 1006 $Now
+DRVPARAM____ITEM_J[022]	= " 1-6   #第2速度ループゲイン" $Now
+DRVPARAM____ITEM_E[022]	= " 1-6   #2nd gain of velocity loop" $Now
+DRVPARAM_DISP_TYPE[022]	= 0 $Now
+DRVPARAM_LIMIT_STR[022]	= "1 - 32767" $Now
+DRVPARAM__LIMIT_GE[022]	= 1 $Now
+DRVPARAM__LIMIT_LE[022]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[023]	= 1007 $Now
+DRVPARAM____ITEM_J[023]	= " 1-7   #第2速度ループ積分時定数" $Now
+DRVPARAM____ITEM_E[023]	= " 1-7   #2nd time constant of velocity loop integration" $Now
+DRVPARAM_DISP_TYPE[023]	= 0 $Now
+DRVPARAM_LIMIT_STR[023]	= "1 - 10000" $Now
+DRVPARAM__LIMIT_GE[023]	= 1 $Now
+DRVPARAM__LIMIT_LE[023]	= 10000 $Now
+
+DRVPARAM__PARAM_NO[024]	= 1008 $Now
+DRVPARAM____ITEM_J[024]	= " 1-8   #第2速度検出フィルタ" $Now
+DRVPARAM____ITEM_E[024]	= " 1-8   #2nd filter of velocity detection" $Now
+DRVPARAM_DISP_TYPE[024]	= 0 $Now
+DRVPARAM_LIMIT_STR[024]	= "0 - 5" $Now
+DRVPARAM__LIMIT_GE[024]	= 0 $Now
+DRVPARAM__LIMIT_LE[024]	= 5 $Now
+
+DRVPARAM__PARAM_NO[025]	= 1009 $Now
+DRVPARAM____ITEM_J[025]	= " 1-9   #第2トルクフィルタ時定数" $Now
+DRVPARAM____ITEM_E[025]	= " 1-9   #2nd time constant of torque filter" $Now
+DRVPARAM_DISP_TYPE[025]	= 0 $Now
+DRVPARAM_LIMIT_STR[025]	= "0 - 2500" $Now
+DRVPARAM__LIMIT_GE[025]	= 0 $Now
+DRVPARAM__LIMIT_LE[025]	= 2500 $Now
+
+DRVPARAM__PARAM_NO[026]	= 1010 $Now
+DRVPARAM____ITEM_J[026]	= " 1-10  #速度フィードフォワードゲイン" $Now
+DRVPARAM____ITEM_E[026]	= " 1-10  #Velocity feed forward gain" $Now
+DRVPARAM_DISP_TYPE[026]	= 0 $Now
+DRVPARAM_LIMIT_STR[026]	= "0 - 4000" $Now
+DRVPARAM__LIMIT_GE[026]	= 0 $Now
+DRVPARAM__LIMIT_LE[026]	= 4000 $Now
+
+DRVPARAM__PARAM_NO[027]	= 1011 $Now
+DRVPARAM____ITEM_J[027]	= " 1-11  #速度フィードフォワードフィルタ" $Now
+DRVPARAM____ITEM_E[027]	= " 1-11  #Velocity feed forward filter" $Now
+DRVPARAM_DISP_TYPE[027]	= 0 $Now
+DRVPARAM_LIMIT_STR[027]	= "0 - 6400" $Now
+DRVPARAM__LIMIT_GE[027]	= 0 $Now
+DRVPARAM__LIMIT_LE[027]	= 6400 $Now
+
+DRVPARAM__PARAM_NO[028]	= 1012 $Now
+DRVPARAM____ITEM_J[028]	= " 1-12  #トルクフィードフォワードゲイン" $Now
+DRVPARAM____ITEM_E[028]	= " 1-12  #Torque feed forward gain" $Now
+DRVPARAM_DISP_TYPE[028]	= 0 $Now
+DRVPARAM_LIMIT_STR[028]	= "0 - 2000" $Now
+DRVPARAM__LIMIT_GE[028]	= 0 $Now
+DRVPARAM__LIMIT_LE[028]	= 2000 $Now
+
+DRVPARAM__PARAM_NO[029]	= 1013 $Now
+DRVPARAM____ITEM_J[029]	= " 1-13  #トルクフィードフォワードフィルタ" $Now
+DRVPARAM____ITEM_E[029]	= " 1-13  #Torque feed forward filter" $Now
+DRVPARAM_DISP_TYPE[029]	= 0 $Now
+DRVPARAM_LIMIT_STR[029]	= "0 - 6400" $Now
+DRVPARAM__LIMIT_GE[029]	= 0 $Now
+DRVPARAM__LIMIT_LE[029]	= 6400 $Now
+
+DRVPARAM__PARAM_NO[030]	= 1014 $Now
+DRVPARAM____ITEM_J[030]	= " 1-14  #第2ゲイン設定" $Now
+DRVPARAM____ITEM_E[030]	= " 1-14  #2nd gain setup" $Now
+DRVPARAM_DISP_TYPE[030]	= 0 $Now
+DRVPARAM_LIMIT_STR[030]	= "0 - 1" $Now
+DRVPARAM__LIMIT_GE[030]	= 0 $Now
+DRVPARAM__LIMIT_LE[030]	= 1 $Now
+
+DRVPARAM__PARAM_NO[031]	= 1015 $Now
+DRVPARAM____ITEM_J[031]	= " 1-15  #位置制御切替モード" $Now
+DRVPARAM____ITEM_E[031]	= " 1-15  #Mode of position control switching" $Now
+DRVPARAM_DISP_TYPE[031]	= 0 $Now
+DRVPARAM_LIMIT_STR[031]	= "0 - 10" $Now
+DRVPARAM__LIMIT_GE[031]	= 0 $Now
+DRVPARAM__LIMIT_LE[031]	= 10 $Now
+
+DRVPARAM__PARAM_NO[032]	= 1016 $Now
+DRVPARAM____ITEM_J[032]	= " 1-16  #位置制御切替時間" $Now
+DRVPARAM____ITEM_E[032]	= " 1-16  #Delay time of position control switching" $Now
+DRVPARAM_DISP_TYPE[032]	= 0 $Now
+DRVPARAM_LIMIT_STR[032]	= "0 - 10000" $Now
+DRVPARAM__LIMIT_GE[032]	= 0 $Now
+DRVPARAM__LIMIT_LE[032]	= 10000 $Now
+
+DRVPARAM__PARAM_NO[033]	= 1017 $Now
+DRVPARAM____ITEM_J[033]	= " 1-17  #位置制御切替レベル" $Now
+DRVPARAM____ITEM_E[033]	= " 1-17  #Level of position control switching" $Now
+DRVPARAM_DISP_TYPE[033]	= 0 $Now
+DRVPARAM_LIMIT_STR[033]	= "0 - 20000" $Now
+DRVPARAM__LIMIT_GE[033]	= 0 $Now
+DRVPARAM__LIMIT_LE[033]	= 20000 $Now
+
+DRVPARAM__PARAM_NO[034]	= 1018 $Now
+DRVPARAM____ITEM_J[034]	= " 1-18  #位置制御切替時ヒステリシス" $Now
+DRVPARAM____ITEM_E[034]	= " 1-18  #Hysteresis at position control switching" $Now
+DRVPARAM_DISP_TYPE[034]	= 0 $Now
+DRVPARAM_LIMIT_STR[034]	= "0 - 20000" $Now
+DRVPARAM__LIMIT_GE[034]	= 0 $Now
+DRVPARAM__LIMIT_LE[034]	= 20000 $Now
+
+DRVPARAM__PARAM_NO[035]	= 1019 $Now
+DRVPARAM____ITEM_J[035]	= " 1-19  #位置ゲイン切替時間" $Now
+DRVPARAM____ITEM_E[035]	= " 1-19  #Position gain switching time" $Now
+DRVPARAM_DISP_TYPE[035]	= 0 $Now
+DRVPARAM_LIMIT_STR[035]	= "0 - 10000" $Now
+DRVPARAM__LIMIT_GE[035]	= 0 $Now
+DRVPARAM__LIMIT_LE[035]	= 10000 $Now
+
+DRVPARAM__PARAM_NO[036]	= 1020 $Now
+DRVPARAM____ITEM_J[036]	= " 1-20  #速度制御切替モード" $Now
+DRVPARAM____ITEM_E[036]	= " 1-20  #Mode of velocity control switching" $Now
+DRVPARAM_DISP_TYPE[036]	= 0 $Now
+DRVPARAM_LIMIT_STR[036]	= "0 - 5" $Now
+DRVPARAM__LIMIT_GE[036]	= 0 $Now
+DRVPARAM__LIMIT_LE[036]	= 5 $Now
+
+DRVPARAM__PARAM_NO[037]	= 1021 $Now
+DRVPARAM____ITEM_J[037]	= " 1-21  #速度制御切替時間" $Now
+DRVPARAM____ITEM_E[037]	= " 1-21  #Delay time of velocity control switching" $Now
+DRVPARAM_DISP_TYPE[037]	= 0 $Now
+DRVPARAM_LIMIT_STR[037]	= "0 - 10000" $Now
+DRVPARAM__LIMIT_GE[037]	= 0 $Now
+DRVPARAM__LIMIT_LE[037]	= 10000 $Now
+
+DRVPARAM__PARAM_NO[038]	= 1022 $Now
+DRVPARAM____ITEM_J[038]	= " 1-22  #速度制御切替レベル" $Now
+DRVPARAM____ITEM_E[038]	= " 1-22  #Level of velocity control switching" $Now
+DRVPARAM_DISP_TYPE[038]	= 0 $Now
+DRVPARAM_LIMIT_STR[038]	= "0 - 20000" $Now
+DRVPARAM__LIMIT_GE[038]	= 0 $Now
+DRVPARAM__LIMIT_LE[038]	= 20000 $Now
+
+DRVPARAM__PARAM_NO[039]	= 1023 $Now
+DRVPARAM____ITEM_J[039]	= " 1-23  #速度制御切替時ヒステリシス" $Now
+DRVPARAM____ITEM_E[039]	= " 1-23  #Hysteresis at velocity control switching" $Now
+DRVPARAM_DISP_TYPE[039]	= 0 $Now
+DRVPARAM_LIMIT_STR[039]	= "0 - 20000" $Now
+DRVPARAM__LIMIT_GE[039]	= 0 $Now
+DRVPARAM__LIMIT_LE[039]	= 20000 $Now
+
+DRVPARAM__PARAM_NO[040]	= 1024 $Now
+DRVPARAM____ITEM_J[040]	= " 1-24  #トルク制御切替モード" $Now
+DRVPARAM____ITEM_E[040]	= " 1-24  #Mode of torque control switching" $Now
+DRVPARAM_DISP_TYPE[040]	= 0 $Now
+DRVPARAM_LIMIT_STR[040]	= "0 - 3" $Now
+DRVPARAM__LIMIT_GE[040]	= 0 $Now
+DRVPARAM__LIMIT_LE[040]	= 3 $Now
+
+DRVPARAM__PARAM_NO[041]	= 1025 $Now
+DRVPARAM____ITEM_J[041]	= " 1-25  #トルク制御切替時間" $Now
+DRVPARAM____ITEM_E[041]	= " 1-25  #Delay time of torque control switching" $Now
+DRVPARAM_DISP_TYPE[041]	= 0 $Now
+DRVPARAM_LIMIT_STR[041]	= "0 - 10000" $Now
+DRVPARAM__LIMIT_GE[041]	= 0 $Now
+DRVPARAM__LIMIT_LE[041]	= 10000 $Now
+
+DRVPARAM__PARAM_NO[042]	= 1026 $Now
+DRVPARAM____ITEM_J[042]	= " 1-26  #トルク制御切替レベル" $Now
+DRVPARAM____ITEM_E[042]	= " 1-26  #Level of torque control switching" $Now
+DRVPARAM_DISP_TYPE[042]	= 0 $Now
+DRVPARAM_LIMIT_STR[042]	= "0 - 20000" $Now
+DRVPARAM__LIMIT_GE[042]	= 0 $Now
+DRVPARAM__LIMIT_LE[042]	= 20000 $Now
+
+DRVPARAM__PARAM_NO[043]	= 1027 $Now
+DRVPARAM____ITEM_J[043]	= " 1-27  #トルク制御切替時ヒステリシス" $Now
+DRVPARAM____ITEM_E[043]	= " 1-27  #Hysteresis at torque control switching" $Now
+DRVPARAM_DISP_TYPE[043]	= 0 $Now
+DRVPARAM_LIMIT_STR[043]	= "0 - 20000" $Now
+DRVPARAM__LIMIT_GE[043]	= 0 $Now
+DRVPARAM__LIMIT_LE[043]	= 20000 $Now
+
+DRVPARAM__PARAM_NO[044]	= 1028 $Now
+DRVPARAM____ITEM_J[044]	= " 1-28  #メーカ使用" $Now
+DRVPARAM____ITEM_E[044]	= " 1-28  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[044]	= 0 $Now
+DRVPARAM_LIMIT_STR[044]	= "0 - 4000" $Now
+DRVPARAM__LIMIT_GE[044]	= 0 $Now
+DRVPARAM__LIMIT_LE[044]	= 4000 $Now
+
+DRVPARAM__PARAM_NO[045]	= 1029 $Now
+DRVPARAM____ITEM_J[045]	= " 1-29  #メーカ使用" $Now
+DRVPARAM____ITEM_E[045]	= " 1-29  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[045]	= 0 $Now
+DRVPARAM_LIMIT_STR[045]	= "0 - 2000" $Now
+DRVPARAM__LIMIT_GE[045]	= 0 $Now
+DRVPARAM__LIMIT_LE[045]	= 2000 $Now
+
+DRVPARAM__PARAM_NO[046]	= 1030 $Now
+DRVPARAM____ITEM_J[046]	= " 1-30  #メーカ使用" $Now
+DRVPARAM____ITEM_E[046]	= " 1-30  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[046]	= 0 $Now
+DRVPARAM_LIMIT_STR[046]	= "0 - 10000" $Now
+DRVPARAM__LIMIT_GE[046]	= 0 $Now
+DRVPARAM__LIMIT_LE[046]	= 10000 $Now
+
+DRVPARAM__PARAM_NO[047]	= 1031 $Now
+DRVPARAM____ITEM_J[047]	= " 1-31  #メーカ使用" $Now
+DRVPARAM____ITEM_E[047]	= " 1-31  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[047]	= 0 $Now
+DRVPARAM_LIMIT_STR[047]	= "0 - 30000" $Now
+DRVPARAM__LIMIT_GE[047]	= 0 $Now
+DRVPARAM__LIMIT_LE[047]	= 30000 $Now
+
+DRVPARAM__PARAM_NO[048]	= 1032 $Now
+DRVPARAM____ITEM_J[048]	= " 1-32  #メーカ使用" $Now
+DRVPARAM____ITEM_E[048]	= " 1-32  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[048]	= 0 $Now
+DRVPARAM_LIMIT_STR[048]	= "0 - 32767" $Now
+DRVPARAM__LIMIT_GE[048]	= 0 $Now
+DRVPARAM__LIMIT_LE[048]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[049]	= 1033 $Now
+DRVPARAM____ITEM_J[049]	= " 1-33  #メーカ使用" $Now
+DRVPARAM____ITEM_E[049]	= " 1-33  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[049]	= 0 $Now
+DRVPARAM_LIMIT_STR[049]	= "0 - 10000" $Now
+DRVPARAM__LIMIT_GE[049]	= 0 $Now
+DRVPARAM__LIMIT_LE[049]	= 10000 $Now
+
+DRVPARAM__PARAM_NO[050]	= 1034 $Now
+DRVPARAM____ITEM_J[050]	= " 1-34  #メーカ使用" $Now
+DRVPARAM____ITEM_E[050]	= " 1-34  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[050]	= 0 $Now
+DRVPARAM_LIMIT_STR[050]	= "0 - 2500" $Now
+DRVPARAM__LIMIT_GE[050]	= 0 $Now
+DRVPARAM__LIMIT_LE[050]	= 2500 $Now
+
+DRVPARAM__PARAM_NO[051]	= 1035 $Now
+DRVPARAM____ITEM_J[051]	= " 1-35  #メーカ使用" $Now
+DRVPARAM____ITEM_E[051]	= " 1-35  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[051]	= 0 $Now
+DRVPARAM_LIMIT_STR[051]	= "0 - 10000" $Now
+DRVPARAM__LIMIT_GE[051]	= 0 $Now
+DRVPARAM__LIMIT_LE[051]	= 10000 $Now
+
+DRVPARAM__PARAM_NO[052]	= 1036 $Now
+DRVPARAM____ITEM_J[052]	= " 1-36  #メーカ使用" $Now
+DRVPARAM____ITEM_E[052]	= " 1-36  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[052]	= 0 $Now
+DRVPARAM_LIMIT_STR[052]	= "0 - 4000" $Now
+DRVPARAM__LIMIT_GE[052]	= 0 $Now
+DRVPARAM__LIMIT_LE[052]	= 4000 $Now
+
+DRVPARAM__PARAM_NO[053]	= 1037 $Now
+DRVPARAM____ITEM_J[053]	= " 1-37  #メーカ使用" $Now
+DRVPARAM____ITEM_E[053]	= " 1-37  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[053]	= 0 $Now
+DRVPARAM_LIMIT_STR[053]	= "0 - 2000" $Now
+DRVPARAM__LIMIT_GE[053]	= 0 $Now
+DRVPARAM__LIMIT_LE[053]	= 2000 $Now
+
+DRVPARAM__PARAM_NO[054]	= 1038 $Now
+DRVPARAM____ITEM_J[054]	= " 1-38  #メーカ使用" $Now
+DRVPARAM____ITEM_E[054]	= " 1-38  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[054]	= 0 $Now
+DRVPARAM_LIMIT_STR[054]	= "0 - 10000" $Now
+DRVPARAM__LIMIT_GE[054]	= 0 $Now
+DRVPARAM__LIMIT_LE[054]	= 10000 $Now
+
+DRVPARAM__PARAM_NO[055]	= 1039 $Now
+DRVPARAM____ITEM_J[055]	= " 1-39  #メーカ使用" $Now
+DRVPARAM____ITEM_E[055]	= " 1-39  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[055]	= 0 $Now
+DRVPARAM_LIMIT_STR[055]	= "0 - 30000" $Now
+DRVPARAM__LIMIT_GE[055]	= 0 $Now
+DRVPARAM__LIMIT_LE[055]	= 30000 $Now
+
+DRVPARAM__PARAM_NO[056]	= 1040 $Now
+DRVPARAM____ITEM_J[056]	= " 1-40  #メーカ使用" $Now
+DRVPARAM____ITEM_E[056]	= " 1-40  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[056]	= 0 $Now
+DRVPARAM_LIMIT_STR[056]	= "0 - 32767" $Now
+DRVPARAM__LIMIT_GE[056]	= 0 $Now
+DRVPARAM__LIMIT_LE[056]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[057]	= 1041 $Now
+DRVPARAM____ITEM_J[057]	= " 1-41  #メーカ使用" $Now
+DRVPARAM____ITEM_E[057]	= " 1-41  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[057]	= 0 $Now
+DRVPARAM_LIMIT_STR[057]	= "0 - 10000" $Now
+DRVPARAM__LIMIT_GE[057]	= 0 $Now
+DRVPARAM__LIMIT_LE[057]	= 10000 $Now
+
+DRVPARAM__PARAM_NO[058]	= 1042 $Now
+DRVPARAM____ITEM_J[058]	= " 1-42  #メーカ使用" $Now
+DRVPARAM____ITEM_E[058]	= " 1-42  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[058]	= 0 $Now
+DRVPARAM_LIMIT_STR[058]	= "0 - 2500" $Now
+DRVPARAM__LIMIT_GE[058]	= 0 $Now
+DRVPARAM__LIMIT_LE[058]	= 2500 $Now
+
+DRVPARAM__PARAM_NO[059]	= 1043 $Now
+DRVPARAM____ITEM_J[059]	= " 1-43  #メーカ使用" $Now
+DRVPARAM____ITEM_E[059]	= " 1-43  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[059]	= 0 $Now
+DRVPARAM_LIMIT_STR[059]	= "0 - 10000" $Now
+DRVPARAM__LIMIT_GE[059]	= 0 $Now
+DRVPARAM__LIMIT_LE[059]	= 10000 $Now
+
+DRVPARAM__PARAM_NO[060]	= 1044 $Now
+DRVPARAM____ITEM_J[060]	= " 1-44  #メーカ使用" $Now
+DRVPARAM____ITEM_E[060]	= " 1-44  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[060]	= 0 $Now
+DRVPARAM_LIMIT_STR[060]	= "0 - 4000" $Now
+DRVPARAM__LIMIT_GE[060]	= 0 $Now
+DRVPARAM__LIMIT_LE[060]	= 4000 $Now
+
+DRVPARAM__PARAM_NO[061]	= 1045 $Now
+DRVPARAM____ITEM_J[061]	= " 1-45  #メーカ使用" $Now
+DRVPARAM____ITEM_E[061]	= " 1-45  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[061]	= 0 $Now
+DRVPARAM_LIMIT_STR[061]	= "0 - 2000" $Now
+DRVPARAM__LIMIT_GE[061]	= 0 $Now
+DRVPARAM__LIMIT_LE[061]	= 2000 $Now
+
+DRVPARAM__PARAM_NO[062]	= 1046 $Now
+DRVPARAM____ITEM_J[062]	= " 1-46  #メーカ使用" $Now
+DRVPARAM____ITEM_E[062]	= " 1-46  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[062]	= 0 $Now
+DRVPARAM_LIMIT_STR[062]	= "0 - 10000" $Now
+DRVPARAM__LIMIT_GE[062]	= 0 $Now
+DRVPARAM__LIMIT_LE[062]	= 10000 $Now
+
+DRVPARAM__PARAM_NO[063]	= 1047 $Now
+DRVPARAM____ITEM_J[063]	= " 1-47  #メーカ使用" $Now
+DRVPARAM____ITEM_E[063]	= " 1-47  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[063]	= 0 $Now
+DRVPARAM_LIMIT_STR[063]	= "0 - 30000" $Now
+DRVPARAM__LIMIT_GE[063]	= 0 $Now
+DRVPARAM__LIMIT_LE[063]	= 30000 $Now
+
+DRVPARAM__PARAM_NO[064]	= 1048 $Now
+DRVPARAM____ITEM_J[064]	= " 1-48  #メーカ使用" $Now
+DRVPARAM____ITEM_E[064]	= " 1-48  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[064]	= 0 $Now
+DRVPARAM_LIMIT_STR[064]	= "0 - 32767" $Now
+DRVPARAM__LIMIT_GE[064]	= 0 $Now
+DRVPARAM__LIMIT_LE[064]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[065]	= 1049 $Now
+DRVPARAM____ITEM_J[065]	= " 1-49  #メーカ使用" $Now
+DRVPARAM____ITEM_E[065]	= " 1-49  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[065]	= 0 $Now
+DRVPARAM_LIMIT_STR[065]	= "0 - 10000" $Now
+DRVPARAM__LIMIT_GE[065]	= 0 $Now
+DRVPARAM__LIMIT_LE[065]	= 10000 $Now
+
+DRVPARAM__PARAM_NO[066]	= 1050 $Now
+DRVPARAM____ITEM_J[066]	= " 1-50  #メーカ使用" $Now
+DRVPARAM____ITEM_E[066]	= " 1-50  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[066]	= 0 $Now
+DRVPARAM_LIMIT_STR[066]	= "0 - 2500" $Now
+DRVPARAM__LIMIT_GE[066]	= 0 $Now
+DRVPARAM__LIMIT_LE[066]	= 2500 $Now
+
+DRVPARAM__PARAM_NO[067]	= 1051 $Now
+DRVPARAM____ITEM_J[067]	= " 1-51  #メーカ使用" $Now
+DRVPARAM____ITEM_E[067]	= " 1-51  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[067]	= 0 $Now
+DRVPARAM_LIMIT_STR[067]	= "0 - 10000" $Now
+DRVPARAM__LIMIT_GE[067]	= 0 $Now
+DRVPARAM__LIMIT_LE[067]	= 10000 $Now
+
+DRVPARAM__PARAM_NO[068]	= 1052 $Now
+DRVPARAM____ITEM_J[068]	= " 1-52  #メーカ使用" $Now
+DRVPARAM____ITEM_E[068]	= " 1-52  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[068]	= 0 $Now
+DRVPARAM_LIMIT_STR[068]	= "0 - 4000" $Now
+DRVPARAM__LIMIT_GE[068]	= 0 $Now
+DRVPARAM__LIMIT_LE[068]	= 4000 $Now
+
+DRVPARAM__PARAM_NO[069]	= 1053 $Now
+DRVPARAM____ITEM_J[069]	= " 1-53  #メーカ使用" $Now
+DRVPARAM____ITEM_E[069]	= " 1-53  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[069]	= 0 $Now
+DRVPARAM_LIMIT_STR[069]	= "0 - 2000" $Now
+DRVPARAM__LIMIT_GE[069]	= 0 $Now
+DRVPARAM__LIMIT_LE[069]	= 2000 $Now
+
+DRVPARAM__PARAM_NO[070]	= 1054 $Now
+DRVPARAM____ITEM_J[070]	= " 1-54  #メーカ使用" $Now
+DRVPARAM____ITEM_E[070]	= " 1-54  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[070]	= 0 $Now
+DRVPARAM_LIMIT_STR[070]	= "0 - 10000" $Now
+DRVPARAM__LIMIT_GE[070]	= 0 $Now
+DRVPARAM__LIMIT_LE[070]	= 10000 $Now
+
+DRVPARAM__PARAM_NO[071]	= 1055 $Now
+DRVPARAM____ITEM_J[071]	= " 1-55  #メーカ使用" $Now
+DRVPARAM____ITEM_E[071]	= " 1-55  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[071]	= 0 $Now
+DRVPARAM_LIMIT_STR[071]	= "0 - 30000" $Now
+DRVPARAM__LIMIT_GE[071]	= 0 $Now
+DRVPARAM__LIMIT_LE[071]	= 30000 $Now
+
+DRVPARAM__PARAM_NO[072]	= 1056 $Now
+DRVPARAM____ITEM_J[072]	= " 1-56  #メーカ使用" $Now
+DRVPARAM____ITEM_E[072]	= " 1-56  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[072]	= 0 $Now
+DRVPARAM_LIMIT_STR[072]	= "0 - 32767" $Now
+DRVPARAM__LIMIT_GE[072]	= 0 $Now
+DRVPARAM__LIMIT_LE[072]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[073]	= 1057 $Now
+DRVPARAM____ITEM_J[073]	= " 1-57  #メーカ使用" $Now
+DRVPARAM____ITEM_E[073]	= " 1-57  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[073]	= 0 $Now
+DRVPARAM_LIMIT_STR[073]	= "0 - 10000" $Now
+DRVPARAM__LIMIT_GE[073]	= 0 $Now
+DRVPARAM__LIMIT_LE[073]	= 10000 $Now
+
+DRVPARAM__PARAM_NO[074]	= 1058 $Now
+DRVPARAM____ITEM_J[074]	= " 1-58  #メーカ使用" $Now
+DRVPARAM____ITEM_E[074]	= " 1-58  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[074]	= 0 $Now
+DRVPARAM_LIMIT_STR[074]	= "0 - 2500" $Now
+DRVPARAM__LIMIT_GE[074]	= 0 $Now
+DRVPARAM__LIMIT_LE[074]	= 2500 $Now
+
+DRVPARAM__PARAM_NO[075]	= 1059 $Now
+DRVPARAM____ITEM_J[075]	= " 1-59  #メーカ使用" $Now
+DRVPARAM____ITEM_E[075]	= " 1-59  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[075]	= 0 $Now
+DRVPARAM_LIMIT_STR[075]	= "0 - 10000" $Now
+DRVPARAM__LIMIT_GE[075]	= 0 $Now
+DRVPARAM__LIMIT_LE[075]	= 10000 $Now
+
+DRVPARAM__PARAM_NO[076]	= 1060 $Now
+DRVPARAM____ITEM_J[076]	= " 1-60  #メーカ使用" $Now
+DRVPARAM____ITEM_E[076]	= " 1-60  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[076]	= 0 $Now
+DRVPARAM_LIMIT_STR[076]	= "0 - 4000" $Now
+DRVPARAM__LIMIT_GE[076]	= 0 $Now
+DRVPARAM__LIMIT_LE[076]	= 4000 $Now
+
+DRVPARAM__PARAM_NO[077]	= 1061 $Now
+DRVPARAM____ITEM_J[077]	= " 1-61  #メーカ使用" $Now
+DRVPARAM____ITEM_E[077]	= " 1-61  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[077]	= 0 $Now
+DRVPARAM_LIMIT_STR[077]	= "0 - 2000" $Now
+DRVPARAM__LIMIT_GE[077]	= 0 $Now
+DRVPARAM__LIMIT_LE[077]	= 2000 $Now
+
+DRVPARAM__PARAM_NO[078]	= 1062 $Now
+DRVPARAM____ITEM_J[078]	= " 1-62  #メーカ使用" $Now
+DRVPARAM____ITEM_E[078]	= " 1-62  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[078]	= 0 $Now
+DRVPARAM_LIMIT_STR[078]	= "0 - 10000" $Now
+DRVPARAM__LIMIT_GE[078]	= 0 $Now
+DRVPARAM__LIMIT_LE[078]	= 10000 $Now
+
+DRVPARAM__PARAM_NO[079]	= 1063 $Now
+DRVPARAM____ITEM_J[079]	= " 1-63  #メーカ使用" $Now
+DRVPARAM____ITEM_E[079]	= " 1-63  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[079]	= 0 $Now
+DRVPARAM_LIMIT_STR[079]	= "0 - 30000" $Now
+DRVPARAM__LIMIT_GE[079]	= 0 $Now
+DRVPARAM__LIMIT_LE[079]	= 30000 $Now
+
+DRVPARAM__PARAM_NO[080]	= 1064 $Now
+DRVPARAM____ITEM_J[080]	= " 1-64  #メーカ使用" $Now
+DRVPARAM____ITEM_E[080]	= " 1-64  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[080]	= 0 $Now
+DRVPARAM_LIMIT_STR[080]	= "0 - 32767" $Now
+DRVPARAM__LIMIT_GE[080]	= 0 $Now
+DRVPARAM__LIMIT_LE[080]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[081]	= 1065 $Now
+DRVPARAM____ITEM_J[081]	= " 1-65  #メーカ使用" $Now
+DRVPARAM____ITEM_E[081]	= " 1-65  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[081]	= 0 $Now
+DRVPARAM_LIMIT_STR[081]	= "0 - 10000" $Now
+DRVPARAM__LIMIT_GE[081]	= 0 $Now
+DRVPARAM__LIMIT_LE[081]	= 10000 $Now
+
+DRVPARAM__PARAM_NO[082]	= 1066 $Now
+DRVPARAM____ITEM_J[082]	= " 1-66  #メーカ使用" $Now
+DRVPARAM____ITEM_E[082]	= " 1-66  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[082]	= 0 $Now
+DRVPARAM_LIMIT_STR[082]	= "0 - 2500" $Now
+DRVPARAM__LIMIT_GE[082]	= 0 $Now
+DRVPARAM__LIMIT_LE[082]	= 2500 $Now
+
+DRVPARAM__PARAM_NO[083]	= 1067 $Now
+DRVPARAM____ITEM_J[083]	= " 1-67  #メーカ使用" $Now
+DRVPARAM____ITEM_E[083]	= " 1-67  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[083]	= 0 $Now
+DRVPARAM_LIMIT_STR[083]	= "0 - 10000" $Now
+DRVPARAM__LIMIT_GE[083]	= 0 $Now
+DRVPARAM__LIMIT_LE[083]	= 10000 $Now
+
+DRVPARAM__PARAM_NO[084]	= 1068 $Now
+DRVPARAM____ITEM_J[084]	= " 1-68  #メーカ使用" $Now
+DRVPARAM____ITEM_E[084]	= " 1-68  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[084]	= 0 $Now
+DRVPARAM_LIMIT_STR[084]	= "0 - 4000" $Now
+DRVPARAM__LIMIT_GE[084]	= 0 $Now
+DRVPARAM__LIMIT_LE[084]	= 4000 $Now
+
+DRVPARAM__PARAM_NO[085]	= 1069 $Now
+DRVPARAM____ITEM_J[085]	= " 1-69  #メーカ使用" $Now
+DRVPARAM____ITEM_E[085]	= " 1-69  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[085]	= 0 $Now
+DRVPARAM_LIMIT_STR[085]	= "0 - 2000" $Now
+DRVPARAM__LIMIT_GE[085]	= 0 $Now
+DRVPARAM__LIMIT_LE[085]	= 2000 $Now
+
+DRVPARAM__PARAM_NO[086]	= 1070 $Now
+DRVPARAM____ITEM_J[086]	= " 1-70  #メーカ使用" $Now
+DRVPARAM____ITEM_E[086]	= " 1-70  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[086]	= 0 $Now
+DRVPARAM_LIMIT_STR[086]	= "0 - 10000" $Now
+DRVPARAM__LIMIT_GE[086]	= 0 $Now
+DRVPARAM__LIMIT_LE[086]	= 10000 $Now
+
+DRVPARAM__PARAM_NO[087]	= 1071 $Now
+DRVPARAM____ITEM_J[087]	= " 1-71  #メーカ使用" $Now
+DRVPARAM____ITEM_E[087]	= " 1-71  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[087]	= 0 $Now
+DRVPARAM_LIMIT_STR[087]	= "0 - 30000" $Now
+DRVPARAM__LIMIT_GE[087]	= 0 $Now
+DRVPARAM__LIMIT_LE[087]	= 30000 $Now
+
+DRVPARAM__PARAM_NO[088]	= 1072 $Now
+DRVPARAM____ITEM_J[088]	= " 1-72  #メーカ使用" $Now
+DRVPARAM____ITEM_E[088]	= " 1-72  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[088]	= 0 $Now
+DRVPARAM_LIMIT_STR[088]	= "0 - 32767" $Now
+DRVPARAM__LIMIT_GE[088]	= 0 $Now
+DRVPARAM__LIMIT_LE[088]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[089]	= 1073 $Now
+DRVPARAM____ITEM_J[089]	= " 1-73  #メーカ使用" $Now
+DRVPARAM____ITEM_E[089]	= " 1-73  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[089]	= 0 $Now
+DRVPARAM_LIMIT_STR[089]	= "0 - 10000" $Now
+DRVPARAM__LIMIT_GE[089]	= 0 $Now
+DRVPARAM__LIMIT_LE[089]	= 10000 $Now
+
+DRVPARAM__PARAM_NO[090]	= 1074 $Now
+DRVPARAM____ITEM_J[090]	= " 1-74  #メーカ使用" $Now
+DRVPARAM____ITEM_E[090]	= " 1-74  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[090]	= 0 $Now
+DRVPARAM_LIMIT_STR[090]	= "0 - 2500" $Now
+DRVPARAM__LIMIT_GE[090]	= 0 $Now
+DRVPARAM__LIMIT_LE[090]	= 2500 $Now
+
+DRVPARAM__PARAM_NO[091]	= 1075 $Now
+DRVPARAM____ITEM_J[091]	= " 1-75  #メーカ使用" $Now
+DRVPARAM____ITEM_E[091]	= " 1-75  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[091]	= 0 $Now
+DRVPARAM_LIMIT_STR[091]	= "0 - 10000" $Now
+DRVPARAM__LIMIT_GE[091]	= 0 $Now
+DRVPARAM__LIMIT_LE[091]	= 10000 $Now
+
+DRVPARAM__PARAM_NO[092]	= 1076 $Now
+DRVPARAM____ITEM_J[092]	= " 1-76  #メーカ使用" $Now
+DRVPARAM____ITEM_E[092]	= " 1-76  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[092]	= 0 $Now
+DRVPARAM_LIMIT_STR[092]	= "0 - 4000" $Now
+DRVPARAM__LIMIT_GE[092]	= 0 $Now
+DRVPARAM__LIMIT_LE[092]	= 4000 $Now
+
+DRVPARAM__PARAM_NO[093]	= 1077 $Now
+DRVPARAM____ITEM_J[093]	= " 1-77  #メーカ使用" $Now
+DRVPARAM____ITEM_E[093]	= " 1-77  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[093]	= 0 $Now
+DRVPARAM_LIMIT_STR[093]	= "0 - 2000" $Now
+DRVPARAM__LIMIT_GE[093]	= 0 $Now
+DRVPARAM__LIMIT_LE[093]	= 2000 $Now
+
+DRVPARAM__PARAM_NO[094]	= 1078 $Now
+DRVPARAM____ITEM_J[094]	= " 1-78  #メーカ使用" $Now
+DRVPARAM____ITEM_E[094]	= " 1-78  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[094]	= 0 $Now
+DRVPARAM_LIMIT_STR[094]	= "0 - 10000" $Now
+DRVPARAM__LIMIT_GE[094]	= 0 $Now
+DRVPARAM__LIMIT_LE[094]	= 10000 $Now
+
+DRVPARAM__PARAM_NO[095]	= 2000 $Now
+DRVPARAM____ITEM_J[095]	= " 2-0   #適応フィルタモード設定" $Now
+DRVPARAM____ITEM_E[095]	= " 2-0   #Adaptive filter mode setup" $Now
+DRVPARAM_DISP_TYPE[095]	= 0 $Now
+DRVPARAM_LIMIT_STR[095]	= "0 - 6" $Now
+DRVPARAM__LIMIT_GE[095]	= 0 $Now
+DRVPARAM__LIMIT_LE[095]	= 6 $Now
+
+DRVPARAM__PARAM_NO[096]	= 2001 $Now
+DRVPARAM____ITEM_J[096]	= " 2-1   #第1ノッチ周波数" $Now
+DRVPARAM____ITEM_E[096]	= " 2-1   #1st notch frequency" $Now
+DRVPARAM_DISP_TYPE[096]	= 0 $Now
+DRVPARAM_LIMIT_STR[096]	= "50 - 5000" $Now
+DRVPARAM__LIMIT_GE[096]	= 50 $Now
+DRVPARAM__LIMIT_LE[096]	= 5000 $Now
+
+DRVPARAM__PARAM_NO[097]	= 2002 $Now
+DRVPARAM____ITEM_J[097]	= " 2-2   #第1ノッチ幅選択" $Now
+DRVPARAM____ITEM_E[097]	= " 2-2   #1st notchwidth selection" $Now
+DRVPARAM_DISP_TYPE[097]	= 0 $Now
+DRVPARAM_LIMIT_STR[097]	= "0 - 20" $Now
+DRVPARAM__LIMIT_GE[097]	= 0 $Now
+DRVPARAM__LIMIT_LE[097]	= 20 $Now
+
+DRVPARAM__PARAM_NO[098]	= 2003 $Now
+DRVPARAM____ITEM_J[098]	= " 2-3   #第1ノッチ深さ選択" $Now
+DRVPARAM____ITEM_E[098]	= " 2-3   #1st notch depth selection" $Now
+DRVPARAM_DISP_TYPE[098]	= 0 $Now
+DRVPARAM_LIMIT_STR[098]	= "0 - 99" $Now
+DRVPARAM__LIMIT_GE[098]	= 0 $Now
+DRVPARAM__LIMIT_LE[098]	= 99 $Now
+
+DRVPARAM__PARAM_NO[099]	= 2004 $Now
+DRVPARAM____ITEM_J[099]	= " 2-4   #第2ノッチ周波数" $Now
+DRVPARAM____ITEM_E[099]	= " 2-4   #2nd notch frequency" $Now
+DRVPARAM_DISP_TYPE[099]	= 0 $Now
+DRVPARAM_LIMIT_STR[099]	= "50 - 5000" $Now
+DRVPARAM__LIMIT_GE[099]	= 50 $Now
+DRVPARAM__LIMIT_LE[099]	= 5000 $Now
+
+DRVPARAM__PARAM_NO[100]	= 2005 $Now
+DRVPARAM____ITEM_J[100]	= " 2-5   #第2ノッチ幅選択" $Now
+DRVPARAM____ITEM_E[100]	= " 2-5   #2nd notch width selection" $Now
+DRVPARAM_DISP_TYPE[100]	= 0 $Now
+DRVPARAM_LIMIT_STR[100]	= "0 - 20" $Now
+DRVPARAM__LIMIT_GE[100]	= 0 $Now
+DRVPARAM__LIMIT_LE[100]	= 20 $Now
+
+DRVPARAM__PARAM_NO[101]	= 2006 $Now
+DRVPARAM____ITEM_J[101]	= " 2-6   #第2ノッチ深さ選択" $Now
+DRVPARAM____ITEM_E[101]	= " 2-6   #2nd notch depth selection" $Now
+DRVPARAM_DISP_TYPE[101]	= 0 $Now
+DRVPARAM_LIMIT_STR[101]	= "0 - 99" $Now
+DRVPARAM__LIMIT_GE[101]	= 0 $Now
+DRVPARAM__LIMIT_LE[101]	= 99 $Now
+
+DRVPARAM__PARAM_NO[102]	= 2007 $Now
+DRVPARAM____ITEM_J[102]	= " 2-7   #第3ノッチ周波数" $Now
+DRVPARAM____ITEM_E[102]	= " 2-7   #3rd notch frequency" $Now
+DRVPARAM_DISP_TYPE[102]	= 0 $Now
+DRVPARAM_LIMIT_STR[102]	= "50 - 5000" $Now
+DRVPARAM__LIMIT_GE[102]	= 50 $Now
+DRVPARAM__LIMIT_LE[102]	= 5000 $Now
+
+DRVPARAM__PARAM_NO[103]	= 2008 $Now
+DRVPARAM____ITEM_J[103]	= " 2-8   #第3ノッチ幅選択" $Now
+DRVPARAM____ITEM_E[103]	= " 2-8   #3rd notch width selection" $Now
+DRVPARAM_DISP_TYPE[103]	= 0 $Now
+DRVPARAM_LIMIT_STR[103]	= "0 - 20" $Now
+DRVPARAM__LIMIT_GE[103]	= 0 $Now
+DRVPARAM__LIMIT_LE[103]	= 20 $Now
+
+DRVPARAM__PARAM_NO[104]	= 2009 $Now
+DRVPARAM____ITEM_J[104]	= " 2-9   #第3ノッチ深さ選択" $Now
+DRVPARAM____ITEM_E[104]	= " 2-9   #3rd notch depth selection" $Now
+DRVPARAM_DISP_TYPE[104]	= 0 $Now
+DRVPARAM_LIMIT_STR[104]	= "0 - 99" $Now
+DRVPARAM__LIMIT_GE[104]	= 0 $Now
+DRVPARAM__LIMIT_LE[104]	= 99 $Now
+
+DRVPARAM__PARAM_NO[105]	= 2010 $Now
+DRVPARAM____ITEM_J[105]	= " 2-10  #第4ノッチ周波数" $Now
+DRVPARAM____ITEM_E[105]	= " 2-10  #4th notch frequency" $Now
+DRVPARAM_DISP_TYPE[105]	= 0 $Now
+DRVPARAM_LIMIT_STR[105]	= "50 - 5000" $Now
+DRVPARAM__LIMIT_GE[105]	= 50 $Now
+DRVPARAM__LIMIT_LE[105]	= 5000 $Now
+
+DRVPARAM__PARAM_NO[106]	= 2011 $Now
+DRVPARAM____ITEM_J[106]	= " 2-11  #第4ノッチ幅選択" $Now
+DRVPARAM____ITEM_E[106]	= " 2-11  #4th notch width selection" $Now
+DRVPARAM_DISP_TYPE[106]	= 0 $Now
+DRVPARAM_LIMIT_STR[106]	= "0 - 20" $Now
+DRVPARAM__LIMIT_GE[106]	= 0 $Now
+DRVPARAM__LIMIT_LE[106]	= 20 $Now
+
+DRVPARAM__PARAM_NO[107]	= 2012 $Now
+DRVPARAM____ITEM_J[107]	= " 2-12  #第4ノッチ深さ選択" $Now
+DRVPARAM____ITEM_E[107]	= " 2-12  #4th notch depth selection" $Now
+DRVPARAM_DISP_TYPE[107]	= 0 $Now
+DRVPARAM_LIMIT_STR[107]	= "0 - 99" $Now
+DRVPARAM__LIMIT_GE[107]	= 0 $Now
+DRVPARAM__LIMIT_LE[107]	= 99 $Now
+
+DRVPARAM__PARAM_NO[108]	= 2013 $Now
+DRVPARAM____ITEM_J[108]	= " 2-13  #制振フィルタ切替選択" $Now
+DRVPARAM____ITEM_E[108]	= " 2-13  #Selection of damping filter switching" $Now
+DRVPARAM_DISP_TYPE[108]	= 0 $Now
+DRVPARAM_LIMIT_STR[108]	= "0 - 6" $Now
+DRVPARAM__LIMIT_GE[108]	= 0 $Now
+DRVPARAM__LIMIT_LE[108]	= 6 $Now
+
+DRVPARAM__PARAM_NO[109]	= 2014 $Now
+DRVPARAM____ITEM_J[109]	= " 2-14  #第1制振周波数" $Now
+DRVPARAM____ITEM_E[109]	= " 2-14  #1st damping frequency" $Now
+DRVPARAM_DISP_TYPE[109]	= 0 $Now
+DRVPARAM_LIMIT_STR[109]	= "0 - 3000" $Now
+DRVPARAM__LIMIT_GE[109]	= 0 $Now
+DRVPARAM__LIMIT_LE[109]	= 3000 $Now
+
+DRVPARAM__PARAM_NO[110]	= 2015 $Now
+DRVPARAM____ITEM_J[110]	= " 2-15  #第1制振フィルタ設定" $Now
+DRVPARAM____ITEM_E[110]	= " 2-15  #1st damping filter setup" $Now
+DRVPARAM_DISP_TYPE[110]	= 0 $Now
+DRVPARAM_LIMIT_STR[110]	= "0 - 1500" $Now
+DRVPARAM__LIMIT_GE[110]	= 0 $Now
+DRVPARAM__LIMIT_LE[110]	= 1500 $Now
+
+DRVPARAM__PARAM_NO[111]	= 2016 $Now
+DRVPARAM____ITEM_J[111]	= " 2-16  #第2制振周波数" $Now
+DRVPARAM____ITEM_E[111]	= " 2-16  #2nd damping frequency" $Now
+DRVPARAM_DISP_TYPE[111]	= 0 $Now
+DRVPARAM_LIMIT_STR[111]	= "0 - 3000" $Now
+DRVPARAM__LIMIT_GE[111]	= 0 $Now
+DRVPARAM__LIMIT_LE[111]	= 3000 $Now
+
+DRVPARAM__PARAM_NO[112]	= 2017 $Now
+DRVPARAM____ITEM_J[112]	= " 2-17  #第2制振フィルタ設定" $Now
+DRVPARAM____ITEM_E[112]	= " 2-17  #2nd damping filter setup" $Now
+DRVPARAM_DISP_TYPE[112]	= 0 $Now
+DRVPARAM_LIMIT_STR[112]	= "0 - 1500" $Now
+DRVPARAM__LIMIT_GE[112]	= 0 $Now
+DRVPARAM__LIMIT_LE[112]	= 1500 $Now
+
+DRVPARAM__PARAM_NO[113]	= 2018 $Now
+DRVPARAM____ITEM_J[113]	= " 2-18  #第3制振周波数" $Now
+DRVPARAM____ITEM_E[113]	= " 2-18  #3rd damping frequency" $Now
+DRVPARAM_DISP_TYPE[113]	= 0 $Now
+DRVPARAM_LIMIT_STR[113]	= "0 - 3000" $Now
+DRVPARAM__LIMIT_GE[113]	= 0 $Now
+DRVPARAM__LIMIT_LE[113]	= 3000 $Now
+
+DRVPARAM__PARAM_NO[114]	= 2019 $Now
+DRVPARAM____ITEM_J[114]	= " 2-19  #第3制振フィルタ設定" $Now
+DRVPARAM____ITEM_E[114]	= " 2-19  #3rd damping filter setup" $Now
+DRVPARAM_DISP_TYPE[114]	= 0 $Now
+DRVPARAM_LIMIT_STR[114]	= "0 - 1500" $Now
+DRVPARAM__LIMIT_GE[114]	= 0 $Now
+DRVPARAM__LIMIT_LE[114]	= 1500 $Now
+
+DRVPARAM__PARAM_NO[115]	= 2020 $Now
+DRVPARAM____ITEM_J[115]	= " 2-20  #第4制振周波数" $Now
+DRVPARAM____ITEM_E[115]	= " 2-20  #4th damping frequency" $Now
+DRVPARAM_DISP_TYPE[115]	= 0 $Now
+DRVPARAM_LIMIT_STR[115]	= "0 - 3000" $Now
+DRVPARAM__LIMIT_GE[115]	= 0 $Now
+DRVPARAM__LIMIT_LE[115]	= 3000 $Now
+
+DRVPARAM__PARAM_NO[116]	= 2021 $Now
+DRVPARAM____ITEM_J[116]	= " 2-21  #第4制振フィルタ設定" $Now
+DRVPARAM____ITEM_E[116]	= " 2-21  #4th damping filter setup" $Now
+DRVPARAM_DISP_TYPE[116]	= 0 $Now
+DRVPARAM_LIMIT_STR[116]	= "0 - 1500" $Now
+DRVPARAM__LIMIT_GE[116]	= 0 $Now
+DRVPARAM__LIMIT_LE[116]	= 1500 $Now
+
+DRVPARAM__PARAM_NO[117]	= 2022 $Now
+DRVPARAM____ITEM_J[117]	= " 2-22  #指令スムージングフィルタ" $Now
+DRVPARAM____ITEM_E[117]	= " 2-22  #Command smoothing filter" $Now
+DRVPARAM_DISP_TYPE[117]	= 0 $Now
+DRVPARAM_LIMIT_STR[117]	= "0 - 10000" $Now
+DRVPARAM__LIMIT_GE[117]	= 0 $Now
+DRVPARAM__LIMIT_LE[117]	= 10000 $Now
+
+DRVPARAM__PARAM_NO[118]	= 2023 $Now
+DRVPARAM____ITEM_J[118]	= " 2-23  #指令FIRフィルタ" $Now
+DRVPARAM____ITEM_E[118]	= " 2-23  #Command FIR filter" $Now
+DRVPARAM_DISP_TYPE[118]	= 0 $Now
+DRVPARAM_LIMIT_STR[118]	= "0 - 10000" $Now
+DRVPARAM__LIMIT_GE[118]	= 0 $Now
+DRVPARAM__LIMIT_LE[118]	= 10000 $Now
+
+DRVPARAM__PARAM_NO[119]	= 2024 $Now
+DRVPARAM____ITEM_J[119]	= " 2-24  #第5ノッチ周波数" $Now
+DRVPARAM____ITEM_E[119]	= " 2-24  #5th notch frequency" $Now
+DRVPARAM_DISP_TYPE[119]	= 0 $Now
+DRVPARAM_LIMIT_STR[119]	= "50 - 5000" $Now
+DRVPARAM__LIMIT_GE[119]	= 50 $Now
+DRVPARAM__LIMIT_LE[119]	= 5000 $Now
+
+DRVPARAM__PARAM_NO[120]	= 2025 $Now
+DRVPARAM____ITEM_J[120]	= " 2-25  #第5ノッチ幅選択" $Now
+DRVPARAM____ITEM_E[120]	= " 2-25  #5th notch width selection" $Now
+DRVPARAM_DISP_TYPE[120]	= 0 $Now
+DRVPARAM_LIMIT_STR[120]	= "0 - 20" $Now
+DRVPARAM__LIMIT_GE[120]	= 0 $Now
+DRVPARAM__LIMIT_LE[120]	= 20 $Now
+
+DRVPARAM__PARAM_NO[121]	= 2026 $Now
+DRVPARAM____ITEM_J[121]	= " 2-26  #第5ノッチ深さ選択" $Now
+DRVPARAM____ITEM_E[121]	= " 2-26  #5th notch depth selection" $Now
+DRVPARAM_DISP_TYPE[121]	= 0 $Now
+DRVPARAM_LIMIT_STR[121]	= "0 - 99" $Now
+DRVPARAM__LIMIT_GE[121]	= 0 $Now
+DRVPARAM__LIMIT_LE[121]	= 99 $Now
+
+DRVPARAM__PARAM_NO[122]	= 2027 $Now
+DRVPARAM____ITEM_J[122]	= " 2-27  #第1制振幅設定" $Now
+DRVPARAM____ITEM_E[122]	= " 2-27  #1st damping width setting" $Now
+DRVPARAM_DISP_TYPE[122]	= 0 $Now
+DRVPARAM_LIMIT_STR[122]	= "0 - 1000" $Now
+DRVPARAM__LIMIT_GE[122]	= 0 $Now
+DRVPARAM__LIMIT_LE[122]	= 1000 $Now
+
+DRVPARAM__PARAM_NO[123]	= 2028 $Now
+DRVPARAM____ITEM_J[123]	= " 2-28  #第2制振幅設定" $Now
+DRVPARAM____ITEM_E[123]	= " 2-28  #2nd damping width setting" $Now
+DRVPARAM_DISP_TYPE[123]	= 0 $Now
+DRVPARAM_LIMIT_STR[123]	= "0 - 1000" $Now
+DRVPARAM__LIMIT_GE[123]	= 0 $Now
+DRVPARAM__LIMIT_LE[123]	= 1000 $Now
+
+DRVPARAM__PARAM_NO[124]	= 2029 $Now
+DRVPARAM____ITEM_J[124]	= " 2-29  #第3制振幅設定" $Now
+DRVPARAM____ITEM_E[124]	= " 2-29  #3rd damping width setting" $Now
+DRVPARAM_DISP_TYPE[124]	= 0 $Now
+DRVPARAM_LIMIT_STR[124]	= "0 - 1000" $Now
+DRVPARAM__LIMIT_GE[124]	= 0 $Now
+DRVPARAM__LIMIT_LE[124]	= 1000 $Now
+
+DRVPARAM__PARAM_NO[125]	= 2030 $Now
+DRVPARAM____ITEM_J[125]	= " 2-30  #第4制振幅設定" $Now
+DRVPARAM____ITEM_E[125]	= " 2-30  #4th damping width setting" $Now
+DRVPARAM_DISP_TYPE[125]	= 0 $Now
+DRVPARAM_LIMIT_STR[125]	= "0 - 1000" $Now
+DRVPARAM__LIMIT_GE[125]	= 0 $Now
+DRVPARAM__LIMIT_LE[125]	= 1000 $Now
+
+DRVPARAM__PARAM_NO[126]	= 2031 $Now
+DRVPARAM____ITEM_J[126]	= " 2-31  #メーカ使用" $Now
+DRVPARAM____ITEM_E[126]	= " 2-31  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[126]	= 0 $Now
+DRVPARAM_LIMIT_STR[126]	= "-32768 - 32767" $Now
+DRVPARAM__LIMIT_GE[126]	= -32768 $Now
+DRVPARAM__LIMIT_LE[126]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[127]	= 2032 $Now
+DRVPARAM____ITEM_J[127]	= " 2-32  #メーカ使用" $Now
+DRVPARAM____ITEM_E[127]	= " 2-32  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[127]	= 0 $Now
+DRVPARAM_LIMIT_STR[127]	= "-32768 - 32767" $Now
+DRVPARAM__LIMIT_GE[127]	= -32768 $Now
+DRVPARAM__LIMIT_LE[127]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[128]	= 2033 $Now
+DRVPARAM____ITEM_J[128]	= " 2-33  #メーカ使用" $Now
+DRVPARAM____ITEM_E[128]	= " 2-33  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[128]	= 0 $Now
+DRVPARAM_LIMIT_STR[128]	= "-32768 - 32767" $Now
+DRVPARAM__LIMIT_GE[128]	= -32768 $Now
+DRVPARAM__LIMIT_LE[128]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[129]	= 2034 $Now
+DRVPARAM____ITEM_J[129]	= " 2-34  #メーカ使用" $Now
+DRVPARAM____ITEM_E[129]	= " 2-34  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[129]	= 0 $Now
+DRVPARAM_LIMIT_STR[129]	= "-32768 - 32767" $Now
+DRVPARAM__LIMIT_GE[129]	= -32768 $Now
+DRVPARAM__LIMIT_LE[129]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[130]	= 2035 $Now
+DRVPARAM____ITEM_J[130]	= " 2-35  #メーカ使用" $Now
+DRVPARAM____ITEM_E[130]	= " 2-35  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[130]	= 0 $Now
+DRVPARAM_LIMIT_STR[130]	= "-32768 - 32767" $Now
+DRVPARAM__LIMIT_GE[130]	= -32768 $Now
+DRVPARAM__LIMIT_LE[130]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[131]	= 2036 $Now
+DRVPARAM____ITEM_J[131]	= " 2-36  #メーカ使用" $Now
+DRVPARAM____ITEM_E[131]	= " 2-36  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[131]	= 0 $Now
+DRVPARAM_LIMIT_STR[131]	= "-32768 - 32767" $Now
+DRVPARAM__LIMIT_GE[131]	= -32768 $Now
+DRVPARAM__LIMIT_LE[131]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[132]	= 2037 $Now
+DRVPARAM____ITEM_J[132]	= " 2-37  #メーカ使用" $Now
+DRVPARAM____ITEM_E[132]	= " 2-37  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[132]	= 0 $Now
+DRVPARAM_LIMIT_STR[132]	= "-32768 - 32767" $Now
+DRVPARAM__LIMIT_GE[132]	= -32768 $Now
+DRVPARAM__LIMIT_LE[132]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[133]	= 3004 $Now
+DRVPARAM____ITEM_J[133]	= " 3-4   #メーカ使用" $Now
+DRVPARAM____ITEM_E[133]	= " 3-4   #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[133]	= 0 $Now
+DRVPARAM_LIMIT_STR[133]	= "-20000 - 20000" $Now
+DRVPARAM__LIMIT_GE[133]	= -20000 $Now
+DRVPARAM__LIMIT_LE[133]	= 20000 $Now
+
+DRVPARAM__PARAM_NO[134]	= 3005 $Now
+DRVPARAM____ITEM_J[134]	= " 3-5   #メーカ使用" $Now
+DRVPARAM____ITEM_E[134]	= " 3-5   #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[134]	= 0 $Now
+DRVPARAM_LIMIT_STR[134]	= "-20000 - 20000" $Now
+DRVPARAM__LIMIT_GE[134]	= -20000 $Now
+DRVPARAM__LIMIT_LE[134]	= 20000 $Now
+
+DRVPARAM__PARAM_NO[135]	= 3012 $Now
+DRVPARAM____ITEM_J[135]	= " 3-12  #加速時間設定" $Now
+DRVPARAM____ITEM_E[135]	= " 3-12  #Acceleration time setup" $Now
+DRVPARAM_DISP_TYPE[135]	= 0 $Now
+DRVPARAM_LIMIT_STR[135]	= "0 - 10000" $Now
+DRVPARAM__LIMIT_GE[135]	= 0 $Now
+DRVPARAM__LIMIT_LE[135]	= 10000 $Now
+
+DRVPARAM__PARAM_NO[136]	= 3013 $Now
+DRVPARAM____ITEM_J[136]	= " 3-13  #減速時間設定" $Now
+DRVPARAM____ITEM_E[136]	= " 3-13  #Deceleration time setup" $Now
+DRVPARAM_DISP_TYPE[136]	= 0 $Now
+DRVPARAM_LIMIT_STR[136]	= "0 - 10000" $Now
+DRVPARAM__LIMIT_GE[136]	= 0 $Now
+DRVPARAM__LIMIT_LE[136]	= 10000 $Now
+
+DRVPARAM__PARAM_NO[137]	= 3014 $Now
+DRVPARAM____ITEM_J[137]	= " 3-14  #S字加減速設定" $Now
+DRVPARAM____ITEM_E[137]	= " 3-14  #Sigmoid acceleration/ deceleration time setup" $Now
+DRVPARAM_DISP_TYPE[137]	= 0 $Now
+DRVPARAM_LIMIT_STR[137]	= "0 - 1000" $Now
+DRVPARAM__LIMIT_GE[137]	= 0 $Now
+DRVPARAM__LIMIT_LE[137]	= 1000 $Now
+
+DRVPARAM__PARAM_NO[138]	= 3017 $Now
+DRVPARAM____ITEM_J[138]	= " 3-17  #速度制限選択" $Now
+DRVPARAM____ITEM_E[138]	= " 3-17  #Selection of speed limit" $Now
+DRVPARAM_DISP_TYPE[138]	= 0 $Now
+DRVPARAM_LIMIT_STR[138]	= "0 - 1" $Now
+DRVPARAM__LIMIT_GE[138]	= 0 $Now
+DRVPARAM__LIMIT_LE[138]	= 1 $Now
+
+DRVPARAM__PARAM_NO[139]	= 3021 $Now
+DRVPARAM____ITEM_J[139]	= " 3-21  #速度制限値1" $Now
+DRVPARAM____ITEM_E[139]	= " 3-21  #Speed limit value 1" $Now
+DRVPARAM_DISP_TYPE[139]	= 0 $Now
+DRVPARAM_LIMIT_STR[139]	= "0 - 20000" $Now
+DRVPARAM__LIMIT_GE[139]	= 0 $Now
+DRVPARAM__LIMIT_LE[139]	= 20000 $Now
+
+DRVPARAM__PARAM_NO[140]	= 3022 $Now
+DRVPARAM____ITEM_J[140]	= " 3-22  #速度制限値2" $Now
+DRVPARAM____ITEM_E[140]	= " 3-22  #Speed limit value 2" $Now
+DRVPARAM_DISP_TYPE[140]	= 0 $Now
+DRVPARAM_LIMIT_STR[140]	= "0 - 20000" $Now
+DRVPARAM__LIMIT_GE[140]	= 0 $Now
+DRVPARAM__LIMIT_LE[140]	= 20000 $Now
+
+DRVPARAM__PARAM_NO[141]	= 3023 $Now
+DRVPARAM____ITEM_J[141]	= " 3-23  #フィードバックスケールタイプ選択" $Now
+DRVPARAM____ITEM_E[141]	= " 3-23  #Feedback scale  selection" $Now
+DRVPARAM_DISP_TYPE[141]	= 0 $Now
+DRVPARAM_LIMIT_STR[141]	= "0 - 6" $Now
+DRVPARAM__LIMIT_GE[141]	= 0 $Now
+DRVPARAM__LIMIT_LE[141]	= 6 $Now
+
+DRVPARAM__PARAM_NO[142]	= 3024 $Now
+DRVPARAM____ITEM_J[142]	= " 3-24  #メーカ使用" $Now
+DRVPARAM____ITEM_E[142]	= " 3-24  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[142]	= 0 $Now
+DRVPARAM_LIMIT_STR[142]	= "0 - 8388608" $Now
+DRVPARAM__LIMIT_GE[142]	= 0 $Now
+DRVPARAM__LIMIT_LE[142]	= 8388608 $Now
+
+DRVPARAM__PARAM_NO[143]	= 3025 $Now
+DRVPARAM____ITEM_J[143]	= " 3-25  #メーカ使用" $Now
+DRVPARAM____ITEM_E[143]	= " 3-25  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[143]	= 0 $Now
+DRVPARAM_LIMIT_STR[143]	= "1 - 8388608" $Now
+DRVPARAM__LIMIT_GE[143]	= 1 $Now
+DRVPARAM__LIMIT_LE[143]	= 8388608 $Now
+
+DRVPARAM__PARAM_NO[144]	= 3026 $Now
+DRVPARAM____ITEM_J[144]	= " 3-26  #フィードバックスケール&CS方向反転" $Now
+DRVPARAM____ITEM_E[144]	= " 3-26  #Reversal of direction of feedback scale & CS" $Now
+DRVPARAM_DISP_TYPE[144]	= 0 $Now
+DRVPARAM_LIMIT_STR[144]	= "0 - 3" $Now
+DRVPARAM__LIMIT_GE[144]	= 0 $Now
+DRVPARAM__LIMIT_LE[144]	= 3 $Now
+
+DRVPARAM__PARAM_NO[145]	= 3027 $Now
+DRVPARAM____ITEM_J[145]	= " 3-27  #フィードバックスケールZ相断線検出無効" $Now
+DRVPARAM____ITEM_E[145]	= " 3-27  #Feedback scale Z phase disconnection detection disable" $Now
+DRVPARAM_DISP_TYPE[145]	= 0 $Now
+DRVPARAM_LIMIT_STR[145]	= "0 - 1" $Now
+DRVPARAM__LIMIT_GE[145]	= 0 $Now
+DRVPARAM__LIMIT_LE[145]	= 1 $Now
+
+DRVPARAM__PARAM_NO[146]	= 3028 $Now
+DRVPARAM____ITEM_J[146]	= " 3-28  #メーカ使用" $Now
+DRVPARAM____ITEM_E[146]	= " 3-28  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[146]	= 0 $Now
+DRVPARAM_LIMIT_STR[146]	= "1 - 134217728" $Now
+DRVPARAM__LIMIT_GE[146]	= 1 $Now
+DRVPARAM__LIMIT_LE[146]	= 134217728 $Now
+
+DRVPARAM__PARAM_NO[147]	= 3029 $Now
+DRVPARAM____ITEM_J[147]	= " 3-29  #メーカ使用" $Now
+DRVPARAM____ITEM_E[147]	= " 3-29  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[147]	= 0 $Now
+DRVPARAM_LIMIT_STR[147]	= "0 - 100" $Now
+DRVPARAM__LIMIT_GE[147]	= 0 $Now
+DRVPARAM__LIMIT_LE[147]	= 100 $Now
+
+DRVPARAM__PARAM_NO[148]	= 3032 $Now
+DRVPARAM____ITEM_J[148]	= " 3-32  #メーカ使用" $Now
+DRVPARAM____ITEM_E[148]	= " 3-32  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[148]	= 0 $Now
+DRVPARAM_LIMIT_STR[148]	= "0 - 65534" $Now
+DRVPARAM__LIMIT_GE[148]	= 0 $Now
+DRVPARAM__LIMIT_LE[148]	= 65534 $Now
+
+DRVPARAM__PARAM_NO[149]	= 4000 $Now
+DRVPARAM____ITEM_J[149]	= " 4-0   #SI1入力選択" $Now
+DRVPARAM____ITEM_E[149]	= " 4-0   #SI1 input selection" $Now
+DRVPARAM_DISP_TYPE[149]	= 0 $Now
+DRVPARAM_LIMIT_STR[149]	= "0 - 16777215" $Now
+DRVPARAM__LIMIT_GE[149]	= 0 $Now
+DRVPARAM__LIMIT_LE[149]	= 16777215 $Now
+
+DRVPARAM__PARAM_NO[150]	= 4001 $Now
+DRVPARAM____ITEM_J[150]	= " 4-1   #SI2入力選択" $Now
+DRVPARAM____ITEM_E[150]	= " 4-1   #SI2 input selection" $Now
+DRVPARAM_DISP_TYPE[150]	= 0 $Now
+DRVPARAM_LIMIT_STR[150]	= "0 - 16777215" $Now
+DRVPARAM__LIMIT_GE[150]	= 0 $Now
+DRVPARAM__LIMIT_LE[150]	= 16777215 $Now
+
+DRVPARAM__PARAM_NO[151]	= 4002 $Now
+DRVPARAM____ITEM_J[151]	= " 4-2   #SI3入力選択" $Now
+DRVPARAM____ITEM_E[151]	= " 4-2   #SI3 input selection" $Now
+DRVPARAM_DISP_TYPE[151]	= 0 $Now
+DRVPARAM_LIMIT_STR[151]	= "0 - 16777215" $Now
+DRVPARAM__LIMIT_GE[151]	= 0 $Now
+DRVPARAM__LIMIT_LE[151]	= 16777215 $Now
+
+DRVPARAM__PARAM_NO[152]	= 4003 $Now
+DRVPARAM____ITEM_J[152]	= " 4-3   #SI4入力選択" $Now
+DRVPARAM____ITEM_E[152]	= " 4-3   #SI4 input selection" $Now
+DRVPARAM_DISP_TYPE[152]	= 0 $Now
+DRVPARAM_LIMIT_STR[152]	= "0 - 16777215" $Now
+DRVPARAM__LIMIT_GE[152]	= 0 $Now
+DRVPARAM__LIMIT_LE[152]	= 16777215 $Now
+
+DRVPARAM__PARAM_NO[153]	= 4004 $Now
+DRVPARAM____ITEM_J[153]	= " 4-4   #SI5入力選択" $Now
+DRVPARAM____ITEM_E[153]	= " 4-4   #SI5 input selection" $Now
+DRVPARAM_DISP_TYPE[153]	= 0 $Now
+DRVPARAM_LIMIT_STR[153]	= "0 - 16777215" $Now
+DRVPARAM__LIMIT_GE[153]	= 0 $Now
+DRVPARAM__LIMIT_LE[153]	= 16777215 $Now
+
+DRVPARAM__PARAM_NO[154]	= 4005 $Now
+DRVPARAM____ITEM_J[154]	= " 4-5   #SI6入力選択" $Now
+DRVPARAM____ITEM_E[154]	= " 4-5   #SI6 input selection" $Now
+DRVPARAM_DISP_TYPE[154]	= 0 $Now
+DRVPARAM_LIMIT_STR[154]	= "0 - 16777215" $Now
+DRVPARAM__LIMIT_GE[154]	= 0 $Now
+DRVPARAM__LIMIT_LE[154]	= 16777215 $Now
+
+DRVPARAM__PARAM_NO[155]	= 4006 $Now
+DRVPARAM____ITEM_J[155]	= " 4-6   #SI7入力選択" $Now
+DRVPARAM____ITEM_E[155]	= " 4-6   #SI7 input selection" $Now
+DRVPARAM_DISP_TYPE[155]	= 0 $Now
+DRVPARAM_LIMIT_STR[155]	= "0 - 16777215" $Now
+DRVPARAM__LIMIT_GE[155]	= 0 $Now
+DRVPARAM__LIMIT_LE[155]	= 16777215 $Now
+
+DRVPARAM__PARAM_NO[156]	= 4007 $Now
+DRVPARAM____ITEM_J[156]	= " 4-7   #SI8入力選択" $Now
+DRVPARAM____ITEM_E[156]	= " 4-7   #SI8 input selection" $Now
+DRVPARAM_DISP_TYPE[156]	= 0 $Now
+DRVPARAM_LIMIT_STR[156]	= "0 - 16777215" $Now
+DRVPARAM__LIMIT_GE[156]	= 0 $Now
+DRVPARAM__LIMIT_LE[156]	= 16777215 $Now
+
+DRVPARAM__PARAM_NO[157]	= 4010 $Now
+DRVPARAM____ITEM_J[157]	= " 4-10  #SO1出力選択" $Now
+DRVPARAM____ITEM_E[157]	= " 4-10  #SO1 output selection" $Now
+DRVPARAM_DISP_TYPE[157]	= 0 $Now
+DRVPARAM_LIMIT_STR[157]	= "0 - 16777215" $Now
+DRVPARAM__LIMIT_GE[157]	= 0 $Now
+DRVPARAM__LIMIT_LE[157]	= 16777215 $Now
+
+DRVPARAM__PARAM_NO[158]	= 4011 $Now
+DRVPARAM____ITEM_J[158]	= " 4-11  #SO2出力選択" $Now
+DRVPARAM____ITEM_E[158]	= " 4-11  #SO2 output selection" $Now
+DRVPARAM_DISP_TYPE[158]	= 0 $Now
+DRVPARAM_LIMIT_STR[158]	= "0 - 16777215" $Now
+DRVPARAM__LIMIT_GE[158]	= 0 $Now
+DRVPARAM__LIMIT_LE[158]	= 16777215 $Now
+
+DRVPARAM__PARAM_NO[159]	= 4012 $Now
+DRVPARAM____ITEM_J[159]	= " 4-12  #SO3出力選択" $Now
+DRVPARAM____ITEM_E[159]	= " 4-12  #SO3 output selection" $Now
+DRVPARAM_DISP_TYPE[159]	= 0 $Now
+DRVPARAM_LIMIT_STR[159]	= "0 - 16777215" $Now
+DRVPARAM__LIMIT_GE[159]	= 0 $Now
+DRVPARAM__LIMIT_LE[159]	= 16777215 $Now
+
+DRVPARAM__PARAM_NO[160]	= 4016 $Now
+DRVPARAM____ITEM_J[160]	= " 4-16  #アナログモニタ1種類" $Now
+DRVPARAM____ITEM_E[160]	= " 4-16  #Type of analog monitor 1" $Now
+DRVPARAM_DISP_TYPE[160]	= 0 $Now
+DRVPARAM_LIMIT_STR[160]	= "0 - 28" $Now
+DRVPARAM__LIMIT_GE[160]	= 0 $Now
+DRVPARAM__LIMIT_LE[160]	= 28 $Now
+
+DRVPARAM__PARAM_NO[161]	= 4017 $Now
+DRVPARAM____ITEM_J[161]	= " 4-17  #アナログモニタ1出力ゲイン" $Now
+DRVPARAM____ITEM_E[161]	= " 4-17  #Analog monitor 1 output gain" $Now
+DRVPARAM_DISP_TYPE[161]	= 0 $Now
+DRVPARAM_LIMIT_STR[161]	= "0 - 214748364" $Now
+DRVPARAM__LIMIT_GE[161]	= 0 $Now
+DRVPARAM__LIMIT_LE[161]	= 214748364 $Now
+
+DRVPARAM__PARAM_NO[162]	= 4018 $Now
+DRVPARAM____ITEM_J[162]	= " 4-18  #アナログモニタ2種類" $Now
+DRVPARAM____ITEM_E[162]	= " 4-18  #Type of analog monitor 2" $Now
+DRVPARAM_DISP_TYPE[162]	= 0 $Now
+DRVPARAM_LIMIT_STR[162]	= "0 - 28" $Now
+DRVPARAM__LIMIT_GE[162]	= 0 $Now
+DRVPARAM__LIMIT_LE[162]	= 28 $Now
+
+DRVPARAM__PARAM_NO[163]	= 4019 $Now
+DRVPARAM____ITEM_J[163]	= " 4-19  #アナログモニタ2出力ゲイン" $Now
+DRVPARAM____ITEM_E[163]	= " 4-19  #Analog monitor 2 output gain" $Now
+DRVPARAM_DISP_TYPE[163]	= 0 $Now
+DRVPARAM_LIMIT_STR[163]	= "0 - 214748364" $Now
+DRVPARAM__LIMIT_GE[163]	= 0 $Now
+DRVPARAM__LIMIT_LE[163]	= 214748364 $Now
+
+DRVPARAM__PARAM_NO[164]	= 4021 $Now
+DRVPARAM____ITEM_J[164]	= " 4-21  #アナログモニタ出力設定" $Now
+DRVPARAM____ITEM_E[164]	= " 4-21  #Analog monitor output setup" $Now
+DRVPARAM_DISP_TYPE[164]	= 0 $Now
+DRVPARAM_LIMIT_STR[164]	= "0 - 2" $Now
+DRVPARAM__LIMIT_GE[164]	= 0 $Now
+DRVPARAM__LIMIT_LE[164]	= 2 $Now
+
+DRVPARAM__PARAM_NO[165]	= 4022 $Now
+DRVPARAM____ITEM_J[165]	= " 4-22  #メーカ使用" $Now
+DRVPARAM____ITEM_E[165]	= " 4-22  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[165]	= 0 $Now
+DRVPARAM_LIMIT_STR[165]	= "-5578 - 5578" $Now
+DRVPARAM__LIMIT_GE[165]	= -5578 $Now
+DRVPARAM__LIMIT_LE[165]	= 5578 $Now
+
+DRVPARAM__PARAM_NO[166]	= 4023 $Now
+DRVPARAM____ITEM_J[166]	= " 4-23  #メーカ使用" $Now
+DRVPARAM____ITEM_E[166]	= " 4-23  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[166]	= 0 $Now
+DRVPARAM_LIMIT_STR[166]	= "0 - 6400" $Now
+DRVPARAM__LIMIT_GE[166]	= 0 $Now
+DRVPARAM__LIMIT_LE[166]	= 6400 $Now
+
+DRVPARAM__PARAM_NO[167]	= 4024 $Now
+DRVPARAM____ITEM_J[167]	= " 4-24  #メーカ使用" $Now
+DRVPARAM____ITEM_E[167]	= " 4-24  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[167]	= 0 $Now
+DRVPARAM_LIMIT_STR[167]	= "0 - 100" $Now
+DRVPARAM__LIMIT_GE[167]	= 0 $Now
+DRVPARAM__LIMIT_LE[167]	= 100 $Now
+
+DRVPARAM__PARAM_NO[168]	= 4031 $Now
+DRVPARAM____ITEM_J[168]	= " 4-31  #位置決め完了範囲" $Now
+DRVPARAM____ITEM_E[168]	= " 4-31  #Positioning complete (In-position) range" $Now
+DRVPARAM_DISP_TYPE[168]	= 0 $Now
+DRVPARAM_LIMIT_STR[168]	= "0 - 2097152" $Now
+DRVPARAM__LIMIT_GE[168]	= 0 $Now
+DRVPARAM__LIMIT_LE[168]	= 2097152 $Now
+
+DRVPARAM__PARAM_NO[169]	= 4032 $Now
+DRVPARAM____ITEM_J[169]	= " 4-32  #位置決め完了出力設定" $Now
+DRVPARAM____ITEM_E[169]	= " 4-32  #Positioning complete (In-position) output setup" $Now
+DRVPARAM_DISP_TYPE[169]	= 0 $Now
+DRVPARAM_LIMIT_STR[169]	= "0 - 10" $Now
+DRVPARAM__LIMIT_GE[169]	= 0 $Now
+DRVPARAM__LIMIT_LE[169]	= 10 $Now
+
+DRVPARAM__PARAM_NO[170]	= 4033 $Now
+DRVPARAM____ITEM_J[170]	= " 4-33  #INPホールド時間" $Now
+DRVPARAM____ITEM_E[170]	= " 4-33  #INP hold time" $Now
+DRVPARAM_DISP_TYPE[170]	= 0 $Now
+DRVPARAM_LIMIT_STR[170]	= "0 - 30000" $Now
+DRVPARAM__LIMIT_GE[170]	= 0 $Now
+DRVPARAM__LIMIT_LE[170]	= 30000 $Now
+
+DRVPARAM__PARAM_NO[171]	= 4034 $Now
+DRVPARAM____ITEM_J[171]	= " 4-34  #ゼロ速度" $Now
+DRVPARAM____ITEM_E[171]	= " 4-34  #Zero-speed" $Now
+DRVPARAM_DISP_TYPE[171]	= 0 $Now
+DRVPARAM_LIMIT_STR[171]	= "10 - 20000" $Now
+DRVPARAM__LIMIT_GE[171]	= 10 $Now
+DRVPARAM__LIMIT_LE[171]	= 20000 $Now
+
+DRVPARAM__PARAM_NO[172]	= 4035 $Now
+DRVPARAM____ITEM_J[172]	= " 4-35  #速度一致幅" $Now
+DRVPARAM____ITEM_E[172]	= " 4-35  #Speed coincidence range" $Now
+DRVPARAM_DISP_TYPE[172]	= 0 $Now
+DRVPARAM_LIMIT_STR[172]	= "10 - 20000" $Now
+DRVPARAM__LIMIT_GE[172]	= 10 $Now
+DRVPARAM__LIMIT_LE[172]	= 20000 $Now
+
+DRVPARAM__PARAM_NO[173]	= 4036 $Now
+DRVPARAM____ITEM_J[173]	= " 4-36  #到達速度" $Now
+DRVPARAM____ITEM_E[173]	= " 4-36  #At-speed (Speed arrival)" $Now
+DRVPARAM_DISP_TYPE[173]	= 0 $Now
+DRVPARAM_LIMIT_STR[173]	= "10 - 20000" $Now
+DRVPARAM__LIMIT_GE[173]	= 10 $Now
+DRVPARAM__LIMIT_LE[173]	= 20000 $Now
+
+DRVPARAM__PARAM_NO[174]	= 4037 $Now
+DRVPARAM____ITEM_J[174]	= " 4-37  #停止時メカブレーキ動作設定" $Now
+DRVPARAM____ITEM_E[174]	= " 4-37  #Mechanical brake action at stalling setup" $Now
+DRVPARAM_DISP_TYPE[174]	= 0 $Now
+DRVPARAM_LIMIT_STR[174]	= "0 - 10000" $Now
+DRVPARAM__LIMIT_GE[174]	= 0 $Now
+DRVPARAM__LIMIT_LE[174]	= 10000 $Now
+
+DRVPARAM__PARAM_NO[175]	= 4038 $Now
+DRVPARAM____ITEM_J[175]	= " 4-38  #動作時メカブレーキ動作設定" $Now
+DRVPARAM____ITEM_E[175]	= " 4-38  #Mechanical brake action at running setup" $Now
+DRVPARAM_DISP_TYPE[175]	= 0 $Now
+DRVPARAM_LIMIT_STR[175]	= "0 - 32000" $Now
+DRVPARAM__LIMIT_GE[175]	= 0 $Now
+DRVPARAM__LIMIT_LE[175]	= 32000 $Now
+
+DRVPARAM__PARAM_NO[176]	= 4039 $Now
+DRVPARAM____ITEM_J[176]	= " 4-39  #ブレーキ解除速度設定" $Now
+DRVPARAM____ITEM_E[176]	= " 4-39  #Brake release speed setup" $Now
+DRVPARAM_DISP_TYPE[176]	= 0 $Now
+DRVPARAM_LIMIT_STR[176]	= "30 - 3000" $Now
+DRVPARAM__LIMIT_GE[176]	= 30 $Now
+DRVPARAM__LIMIT_LE[176]	= 3000 $Now
+
+DRVPARAM__PARAM_NO[177]	= 4040 $Now
+DRVPARAM____ITEM_J[177]	= " 4-40  #警告出力選択1" $Now
+DRVPARAM____ITEM_E[177]	= " 4-40  #Selection of alarm output 1" $Now
+DRVPARAM_DISP_TYPE[177]	= 0 $Now
+DRVPARAM_LIMIT_STR[177]	= "0 - 40" $Now
+DRVPARAM__LIMIT_GE[177]	= 0 $Now
+DRVPARAM__LIMIT_LE[177]	= 40 $Now
+
+DRVPARAM__PARAM_NO[178]	= 4041 $Now
+DRVPARAM____ITEM_J[178]	= " 4-41  #警告出力選択2" $Now
+DRVPARAM____ITEM_E[178]	= " 4-41  #Selection of alarm output 2" $Now
+DRVPARAM_DISP_TYPE[178]	= 0 $Now
+DRVPARAM_LIMIT_STR[178]	= "0 - 40" $Now
+DRVPARAM__LIMIT_GE[178]	= 0 $Now
+DRVPARAM__LIMIT_LE[178]	= 40 $Now
+
+DRVPARAM__PARAM_NO[179]	= 4042 $Now
+DRVPARAM____ITEM_J[179]	= " 4-42  #第2位置決め完了範囲" $Now
+DRVPARAM____ITEM_E[179]	= " 4-42  #2nd Positioning complete (In-position) range" $Now
+DRVPARAM_DISP_TYPE[179]	= 0 $Now
+DRVPARAM_LIMIT_STR[179]	= "0 - 2097152" $Now
+DRVPARAM__LIMIT_GE[179]	= 0 $Now
+DRVPARAM__LIMIT_LE[179]	= 2097152 $Now
+
+DRVPARAM__PARAM_NO[180]	= 4044 $Now
+DRVPARAM____ITEM_J[180]	= " 4-44  #位置コンペア出力パルス幅設定" $Now
+DRVPARAM____ITEM_E[180]	= " 4-44  #Position comparison output pulse width setting" $Now
+DRVPARAM_DISP_TYPE[180]	= 0 $Now
+DRVPARAM_LIMIT_STR[180]	= "0 - 32767" $Now
+DRVPARAM__LIMIT_GE[180]	= 0 $Now
+DRVPARAM__LIMIT_LE[180]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[181]	= 4045 $Now
+DRVPARAM____ITEM_J[181]	= " 4-45  #位置コンペア出力極性選択" $Now
+DRVPARAM____ITEM_E[181]	= " 4-45  #Position comparison output polarity selection" $Now
+DRVPARAM_DISP_TYPE[181]	= 0 $Now
+DRVPARAM_LIMIT_STR[181]	= "0 - 7" $Now
+DRVPARAM__LIMIT_GE[181]	= 0 $Now
+DRVPARAM__LIMIT_LE[181]	= 7 $Now
+
+DRVPARAM__PARAM_NO[182]	= 4047 $Now
+DRVPARAM____ITEM_J[182]	= " 4-47  #パルス出力選択" $Now
+DRVPARAM____ITEM_E[182]	= " 4-47  #Pulse output selection" $Now
+DRVPARAM_DISP_TYPE[182]	= 0 $Now
+DRVPARAM_LIMIT_STR[182]	= "0 - 1" $Now
+DRVPARAM__LIMIT_GE[182]	= 0 $Now
+DRVPARAM__LIMIT_LE[182]	= 1 $Now
+
+DRVPARAM__PARAM_NO[183]	= 4048 $Now
+DRVPARAM____ITEM_J[183]	= " 4-48  #位置コンペア値1" $Now
+DRVPARAM____ITEM_E[183]	= " 4-48  #Position comparison value 1" $Now
+DRVPARAM_DISP_TYPE[183]	= 0 $Now
+DRVPARAM_LIMIT_STR[183]	= "-2147483648 - 2147483647" $Now
+DRVPARAM__LIMIT_GE[183]	= -2147483648 $Now
+DRVPARAM__LIMIT_LE[183]	= 2147483647 $Now
+
+DRVPARAM__PARAM_NO[184]	= 4049 $Now
+DRVPARAM____ITEM_J[184]	= " 4-49  #位置コンペア値2" $Now
+DRVPARAM____ITEM_E[184]	= " 4-49  #Position comparison value 2" $Now
+DRVPARAM_DISP_TYPE[184]	= 0 $Now
+DRVPARAM_LIMIT_STR[184]	= "-2147483648 - 2147483647" $Now
+DRVPARAM__LIMIT_GE[184]	= -2147483648 $Now
+DRVPARAM__LIMIT_LE[184]	= 2147483647 $Now
+
+DRVPARAM__PARAM_NO[185]	= 4050 $Now
+DRVPARAM____ITEM_J[185]	= " 4-50  #位置コンペア値3" $Now
+DRVPARAM____ITEM_E[185]	= " 4-50  #Position comparison value 3" $Now
+DRVPARAM_DISP_TYPE[185]	= 0 $Now
+DRVPARAM_LIMIT_STR[185]	= "-2147483648 - 2147483647" $Now
+DRVPARAM__LIMIT_GE[185]	= -2147483648 $Now
+DRVPARAM__LIMIT_LE[185]	= 2147483647 $Now
+
+DRVPARAM__PARAM_NO[186]	= 4051 $Now
+DRVPARAM____ITEM_J[186]	= " 4-51  #位置コンペア値4" $Now
+DRVPARAM____ITEM_E[186]	= " 4-51  #Position comparison value 4" $Now
+DRVPARAM_DISP_TYPE[186]	= 0 $Now
+DRVPARAM_LIMIT_STR[186]	= "-2147483648 - 2147483647" $Now
+DRVPARAM__LIMIT_GE[186]	= -2147483648 $Now
+DRVPARAM__LIMIT_LE[186]	= 2147483647 $Now
+
+DRVPARAM__PARAM_NO[187]	= 4052 $Now
+DRVPARAM____ITEM_J[187]	= " 4-52  #位置コンペア値5" $Now
+DRVPARAM____ITEM_E[187]	= " 4-52  #Position comparison value 5" $Now
+DRVPARAM_DISP_TYPE[187]	= 0 $Now
+DRVPARAM_LIMIT_STR[187]	= "-2147483648 - 2147483647" $Now
+DRVPARAM__LIMIT_GE[187]	= -2147483648 $Now
+DRVPARAM__LIMIT_LE[187]	= 2147483647 $Now
+
+DRVPARAM__PARAM_NO[188]	= 4053 $Now
+DRVPARAM____ITEM_J[188]	= " 4-53  #位置コンペア値6" $Now
+DRVPARAM____ITEM_E[188]	= " 4-53  #Position comparison value 6" $Now
+DRVPARAM_DISP_TYPE[188]	= 0 $Now
+DRVPARAM_LIMIT_STR[188]	= "-2147483648 - 2147483647" $Now
+DRVPARAM__LIMIT_GE[188]	= -2147483648 $Now
+DRVPARAM__LIMIT_LE[188]	= 2147483647 $Now
+
+DRVPARAM__PARAM_NO[189]	= 4054 $Now
+DRVPARAM____ITEM_J[189]	= " 4-54  #位置コンペア値7" $Now
+DRVPARAM____ITEM_E[189]	= " 4-54  #Position comparison value 7" $Now
+DRVPARAM_DISP_TYPE[189]	= 0 $Now
+DRVPARAM_LIMIT_STR[189]	= "-2147483648 - 2147483647" $Now
+DRVPARAM__LIMIT_GE[189]	= -2147483648 $Now
+DRVPARAM__LIMIT_LE[189]	= 2147483647 $Now
+
+DRVPARAM__PARAM_NO[190]	= 4055 $Now
+DRVPARAM____ITEM_J[190]	= " 4-55  #位置コンペア値8" $Now
+DRVPARAM____ITEM_E[190]	= " 4-55  #Position comparison value 8" $Now
+DRVPARAM_DISP_TYPE[190]	= 0 $Now
+DRVPARAM_LIMIT_STR[190]	= "-2147483648 - 2147483647" $Now
+DRVPARAM__LIMIT_GE[190]	= -2147483648 $Now
+DRVPARAM__LIMIT_LE[190]	= 2147483647 $Now
+
+DRVPARAM__PARAM_NO[191]	= 4056 $Now
+DRVPARAM____ITEM_J[191]	= " 4-56  #位置コンペア出力遅延補償量" $Now
+DRVPARAM____ITEM_E[191]	= " 4-56  #Position comparison output delay compensation amount" $Now
+DRVPARAM_DISP_TYPE[191]	= 0 $Now
+DRVPARAM_LIMIT_STR[191]	= "-32768 - 32767" $Now
+DRVPARAM__LIMIT_GE[191]	= -32768 $Now
+DRVPARAM__LIMIT_LE[191]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[192]	= 4057 $Now
+DRVPARAM____ITEM_J[192]	= " 4-57  #位置コンペア出力割付け設定" $Now
+DRVPARAM____ITEM_E[192]	= " 4-57  #Position comparison output assignment setting" $Now
+DRVPARAM_DISP_TYPE[192]	= 0 $Now
+DRVPARAM_LIMIT_STR[192]	= "-2147483648 - 2147483647" $Now
+DRVPARAM__LIMIT_GE[192]	= -2147483648 $Now
+DRVPARAM__LIMIT_LE[192]	= 2147483647 $Now
+
+DRVPARAM__PARAM_NO[193]	= 5003 $Now
+DRVPARAM____ITEM_J[193]	= " 5-3   #パルス出力分周分母" $Now
+DRVPARAM____ITEM_E[193]	= " 5-3   #Denominator of pulse output division" $Now
+DRVPARAM_DISP_TYPE[193]	= 0 $Now
+DRVPARAM_LIMIT_STR[193]	= "0 - 8388608" $Now
+DRVPARAM__LIMIT_GE[193]	= 0 $Now
+DRVPARAM__LIMIT_LE[193]	= 8388608 $Now
+
+DRVPARAM__PARAM_NO[194]	= 5004 $Now
+DRVPARAM____ITEM_J[194]	= " 5-4   #駆動禁止入力設定" $Now
+DRVPARAM____ITEM_E[194]	= " 5-4   #Over-travel inhibit input setup" $Now
+DRVPARAM_DISP_TYPE[194]	= 0 $Now
+DRVPARAM_LIMIT_STR[194]	= "0 - 2" $Now
+DRVPARAM__LIMIT_GE[194]	= 0 $Now
+DRVPARAM__LIMIT_LE[194]	= 2 $Now
+
+DRVPARAM__PARAM_NO[195]	= 5005 $Now
+DRVPARAM____ITEM_J[195]	= " 5-5   #駆動禁止時シーケンス" $Now
+DRVPARAM____ITEM_E[195]	= " 5-5   #Sequence at over-travel inhibit" $Now
+DRVPARAM_DISP_TYPE[195]	= 0 $Now
+DRVPARAM_LIMIT_STR[195]	= "0 - 2" $Now
+DRVPARAM__LIMIT_GE[195]	= 0 $Now
+DRVPARAM__LIMIT_LE[195]	= 2 $Now
+
+DRVPARAM__PARAM_NO[196]	= 5006 $Now
+DRVPARAM____ITEM_J[196]	= " 5-6   #サーボオフ時シーケンス" $Now
+DRVPARAM____ITEM_E[196]	= " 5-6   #Sequence at servo-off" $Now
+DRVPARAM_DISP_TYPE[196]	= 0 $Now
+DRVPARAM_LIMIT_STR[196]	= "0 - 9" $Now
+DRVPARAM__LIMIT_GE[196]	= 0 $Now
+DRVPARAM__LIMIT_LE[196]	= 9 $Now
+
+DRVPARAM__PARAM_NO[197]	= 5007 $Now
+DRVPARAM____ITEM_J[197]	= " 5-7   #主電源オフ時シーケンス" $Now
+DRVPARAM____ITEM_E[197]	= " 5-7   #Sequence at main power off" $Now
+DRVPARAM_DISP_TYPE[197]	= 0 $Now
+DRVPARAM_LIMIT_STR[197]	= "0 - 9" $Now
+DRVPARAM__LIMIT_GE[197]	= 0 $Now
+DRVPARAM__LIMIT_LE[197]	= 9 $Now
+
+DRVPARAM__PARAM_NO[198]	= 5008 $Now
+DRVPARAM____ITEM_J[198]	= " 5-8   #主電源オフ時LVトリップ選択" $Now
+DRVPARAM____ITEM_E[198]	= " 5-8   #LV trip selection at main power off" $Now
+DRVPARAM_DISP_TYPE[198]	= 0 $Now
+DRVPARAM_LIMIT_STR[198]	= "0 - 3" $Now
+DRVPARAM__LIMIT_GE[198]	= 0 $Now
+DRVPARAM__LIMIT_LE[198]	= 3 $Now
+
+DRVPARAM__PARAM_NO[199]	= 5009 $Now
+DRVPARAM____ITEM_J[199]	= " 5-9   #主電源オフ検出時間" $Now
+DRVPARAM____ITEM_E[199]	= " 5-9   #Detection time of main power off" $Now
+DRVPARAM_DISP_TYPE[199]	= 0 $Now
+DRVPARAM_LIMIT_STR[199]	= "20 - 2000" $Now
+DRVPARAM__LIMIT_GE[199]	= 20 $Now
+DRVPARAM__LIMIT_LE[199]	= 2000 $Now
+
+DRVPARAM__PARAM_NO[200]	= 5010 $Now
+DRVPARAM____ITEM_J[200]	= " 5-10  #アラーム時シーケンス" $Now
+DRVPARAM____ITEM_E[200]	= " 5-10  #Sequence at alarm" $Now
+DRVPARAM_DISP_TYPE[200]	= 0 $Now
+DRVPARAM_LIMIT_STR[200]	= "0 - 7" $Now
+DRVPARAM__LIMIT_GE[200]	= 0 $Now
+DRVPARAM__LIMIT_LE[200]	= 7 $Now
+
+DRVPARAM__PARAM_NO[201]	= 5011 $Now
+DRVPARAM____ITEM_J[201]	= " 5-11  #即時停止時トルク設定" $Now
+DRVPARAM____ITEM_E[201]	= " 5-11  #Torque setup for emergency stop" $Now
+DRVPARAM_DISP_TYPE[201]	= 0 $Now
+DRVPARAM_LIMIT_STR[201]	= "0 - 500" $Now
+DRVPARAM__LIMIT_GE[201]	= 0 $Now
+DRVPARAM__LIMIT_LE[201]	= 500 $Now
+
+DRVPARAM__PARAM_NO[202]	= 5012 $Now
+DRVPARAM____ITEM_J[202]	= " 5-12  #オーバーロードレベル設定" $Now
+DRVPARAM____ITEM_E[202]	= " 5-12  #Over-load level setup" $Now
+DRVPARAM_DISP_TYPE[202]	= 0 $Now
+DRVPARAM_LIMIT_STR[202]	= "0 - 500" $Now
+DRVPARAM__LIMIT_GE[202]	= 0 $Now
+DRVPARAM__LIMIT_LE[202]	= 500 $Now
+
+DRVPARAM__PARAM_NO[203]	= 5013 $Now
+DRVPARAM____ITEM_J[203]	= " 5-13  #過速度レベル設定" $Now
+DRVPARAM____ITEM_E[203]	= " 5-13  #Over-speed level setup" $Now
+DRVPARAM_DISP_TYPE[203]	= 0 $Now
+DRVPARAM_LIMIT_STR[203]	= "0 - 20000" $Now
+DRVPARAM__LIMIT_GE[203]	= 0 $Now
+DRVPARAM__LIMIT_LE[203]	= 20000 $Now
+
+DRVPARAM__PARAM_NO[204]	= 5014 $Now
+DRVPARAM____ITEM_J[204]	= " 5-14  #モータ可動範囲設定" $Now
+DRVPARAM____ITEM_E[204]	= " 5-14  #Motor working range setup" $Now
+DRVPARAM_DISP_TYPE[204]	= 0 $Now
+DRVPARAM_LIMIT_STR[204]	= "0 - 1000" $Now
+DRVPARAM__LIMIT_GE[204]	= 0 $Now
+DRVPARAM__LIMIT_LE[204]	= 1000 $Now
+
+DRVPARAM__PARAM_NO[205]	= 5015 $Now
+DRVPARAM____ITEM_J[205]	= " 5-15  #制御入力信号読込み設定" $Now
+DRVPARAM____ITEM_E[205]	= " 5-15  #Control input signal reading setup" $Now
+DRVPARAM_DISP_TYPE[205]	= 0 $Now
+DRVPARAM_LIMIT_STR[205]	= "0 - 3" $Now
+DRVPARAM__LIMIT_GE[205]	= 0 $Now
+DRVPARAM__LIMIT_LE[205]	= 3 $Now
+
+DRVPARAM__PARAM_NO[206]	= 5020 $Now
+DRVPARAM____ITEM_J[206]	= " 5-20  #位置設定単位選択" $Now
+DRVPARAM____ITEM_E[206]	= " 5-20  #Position setup unit select" $Now
+DRVPARAM_DISP_TYPE[206]	= 0 $Now
+DRVPARAM_LIMIT_STR[206]	= "0 - 1" $Now
+DRVPARAM__LIMIT_GE[206]	= 0 $Now
+DRVPARAM__LIMIT_LE[206]	= 1 $Now
+
+DRVPARAM__PARAM_NO[207]	= 5021 $Now
+DRVPARAM____ITEM_J[207]	= " 5-21  #トルクリミット選択" $Now
+DRVPARAM____ITEM_E[207]	= " 5-21  #Selection of torque limit" $Now
+DRVPARAM_DISP_TYPE[207]	= 0 $Now
+DRVPARAM_LIMIT_STR[207]	= "0 - 4" $Now
+DRVPARAM__LIMIT_GE[207]	= 0 $Now
+DRVPARAM__LIMIT_LE[207]	= 4 $Now
+
+DRVPARAM__PARAM_NO[208]	= 5022 $Now
+DRVPARAM____ITEM_J[208]	= " 5-22  #第2トルクリミット" $Now
+DRVPARAM____ITEM_E[208]	= " 5-22  #2nd torque limit" $Now
+DRVPARAM_DISP_TYPE[208]	= 0 $Now
+DRVPARAM_LIMIT_STR[208]	= "0 - 500" $Now
+DRVPARAM__LIMIT_GE[208]	= 0 $Now
+DRVPARAM__LIMIT_LE[208]	= 500 $Now
+
+DRVPARAM__PARAM_NO[209]	= 5023 $Now
+DRVPARAM____ITEM_J[209]	= " 5-23  #トルクリミット切替設定1" $Now
+DRVPARAM____ITEM_E[209]	= " 5-23  #Torque limit switching setup 1" $Now
+DRVPARAM_DISP_TYPE[209]	= 0 $Now
+DRVPARAM_LIMIT_STR[209]	= "0 - 4000" $Now
+DRVPARAM__LIMIT_GE[209]	= 0 $Now
+DRVPARAM__LIMIT_LE[209]	= 4000 $Now
+
+DRVPARAM__PARAM_NO[210]	= 5024 $Now
+DRVPARAM____ITEM_J[210]	= " 5-24  #トルクリミット切替設定2" $Now
+DRVPARAM____ITEM_E[210]	= " 5-24  #Torque limit switching setup 2" $Now
+DRVPARAM_DISP_TYPE[210]	= 0 $Now
+DRVPARAM_LIMIT_STR[210]	= "0 - 4000" $Now
+DRVPARAM__LIMIT_GE[210]	= 0 $Now
+DRVPARAM__LIMIT_LE[210]	= 4000 $Now
+
+DRVPARAM__PARAM_NO[211]	= 5025 $Now
+DRVPARAM____ITEM_J[211]	= " 5-25  #正方向トルクリミット" $Now
+DRVPARAM____ITEM_E[211]	= " 5-25  #Positive direction torque limit" $Now
+DRVPARAM_DISP_TYPE[211]	= 0 $Now
+DRVPARAM_LIMIT_STR[211]	= "0 - 500" $Now
+DRVPARAM__LIMIT_GE[211]	= 0 $Now
+DRVPARAM__LIMIT_LE[211]	= 500 $Now
+
+DRVPARAM__PARAM_NO[212]	= 5026 $Now
+DRVPARAM____ITEM_J[212]	= " 5-26  #負方向トルクリミット" $Now
+DRVPARAM____ITEM_E[212]	= " 5-26  #Negative direction torque limit" $Now
+DRVPARAM_DISP_TYPE[212]	= 0 $Now
+DRVPARAM_LIMIT_STR[212]	= "0 - 500" $Now
+DRVPARAM__LIMIT_GE[212]	= 0 $Now
+DRVPARAM__LIMIT_LE[212]	= 500 $Now
+
+DRVPARAM__PARAM_NO[213]	= 5029 $Now
+DRVPARAM____ITEM_J[213]	= " 5-29  #メーカ使用" $Now
+DRVPARAM____ITEM_E[213]	= " 5-29  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[213]	= 0 $Now
+DRVPARAM_LIMIT_STR[213]	= "0 - 7" $Now
+DRVPARAM__LIMIT_GE[213]	= 0 $Now
+DRVPARAM__LIMIT_LE[213]	= 7 $Now
+
+DRVPARAM__PARAM_NO[214]	= 5031 $Now
+DRVPARAM____ITEM_J[214]	= " 5-31  #USB軸アドレス" $Now
+DRVPARAM____ITEM_E[214]	= " 5-31  #USB axis address" $Now
+DRVPARAM_DISP_TYPE[214]	= 0 $Now
+DRVPARAM_LIMIT_STR[214]	= "0 - 127" $Now
+DRVPARAM__LIMIT_GE[214]	= 0 $Now
+DRVPARAM__LIMIT_LE[214]	= 127 $Now
+
+DRVPARAM__PARAM_NO[215]	= 5033 $Now
+DRVPARAM____ITEM_J[215]	= " 5-33  #パルス再生出力限界有効設定" $Now
+DRVPARAM____ITEM_E[215]	= " 5-33  #Pulse regenerative output limit setup" $Now
+DRVPARAM_DISP_TYPE[215]	= 0 $Now
+DRVPARAM_LIMIT_STR[215]	= "0 - 1" $Now
+DRVPARAM__LIMIT_GE[215]	= 0 $Now
+DRVPARAM__LIMIT_LE[215]	= 1 $Now
+
+DRVPARAM__PARAM_NO[216]	= 5034 $Now
+DRVPARAM____ITEM_J[216]	= " 5-34  #メーカ使用" $Now
+DRVPARAM____ITEM_E[216]	= " 5-34  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[216]	= 0 $Now
+DRVPARAM_LIMIT_STR[216]	= "0 - 4" $Now
+DRVPARAM__LIMIT_GE[216]	= 0 $Now
+DRVPARAM__LIMIT_LE[216]	= 4 $Now
+
+DRVPARAM__PARAM_NO[217]	= 5036 $Now
+DRVPARAM____ITEM_J[217]	= " 5-36  #メーカ使用" $Now
+DRVPARAM____ITEM_E[217]	= " 5-36  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[217]	= 0 $Now
+DRVPARAM_LIMIT_STR[217]	= "0 - 500" $Now
+DRVPARAM__LIMIT_GE[217]	= 0 $Now
+DRVPARAM__LIMIT_LE[217]	= 500 $Now
+
+DRVPARAM__PARAM_NO[218]	= 5045 $Now
+DRVPARAM____ITEM_J[218]	= " 5-45  #象限突起正方向補正値" $Now
+DRVPARAM____ITEM_E[218]	= " 5-45  #Quadrant glitch positive-direction compensation value" $Now
+DRVPARAM_DISP_TYPE[218]	= 0 $Now
+DRVPARAM_LIMIT_STR[218]	= "-1000 - 1000" $Now
+DRVPARAM__LIMIT_GE[218]	= -1000 $Now
+DRVPARAM__LIMIT_LE[218]	= 1000 $Now
+
+DRVPARAM__PARAM_NO[219]	= 5046 $Now
+DRVPARAM____ITEM_J[219]	= " 5-46  #象限突起負方向補正値" $Now
+DRVPARAM____ITEM_E[219]	= " 5-46  #Quadrant glitch negative-direction compensation value" $Now
+DRVPARAM_DISP_TYPE[219]	= 0 $Now
+DRVPARAM_LIMIT_STR[219]	= "-1000 - 1000" $Now
+DRVPARAM__LIMIT_GE[219]	= -1000 $Now
+DRVPARAM__LIMIT_LE[219]	= 1000 $Now
+
+DRVPARAM__PARAM_NO[220]	= 5047 $Now
+DRVPARAM____ITEM_J[220]	= " 5-47  #象限突起補償遅延時間" $Now
+DRVPARAM____ITEM_E[220]	= " 5-47  #Quadrant glitch compensation delay time" $Now
+DRVPARAM_DISP_TYPE[220]	= 0 $Now
+DRVPARAM_LIMIT_STR[220]	= "0 - 1000" $Now
+DRVPARAM__LIMIT_GE[220]	= 0 $Now
+DRVPARAM__LIMIT_LE[220]	= 1000 $Now
+
+DRVPARAM__PARAM_NO[221]	= 5048 $Now
+DRVPARAM____ITEM_J[221]	= " 5-48  #象限突起補償フィルタ設定L" $Now
+DRVPARAM____ITEM_E[221]	= " 5-48  #Quadrant glitch compensation filter setting L" $Now
+DRVPARAM_DISP_TYPE[221]	= 0 $Now
+DRVPARAM_LIMIT_STR[221]	= "0 - 6400" $Now
+DRVPARAM__LIMIT_GE[221]	= 0 $Now
+DRVPARAM__LIMIT_LE[221]	= 6400 $Now
+
+DRVPARAM__PARAM_NO[222]	= 5049 $Now
+DRVPARAM____ITEM_J[222]	= " 5-49  #象限突起補償フィルタ設定H" $Now
+DRVPARAM____ITEM_E[222]	= " 5-49  #Quadrant glitch compensation filter setting H" $Now
+DRVPARAM_DISP_TYPE[222]	= 0 $Now
+DRVPARAM_LIMIT_STR[222]	= "0 - 10000" $Now
+DRVPARAM__LIMIT_GE[222]	= 0 $Now
+DRVPARAM__LIMIT_LE[222]	= 10000 $Now
+
+DRVPARAM__PARAM_NO[223]	= 5050 $Now
+DRVPARAM____ITEM_J[223]	= " 5-50  #メーカ使用" $Now
+DRVPARAM____ITEM_E[223]	= " 5-50  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[223]	= 0 $Now
+DRVPARAM_LIMIT_STR[223]	= "-2147483648 - 2147483647" $Now
+DRVPARAM__LIMIT_GE[223]	= -2147483648 $Now
+DRVPARAM__LIMIT_LE[223]	= 2147483647 $Now
+
+DRVPARAM__PARAM_NO[224]	= 5051 $Now
+DRVPARAM____ITEM_J[224]	= " 5-51  #メーカ使用" $Now
+DRVPARAM____ITEM_E[224]	= " 5-51  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[224]	= 0 $Now
+DRVPARAM_LIMIT_STR[224]	= "-2147483648 - 2147483647" $Now
+DRVPARAM__LIMIT_GE[224]	= -2147483648 $Now
+DRVPARAM__LIMIT_LE[224]	= 2147483647 $Now
+
+DRVPARAM__PARAM_NO[225]	= 5052 $Now
+DRVPARAM____ITEM_J[225]	= " 5-52  #メーカ使用" $Now
+DRVPARAM____ITEM_E[225]	= " 5-52  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[225]	= 0 $Now
+DRVPARAM_LIMIT_STR[225]	= "-2147483648 - 2147483647" $Now
+DRVPARAM__LIMIT_GE[225]	= -2147483648 $Now
+DRVPARAM__LIMIT_LE[225]	= 2147483647 $Now
+
+DRVPARAM__PARAM_NO[226]	= 5053 $Now
+DRVPARAM____ITEM_J[226]	= " 5-53  #メーカ使用" $Now
+DRVPARAM____ITEM_E[226]	= " 5-53  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[226]	= 0 $Now
+DRVPARAM_LIMIT_STR[226]	= "-2147483648 - 2147483647" $Now
+DRVPARAM__LIMIT_GE[226]	= -2147483648 $Now
+DRVPARAM__LIMIT_LE[226]	= 2147483647 $Now
+
+DRVPARAM__PARAM_NO[227]	= 5054 $Now
+DRVPARAM____ITEM_J[227]	= " 5-54  #メーカ使用" $Now
+DRVPARAM____ITEM_E[227]	= " 5-54  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[227]	= 0 $Now
+DRVPARAM_LIMIT_STR[227]	= "-2147483648 - 2147483647" $Now
+DRVPARAM__LIMIT_GE[227]	= -2147483648 $Now
+DRVPARAM__LIMIT_LE[227]	= 2147483647 $Now
+
+DRVPARAM__PARAM_NO[228]	= 5055 $Now
+DRVPARAM____ITEM_J[228]	= " 5-55  #メーカ使用" $Now
+DRVPARAM____ITEM_E[228]	= " 5-55  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[228]	= 0 $Now
+DRVPARAM_LIMIT_STR[228]	= "-2147483648 - 2147483647" $Now
+DRVPARAM__LIMIT_GE[228]	= -2147483648 $Now
+DRVPARAM__LIMIT_LE[228]	= 2147483647 $Now
+
+DRVPARAM__PARAM_NO[229]	= 5056 $Now
+DRVPARAM____ITEM_J[229]	= " 5-56  #Slow Stop時減速時間設定" $Now
+DRVPARAM____ITEM_E[229]	= " 5-56  #Slow stop deceleration time setting" $Now
+DRVPARAM_DISP_TYPE[229]	= 0 $Now
+DRVPARAM_LIMIT_STR[229]	= "0 - 10000" $Now
+DRVPARAM__LIMIT_GE[229]	= 0 $Now
+DRVPARAM__LIMIT_LE[229]	= 10000 $Now
+
+DRVPARAM__PARAM_NO[230]	= 5057 $Now
+DRVPARAM____ITEM_J[230]	= " 5-57  #Slow Stop時S字加減速設定" $Now
+DRVPARAM____ITEM_E[230]	= " 5-57  #Slow stop S-shape acceleration and deceleration setting" $Now
+DRVPARAM_DISP_TYPE[230]	= 0 $Now
+DRVPARAM_LIMIT_STR[230]	= "0 - 1000" $Now
+DRVPARAM__LIMIT_GE[230]	= 0 $Now
+DRVPARAM__LIMIT_LE[230]	= 1000 $Now
+
+DRVPARAM__PARAM_NO[231]	= 5066 $Now
+DRVPARAM____ITEM_J[231]	= " 5-66  #劣化診断収束判定時間" $Now
+DRVPARAM____ITEM_E[231]	= " 5-66  #Deterioration diagnosis convergence judgment time" $Now
+DRVPARAM_DISP_TYPE[231]	= 0 $Now
+DRVPARAM_LIMIT_STR[231]	= "0 - 10000" $Now
+DRVPARAM__LIMIT_GE[231]	= 0 $Now
+DRVPARAM__LIMIT_LE[231]	= 10000 $Now
+
+DRVPARAM__PARAM_NO[232]	= 5067 $Now
+DRVPARAM____ITEM_J[232]	= " 5-67  #劣化診断イナーシャ比上限値" $Now
+DRVPARAM____ITEM_E[232]	= " 5-67  #Deterioration diagnosis inertia ratio upper limit" $Now
+DRVPARAM_DISP_TYPE[232]	= 0 $Now
+DRVPARAM_LIMIT_STR[232]	= "0 - 10000" $Now
+DRVPARAM__LIMIT_GE[232]	= 0 $Now
+DRVPARAM__LIMIT_LE[232]	= 10000 $Now
+
+DRVPARAM__PARAM_NO[233]	= 5068 $Now
+DRVPARAM____ITEM_J[233]	= " 5-68  #劣化診断イナーシャ比下限値" $Now
+DRVPARAM____ITEM_E[233]	= " 5-68  #Deterioration diagnosis inertia ratio lower limit" $Now
+DRVPARAM_DISP_TYPE[233]	= 0 $Now
+DRVPARAM_LIMIT_STR[233]	= "0 - 10000" $Now
+DRVPARAM__LIMIT_GE[233]	= 0 $Now
+DRVPARAM__LIMIT_LE[233]	= 10000 $Now
+
+DRVPARAM__PARAM_NO[234]	= 5069 $Now
+DRVPARAM____ITEM_J[234]	= " 5-69  #劣化診断偏荷重上限値" $Now
+DRVPARAM____ITEM_E[234]	= " 5-69  #Deterioration diagnosis unbalanced load upper limit" $Now
+DRVPARAM_DISP_TYPE[234]	= 0 $Now
+DRVPARAM_LIMIT_STR[234]	= "-1000 - 1000" $Now
+DRVPARAM__LIMIT_GE[234]	= -1000 $Now
+DRVPARAM__LIMIT_LE[234]	= 1000 $Now
+
+DRVPARAM__PARAM_NO[235]	= 5070 $Now
+DRVPARAM____ITEM_J[235]	= " 5-70  #劣化診断偏荷重下限値" $Now
+DRVPARAM____ITEM_E[235]	= " 5-70  #Deterioration diagnosis unbalanced load lower limit" $Now
+DRVPARAM_DISP_TYPE[235]	= 0 $Now
+DRVPARAM_LIMIT_STR[235]	= "-1000 - 1000" $Now
+DRVPARAM__LIMIT_GE[235]	= -1000 $Now
+DRVPARAM__LIMIT_LE[235]	= 1000 $Now
+
+DRVPARAM__PARAM_NO[236]	= 5071 $Now
+DRVPARAM____ITEM_J[236]	= " 5-71  #劣化診断動摩擦上限値" $Now
+DRVPARAM____ITEM_E[236]	= " 5-71  #Deterioration diagnosis dynamic friction upper limit" $Now
+DRVPARAM_DISP_TYPE[236]	= 0 $Now
+DRVPARAM_LIMIT_STR[236]	= "-1000 - 1000" $Now
+DRVPARAM__LIMIT_GE[236]	= -1000 $Now
+DRVPARAM__LIMIT_LE[236]	= 1000 $Now
+
+DRVPARAM__PARAM_NO[237]	= 5072 $Now
+DRVPARAM____ITEM_J[237]	= " 5-72  #劣化診断動摩擦下限値" $Now
+DRVPARAM____ITEM_E[237]	= " 5-72  #Deterioration diagnosis dynamic friction lower limit" $Now
+DRVPARAM_DISP_TYPE[237]	= 0 $Now
+DRVPARAM_LIMIT_STR[237]	= "-1000 - 1000" $Now
+DRVPARAM__LIMIT_GE[237]	= -1000 $Now
+DRVPARAM__LIMIT_LE[237]	= 1000 $Now
+
+DRVPARAM__PARAM_NO[238]	= 5073 $Now
+DRVPARAM____ITEM_J[238]	= " 5-73  #劣化診断粘性摩擦上限値" $Now
+DRVPARAM____ITEM_E[238]	= " 5-73  #Deterioration diagnosis viscous friction upper limit" $Now
+DRVPARAM_DISP_TYPE[238]	= 0 $Now
+DRVPARAM_LIMIT_STR[238]	= "0 - 10000" $Now
+DRVPARAM__LIMIT_GE[238]	= 0 $Now
+DRVPARAM__LIMIT_LE[238]	= 10000 $Now
+
+DRVPARAM__PARAM_NO[239]	= 5074 $Now
+DRVPARAM____ITEM_J[239]	= " 5-74  #劣化診断粘性摩擦下限値" $Now
+DRVPARAM____ITEM_E[239]	= " 5-74  #Deterioration diagnosis viscous friction lower limit" $Now
+DRVPARAM_DISP_TYPE[239]	= 0 $Now
+DRVPARAM_LIMIT_STR[239]	= "0 - 10000" $Now
+DRVPARAM__LIMIT_GE[239]	= 0 $Now
+DRVPARAM__LIMIT_LE[239]	= 10000 $Now
+
+DRVPARAM__PARAM_NO[240]	= 5075 $Now
+DRVPARAM____ITEM_J[240]	= " 5-75  #劣化診断速度設定" $Now
+DRVPARAM____ITEM_E[240]	= " 5-75  #Deterioration diagnosis velocity setting" $Now
+DRVPARAM_DISP_TYPE[240]	= 0 $Now
+DRVPARAM_LIMIT_STR[240]	= "-20000 - 20000" $Now
+DRVPARAM__LIMIT_GE[240]	= -20000 $Now
+DRVPARAM__LIMIT_LE[240]	= 20000 $Now
+
+DRVPARAM__PARAM_NO[241]	= 5076 $Now
+DRVPARAM____ITEM_J[241]	= " 5-76  #劣化診断トルク平均時間" $Now
+DRVPARAM____ITEM_E[241]	= " 5-76  #Deterioration diagnosis torque average time" $Now
+DRVPARAM_DISP_TYPE[241]	= 0 $Now
+DRVPARAM_LIMIT_STR[241]	= "0 - 10000" $Now
+DRVPARAM__LIMIT_GE[241]	= 0 $Now
+DRVPARAM__LIMIT_LE[241]	= 10000 $Now
+
+DRVPARAM__PARAM_NO[242]	= 5077 $Now
+DRVPARAM____ITEM_J[242]	= " 5-77  #劣化診断トルク上限値" $Now
+DRVPARAM____ITEM_E[242]	= " 5-77  #Deterioration diagnosis torque upper limit" $Now
+DRVPARAM_DISP_TYPE[242]	= 0 $Now
+DRVPARAM_LIMIT_STR[242]	= "-1000 - 1000" $Now
+DRVPARAM__LIMIT_GE[242]	= -1000 $Now
+DRVPARAM__LIMIT_LE[242]	= 1000 $Now
+
+DRVPARAM__PARAM_NO[243]	= 5078 $Now
+DRVPARAM____ITEM_J[243]	= " 5-78  #劣化診断トルク下限値" $Now
+DRVPARAM____ITEM_E[243]	= " 5-78  #Deterioration diagnosis torque lower limit" $Now
+DRVPARAM_DISP_TYPE[243]	= 0 $Now
+DRVPARAM_LIMIT_STR[243]	= "-1000 - 1000" $Now
+DRVPARAM__LIMIT_GE[243]	= -1000 $Now
+DRVPARAM__LIMIT_LE[243]	= 1000 $Now
+
+DRVPARAM__PARAM_NO[244]	= 6002 $Now
+DRVPARAM____ITEM_J[244]	= " 6-2   #速度偏差過大設定" $Now
+DRVPARAM____ITEM_E[244]	= " 6-2   #Velocity deviation excess setup" $Now
+DRVPARAM_DISP_TYPE[244]	= 0 $Now
+DRVPARAM_LIMIT_STR[244]	= "0 - 20000" $Now
+DRVPARAM__LIMIT_GE[244]	= 0 $Now
+DRVPARAM__LIMIT_LE[244]	= 20000 $Now
+
+DRVPARAM__PARAM_NO[245]	= 6005 $Now
+DRVPARAM____ITEM_J[245]	= " 6-5   #位置第3ゲイン有効時間" $Now
+DRVPARAM____ITEM_E[245]	= " 6-5   #Position 3rd gain valid time" $Now
+DRVPARAM_DISP_TYPE[245]	= 0 $Now
+DRVPARAM_LIMIT_STR[245]	= "0 - 10000" $Now
+DRVPARAM__LIMIT_GE[245]	= 0 $Now
+DRVPARAM__LIMIT_LE[245]	= 10000 $Now
+
+DRVPARAM__PARAM_NO[246]	= 6006 $Now
+DRVPARAM____ITEM_J[246]	= " 6-6   #位置第3ゲイン倍率" $Now
+DRVPARAM____ITEM_E[246]	= " 6-6   #Position 3rd gain scale factor" $Now
+DRVPARAM_DISP_TYPE[246]	= 0 $Now
+DRVPARAM_LIMIT_STR[246]	= "50 - 1000" $Now
+DRVPARAM__LIMIT_GE[246]	= 50 $Now
+DRVPARAM__LIMIT_LE[246]	= 1000 $Now
+
+DRVPARAM__PARAM_NO[247]	= 6007 $Now
+DRVPARAM____ITEM_J[247]	= " 6-7   #トルク指令加算値" $Now
+DRVPARAM____ITEM_E[247]	= " 6-7   #Torque command additional value" $Now
+DRVPARAM_DISP_TYPE[247]	= 0 $Now
+DRVPARAM_LIMIT_STR[247]	= "-100 - 100" $Now
+DRVPARAM__LIMIT_GE[247]	= -100 $Now
+DRVPARAM__LIMIT_LE[247]	= 100 $Now
+
+DRVPARAM__PARAM_NO[248]	= 6008 $Now
+DRVPARAM____ITEM_J[248]	= " 6-8   #正方向トルク補償値" $Now
+DRVPARAM____ITEM_E[248]	= " 6-8   #Positive direction torque compensation value" $Now
+DRVPARAM_DISP_TYPE[248]	= 0 $Now
+DRVPARAM_LIMIT_STR[248]	= "-100 - 100" $Now
+DRVPARAM__LIMIT_GE[248]	= -100 $Now
+DRVPARAM__LIMIT_LE[248]	= 100 $Now
+
+DRVPARAM__PARAM_NO[249]	= 6009 $Now
+DRVPARAM____ITEM_J[249]	= " 6-9   #負方向トルク補償値" $Now
+DRVPARAM____ITEM_E[249]	= " 6-9   #Negative direction torque compensation value" $Now
+DRVPARAM_DISP_TYPE[249]	= 0 $Now
+DRVPARAM_LIMIT_STR[249]	= "-100 - 100" $Now
+DRVPARAM__LIMIT_GE[249]	= -100 $Now
+DRVPARAM__LIMIT_LE[249]	= 100 $Now
+
+DRVPARAM__PARAM_NO[250]	= 6010 $Now
+DRVPARAM____ITEM_J[250]	= " 6-10  #機能拡張設定" $Now
+DRVPARAM____ITEM_E[250]	= " 6-10  #Function expansion setup" $Now
+DRVPARAM_DISP_TYPE[250]	= 0 $Now
+DRVPARAM_LIMIT_STR[250]	= "-32768 - 32767" $Now
+DRVPARAM__LIMIT_GE[250]	= -32768 $Now
+DRVPARAM__LIMIT_LE[250]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[251]	= 6011 $Now
+DRVPARAM____ITEM_J[251]	= " 6-11  #メーカ使用" $Now
+DRVPARAM____ITEM_E[251]	= " 6-11  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[251]	= 0 $Now
+DRVPARAM_LIMIT_STR[251]	= "10 - 100" $Now
+DRVPARAM__LIMIT_GE[251]	= 10 $Now
+DRVPARAM__LIMIT_LE[251]	= 100 $Now
+
+DRVPARAM__PARAM_NO[252]	= 6014 $Now
+DRVPARAM____ITEM_J[252]	= " 6-14  #アラーム時即時停止時間" $Now
+DRVPARAM____ITEM_E[252]	= " 6-14  #Emergency stop time at alarm" $Now
+DRVPARAM_DISP_TYPE[252]	= 0 $Now
+DRVPARAM_LIMIT_STR[252]	= "0 - 1000" $Now
+DRVPARAM__LIMIT_GE[252]	= 0 $Now
+DRVPARAM__LIMIT_LE[252]	= 1000 $Now
+
+DRVPARAM__PARAM_NO[253]	= 6015 $Now
+DRVPARAM____ITEM_J[253]	= " 6-15  #第2過速度レベル設定" $Now
+DRVPARAM____ITEM_E[253]	= " 6-15  #2nd over-speed level setup" $Now
+DRVPARAM_DISP_TYPE[253]	= 0 $Now
+DRVPARAM_LIMIT_STR[253]	= "0 - 20000" $Now
+DRVPARAM__LIMIT_GE[253]	= 0 $Now
+DRVPARAM__LIMIT_LE[253]	= 20000 $Now
+
+DRVPARAM__PARAM_NO[254]	= 6018 $Now
+DRVPARAM____ITEM_J[254]	= " 6-18  #電源投入ウェイト時間" $Now
+DRVPARAM____ITEM_E[254]	= " 6-18  #Power-up wait time" $Now
+DRVPARAM_DISP_TYPE[254]	= 0 $Now
+DRVPARAM_LIMIT_STR[254]	= "0 - 100" $Now
+DRVPARAM__LIMIT_GE[254]	= 0 $Now
+DRVPARAM__LIMIT_LE[254]	= 100 $Now
+
+DRVPARAM__PARAM_NO[255]	= 6019 $Now
+DRVPARAM____ITEM_J[255]	= " 6-19  #メーカ使用" $Now
+DRVPARAM____ITEM_E[255]	= " 6-19  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[255]	= 0 $Now
+DRVPARAM_LIMIT_STR[255]	= "0 - 32767" $Now
+DRVPARAM__LIMIT_GE[255]	= 0 $Now
+DRVPARAM__LIMIT_LE[255]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[256]	= 6020 $Now
+DRVPARAM____ITEM_J[256]	= " 6-20  #メーカ使用" $Now
+DRVPARAM____ITEM_E[256]	= " 6-20  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[256]	= 0 $Now
+DRVPARAM_LIMIT_STR[256]	= "0 - 400" $Now
+DRVPARAM__LIMIT_GE[256]	= 0 $Now
+DRVPARAM__LIMIT_LE[256]	= 400 $Now
+
+DRVPARAM__PARAM_NO[257]	= 6021 $Now
+DRVPARAM____ITEM_J[257]	= " 6-21  #メーカ使用" $Now
+DRVPARAM____ITEM_E[257]	= " 6-21  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[257]	= 0 $Now
+DRVPARAM_LIMIT_STR[257]	= "0 - 268435456" $Now
+DRVPARAM__LIMIT_GE[257]	= 0 $Now
+DRVPARAM__LIMIT_LE[257]	= 268435456 $Now
+
+DRVPARAM__PARAM_NO[258]	= 6022 $Now
+DRVPARAM____ITEM_J[258]	= " 6-22  #AB相フィードバックスケールパルス出力方法選択" $Now
+DRVPARAM____ITEM_E[258]	= " 6-22  #A, B phase feedback scale pulse output method selection" $Now
+DRVPARAM_DISP_TYPE[258]	= 0 $Now
+DRVPARAM_LIMIT_STR[258]	= "0 - 1" $Now
+DRVPARAM__LIMIT_GE[258]	= 0 $Now
+DRVPARAM__LIMIT_LE[258]	= 1 $Now
+
+DRVPARAM__PARAM_NO[259]	= 6023 $Now
+DRVPARAM____ITEM_J[259]	= " 6-23  #負荷変動補償ゲイン" $Now
+DRVPARAM____ITEM_E[259]	= " 6-23  #Load change compensation gain" $Now
+DRVPARAM_DISP_TYPE[259]	= 0 $Now
+DRVPARAM_LIMIT_STR[259]	= "-100 - 100" $Now
+DRVPARAM__LIMIT_GE[259]	= -100 $Now
+DRVPARAM__LIMIT_LE[259]	= 100 $Now
+
+DRVPARAM__PARAM_NO[260]	= 6024 $Now
+DRVPARAM____ITEM_J[260]	= " 6-24  #負荷変動補償フィルタ" $Now
+DRVPARAM____ITEM_E[260]	= " 6-24  #Load change compensation filter" $Now
+DRVPARAM_DISP_TYPE[260]	= 0 $Now
+DRVPARAM_LIMIT_STR[260]	= "10 - 2500" $Now
+DRVPARAM__LIMIT_GE[260]	= 10 $Now
+DRVPARAM__LIMIT_LE[260]	= 2500 $Now
+
+DRVPARAM__PARAM_NO[261]	= 6027 $Now
+DRVPARAM____ITEM_J[261]	= " 6-27  #警告ラッチ状態設定" $Now
+DRVPARAM____ITEM_E[261]	= " 6-27  #Warning latch state setup" $Now
+DRVPARAM_DISP_TYPE[261]	= 0 $Now
+DRVPARAM_LIMIT_STR[261]	= "0 - 3" $Now
+DRVPARAM__LIMIT_GE[261]	= 0 $Now
+DRVPARAM__LIMIT_LE[261]	= 3 $Now
+
+DRVPARAM__PARAM_NO[262]	= 6030 $Now
+DRVPARAM____ITEM_J[262]	= " 6-30  #メーカ使用" $Now
+DRVPARAM____ITEM_E[262]	= " 6-30  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[262]	= 0 $Now
+DRVPARAM_LIMIT_STR[262]	= "0 - 1" $Now
+DRVPARAM__LIMIT_GE[262]	= 0 $Now
+DRVPARAM__LIMIT_LE[262]	= 1 $Now
+
+DRVPARAM__PARAM_NO[263]	= 6031 $Now
+DRVPARAM____ITEM_J[263]	= " 6-31  #リアルタイムオートチューニング推定速度" $Now
+DRVPARAM____ITEM_E[263]	= " 6-31  #Real time auto tuning estimation speed" $Now
+DRVPARAM_DISP_TYPE[263]	= 0 $Now
+DRVPARAM_LIMIT_STR[263]	= "0 - 3" $Now
+DRVPARAM__LIMIT_GE[263]	= 0 $Now
+DRVPARAM__LIMIT_LE[263]	= 3 $Now
+
+DRVPARAM__PARAM_NO[264]	= 6032 $Now
+DRVPARAM____ITEM_J[264]	= " 6-32  #リアルタイムオートチューニングカスタム設定" $Now
+DRVPARAM____ITEM_E[264]	= " 6-32  #Real time auto tuning custom setup" $Now
+DRVPARAM_DISP_TYPE[264]	= 0 $Now
+DRVPARAM_LIMIT_STR[264]	= "-32768 - 32767" $Now
+DRVPARAM__LIMIT_GE[264]	= -32768 $Now
+DRVPARAM__LIMIT_LE[264]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[265]	= 6034 $Now
+DRVPARAM____ITEM_J[265]	= " 6-34  #メーカ使用" $Now
+DRVPARAM____ITEM_E[265]	= " 6-34  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[265]	= 0 $Now
+DRVPARAM_LIMIT_STR[265]	= "0 - 30000" $Now
+DRVPARAM__LIMIT_GE[265]	= 0 $Now
+DRVPARAM__LIMIT_LE[265]	= 30000 $Now
+
+DRVPARAM__PARAM_NO[266]	= 6035 $Now
+DRVPARAM____ITEM_J[266]	= " 6-35  #メーカ使用" $Now
+DRVPARAM____ITEM_E[266]	= " 6-35  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[266]	= 0 $Now
+DRVPARAM_LIMIT_STR[266]	= "0 - 32000" $Now
+DRVPARAM__LIMIT_GE[266]	= 0 $Now
+DRVPARAM__LIMIT_LE[266]	= 32000 $Now
+
+DRVPARAM__PARAM_NO[267]	= 6036 $Now
+DRVPARAM____ITEM_J[267]	= " 6-36  #ダイナミックブレーキ操作入力設定" $Now
+DRVPARAM____ITEM_E[267]	= " 6-36  #Dynamic brake operation input setup" $Now
+DRVPARAM_DISP_TYPE[267]	= 0 $Now
+DRVPARAM_LIMIT_STR[267]	= "0 - 1" $Now
+DRVPARAM__LIMIT_GE[267]	= 0 $Now
+DRVPARAM__LIMIT_LE[267]	= 1 $Now
+
+DRVPARAM__PARAM_NO[268]	= 6037 $Now
+DRVPARAM____ITEM_J[268]	= " 6-37  #発振検出レベル" $Now
+DRVPARAM____ITEM_E[268]	= " 6-37  #Oscillation detecting level" $Now
+DRVPARAM_DISP_TYPE[268]	= 0 $Now
+DRVPARAM_LIMIT_STR[268]	= "0 - 1000" $Now
+DRVPARAM__LIMIT_GE[268]	= 0 $Now
+DRVPARAM__LIMIT_LE[268]	= 1000 $Now
+
+DRVPARAM__PARAM_NO[269]	= 6038 $Now
+DRVPARAM____ITEM_J[269]	= " 6-38  #警告マスク設定" $Now
+DRVPARAM____ITEM_E[269]	= " 6-38  #Warning mask setup" $Now
+DRVPARAM_DISP_TYPE[269]	= 0 $Now
+DRVPARAM_LIMIT_STR[269]	= "-32768 - 32767" $Now
+DRVPARAM__LIMIT_GE[269]	= -32768 $Now
+DRVPARAM__LIMIT_LE[269]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[270]	= 6039 $Now
+DRVPARAM____ITEM_J[270]	= " 6-39  #警告マスク設定2" $Now
+DRVPARAM____ITEM_E[270]	= " 6-39  #Warning mask setup 2" $Now
+DRVPARAM_DISP_TYPE[270]	= 0 $Now
+DRVPARAM_LIMIT_STR[270]	= "-32768 - 32767" $Now
+DRVPARAM__LIMIT_GE[270]	= -32768 $Now
+DRVPARAM__LIMIT_LE[270]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[271]	= 6041 $Now
+DRVPARAM____ITEM_J[271]	= " 6-41  #第1制振深さ" $Now
+DRVPARAM____ITEM_E[271]	= " 6-41  #1st damping depth" $Now
+DRVPARAM_DISP_TYPE[271]	= 0 $Now
+DRVPARAM_LIMIT_STR[271]	= "0 - 1000" $Now
+DRVPARAM__LIMIT_GE[271]	= 0 $Now
+DRVPARAM__LIMIT_LE[271]	= 1000 $Now
+
+DRVPARAM__PARAM_NO[272]	= 6042 $Now
+DRVPARAM____ITEM_J[272]	= " 6-42  #2段トルクフィルタ時定数" $Now
+DRVPARAM____ITEM_E[272]	= " 6-42  #Two-stage torque filter time constant" $Now
+DRVPARAM_DISP_TYPE[272]	= 0 $Now
+DRVPARAM_LIMIT_STR[272]	= "0 - 2500" $Now
+DRVPARAM__LIMIT_GE[272]	= 0 $Now
+DRVPARAM__LIMIT_LE[272]	= 2500 $Now
+
+DRVPARAM__PARAM_NO[273]	= 6043 $Now
+DRVPARAM____ITEM_J[273]	= " 6-43  #2段トルクフィルタ減衰項" $Now
+DRVPARAM____ITEM_E[273]	= " 6-43  #Two-stage torque filter attenuation term" $Now
+DRVPARAM_DISP_TYPE[273]	= 0 $Now
+DRVPARAM_LIMIT_STR[273]	= "0 - 1000" $Now
+DRVPARAM__LIMIT_GE[273]	= 0 $Now
+DRVPARAM__LIMIT_LE[273]	= 1000 $Now
+
+DRVPARAM__PARAM_NO[274]	= 6047 $Now
+DRVPARAM____ITEM_J[274]	= " 6-47  #機能拡張設定2" $Now
+DRVPARAM____ITEM_E[274]	= " 6-47  #Function expansion setup 2" $Now
+DRVPARAM_DISP_TYPE[274]	= 0 $Now
+DRVPARAM_LIMIT_STR[274]	= "-32768 - 32767" $Now
+DRVPARAM__LIMIT_GE[274]	= -32768 $Now
+DRVPARAM__LIMIT_LE[274]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[275]	= 6048 $Now
+DRVPARAM____ITEM_J[275]	= " 6-48  #調整フィルタ" $Now
+DRVPARAM____ITEM_E[275]	= " 6-48  #Adjust filter" $Now
+DRVPARAM_DISP_TYPE[275]	= 0 $Now
+DRVPARAM_LIMIT_STR[275]	= "0 - 2000" $Now
+DRVPARAM__LIMIT_GE[275]	= 0 $Now
+DRVPARAM__LIMIT_LE[275]	= 2000 $Now
+
+DRVPARAM__PARAM_NO[276]	= 6049 $Now
+DRVPARAM____ITEM_J[276]	= " 6-49  #指令応答フィルタ/調整フィルタ減衰項設定" $Now
+DRVPARAM____ITEM_E[276]	= " 6-49  #Adjust/Torque command attenuation term" $Now
+DRVPARAM_DISP_TYPE[276]	= 0 $Now
+DRVPARAM_LIMIT_STR[276]	= "0 - 99" $Now
+DRVPARAM__LIMIT_GE[276]	= 0 $Now
+DRVPARAM__LIMIT_LE[276]	= 99 $Now
+
+DRVPARAM__PARAM_NO[277]	= 6050 $Now
+DRVPARAM____ITEM_J[277]	= " 6-50  #粘性摩擦補償ゲイン" $Now
+DRVPARAM____ITEM_E[277]	= " 6-50  #Viscous friction compensation gain" $Now
+DRVPARAM_DISP_TYPE[277]	= 0 $Now
+DRVPARAM_LIMIT_STR[277]	= "0 - 10000" $Now
+DRVPARAM__LIMIT_GE[277]	= 0 $Now
+DRVPARAM__LIMIT_LE[277]	= 10000 $Now
+
+DRVPARAM__PARAM_NO[278]	= 6051 $Now
+DRVPARAM____ITEM_J[278]	= " 6-51  #即時停止完了ウェイト時間" $Now
+DRVPARAM____ITEM_E[278]	= " 6-51  #Immediate cessation completion wait time" $Now
+DRVPARAM_DISP_TYPE[278]	= 0 $Now
+DRVPARAM_LIMIT_STR[278]	= "0 - 10000" $Now
+DRVPARAM__LIMIT_GE[278]	= 0 $Now
+DRVPARAM__LIMIT_LE[278]	= 10000 $Now
+
+DRVPARAM__PARAM_NO[279]	= 6052 $Now
+DRVPARAM____ITEM_J[279]	= " 6-52  #メーカ使用" $Now
+DRVPARAM____ITEM_E[279]	= " 6-52  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[279]	= 0 $Now
+DRVPARAM_LIMIT_STR[279]	= "0 - 125" $Now
+DRVPARAM__LIMIT_GE[279]	= 0 $Now
+DRVPARAM__LIMIT_LE[279]	= 125 $Now
+
+DRVPARAM__PARAM_NO[280]	= 6053 $Now
+DRVPARAM____ITEM_J[280]	= " 6-53  #メーカ使用" $Now
+DRVPARAM____ITEM_E[280]	= " 6-53  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[280]	= 0 $Now
+DRVPARAM_LIMIT_STR[280]	= "0 - 125" $Now
+DRVPARAM__LIMIT_GE[280]	= 0 $Now
+DRVPARAM__LIMIT_LE[280]	= 125 $Now
+
+DRVPARAM__PARAM_NO[281]	= 6054 $Now
+DRVPARAM____ITEM_J[281]	= " 6-54  #メーカ使用" $Now
+DRVPARAM____ITEM_E[281]	= " 6-54  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[281]	= 0 $Now
+DRVPARAM_LIMIT_STR[281]	= "0 - 1" $Now
+DRVPARAM__LIMIT_GE[281]	= 0 $Now
+DRVPARAM__LIMIT_LE[281]	= 1 $Now
+
+DRVPARAM__PARAM_NO[282]	= 6057 $Now
+DRVPARAM____ITEM_J[282]	= " 6-57  #トルク飽和異常保護検出時間" $Now
+DRVPARAM____ITEM_E[282]	= " 6-57  #Torque saturation error protection detection time" $Now
+DRVPARAM_DISP_TYPE[282]	= 0 $Now
+DRVPARAM_LIMIT_STR[282]	= "0 - 5000" $Now
+DRVPARAM__LIMIT_GE[282]	= 0 $Now
+DRVPARAM__LIMIT_LE[282]	= 5000 $Now
+
+DRVPARAM__PARAM_NO[283]	= 6058 $Now
+DRVPARAM____ITEM_J[283]	= " 6-58  #メーカ使用" $Now
+DRVPARAM____ITEM_E[283]	= " 6-58  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[283]	= 0 $Now
+DRVPARAM_LIMIT_STR[283]	= "-2147483648 - 2147483647" $Now
+DRVPARAM__LIMIT_GE[283]	= -2147483648 $Now
+DRVPARAM__LIMIT_LE[283]	= 2147483647 $Now
+
+DRVPARAM__PARAM_NO[284]	= 6059 $Now
+DRVPARAM____ITEM_J[284]	= " 6-59  #メーカ使用" $Now
+DRVPARAM____ITEM_E[284]	= " 6-59  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[284]	= 0 $Now
+DRVPARAM_LIMIT_STR[284]	= "0 - 30" $Now
+DRVPARAM__LIMIT_GE[284]	= 0 $Now
+DRVPARAM__LIMIT_LE[284]	= 30 $Now
+
+DRVPARAM__PARAM_NO[285]	= 6060 $Now
+DRVPARAM____ITEM_J[285]	= " 6-60  #第2制振深さ" $Now
+DRVPARAM____ITEM_E[285]	= " 6-60  #2nd damping depth" $Now
+DRVPARAM_DISP_TYPE[285]	= 0 $Now
+DRVPARAM_LIMIT_STR[285]	= "0 - 1000" $Now
+DRVPARAM__LIMIT_GE[285]	= 0 $Now
+DRVPARAM__LIMIT_LE[285]	= 1000 $Now
+
+DRVPARAM__PARAM_NO[286]	= 6061 $Now
+DRVPARAM____ITEM_J[286]	= " 6-61  #第1共振周波数" $Now
+DRVPARAM____ITEM_E[286]	= " 6-61  #1st resonance frequency" $Now
+DRVPARAM_DISP_TYPE[286]	= 0 $Now
+DRVPARAM_LIMIT_STR[286]	= "0 - 3000" $Now
+DRVPARAM__LIMIT_GE[286]	= 0 $Now
+DRVPARAM__LIMIT_LE[286]	= 3000 $Now
+
+DRVPARAM__PARAM_NO[287]	= 6062 $Now
+DRVPARAM____ITEM_J[287]	= " 6-62  #第1共振減衰比" $Now
+DRVPARAM____ITEM_E[287]	= " 6-62  #1st resonance attenuation ratio" $Now
+DRVPARAM_DISP_TYPE[287]	= 0 $Now
+DRVPARAM_LIMIT_STR[287]	= "0 - 1000" $Now
+DRVPARAM__LIMIT_GE[287]	= 0 $Now
+DRVPARAM__LIMIT_LE[287]	= 1000 $Now
+
+DRVPARAM__PARAM_NO[288]	= 6063 $Now
+DRVPARAM____ITEM_J[288]	= " 6-63  #第1反共振周波数" $Now
+DRVPARAM____ITEM_E[288]	= " 6-63  #1st anti-resonance frequency" $Now
+DRVPARAM_DISP_TYPE[288]	= 0 $Now
+DRVPARAM_LIMIT_STR[288]	= "0 - 3000" $Now
+DRVPARAM__LIMIT_GE[288]	= 0 $Now
+DRVPARAM__LIMIT_LE[288]	= 3000 $Now
+
+DRVPARAM__PARAM_NO[289]	= 6064 $Now
+DRVPARAM____ITEM_J[289]	= " 6-64  #第1反共振減衰比" $Now
+DRVPARAM____ITEM_E[289]	= " 6-64  #1st anti-resonance attenuation ratio" $Now
+DRVPARAM_DISP_TYPE[289]	= 0 $Now
+DRVPARAM_LIMIT_STR[289]	= "0 - 1000" $Now
+DRVPARAM__LIMIT_GE[289]	= 0 $Now
+DRVPARAM__LIMIT_LE[289]	= 1000 $Now
+
+DRVPARAM__PARAM_NO[290]	= 6065 $Now
+DRVPARAM____ITEM_J[290]	= " 6-65  #第1応答周波数" $Now
+DRVPARAM____ITEM_E[290]	= " 6-65  #1st response frequency" $Now
+DRVPARAM_DISP_TYPE[290]	= 0 $Now
+DRVPARAM_LIMIT_STR[290]	= "0 - 3000" $Now
+DRVPARAM__LIMIT_GE[290]	= 0 $Now
+DRVPARAM__LIMIT_LE[290]	= 3000 $Now
+
+DRVPARAM__PARAM_NO[291]	= 6066 $Now
+DRVPARAM____ITEM_J[291]	= " 6-66  #第2共振周波数" $Now
+DRVPARAM____ITEM_E[291]	= " 6-66  #2nd resonance frequency" $Now
+DRVPARAM_DISP_TYPE[291]	= 0 $Now
+DRVPARAM_LIMIT_STR[291]	= "0 - 3000" $Now
+DRVPARAM__LIMIT_GE[291]	= 0 $Now
+DRVPARAM__LIMIT_LE[291]	= 3000 $Now
+
+DRVPARAM__PARAM_NO[292]	= 6067 $Now
+DRVPARAM____ITEM_J[292]	= " 6-67  #第2共振減衰比" $Now
+DRVPARAM____ITEM_E[292]	= " 6-67  #2nd resonance attenuation ratio" $Now
+DRVPARAM_DISP_TYPE[292]	= 0 $Now
+DRVPARAM_LIMIT_STR[292]	= "0 - 1000" $Now
+DRVPARAM__LIMIT_GE[292]	= 0 $Now
+DRVPARAM__LIMIT_LE[292]	= 1000 $Now
+
+DRVPARAM__PARAM_NO[293]	= 6068 $Now
+DRVPARAM____ITEM_J[293]	= " 6-68  #第2反共振周波数" $Now
+DRVPARAM____ITEM_E[293]	= " 6-68  #2nd anti-resonance frequency" $Now
+DRVPARAM_DISP_TYPE[293]	= 0 $Now
+DRVPARAM_LIMIT_STR[293]	= "0 - 3000" $Now
+DRVPARAM__LIMIT_GE[293]	= 0 $Now
+DRVPARAM__LIMIT_LE[293]	= 3000 $Now
+
+DRVPARAM__PARAM_NO[294]	= 6069 $Now
+DRVPARAM____ITEM_J[294]	= " 6-69  #第2反共振減衰比" $Now
+DRVPARAM____ITEM_E[294]	= " 6-69  #2nd anti-resonance attenuation ratio" $Now
+DRVPARAM_DISP_TYPE[294]	= 0 $Now
+DRVPARAM_LIMIT_STR[294]	= "0 - 1000" $Now
+DRVPARAM__LIMIT_GE[294]	= 0 $Now
+DRVPARAM__LIMIT_LE[294]	= 1000 $Now
+
+DRVPARAM__PARAM_NO[295]	= 6070 $Now
+DRVPARAM____ITEM_J[295]	= " 6-70  #第2応答周波数" $Now
+DRVPARAM____ITEM_E[295]	= " 6-70  #2nd response frequency" $Now
+DRVPARAM_DISP_TYPE[295]	= 0 $Now
+DRVPARAM_LIMIT_STR[295]	= "0 - 3000" $Now
+DRVPARAM__LIMIT_GE[295]	= 0 $Now
+DRVPARAM__LIMIT_LE[295]	= 3000 $Now
+
+DRVPARAM__PARAM_NO[296]	= 6071 $Now
+DRVPARAM____ITEM_J[296]	= " 6-71  #第3制振深さ" $Now
+DRVPARAM____ITEM_E[296]	= " 6-71  #3rd damping depth" $Now
+DRVPARAM_DISP_TYPE[296]	= 0 $Now
+DRVPARAM_LIMIT_STR[296]	= "0 - 1000" $Now
+DRVPARAM__LIMIT_GE[296]	= 0 $Now
+DRVPARAM__LIMIT_LE[296]	= 1000 $Now
+
+DRVPARAM__PARAM_NO[297]	= 6072 $Now
+DRVPARAM____ITEM_J[297]	= " 6-72  #第4制振深さ" $Now
+DRVPARAM____ITEM_E[297]	= " 6-72  #4th damping depth" $Now
+DRVPARAM_DISP_TYPE[297]	= 0 $Now
+DRVPARAM_LIMIT_STR[297]	= "0 - 1000" $Now
+DRVPARAM__LIMIT_GE[297]	= 0 $Now
+DRVPARAM__LIMIT_LE[297]	= 1000 $Now
+
+DRVPARAM__PARAM_NO[298]	= 6073 $Now
+DRVPARAM____ITEM_J[298]	= " 6-73  #負荷推定フィルタ" $Now
+DRVPARAM____ITEM_E[298]	= " 6-73  #Load estimation filter" $Now
+DRVPARAM_DISP_TYPE[298]	= 0 $Now
+DRVPARAM_LIMIT_STR[298]	= "0 - 2500" $Now
+DRVPARAM__LIMIT_GE[298]	= 0 $Now
+DRVPARAM__LIMIT_LE[298]	= 2500 $Now
+
+DRVPARAM__PARAM_NO[299]	= 6074 $Now
+DRVPARAM____ITEM_J[299]	= " 6-74  #トルク補償周波数1" $Now
+DRVPARAM____ITEM_E[299]	= " 6-74  #Torque compensation frequency 1" $Now
+DRVPARAM_DISP_TYPE[299]	= 0 $Now
+DRVPARAM_LIMIT_STR[299]	= "0 - 5000" $Now
+DRVPARAM__LIMIT_GE[299]	= 0 $Now
+DRVPARAM__LIMIT_LE[299]	= 5000 $Now
+
+DRVPARAM__PARAM_NO[300]	= 6075 $Now
+DRVPARAM____ITEM_J[300]	= " 6-75  #トルク補償周波数2" $Now
+DRVPARAM____ITEM_E[300]	= " 6-75  #Torque compensation frequency 2" $Now
+DRVPARAM_DISP_TYPE[300]	= 0 $Now
+DRVPARAM_LIMIT_STR[300]	= "0 - 5000" $Now
+DRVPARAM__LIMIT_GE[300]	= 0 $Now
+DRVPARAM__LIMIT_LE[300]	= 5000 $Now
+
+DRVPARAM__PARAM_NO[301]	= 6076 $Now
+DRVPARAM____ITEM_J[301]	= " 6-76  #負荷推定回数" $Now
+DRVPARAM____ITEM_E[301]	= " 6-76  #Load estimation count" $Now
+DRVPARAM_DISP_TYPE[301]	= 0 $Now
+DRVPARAM_LIMIT_STR[301]	= "0 - 8" $Now
+DRVPARAM__LIMIT_GE[301]	= 0 $Now
+DRVPARAM__LIMIT_LE[301]	= 8 $Now
+
+DRVPARAM__PARAM_NO[302]	= 6085 $Now
+DRVPARAM____ITEM_J[302]	= " 6-85  #退避動作条件設定" $Now
+DRVPARAM____ITEM_E[302]	= " 6-85  #Condition setting for retreat operation" $Now
+DRVPARAM_DISP_TYPE[302]	= 0 $Now
+DRVPARAM_LIMIT_STR[302]	= "-32768 - 32767" $Now
+DRVPARAM__LIMIT_GE[302]	= -32768 $Now
+DRVPARAM__LIMIT_LE[302]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[303]	= 6086 $Now
+DRVPARAM____ITEM_J[303]	= " 6-86  #退避動作アラーム設定" $Now
+DRVPARAM____ITEM_E[303]	= " 6-86  #Alarm setting for retreat operation" $Now
+DRVPARAM_DISP_TYPE[303]	= 0 $Now
+DRVPARAM_LIMIT_STR[303]	= "-32768 - 32767" $Now
+DRVPARAM__LIMIT_GE[303]	= -32768 $Now
+DRVPARAM__LIMIT_LE[303]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[304]	= 6087 $Now
+DRVPARAM____ITEM_J[304]	= " 6-87  #メーカ使用" $Now
+DRVPARAM____ITEM_E[304]	= " 6-87  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[304]	= 0 $Now
+DRVPARAM_LIMIT_STR[304]	= "0 - 65534" $Now
+DRVPARAM__LIMIT_GE[304]	= 0 $Now
+DRVPARAM__LIMIT_LE[304]	= 65534 $Now
+
+DRVPARAM__PARAM_NO[305]	= 6088 $Now
+DRVPARAM____ITEM_J[305]	= " 6-88  #メーカ使用" $Now
+DRVPARAM____ITEM_E[305]	= " 6-88  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[305]	= 0 $Now
+DRVPARAM_LIMIT_STR[305]	= "0 - 65534" $Now
+DRVPARAM__LIMIT_GE[305]	= 0 $Now
+DRVPARAM__LIMIT_LE[305]	= 65534 $Now
+
+DRVPARAM__PARAM_NO[306]	= 6097 $Now
+DRVPARAM____ITEM_J[306]	= " 6-97  #機能拡張設定3" $Now
+DRVPARAM____ITEM_E[306]	= " 6-97  #Function expansion setup 3" $Now
+DRVPARAM_DISP_TYPE[306]	= 0 $Now
+DRVPARAM_LIMIT_STR[306]	= "-2147483648 - 2147483647" $Now
+DRVPARAM__LIMIT_GE[306]	= -2147483648 $Now
+DRVPARAM__LIMIT_LE[306]	= 2147483647 $Now
+
+DRVPARAM__PARAM_NO[307]	= 6098 $Now
+DRVPARAM____ITEM_J[307]	= " 6-98  #機能拡張設定4" $Now
+DRVPARAM____ITEM_E[307]	= " 6-98  #Function expansion setup 4" $Now
+DRVPARAM_DISP_TYPE[307]	= 0 $Now
+DRVPARAM_LIMIT_STR[307]	= "-2147483648 - 2147483647" $Now
+DRVPARAM__LIMIT_GE[307]	= -2147483648 $Now
+DRVPARAM__LIMIT_LE[307]	= 2147483647 $Now
+
+DRVPARAM__PARAM_NO[308]	= 7000 $Now
+DRVPARAM____ITEM_J[308]	= " 7-0   #LED表示内容" $Now
+DRVPARAM____ITEM_E[308]	= " 7-0   #Display on LED" $Now
+DRVPARAM_DISP_TYPE[308]	= 0 $Now
+DRVPARAM_LIMIT_STR[308]	= "0 - 32767" $Now
+DRVPARAM__LIMIT_GE[308]	= 0 $Now
+DRVPARAM__LIMIT_LE[308]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[309]	= 7001 $Now
+DRVPARAM____ITEM_J[309]	= " 7-1   #電源投入時アドレス表示時間設定" $Now
+DRVPARAM____ITEM_E[309]	= " 7-1   #Display time setup upon power-up" $Now
+DRVPARAM_DISP_TYPE[309]	= 0 $Now
+DRVPARAM_LIMIT_STR[309]	= "-1 - 1000" $Now
+DRVPARAM__LIMIT_GE[309]	= -1 $Now
+DRVPARAM__LIMIT_LE[309]	= 1000 $Now
+
+DRVPARAM__PARAM_NO[310]	= 7003 $Now
+DRVPARAM____ITEM_J[310]	= " 7-3   #トルク制限中出力設定" $Now
+DRVPARAM____ITEM_E[310]	= " 7-3   #Output setup during torque limit" $Now
+DRVPARAM_DISP_TYPE[310]	= 0 $Now
+DRVPARAM_LIMIT_STR[310]	= "0 - 1" $Now
+DRVPARAM__LIMIT_GE[310]	= 0 $Now
+DRVPARAM__LIMIT_LE[310]	= 1 $Now
+
+DRVPARAM__PARAM_NO[311]	= 7004 $Now
+DRVPARAM____ITEM_J[311]	= " 7-4   #メーカ使用" $Now
+DRVPARAM____ITEM_E[311]	= " 7-4   #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[311]	= 0 $Now
+DRVPARAM_LIMIT_STR[311]	= "0 - 2" $Now
+DRVPARAM__LIMIT_GE[311]	= 0 $Now
+DRVPARAM__LIMIT_LE[311]	= 2 $Now
+
+DRVPARAM__PARAM_NO[312]	= 7005 $Now
+DRVPARAM____ITEM_J[312]	= " 7-5   #メーカ使用" $Now
+DRVPARAM____ITEM_E[312]	= " 7-5   #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[312]	= 0 $Now
+DRVPARAM_LIMIT_STR[312]	= "-32768 - 32767" $Now
+DRVPARAM__LIMIT_GE[312]	= -32768 $Now
+DRVPARAM__LIMIT_LE[312]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[313]	= 7006 $Now
+DRVPARAM____ITEM_J[313]	= " 7-6   #メーカ使用" $Now
+DRVPARAM____ITEM_E[313]	= " 7-6   #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[313]	= 0 $Now
+DRVPARAM_LIMIT_STR[313]	= "0 - 6400" $Now
+DRVPARAM__LIMIT_GE[313]	= 0 $Now
+DRVPARAM__LIMIT_LE[313]	= 6400 $Now
+
+DRVPARAM__PARAM_NO[314]	= 7007 $Now
+DRVPARAM____ITEM_J[314]	= " 7-7   #メーカ使用" $Now
+DRVPARAM____ITEM_E[314]	= " 7-7   #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[314]	= 0 $Now
+DRVPARAM_LIMIT_STR[314]	= "0 - 32767" $Now
+DRVPARAM__LIMIT_GE[314]	= 0 $Now
+DRVPARAM__LIMIT_LE[314]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[315]	= 7008 $Now
+DRVPARAM____ITEM_J[315]	= " 7-8   #メーカ使用" $Now
+DRVPARAM____ITEM_E[315]	= " 7-8   #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[315]	= 0 $Now
+DRVPARAM_LIMIT_STR[315]	= "0 - 32767" $Now
+DRVPARAM__LIMIT_GE[315]	= 0 $Now
+DRVPARAM__LIMIT_LE[315]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[316]	= 7009 $Now
+DRVPARAM____ITEM_J[316]	= " 7-9   #ラッチ遅延量補正時間1" $Now
+DRVPARAM____ITEM_E[316]	= " 7-9   #Correction time of latch delay 1" $Now
+DRVPARAM_DISP_TYPE[316]	= 0 $Now
+DRVPARAM_LIMIT_STR[316]	= "-2000 - 2000" $Now
+DRVPARAM__LIMIT_GE[316]	= -2000 $Now
+DRVPARAM__LIMIT_LE[316]	= 2000 $Now
+
+DRVPARAM__PARAM_NO[317]	= 7010 $Now
+DRVPARAM____ITEM_J[317]	= " 7-10  #ソフトリミット機能" $Now
+DRVPARAM____ITEM_E[317]	= " 7-10  #Software limit function" $Now
+DRVPARAM_DISP_TYPE[317]	= 0 $Now
+DRVPARAM_LIMIT_STR[317]	= "0 - 3" $Now
+DRVPARAM__LIMIT_GE[317]	= 0 $Now
+DRVPARAM__LIMIT_LE[317]	= 3 $Now
+
+DRVPARAM__PARAM_NO[318]	= 7011 $Now
+DRVPARAM____ITEM_J[318]	= " 7-11  #正側ソフトリミット値" $Now
+DRVPARAM____ITEM_E[318]	= " 7-11  #Positive side software limit value" $Now
+DRVPARAM_DISP_TYPE[318]	= 0 $Now
+DRVPARAM_LIMIT_STR[318]	= "-1073741823 - 1073741823" $Now
+DRVPARAM__LIMIT_GE[318]	= -1073741823 $Now
+DRVPARAM__LIMIT_LE[318]	= 1073741823 $Now
+
+DRVPARAM__PARAM_NO[319]	= 7012 $Now
+DRVPARAM____ITEM_J[319]	= " 7-12  #負側ソフトリミット値" $Now
+DRVPARAM____ITEM_E[319]	= " 7-12  #Negative side software limit value" $Now
+DRVPARAM_DISP_TYPE[319]	= 0 $Now
+DRVPARAM_LIMIT_STR[319]	= "-1073741823 - 1073741823" $Now
+DRVPARAM__LIMIT_GE[319]	= -1073741823 $Now
+DRVPARAM__LIMIT_LE[319]	= 1073741823 $Now
+
+DRVPARAM__PARAM_NO[320]	= 7013 $Now
+DRVPARAM____ITEM_J[320]	= " 7-13  #アブソ原点位置オフセット" $Now
+DRVPARAM____ITEM_E[320]	= " 7-13  #Absolute home position offset" $Now
+DRVPARAM_DISP_TYPE[320]	= 0 $Now
+DRVPARAM_LIMIT_STR[320]	= "-1073741823 - 1073741823" $Now
+DRVPARAM__LIMIT_GE[320]	= -1073741823 $Now
+DRVPARAM__LIMIT_LE[320]	= 1073741823 $Now
+
+DRVPARAM__PARAM_NO[321]	= 7014 $Now
+DRVPARAM____ITEM_J[321]	= " 7-14  #主電源オフ警告検出時間" $Now
+DRVPARAM____ITEM_E[321]	= " 7-14  #Main power off warning detection time" $Now
+DRVPARAM_DISP_TYPE[321]	= 0 $Now
+DRVPARAM_LIMIT_STR[321]	= "0 - 2000" $Now
+DRVPARAM__LIMIT_GE[321]	= 0 $Now
+DRVPARAM__LIMIT_LE[321]	= 2000 $Now
+
+DRVPARAM__PARAM_NO[322]	= 7015 $Now
+DRVPARAM____ITEM_J[322]	= " 7-15  #位置決め近傍範囲" $Now
+DRVPARAM____ITEM_E[322]	= " 7-15  #Positioning adjacent range" $Now
+DRVPARAM_DISP_TYPE[322]	= 0 $Now
+DRVPARAM_LIMIT_STR[322]	= "0 - 1073741823" $Now
+DRVPARAM__LIMIT_GE[322]	= 0 $Now
+DRVPARAM__LIMIT_LE[322]	= 1073741823 $Now
+
+DRVPARAM__PARAM_NO[323]	= 7016 $Now
+DRVPARAM____ITEM_J[323]	= " 7-16  #メーカ使用" $Now
+DRVPARAM____ITEM_E[323]	= " 7-16  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[323]	= 0 $Now
+DRVPARAM_LIMIT_STR[323]	= "0 - 30000" $Now
+DRVPARAM__LIMIT_GE[323]	= 0 $Now
+DRVPARAM__LIMIT_LE[323]	= 30000 $Now
+
+DRVPARAM__PARAM_NO[324]	= 7020 $Now
+DRVPARAM____ITEM_J[324]	= " 7-20  #RTEX通信周期設定" $Now
+DRVPARAM____ITEM_E[324]	= " 7-20  #RTEX communication cycle setup" $Now
+DRVPARAM_DISP_TYPE[324]	= 0 $Now
+DRVPARAM_LIMIT_STR[324]	= "-1 - 12" $Now
+DRVPARAM__LIMIT_GE[324]	= -1 $Now
+DRVPARAM__LIMIT_LE[324]	= 12 $Now
+
+DRVPARAM__PARAM_NO[325]	= 7021 $Now
+DRVPARAM____ITEM_J[325]	= " 7-21  #RTEX指令更新周期比設定" $Now
+DRVPARAM____ITEM_E[325]	= " 7-21  #RTEX command updating cycle setup" $Now
+DRVPARAM_DISP_TYPE[325]	= 0 $Now
+DRVPARAM_LIMIT_STR[325]	= "1 - 2" $Now
+DRVPARAM__LIMIT_GE[325]	= 1 $Now
+DRVPARAM__LIMIT_LE[325]	= 2 $Now
+
+DRVPARAM__PARAM_NO[326]	= 7022 $Now
+DRVPARAM____ITEM_J[326]	= " 7-22  #RTEX機能拡張設定1" $Now
+DRVPARAM____ITEM_E[326]	= " 7-22  #RTEX function extended setup 1" $Now
+DRVPARAM_DISP_TYPE[326]	= 0 $Now
+DRVPARAM_LIMIT_STR[326]	= "-32768 - 32767" $Now
+DRVPARAM__LIMIT_GE[326]	= -32768 $Now
+DRVPARAM__LIMIT_LE[326]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[327]	= 7023 $Now
+DRVPARAM____ITEM_J[327]	= " 7-23  #RTEX機能拡張設定2" $Now
+DRVPARAM____ITEM_E[327]	= " 7-23  #RTEX function extended setup 2" $Now
+DRVPARAM_DISP_TYPE[327]	= 0 $Now
+DRVPARAM_LIMIT_STR[327]	= "-32768 - 32767" $Now
+DRVPARAM__LIMIT_GE[327]	= -32768 $Now
+DRVPARAM__LIMIT_LE[327]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[328]	= 7024 $Now
+DRVPARAM____ITEM_J[328]	= " 7-24  #RTEX機能拡張設定3" $Now
+DRVPARAM____ITEM_E[328]	= " 7-24  #RTEX function extended setup 3" $Now
+DRVPARAM_DISP_TYPE[328]	= 0 $Now
+DRVPARAM_LIMIT_STR[328]	= "-32768 - 32767" $Now
+DRVPARAM__LIMIT_GE[328]	= -32768 $Now
+DRVPARAM__LIMIT_LE[328]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[329]	= 7025 $Now
+DRVPARAM____ITEM_J[329]	= " 7-25  #RTEX速度単位設定" $Now
+DRVPARAM____ITEM_E[329]	= " 7-25  #RTEX speed unit setup" $Now
+DRVPARAM_DISP_TYPE[329]	= 0 $Now
+DRVPARAM_LIMIT_STR[329]	= "0 - 1" $Now
+DRVPARAM__LIMIT_GE[329]	= 0 $Now
+DRVPARAM__LIMIT_LE[329]	= 1 $Now
+
+DRVPARAM__PARAM_NO[330]	= 7026 $Now
+DRVPARAM____ITEM_J[330]	= " 7-26  #RTEX連続通信異常警告設定" $Now
+DRVPARAM____ITEM_E[330]	= " 7-26  #RTEX continuous error warning setup" $Now
+DRVPARAM_DISP_TYPE[330]	= 0 $Now
+DRVPARAM_LIMIT_STR[330]	= "0 - 32767" $Now
+DRVPARAM__LIMIT_GE[330]	= 0 $Now
+DRVPARAM__LIMIT_LE[330]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[331]	= 7027 $Now
+DRVPARAM____ITEM_J[331]	= " 7-27  #RTEX累積通信異常警告設定" $Now
+DRVPARAM____ITEM_E[331]	= " 7-27  #RTEX accumulated error warning setup" $Now
+DRVPARAM_DISP_TYPE[331]	= 0 $Now
+DRVPARAM_LIMIT_STR[331]	= "0 - 32767" $Now
+DRVPARAM__LIMIT_GE[331]	= 0 $Now
+DRVPARAM__LIMIT_LE[331]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[332]	= 7028 $Now
+DRVPARAM____ITEM_J[332]	= " 7-28  #RTEX_Update_Counter異常警告設定" $Now
+DRVPARAM____ITEM_E[332]	= " 7-28  #RTEX_Update_Counter error warning setup" $Now
+DRVPARAM_DISP_TYPE[332]	= 0 $Now
+DRVPARAM_LIMIT_STR[332]	= "0 - 32767" $Now
+DRVPARAM__LIMIT_GE[332]	= 0 $Now
+DRVPARAM__LIMIT_LE[332]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[333]	= 7029 $Now
+DRVPARAM____ITEM_J[333]	= " 7-29  #RTEXモニタ選択1" $Now
+DRVPARAM____ITEM_E[333]	= " 7-29  #RTEX monitor select 1" $Now
+DRVPARAM_DISP_TYPE[333]	= 0 $Now
+DRVPARAM_LIMIT_STR[333]	= "0 - 32767" $Now
+DRVPARAM__LIMIT_GE[333]	= 0 $Now
+DRVPARAM__LIMIT_LE[333]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[334]	= 7030 $Now
+DRVPARAM____ITEM_J[334]	= " 7-30  #RTEXモニタ選択2" $Now
+DRVPARAM____ITEM_E[334]	= " 7-30  #RTEX monitor select 2" $Now
+DRVPARAM_DISP_TYPE[334]	= 0 $Now
+DRVPARAM_LIMIT_STR[334]	= "0 - 32767" $Now
+DRVPARAM__LIMIT_GE[334]	= 0 $Now
+DRVPARAM__LIMIT_LE[334]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[335]	= 7031 $Now
+DRVPARAM____ITEM_J[335]	= " 7-31  #RTEXモニタ選択3" $Now
+DRVPARAM____ITEM_E[335]	= " 7-31  #RTEX monitor select 3" $Now
+DRVPARAM_DISP_TYPE[335]	= 0 $Now
+DRVPARAM_LIMIT_STR[335]	= "0 - 32767" $Now
+DRVPARAM__LIMIT_GE[335]	= 0 $Now
+DRVPARAM__LIMIT_LE[335]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[336]	= 7032 $Now
+DRVPARAM____ITEM_J[336]	= " 7-32  #RTEXモニタ選択4" $Now
+DRVPARAM____ITEM_E[336]	= " 7-32  #RTEX monitor select 4" $Now
+DRVPARAM_DISP_TYPE[336]	= 0 $Now
+DRVPARAM_LIMIT_STR[336]	= "0 - 32767" $Now
+DRVPARAM__LIMIT_GE[336]	= 0 $Now
+DRVPARAM__LIMIT_LE[336]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[337]	= 7033 $Now
+DRVPARAM____ITEM_J[337]	= " 7-33  #RTEXモニタ選択5" $Now
+DRVPARAM____ITEM_E[337]	= " 7-33  #RTEX monitor select 5" $Now
+DRVPARAM_DISP_TYPE[337]	= 0 $Now
+DRVPARAM_LIMIT_STR[337]	= "0 - 32767" $Now
+DRVPARAM__LIMIT_GE[337]	= 0 $Now
+DRVPARAM__LIMIT_LE[337]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[338]	= 7034 $Now
+DRVPARAM____ITEM_J[338]	= " 7-34  #RTEXモニタ選択6" $Now
+DRVPARAM____ITEM_E[338]	= " 7-34  #RTEX monitor select 6" $Now
+DRVPARAM_DISP_TYPE[338]	= 0 $Now
+DRVPARAM_LIMIT_STR[338]	= "0 - 32767" $Now
+DRVPARAM__LIMIT_GE[338]	= 0 $Now
+DRVPARAM__LIMIT_LE[338]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[339]	= 7035 $Now
+DRVPARAM____ITEM_J[339]	= " 7-35  #RTEXコマンド設定1" $Now
+DRVPARAM____ITEM_E[339]	= " 7-35  #RTEX command setting 1" $Now
+DRVPARAM_DISP_TYPE[339]	= 0 $Now
+DRVPARAM_LIMIT_STR[339]	= "0 - 2" $Now
+DRVPARAM__LIMIT_GE[339]	= 0 $Now
+DRVPARAM__LIMIT_LE[339]	= 2 $Now
+
+DRVPARAM__PARAM_NO[340]	= 7036 $Now
+DRVPARAM____ITEM_J[340]	= " 7-36  #RTEXコマンド設定2" $Now
+DRVPARAM____ITEM_E[340]	= " 7-36  #RTEX command setting 2" $Now
+DRVPARAM_DISP_TYPE[340]	= 0 $Now
+DRVPARAM_LIMIT_STR[340]	= "0 - 2" $Now
+DRVPARAM__LIMIT_GE[340]	= 0 $Now
+DRVPARAM__LIMIT_LE[340]	= 2 $Now
+
+DRVPARAM__PARAM_NO[341]	= 7037 $Now
+DRVPARAM____ITEM_J[341]	= " 7-37  #RTEXコマンド設定3" $Now
+DRVPARAM____ITEM_E[341]	= " 7-37  #RTEX command setting 3" $Now
+DRVPARAM_DISP_TYPE[341]	= 0 $Now
+DRVPARAM_LIMIT_STR[341]	= "0 - 2" $Now
+DRVPARAM__LIMIT_GE[341]	= 0 $Now
+DRVPARAM__LIMIT_LE[341]	= 2 $Now
+
+DRVPARAM__PARAM_NO[342]	= 7038 $Now
+DRVPARAM____ITEM_J[342]	= " 7-38  #RTEX_Update_Counter異常保護設定" $Now
+DRVPARAM____ITEM_E[342]	= " 7-38  #RTEX_Update_Counter error protection setup" $Now
+DRVPARAM_DISP_TYPE[342]	= 0 $Now
+DRVPARAM_LIMIT_STR[342]	= "0 - 32767" $Now
+DRVPARAM__LIMIT_GE[342]	= 0 $Now
+DRVPARAM__LIMIT_LE[342]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[343]	= 7039 $Now
+DRVPARAM____ITEM_J[343]	= " 7-39  #メーカ使用" $Now
+DRVPARAM____ITEM_E[343]	= " 7-39  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[343]	= 0 $Now
+DRVPARAM_LIMIT_STR[343]	= "0 - 31" $Now
+DRVPARAM__LIMIT_GE[343]	= 0 $Now
+DRVPARAM__LIMIT_LE[343]	= 31 $Now
+
+DRVPARAM__PARAM_NO[344]	= 7040 $Now
+DRVPARAM____ITEM_J[344]	= " 7-40  #RTEX機能拡張設定4" $Now
+DRVPARAM____ITEM_E[344]	= " 7-40  #RTEX function extended setup 4" $Now
+DRVPARAM_DISP_TYPE[344]	= 0 $Now
+DRVPARAM_LIMIT_STR[344]	= "-32768 - 32767" $Now
+DRVPARAM__LIMIT_GE[344]	= -32768 $Now
+DRVPARAM__LIMIT_LE[344]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[345]	= 7041 $Now
+DRVPARAM____ITEM_J[345]	= " 7-41  #RTEX機能拡張設定5" $Now
+DRVPARAM____ITEM_E[345]	= " 7-41  #RTEX function extended setup 5" $Now
+DRVPARAM_DISP_TYPE[345]	= 0 $Now
+DRVPARAM_LIMIT_STR[345]	= "-32768 - 32767" $Now
+DRVPARAM__LIMIT_GE[345]	= -32768 $Now
+DRVPARAM__LIMIT_LE[345]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[346]	= 7043 $Now
+DRVPARAM____ITEM_J[346]	= " 7-43  #磁極位置推定完了出力設定" $Now
+DRVPARAM____ITEM_E[346]	= " 7-43  #Magnet pole position estimation completion output setup" $Now
+DRVPARAM_DISP_TYPE[346]	= 0 $Now
+DRVPARAM_LIMIT_STR[346]	= "0 - 8" $Now
+DRVPARAM__LIMIT_GE[346]	= 0 $Now
+DRVPARAM__LIMIT_LE[346]	= 8 $Now
+
+DRVPARAM__PARAM_NO[347]	= 7052 $Now
+DRVPARAM____ITEM_J[347]	= " 7-52  #メーカ使用" $Now
+DRVPARAM____ITEM_E[347]	= " 7-52  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[347]	= 0 $Now
+DRVPARAM_LIMIT_STR[347]	= "0 - 1" $Now
+DRVPARAM__LIMIT_GE[347]	= 0 $Now
+DRVPARAM__LIMIT_LE[347]	= 1 $Now
+
+DRVPARAM__PARAM_NO[348]	= 7078 $Now
+DRVPARAM____ITEM_J[348]	= " 7-78  #メーカ使用" $Now
+DRVPARAM____ITEM_E[348]	= " 7-78  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[348]	= 0 $Now
+DRVPARAM_LIMIT_STR[348]	= "0 - 3" $Now
+DRVPARAM__LIMIT_GE[348]	= 0 $Now
+DRVPARAM__LIMIT_LE[348]	= 3 $Now
+
+DRVPARAM__PARAM_NO[349]	= 7087 $Now
+DRVPARAM____ITEM_J[349]	= " 7-87  #メーカ使用" $Now
+DRVPARAM____ITEM_E[349]	= " 7-87  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[349]	= 0 $Now
+DRVPARAM_LIMIT_STR[349]	= "-32768 - 32767" $Now
+DRVPARAM__LIMIT_GE[349]	= -32768 $Now
+DRVPARAM__LIMIT_LE[349]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[350]	= 7091 $Now
+DRVPARAM____ITEM_J[350]	= " 7-91  #RTEX通信周期拡張設定" $Now
+DRVPARAM____ITEM_E[350]	= " 7-91  #RTEX communication cycle expansion setting" $Now
+DRVPARAM_DISP_TYPE[350]	= 0 $Now
+DRVPARAM_LIMIT_STR[350]	= "0 - 2000000" $Now
+DRVPARAM__LIMIT_GE[350]	= 0 $Now
+DRVPARAM__LIMIT_LE[350]	= 2000000 $Now
+
+DRVPARAM__PARAM_NO[351]	= 7092 $Now
+DRVPARAM____ITEM_J[351]	= " 7-92  #ラッチ遅延量補正時間2" $Now
+DRVPARAM____ITEM_E[351]	= " 7-92  #Correction time of latch delay 2" $Now
+DRVPARAM_DISP_TYPE[351]	= 0 $Now
+DRVPARAM_LIMIT_STR[351]	= "-2000 - 2000" $Now
+DRVPARAM__LIMIT_GE[351]	= -2000 $Now
+DRVPARAM__LIMIT_LE[351]	= 2000 $Now
+
+DRVPARAM__PARAM_NO[352]	= 7093 $Now
+DRVPARAM____ITEM_J[352]	= " 7-93  #原点復帰戻り動作制限速度" $Now
+DRVPARAM____ITEM_E[352]	= " 7-93  #Home position return limit speed" $Now
+DRVPARAM_DISP_TYPE[352]	= 0 $Now
+DRVPARAM_LIMIT_STR[352]	= "0 - 20000" $Now
+DRVPARAM__LIMIT_GE[352]	= 0 $Now
+DRVPARAM__LIMIT_LE[352]	= 20000 $Now
+
+DRVPARAM__PARAM_NO[353]	= 7095 $Now
+DRVPARAM____ITEM_J[353]	= " 7-95  #RTEX連続通信異常保護1検出回数" $Now
+DRVPARAM____ITEM_E[353]	= " 7-95  #Number of RTEX continuous communication error protection 1" $Now
+DRVPARAM_DISP_TYPE[353]	= 0 $Now
+DRVPARAM_LIMIT_STR[353]	= "0 - 17" $Now
+DRVPARAM__LIMIT_GE[353]	= 0 $Now
+DRVPARAM__LIMIT_LE[353]	= 17 $Now
+
+DRVPARAM__PARAM_NO[354]	= 7096 $Now
+DRVPARAM____ITEM_J[354]	= " 7-96  #RTEX連続通信異常保護2検出回数" $Now
+DRVPARAM____ITEM_E[354]	= " 7-96  #Number of RTEX continuous communication error protection 2" $Now
+DRVPARAM_DISP_TYPE[354]	= 0 $Now
+DRVPARAM_LIMIT_STR[354]	= "0 - 17" $Now
+DRVPARAM__LIMIT_GE[354]	= 0 $Now
+DRVPARAM__LIMIT_LE[354]	= 17 $Now
+
+DRVPARAM__PARAM_NO[355]	= 7097 $Now
+DRVPARAM____ITEM_J[355]	= " 7-97  #RTEX通信タイムアウト異常保護検出回数" $Now
+DRVPARAM____ITEM_E[355]	= " 7-97  #Number of RTEX communication timeout error protection dete" $Now
+DRVPARAM_DISP_TYPE[355]	= 0 $Now
+DRVPARAM_LIMIT_STR[355]	= "0 - 17" $Now
+DRVPARAM__LIMIT_GE[355]	= 0 $Now
+DRVPARAM__LIMIT_LE[355]	= 17 $Now
+
+DRVPARAM__PARAM_NO[356]	= 7098 $Now
+DRVPARAM____ITEM_J[356]	= " 7-98  #RTEXサイクリックデータ異常保護1/2検出回数" $Now
+DRVPARAM____ITEM_E[356]	= " 7-98  #Number of RTEX cyclic data error protection 1/2 detections" $Now
+DRVPARAM_DISP_TYPE[356]	= 0 $Now
+DRVPARAM_LIMIT_STR[356]	= "0 - 17" $Now
+DRVPARAM__LIMIT_GE[356]	= 0 $Now
+DRVPARAM__LIMIT_LE[356]	= 17 $Now
+
+DRVPARAM__PARAM_NO[357]	= 7099 $Now
+DRVPARAM____ITEM_J[357]	= " 7-99  #RTEX機能拡張設定6" $Now
+DRVPARAM____ITEM_E[357]	= " 7-99  #RTEX function extended setup 6" $Now
+DRVPARAM_DISP_TYPE[357]	= 0 $Now
+DRVPARAM_LIMIT_STR[357]	= "-32768 - 32767" $Now
+DRVPARAM__LIMIT_GE[357]	= -32768 $Now
+DRVPARAM__LIMIT_LE[357]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[358]	= 7100 $Now
+DRVPARAM____ITEM_J[358]	= " 7-100 #メーカ使用" $Now
+DRVPARAM____ITEM_E[358]	= " 7-100 #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[358]	= 0 $Now
+DRVPARAM_LIMIT_STR[358]	= "0 - 22" $Now
+DRVPARAM__LIMIT_GE[358]	= 0 $Now
+DRVPARAM__LIMIT_LE[358]	= 22 $Now
+
+DRVPARAM__PARAM_NO[359]	= 7108 $Now
+DRVPARAM____ITEM_J[359]	= " 7-108 #RTEX通信同期設定" $Now
+DRVPARAM____ITEM_E[359]	= " 7-108 #RTEX communication synchronization setup" $Now
+DRVPARAM_DISP_TYPE[359]	= 0 $Now
+DRVPARAM_LIMIT_STR[359]	= "0 - 7" $Now
+DRVPARAM__LIMIT_GE[359]	= 0 $Now
+DRVPARAM__LIMIT_LE[359]	= 7 $Now
+
+DRVPARAM__PARAM_NO[360]	= 7109 $Now
+DRVPARAM____ITEM_J[360]	= " 7-109 #メーカ使用" $Now
+DRVPARAM____ITEM_E[360]	= " 7-109 #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[360]	= 0 $Now
+DRVPARAM_LIMIT_STR[360]	= "0 - 14" $Now
+DRVPARAM__LIMIT_GE[360]	= 0 $Now
+DRVPARAM__LIMIT_LE[360]	= 14 $Now
+
+DRVPARAM__PARAM_NO[361]	= 7110 $Now
+DRVPARAM____ITEM_J[361]	= " 7-110 #メーカ使用" $Now
+DRVPARAM____ITEM_E[361]	= " 7-110 #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[361]	= 0 $Now
+DRVPARAM_LIMIT_STR[361]	= "-2147483648 - 2147483647" $Now
+DRVPARAM__LIMIT_GE[361]	= -2147483648 $Now
+DRVPARAM__LIMIT_LE[361]	= 2147483647 $Now
+
+DRVPARAM__PARAM_NO[362]	= 7111 $Now
+DRVPARAM____ITEM_J[362]	= " 7-111 #メーカ使用" $Now
+DRVPARAM____ITEM_E[362]	= " 7-111 #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[362]	= 0 $Now
+DRVPARAM_LIMIT_STR[362]	= "0 - 64" $Now
+DRVPARAM__LIMIT_GE[362]	= 0 $Now
+DRVPARAM__LIMIT_LE[362]	= 64 $Now
+
+DRVPARAM__PARAM_NO[363]	= 7112 $Now
+DRVPARAM____ITEM_J[363]	= " 7-112 #RTEX通信ステータスフラグ選択" $Now
+DRVPARAM____ITEM_E[363]	= " 7-112 #Selection of RTEX communication status flag" $Now
+DRVPARAM_DISP_TYPE[363]	= 0 $Now
+DRVPARAM_LIMIT_STR[363]	= "0 - 1" $Now
+DRVPARAM__LIMIT_GE[363]	= 0 $Now
+DRVPARAM__LIMIT_LE[363]	= 1 $Now
+
+DRVPARAM__PARAM_NO[364]	= 8000 $Now
+DRVPARAM____ITEM_J[364]	= " 8-0   #メーカ使用" $Now
+DRVPARAM____ITEM_E[364]	= " 8-0   #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[364]	= 0 $Now
+DRVPARAM_LIMIT_STR[364]	= "-32768 - 32767" $Now
+DRVPARAM__LIMIT_GE[364]	= -32768 $Now
+DRVPARAM__LIMIT_LE[364]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[365]	= 8001 $Now
+DRVPARAM____ITEM_J[365]	= " 8-1   #プロファイル直線加速定数" $Now
+DRVPARAM____ITEM_E[365]	= " 8-1   #Profile linear acceleration constant" $Now
+DRVPARAM_DISP_TYPE[365]	= 0 $Now
+DRVPARAM_LIMIT_STR[365]	= "1 - 429496" $Now
+DRVPARAM__LIMIT_GE[365]	= 1 $Now
+DRVPARAM__LIMIT_LE[365]	= 429496 $Now
+
+DRVPARAM__PARAM_NO[366]	= 8002 $Now
+DRVPARAM____ITEM_J[366]	= " 8-2   #メーカ使用" $Now
+DRVPARAM____ITEM_E[366]	= " 8-2   #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[366]	= 0 $Now
+DRVPARAM_LIMIT_STR[366]	= "-32768 - 32767" $Now
+DRVPARAM__LIMIT_GE[366]	= -32768 $Now
+DRVPARAM__LIMIT_LE[366]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[367]	= 8003 $Now
+DRVPARAM____ITEM_J[367]	= " 8-3   #メーカ使用" $Now
+DRVPARAM____ITEM_E[367]	= " 8-3   #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[367]	= 0 $Now
+DRVPARAM_LIMIT_STR[367]	= "-32768 - 32767" $Now
+DRVPARAM__LIMIT_GE[367]	= -32768 $Now
+DRVPARAM__LIMIT_LE[367]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[368]	= 8004 $Now
+DRVPARAM____ITEM_J[368]	= " 8-4   #プロファイル直線減速定数" $Now
+DRVPARAM____ITEM_E[368]	= " 8-4   #Profile linear deceleration constant" $Now
+DRVPARAM_DISP_TYPE[368]	= 0 $Now
+DRVPARAM_LIMIT_STR[368]	= "1 - 429496" $Now
+DRVPARAM__LIMIT_GE[368]	= 1 $Now
+DRVPARAM__LIMIT_LE[368]	= 429496 $Now
+
+DRVPARAM__PARAM_NO[369]	= 8005 $Now
+DRVPARAM____ITEM_J[369]	= " 8-5   #メーカ使用" $Now
+DRVPARAM____ITEM_E[369]	= " 8-5   #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[369]	= 0 $Now
+DRVPARAM_LIMIT_STR[369]	= "-32768 - 32767" $Now
+DRVPARAM__LIMIT_GE[369]	= -32768 $Now
+DRVPARAM__LIMIT_LE[369]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[370]	= 8010 $Now
+DRVPARAM____ITEM_J[370]	= " 8-10  #プロファイル位置ラッチ検出後移動量" $Now
+DRVPARAM____ITEM_E[370]	= " 8-10  #Amount of travel after profile position latch detection" $Now
+DRVPARAM_DISP_TYPE[370]	= 0 $Now
+DRVPARAM_LIMIT_STR[370]	= "-1073741823 - 1073741823" $Now
+DRVPARAM__LIMIT_GE[370]	= -1073741823 $Now
+DRVPARAM__LIMIT_LE[370]	= 1073741823 $Now
+
+DRVPARAM__PARAM_NO[371]	= 8012 $Now
+DRVPARAM____ITEM_J[371]	= " 8-12  #プロファイル原点復帰モード設定" $Now
+DRVPARAM____ITEM_E[371]	= " 8-12  #Profile return to home position mode setup" $Now
+DRVPARAM_DISP_TYPE[371]	= 0 $Now
+DRVPARAM_LIMIT_STR[371]	= "0 - 1" $Now
+DRVPARAM__LIMIT_GE[371]	= 0 $Now
+DRVPARAM__LIMIT_LE[371]	= 1 $Now
+
+DRVPARAM__PARAM_NO[372]	= 8013 $Now
+DRVPARAM____ITEM_J[372]	= " 8-13  #プロファイル原点復帰速度1" $Now
+DRVPARAM____ITEM_E[372]	= " 8-13  #Profile home position return velocity 1" $Now
+DRVPARAM_DISP_TYPE[372]	= 0 $Now
+DRVPARAM_LIMIT_STR[372]	= "0 - 2147483647" $Now
+DRVPARAM__LIMIT_GE[372]	= 0 $Now
+DRVPARAM__LIMIT_LE[372]	= 2147483647 $Now
+
+DRVPARAM__PARAM_NO[373]	= 8014 $Now
+DRVPARAM____ITEM_J[373]	= " 8-14  #プロファイル原点復帰速度2" $Now
+DRVPARAM____ITEM_E[373]	= " 8-14  #Profile home position return velocity 2" $Now
+DRVPARAM_DISP_TYPE[373]	= 0 $Now
+DRVPARAM_LIMIT_STR[373]	= "0 - 2147483647" $Now
+DRVPARAM__LIMIT_GE[373]	= 0 $Now
+DRVPARAM__LIMIT_LE[373]	= 2147483647 $Now
+
+DRVPARAM__PARAM_NO[374]	= 8015 $Now
+DRVPARAM____ITEM_J[374]	= " 8-15  #メーカ使用" $Now
+DRVPARAM____ITEM_E[374]	= " 8-15  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[374]	= 0 $Now
+DRVPARAM_LIMIT_STR[374]	= "-1073741823 - 1073741823" $Now
+DRVPARAM__LIMIT_GE[374]	= -1073741823 $Now
+DRVPARAM__LIMIT_LE[374]	= 1073741823 $Now
+
+DRVPARAM__PARAM_NO[375]	= 8017 $Now
+DRVPARAM____ITEM_J[375]	= " 8-17  #退避動作相対移動量" $Now
+DRVPARAM____ITEM_E[375]	= " 8-17  #Relative displacement of retreat operation" $Now
+DRVPARAM_DISP_TYPE[375]	= 0 $Now
+DRVPARAM_LIMIT_STR[375]	= "-2147483648 - 2147483647" $Now
+DRVPARAM__LIMIT_GE[375]	= -2147483648 $Now
+DRVPARAM__LIMIT_LE[375]	= 2147483647 $Now
+
+DRVPARAM__PARAM_NO[376]	= 8018 $Now
+DRVPARAM____ITEM_J[376]	= " 8-18  #退避動作速度" $Now
+DRVPARAM____ITEM_E[376]	= " 8-18  #Speed of retreat operation" $Now
+DRVPARAM_DISP_TYPE[376]	= 0 $Now
+DRVPARAM_LIMIT_STR[376]	= "0 - 2147483647" $Now
+DRVPARAM__LIMIT_GE[376]	= 0 $Now
+DRVPARAM__LIMIT_LE[376]	= 2147483647 $Now
+
+DRVPARAM__PARAM_NO[377]	= 8019 $Now
+DRVPARAM____ITEM_J[377]	= " 8-19  #メーカ使用" $Now
+DRVPARAM____ITEM_E[377]	= " 8-19  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[377]	= 0 $Now
+DRVPARAM_LIMIT_STR[377]	= "0 - 0" $Now
+DRVPARAM__LIMIT_GE[377]	= 0 $Now
+DRVPARAM__LIMIT_LE[377]	= 0 $Now
+
+DRVPARAM__PARAM_NO[378]	= 9000 $Now
+DRVPARAM____ITEM_J[378]	= " 9-0   #モータタイプ選択" $Now
+DRVPARAM____ITEM_E[378]	= " 9-0   #Motor type selection" $Now
+DRVPARAM_DISP_TYPE[378]	= 0 $Now
+DRVPARAM_LIMIT_STR[378]	= "0 - 2" $Now
+DRVPARAM__LIMIT_GE[378]	= 0 $Now
+DRVPARAM__LIMIT_LE[378]	= 2 $Now
+
+DRVPARAM__PARAM_NO[379]	= 9001 $Now
+DRVPARAM____ITEM_J[379]	= " 9-1   #1回転あたりのスケールパルス数" $Now
+DRVPARAM____ITEM_E[379]	= " 9-1   #Number of scale pulses per rotation" $Now
+DRVPARAM_DISP_TYPE[379]	= 0 $Now
+DRVPARAM_LIMIT_STR[379]	= "0 - 536870912" $Now
+DRVPARAM__LIMIT_GE[379]	= 0 $Now
+DRVPARAM__LIMIT_LE[379]	= 536870912 $Now
+
+DRVPARAM__PARAM_NO[380]	= 9002 $Now
+DRVPARAM____ITEM_J[380]	= " 9-2   #メーカ使用" $Now
+DRVPARAM____ITEM_E[380]	= " 9-2   #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[380]	= 0 $Now
+DRVPARAM_LIMIT_STR[380]	= "0 - 32767" $Now
+DRVPARAM__LIMIT_GE[380]	= 0 $Now
+DRVPARAM__LIMIT_LE[380]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[381]	= 9003 $Now
+DRVPARAM____ITEM_J[381]	= " 9-3   #1回転あたりの極対数" $Now
+DRVPARAM____ITEM_E[381]	= " 9-3   #Pole logarithm per rotation" $Now
+DRVPARAM_DISP_TYPE[381]	= 0 $Now
+DRVPARAM_LIMIT_STR[381]	= "0 - 255" $Now
+DRVPARAM__LIMIT_GE[381]	= 0 $Now
+DRVPARAM__LIMIT_LE[381]	= 255 $Now
+
+DRVPARAM__PARAM_NO[382]	= 9004 $Now
+DRVPARAM____ITEM_J[382]	= " 9-4   #モータイナーシャ" $Now
+DRVPARAM____ITEM_E[382]	= " 9-4   #Motor inertia" $Now
+DRVPARAM_DISP_TYPE[382]	= 0 $Now
+DRVPARAM_LIMIT_STR[382]	= "0 - 32767" $Now
+DRVPARAM__LIMIT_GE[382]	= 0 $Now
+DRVPARAM__LIMIT_LE[382]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[383]	= 9005 $Now
+DRVPARAM____ITEM_J[383]	= " 9-5   #モータ定格トルク" $Now
+DRVPARAM____ITEM_E[383]	= " 9-5   #Rated motor torque" $Now
+DRVPARAM_DISP_TYPE[383]	= 0 $Now
+DRVPARAM_LIMIT_STR[383]	= "0 - 32767" $Now
+DRVPARAM__LIMIT_GE[383]	= 0 $Now
+DRVPARAM__LIMIT_LE[383]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[384]	= 9006 $Now
+DRVPARAM____ITEM_J[384]	= " 9-6   #モータ定格実効電流" $Now
+DRVPARAM____ITEM_E[384]	= " 9-6   #Rated effective motor current" $Now
+DRVPARAM_DISP_TYPE[384]	= 0 $Now
+DRVPARAM_LIMIT_STR[384]	= "0 - 32767" $Now
+DRVPARAM__LIMIT_GE[384]	= 0 $Now
+DRVPARAM__LIMIT_LE[384]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[385]	= 9007 $Now
+DRVPARAM____ITEM_J[385]	= " 9-7   #モータ瞬時最大電流" $Now
+DRVPARAM____ITEM_E[385]	= " 9-7   #Maximum instantaneous motor current" $Now
+DRVPARAM_DISP_TYPE[385]	= 0 $Now
+DRVPARAM_LIMIT_STR[385]	= "0 - 32767" $Now
+DRVPARAM__LIMIT_GE[385]	= 0 $Now
+DRVPARAM__LIMIT_LE[385]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[386]	= 9008 $Now
+DRVPARAM____ITEM_J[386]	= " 9-8   #モータ相インダクタンス" $Now
+DRVPARAM____ITEM_E[386]	= " 9-8   #Motor phase inductance" $Now
+DRVPARAM_DISP_TYPE[386]	= 0 $Now
+DRVPARAM_LIMIT_STR[386]	= "0 - 32767" $Now
+DRVPARAM__LIMIT_GE[386]	= 0 $Now
+DRVPARAM__LIMIT_LE[386]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[387]	= 9009 $Now
+DRVPARAM____ITEM_J[387]	= " 9-9   #モータ相抵抗" $Now
+DRVPARAM____ITEM_E[387]	= " 9-9   #Motor phase resistance" $Now
+DRVPARAM_DISP_TYPE[387]	= 0 $Now
+DRVPARAM_LIMIT_STR[387]	= "0 - 32767" $Now
+DRVPARAM__LIMIT_GE[387]	= 0 $Now
+DRVPARAM__LIMIT_LE[387]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[388]	= 9010 $Now
+DRVPARAM____ITEM_J[388]	= " 9-10  #最大過速度レベル" $Now
+DRVPARAM____ITEM_E[388]	= " 9-10  #Maximum over-speed level" $Now
+DRVPARAM_DISP_TYPE[388]	= 0 $Now
+DRVPARAM_LIMIT_STR[388]	= "0 - 20000" $Now
+DRVPARAM__LIMIT_GE[388]	= 0 $Now
+DRVPARAM__LIMIT_LE[388]	= 20000 $Now
+
+DRVPARAM__PARAM_NO[389]	= 9011 $Now
+DRVPARAM____ITEM_J[389]	= " 9-11  #キャリア周波数選択" $Now
+DRVPARAM____ITEM_E[389]	= " 9-11  #Carrier frequency selection" $Now
+DRVPARAM_DISP_TYPE[389]	= 0 $Now
+DRVPARAM_LIMIT_STR[389]	= "0 - 2" $Now
+DRVPARAM__LIMIT_GE[389]	= 0 $Now
+DRVPARAM__LIMIT_LE[389]	= 2 $Now
+
+DRVPARAM__PARAM_NO[390]	= 9012 $Now
+DRVPARAM____ITEM_J[390]	= " 9-12  #電流応答自動調整" $Now
+DRVPARAM____ITEM_E[390]	= " 9-12  #Automatic current response adjustment" $Now
+DRVPARAM_DISP_TYPE[390]	= 0 $Now
+DRVPARAM_LIMIT_STR[390]	= "0 - 100" $Now
+DRVPARAM__LIMIT_GE[390]	= 0 $Now
+DRVPARAM__LIMIT_LE[390]	= 100 $Now
+
+DRVPARAM__PARAM_NO[391]	= 9013 $Now
+DRVPARAM____ITEM_J[391]	= " 9-13  #電流比例ゲイン" $Now
+DRVPARAM____ITEM_E[391]	= " 9-13  #Proportional current gain" $Now
+DRVPARAM_DISP_TYPE[391]	= 0 $Now
+DRVPARAM_LIMIT_STR[391]	= "0 - 32767" $Now
+DRVPARAM__LIMIT_GE[391]	= 0 $Now
+DRVPARAM__LIMIT_LE[391]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[392]	= 9014 $Now
+DRVPARAM____ITEM_J[392]	= " 9-14  #電流積分ゲイン" $Now
+DRVPARAM____ITEM_E[392]	= " 9-14  #Integral current gain" $Now
+DRVPARAM_DISP_TYPE[392]	= 0 $Now
+DRVPARAM_LIMIT_STR[392]	= "0 - 32767" $Now
+DRVPARAM__LIMIT_GE[392]	= 0 $Now
+DRVPARAM__LIMIT_LE[392]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[393]	= 9017 $Now
+DRVPARAM____ITEM_J[393]	= " 9-17  #メーカ使用" $Now
+DRVPARAM____ITEM_E[393]	= " 9-17  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[393]	= 0 $Now
+DRVPARAM_LIMIT_STR[393]	= "-32768 - 32767" $Now
+DRVPARAM__LIMIT_GE[393]	= -32768 $Now
+DRVPARAM__LIMIT_LE[393]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[394]	= 9018 $Now
+DRVPARAM____ITEM_J[394]	= " 9-18  #メーカ使用" $Now
+DRVPARAM____ITEM_E[394]	= " 9-18  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[394]	= 0 $Now
+DRVPARAM_LIMIT_STR[394]	= "-32768 - 32767" $Now
+DRVPARAM__LIMIT_GE[394]	= -32768 $Now
+DRVPARAM__LIMIT_LE[394]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[395]	= 9019 $Now
+DRVPARAM____ITEM_J[395]	= " 9-19  #メーカ使用" $Now
+DRVPARAM____ITEM_E[395]	= " 9-19  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[395]	= 0 $Now
+DRVPARAM_LIMIT_STR[395]	= "-32768 - 32767" $Now
+DRVPARAM__LIMIT_GE[395]	= -32768 $Now
+DRVPARAM__LIMIT_LE[395]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[396]	= 9020 $Now
+DRVPARAM____ITEM_J[396]	= " 9-20  #磁極検出方式選択" $Now
+DRVPARAM____ITEM_E[396]	= " 9-20  #Magnet pole detection scheme selection" $Now
+DRVPARAM_DISP_TYPE[396]	= 0 $Now
+DRVPARAM_LIMIT_STR[396]	= "0 - 3" $Now
+DRVPARAM__LIMIT_GE[396]	= 0 $Now
+DRVPARAM__LIMIT_LE[396]	= 3 $Now
+
+DRVPARAM__PARAM_NO[397]	= 9021 $Now
+DRVPARAM____ITEM_J[397]	= " 9-21  #CS位相設定" $Now
+DRVPARAM____ITEM_E[397]	= " 9-21  #CS phase setup" $Now
+DRVPARAM_DISP_TYPE[397]	= 0 $Now
+DRVPARAM_LIMIT_STR[397]	= "0 - 360" $Now
+DRVPARAM__LIMIT_GE[397]	= 0 $Now
+DRVPARAM__LIMIT_LE[397]	= 360 $Now
+
+DRVPARAM__PARAM_NO[398]	= 9022 $Now
+DRVPARAM____ITEM_J[398]	= " 9-22  #磁極位置推定トルク指令時間" $Now
+DRVPARAM____ITEM_E[398]	= " 9-22  #Magnet pole position estimation torque command time" $Now
+DRVPARAM_DISP_TYPE[398]	= 0 $Now
+DRVPARAM_LIMIT_STR[398]	= "0 - 200" $Now
+DRVPARAM__LIMIT_GE[398]	= 0 $Now
+DRVPARAM__LIMIT_LE[398]	= 200 $Now
+
+DRVPARAM__PARAM_NO[399]	= 9023 $Now
+DRVPARAM____ITEM_J[399]	= " 9-23  #磁極位置推定指令トルク" $Now
+DRVPARAM____ITEM_E[399]	= " 9-23  #Magnet pole position estimation command torque" $Now
+DRVPARAM_DISP_TYPE[399]	= 0 $Now
+DRVPARAM_LIMIT_STR[399]	= "0 - 300" $Now
+DRVPARAM__LIMIT_GE[399]	= 0 $Now
+DRVPARAM__LIMIT_LE[399]	= 300 $Now
+
+DRVPARAM__PARAM_NO[400]	= 9024 $Now
+DRVPARAM____ITEM_J[400]	= " 9-24  #磁極位置推定ゼロ移動パルス幅設定" $Now
+DRVPARAM____ITEM_E[400]	= " 9-24  #Magnet pole position estimation zero travel pulse width se" $Now
+DRVPARAM_DISP_TYPE[400]	= 0 $Now
+DRVPARAM_LIMIT_STR[400]	= "0 - 32767" $Now
+DRVPARAM__LIMIT_GE[400]	= 0 $Now
+DRVPARAM__LIMIT_LE[400]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[401]	= 9025 $Now
+DRVPARAM____ITEM_J[401]	= " 9-25  #磁極位置推定モータ停止判定パルス数" $Now
+DRVPARAM____ITEM_E[401]	= " 9-25  #Number of pulses for magnet pole position estimation motor" $Now
+DRVPARAM_DISP_TYPE[401]	= 0 $Now
+DRVPARAM_LIMIT_STR[401]	= "0 - 32767" $Now
+DRVPARAM__LIMIT_GE[401]	= 0 $Now
+DRVPARAM__LIMIT_LE[401]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[402]	= 9026 $Now
+DRVPARAM____ITEM_J[402]	= " 9-26  #磁極位置推定モータ停止判定時間" $Now
+DRVPARAM____ITEM_E[402]	= " 9-26  #Time for magnet pole position estimation motor stop judgme" $Now
+DRVPARAM_DISP_TYPE[402]	= 0 $Now
+DRVPARAM_LIMIT_STR[402]	= "0 - 32767" $Now
+DRVPARAM__LIMIT_GE[402]	= 0 $Now
+DRVPARAM__LIMIT_LE[402]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[403]	= 9027 $Now
+DRVPARAM____ITEM_J[403]	= " 9-27  #磁極位置推定モータ停止制限時間" $Now
+DRVPARAM____ITEM_E[403]	= " 9-27  #Time for magnet pole position estimation motor stop limita" $Now
+DRVPARAM_DISP_TYPE[403]	= 0 $Now
+DRVPARAM_LIMIT_STR[403]	= "0 - 32767" $Now
+DRVPARAM__LIMIT_GE[403]	= 0 $Now
+DRVPARAM__LIMIT_LE[403]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[404]	= 9028 $Now
+DRVPARAM____ITEM_J[404]	= " 9-28  #磁極位置推定トルク指令フィルタ" $Now
+DRVPARAM____ITEM_E[404]	= " 9-28  #Magnet pole position estimation torque command filter" $Now
+DRVPARAM_DISP_TYPE[404]	= 0 $Now
+DRVPARAM_LIMIT_STR[404]	= "0 - 2500" $Now
+DRVPARAM__LIMIT_GE[404]	= 0 $Now
+DRVPARAM__LIMIT_LE[404]	= 2500 $Now
+
+DRVPARAM__PARAM_NO[405]	= 9029 $Now
+DRVPARAM____ITEM_J[405]	= " 9-29  #オーバーロード保護時限特性選択" $Now
+DRVPARAM____ITEM_E[405]	= " 9-29  #Overload protection timing characteristic selection" $Now
+DRVPARAM_DISP_TYPE[405]	= 0 $Now
+DRVPARAM_LIMIT_STR[405]	= "0 - 7" $Now
+DRVPARAM__LIMIT_GE[405]	= 0 $Now
+DRVPARAM__LIMIT_LE[405]	= 7 $Now
+
+DRVPARAM__PARAM_NO[406]	= 9030 $Now
+DRVPARAM____ITEM_J[406]	= " 9-30  #メーカ使用" $Now
+DRVPARAM____ITEM_E[406]	= " 9-30  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[406]	= 0 $Now
+DRVPARAM_LIMIT_STR[406]	= "0 - 327670000" $Now
+DRVPARAM__LIMIT_GE[406]	= 0 $Now
+DRVPARAM__LIMIT_LE[406]	= 327670000 $Now
+
+DRVPARAM__PARAM_NO[407]	= 9031 $Now
+DRVPARAM____ITEM_J[407]	= " 9-31  #メーカ使用" $Now
+DRVPARAM____ITEM_E[407]	= " 9-31  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[407]	= 0 $Now
+DRVPARAM_LIMIT_STR[407]	= "0 - 255" $Now
+DRVPARAM__LIMIT_GE[407]	= 0 $Now
+DRVPARAM__LIMIT_LE[407]	= 255 $Now
+
+DRVPARAM__PARAM_NO[408]	= 9032 $Now
+DRVPARAM____ITEM_J[408]	= " 9-32  #メーカ使用" $Now
+DRVPARAM____ITEM_E[408]	= " 9-32  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[408]	= 0 $Now
+DRVPARAM_LIMIT_STR[408]	= "0 - 255" $Now
+DRVPARAM__LIMIT_GE[408]	= 0 $Now
+DRVPARAM__LIMIT_LE[408]	= 255 $Now
+
+DRVPARAM__PARAM_NO[409]	= 9033 $Now
+DRVPARAM____ITEM_J[409]	= " 9-33  #メーカ使用" $Now
+DRVPARAM____ITEM_E[409]	= " 9-33  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[409]	= 0 $Now
+DRVPARAM_LIMIT_STR[409]	= "0 - 511" $Now
+DRVPARAM__LIMIT_GE[409]	= 0 $Now
+DRVPARAM__LIMIT_LE[409]	= 511 $Now
+
+DRVPARAM__PARAM_NO[410]	= 9034 $Now
+DRVPARAM____ITEM_J[410]	= " 9-34  #メーカ使用" $Now
+DRVPARAM____ITEM_E[410]	= " 9-34  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[410]	= 0 $Now
+DRVPARAM_LIMIT_STR[410]	= "0 - 1000" $Now
+DRVPARAM__LIMIT_GE[410]	= 0 $Now
+DRVPARAM__LIMIT_LE[410]	= 1000 $Now
+
+DRVPARAM__PARAM_NO[411]	= 9035 $Now
+DRVPARAM____ITEM_J[411]	= " 9-35  #トルク飽和異常保護回数" $Now
+DRVPARAM____ITEM_E[411]	= " 9-35  #Torque saturation error protection frequency" $Now
+DRVPARAM_DISP_TYPE[411]	= 0 $Now
+DRVPARAM_LIMIT_STR[411]	= "0 - 30000" $Now
+DRVPARAM__LIMIT_GE[411]	= 0 $Now
+DRVPARAM__LIMIT_LE[411]	= 30000 $Now
+
+DRVPARAM__PARAM_NO[412]	= 9048 $Now
+DRVPARAM____ITEM_J[412]	= " 9-48  #電圧フィードフォワードゲイン1" $Now
+DRVPARAM____ITEM_E[412]	= " 9-48  #Voltage feed forward gain 1" $Now
+DRVPARAM_DISP_TYPE[412]	= 0 $Now
+DRVPARAM_LIMIT_STR[412]	= "0 - 32767" $Now
+DRVPARAM__LIMIT_GE[412]	= 0 $Now
+DRVPARAM__LIMIT_LE[412]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[413]	= 9049 $Now
+DRVPARAM____ITEM_J[413]	= " 9-49  #電圧フィードフォワードゲイン2" $Now
+DRVPARAM____ITEM_E[413]	= " 9-49  #Voltage feed forward gain 2" $Now
+DRVPARAM_DISP_TYPE[413]	= 0 $Now
+DRVPARAM_LIMIT_STR[413]	= "0 - 32767" $Now
+DRVPARAM__LIMIT_GE[413]	= 0 $Now
+DRVPARAM__LIMIT_LE[413]	= 32767 $Now
+
+DRVPARAM__PARAM_NO[414]	= 9050 $Now
+DRVPARAM____ITEM_J[414]	= " 9-50  #メーカ使用" $Now
+DRVPARAM____ITEM_E[414]	= " 9-50  #For manufacturer's use" $Now
+DRVPARAM_DISP_TYPE[414]	= 0 $Now
+DRVPARAM_LIMIT_STR[414]	= "0 - 100" $Now
+DRVPARAM__LIMIT_GE[414]	= 0 $Now
+DRVPARAM__LIMIT_LE[414]	= 100 $Now
+

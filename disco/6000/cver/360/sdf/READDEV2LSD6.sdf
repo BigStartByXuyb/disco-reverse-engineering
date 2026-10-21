@@ -1,0 +1,191 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=READDEV2LSD6.SDM
+%%0 ComClr
+%%5 CmdToIPU "DISPLAY -1",%%5 CmdToIPU "wndset hide"
+SSET UNIT:1 $UNIT_DEV:1
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE	*01,*02,*03,*07
+DISABLE	*04,*05,*06,*08,*09,*10
+
+ENABLE	*13,*16
+ENABLE *DEV_OPEN
+DISABLE	*11,*12,*14,*15,*17,*18,*19,*20
+
+DISABLE *21,*22,*23,*24,*25,*26,*27,*28,*29,*30
+DISABLE *31,*32,*33,*34,*35,*36,*37,*38,*39,*40
+DISABLE	*41,*42,*43,*44
+
+ENABLE  *54
+DISABLE *55,*56
+DISABLE	ENT
+
+
+@FIELD.JAPANESE
+!__HEIGHT_ATSUMI ->
+?if SCMP $OP_LSD_THICK YES
+?if SCMP $LSD_KIND THICK
+^L00,,  5,  0, 1100,  40,"ＬＳＤ ワーク厚み測定　データ ４",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?else
+^L00,,  5,  0, 1100,  40,"ＬＳＤ ワーク上面測定　データ ４",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+?else
+^L00,,  5,  0, 1100,  40,"ＬＳＤ ワーク上面測定　データ ４",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+!__HEIGHT_ATSUMI <-
+
+^F02,^F01,110, 70, 475, 270, "LSD コントローラ設定",FONT3
+
+!自動ﾏｽｸ
+^F03,^F02,130, 95, 440, 110, "自動マスク",
+^K01,^F03,145,125, 205,  40, "自動マスク",LAUTO_MASK_USE:1,S,"YES","NO",,2,,
+^L01,^F03,145,165, 225,  20, "有効領域 (±)",
+
+
+^F04,^F02,130,215, 440, 110, "補間点数",
+^L02,^F04,145,255, 225,  20, "補間点数",
+^L12,^F04,195,275, 225,  20, "",
+^L03,^F04,495,255, 225,  20, "点",
+^L04,^F04,170,295, 355,  20, "※測定不能時に測定結果を補間します。",
+
+
+@FIELD.S_CHINESE
+!__HEIGHT_ATSUMI ->
+?if SCMP $OP_LSD_THICK YES
+?if SCMP $LSD_KIND THICK
+^L00,,  5,  0, 1100,  40,"LSD Workpiece Thickness Measurement Data 4",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?else
+^L00,,  5,  0, 1100,  40,"LSD Workpiece Surface Measurement Data 4",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+?else
+^L00,,  5,  0, 1100,  40,"LSD Workpiece Surface Measurement Data 4",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+!__HEIGHT_ATSUMI <-
+
+^F02,^F01,110, 70, 475, 270,"LSD Controller Setting",FONT3
+
+! 自動ﾏｽｸ
+^F03,^F02,130, 95, 440, 110,"Auto mask",
+^K01,^F03,145,125, 205,  40,"Auto mask",LAUTO_MASK_USE:1,S,"YES","NO",,2,,
+! 有効領域
+^L01,^F03,145,165, 225,  20,"Enable area (｡ﾀ)",
+
+! 補間点数
+^F04,^F02,130,215, 440, 110,"Data Completion",
+! 補間点数
+^L02,^F04,145,255, 225,  20,"Unmeasurable data",
+^L12,^F04,195,275, 225,  20,"Auto-generation:Up to",
+^L03,^F04,495,255, 225,  20,"points",
+
+
+@FIELD.T_CHINESE
+!__HEIGHT_ATSUMI ->
+?if SCMP $OP_LSD_THICK YES
+?if SCMP $LSD_KIND THICK
+^L00,,  5,  0, 1100,  40,"LSD Workpiece Thickness Measurement Data 4",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?else
+^L00,,  5,  0, 1100,  40,"LSD Workpiece Surface Measurement Data 4",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+?else
+^L00,,  5,  0, 1100,  40,"LSD Workpiece Surface Measurement Data 4",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+!__HEIGHT_ATSUMI <-
+
+^F02,^F01,110, 70, 475, 270,"LSD controller setting",FONT3
+
+! 自動ﾏｽｸ
+^F03,^F02,130, 95, 440, 110,"Auto mask",
+^K01,^F03,145,125, 205,  40,"Auto mask",LAUTO_MASK_USE:1,S,"YES","NO",,2,,
+! 有効領域
+^L01,^F03,145,165, 225,  20,"Enable area (｡ﾓ)",
+
+! 補間点数
+^F04,^F02,130,215, 440, 110,"Data Completion",
+! 補間点数
+^L02,^F04,145,255, 225,  20,"Unmeasurable data",
+^L12,^F04,195,275, 225,  20,"Auto-generation:Up to",
+^L03,^F04,495,255, 225,  20,"points",
+
+@FIELD.KOREAN
+!__HEIGHT_ATSUMI ->
+?if SCMP $OP_LSD_THICK YES
+?if SCMP $LSD_KIND THICK
+^L00,,  5,  0, 1100,  40,"LSD Workpiece Thickness Measurement Data 4",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?else
+^L00,,  5,  0, 1100,  40,"LSD Workpiece Surface Measurement Data 4",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+?else
+^L00,,  5,  0, 1100,  40,"LSD Workpiece Surface Measurement Data 4",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+!__HEIGHT_ATSUMI <-
+
+^F02,^F01,110, 70, 475, 270,"LSD controller setting",FONT3
+
+! 自動ﾏｽｸ
+^F03,^F02,130, 95, 440, 110,"Auto mask",
+^K01,^F03,145,125, 205,  40,"Auto mask",LAUTO_MASK_USE:1,S,"YES","NO",,2,,
+! 有効領域
+^L01,^F03,145,165, 225,  20,"Enable area (｡ｾ)",
+
+! 補間点数
+^F04,^F02,130,215, 440, 110,"Data Completion",
+! 補間点数
+^L02,^F04,145,255, 225,  20,"Unmeasurable data",
+^L12,^F04,195,275, 225,  20,"Auto-generation:Up to",
+^L03,^F04,495,255, 225,  20,"points",
+
+@FIELD
+!__HEIGHT_ATSUMI ->
+?if SCMP $OP_LSD_THICK YES
+?if SCMP $LSD_KIND THICK
+^L00,,  5,  0, 1100,  40,"LSD Workpiece Thickness Measurement Data 4",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?else
+^L00,,  5,  0, 1100,  40,"LSD Workpiece Surface Measurement Data 4",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+?else
+^L00,,  5,  0, 1100,  40,"LSD Workpiece Surface Measurement Data 4",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+!__HEIGHT_ATSUMI <-
+
+^F02,^F01,110, 70, 475, 270,"LSD controller setting",FONT3
+
+! 自動ﾏｽｸ
+^F03,^F02,130, 95, 440, 110,"Auto mask",
+^K01,^F03,145,125, 205,  40,"Auto mask",LAUTO_MASK_USE:1,S,"YES","NO",,2,,
+! 有効領域
+^L01,^F03,145,165, 225,  20,"Enable area (±)",
+
+! 補間点数
+^F04,^F02,130,215, 440, 110,"Data Completion",
+! 補間点数
+^L02,^F04,145,255, 225,  20,"Unmeasurable data",
+^L12,^F04,195,275, 225,  20,"Auto-generation:Up to",
+^L03,^F04,495,255, 225,  20,"points",
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,0,$TITLE_C,5,$TITLE_BACK_C
+
+!Enter
+!^B15,^F02,872,340,134, 70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+!自動ﾏｽｸ
+!自動ﾏｽｸ　有効領域(±)
+^T01,^F04,385,155, 100,  25,LASER_AUTO_MASK:1,N,9.3,MM,1,,RYL,,,
+^L01,^F04,495,165,  40,  20,MM[0]
+
+!補間点数
+^T02,^F05,385,245, 100,  25,SENSOR_HOLD[0]:1,N,4,*,1,,RYL,,,
+
+
+@FKEY
+^*54,MENU READDEV2.SDF
+^B16,=^*54
+^B15,=^ENT
+
+@END

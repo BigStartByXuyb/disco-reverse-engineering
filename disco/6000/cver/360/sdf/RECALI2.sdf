@@ -1,0 +1,125 @@
+! Created with toSDsfm(ver.1.00)
+! >>>>>>>>>> _HEIGHT_ORDER (New File)
+
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+INCLUDE=$INC_INDEX_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+
+!NSET RECHANF 0
+NSET INDEX_OK 0
+NSET RECVERF 0
+SSET RECALI_SDF $PRESENT_SDF
+
+%%5 CmdToIPU "wndset hide" , %%5 livestop
+DLLNORTN TargetViewDll ExitTargetView
+%%0 RunCmd "TEACH WORKPOS"
+!XIS偵尰嵼偺僂僃乕僴傪僙僢僩偡傞
+%%0 RunProc "COMMON XIS_NOW_WAFER SET"
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE  *01,*02,*03,*04,*05,*06,*07,*08,*09,*10
+ENABLE	*13,*16
+DISABLE	*11,*12,*14,*15,*17,*18,*19,*20
+
+DISABLE *54,*56
+ENABLE 	*55
+DISABLE ENT
+ENABLE  *83,*84,*85
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"僄儔乕儕僇僶儕乕   (傾儔僀儊儞僩)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"故障排除(对准)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"珿毁逼埃(癸非)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"俊矾 府目滚府   (倔扼牢刚飘)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Error Recovery   (Alignment)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!Retry Alignment,F1
+^B01,^F01,110, 80, 160, 160,"",,30720,1001
+!Manual Alignment,F2
+^B02,^F01,310, 80, 160, 160,"",,30530,1002
+!Unload,F3
+^B03,^F01,510, 80, 160, 160,"",,30920,1003
+!Retry Process Control Table,F4
+^B04,^F01,710, 80, 160, 160,"",,30780,1004
+!Change Device Data,F5
+?if SCMP $OP_GEM300 "YES"
+?if NCMP #LP_GEM300_USE 3
+!昞帵偟傑偣傫
+?else
+^B05,^F01,910, 80, 160, 160,"",,30170,1005
+?endif
+?else
+^B05,^F01,910, 80, 160, 160,"",,30170,1005
+?endif
+!Abort Full Auto,F6
+^B06,^F01,110,280, 160, 160,"",,31240,1006
+!Alignment Teach,F7
+! 动膴J巒X埵抲帺摦曗惓偑桳岠側応崌偼丄儕僇僶儕夋柺偐傜偺嵞僥傿乕僠偼晄壜偲偡傞
+?if SCMP $OP_HEIGHT_ORDER YES {AND} SCMP $CUTXPOS_CSP YES
+?else
+^B07,^F01,310,280, 160, 160,"",,30020,1007
+?endif
+! _HEIGHT_ORDER <<<
+!Change Light Level,F8
+^B08,^F01,510,280, 160, 160,"",,31620,1008
+!PassNowWorkpiece,F9
+^B09,^F01,710,280, 160, 160,"",,25101,1009
+!ManualAlignOnlyErrorPoint,F10
+^B10,^F01,910,280, 160, 160,"",,25102,1010
+!ChangeStartPosition,F11
+^B11,^F01,110,480, 160, 160,"",,25104,1011
+
+@FKEY
+^*01,%%0 Initial, %%0 LogW "ERRRCV Alignment F1:Retry",KEYSIM ^*83
+^*02,%%0 Initial,%%0 RunCmd "TEACH ISALISP_DEV 0 73", %%0 LogW "ERRRCV Alignment F2:Manual_Alignment",NSET RECVERF 2 ,%%0 Wait "CSP_MANU 0" ,MENU MANUALI2.SDF
+^*03,%%0 Initial, %%0 LogW "ERRRCV Alignment F3:Unload",NSET RECVERF 3 ,MENU $ERRSDF_ALI
+^*04,%%0 Initial, %%0 LogW "ERRRCV Alignment F4:Retry(process)",NSET RECVERF 4 ,MENU $ERRSDF_ALI
+?if SCMP $OP_GEM300 "YES"
+?if NCMP #LP_GEM300_USE 3
+^*05, !偱偒側偄傛偆偵偟傑偡
+?else
+^*05,%%0 Initial, %%0 LogW "ERRRCV Alignment F5:Change_Dev_No.",NSET REC_DEVICE 0,SCMP $BACKSDF MENU10.SDF && SSET PASS_GO RECDEV.SDF,%%0 PassChk CHECK DATA ,MENU $PASS_SDF || SSET PASS_GO RECDEV2.SDF,%%0 PassChk CHECK DATA ,MENU $PASS_SDF
+?endif
+?else
+^*05,%%0 Initial, %%0 LogW "ERRRCV Alignment F5:Change_Dev_No.",NSET REC_DEVICE 0,SCMP $BACKSDF MENU10.SDF && SSET PASS_GO RECDEV.SDF,%%0 PassChk CHECK DATA ,MENU $PASS_SDF || SSET PASS_GO RECDEV2.SDF,%%0 PassChk CHECK DATA ,MENU $PASS_SDF
+?endif
+^*06,%%0 Initial, %%0 LogW "ERRRCV Alignment F6:Abort_fullauto",NSET FULL_BREAK 1 , NSET RECVERF 3 ,MENU $ERRSDF_ALI
+!拲堄丗%%2 RCutOnly偲NSET RECVERF 5偼MENU221傊堏摦偟傑偟偨
+^*07,%%0 Initial, SSET PASS_GO MENU221.SDF,%%0 PassChk CHECK DATA,%%0 LogW "ERRRCV Alignment F7:Teach",%%5 CmdToIPU "CLEAR 2",%%5 CmdToIPU "DISP L0", %%0 VacCheck 0,NSET ALI_READY 0,NSET INDEX_OK 1,SSET TEACH_BACK $PRESENT_SDF,NSET #FROM_REC_ALI 1,MENU $PASS_SDF
+^*08,%%0 LogW "ERRRCV Alignment F8:Change_light",%%2 RH 1 $ENV_DEV,MENU SETLIGHT.SDF
+^*09,%%0 Initial,%%0 RunCmd "TEACH ISALISP_DEV 0 73", %%0 LogW "ERRRCV Alignment F9:Pass_Now_Workpiece",NSET RECVERF 6 , MENU $ERRSDF_ALI
+^*10,%%0 Initial, KEYSIM ^*84
+^B11,%%0 Initial,%%0 RunCmd "TEACH ISALISP_DEV 0 73", %%0 LogW "ERRRCV Alignment F11:Change_Start_pos.",NSET RECVERF 8 , MENU MANUALI4.SDF
+
+! 僨僶僀僗偑曄峏偝傟偨応崌偺F1乮儕僩儔僀乯偼丄F4乮僾儘僙僗儕僩儔僀乯偲摨偠
+^*83,SCMP $PROC_DEV $DEV_NO && NSET RECVERF 1 ,MENU $ERRSDF_ALI || NSET RECVERF 4 ,MENU $ERRSDF_ALI
+! 僨僶僀僗偑曄峏偝傟偨応崌偼丄僄儔乕億僀儞僩僄儞僩儕乕偱偒傑偣傫
+^*84,SCMP $PROC_DEV $DEV_NO && %%0 LogW "ERRRCV Alignment_2 F10:Manual_align_only_err_point", KEYSIM ^*85 || NSET COMMENT 73
+^*85,NCMP #SPIRAL_REC_SEQ 1 && MENU SpiralRecovery.SDF || NSET RECVERF 7 , MENU MANUALI3.SDF
+
+^B01,=^*01
+^B02,=^*02
+^B03,=^*03
+^B04,=^*04
+^B05,=^*05
+^B06,=^*06
+^B07,=^*07
+^B08,=^*08
+^B09,=^*09
+^B10,=^*10
+
+@END

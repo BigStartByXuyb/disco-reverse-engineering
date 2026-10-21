@@ -1,0 +1,124 @@
+! Created with toSDsfm(ver.1.00)
+
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=BASIC.SDM
+INCLUDE=$INC_ALL_ENA:1
+INCLUDE=$INC_SDS_ENA:1
+
+%%6 SetMinPanel
+
+@MAIN
+DISABLE *0A,*0B
+DISABLE *01,*02,*03,*04,*05,*06,*07,*08,*09,*10
+
+ENABLE  *54
+DISABLE *55,*56
+DISABLE ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"リソース情報     (7.10.1)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F03,^F01,100, 60, 990, 210,"ディスク使用量",
+^F04,^F01,100,290, 990, 110,"システムリソース使用量",
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"Resource Information  (7.10.1)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F03,^F01,100, 60, 990, 210,"Disk Usage",
+^F04,^F01,100,290, 990, 110,"System Resource Usage",
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"Resource Information  (7.10.1)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F03,^F01,100, 60, 990, 210,"Disk Usage",
+^F04,^F01,100,290, 990, 110,"System Resource Usage",
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"Resource Information  (7.10.1)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F03,^F01,100, 60, 990, 210,"Disk Usage",
+^F04,^F01,100,290, 990, 110,"System Resource Usage",
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Resource Information  (7.10.1)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F03,^F01,100, 60, 990, 210,"Disk Usage",
+^F04,^F01,100,290, 990, 110,"System Resource Usage",
+
+@FIELD.COMMON
+^L3,^L99,1105,  0,  160,  40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,^F01,260, 90,  80,  50,"C:",,,,5
+^M01,^L01,340, 90, 500,  50,S_DRIVE_USED[2],2,0,0,1000,PEEK,N_DRIVE_USED[2],"NYL",0,"NBK",0,1000,"NGR",1000,"NYL",1,
+
+^L02,^F01,260,190,  80,  50,"D:",,,,5
+^M02,^L02,340,190, 500,  50,S_DRIVE_USED[3],2,0,0,1000,PEEK,N_DRIVE_USED[3],"NYL",0,"NBK",0,1000,"NGR",1000,"NYL",1,
+
+^L03,^F01,260,320,  80,  50,"",
+^M02,^L03,340,320,500,   50,S_COMMIT_USED,2,0,0,1000,PEEK,N_COMMIT_USED,"NYL",0,"NBK",0,1000,"NGR",1000,"NYL",1,
+
+!   ^M01,^F01,x,y,w,h,TEXT,textPos,Type,rangeMin,rangeMax,peekData,barData,barColor,
+!                   peekFlag,peekColor,peekResetTime,
+!                   borderPoint1,borderPoint1Color,borderPoint2,borderPoint2Color,lineCount
+!
+!       標準ＶＭデータ      :   表示テキストデータ
+!       textPos             :   0:非表示 1:右中央、2:中央中央、3:左中央、4:右上
+!       type                :   0:横 1:縦 2:三角
+!       rangeMin            :
+!       rangeMax            :
+!       peekData            :   -> 保存
+!       barData             :
+!       barColor            :   def:SysColor NRD, NBL, NGR, NYL, NWT, NPL, NWH, NBK
+!       peekFlag            :   0:OFF  0以外:ON
+!       peekColor           :   def:SysColor NRD, NBL, NGR, NYL, NWT, NPL, NWH, NBK
+!       peekResetTime       :   1-    (100ms)
+!       borderPoint1        :   1-
+!       borderPoint1Color   :   def:SysColor NRD, NBL, NGR, NYL, NWT, NPL, NWH, NBK
+!       borderPoint2        :   1-
+!       borderPoint2Color   :   def:SysColor NRD, NBL, NGR, NYL, NWT, NPL, NWH, NBK
+!       lineCount           :   0-
+
+
+
+!^B11,^F02,872, 20,134, 70,"",FONT7,1211
+!^B12,^F02,872,100,134, 70,"",FONT7,1212
+!^B13,^F02,872,180,134, 70,"",FONT7,1213
+!^B14,^F02,872,260,134, 70,"",FONT7,1214
+!^B15,^F02,872,340,134, 70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+@FKEY
+!^*01,
+!^*02,
+!^*03,
+!^*04,
+!^*05,
+!^*06,
+!^*07,
+!^*08,
+!^*09,
+!^*10,
+^*54,MENU MENU7A.SDF
+
+^B01,=^*01
+^B02,=^*02
+^B03,=^*03
+^B04,=^*04
+^B05,=^*05
+^B06,=^*06
+^B07,=^*07
+^B08,=^*08
+^B09,=^*09
+^B10,=^*10
+
+^B11,
+^B12,
+^B13,
+^B14,
+^B15,
+^B16,=^*54
+
+@END

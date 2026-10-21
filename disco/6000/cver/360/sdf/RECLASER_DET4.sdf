@@ -1,0 +1,66 @@
+! Created with toSDsfm(ver.1.00)
+! >>> _ERROR_STATE
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+
+
+@MAIN
+DISABLE *0A,*0B
+DISABLE	*01,*02,*03,*04*,05,*06,*07,*08,*09,*10
+ENABLE *DEV_OPEN
+DISABLE	*11,*12,*13,*14,*15,*16,*17,*18,*19,*20
+DISABLE *21,*22,*23,*24,*25,*26,*27,*28,*29,*30
+DISABLE *31,*32,*33,*34,*35,*36,*37,*38,*39,*40
+DISABLE	*41,*42,*43,*44
+DISABLE *55,*56
+ENABLE	ENT,*54
+
+@FIELD.JAPANESE
+^L00,,  5,  0, 1100,  40,"エラーリカバリー   (レーザー測定)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,^F01,135, 85, 455,  20,"以下の項目設定を見直してください。",FONT0,
+^L02,^F01,135,125, 205,  20,"(1) ノイズ除去と補完",FONT0,0,"RGB",1,"RGB",0,0,0,0,110,200,220
+^L03,^F01,380,127, 250,  20,"閾値以上のノイズを除去と補完",FONT1,0,"RGB",1,"RGB",0,0,0,0,110,200,220
+^L04,^F01,130,160, 135,  20, "変化量",FONT1,0,"RGB",1,"RGB",0,0,0,0,110,200,220
+^L05,^F01,435,160, 135,  20, "補正許容値",FONT1,0,"RGB",1,"RGB",0,0,0,0,110,200,220
+
+^L22,^F01,410,250,  30,  30,"→",FONT0,0,"RGB",1,"RGB",0,0,0,0,110,200,220
+
+@FIELD
+^L00,,  5,  0, 1100,  40,"Error Recovery   (Laser Measure)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L00,,  5,  0, 1100,  40,"Error Recovery   (Laser Measure)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,135, 85, 455,  20,"Please reconfigure the following settings",FONT0,
+^L02,^F01,135,125, 205,  20,"(1) Noise Correction",FONT0,0,"RGB",1,"RGB",0,0,0,0,110,200,220
+^L03,^F01,380,127, 250,  20,"Erase and interploate noise data",FONT1,0,"RGB",1,"RGB",0,0,0,0,110,200,220
+^L04,^F01,130,160, 135,  20,"Change",FONT1,0,"RGB",1,"RGB",0,0,0,0,110,200,220
+^L05,^F01,435,160, 135,  20,"Allowable No.",FONT1,0,"RGB",1,"RGB",0,0,0,0,110,200,220
+
+^L22,^F01,410,250,  30,  30,"->",FONT0,0,"RGB",1,"RGB",0,0,0,0,110,200,220
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,0,$TITLE_C,5,$TITLE_BACK_C
+^I01,^F01,115,110, 690, 200,"..\img\Laser_lightblue.bmp"
+^I02,^F01,140,200, 345, 300,"..\img\noise_b.bmp"
+^I03,^F01,450,200, 345, 300,"..\img\noise_a.bmp"
+! 上下方向の変化量
+^T20,^F01,215,155,  95,  25,RAPID_CHG_DATA[0],N,7.4,MM,0,,RYL,,,
+^L20,^F01,320,160,  30,  20,MM[0],FONT1,0,"RGB",1,"RGB",0,0,0,0,110,200,220
+! 補正許容回数
+^T33,^F01,555,155,  65,  25,NOIZE_ERROR_NUM[0],N,5,,0,,RYL,,,
+
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+@FKEY
+^*54,MENU RECLASER.SDF
+^ENT,UPDATE_VM, %%2 W,SECSEVT 72
+
+^B16,=^*54
+^B15,=^ENT
+
+@END

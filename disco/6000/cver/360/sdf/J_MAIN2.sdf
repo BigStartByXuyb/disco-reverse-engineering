@@ -1,0 +1,161 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=J_MAIN2.SDM
+INCLUDE=$INC_ALL_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+
+!_OP_IR >>>
+?if SCMP $OP_IR YES
+%%0 WMAuto "DISP IR STD"
+?endif
+!_OP_IR <<<
+
+@MAIN
+ENABLE	*0B
+DISABLE *0A
+!^B01
+ENABLE	*01,*02,*03,*04,    *06,*07,*08,*09,*10
+!Exit
+ENABLE  *54
+
+DISABLE *05
+DISABLE	*47,*48,*49,*50
+DISABLE	*51,*52,*53,    *55,*56,*57,*58,*59
+DISABLE ENT
+
+@FIELD.JAPANESE
+^L00,    ,  5,  0,1260, 40,"検査用メイン画面 2  ",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+
+!干渉確認,F1
+^B01,^F01,100,110, 140, 70,"干渉確認"              ,FONT1,,
+?if %%0 DBGCheck "OPTION"
+^B02,^F01,270,110, 140, 70,"搬送調整\n(フルカット)",FONT1,,
+?else
+^B02,^F01,270,110, 140, 70,"搬送調整"              ,FONT1,,
+?endif
+^B03,^F01,440,110, 140, 70,"シリンダー調整"        ,FONT1,,
+?if NCMP #CPU_TYPE 4
+^B04,^F01,780,110, 140, 70,"BBDメンテナンス"       ,FONT1,,
+?endif
+!^B05,^F01,705, 80,140,70,"",FONT1,,
+
+^B06,^F01,100,200, 140, 70,"カメラCh.設定"         ,FONT1,,
+^B07,^F01,270,200, 140, 70,"平坦度測定"            ,FONT1,,
+^B08,^F01,440,200, 140, 70,"NCS繰り返し\n精度測定" ,FONT1,,
+^B09,^F01,610,200, 140, 70,"自動回転軸合わせ"      ,FONT1,,
+^B10,^F01,780,200, 140, 70,"軸診断"                ,FONT1,,
+! _HEIGHT_ORDER >>> //_NEED_CHECK FSD無効はまずいんじゃ
+?if SNCP $OP_HEIGHT_ORDER YES
+^B21,^F01,100,290, 140, 70,"FSDメンテナンス"       ,FONT1,,		!!!_RTEX_FSD
+?endif
+! _HEIGHT_ORDER <<<
+^B22,^F01,270,290, 140, 70,"Disk情報"              ,FONT1,,
+^B23,^F01,440,290, 140, 70,"カスタム\nI/O Check"   ,FONT1,,
+^B24,^F01,610,290, 140, 70,"VPN\nConnect"          ,FONT1,,
+!	^B25,^F01, 780, 290, 140, 70,""                      ,FONT1,,
+!	^B26,^F01, 100, 380, 140, 70,""                      ,FONT1,,
+!	^B27,^F01, 270, 380, 140, 70,""                      ,FONT1,,
+!	^B28,^F01, 440, 380, 140, 70,""                      ,FONT1,,
+!	^B29,^F01, 610, 380, 140, 70,""                      ,FONT1,,
+!	^B30,^F01, 780, 380, 140, 70,""                      ,FONT1,,
+
+@FIELD
+^L00,    ,  5,  0,1260, 40,"Diag Main 2  ",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!Range of movement,F1
+^B01,^F01,100,110, 140, 70,"Confirmation of\nMoving Range  ",FONT1,,	! 干渉確認
+?if %%0 DBGCheck "OPTION"
+^B02,^F01,270,110, 140, 70,"Carrier Adjust\n(FullCut)"      ,FONT1,,	! 搬送調整\n(フルカット)
+?else
+^B02,^F01,270,110, 140, 70,"Carrier Adjust"                 ,FONT1,,	! 搬送調整
+?endif
+^B03,^F01,440,110, 140, 70,"Cylinder Adjust"                ,FONT1,,	! シリンダー調整
+
+?if NCMP #CPU_TYPE 4
+^B04,^F01,780,110, 140, 70,"BBD Maintenance"                ,FONT1,,	! BBDメンテナンス
+?endif
+!^B05,"",FONT1,,
+
+^B06,^F01,100,200, 140, 70,"Camera ch.\nsetting"            ,FONT1,,	! カメラCh.設定
+^B07,^F01,270,200, 140, 70,"Flatness"                       ,FONT1,,	! 平坦度測定
+^B08,^F01,440,200, 140, 70,"NCS Accuracy\nMeasurement"      ,FONT1,,	! NCS繰り返し\n精度測定
+^B09,^F01,610,200, 140, 70,"AutoRotation"                   ,FONT1,,	! 自動回転軸合わせ
+^B10,^F01,780,200, 140, 70,"Axis\nDiagnosis"                ,FONT1,,	! 軸診断
+
+!^B11-^B19はExt/Ent/Start/Stopなどで利用されることが多いので避ける。
+! _HEIGHT_ORDER >>>
+?if SNCP $OP_HEIGHT_ORDER YES
+^B21,^F01,100,290, 140, 70,"FSD\nmaintenance"               ,FONT1,,	!!!_RTEX_FSD
+?endif
+! _HEIGHT_ORDER <<<
+^B22,^F01,270,290, 140, 70,"Disk Info"                      ,FONT1,,
+^B23,^F01,440,290, 140, 70,"Custom\nI/O Check"              ,FONT1,,
+^B24,^F01,610,290, 140, 70,"VPN\nConnect"                   ,FONT1,,
+!^B25,""                              ,FONT1,,
+!^B26,""                              ,FONT1,,
+!^B27,""                              ,FONT1,,
+!^B28,""                              ,FONT1,,
+!^B29,""                              ,FONT1,,
+!^B30,""                              ,FONT1,,
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!^B11,^F02,872, 20,134, 70,"",FONT7
+!^B12,^F02,872,100,134, 70,"",FONT7
+!^B13,^F02,872,180,134, 70,"",FONT7
+!^B14,^F02,872,260,134, 70,"",FONT7
+!^B15,^F02,872,340,134, 70,"",FONT7
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+
+@FKEY
+
+^*01,%%1 DmRead "$ENV_DATA JIKU DAT", MENU STROKE.SDF
+^*02,%%0 WMAuto "FULLAUTO CHECK_TWOWAY FC", %%0 WMAuto "FULLAUTO CHANGE_TWOWAY FC", KEYSIM ^*Hansou
+^*Hansou,%%1 DmRead "$ENV_DATA JIKU DAT",NSET LCL_BK_FRAME_SIZE #FRAME_SIZE, NSET FRAME_SIZE #FRAME_SIZE_FC,%%2 SetFoupPass, %%0 WMAuto "HANSOUCHOUSEI UPDATE_FRAME 0",%%0 RunCmd "HANSOUCHOUSEI INTERNAL_OPERATION START", MENU HANSOUCHOUSEIFC1.SDF
+^*03,%%0 ComClr, NSET #INITIALF 0,NSET #CYLND_MOVE 0, MENU CLNDR_T.SDF
+?if NCMP #CPU_TYPE 4
+^*04,SSET SDFBBDLOG $PRESENT_SDF,MENU BLADELOG.SDF
+?else
+^*04,
+?endif
+!^*05,
+^*06,%%1 DmRead "$ENV_DATA MAKER DAT", DLLRTN IPD RunIPUCmd "D878CFGLIST -1", SSET PREV_CAMCH_SDF $PRESENT_SDF, MENU J_CAMCH.SDF
+^*07,%%0 Initial,%%0 Err,UPDATE_VM,%%0 WMAuto "ManuAli MANUSTART",MENU J_FLATNESS.SDF
+^*08,%%7 EqWait "MANU_FLAG 0" && KEYSIM ^B30
+^B30,DLLNORTN DMD DmRead "$ENV_DATA J_DIAG_DATA DAT",%%0 RunCmd "J_CUT_NCS /C",MENU J_CUT_NCS.SDF
+^*09,%%0 Err,%%0 Initial,%%0 VacCheck 0,%%0 WMAuto "J_CENT READY",%%0 RunProc "WATER ON CM OFF F CTWCTN OFF",SSET J_AUTOCENTBACKSDF $PRESENT_SDF,MENU J_AUTOCENT.SDF
+^*10,%%1 DmRead "$ENV_DATA DATACOLLECTION DAT",MENU DC_MAKER.SDF
+!^*11-^*19はExit/Enter/Start/Stopなどで利用されることが多いので避ける。
+^B21,%%0 Err,MENU J_FSD.SDF	!!!_RTEX_FSD
+^B22, MENU J_DISK.SDF
+^B23, MENU J_CUSIO.SDF
+^B24, MENU J_VPN.SDF
+!^*25,
+!^*26,
+!^*27,
+!^*28,
+!^*29,
+!^*30,
+^*54,MENU MAKER2.SDF
+
+^B01,=^*01
+^B02,=^*02
+^B03,=^*03
+?if NCMP #CPU_TYPE 4
+^B04,=^*04
+?endif
+^B06,=^*06
+^B07,=^*07,
+^B08,=^*08
+^B09,=^*09
+^B10,=^*10
+^B16,=^*54
+
+@END
+

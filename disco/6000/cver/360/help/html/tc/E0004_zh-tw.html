@@ -1,0 +1,58 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>E0004: 主軸變換器錯誤 請重新開機<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>檢出內容</h4></th>
+				<td width="500">檢出主軸變換器過負荷、一次側電壓低下、過電流、再生電壓</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>檢測時機</h4></th>
+				<td width="500">主軸旋轉時常時檢測</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>檢出後機器的動作</h4></th>
+				<td width="500">Z軸退避到上端，其他軸的驅動立即停止</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>異常內容及<br/>確認部位</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">異常情況</th>
+							<th width="150">原因</th>
+							<th width="150">處理</th>
+						</tr>
+						<tr>
+							<td rowspan="2">主軸開始旋轉時發生故障</td>
+							<td>變換器內的設定電壓較低</td>
+							<td>與本公司服務部門聯繫</td>
+						</tr>
+						<tr>
+							<td>法蘭盤較重或平衡性不佳</td>
+							<td>拆下法蘭盤，確認主軸單體能否旋轉，然後與本公司服務部門聯繫</td>
+						</tr>
+						<tr>
+							<td rowspan="2">切割中發生故障</td>
+							<td>刀片堵塞</td>
+							<td>實施修整</td>
+						</tr>
+						<tr>
+							<td>切割條件不正確</td>
+							<td>修改切割條件</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>故障發生後的<br/>恢復步驟</h4></th>
+				<td width="500">（1）取消警報<br/>（2）切斷電源<br/>（3）約1分鐘後接通電源<br/>（4）執行系統初始化</td>
+			</tr>
+		</table>
+	</body>
+</html>

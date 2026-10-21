@@ -1,0 +1,75 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=BASIC.SDM
+INCLUDE=$INC_INDEX_DIS:1
+INCLUDE=$INC_LOG_ENA:1
+INCLUDE=$INC_SDS_DIS:1
+
+NSET RECNSDF 0
+%%5 CmdToIPU "wndset hide" , %%5 livestop
+
+%%6 SetDirPanel		! Direct儃僞儞
+
+@MAIN
+! >>>>>>>>>> _HEIGHT_ORDER //_NEED_CHECK丂愗傝懼偊偰傎偟偄
+!崱夞偼NSD偼LSD偲摨帪偵摦偐側偄慜採偱傗傞丅
+!ENABLE  *01,*02,*03
+!DISABLE *04,*05,*06,*07,*08,*09,*10
+ENABLE *02,*03
+DISABLE *01,*04,*05,*06,*07,*08,*09,*10
+! <<<<<<<<<< _HEIGHT_ORDER
+
+
+ENABLE  *12,*13,*16
+DISABLE	*11,*14,*15,*17,*18,*19,*20
+DISABLE	*B1,*B2,*B3,*B4,*B5,*B6,*B7,*B8,*B9,*BA
+
+DISABLE *54,*55,*56
+DISABLE ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0, 1260,  40,"僄儔乕儕僇僶儕乕   (儚乕僋岤傒應掕)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD.S_CHINESE
+^L00,,  5,  0, 1260,  40,"错误恢复   (加工物厚度测定)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD.T_CHINESE
+^L00,,  5,  0, 1260,  40,"岿粇確   (玴代﹚)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD.KOREAN
+^L00,,  5,  0, 1260,  40,"俊矾 府目滚府   (况农 滴膊 螟沥)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD
+^L00,,  5,  0, 1260,  40,"Error Recovery   (Workpiece Thickness Measurement)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!Retry (All Point),F1
+! >>>>>>>>>> _HEIGHT_ORDER
+!^B01,^F01, 25, 80,140,140,"",,25071,1001
+! <<<<<<<<<< _HEIGHT_ORDER
+!Reject,F2
+^B02,^F01,310, 80, 160, 160,"",,30920,1002
+!Interrupt Fullauto,F3
+^B03,^F01,510, 80, 160, 160,"",,31240,1003
+
+!!Start/Stop
+!^B11,^F02,872, 20,134, 70,"",,1217
+
+
+@FKEY
+! >>>>>>>>>> _HEIGHT_ORDER
+!^*01,NCMP #RECNSDF 0 , %%0 LogW "ERRRCV recNSD_2 F1:RetryNSD",NSET RECNSDF 3 , MENU $ERRSDF
+! <<<<<<<<<< _HEIGHT_ORDER
+^*02,NCMP #RECNSDF 0 , %%0 LogW "ERRRCV recNSD_2 F2:Unload",NSET RECNSDF 1 , MENU $ERRSDF
+^*03,NCMP #RECNSDF 0 , %%0 LogW "ERRRCV recNSD_2 F3:AbortFullauto",NSET FULL_BREAK 1 ,NSET RECNSDF 2 , MENU $ERRSDF
+
+! >>>>>>>>>> _HEIGHT_ORDER
+!^B01,=^*01
+! <<<<<<<<<< _HEIGHT_ORDER
+^B02,=^*02
+^B03,=^*03
+
+@END

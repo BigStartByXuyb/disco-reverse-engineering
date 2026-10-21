@@ -1,0 +1,53 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>E0576: 純水の圧力が低下しています。<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>検出内容</h4></th>
+				<td width="500">純水の供給圧力がセンサしきい値データ画面［6.6］の『純水圧力下限値』を下回った</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>検出のタイミング</h4></th>
+				<td width="500">切削水ON中に検知</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>検出後の機械動作</h4></th>
+				<td width="500">切削水を停止。スピンドル回転は停止せず</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>異常内容や<br/>確認箇所</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">こんなときは</th>
+							<th width="150">こんな理由で</th>
+							<th width="150">こうします</th>
+						</tr>
+						<tr>
+							<td rowspan="3">純水供給圧力は正常だがエラーが発生する</td>
+							<td>圧力センサの断線</td>
+							<td>弊社サービス部門に連絡</td>
+						</tr>
+						<tr>
+							<td>センサの不良</td>
+							<td>センサを交換する</td>
+						</tr>
+						<tr>
+							<td>純水圧力下限値の設定値が高すぎる</td>
+							<td>設定値を修正する</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>エラー発生後の<br/>復帰手順</h4></th>
+				<td width="500">（1）アラームキャンセル<br/>（2）画面の『センサ』ボタンを押して、センサステータス画面を表示させる<br/>（3）純水圧力が0.3 MPaであることを確認する<br/>（4）再度切削水をONする</td>
+			</tr>
+		</table>
+	</body>
+</html>

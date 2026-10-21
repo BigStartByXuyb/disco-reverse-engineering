@@ -1,0 +1,107 @@
+! Created with toSDsfm(ver.1.00)
+! _PB_BC >>>>> New File
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=READBARCODE_ON_CT.SDM
+
+%%0 ComClr
+%%6 SetMinPanel		! Opepane消す
+
+%%6 SetMinPanel
+%%5 CmdToIPU "wndset show",%%5 CmdToIPU "wndsize -1",%%5 CmdToIPU "DISPLAY 0 0 1",	%%5 CmdToIPU "CLEAR 2",	%%0 RunCmd "DISP MAG LO"
+%%0 RunProc "WATER ON CL OFF F CTWCTN OFF"
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE	*07,*08,*09,*10
+DISABLE	*01,*02,*03,*04,*05,*06
+
+ENABLE	*11,*13,*16,*18
+ENABLE *DEV_OPEN
+DISABLE	*12,*14,*15,*17,*19,*20
+
+ENABLE	*23,*24,*25,*26,*27,*28
+ENABLE	*31,*32,*33,*34,*35,*36,*39,*40
+ENABLE	*41,*42,*43,*44
+DISABLE *21,*22,*29,*30,*37,*38
+
+ENABLE	*54,*55,*56
+ENABLE	*81,*82
+ENABLE	ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"コンディショニングボード 2次元コード読み取り",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F01,^F01,695, 85, 375, 220,"Z1側ボード"
+^L02,^F01,720,115, 170,  20,"設置ボード"
+
+^F02,^F01,695,315, 375, 220,"Z2側ボード"
+^L03,^F02,720,345, 170,  20,"設置ボード"
+
+?if NCMP #PB_CST_CND 1
+?if SCMP $CUT_PROC[1] Z1
+^L04,^F01,720,145, 170,  20,"登録ボード"
+?endif
+?if SCMP $CUT_PROC[1] Z2
+^L05,^F02,720,375, 170,  20,"登録ボード"
+?endif
+?endif
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Conditioning Board 2D Code Read",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^F01,^F01,695, 85, 375, 220,"Z1 Side Board"
+^L02,^F01,720,115, 170,  20,"Current board"
+
+^F02,^F01,695,315, 375, 220,"Z2 Side Board"
+^L03,^F02,720,345, 170,  20,"Current board"
+
+?if NCMP #PB_CST_CND 1
+?if SCMP $CUT_PROC[1] Z1
+^L04,^F01,720,145, 170,  20,"Registered Board"
+?endif
+?if SCMP $CUT_PROC[1] Z2
+^L05,^F02,720,375, 170,  20,"Registered Board"
+?endif
+?endif
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!IPU枠上辺,左辺,下辺,右辺
+^L70,, 91, 50,  562,    9,"",,0,,,"NBK"
+^L71,^L70, 91, 50,   25,  498,"",,0,,,"NBK"
+^L72,^L70, 91,539,  562,    9,"",,0,,,"NBK"
+^L73,^L70,628, 50,   25,  498,"",,0,,,"NBK"
+
+!Start
+^B11,^F02,1118, 50, 134,  70,"",FONT7,1211
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+!設置ﾎﾞｰﾄﾞZ1
+^T31,^F03,915,110, 100,  25,PBBC_CT_TYPE[0],S,10,*,2,,RYL,,,
+!設置ﾎﾞｰﾄﾞZ2
+^T36,^F04,915,340, 100,  25,PBBC_CT_TYPE[1],S,10,*,2,,RYL,,,
+
+?if NCMP #PB_CST_CND 1
+?if SCMP $CUT_PROC[1] Z1
+^T32,^F03,915,140, 100,  25,PBBC_RGST_TYPE,S,10,*,2,,RYL,,,
+?endif
+?if SCMP $CUT_PROC[1] Z2
+^T37,^F04,915,370, 100,  25,PBBC_RGST_TYPE,S,10,*,2,,RYL,,,
+?endif
+?endif
+
+@FKEY
+!スピンドル回転数を元に戻します
+^*56,%%0 Initial,%%0 Err,%%0 ComClr, NSET PBBC_RECV_OPE 1
+^*54,%%0 Initial,%%0 Err,%%0 ComClr, NSET PBBC_RECV_OPE 2, MENU MENU13.SDF
+
+^B11,=^*56	
+^B16,=^*54
+
+@LOOP
+NCMP #PBBC_RECV_OPE 3 && %%5 CmdToIPU "fill 0", %%5 CmdToIPU "wndset hide",%%5 livestop, MENU MENU13.SDF
+
+@END

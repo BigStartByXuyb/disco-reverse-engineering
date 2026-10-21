@@ -1,0 +1,53 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>E0003: 메인에어가 부족합니다. 이니셜을 해 주십시오.<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>검출내용</h4></th>
+				<td width="500">에어 압력이 0.4MPa미만으로 저하되어 압력 센서에 신호가 입력되면 에러가 발생한다.</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>검출 타이밍</h4></th>
+				<td width="500">아무 때나</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>검출 후 기계동작</h4></th>
+				<td width="500">Z축이 업 엔드까지 물러나고,스핀들은 정지.<br/>그 밖의 축의 구동은 즉시 정지</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>이상 내용이나<br/>확인 사항</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">이럴 때는</th>
+							<th width="150">이런 이유로</th>
+							<th width="150">이렇게 합니다</th>
+						</tr>
+						<tr>
+							<td rowspan="2">공급에어의 압력 이 0.4MPa미만 에서 에러 인식</td>
+							<td rowspan="2">공급에어 압력의 저하</td>
+							<td>공급에어의 압력을 확인한다</td>
+						</tr>
+						<tr>
+							<td>공급에어 배관이 막혔는지 또는 꺾였는지 확인한다</td>
+						</tr>
+						<tr>
+							<td>공급에어의 압력 이 0.4MPa이상 에서 에러 인식</td>
+							<td>압력센서의 한계 설정값 불량</td>
+							<td>압력센서의 설정값을 0.4MPa으로 수정한다</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>에러 발생 후<br/>복귀 순서</h4></th>
+				<td width="500">(1) 경보 취소<br/>(2) 화면의 &lt;Sensor&gt;버튼을 눌러 센서 상태화면을 표시한다<br/>(3) 에어 압력이 0.5MPa인지 확인한다<br/>(4) 시스템 이니셜을 한다</td>
+			</tr>
+		</table>
+	</body>
+</html>

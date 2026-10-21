@@ -1,0 +1,49 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>K1900: 스트리트를 넘어 컷팅.（컷위치 벗어남）［커프체크 티치 참조］<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>검출내용</h4></th>
+				<td width="500">커프체크 데이터 Easy설정화면［3.1.8］의『스트리트폭』과『스트리트 마진』에서 산출된 스트리트 범위의 외측을 넘어선 것으로 인식하였다.<br/>얼라인먼트위치의 벗어남의 의해 발생한다</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>검출 타이밍</h4></th>
+				<td width="500">커프체크 실행 시</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>검출 후 기계동작</h4></th>
+				<td width="500">커프체크 정지. X축은 현미경 밑에서 대기（일시 정지 상태）</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>이상 내용이나<br/>확인 사항</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">이럴 때는</th>
+							<th width="150">이런 이유로</th>
+							<th width="150">이렇게 합니다</th>
+						</tr>
+						<tr>
+							<td rowspan="2">에러가 자주 발생한다</td>
+							<td>커프체크 데이터 Easy설정 화면［3.1.8］의『Street Margin』의 값이 크다</td>
+							<td>커프체크 데이터 Easy설정 화면［3.1.8］의『Street Margin』의 값을 수정한다</td>
+						</tr>
+						<tr>
+							<td>커프체크 데이터 Easy설정 화면［3.1.8］의『Street Width』의 값이 작다</td>
+							<td>커프체크 데이터 Easy설정 화면［3.1.8］의『Street Width』의 값을 수정한다</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>에러 발생 후<br/>복귀 순서</h4></th>
+				<td width="500">(1)알람 캔슬 후, 에러리커버리（커프체크）화면을 표시한다<br/>(2)리커버리 화면에 따라 작업한다</td>
+			</tr>
+		</table>
+	</body>
+</html>

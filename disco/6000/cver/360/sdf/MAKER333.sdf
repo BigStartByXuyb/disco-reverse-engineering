@@ -1,0 +1,102 @@
+! Created with toSDsfm(ver.1.00)
+! >>>>>>>>>> _HEIGHT_ORDER (New File)
+
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=MAKER333.SDM
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE	*03,*05,*06,*07,*08
+DISABLE	*01,*02,*04,*09,*10
+ENABLE *DEV_OPEN
+DISABLE	*11,*12,*13,*14,*15,*16,*17,*18,*19,*20
+
+DISABLE *21,*22,*23,*24,*25,*26,*27,*28,*29,*30
+DISABLE *31,*32,*33,*34,*35,*36,*37,*38,*39,*40
+DISABLE	*41,*42,*43,*44
+
+ENABLE  *54,*55
+DISABLE *56
+ENABLE	ENT
+
+@FIELD.JAPANESE
+^F01,^F01,100, 70, 480,  90,"その他設定",
+^K01,^F01,110,100, 205,  20,"LSDﾓｰﾄﾞ表示",LSD_MODE_DISPLAY,S,"YES","NO",
+! _AUTO_SCAN_SPEED >>>
+^K02,^F01,110,130, 205,  20,"自動スキャン速度",LSD_AUTO_SPEED,S,"YES","NO",
+ 	! _AUTO_SCAN_SPEED <<<
+
+^F02,^F01,100,165, 480, 130,"ピーク設定",
+! _LSD_MULTI_LAYER >>>>>
+^L01,^F02,110,195, 160,  20,"ピークモード"
+! _LSD_MULTI_LAYER <<<<<
+
+!_FIND_EDGE_MODE
+^F05,^F02,100,300,420, 100,"ｴｯｼﾞ探索",
+^L02,^F05,110,330,140,20,"ｴｯｼﾞ検出"
+^L03,^F05,255,330, 60,20,"ﾓｰﾄﾞ",
+
+@FIELD
+!その他設定
+^F01,^F01,100, 70, 480,  90,"Other Settings",
+!LSDﾓｰﾄﾞ表示
+^K01,^F01,110,100, 205,  20,"LSD mode display",LSD_MODE_DISPLAY,S,"YES","NO",
+! _AUTO_SCAN_SPEED >>>
+^K02,^F01,110,130, 205,  20,"Automatic scanning speed",LSD_AUTO_SPEED,S,"YES","NO",
+ 	! _AUTO_SCAN_SPEED <<<	
+
+^F02,^F01,100,165, 480, 130,"Peak Settings",
+! _LSD_MULTI_LAYER >>>>>
+^L01,^F02,110,195, 160,  20,"Peak Mode"
+! _LSD_MULTI_LAYER <<<<<
+
+!_FIND_EDGE_MODE
+^F05,^F02,100,300,420, 100,"Edge detection",
+^L02,^F05,110,330,140,20,"Edge detection"
+^L03,^F05,255,330, 60,20,"Mode",
+
+@FIELD.COMMON
+^L00,,  5,  0, 1100,  40,"Maker Data LSD3",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L3,^L99,1105,  0, 160, 40,"",FONT4,0,$TITLE_C,5,$TITLE_BACK_C
+
+! _LSD_MULTI_LAYER >>>>>
+!^L03,^F02, 20, 270,140,20,"ピークモード"
+^C01,^F01,340,190, 130, 140,PEAK_MODE,N,9,*,FONT0,35,,1,,0,
+^D01,^C01,"MAX",0
+^D02,^C01,"SELECT",1
+! _LSD_MULTI_LAYER <<<<<
+
+!^L02,^F02, 110, 255, 225,  20,"Select peak number"
+!SELECTピーク使用時のピーク選択ではなく、ピーク数異常判定用の設定でした。設定値と異なるピーク数で測定値不明を取ります。
+!本当は変数名も変えたい。arai
+^L02,^F02,110,255, 225,  20,"Alarm peak number"
+^C02,^F01,340,250, 130, 140,PEAK_NUM:0,N,5,*,,,,,,0
+^D03,^C02,"OFF",0
+^D03,^C02,"1",1
+^D03,^C02,"2",2
+^D03,^C02,"3",3
+^D03,^C02,"4",4
+^D03,^C02,"5",5
+^D03,^C02,"6",6
+
+!_FIND_EDGE_MODE
+^C03,^F05,340,330,125,175,CHECK_EDGE_MODE,N,9,*,FONT0,35,,1,,0,
+^D01,^C03,"RAW",0
+^D02,^C03,"MEDIAN",1
+
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+@FKEY
+!Exit
+^*54,MENU Maker33.SDF
+^ENT,NSET INITIALF 0,UPDATE_VM,%%1 DmWrite "$ENV_DATA MAKER DAT $ENV_DDF MAKER DDF"
+
+^B16,=^*54
+^B15,=^ENT
+
+@END

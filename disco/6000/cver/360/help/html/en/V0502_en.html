@@ -1,0 +1,50 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>V0502: No workpiece in cassette.<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>What was detected</h4></th>
+				<td width="500">The clamp NG sensor was issued when the frame was clamped.</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>During what operation it occurred</h4></th>
+				<td width="500">Although the workpiece presence/absence sensor detects frame presence in a loading operation, the lower arm could not clamp the frame.</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>State after detection</h4></th>
+				<td width="500">An alarm occurs after the lower arm moves to its waiting position.</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>What to do</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">Phenomenon</th>
+							<th width="150">Probable causes</th>
+							<th width="150">Remedy</th>
+						</tr>
+						<tr>
+							<td>Workpiece clamping is attempted while there is no workpiece in the cassette.</td>
+							<td>Erroneous detection by the workpiece presence/absence sensor.</td>
+							<td>Readjust the elevator origin position.<br/>Contact your nearest DISCO Service Office.</td>
+						</tr>
+						<tr>
+							<td>The error occurs although the workpiece is properly clamped.</td>
+							<td>Erroneous detection by the clamp OK/NG sensor.</td>
+							<td>Readjust the clamp OK/NG sensor.<br/>Contact your nearest DISCO Service Office.</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>Recovery</h4></th>
+				<td width="500">(1) Cancel the alarm, then the ERROR RECOVERY (HANDLING) screen is displayed.<br/>(2) If there is no frame, select "CONTINUE AFTER REMOVING WORKPIECE"; if there is a frame, select "RETRY".</td>
+			</tr>
+		</table>
+	</body>
+</html>

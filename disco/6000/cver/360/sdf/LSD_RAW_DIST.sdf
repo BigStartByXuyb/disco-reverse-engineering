@@ -1,0 +1,45 @@
+! Created with toSDsfm(ver.1.00)
+! >>>>>>>>>> _HEIGHT_ORDER (New File)
+
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=lsd_raw_dist.SDM
+
+DLLRTN CCanvas delLaserGraph
+DLLRTN CCanvas initLaserGraph
+DLLRTN CCanvas viewScanCheckGraph $CHECK_GRAPH_PATH
+!EXEC COMMON ALI_H_SET
+%%5 CmdToIPU "wndset hide"
+%%6 SetMinPanel		! Opepaneè¡Ç∑
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE  *04
+DISABLE *01,*02,*03,*05,*06,*07,*08,*09,*10
+ENABLE *DEV_OPEN
+DISABLE	*11,*12,*13,*14,*15,*16,*17,*18,*19,*20
+DISABLE *21,*22,*23,*24,*25,*26,*27,*28,*29,*30
+DISABLE *31,*32,*33,*34,*35,*36,*37,*38,*39,*40
+DISABLE	*41,*42,*43,*44
+
+ENABLE  *54,ENT
+DISABLE *55,*56
+
+@FIELD.JAPANESE
+
+@FIELD
+
+@FIELD.COMMON
+!Exit
+^B16,^F01,1118,596, 134,  70,"",FONT7,1216
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+
+@FKEY
+^*54,DLLRTN CCanvas delLaserGraph,MENU $NSDBACK2SDF
+^B16,=^*54
+^B15,=^ENT
+
+
+@END

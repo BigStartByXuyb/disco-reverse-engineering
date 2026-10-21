@@ -1,0 +1,7 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+INCLUDE=$INC_DIR_ALL_DIS:1
+INCLUDE=$INC_INDEX_DIS:1
+@MAIN
+@CLOSE
+@END

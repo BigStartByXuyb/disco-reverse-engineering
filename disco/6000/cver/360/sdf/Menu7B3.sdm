@@ -1,0 +1,84 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=MENUKEY
+!
+!ボタンのみ記述する事
+!
+!	＜制限＞
+!	ボタン  ：１０
+!	フレーム：１
+!
+@FIELD
+^L1,,   5,  1, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L2,,   5,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L3,,1105,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L4,,1265,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L5,,   5,170, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+
+!F1:Open Foup
+?if %%0 FOUPCheck "OPTION"
+^B01 ,^F1,  58,  15, 134,  70,"",FONT0,25017,1101
+?else
+^B01 ,^F1,  58,  15, 134,  70,"",
+?endif
+!F2:Close Foup
+?if %%0 FOUPCheck "OPTION"
+^B02 ,^F1, 228,  15, 134,  70,"",FONT0,25018,1102
+?else
+^B02 ,^F1, 228,  15, 134,  70,"",FONT0
+?endif
+!F3:Mapping
+^B03 ,^F1, 398,  15, 134,  70,"",FONT0,25029,1103
+!F4:
+^B04 ,^F1, 568,  15, 134,  70,"",FONT0,25106,1004
+!F5:Elevetor Jog Up
+^B05 ,^F1, 738,  15, 134,  70,"",FONT0,25025,1105
+!SP1
+^B101,^F1, 908,  15, 134,  70,"",FONT7
+!F6:
+^B06 ,^F1,  58,  90, 134,  70,"",FONT7,20510,1106
+!F7:Eleveter Open pos
+?if %%0 FOUPCheck "OPTION"
+^B07 ,^F1, 228,  90, 134,  70,"",FONT0,25026,1107
+?else
+^B07 ,^F1, 228,  90, 134,  70,"",FONT0,
+?endif
+!F8:Eleveter Mapping Start Pos
+^B08 ,^F1, 398,  90, 134,  70,"",FONT0,25030,1108
+!F9:Eleveter Mapping End Pos
+^B09 ,^F1, 568,  90, 134,  70,"",FONT0,25031,1109
+!F10:Elevetor Jog Down
+^B10 ,^F1, 738,  90, 134,  70,"",FONT0,25024,1110
+!SP2
+^B102,^F1, 908,  90, 134,  70,"",FONT7
+
+! ここに追加ボタン
+!
+!  該当ボタンの処理を記述
+!
+@FKEY
+! ＾B101,^B102ボタンは　^B101,=^*0A,^B102,=^*0B で定義
+
+^*01,%%0 Err,%%0 WMAuto "Foup OPEN /M"
+^*02,%%0 Err,%%0 WMAuto "Foup SHUT /M"
+^*03,%%0 Err,%%0 WMAuto "Foup MAP /M", SSET FOUPBKSDF $PRESENT_SDF , MENU FOUPMAP.SDF
+^*04,SSET FOUPBKSDF $PRESENT_SDF , MENU FOUPMAP.SDF
+^*05,UPDATE_VM,%%0 ZScanKey "Foup MENTELVJOG+ DUMMY DUMMY" "Foup MENTELV STOP",%%0 WMAuto "Foup MENTELV COUNT"
+^*06,%%0 Err,%%0 WMAuto "Foup INITPOS"
+^*07,%%0 Err,%%0 WMAuto "Foup MENTELV FOUP",%%0 Err,%%0 WMAuto "Foup MENTELV COUNT"
+^*08,%%0 Err,%%0 WMAuto "Foup MENTELV MAPS",%%0 Err,%%0 WMAuto "Foup MENTELV COUNT"
+^*09,%%0 Err,%%0 WMAuto "Foup MENTELV MAPE",%%0 Err,%%0 WMAuto "Foup MENTELV COUNT"
+^*10,UPDATE_VM,%%0 ZScanKey "Foup MENTELVJOG- DUMMY DUMMY" "Foup MENTELV STOP",%%0 WMAuto "Foup MENTELV COUNT"
+
+^B01,=^*01
+^B02,=^*02
+^B03,=^*03
+^B04,=^*04
+^B05D,=^*05
+^B06,=^*06
+^B07,=^*07
+^B08,=^*08
+^B09,=^*09
+^B10D,=^*10
+
+@END

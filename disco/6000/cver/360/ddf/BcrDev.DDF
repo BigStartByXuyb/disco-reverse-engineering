@@ -1,0 +1,9 @@
+@Header
+Barcode data,Dir,Device no,Com1,Com2,Com3
+@Title
+Japanese:バーコード名,ディレクトリ,デバイスNO,コメント1,コメント2,コメント3
+English:Barcode name,Directory,Device no,Com1,Com2,Com3
+@Beam
+25
+@Data
+@End

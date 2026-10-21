@@ -1,0 +1,63 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>V1275: 工作台真空错误。<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>检出内容</h4></th>
+				<td width="500">工作台的真空为ON，但真空传感器没有接收到信号。<br/>·工作台真空的ON/OFF通过传感器临界值设定画面[6.6]的『工作台加工物真空下限值』进行判断。</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>检测时机</h4></th>
+				<td width="500">工作台真空ON时，或工作台测高开始时</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>检出后机器的动作</h4></th>
+				<td width="500">无动作</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>异常内容及<br/>确认部位</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">异常情况</th>
+							<th width="150">原因</th>
+							<th width="150">处理</th>
+						</tr>
+						<tr>
+							<td>工作台加工物真空压力充分，但仍然发生了故障</td>
+							<td>真空下限值的设定不良</td>
+							<td>修改传感器临界值设定画面[6.6]的『工作台加工物真空下限值』。</td>
+						</tr>
+						<tr>
+							<td rowspan="2">真空压力无法提高</td>
+							<td>真空管路折断</td>
+							<td>与本公司服务部联系</td>
+						</tr>
+						<tr>
+							<td>真空喷射器堵塞</td>
+							<td>更换真空喷射器</td>
+						</tr>
+						<tr>
+							<td rowspan="2">真空泄漏</td>
+							<td>工作台的安装异常</td>
+							<td>确认工作台的安装</td>
+						</tr>
+						<tr>
+							<td>工作台背面有异物</td>
+							<td>清扫工作台</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>错误发生后的<br/>恢复步骤</h4></th>
+				<td width="500">（1）取消警报<br/>（2）再次选择作业</td>
+			</tr>
+		</table>
+	</body>
+</html>

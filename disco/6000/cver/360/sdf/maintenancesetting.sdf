@@ -1,0 +1,173 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=MaintenanceSetting.sdm
+INCLUDE=$INC_ALL_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+
+!SSET $DISPLAY_POS:7 "Upright"
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE  *01,*02,*03
+ENABLE	*56
+ENABLE	ENT
+
+DISABLE *04,*05,*06,*07,*08,*09,*10
+DISABLE *55
+
+
+@FIELD.JAPANESE
+!ﾌﾚ-ﾑ
+^L00,,  5,  0,1260,  40,"メンテナンス設定	(7.8.4)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F03,,100, 60, 580, 165,"通知",FONT4
+^L01,^F03,115, 90, 285,  30,"表示位置",FONT3,0,,0,,0,,,,
+^L02,^L01,115,130, 285,  30,"表示時間",FONT3,0,,0,,0,,,,
+^L13,^L02,115,160, 455,  20,"",,0,"NRD"
+^L14,^L13,115,180, 455,  20,"",,0,"NRD"
+^L15,^L14,115,200, 455,  20,"",,0,"NRD"
+^L03,^L02,130,170, 455,  20,"0に設定すると通知しません。",,0,"NRD"
+^L04,^L03,130,190, 455,  20,"装置の保全のため通知することを推奨します。",,0,"NRD"
+
+!^L34,	,50, 190,250, 26,"本日の通知設定",FONT3,0,,0,,0,,,,
+!^L34,	,50, 190,250, 26,"通知設定変更日",FONT3,0,,0,,0,,,,
+
+^F04,,100,240, 580,  65,"警告",FONT4
+^L05,^F04,115,270, 285,  30,"警告猶予期間",FONT3,0,,0,,0,,,,
+
+^F05,,100,320, 580,  65,"ログ設定",FONT4
+^L06,^F05,115,350, 285,  30,"表示件数",FONT3,0,,0,,0,,,,
+
+!単位
+^L07,,595,125, 110,  30,"秒"		,FONT3,,,4
+^L08,,595,265, 110,  30,"日"		,FONT3,,,4
+^L09,,595,345, 110,  30,"件"		,FONT3,,,4
+
+@FIELD.S_CHINESE
+!ﾌﾚ-ﾑ
+^L00,,  5,  0,1260,  40,"Maintenance Setting	(7.8.4)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F03,,100, 60, 580, 165,"Notifier",FONT4
+^L01,^F03,115, 90, 285,  30,"display position",FONT3,0,,0,,0,,,,
+^L02,^L01,115,130, 285,  30,"display time",FONT3,0,,0,,0,,,,
+^L13,^L02,115,160, 455,  20,"It does not notice when set to 0.",,0,"NRD"
+^L14,^L13,115,180, 455,  20,"It is recommended that you notice",,0,"NRD"
+^L15,^L14,115,200, 455,  20,"for the conservation of the device.",,0,"NRD"
+!^L33,	,50, 160,250, 26,"show today"		,FONT3,0,,0,,0,,,,
+!^L34,	,50, 190,250, 26,"last updated"		,FONT3,0,,0,,0,,,,
+
+^F04,,100,240, 580,  65,"Alert",FONT4
+^L05,^F04,115,270, 285,  30,"extension days",FONT3,0,,0,,0,,,,
+
+^F05,,100,320, 580,  65,"Log Settings",FONT4
+^L06,^F05,115,350, 285,  30,"display items",FONT3,0,,0,,0,,,,
+
+!単位
+^L07,,595,125, 110,  30,"s",FONT3,,,4
+^L08,,595,265, 110,  30,"Days",FONT3,,,4
+^L09,,595,345, 110,  30,"Items",FONT3,,,4
+
+@FIELD.T_CHINESE
+!ﾌﾚ-ﾑ
+^L00,,  5,  0,1260,  40,"Maintenance Setting	(7.8.4)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F03,,100, 60, 580, 165,"Notifier",FONT4
+^L01,^F03,115, 90, 285,  30,"display position",FONT3,0,,0,,0,,,,
+^L02,^L01,115,130, 285,  30,"display time",FONT3,0,,0,,0,,,,
+^L13,^L02,115,160, 455,  20,"It does not notice when set to 0.",,0,"NRD"
+^L14,^L13,115,180, 455,  20,"It is recommended that you notice",,0,"NRD"
+^L15,^L14,115,200, 455,  20,"for the conservation of the device.",,0,"NRD"
+!^L33,	,50, 160,250, 26,"show today"		,FONT3,0,,0,,0,,,,
+!^L34,	,50, 190,250, 26,"last updated"		,FONT3,0,,0,,0,,,,
+
+^F04,,100,240, 580,  65,"Alert",FONT4
+^L05,^F04,115,270, 285,  30,"extension days",FONT3,0,,0,,0,,,,
+
+^F05,,100,320, 580,  65,"Log Settings",FONT4
+^L06,^F05,115,350, 285,  30,"display items",FONT3,0,,0,,0,,,,
+
+!単位
+^L07,,595,125, 110,  30,"s",FONT3,,,4
+^L08,,595,265, 110,  30,"Days",FONT3,,,4
+^L09,,595,345, 110,  30,"Items",FONT3,,,4
+
+@FIELD.KOREAN
+!ﾌﾚ-ﾑ
+^L00,,  5,  0,1260,  40,"Maintenance Setting	(7.8.4)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F03,,100, 60, 580, 165,"Notifier",FONT4
+^L01,^F03,115, 90, 285,  30,"display position",FONT3,0,,0,,0,,,,
+^L02,^L01,115,130, 285,  30,"display time",FONT3,0,,0,,0,,,,
+^L13,^L02,115,160, 455,  20,"It does not notice when set to 0.",,0,"NRD"
+^L14,^L13,115,180, 455,  20,"It is recommended that you notice",,0,"NRD"
+^L15,^L14,115,200, 455,  20,"for the conservation of the device.",,0,"NRD"
+!^L33,	,50, 160,250, 26,"show today"		,FONT3,0,,0,,0,,,,
+!^L34,	,50, 190,250, 26,"last updated"		,FONT3,0,,0,,0,,,,
+
+^F04,,100,240, 580,  65,"Alert",FONT4
+^L05,^F04,115,270, 285,  30,"extension days",FONT3,0,,0,,0,,,,
+
+^F05,,100,320, 580,  65,"Log Settings",FONT4
+^L06,^F05,115,350, 285,  30,"display items",FONT3,0,,0,,0,,,,
+
+!単位
+^L07,,595,125, 110,  30,"s",FONT3,,,4
+^L08,,595,265, 110,  30,"Days",FONT3,,,4
+^L09,,595,345, 110,  30,"Items",FONT3,,,4
+
+@FIELD
+!ﾌﾚ-ﾑ
+^L00,,  5,  0,1260,  40,"Maintenance Setting	(7.8.4)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F03,,100, 60, 580, 165,"Notifier",FONT4
+^L01,^F03,115, 90, 285,  30,"display position",FONT3,0,,0,,0,,,,
+^L02,^L01,115,130, 285,  30,"display time",FONT3,0,,0,,0,,,,
+^L13,^L02,115,160, 455,  20,"It does not notice when set to 0.",,0,"NRD"
+^L14,^L13,115,180, 455,  20,"It is recommended that you notice",,0,"NRD"
+^L15,^L14,115,200, 455,  20,"for the conservation of the device.",,0,"NRD"
+!^L33,	,50, 160,250, 26,"show today"		,FONT3,0,,0,,0,,,,
+!^L34,	,50, 190,250, 26,"last updated"		,FONT3,0,,0,,0,,,,
+
+^F04,,100,240, 580,  65,"Alert",FONT4
+^L05,^F04,115,270, 285,  30,"extension days",FONT3,0,,0,,0,,,,
+
+^F05,,100,320, 580,  65,"Log Settings",FONT4
+^L06,^F05,115,350, 285,  30,"display items",FONT3,0,,0,,0,,,,
+
+!単位
+^L07,,595,125, 110,  30,"s",FONT3,,,4
+^L08,,595,265, 110,  30,"Days",FONT3,,,4
+^L09,,595,345, 110,  30,"Items",FONT3,,,4
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^C01,^L01,415, 90, 170, 130,DISPLAY_POS:7,S,10,*,FONT,20,0,0,
+^D01,^C01,"Center","Center",
+^D02,^C01,"Upright","Upright",
+^D03,^C01,"Upleft","Upleft",
+^D04,^C01,"Downright","Downright",
+^D05,^C01,"Downleft","Downleft",
+^T01,^L02,415,125, 170,  25,DISPLAY_TIME:7,N,3,*,0,,,GE=0,
+!^T01,^F01, 280, 160,  150,  25,SHOW_TODAY:7,S,8,*,0,,,GE=0,
+!^T01,^F01, 280, 190,  150,  25,SHOW_TODAY:7,S,8,*,0,,RBL,TGL="Valid" "Invalid"
+!^T01,^F01, 280, 190,  150,  25,LAST_SHOWN:7,N,8,*,0,,,GE=0,
+
+^T02,^L05,415,265, 170,  25,DAYMARGIN:7,N,2,*,0,,,GE=0,
+^T03,^L06,415,345, 170,  25,LOG_ITEMS:7,N,4,*,0,,,GE=1,
+
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT0,1216
+!ENT
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+
+@FKEY
+^ENT, UPDATE_VM,DLLNORTN MaintDll VM_Write "_"
+^*56,DLLNORTN MaintDll CleanUpDll, MENU MAINTENANCE00.SDF
+
+^B16,=^*56
+^B15,=^ENT
+
+@END

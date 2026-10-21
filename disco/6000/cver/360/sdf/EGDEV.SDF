@@ -1,0 +1,73 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=DEVMENT.SDM
+INCLUDE=$INC_ALL_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+
+%%6 SetMinPanel
+%%3 FileCount
+!NSET DEV_BACKUP_OK 0
+DLLRTN DevM_Dll CreateDeviceList "100 240 1000 490"
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE *01,*02,*03,*04,*09,*10
+DISABLE *05,*06,*07,*08
+
+ENABLE	*54
+DISABLE ENT,*55,*56
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"僨僶僀僗僨乕僞儊儞僥僫儞僗",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,^F01,100, 60, 250,  20,"儊儞僥僫儞僗偡傞懳徾僨傿儗僋僩儕",FONT0
+^L02,^F01,100,100, 250,  20,"僨僶僀僗僨乕僞偺堏摦愭巜掕",FONT0
+^L03,^F01,100,135, 250,  20,"曄峏僨傿儗僋僩儕柤",FONT0
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"切割参数维护",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,^F01,100, 60, 250,  20,"维修对象目录",FONT0
+^L02,^F01,100,100, 250,  20,"切割参数的移动地点指定",FONT0
+^L03,^F01,100,135, 250,  20,"更改目录名",FONT0
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"ち澄把计蝴臔",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,^F01,100, 60, 250,  20,"蝴癸禜ヘ魁",FONT0
+^L02,^F01,100,100, 250,  20,"ち澄把计簿笆翴﹚",FONT0
+^L03,^F01,100,135, 250,  20,"эヘ魁",FONT0
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"叼官捞胶 单捞磐 皋牢磐惩胶",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,^F01,100, 60, 250,  20,"皋牢磐惩胶 措惑 叼泛配府",FONT0
+^L02,^F01,100,100, 250,  20,"叼官捞胶 单捞磐狼 捞悼厘家 瘤沥",FONT0
+^L03,^F01,100,135, 250,  20,"函版 叼泛配府疙",FONT0
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Device Data Maintenance",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,^F01,100, 60, 250,  20,"Object directory of maintenance",FONT0
+^L02,^F01,100,100, 250,  20,"Ahead moving device data directory",FONT0
+^L03,^F01,100,135, 250,  20,"Modification directory name",FONT0
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!Enter
+!^B15,^F02,872,340,134, 70,"",FONT0,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT0,1216
+
+@FKEY
+^*54,DLLNORTN DevM_Dll ExitDevMent,%%3 MKList "D_ALL",MENU ENGOF.SDF
+
+^B16,=^*54
+
+@CLOSE
+DLLRTN DevM_Dll ExitDevMent
+
+@END
+

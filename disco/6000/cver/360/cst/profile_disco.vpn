@@ -1,0 +1,40 @@
+declare root
+{
+	bool CheckServerCert true
+	uint64 CreateDateTime 0
+	uint64 LastConnectDateTime 0
+	byte ServerCert MIIGizCCBXOgAwIBAgIMRyu09ad3Ya556y33MA0GCSqGSIb3DQEBCwUAMFAxCzAJBgNVBAYTAkJFMRkwFwYDVQQKExBHbG9iYWxTaWduIG52LXNhMSYwJAYDVQQDEx1HbG9iYWxTaWduIFJTQSBPViBTU0wgQ0EgMjAxODAeFw0yMDA0MTQwNzU0MzVaFw0yMjA2MjIwMjAxMDJaMGIxCzAJBgNVBAYTAkpQMQ4wDAYDVQQIEwVUb2t5bzEPMA0GA1UEBxMGT3RhLWt1MRowGAYDVQQKExFESVNDTyBDb3Jwb3JhdGlvbjEWMBQGA1UEAwwNKi5kaXNjby5jby5qcDCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBANrk0yydgU6fZqOLR7/kIVXYtW1pAIYGBERkqwPBmgaRUTYUq9vUewar80U7qSF7g0fUWhdPulZwXrWUem9TqM++4UKyKYmuyS4tE87eTXQxnWOnBzn4wHpvuFkd7KYbciq3UxWSIXNP/1bpOG0ZNY7FpAoYV6F8Iz0mSCcUg3qyd2uKR12P4mAbIow05525F9bZdloU/kphr79gCjt8vgs773rpR90kdCpBYYhqY4qNqp1vji39+ANpu5Zfx6u8qRzUU43Tdhq+Ri1zrjCBeaN/8ymhFOf961+3z7poq7Y1EwxsicaFG43N6TRbZ2xU0oSVhHPgPdCiSuUVk/e2s+kCAwEAAaOCA1EwggNNMA4GA1UdDwEB/wQEAwIFoDCBjgYIKwYBBQUHAQEEgYEwfzBEBggrBgEFBQcwAoY4aHR0cDovL3NlY3VyZS5nbG9iYWxzaWduLmNvbS9jYWNlcnQvZ3Nyc2FvdnNzbGNhMjAxOC5jcnQwNwYIKwYBBQUHMAGGK2h0dHA6Ly9vY3NwLmdsb2JhbHNpZ24uY29tL2dzcnNhb3Zzc2xjYTIwMTgwVgYDVR0gBE8wTTBBBgkrBgEEAaAyARQwNDAyBggrBgEFBQcCARYmaHR0cHM6Ly93d3cuZ2xvYmFsc2lnbi5jb20vcmVwb3NpdG9yeS8wCAYGZ4EMAQICMAkGA1UdEwQCMAAwPwYDVR0fBDgwNjA0oDKgMIYuaHR0cDovL2NybC5nbG9iYWxzaWduLmNvbS9nc3JzYW92c3NsY2EyMDE4LmNybDAlBgNVHREEHjAcgg0qLmRpc2NvLmNvLmpwggtkaXNjby5jby5qcDAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwHwYDVR0jBBgwFoAU+O9/8s14Z6jeb48kjYjxhwMCs+swHQYDVR0OBBYEFOko0Qb6cPhBWtzgft/hTW60+jIoMIIBfgYKKwYBBAHWeQIEAgSCAW4EggFqAWgAdgC72d+8H4pxtZOUI5eqkntHOFeVCqtS6BqQlmQ2jh7RhQAAAXF3rtQ4AAAEAwBHMEUCIQD/EGmZCdDgHscmpjWK/VSfJSRg2Bp7auehy8qVB9K+zgIgV6ry20Y0dzfnyRhzyqVse4a6oXL6kZgt+i0UkNYtRnoAdgBvU3asMfAxGdiZAKRRFf93FRwR2QLBACkGjbIImjfZEwAAAXF3rtSLAAAEAwBHMEUCIBnf9ORK/QQ78bmtj9vMz1n+7bzBb9SxeuaVUmmRiO3QAiEAqGtfci6sdk7sMUAv8JXpZb3hMT29TqgP3pH7o/gB420AdgBVgdTCFpA2AUrqC5tXPFPwwOQ4eHAlCBcvo6odBxPTDAAAAXF3rtRdAAAEAwBHMEUCIDc1kj7ZVjiy2lIGHeP77BONgtYsrrUFIaogAJGo3bYCAiEA0FrLRnVXo5hU5DP2bxfmzXyDb7Rn+rK5S0RhGKXsSd8wDQYJKoZIhvcNAQELBQADggEBAIHY/QOj5cw/vtZRRD2dKN6zLdmBHmifWfbwuFjsjWt+OagF46iM6OLorLZTkw0rgX/T7zltQ48eTWVpEfgOxFt9RF5dui51fbXdxHA9GiNjjNUfsnudaXYRL5kwQ3Qg6dycs39IqoAPRn2eEW7gPljMTnYs32RpIs78ux89eurVY7/+640Qk/q1KQoIF7FeSwpGotKi5qIQv1cLvqDFM+hOygyE/YAg0tdM9hRdf/nxts420lx8fVyAbqmIL72U9jhHl/2uRCzOAUKZ5MAZzWkRmLXp6qYeMMi6btijrKhOMBqeiLwDYCwv8LX+IWAZY4DnmZUcGsk2oYdSK/774Ws=
+	bool StartupAccount false
+	uint64 UpdateDateTime 0
+
+    declare ClientAuth
+    {
+		uint AuthType 2
+		string Username
+    }
+    declare ClientOption
+    {
+        string AccountName DiscoVpn
+        uint AdditionalConnectionInterval 1
+        uint ConnectionDisconnectSpan 0
+        string DeviceName VPN
+        bool DisableQoS false
+        bool HalfConnection false
+        bool HideNicInfoWindow true
+        bool HideStatusWindow true
+        string Hostname vpn-system.disco.co.jp
+        string HubName debug-equipment
+        uint MaxConnection 1
+        bool NoRoutingTracking true
+        bool NoTls1 false
+        bool NoUdpAcceleration false
+        uint NumRetry 0
+        uint Port 443
+        uint PortUDP 0
+        bool RequireBridgeRoutingMode false
+        bool RequireMonitorMode false
+        uint RetryInterval 15
+        bool UseCompress false
+        bool UseEncrypt true
+    }
+}

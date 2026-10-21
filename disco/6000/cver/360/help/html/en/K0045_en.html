@@ -1,0 +1,45 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>K0045: Kerf check: Target position error.<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>What was detected</h4></th>
+				<td width="500">For easy kerf check<br/>This error occurs if the difference between the next cut line-to-target position distance and the street adjustment distance prevailing in the alignment process is greater than the kerf check data value specified in the column &lt;Cut pos. Offset&gt; on the KERF CHECK DATA EASY SETTING screen [3.1.8].<br/>For advanced kerf check<br/>This error occurs if the difference between the next cut line-to-target position distance and the street adjustment distance prevailing in the alignment process is greater than the kerf check data value specified in the column &lt;Y-permission (By target)&gt; on the KERF CHECK DATA screen [3.1.8.2].</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>During what operation it occurred</h4></th>
+				<td width="500">During kerf check function execution.</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>State after detection</h4></th>
+				<td width="500">The kerf check process stops.<br/>The X-axis waits below the microscope (comes to a temporary halt).</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>What to do</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">Phenomenon</th>
+							<th width="150">Probable causes</th>
+							<th width="150">Remedy</th>
+						</tr>
+						<tr>
+							<td>The error occurs frequently.</td>
+							<td>For easy kerf check<br/>The value in the column &lt;Cut pos. Offset&gt; on the KERF CHECK DATA EASY SETTING screen [3.1.8] is too small.<br/>For advanced kerf check<br/>The value in the column &lt;Y-permission (By target)&gt; on the KERF CHECK DATA screen [3.1.8.2] is too small.</td>
+							<td>For easy kerf check<br/>Correct the value of the column &lt;Cut pos. Offset&gt; on the KERF CHECK DATA EASY SETTING screen [3.1.8].<br/>For advanced kerf check<br/>Correct the value of the column &lt;Y-permission (By target)&gt; on the KERF CHECK DATA screen [3.1.8.2].</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>Recovery</h4></th>
+				<td width="500">(1) Cancel the alarm, then the ERROR RECOVERY (KERF CHECK) screen is displayed.<br/>(2) Perform the error recovery steps indicated on the screen.</td>
+			</tr>
+		</table>
+	</body>
+</html>

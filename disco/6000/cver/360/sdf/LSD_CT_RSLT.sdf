@@ -1,0 +1,189 @@
+! Created with toSDsfm(ver.1.00)
+! >>>>>>>>>> _HEIGHT_ORDER (New File)
+! >>>>>>>>>  _CT_MEASURE
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=LSD_CT_RSLT.SDM
+
+! 初期値を入れておかないと、グラフを重ね合わせられないので。
+SSET GRAPH_KIND "SURFACE"
+SSET GRAPH_ADD "NO"
+SSET CTGRAPH_PATH ""
+
+DLLRTN CCanvas initLaserGraph
+DLLRTN CCanvas viewLaserGraph $CTGRAPH_PATH
+
+SSET UNIT $UNIT_DEV
+!EXEC COMMON ALI_H_SET
+%%5 CmdToIPU "wndset hide"
+%%6 SetMinPanel		! Opepane消す
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE *05,*06,*07,*09,*10
+DISABLE *01,*02,*03,*04,*08
+
+ENABLE	*16
+ENABLE *DEV_OPEN
+DISABLE	*11,*12,*13,*14,*15,*17,*18,*19,*20
+
+DISABLE *21,*22,*23,*24,*25,*26,*27,*28,*29,*30
+DISABLE *31,*32,*33,*34,*35,*36,*37,*38,*39,*40
+DISABLE	*41,*42,*43,*44
+
+ENABLE  *54,ENT
+DISABLE *55,*56
+
+@FIELD.JAPANESE
+
+@FIELD
+
+@FIELD.COMMON
+!CH1～4までコンボボックスにする。
+^C01,^F07,850,240, 225, 175,CTGRAPH_PATH,S,6,*,FONT0,35,,,,0
+^D11,^C01,"SELECT",""
+!_LSD_CHANGE_DRIVE >>>
+!^D15,^C01,"CH1","D:\laser\output_ct_1.txt"
+!^D14,^C01,"CH2","D:\laser\output_ct_2.txt"
+!^D13,^C01,"CH3","D:\laser\output_ct_3.txt"
+!^D12,^C01,"CH4","D:\laser\output_ct_4.txt"
+?if SCMP $LSD_LOG_DRIVE B
+^D15,^C01,"CH1","B:\laser\output_ct_1.txt"
+^D14,^C01,"CH2","B:\laser\output_ct_2.txt"
+^D13,^C01,"CH3","B:\laser\output_ct_3.txt"
+^D12,^C01,"CH4","B:\laser\output_ct_4.txt"
+?elseif SCMP $LSD_LOG_DRIVE D
+^D15,^C01,"CH1","D:\laser\output_ct_1.txt"
+^D14,^C01,"CH2","D:\laser\output_ct_2.txt"
+^D13,^C01,"CH3","D:\laser\output_ct_3.txt"
+^D12,^C01,"CH4","D:\laser\output_ct_4.txt"
+?elseif SCMP $LSD_LOG_DRIVE F
+^D15,^C01,"CH1","F:\laser\output_ct_1.txt"
+^D14,^C01,"CH2","F:\laser\output_ct_2.txt"
+^D13,^C01,"CH3","F:\laser\output_ct_3.txt"
+^D12,^C01,"CH4","F:\laser\output_ct_4.txt"
+?elseif SCMP $LSD_LOG_DRIVE G
+^D15,^C01,"CH1","G:\laser\output_ct_1.txt"
+^D14,^C01,"CH2","G:\laser\output_ct_2.txt"
+^D13,^C01,"CH3","G:\laser\output_ct_3.txt"
+^D12,^C01,"CH4","G:\laser\output_ct_4.txt"
+?elseif SCMP $LSD_LOG_DRIVE H
+^D15,^C01,"CH1","H:\laser\output_ct_1.txt"
+^D14,^C01,"CH2","H:\laser\output_ct_2.txt"
+^D13,^C01,"CH3","H:\laser\output_ct_3.txt"
+^D12,^C01,"CH4","H:\laser\output_ct_4.txt"
+?elseif SCMP $LSD_LOG_DRIVE I
+^D15,^C01,"CH1","I:\laser\output_ct_1.txt"
+^D14,^C01,"CH2","I:\laser\output_ct_2.txt"
+^D13,^C01,"CH3","I:\laser\output_ct_3.txt"
+^D12,^C01,"CH4","I:\laser\output_ct_4.txt"
+?elseif SCMP $LSD_LOG_DRIVE J
+^D15,^C01,"CH1","J:\laser\output_ct_1.txt"
+^D14,^C01,"CH2","J:\laser\output_ct_2.txt"
+^D13,^C01,"CH3","J:\laser\output_ct_3.txt"
+^D12,^C01,"CH4","J:\laser\output_ct_4.txt"
+?elseif SCMP $LSD_LOG_DRIVE K
+^D15,^C01,"CH1","K:\laser\output_ct_1.txt"
+^D14,^C01,"CH2","K:\laser\output_ct_2.txt"
+^D13,^C01,"CH3","K:\laser\output_ct_3.txt"
+^D12,^C01,"CH4","K:\laser\output_ct_4.txt"
+?elseif SCMP $LSD_LOG_DRIVE L
+^D15,^C01,"CH1","L:\laser\output_ct_1.txt"
+^D14,^C01,"CH2","L:\laser\output_ct_2.txt"
+^D13,^C01,"CH3","L:\laser\output_ct_3.txt"
+^D12,^C01,"CH4","L:\laser\output_ct_4.txt"
+?elseif SCMP $LSD_LOG_DRIVE M
+^D15,^C01,"CH1","M:\laser\output_ct_1.txt"
+^D14,^C01,"CH2","M:\laser\output_ct_2.txt"
+^D13,^C01,"CH3","M:\laser\output_ct_3.txt"
+^D12,^C01,"CH4","M:\laser\output_ct_4.txt"
+?elseif SCMP $LSD_LOG_DRIVE N
+^D15,^C01,"CH1","N:\laser\output_ct_1.txt"
+^D14,^C01,"CH2","N:\laser\output_ct_2.txt"
+^D13,^C01,"CH3","N:\laser\output_ct_3.txt"
+^D12,^C01,"CH4","N:\laser\output_ct_4.txt"
+?elseif SCMP $LSD_LOG_DRIVE O
+^D15,^C01,"CH1","O:\laser\output_ct_1.txt"
+^D14,^C01,"CH2","O:\laser\output_ct_2.txt"
+^D13,^C01,"CH3","O:\laser\output_ct_3.txt"
+^D12,^C01,"CH4","O:\laser\output_ct_4.txt"
+?elseif SCMP $LSD_LOG_DRIVE P
+^D15,^C01,"CH1","P:\laser\output_ct_1.txt"
+^D14,^C01,"CH2","P:\laser\output_ct_2.txt"
+^D13,^C01,"CH3","P:\laser\output_ct_3.txt"
+^D12,^C01,"CH4","P:\laser\output_ct_4.txt"
+?elseif SCMP $LSD_LOG_DRIVE Q
+^D15,^C01,"CH1","Q:\laser\output_ct_1.txt"
+^D14,^C01,"CH2","Q:\laser\output_ct_2.txt"
+^D13,^C01,"CH3","Q:\laser\output_ct_3.txt"
+^D12,^C01,"CH4","Q:\laser\output_ct_4.txt"
+?elseif SCMP $LSD_LOG_DRIVE R
+^D15,^C01,"CH1","R:\laser\output_ct_1.txt"
+^D14,^C01,"CH2","R:\laser\output_ct_2.txt"
+^D13,^C01,"CH3","R:\laser\output_ct_3.txt"
+^D12,^C01,"CH4","R:\laser\output_ct_4.txt"
+?elseif SCMP $LSD_LOG_DRIVE S
+^D15,^C01,"CH1","S:\laser\output_ct_1.txt"
+^D14,^C01,"CH2","S:\laser\output_ct_2.txt"
+^D13,^C01,"CH3","S:\laser\output_ct_3.txt"
+^D12,^C01,"CH4","S:\laser\output_ct_4.txt"
+?elseif SCMP $LSD_LOG_DRIVE T
+^D15,^C01,"CH1","T:\laser\output_ct_1.txt"
+^D14,^C01,"CH2","T:\laser\output_ct_2.txt"
+^D13,^C01,"CH3","T:\laser\output_ct_3.txt"
+^D12,^C01,"CH4","T:\laser\output_ct_4.txt"
+?elseif SCMP $LSD_LOG_DRIVE U
+^D15,^C01,"CH1","U:\laser\output_ct_1.txt"
+^D14,^C01,"CH2","U:\laser\output_ct_2.txt"
+^D13,^C01,"CH3","U:\laser\output_ct_3.txt"
+^D12,^C01,"CH4","U:\laser\output_ct_4.txt"
+?elseif SCMP $LSD_LOG_DRIVE V
+^D15,^C01,"CH1","V:\laser\output_ct_1.txt"
+^D14,^C01,"CH2","V:\laser\output_ct_2.txt"
+^D13,^C01,"CH3","V:\laser\output_ct_3.txt"
+^D12,^C01,"CH4","V:\laser\output_ct_4.txt"
+?elseif SCMP $LSD_LOG_DRIVE W
+^D15,^C01,"CH1","W:\laser\output_ct_1.txt"
+^D14,^C01,"CH2","W:\laser\output_ct_2.txt"
+^D13,^C01,"CH3","W:\laser\output_ct_3.txt"
+^D12,^C01,"CH4","W:\laser\output_ct_4.txt"
+?elseif SCMP $LSD_LOG_DRIVE X
+^D15,^C01,"CH1","X:\laser\output_ct_1.txt"
+^D14,^C01,"CH2","X:\laser\output_ct_2.txt"
+^D13,^C01,"CH3","X:\laser\output_ct_3.txt"
+^D12,^C01,"CH4","X:\laser\output_ct_4.txt"
+?elseif SCMP $LSD_LOG_DRIVE Y
+^D15,^C01,"CH1","Y:\laser\output_ct_1.txt"
+^D14,^C01,"CH2","Y:\laser\output_ct_2.txt"
+^D13,^C01,"CH3","Y:\laser\output_ct_3.txt"
+^D12,^C01,"CH4","Y:\laser\output_ct_4.txt"
+?elseif SCMP $LSD_LOG_DRIVE Z
+^D15,^C01,"CH1","Z:\laser\output_ct_1.txt"
+^D14,^C01,"CH2","Z:\laser\output_ct_2.txt"
+^D13,^C01,"CH3","Z:\laser\output_ct_3.txt"
+^D12,^C01,"CH4","Z:\laser\output_ct_4.txt"
+?else
+^D15,^C01,"CH1","D:\laser\output_ct_1.txt"
+^D14,^C01,"CH2","D:\laser\output_ct_2.txt"
+^D13,^C01,"CH3","D:\laser\output_ct_3.txt"
+^D12,^C01,"CH4","D:\laser\output_ct_4.txt"
+?endif
+!_LSD_CHANGE_DRIVE <<<
+
+!グラフのやつ
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F01,1118,596, 134,  70,"",FONT7,1216
+
+@FKEY
+^*54,DLLRTN CCanvas delLaserGraph,MENU CTMEASURE.SDF
+^ENT,UPDATE_VM,DLLRTN CCanvas viewLaserGraph $CTGRAPH_PATH
+
+^B16,=^*54
+^B15,=^ENT
+
+
+@END
+

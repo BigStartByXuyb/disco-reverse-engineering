@@ -1,0 +1,174 @@
+! Created with toSDsfm(ver.1.00)
+!*******************************************************************************
+!*
+!* FILE NAME : PRJOB012.SDF
+!*
+!*	■[コントロールジョブ／プロセスジョブ 関連画面] プロセス・ジョブ／操作画面[Dequeue：ﾃﾞｷｭｰ]
+!*
+!*		◎更新履歴◎
+!*		 [日付]				[名前]				[理由]
+!*		------------------------------------------------------------------------
+!*		　2009/10/27		 m.kitahira			 新規作成
+!*		------------------------------------------------------------------------
+!*
+!*******************************************************************************
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=PRJOB012.SDM
+
+INCLUDE=CJPJMENU.inc
+INCLUDE=CJPJError.inc
+
+!*** 初期化 ********** Start *
+SSET L_L_JobID:5		""
+SSET NMA_L_L_JobID_NMA[0] ""
+SSET NMA_L_L_JobID_NMA[1] ""
+
+SSET L_R_JobID:5		""
+SSET NMA_L_R_JobID_NMA[0] ""
+SSET NMA_L_R_JobID_NMA[1] ""
+
+NSET F_BTN_PJBack:5 0
+NSET F_BTN_PJALLDequeue:5 0
+NSET F_BTN_PJDequeue:5 0
+NSET F_BTN_PJAllSelect:5 0
+NSET F_BTN_PJAllRelease:5 0
+NSET F_BTN_PJSelect:5 0
+NSET F_BTN_PJRelease:5 0
+
+?if SCMP $ListFilePath:5 ""
+SSET ListFilePath:5 ".\"
+?endif
+!*** 初期化 ************ End *
+
+
+@MAIN
+ENABLE *F0 ,*F1 ,*F2 ,*F3 ,*F4 ,*F5 ,*F6 ,*F7 ,*F8 ,*F9 ,*FA ,*FB ,*FC ,*FD ,*FE ,*FF
+
+!Exit ﾎﾞﾀﾝ処理
+ENABLE *54
+!GEM からの要求ｺｰﾄﾞ
+ENABLE *F9 ,*FA
+!GEM からの応答ｺｰﾄﾞ
+ENABLE *FE ,*FF
+
+
+@FIELD.JAPANESE
+
+@FIELD.S_CHINESE
+
+@FIELD.T_CHINESE
+
+
+@FIELD.COMMON
+!****************************
+!* Frame
+!****************************
+^L00,,  5,  0, 1260,  40,"Process Job Operation / Dequeue"	,FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!****************************
+!* Label & List
+!****************************
+!Process Job List
+^F02,,105, 70, 830, 250,"Process Job List"
+^L01,^F02,115, 95,  63,  25," No."					,FONT1,0,"NWH",4,"RGB",0,,,,0,0,160
+^L02,^L01,180, 95, 113,  25," Date"					,FONT1,0,"NWH",4,"RGB",0,,,,0,0,160
+^L03,^L02,295, 95, 303,  25," PRJobID"				,FONT1,0,"NWH",4,"RGB",0,,,,0,0,160
+^L04,^L03,600, 95, 325,  25," PRJobState"				,FONT1,0,"NWH",4,"RGB",0,,,,0,0,160
+^A01,^F02,115,120, 810, 190,$ListFilePath:5			,$LISTFILE_PJ_D_PJ:5,4,L_L_JobID:5,3,FONT19,25,1,10,25,01100,UPDATE_VM
+
+!Dequeue Process Job List
+^F03,,105,400, 830, 250,"Dequeue Process Job List"
+^L11,^F03,115,425,  63,  25," No."					,FONT1,0,"NWH",4,"RGB",0,,,,0,0,160
+^L12,^L11,180,425, 113,  25," Date"					,FONT1,0,"NWH",4,"RGB",0,,,,0,0,160
+^L13,^L12,295,425, 303,  25," PRJobID"				,FONT1,0,"NWH",4,"RGB",0,,,,0,0,160
+^L14,^L13,600,425, 325,  25," PRJobState"				,FONT1,0,"NWH",4,"RGB",0,,,,0,0,160
+^A02,^F03,115,450, 810, 190,$ListFilePath:5			,$LISTFILE_PJ_D_DeqPJ:5,4,L_R_JobID:5,3,FONT19,25,1,10,25,01100,UPDATE_VM
+
+!****************************
+!* Button
+!****************************
+!Back
+^B20,^F01,965,600, 110,  50,"Back"					,FONT1,,,,#F_BTN_PJBack:5
+!All Dequeue
+^B21,^F01,965,410, 110,  50,"ALL Dequeue"				,FONT1,,,,#F_BTN_PJALLDequeue:5
+!Dequeue
+^B22,^F01,965,475, 110,  50,"Dequeue"					,FONT1,,,,#F_BTN_PJDequeue:5
+
+!全選択
+^B23,^F01,260,340, 100,  50,"Select ALL"				,FONT1,,,,#F_BTN_PJAllSelect:5
+!全選択解除
+^B24,^F01,380,340, 100,  50,"Release ALL"				,FONT1,,,,#F_BTN_PJAllRelease:5
+!選択
+^B25,^F01,550,340, 100,  50,"Select"					,FONT1,,,,#F_BTN_PJSelect:5
+!解除
+^B26,^F01,670,340, 100,  50,"Release"					,FONT1,,,,#F_BTN_PJRelease:5
+
+
+@FKEY
+!Back
+^B20,KEYSIM ^N620, KEYSIM ^N530, MENU PRJOB01.SDF
+
+!ALL Dequeue
+^B21,KEYSIM ^N150
+!Dequeue
+^B22,KEYSIM ^N151
+
+!全選択
+^B23,%%10 ShiftList #LISTTYPE_DELETE:5 #SHIFTTYPE_SELECT:5 "ALL" $LISTFILE_PJ_D_PJ:5 $LISTFILE_PJ_D_DeqPJ:5 "ErrorMsg" && READ_VM || UPDATE_VM, NSET CJPJ_ErrNo:5 10, KEYSIM ^N903
+!全選択解除
+^B24,%%10 ShiftList #LISTTYPE_DELETE:5 #SHIFTTYPE_DELETE:5 "ALL" $LISTFILE_PJ_D_PJ:5 $LISTFILE_PJ_D_DeqPJ:5 "ErrorMsg" && READ_VM || UPDATE_VM, NSET CJPJ_ErrNo:5 11, KEYSIM ^N903
+!選択
+^B25,SNCP $L_L_JobID:5 "" && KEYSIM ^N100 || SSET L_L_JobID:5 "", UPDATE_VM, NSET CJPJ_ErrNo:5 1, KEYSIM ^N903
+^N100, %%10 ShiftList #LISTTYPE_DELETE:5 #SHIFTTYPE_SELECT:5 $L_L_JobID:5 $LISTFILE_PJ_D_PJ:5 $LISTFILE_PJ_D_DeqPJ:5 "ErrorMsg" && SSET L_L_JobID:5 "", READ_VM || SSET L_L_JobID:5 "", UPDATE_VM, NSET CJPJ_ErrNo:5 12, KEYSIM ^N903
+!解除
+^B26,SNCP $L_R_JobID:5 "" && KEYSIM ^N110 || SSET L_R_JobID:5 "", UPDATE_VM, NSET CJPJ_ErrNo:5 1, KEYSIM ^N903
+^N110, %%10 ShiftList #LISTTYPE_DELETE:5 #SHIFTTYPE_DELETE:5 $L_R_JobID:5 $LISTFILE_PJ_D_PJ:5 $LISTFILE_PJ_D_DeqPJ:5 "ErrorMsg" && SSET L_R_JobID:5 "", READ_VM || SSET L_R_JobID:5 "", UPDATE_VM, NSET CJPJ_ErrNo:5 13, KEYSIM ^N903
+
+
+
+!全ﾎﾞﾀﾝの有効
+!^N120, NSET F_BTN_PJBack:5 0, NSET F_BTN_PJALLDequeue:5 0, NSET F_BTN_PJDequeue:5 0, KEYSIM ^N121
+^N120, NCMP #PJPC_BTN_D:5 0 && NSET F_BTN_PJBack:5 0, NSET F_BTN_PJALLDequeue:5 0, NSET F_BTN_PJDequeue:5 0, KEYSIM ^N121
+!>>> iGEM300組込(iGEM/DSDGEMセレクタブル) By H.Imano
+?if SCMP $OP_IGEM YES
+^N121, NSET F_BTN_PJAllSelect:5 0, NSET F_BTN_PJAllRelease:5 0, NSET F_BTN_PJSelect:5 0, NSET F_BTN_PJRelease:5 0, UPDATE_VM ,KEYSIM ^N140
+?else
+^N121, NSET F_BTN_PJAllSelect:5 0, NSET F_BTN_PJAllRelease:5 0, NSET F_BTN_PJSelect:5 0, NSET F_BTN_PJRelease:5 0, UPDATE_VM
+?endif
+!<<< iGEM300組込(iGEM/DSDGEMセレクタブル) By H.Imano
+!全ﾎﾞﾀﾝの無効
+^N130, NSET F_BTN_PJBack:5 1, NSET F_BTN_PJALLDequeue:5 1, NSET F_BTN_PJDequeue:5 1, KEYSIM ^N131
+^N131, NSET F_BTN_PJAllSelect:5 1, NSET F_BTN_PJAllRelease:5 1, NSET F_BTN_PJSelect:5 1, NSET F_BTN_PJRelease:5 1, UPDATE_VM
+
+!選択ﾘｽﾄﾌｧｲﾙ削除
+!^N140, %%10 DeleteListFile $LISTFILE_PJ_D_DeqPJ:5 "ErrorMsg" && READ_VM || UPDATE_VM
+!^N140, %%10 DeleteListFile $LISTFILE_PJ_D_DeqPJ:5 "ErrorMsg", %%10 CreatePRJobList #LISTTYPE_PJ_OPEDEQ:5 $LISTFILE_PJ_D_PJ:5 "ErrorMsg", KEYSIM ^N120
+!>>> iGEM300組込(iGEM/DSDGEMセレクタブル) By H.Imano
+?if SCMP $OP_IGEM YES
+^N140, %%10 DeleteListFile $LISTFILE_PJ_D_DeqPJ:5 "ErrorMsg", %%10 CreatePRJobList #LISTTYPE_PJ_OPEDEQ:5 $LISTFILE_PJ_D_PJ:5 "ErrorMsg", KEYSIM ^B24
+?else
+^N140, %%10 DeleteListFile $LISTFILE_PJ_D_DeqPJ:5 "ErrorMsg", %%10 CreatePRJobList #LISTTYPE_PJ_OPEDEQ:5 $LISTFILE_PJ_D_PJ:5 "ErrorMsg"
+?endif
+!<<< iGEM300組込(iGEM/DSDGEMセレクタブル) By H.Imano
+
+
+!ｺﾏﾝﾄﾞ実行
+!^N150, UPDATE_VM, KEYSIM ^N130, %%11 PipeSend $CMD_PJ_ALLDEQUEUE:5 $LISTFILE_PJ_D_DeqPJ:5 #JOBTYPE_PJ:5 5 && KEYSIM ^N140, KEYSIM ^N120, READ_VM || UPDATE_VM
+!^N151, UPDATE_VM, KEYSIM ^N130, %%11 PipeSend $CMD_PJ_DEQUEUE:5 $LISTFILE_PJ_D_DeqPJ:5 #JOBTYPE_PJ:5 5 && KEYSIM ^N140, KEYSIM ^N120, READ_VM || UPDATE_VM
+!>>> iGEM300組込(iGEM/DSDGEMセレクタブル) By H.Imano
+?if SCMP $OP_IGEM YES
+^N150, UPDATE_VM, KEYSIM ^N130, DLLRTN GemFunc SendPRJobRequest $CMD_PJ_ALLDEQUEUE:5 $LISTFILE_PJ_D_DeqPJ:5 5 && KEYSIM ^N140, READ_VM || KEYSIM ^N120, UPDATE_VM, NSET CJPJ_ErrNo:5 7, KEYSIM ^N903
+^N151, UPDATE_VM, KEYSIM ^N130, DLLRTN GemFunc SendPRJobRequest $CMD_PJ_DEQUEUE:5 $LISTFILE_PJ_D_DeqPJ:5 5 && KEYSIM ^N140, READ_VM || KEYSIM ^N120, UPDATE_VM, NSET CJPJ_ErrNo:5 7, KEYSIM ^N903
+?else
+^N150, UPDATE_VM, KEYSIM ^N130, %%11 PipeSend $CMD_PJ_ALLDEQUEUE:5 $LISTFILE_PJ_D_DeqPJ:5 #JOBTYPE_PJ:5 5 && KEYSIM ^N140, READ_VM || KEYSIM ^N120, UPDATE_VM, NSET CJPJ_ErrNo:5 7, KEYSIM ^N903
+^N151, UPDATE_VM, KEYSIM ^N130, %%11 PipeSend $CMD_PJ_DEQUEUE:5 $LISTFILE_PJ_D_DeqPJ:5 #JOBTYPE_PJ:5 5 && KEYSIM ^N140, READ_VM || KEYSIM ^N120, UPDATE_VM, NSET CJPJ_ErrNo:5 7, KEYSIM ^N903
+?endif
+!<<< iGEM300組込(iGEM/DSDGEMセレクタブル) By H.Imano
+
+
+@LOOP
+
+@END

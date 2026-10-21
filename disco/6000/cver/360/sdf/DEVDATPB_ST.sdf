@@ -1,0 +1,358 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=DEVDATPB_ST.SDM
+!%%0 ComClr
+SSET UNIT:0 $UNIT_DEV:0
+
+
+@MAIN
+!ÉfÉoÉCÉXÉAÉCÉRÉìÉ{É^ÉìÇ≈ÇÃÉIÅ[ÉvÉìNGÇ≈ÉNÉçÅ[ÉYOK
+DISABLE	*DEV_OPEN
+ENABLE	*DEV_CLOSE
+
+ENABLE  *02
+DISABLE *01,*03,*04,*05,*06,*07,*08,*09,*10
+
+DISABLE	*11,*12,*13,*14,*15,*16,*17,*18,*19,*20
+
+DISABLE *21,*22,*23,*24,*25,*26,*27,*28,*29,*30
+DISABLE *31,*32,*33,*34,*35,*36,*37,*38,*39,*40
+DISABLE	*41,*42,*43,*44
+
+ENABLE  *54
+DISABLE *56
+DISABLE	*55
+DISABLE	ENT
+
+ENABLE  *81,*82,*83,*84,*85,*86,*87,*88
+
+@FIELD.JAPANESE
+^L00,,  5,  0, 1260,  40,"ÉRÉìÉfÉBÉVÉáÉjÉìÉOÉJÉbÉg (ÉTÉuC/T) ê›íË",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+?if SCMP $OP_PB_SUBCT YES {AND} SCMP $OP_PB_SUBCT_FLAT YES
+^L09,^L00,100, 65, 260,  20,"ÉuÉåÅ[Éh ÉRÉìÉfÉBÉVÉáÉjÉìÉO ã@î\"
+^C01,^L09,370, 50, 200, 140,PB_SUBCT_PASS[0]:0,S,3,*,FONT0,35,,,,1
+^D01,^C01,"ñ≥å¯","NO"
+^D02,^C01,"ÉRÉìÉfÉBÉVÉáÉjÉìÉO","YES"
+^D03,^C01,"ÉtÉâÉbÉgÉhÉåÉX","AFD"
+?elseif SCMP $OP_PB_SUBCT_FLAT YES
+^K01,^L00,100, 55, 325,  40,"ÉIÅ[ÉgÉtÉâÉbÉgÉhÉåÉX ã@î\" ,PB_SUBCT_PASS[0]:0     ,S,"AFD","NO",,2,,
+?else
+^K01,^L00,100, 55, 325,  40,"ÉuÉåÅ[Éh ÉRÉìÉfÉBÉVÉáÉjÉìÉO ã@î\" ,PB_SUBCT_PASS[0]:0     ,S,"YES","NO",,2,,
+?endif
+^K02,^K01,100,105, 315,  40,"ÉRÉìÉfÉBÉVÉáÉjÉìÉOëO ÉZÉbÉgÉAÉbÉv",PB_SETUP_BEF_SUBCT[0]:0,S,"YES","NO",,2,,
+
+^F04,^K02, 95,145, 480, 100,"ÉRÉìÉfÉBÉVÉáÉjÉìÉOå„ ÉZÉbÉgÉAÉbÉv"
+^K03,^F04,105,160, 295,  40,"ÉRÉìÉfÉBÉVÉáÉjÉìÉOå„ ÉZÉbÉgÉAÉbÉv",PB_SETUP_AFT_SUBCT[0]:0,S,"YES","NO",,2,,
+!_PB_DBG
+?if SCMP $OP_DBG YES {AND} SCMP $DEV_KIND_H_F[0]:0 YES
+^K08,^K03,400,160, 180,  40,"CCSëONCS",PB_SUBCT_NCS_BF_CCS[0]:0,S,"YES","NO",,2,,
+?endif
+^K06,^K03,105,200, 335,  40,"óºé≤ìØéûÉZÉbÉgÉAÉbÉv",PB_SETUP_AFT_SYNC:0,S,"YES","NO",,2,,
+
+^F02,^K01,590, 55, 500, 260,"ÉCÉìÉ^Å[ÉoÉãïpìx"
+!	^L01,^F02, 535,  80, 125,  20,"ÉCÉìÉ^Å[ÉoÉãïpìx"
+
+^L05,^F02,610,105, 125,  20,"ãóó£"
+^L06,^L05,610,135, 125,  20,"ñ{êî"
+^L07,^L06,610,165, 125,  20,"ñáêî"
+!	!@FIELD óp
+!	!^L08,^L07,  +0, +40,  80,  20,"Sync"
+!	^L08,^L07,  +0, +40,  80,  20,""
+
+^L53,^L06,965,135,  50,  20,"ñ{"
+^L54,^L07,965,165,  50,  20,"ñá"
+
+!ÉvÉäÉJÉbÉgï–é≤Ç…ìØä˙Ç≈Ç´ÇÈê›íË
+^O03,^L07,610,195, 120,  25,"ìØä˙Ç≥ÇπÇ»Ç¢",PB_SUBCT_WITH:0,S,"NO",,10,SSET PB_SUBCT_WITH:0 NO,NSET #SUBCT_WITH_Z1:0 0,NSET #SUBCT_WITH_Z2:0 0,MENU DEVDATPB_ST.SDF
+^O01,^O03,610,225, 120,  25,"Z2Ç∆ìØä˙"    ,PB_SUBCT_WITH:0,S,"Z2",,10,SSET PB_SUBCT_WITH:0 Z2,NSET #SUBCT_WITH_Z2:0 1,NSET #SUBCT_WITH_Z1:0 0,MENU DEVDATPB_ST.SDF
+^O02,^O01,740,225, 120,  25,"Z1Ç∆ìØä˙"    ,PB_SUBCT_WITH:0,S,"Z1",,10,SSET PB_SUBCT_WITH:0 Z1,NSET #SUBCT_WITH_Z1:0 1,NSET #SUBCT_WITH_Z2:0 0,MENU DEVDATPB_ST.SDF
+! _PB_WITH_EARLIER
+^O04,^O02,870,225, 300,  25,"ëÅÇ≠èåèÇ…íBÇµÇΩé≤Ç…ìØä˙",PB_SUBCT_WITH:0,S,"EARLIER",,10,SSET PB_SUBCT_WITH:0 EARLIER,NSET #SUBCT_WITH_Z2:0 0,NSET #SUBCT_WITH_Z1:0 0,MENU DEVDATPB_ST.SDF
+^L55,^O04,910,245, 180,  40,""
+
+?if SNCP $PB_SUBCT_PASS[0]:0 AFD
+^K07,^O01,610,265, 470,  35,"óºé≤ìØéûÉJÉbÉg(ìØä˙ÇÃèÍçáÇÃÇ›óLå¯)",PB_SUBCT_Z1Z2_SYNC:0,S,"YES","NO",,2,,
+^L56,^K07,640,290, 300,  25,""
+?endif
+
+^K04,^F01,100,330, 140,  30,"ÉuÉåÅ[Éhåä∑å„",PB_SUBCT_CHG_PASS:0,S,"YES","NO",,2,,
+^K05,^K04,100,390, 140,  30,"ÉCÉìÉ^Å[ÉoÉã"  ,PB_SUBCT_INT_PASS:0,S,"YES","NO",,2,,
+
+@FIELD.S_CHINESE
+^L00,,  5,  0, 1260,  40,"ƒ•µ∂«–∏Ó (∏±π§◊˜Ã®) …Ë∂®",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+?if SCMP $OP_PB_SUBCT YES {AND} SCMP $OP_PB_SUBCT_FLAT YES
+^L09,^L00,100, 65, 260,  20,"µ∂∆¨ƒ•µ∂π¶ƒ‹"
+^C01,^L09,370, 50, 200, 140,PB_SUBCT_PASS[0]:0,S,3,*,FONT0,35,,,,1
+^D01,^C01,"NO","NO"
+^D02,^C01,"Conditioning","YES"
+^D03,^C01,"FlatDress","AFD"
+?elseif SCMP $OP_PB_SUBCT_FLAT YES
+^K01,^L00,100, 55, 325,  40,"◊‘∂Ø∆Ω’˚ƒ•µ∂",PB_SUBCT_PASS[0]:0,S,"AFD","NO",,2,,
+?else
+^K01,^L00,100, 55, 325,  40,"µ∂∆¨ƒ•µ∂π¶ƒ‹",PB_SUBCT_PASS[0]:0,S,"YES","NO",,2,,
+?endif
+^K02,^K01,100,105, 315,  40,"ƒ•µ∂«∞≤‚∏ﬂ",PB_SETUP_BEF_SUBCT[0]:0,S,"YES","NO",,2,,
+
+^F04,^K02, 95,145, 480, 100,"ƒ•µ∂∫Û≤‚∏ﬂ"
+^K03,^F04,105,160, 295,  40,"ƒ•µ∂∫Û≤‚∏ﬂ",PB_SETUP_AFT_SUBCT[0]:0,S,"YES","NO",,2,,
+!_PB_DBG
+?if SCMP $OP_DBG YES {AND} SCMP $DEV_KIND_H_F[0]:0 YES
+^K08,^K03,400,160, 180,  40,"NCS before CCS",PB_SUBCT_NCS_BF_CCS[0]:0,S,"YES","NO",,2,,
+?endif
+^K06,^K03,105,200, 335,  40,"¡Ω∏ˆ÷·Õ¨ ±≤‚∏ﬂ",PB_SETUP_AFT_SYNC:0,S,"YES","NO",,2,,
+
+^F02,^K01,590, 55, 500, 260,"÷–Õæƒ•µ∂∆µ¬ "
+!	^L01,^F03, 535,  80, 125,  20,"÷–Õæƒ•µ∂∆µ¬ "
+
+^L05,^F02,610,105, 125,  20,"æ‡¿Î"
+^L06,^L05,610,135, 125,  20,"Ãı ˝"
+^L07,^L06,610,165, 125,  20,"√∂ ˝"
+!	^L08,"Sync"
+
+^L53,^L06,965,135,  50,  20,"Ãı"
+^L54,^L07,965,165,  50,  20,"√∂"
+
+!ÉvÉäÉJÉbÉgï–é≤Ç…ìØä˙Ç≈Ç´ÇÈê›íË
+^O01,^O03,610,225, 120,  25,"”ÎZ2Õ¨≤Ω",PB_SUBCT_WITH:0,S,"Z2",,10,SSET PB_SUBCT_WITH:0 Z2,NSET #SUBCT_WITH_Z2:0 1,NSET #SUBCT_WITH_Z1:0 0,MENU DEVDATPB_ST.SDF
+^O02,^O01,740,225, 120,  25,"”ÎZ1Õ¨≤Ω",PB_SUBCT_WITH:0,S,"Z1",,10,SSET PB_SUBCT_WITH:0 Z1,NSET #SUBCT_WITH_Z1:0 1,NSET #SUBCT_WITH_Z2:0 0,MENU DEVDATPB_ST.SDF
+^O03,^L07,610,195, 120,  25,"≤ªÕ¨≤Ω",PB_SUBCT_WITH:0,S,"NO",,10,SSET PB_SUBCT_WITH:0 NO,NSET #SUBCT_WITH_Z1:0 0,NSET #SUBCT_WITH_Z2:0 0,MENU DEVDATPB_ST.SDF
+! _PB_WITH_EARLIER
+^O04,^O02,870,225, 300,  25,"”ÎøÏÀŸ¥ÔµΩÃıº˛µƒ÷·Õ¨≤Ω",PB_SUBCT_WITH:0,S,"EARLIER",,10,SSET PB_SUBCT_WITH:0 EARLIER,NSET #SUBCT_WITH_Z2:0 0,NSET #SUBCT_WITH_Z1:0 0,MENU DEVDATPB_ST.SDF
+^L55,^O04,910,245, 180,  40,"meeting conditions first"
+
+?if SNCP $PB_SUBCT_PASS[0]:0 AFD
+^K07,^O01,610,265, 470,  35,"¡Ω∏ˆ÷·Õ¨ ±«–∏Ó£®Ωˆ‘⁄Õ¨≤Ω ±”––ß£©",PB_SUBCT_Z1Z2_SYNC:0,S,"YES","NO",,2,,
+^L56,^K07,640,290, 300,  25,"(Valid only when synchronized)"
+?endif
+
+!^K04,^F01, 100, 280, 195,  30,"µ∂∆¨∏¸ªª∫Û",PB_SUBCT_CHG_PASS:0,S,"YES","NO",,2,,
+!^K05,^K04,  +0, 340, 140,  30,"÷–Õæƒ•µ∂",PB_SUBCT_INT_PASS:0,S,"YES","NO",,2,,
+^K04,^F01,100,330, 140,  30,"µ∂∆¨∏¸ªª",PB_SUBCT_CHG_PASS:0,S,"YES","NO",,2,,
+^K05,^K04,100,390, 140,  30,"÷–Õæƒ•µ∂",PB_SUBCT_INT_PASS:0,S,"YES","NO",,2,,
+
+@FIELD.T_CHINESE
+^L00,,  5,  0, 1260,  40,"øi§M§¡≥Œ (∞∆§uß@•x) ≥]©w",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+?if SCMP $OP_PB_SUBCT YES {AND} SCMP $OP_PB_SUBCT_FLAT YES
+^L09,^L00,100, 65, 260,  20,"§M§˘øi§M•\Ø‡"
+^C01,^L09,370, 50, 200, 140,PB_SUBCT_PASS[0]:0,S,3,*,FONT0,35,,,,1
+^D01,^C01,"NO","NO"
+^D02,^C01,"Conditioning","YES"
+^D03,^C01,"FlatDress","AFD"
+?elseif SCMP $OP_PB_SUBCT_FLAT YES
+^K01,^L00,100, 55, 325,  40,"¶€∞ •≠æ„øi§M",PB_SUBCT_PASS[0]:0,S,"AFD","NO",,2,,
+?else
+^K01,^L00,100, 55, 325,  40,"§M§˘øi§M•\Ø‡",PB_SUBCT_PASS[0]:0,S,"YES","NO",,2,,
+?endif
+^K02,^K01,100,105, 315,  40,"øi§M´e¥˙∞™",PB_SETUP_BEF_SUBCT[0]:0,S,"YES","NO",,2,,
+
+^F04,^K02, 95,145, 480, 100,"øi§M´·¥˙∞™"
+^K03,^F04,105,160, 295,  40,"øi§M´·¥˙∞™",PB_SETUP_AFT_SUBCT[0]:0,S,"YES","NO",,2,,
+!_PB_DBG
+?if SCMP $OP_DBG YES {AND} SCMP $DEV_KIND_H_F[0]:0 YES
+^K08,^K03,400,160, 180,  40,"NCS before CCS",PB_SUBCT_NCS_BF_CCS[0]:0,S,"YES","NO",,2,,
+?endif
+^K06,^K03,105,200, 335,  40,"®‚≠”∂b¶PÆ…¥˙∞™",PB_SETUP_AFT_SYNC:0,S,"YES","NO",,2,,
+
+^F02,^K01,590, 55, 500, 260,"§§≥~øi§M¿W≤v"
+!	^L01,^F03, 535,  80, 125,  20,"§§≥~øi§M¿W≤v"
+
+^L05,^F02,610,105, 125,  20,"∂Z¬˜"
+^L06,^L05,610,135, 125,  20,"±¯º∆"
+^L07,^L06,610,165, 125,  20,"™Tº∆"
+!	^L08,"Sync"
+
+^L53,^L06,965,135,  50,  20,"±¯"
+^L54,^L07,965,165,  50,  20,"™T"
+
+!ÉvÉäÉJÉbÉgï–é≤Ç…ìØä˙Ç≈Ç´ÇÈê›íË
+^O01,^O03,610,225, 120,  25,"ªPZ2¶P®B",PB_SUBCT_WITH:0,S,"Z2",,10,SSET PB_SUBCT_WITH:0 Z2,NSET #SUBCT_WITH_Z2:0 1,NSET #SUBCT_WITH_Z1:0 0,MENU DEVDATPB_ST.SDF
+^O02,^O01,740,225, 120,  25,"ªPZ1¶P®B",PB_SUBCT_WITH:0,S,"Z1",,10,SSET PB_SUBCT_WITH:0 Z1,NSET #SUBCT_WITH_Z1:0 1,NSET #SUBCT_WITH_Z2:0 0,MENU DEVDATPB_ST.SDF
+^O03,^L07,610,195, 120,  25,"§£¶P®B",PB_SUBCT_WITH:0,S,"NO",,10,SSET PB_SUBCT_WITH:0 NO,NSET #SUBCT_WITH_Z1:0 0,NSET #SUBCT_WITH_Z2:0 0,MENU DEVDATPB_ST.SDF
+! _PB_WITH_EARLIER
+^O04,^O02,870,225, 300,  25,"ªPß÷≥tπF®Ï±¯•Û™∫∂b¶P®B",PB_SUBCT_WITH:0,S,"EARLIER",,10,SSET PB_SUBCT_WITH:0 EARLIER,NSET #SUBCT_WITH_Z2:0 0,NSET #SUBCT_WITH_Z1:0 0,MENU DEVDATPB_ST.SDF
+^L55,^O04,910,245, 180,  40,"meeting conditions first"
+
+?if SNCP $PB_SUBCT_PASS[0]:0 AFD
+^K07,^O01,610,265, 470,  35,"®‚≠”∂b¶PÆ…§¡≥Œ°]∂»¶b¶P®BÆ…¶≥Æƒ°^",PB_SUBCT_Z1Z2_SYNC:0,S,"YES","NO",,2,,
+^L56,^K07,640,290, 300,  25,"(Valid only when synchronized)"
+?endif
+
+!^K04,^F01, 100, 280, 195,  30,"§M§˘ßÛ?¶Z",PB_SUBCT_CHG_PASS:0,S,"YES","NO",,2,,
+!^K05,^K04,  +0, 340, 140,  30,"§§≥~øi§M",PB_SUBCT_INT_PASS:0,S,"YES","NO",,2,,
+^K04,^F01,100,330, 140,  30,"§M§˘ßÛ¥´",PB_SUBCT_CHG_PASS:0,S,"YES","NO",,2,,
+^K05,^K04,100,390, 140,  30,"§§≥~øi§M",PB_SUBCT_INT_PASS:0,S,"YES","NO",,2,,
+
+@FIELD.KOREAN
+^L00,,  5,  0, 1260,  40,"ƒ¡µº≈¥◊ ƒø∆√(º≠∫ÍC/T) º≥¡§",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+?if SCMP $OP_PB_SUBCT YES {AND} SCMP $OP_PB_SUBCT_FLAT YES
+^L09,^L00,100, 65, 260,  20,"∫Ì∑π¿ÃµÂ ƒ¡µº≈¥◊ ±‚¥…"
+^C01,^L09,370, 50, 200, 140,PB_SUBCT_PASS[0]:0,S,3,*,FONT0,35,,,,1
+^D01,^C01,"NO","NO"
+^D02,^C01,"Conditioning","YES"
+^D03,^C01,"FlatDress","AFD"
+?elseif SCMP $OP_PB_SUBCT_FLAT YES
+^K01,^L00,100, 55, 325,  40,"ø¿≈‰ «√∑ß µÂ∑πΩ∫",PB_SUBCT_PASS[0]:0,S,"AFD","NO",,2,,
+?else
+^K01,^L00,100, 55, 325,  40,"∫Ì∑π¿ÃµÂ ƒ¡µº≈¥◊ ±‚¥…",PB_SUBCT_PASS[0]:0,S,"YES","NO",,2,,
+?endif
+^K02,^K01,100,105, 315,  40,"ƒ¡µº≈¥◊ ¿¸ º¬æ˜",PB_SETUP_BEF_SUBCT[0]:0,S,"YES","NO",,2,,
+
+^F04,^K02, 95,145, 480, 100,"ƒ¡µº≈¥◊ »ƒ º¬æ˜"
+^K03,^F04,105,160, 295,  40,"ƒ¡µº≈¥◊ »ƒ º¬æ˜",PB_SETUP_AFT_SUBCT[0]:0 ,S,"YES","NO",,2,,
+!_PB_DBG
+?if SCMP $OP_DBG YES {AND} SCMP $DEV_KIND_H_F[0]:0 YES
+^K08,^K03,400,160, 180,  40,"CCS ¿¸ NCS",PB_SUBCT_NCS_BF_CCS[0]:0,S,"YES","NO",,2,,
+?endif
+^K06,^K03,105,200, 335,  40,"æÁ √‡ µøΩ√ º¬æ˜",PB_SETUP_AFT_SYNC:0,S ,"YES","NO",,2,,
+
+^F02,^K01,590, 55, 500, 260,"¿Œ≈Õπ˙ ∫Ûµµ"
+!	^L01,^F03, 535,  80, 125,  20,"¿Œ≈Õπ˙ ∫Ûµµ"
+
+^L05,^F02,610,105, 125,  20,"∞≈∏Æ"
+^L06,^L05,610,135, 125,  20,"∂Û¿Œ"
+^L07,^L06,610,165, 125,  20,"¿Âºˆ"
+!	^L08,"ΩÃ≈©"
+
+^L53,^L06,965,135,  50,  20,"∂Û¿Œ"
+^L54,^L07,965,165,  50,  20,"¿Â"
+
+!ÉvÉäÉJÉbÉgï–é≤Ç…ìØä˙Ç≈Ç´ÇÈê›íË
+^O01,^O03,610,225, 120,  25,"Z2øÕ µø±‚",PB_SUBCT_WITH:0,S,"Z2",,10,SSET PB_SUBCT_WITH:0 Z2,NSET #SUBCT_WITH_Z2:0 1,NSET #SUBCT_WITH_Z1:0 0,MENU DEVDATPB_ST.SDF
+^O02,^O01,740,225, 120,  25,"Z1øÕ µø±‚",PB_SUBCT_WITH:0,S,"Z1",,10,SSET PB_SUBCT_WITH:0 Z1,NSET #SUBCT_WITH_Z1:0 1,NSET #SUBCT_WITH_Z2:0 0,MENU DEVDATPB_ST.SDF
+^O03,^L07,610,195, 120,  25,"µø±‚ π´»ø",PB_SUBCT_WITH:0,S,"NO",,10,SSET PB_SUBCT_WITH:0 NO,NSET #SUBCT_WITH_Z1:0 0,NSET #SUBCT_WITH_Z2:0 0,MENU DEVDATPB_ST.SDF
+! _PB_WITH_EARLIER
+^O04,^O02,870,225, 300,  25,"∏’¿˙ ¡∂∞«ø° µµ¥ﬁ«— √‡∞˙ µø±‚",PB_SUBCT_WITH:0,S,"EARLIER",,10,SSET PB_SUBCT_WITH:0 EARLIER,NSET #SUBCT_WITH_Z2:0 0,NSET #SUBCT_WITH_Z1:0 0,MENU DEVDATPB_ST.SDF
+^L55,^O04,910,245, 180,  40," √‡∞˙ µø±‚"
+
+?if SNCP $PB_SUBCT_PASS[0]:0 AFD
+^K07,^O01,610,265, 470,  35,"æÁ √‡ µøΩ√ ƒø∆√",PB_SUBCT_Z1Z2_SYNC:0,S,"YES","NO",,2,,
+^L56,^K07,640,290, 300,  25,"(µø±‚«“ ∞ÊøÏø°∏∏ ¿Ø»ø)"
+?endif
+
+!^K04,^F01, 100, 280, 195,  30,"∫Ì∑π¿ÃµÂ ±≥»Ø »ƒ",PB_SUBCT_CHG_PASS:0,S,"YES","NO",,2,,
+!^K05,^K04,  +0, 340, 140,  30,"¿Œ≈Õπ˙",PB_SUBCT_INT_PASS:0,S,"YES","NO",,2,,
+^K04,^F01,100,330, 140,  30,"∫Ì∑π¿ÃµÂ ±≥»Ø",PB_SUBCT_CHG_PASS:0,S,"YES","NO",,2,,
+^K05,^K04,100,390, 140,  30,"¿Œ≈Õπ˙"    ,PB_SUBCT_INT_PASS:0,S,"YES","NO",,2,,
+
+@FIELD
+^L00,,  5,  0, 1260,  40,"Conditioning Cut (SubC/T) Setting",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+?if SCMP $OP_PB_SUBCT YES {AND} SCMP $OP_PB_SUBCT_FLAT YES
+^L09,^L00,100, 65, 260,  20,"Blade conditioning"
+^C01,^L09,370, 50, 200, 140,PB_SUBCT_PASS[0]:0,S,3,*,FONT0,35,,,,1
+^D01,^C01,"NO","NO"
+^D02,^C01,"Conditioning","YES"
+^D03,^C01,"FlatDress","AFD"
+?elseif SCMP $OP_PB_SUBCT_FLAT YES
+^K01,^L00,100, 55, 325,  40,"Auto Flat Dress",PB_SUBCT_PASS[0]:0,S,"AFD","NO",,2,,
+?else
+^K01,^L00,100, 55, 325,  40,"Blade conditioning",PB_SUBCT_PASS[0]:0,S,"YES","NO",,2,,
+?endif
+^K02,^K01,100,105, 315,  40,"Auto setup before conditioning",PB_SETUP_BEF_SUBCT[0]:0,S,"YES","NO",,2,,
+
+^F04,^K02, 95,145, 480, 100,"Auto setup after conditioning"
+^K03,^F04,105,160, 295,  40,"Auto setup after conditioning",PB_SETUP_AFT_SUBCT[0]:0 ,S,"YES","NO",,2,,
+!_PB_DBG
+?if SCMP $OP_DBG YES {AND} SCMP $DEV_KIND_H_F[0]:0 YES
+^K08,^K03,400,160, 180,  40,"NCS before CCS",PB_SUBCT_NCS_BF_CCS[0]:0,S,"YES","NO",,2,,
+?endif
+^K06,^K03,105,200, 335,  40,"Setup with both axes at same time",PB_SETUP_AFT_SYNC:0 ,S,"YES","NO",,2,,
+
+^F02,^K01,590, 55, 500, 260,"Interval Frequency"
+!	^L01,^F03, 535,  80, 125,  20,"Interval Frequency"
+
+^L05,^F02,610,105, 125,  20,"Length"
+^L06,^L05,610,135, 125,  20,"Line"
+^L07,^L06,610,165, 125,  20,"Work"
+!	^L08,"Sync"
+
+^L53,^L06,965,135,  50,  20,"lines"
+^L54,^L07,965,165,  50,  20,"pieces"
+
+!ÉvÉäÉJÉbÉgï–é≤Ç…ìØä˙Ç≈Ç´ÇÈê›íË
+^O01,^O03,610,225, 120,  25,"Sync With Z2",PB_SUBCT_WITH:0,S,"Z2",,10,SSET PB_SUBCT_WITH:0 Z2,NSET #SUBCT_WITH_Z2:0 1,NSET #SUBCT_WITH_Z1:0 0,MENU DEVDATPB_ST.SDF
+^O02,^O01,740,225, 120,  25,"Sync With Z1",PB_SUBCT_WITH:0,S,"Z1",,10,SSET PB_SUBCT_WITH:0 Z1,NSET #SUBCT_WITH_Z1:0 1,NSET #SUBCT_WITH_Z2:0 0,MENU DEVDATPB_ST.SDF
+^O03,^L07,610,195, 120,  25,"Individual"  ,PB_SUBCT_WITH:0,S,"NO",,10,SSET PB_SUBCT_WITH:0 NO,NSET #SUBCT_WITH_Z1:0 0,NSET #SUBCT_WITH_Z2:0 0,MENU DEVDATPB_ST.SDF
+! _PB_WITH_EARLIER
+^O04,^O02,870,225, 300,  25,"Sync with axis",PB_SUBCT_WITH:0,S,"EARLIER",,10,SSET PB_SUBCT_WITH:0 EARLIER,NSET #SUBCT_WITH_Z2:0 0,NSET #SUBCT_WITH_Z1:0 0,MENU DEVDATPB_ST.SDF
+^L55,^O04,910,245, 180,  40,"meeting conditions first"
+
+?if SNCP $PB_SUBCT_PASS[0]:0 AFD
+^K07,^O01,610,265, 470,  35,"Cut with both axes at same time",PB_SUBCT_Z1Z2_SYNC:0,S,"YES","NO",,2,,
+^L56,^K07,640,290, 300,  25,"(Valid only when synchronized)"
+?endif
+
+!^K04,^F01, 100, 280, 195,  30,"ÉuÉåÅ[Éhåä∑å„",PB_SUBCT_CHG_PASS:0,S,"YES","NO",,2,,
+!^K05,^K04,  +0, 340, 140,  30,"ÉCÉìÉ^Å[ÉoÉã",PB_SUBCT_INT_PASS:0,S,"YES","NO",,2,,
+^K04,^F01,100,330, 140,  30,"Blade change",PB_SUBCT_CHG_PASS:0,S,"YES","NO",,2,,
+^K05,^K04,100,390, 140,  30,"Interval"    ,PB_SUBCT_INT_PASS:0,S,"YES","NO",,2,,
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!^B11,^F02,872, 20,134, 70,"Start",FONT7
+!^B12,^F02,872,100,134, 70,"Stop",FONT7
+!^B13,^F02,872,180,134, 70,"",FONT7
+!^B14,^F02,872,260,134, 70,"",FONT7
+!Enter
+!^B15,^F02,872,340,134, 70,"",FONT7,1215
+
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+^T01,^L05,735,100, 110,  25,PB_SUBCT_FREQ_LEN:0 ,N,8.3,M,1,,RYL,GE=0,,
+^T02,^L06,735,130, 110,  25,PB_SUBCT_FREQ_LINE:0,N,5  ,*,1,,RYL,GE=0,,
+^T03,^L07,735,160, 110,  25,PB_SUBCT_FREQ_WORK:0,N,5  ,*,1,,RYL,GE=0,,
+
+! ÉuÉåÅ[Éhåä∑å„ ÉeÅ[Év
+^T10,^K04,285,330,  80,  25,PB_DEV_DIR[10]:0,S,8 ,*,2,,RYL,,,FONT10
+^T11,^T10,365,330, 470,  25,PB_DEV_NO[10]:0 ,S,50,*,2,,RYL,,,FONT10
+^T12,^T11,835,330, 250,  25,PB_DEV_ID[10]:0 ,S,35,*,2,,RYL,,,FONT10
+! ÉCÉìÉ^Å[ÉoÉã	ÉeÅ[Év
+^T30,^K05,285,390,  80,  25,PB_DEV_DIR[12]:0,S,8 ,*,2,,RYL,,,FONT10
+^T31,^T30,365,390, 470,  25,PB_DEV_NO[12]:0 ,S,50,*,2,,RYL,,,FONT10
+^T32,^T31,835,390, 250,  25,PB_DEV_ID[12]:0 ,S,35,*,2,,RYL,,,FONT10
+
+!^L10,^F01, 20,200,220, 20,"Ãﬁ⁄∞ƒﬁåä∑å„"
+^L13,^K04,250,335,  30,  20,"Z1"
+^L14,^L13,250,365,  30,  20,"Z2"
+!^L12,^F01, 20,260,220, 20,"≤›¿∞ ﬁŸ"
+^L15,^K05,250,395,  30,  20,"Z1"
+^L16,^L15,250,425,  30,  20,"Z2"
+
+^L17,^F02,775, 75, 110,  20,"----Z1----"
+^L18,^L17,890, 75, 110,  20,"----Z2----"
+
+^T04,^T01,845,100, 110,  25,PB_SUBCT_FREQ_LEN2:0 ,N,8.3,M,1,,RYL,GE=0,,
+^L52,^L05,965,105,  50,  20,M[0]:0,
+^T05,^T02,845,130, 110,  25,PB_SUBCT_FREQ_LINE2:0,N,5  ,*,1,,RYL,GE=0,,
+^T06,^T03,845,160, 110,  25,PB_SUBCT_FREQ_WORK2:0,N,5  ,*,1,,RYL,GE=0,,
+
+! ÉuÉåÅ[Éhåä∑å„ ÉeÅ[Év
+^T21,^K04,285,360,  80,  25,PB_DEV_DIR[11]:0,S,8 ,*,2,,RYL,,,FONT10
+^T22,^T21,365,360, 470,  25,PB_DEV_NO[11]:0 ,S,50,*,2,,RYL,,,FONT10
+^T23,^T22,835,360, 250,  25,PB_DEV_ID[11]:0 ,S,35,*,2,,RYL,,,FONT10
+! ÉCÉìÉ^Å[ÉoÉã	ÉeÅ[Év
+^T40,^K05,285,420,  80,  25,PB_DEV_DIR[13]:0,S,8 ,*,2,,RYL,,,FONT10
+^T41,^T40,365,420, 470,  25,PB_DEV_NO[13]:0 ,S,50,*,2,,RYL,,,FONT10
+^T42,^T41,835,420, 250,  25,PB_DEV_ID[13]:0 ,S,35,*,2,,RYL,,,FONT10
+
+
+@CLOSE
+
+@FKEY
+!ÉfÉoÉCÉXÉfÅ[É^âÊñ ÇÃEXITÇ≈èàóùÇ™Ç†ÇÈèÍçáÇÕ@CLOSEãLì¸ÅAEXITÇ≈Ç´Ç»Ç¢îªíËÇ™Ç†ÇÈÇ»ÇÁÉfÉoÉCÉXÉAÉCÉRÉìÇ≈ÉNÉçÅ[ÉY(*DEV_CLOS)ÇDISABLEÇ…ÇµÇƒÇ≠ÇæÇ≥Ç¢
+^*54,MENU DEVDAT22.SDF
+^ENT,
+
+
+^B16,=^*54
+^B15,=^ENT
+
+
+@END

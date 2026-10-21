@@ -1,0 +1,121 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=MENUKEY
+!
+!ボタンのみ記述する事
+!
+!	＜制限＞
+!	ボタン  ：１０
+!	フレーム：１
+!
+@FIELD
+^L1,,   5,  1, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L2,,   5,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L3,,1105,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L4,,1265,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L5,,   5,170, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+
+!F1
+^B01 ,^F1,  58,  15, 134,  70,"",,,
+!F2
+^B02 ,^F1, 228,  15, 134,  70,"",,,
+!F3:GEM300
+?if SCMP $OP_GEM300 "YES"
+^B03 ,^F1, 398,  15, 134,  70,"Gem300Data",,21560,1003
+?else
+^B03 ,^F1, 398,  15, 134,  70,"",,,
+?endif
+?if %%0 ChkCndBdCheck "ALL"
+!F4:コンディショニング設定
+^B04 ,^F1, 568,  15, 134,  70,"",,32182,1004
+?else
+!F4
+^B04 ,^F1, 568,  15, 134,  70,"",,
+?endif
+!F5
+!_SPINNER_TRQ_SEQ_CHG
+!^B05 ,^F1, 738,  15, 134,  70,"",,,
+! F5:スピンナテーブルのサイズ診断
+^B05 ,^F1, 738,  15, 134,  70,"Spinner",,21560,1005
+!SP1
+^B101,^F1, 908,  15, 134,  70,"",FONT7,
+!F6:新型UPS操作/確認画面
+?if NNCP #NEW_UPS_PASS 0
+^B06 ,^F1,  58,  90, 134,  70,"UPS",,21560,1006
+?else
+^B06 ,^F1,  58,  90, 134,  70,"",,
+?endif
+!F7
+!_DELETE_LSD_GRAPH >>>
+!^B07 ,^F1, 228,  90, 134,  70,"",,
+?if SCMP $OP_HEIGHT_ORDER YES
+^B07 ,^F1, 228,  90, 134,  70,"LSD",,21560,1007
+?else
+^B07 ,^F1, 228,  90, 134,  70,"",,
+?endif
+
+!_DELETE_LSD_GRAPH <<<
+!F8
+^B08 ,^F1, 398,  90, 134,  70,"",,
+!F9
+^B09 ,^F1, 568,  90, 134,  70,"",,
+!F10
+^B10 ,^F1, 738,  90, 134,  70,"",,
+!SP2
+^B102,^F1, 908,  90, 134,  70,"",,,
+
+! ここに追加ボタン
+!
+!  該当ボタンの処理を記述
+!
+@FKEY
+! ＾B101,^B102ボタンは　^B101,=^*0A,^B102,=^*0B で定義
+
+^*01,
+^*02,
+?if SCMP $OP_GEM300 "YES"
+^*03,MENU MENU747GEM.SDF
+?else
+^*03,
+?endif
+?if %%0 ChkCndBdCheck "ALL"
+^*04,MENU MENU7474.SDF
+?else
+^*04,
+?endif
+!_SPINNER_TRQ_SEQ_CHG
+^*05,%%0 Err, %%0 SpinnerTrqThreshBackup, MENU SpinnerTorqueTeach.SDF
+^*0A,
+?if NNCP #NEW_UPS_PASS 0
+^*06,MENU MENU747UPS.SDF
+?else
+^*06,
+?endif
+!_DELETE_LSD_GRAPH >>>
+!^*07,
+?if SCMP $OP_HEIGHT_ORDER YES
+^*07,MENU MENU747LSD.SDF
+?else
+^*07,
+?endif
+!_DELETE_LSD_GRAPH <<<
+^*08,
+^*09,
+^*10,
+^*0B,
+
+^B01, =^*01
+^B02, =^*02
+^B03, =^*03
+^B04, =^*04
+^B05, =^*05
+^B101, =^*0A
+^B06, =^*06
+^B07, =^*07
+^B08, =^*08
+^B09, =^*09
+^B10, =^*10
+^B102, =^*0B
+
+
+@END

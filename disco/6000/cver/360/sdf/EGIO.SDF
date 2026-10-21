@@ -1,0 +1,21 @@
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+%%6 SetMinPanel
+SSET UNIT $UNIT_MODE
+@MAIN
+DISABLE *01,*02,*03,*04,*05,*06,*07,*08,*09,*10,*55,*56,*80,*81,*96,ENT
+ENABLE *54
+@FIELD
+^L00,,5,0,1260,40,"OFFLINE I/O - VIEW ONLY",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,,110,100,1000,60,"Live DI / DO status requires the machine I/O service.",FONT3
+^L02,,110,180,1000,60,"No live I/O data is available in this offline session.",FONT3
+^L03,,110,260,1000,60,"Output switching is unavailable. Use EXIT to return.",FONT3
+@FIELD.COMMON
+
+^B16,,1118,596,134,70,"",FONT7,1216
+@FKEY
+^*54,MENU ENGOF.SDF
+^B16,=^*54
+@END

@@ -1,0 +1,80 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+INCLUDE=$INC_ALL_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+!僨僶僢僋梡
+
+%%5 CmdToIPU "DISPLAY -1",%%5 CmdToIPU "wndset hide"
+
+@MAIN
+DISABLE *0A,*0B
+DISABLE *01,*02,*03,*04,*05,*06,*07,*08,*09,*10
+
+ENABLE  *54,*55
+DISABLE *56
+ENABLE 	ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"僨僶僀僗僨乕僞儕僱乕儉 (3.4)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,100, 95, 270,  20,"儕僱乕儉懳徾 僨僶僀僗僨乕僞 No.",
+^L02,^L01,100,155, 270,  20,"怴偟偄 僨僶僀僗僨乕僞 No.",
+^L03,^L02,100,235, 990,  20,"ENTER儃僞儞偱儕僱乕儉傪幚峴偟傑偡丅",FONT9,,,5
+^L04,^L03,100,260, 990,  20,"",FONT9,,,5
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"切割参数重新命名 (3.4)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,100, 95, 270,  20,"重新命名对象切割参数No.",
+^L02,^L01,100,155, 270,  20,"新切割参数No.",
+^L03,^L02,100,235, 990,  20,"按ENTER钮实行重新命名。",FONT9,,,5
+^L04,^L03,100,260, 990,  20,"",FONT9,,,5
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"ち澄把计穝㏑ (3.4)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,100, 95, 270,  20,"穝㏑癸禜ち澄把计No.",
+^L02,^L01,100,155, 270,  20,"穝ち澄把计No.",
+^L03,^L02,100,235, 990,  20,"ENTER秙龟︽穝㏑",FONT9,,,5
+^L04,^L03,100,260, 990,  20,"",FONT9,,,5
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"叼官捞胶 单捞磐 府匙烙 (3.4)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,100, 95, 270,  20,"府匙烙措惑 叼官捞胶 单捞磐 No.",
+^L02,^L01,100,155, 270,  20,"货肺款 叼官捞胶 单捞磐 No.",
+^L03,^L02,100,235, 990,  20,"ENTER滚瓢栏肺 府匙烙阑 角青钦聪促.",FONT9,,,5
+^L04,^L03,100,260, 990,  20,"",FONT9,,,5
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Device Data Rename (3.4)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,100, 95, 270,  20,"Rename from device data No.",
+^L02,^L01,100,155, 270,  20,"to device data No.",
+^L03,^L02,100,235, 990,  20,"Indicate the Device Data No. for renaming from",FONT9,,,5
+^L04,^L03,100,260, 990,  20,"and renaming to Press the ENTER button to start.",FONT9,,,5
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!^F01,    , 5, 0,1005,508,"僨僶僀僗僨乕僞儕僱乕儉 (3.4)",FONT4
+!^B11,^F02,872, 20,134, 70,"Start",FONT7
+!^B12,^F02,872,100,134, 70,"Stop",FONT7
+!^B13,^F02,872,180,134, 70,"",FONT7
+!^B14,^F02,872,260,134, 70,"",FONT7
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+!^L01,^F01,150,120,270, 20,"厝把懳徾 棉兽步棉袄 No.",
+^T01,^L01,370, 90, 540,  30,TMP_DEV_NO:0,S,50,*,1,RYL,,,
+
+!^L02,^F01,150,180,180, 20,"  怴偟偄 棉兽步棉袄 No.",
+^T02,^L02,370,150, 540,  30,NEW_DEV_NO:0,S,50,*,0,,RYL,"NOTNULL",,FONT1
+
+@FKEY
+^*54,MENU MENU30.SDF
+^ENT,UPDATE_VM,DLLRTN DDL RenameDev ,SECSEVT 122,MENU MENU30.SDF || UPDATE_VM, RENEWAL
+
+^B16,=^*54
+^B15,=^ENT
+
+@END

@@ -1,0 +1,49 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>V1267: 업암 워크 배큠 에러. 알람 클리어 후 확인?제거 해 주십시오.<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>검출내용</h4></th>
+				<td width="500">어퍼암 반송 시에 워크가 낙하한 것을 진공 센서가 검출했다</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>검출 타이밍</h4></th>
+				<td width="500">어퍼 암의 반송 동작 중에 상시 검출</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>검출 후 기계동작</h4></th>
+				<td width="500">Z축이 업앤드까지 이동하고 스핀들은 정지<br/>그 밖의 축의 구동은 즉각 정지</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>이상 내용이나<br/>확인 사항</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">이럴 때는</th>
+							<th width="150">이런 이유로</th>
+							<th width="150">이렇게 합니다</th>
+						</tr>
+						<tr>
+							<td rowspan="2">워크가 낙하하지 않았는데 에러가 발생한다</td>
+							<td>진공 하한값의 설정 불량</td>
+							<td>「어퍼암 하한값」을 수정한다</td>
+						</tr>
+						<tr>
+							<td>센서 불량</td>
+							<td>센서를 교환한다</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>에러 발생 후<br/>복귀 순서</h4></th>
+				<td width="500">(1)알람 캔슬<br/>(2)낙하한 워크를 제거한다<br/>(3)시스템초기화를 실행한다</td>
+			</tr>
+		</table>
+	</body>
+</html>

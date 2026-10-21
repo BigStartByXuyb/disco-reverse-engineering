@@ -1,0 +1,372 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=DEVDAT22.SDM
+INCLUDE=$INC_INDEX_DIS:1
+!%%0 ComClr
+%%5 CmdToIPU "DISPLAY -1",%%5 CmdToIPU "wndset hide"
+SSET UNIT:0 $UNIT_DEV:0
+DLLRTN Bldsel CreateUserIDList
+SSET TMP_UBLD_LIST:0 "", SSET TMP_BLD_ID ""
+SSET TMP_UBLD_ID:0 $UBLD_ID:0
+SSET TMP_UBLD_ID2:0 $UBLD_ID2:0
+! _ABC_
+SSET TMP_UBLD_PNO:0 $UBLD_PNO:0
+SSET TMP_UBLD_PNO2:0 $UBLD_PNO2:0
+
+?if SCMP $OP_BCR_BLD YES
+SSET BLADE_BARCODE_DATA ""
+SSET BCR_SET_NAME BLADE
+NSET LOAD_BLADE 0 
+DLLNORTN BcrDll BcrDataClear "BCR_BLD_FILE_NAME"
+?endif
+
+@MAIN
+!ÉfÉoÉCÉXÉAÉCÉRÉìÉ{É^ÉìÇ≈ÇÃÉIÅ[ÉvÉìNGÇ≈ÉNÉçÅ[ÉYNG
+DISABLE	*DEV_OPEN
+DISABLE	*DEV_CLOSE
+
+?if SCMP $MENU312_SDF DEVDAT2.SDF
+ENABLE	*0A,*0B
+?else
+DISABLE	*0A,*0B
+?endif
+! _MULTI_SPEED_SP >>>>>
+!DISABLE	*04,*06
+ENABLE	*04
+! _HEIGHT_ORDER >>>
+?if SCMP $OP_HEIGHT_ORDER YES
+ENABLE	*06
+?else
+DISABLE	*06
+?endif
+! _MULTI_SPEED_SP <<<<<
+! _RANGE_ALIGN >>>>>
+!	DISABLE	*05
+ENABLE	*05
+! _RANGE_ALIGN <<<<<
+! FN_CUT_CIRCLE >>>>>
+?if SCMP $OP_CUT_CIRCLE YES {AND} SCMP $MENU312_SDF DEVDAT2.SDF
+ENABLE	*02
+?else
+DISABLE	*02
+?endif
+DISABLE	*07,*08,*09,*10
+! FN_CUT_CIRCLE <<<<<
+
+! _X_ADJ >>>>>
+ENABLE *03
+! _X_ADJ <<<<<
+
+! _HEIGHT_ORDER <<<
+?if %%0 ChkCndBdCheck "ALL" {AND} SCMP $MENU312_SDF DEVDAT2.SDF
+ENABLE *01
+?else
+DISABLE *01
+?endif
+
+ENABLE	*13,*16
+DISABLE	*11,*12,*14,*15,*17,*18,*19,*20
+
+ENABLE  *54
+DISABLE *55,*56
+DISABLE	ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"ÉfÉoÉCÉXÉfÅ[É^ 2",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!_ABC_BLADE_READ_ONLY
+^F02,^F01,100, 50, 680, 240,"ÉuÉåÅ[ÉhïiéÌÉ`ÉFÉbÉN"
+!_ABC_
+?if SCMP $OP_ABC YES
+^L05,^F02,250, 65, 150,  20, "ÉuÉåÅ[Éh ïiéÌ"
+^L06,^F02,530, 65, 200,  20, "ÉuÉåÅ[Éhïiñ⁄î‘çÜ"
+?endif
+
+^L01,^F02,115, 95,  50,  25,"Z1"
+^L02,^L01,115,135,  50,  25,"Z2"
+^L03,^L02,115,165, 150,  20,"ÉÜÅ[ÉUÅ[ÉuÉåÅ[Éh",FONT1
+! ﬁ∞∫∞ƒﬁ
+?if SCMP $OP_BCR_BLD YES
+^L04,^L03,115,220, 320,  20,"ÉoÅ[ÉRÅ[ÉhÉfÅ[É^",FONT1
+?endif
+
+^F06,^F01,100,300, 620, 205,"ÉJÉbÉgó]óTïù"
+^K01,^F06,115,315, 160,  40,"ÉfÉoÉCÉXÉfÅ[É^",USE_ROOM_DEV:0,S,"YES","NO",,2,,UPDATE_VM:0,MENU $PRESENT_SDF
+^L07,^K01,115,385,  55,  20,"Xé≤"
+^L08,^L07,170,385,  80,  20,"äJénï˚å¸"
+^L09,^L08,170,425,  80,  20,"èIóπï˚å¸"
+^L10,^L09,115,465, 135,  20,"Yé≤"
+
+! _HEIGHT_ORDER >>>
+!_RTEX_FSD
+?if SNCP $OP_HEIGHT_ORDER YES {AND} %%0 FSDDevCheckH 0
+^K02,^F06,100,520, 300,  40,"ÉnÉCÉgÉgÉâÉbÉJÅ[",USE_FSD_CRCT:0,S,"YES","NO",,2
+?endif
+! _HEIGHT_ORDER <<<
+! _RANGE_ALIGN >>>>>
+^K03,^K02,100,560,140, 40,"îÕàÕÉAÉâÉCÉì",RANGE_ALIGN:0,S,"YES","NO",,2,,
+! _RANGE_ALIGN <<<<<
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"«–∏Ó≤Œ ˝ 2",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^F02,^F01,100, 50, 680, 240,"»∑»œµ∂∆¨∆∑÷÷"
+!_ABC_ >>>
+?if SCMP $OP_ABC YES
+^L05,^F02,250, 65, 150,  20,"Blade ID"			!?????? ∆∑∑N
+^L06,^F02,530, 65, 200,  20,"Blade PartNo"		!??????∆∑ƒø∑¨∫≈
+?endif
+^L01,^F02,115, 95,  50,  25,"Z1"
+^L02,^L01,115,135,  50,  25,"Z2"
+!’∞ªﬁ∞Ãﬁ⁄∞ƒﬁ
+^L03,^L02,115,165, 150,  20,"”√ªßµ∂∆¨",FONT1
+?if SCMP $OP_BCR_BLD YES
+^L04,^L03,115,220, 320,  20,"Barcode data",FONT1
+?endif
+
+^F06,^F01,100,300, 620, 205,"«–∏Ó”‡¡Ù≥§∂»"
+^K01,^F06,115,315, 160,  40,"«–∏Ó≤Œ ˝",USE_ROOM_DEV:0,S,"YES","NO",,2,,UPDATE_VM:0,MENU $PRESENT_SDF
+^L07,^K01,115,385,  55,  20,"X÷·"
+^L08,^L07,170,385,  80,  20,"ø™ º∑ΩœÚ"
+^L09,^L08,170,425,  80,  20,"ÕÍ¡À∑ΩœÚ"
+^L10,^L09,115,465, 135,  20,"Y÷·"
+
+! _HEIGHT_ORDER >>>
+!_RTEX_FSD
+?if SNCP $OP_HEIGHT_ORDER YES {AND} %%0 FSDDevCheckH 0
+^K02,^F06,100,520, 300,  40,"Height tracker",USE_FSD_CRCT:0,S,"YES","NO",,2
+?endif
+! _HEIGHT_ORDER <<<
+! _RANGE_ALIGN >>>>>
+^K03,^K02,100,560,140, 40,"Range align",RANGE_ALIGN:0,S,"YES","NO",,2,,
+! _RANGE_ALIGN <<<<<
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"§¡≥Œ∞—º∆ 2",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^F02,^F01,100, 50, 680, 240,"ΩTª{§M§˘´~∫ÿ"
+!_ABC_
+?if SCMP $OP_ABC YES
+^L05,^F02,250, 65, 150,  20,"Blade ID"		!?????? ´~∫ÿ
+^L06,^F02,530, 65, 200,  20,"Blade PartNo"	!??????´~•ÿµf?
+?endif
+^L01,^F02,115, 95,  50,  25,"Z1"
+^L02,^L01,115,135,  50,  25,"Z2"
+!’∞ªﬁ∞Ãﬁ⁄∞ƒﬁ
+^L03,^L02,115,165, 150,  20,"•Œ§·§M§˘",FONT1
+! ﬁ∞∫∞ƒ?
+?if SCMP $OP_BCR_BLD YES
+^L04,^L03,115,220, 320,  20,"Barcode data",FONT1
+?endif
+
+^F06,^F01,100,300, 620, 205,"§¡≥ŒßEØd™¯´◊"
+^K01,^F06,115,315, 160,  40,"§¡≥Œ∞—º∆",USE_ROOM_DEV:0,S,"YES","NO",,2,,UPDATE_VM:0,MENU $PRESENT_SDF
+^L07,^K01,115,385,  55,  20,"X∂b"
+^L08,^L07,170,385,  80,  20,"∂}©l§Ë¶V"
+^L09,^L08,170,425,  80,  20,"ßπ§F§Ë¶V"
+^L10,^L09,115,465, 135,  20,"Y∂b"
+
+! _HEIGHT_ORDER >>>
+!_RTEX_FSD
+?if SNCP $OP_HEIGHT_ORDER YES {AND} %%0 FSDDevCheckH 0
+^K02,^F06,100,520, 300,  40,"Height tracker",USE_FSD_CRCT:0,S,"YES","NO",,2
+?endif
+! _HEIGHT_ORDER <<<
+! _RANGE_ALIGN >>>>>
+^K03,^K02,100,560,140, 40,"Range align",RANGE_ALIGN:0,S,"YES","NO",,2,,
+! _RANGE_ALIGN <<<<<
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"∫Ì∑π¿ÃµÂ µ•¿Ã≈Õ 2",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+! ﬁ∞∫∞ƒﬁ
+^F02,^F01,100, 50, 680, 240,"∫Ì∑π¿ÃµÂ «∞¡æ √º≈©"
+!_ABC_
+?if SCMP $OP_ABC YES
+^L05,^F02,250, 65, 150,  20,"Blade ID"		!?????? ˘°˙
+^L06,^F02,530, 65, 200,  20,"Blade PartNo"	!??????˘°ŸÕ€„?
+?endif
+^L01,^F02,115, 95,  50,  25,"Z1"
+^L02,^L01,115,135,  50,  25,"Z2"
+!’∞ªﬁ∞Ãﬁ⁄∞ƒﬁ
+^L03,^L02,115,165, 150,  20,"¿Ø¿˙ ∫Ì∑π¿ÃµÂ",FONT1
+! ﬁ∞∫∞ƒﬁ
+?if SCMP $OP_BCR_BLD YES
+^L04,^L03,115,220, 320,  20,"πŸƒ⁄µÂ µ•¿Ã≈Õ",FONT1
+?endif
+
+^F06,^F01,100,300, 620, 205,"ƒø∆√ ø©¿Ø ∆¯"
+^K01,^F06,115,315, 160,  40,"µπŸ¿ÃΩ∫µ•¿Ã≈Õ",USE_ROOM_DEV:0,S,"YES","NO",,2,,UPDATE_VM:0,MENU $PRESENT_SDF
+^L07,^K01,115,385,  55,  20,"X√‡"
+^L08,^L07,170,385,  80,  20,"Ω√¿€ πÊ«‚"
+^L09,^L08,170,425,  80,  20,"¡æ∑· πÊ«‚"
+^L10,^L09,115,465, 135,  20,"Y√‡"
+
+! _HEIGHT_ORDER >>>
+!_RTEX_FSD
+?if SNCP $OP_HEIGHT_ORDER YES {AND} %%0 FSDDevCheckH 0
+^K02,^F06,100,520, 300,  40,"Height tracker",USE_FSD_CRCT:0,S,"YES","NO",,2
+?endif
+! _HEIGHT_ORDER <<<
+! _RANGE_ALIGN >>>>>
+^K03,^K02,100,560,140, 40,"Range align",RANGE_ALIGN:0,S,"YES","NO",,2,,
+! _RANGE_ALIGN <<<<<
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Device Data 2",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+! ﬁ∞∫∞ƒﬁ
+^F02,^F01,100, 50, 680, 240,"Blade spec check"
+!_ABC_
+
+?if SCMP $OP_ABC YES
+^L05,^F02,250, 65, 150,  20,"Blade ID"		!Ãﬁ⁄∞ƒﬁ ïiéÌ
+^L06,^F02,530, 65, 200,  20,"Blade PartNo"	!Ãﬁ⁄∞ƒﬁïiñ⁄î‘çÜ
+?endif
+^L01,^F02,115, 95,  50,  25,"Z1"
+^L02,^L01,115,135,  50,  25,"Z2"
+!’∞ªﬁ∞Ãﬁ⁄∞ƒﬁ
+^L03,^L02,115,165, 150,  20,"User blade",FONT1
+! ﬁ∞∫∞ƒﬁ
+?if SCMP $OP_BCR_BLD YES
+^L04,^L03,115,220, 320,  20,"Barcode data",FONT1
+?endif
+
+^F06,^F01,100,300, 620, 205,"Clearance"
+^K01,^F06,115,315, 160,  40,"Device data",USE_ROOM_DEV:0,S,"YES","NO",,2,,UPDATE_VM:0,MENU $PRESENT_SDF
+^L07,^K01,115,385,  55,  20,"X-axis"
+^L08,^L07,170,385,  80,  20,"Start"
+^L09,^L08,170,425,  80,  20,"End"
+^L10,^L09,115,465, 135,  20,"Y-axis"
+
+! _HEIGHT_ORDER >>>
+!_RTEX_FSD
+?if SNCP $OP_HEIGHT_ORDER YES {AND} %%0 FSDDevCheckH 0
+^K02,^F06,100,520, 300,  40,"Height tracker",USE_FSD_CRCT:0,S,"YES","NO",,2
+?endif
+! _HEIGHT_ORDER <<<
+! _RANGE_ALIGN >>>>>
+^K03,^K02,100,560,140, 40,"Range align",RANGE_ALIGN:0,S,"YES","NO",,2,,
+! _RANGE_ALIGN <<<<<
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!^F01,    , 5, 0,1005,508,"ÉfÉoÉCÉXÉfÅ[É^ 1     (3.1.2.2)",FONT4
+!^B11,^F02,872, 20,134, 70,"Start",FONT7
+!^B12,^F02,872,100,134, 70,"Stop",FONT7
+!^B13,^F02,872,180,134, 70,"",FONT7
+!^B14,^F02,872,260,134, 70,"",FONT7
+!Enter
+!^B15,^F02,872,340, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+!Z1ïiéÌ
+! _ABC_
+! _ABC_BLADE_READ_ONLY >>>
+?if SCMP $OP_ABC YES
+^T01,^L01,165, 90, 250,  25,TMP_UBLD_ID:0,S,30,*,1,,RYL,,,
+?else
+^T01,^L01,165, 90, 250,  25,TMP_UBLD_ID:0,S,17,*,1,,RYL,,,
+?endif
+! _ABC_BLADE_READ_ONLY <<<
+!Z2ïiéÌ
+! _ABC_
+! _ABC_BLADE_READ_ONLY >>>
+?if SCMP $OP_ABC YES
+^T02,^L02,165,130, 250,  25,TMP_UBLD_ID2:0,S,30,*,1,,RYL,,,
+?else
+^T02,^L02,165,130, 250,  25,TMP_UBLD_ID2:0,S,17,*,1,,RYL,,,
+?endif
+! _ABC_BLADE_READ_ONLY <<<
+
+! _ABC_
+?if SCMP $OP_ABC YES
+! _ABC_BLADE_READ_ONLY >>>
+^T05,^L06,470, 90, 220,  25,TMP_UBLD_PNO:0 ,S,15,*,1,,RYL,,,
+^T06,^T05,470,130, 220,  25,TMP_UBLD_PNO2:0,S,15,*,1,,RYL,,,
+! _ABC_BLADE_READ_ONLY <<<
+?endif
+
+!’∞ªﬁ∞Ãﬁ⁄∞ƒﬁÿΩƒ
+^C02,^L03,135,185, 380, 300,TMP_UBLD_LIST:0,S,17,*,,25,RBL,,,1,
+^D01,^C02,$LCL_UBLD_LIST[0]:1,,100
+
+!Z1æØƒ
+^B01,^C02,525,175,  70,  50,"",,3111
+!Z2æØƒ
+^B02,^B01,620,175,  70,  50,"",,3112
+?if SCMP $OP_BCR_BLD YES
+! ﬁ∞∫∞ƒﬁì«Ç›çûÇ›íl
+^T04,^L04,135,240, 380,  25,TMP_BLD_ID,S,16,*,2,,RYL,,,
+^B03,^T04,525,230,  70,  50,"",,3111
+^B04,^B03,620,230,  70,  50,"",,3112
+?endif
+
+! _ABC_BLADE_READ_ONLY >>>
+! _ABC_BLADE_READ_ONLY <<<
+
+?if SCMP $USE_ROOM_DEV:0 YES
+^T07,^L08,250,380,  90,  25,ROOM_X_DEV[    1]:0,N,6.3,MM,1,,RYL,,
+^T08,^T07,355,380,  90,  25,ROOM_X_DEV[    2]:0,N,6.3,MM,1,,RYL,,
+^T09,^T08,460,380,  90,  25,ROOM_X_DEV[    3]:0,N,6.3,MM,1,,RYL,,
+^T10,^T09,565,380,  90,  25,ROOM_X_DEV[    4]:0,N,6.3,MM,1,,RYL,,
+^T11,^T07,250,420,  90,  25,ROOM_X_END_DEV[1]:0,N,6.3,MM,1,,RYL,,
+^T12,^T11,355,420,  90,  25,ROOM_X_END_DEV[2]:0,N,6.3,MM,1,,RYL,,
+^T13,^T12,460,420,  90,  25,ROOM_X_END_DEV[3]:0,N,6.3,MM,1,,RYL,,
+^T14,^T13,565,420,  90,  25,ROOM_X_END_DEV[4]:0,N,6.3,MM,1,,RYL,,
+^T15,^T11,250,460,  90,  25,ROOM_Y_DEV[    1]:0,N,6.3,MM,1,,RYL,,
+^T16,^T15,355,460,  90,  25,ROOM_Y_DEV[    2]:0,N,6.3,MM,1,,RYL,,
+^T17,^T16,460,460,  90,  25,ROOM_Y_DEV[    3]:0,N,6.3,MM,1,,RYL,,
+^T18,^T17,565,460,  90,  25,ROOM_Y_DEV[    4]:0,N,6.3,MM,1,,RYL,,
+?else           
+^T07,^L08,250,380,  90,  25,ROOM_X:0    ,N,6.3,MM,1,,RYL,,
+^T08,^T07,355,380,  90,  25,ROOM_X:0    ,N,6.3,MM,1,,RYL,,
+^T09,^T08,460,380,  90,  25,ROOM_X:0    ,N,6.3,MM,1,,RYL,,
+^T10,^T09,565,380,  90,  25,ROOM_X:0    ,N,6.3,MM,1,,RYL,,
+?if NCMP #ROOM_X_END 0
+^T11,^L09,250,420,  90,  25,ROOM_X:0    ,N,6.3,MM,1,,RYL,,
+^T12,^T11,355,420,  90,  25,ROOM_X:0    ,N,6.3,MM,1,,RYL,,
+^T13,^T12,460,420,  90,  25,ROOM_X:0    ,N,6.3,MM,1,,RYL,,
+^T14,^T13,565,420,  90,  25,ROOM_X:0    ,N,6.3,MM,1,,RYL,,
+?else           
+^T11,^L09,250,420,  90,  25,ROOM_X_END:0,N,6.3,MM,1,,RYL,,
+^T12,^T11,355,420,  90,  25,ROOM_X_END:0,N,6.3,MM,1,,RYL,,
+^T13,^T12,460,420,  90,  25,ROOM_X_END:0,N,6.3,MM,1,,RYL,,
+^T14,^T13,565,420,  90,  25,ROOM_X_END:0,N,6.3,MM,1,,RYL,,
+?endif
+^T15,^L10,250,460,  90,  25,ROOM_Y:0    ,N,6.3,MM,1,,RYL,,
+^T16,^T15,355,460,  90,  25,ROOM_Y:0    ,N,6.3,MM,1,,RYL,,
+^T17,^T16,460,460,  90,  25,ROOM_Y:0    ,N,6.3,MM,1,,RYL,,
+^T18,^T17,565,460,  90,  25,ROOM_Y:0    ,N,6.3,MM,1,,RYL,,
+?endif
+
+^L11,^T07,250,360,  90,  20,"Ch1",,,,2
+^L12,^T08,355,360,  90,  20,"Ch2",,,,2
+^L13,^T09,460,360,  90,  20,"Ch3",,,,2
+^L14,^T10,565,360,  90,  20,"Ch4",,,,2
+^L15,^T10,660,385,  45,  20,MM[0]:0
+^L16,^T14,660,425,  45,  20,MM[0]:0
+^L17,^T18,660,465,  45,  20,MM[0]:0
+
+@FKEY
+!ÉfÉoÉCÉXÉfÅ[É^âÊñ ÇÃEXITÇ≈èàóùÇ™Ç†ÇÈèÍçáÇÕ@CLOSEãLì¸ÅAEXITÇ≈Ç´Ç»Ç¢îªíËÇ™Ç†ÇÈÇ»ÇÁÉfÉoÉCÉXÉAÉCÉRÉìÇ≈ÉNÉçÅ[ÉY(*DEV_CLOS)ÇDISABLEÇ…ÇµÇƒÇ≠ÇæÇ≥Ç¢
+^*54,KEYSIM ^*81,MENU $MENU312_SDF
+^*81,
+
+
+! _ABC_BLADE_READ_ONLY >>>
+! _ABC_BLADE_READ_ONLY <<<
+
+^B16,=^*54
+^B15,=^ENT
+
+@LOOP
+! ﬁ∞∫∞ƒﬁ
+?if SCMP $OP_BCR_BLD YES
+?if SCMP $BCR_PASS YES
+NCMP #LOAD_BLADE 1 && UPDATE_VM, DLLNORTN Bldsel LoadBldData, NSET LOAD_BLADE 0 ,READ_VM
+?endif
+?endif
+
+@END

@@ -1,0 +1,5 @@
+[SPOOL_TARGET]
+S2 = F17
+S5 = F1
+S6 = F1,F11
+

@@ -1,0 +1,259 @@
+! Created with toSDsfm(ver.1.00)
+!_heightOrder
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=RECLASER_M.SDM
+
+NSET RECHANF 0
+NSET INDEX_OK 0
+NSET RECVERF 0
+NSET CT_PAUSE 0
+SSET RECLASER_SDF $PRESENT_SDF	!戻り画面
+!XISに現在のウェーハをセットする
+%%0 RunProc "COMMON XIS_NOW_WAFER NEWSET"
+
+%%5 CmdToIPU "wndset hide" , %%5 livestop
+DLLNORTN TargetViewDll ExitTargetView
+
+@MAIN
+DISABLE *0A,*0B
+!harahara
+!ENABLE  *03,*04
+DISABLE *03,*04
+DISABLE *01,*02,*05,*06,*07,*08,*09,*10
+
+ENABLE *DEV_OPEN
+DISABLE	*11,*12,*13,*14,*15,*16,*17,*18,*19,*20
+
+ENABLE  *21,*22,*25
+DISABLE *23,*24
+DISABLE *26,*27,*28,*29,*30
+DISABLE *31,*32,*33,*34,*35,*36,*37,*38,*39,*40
+DISABLE	*41,*42,*43,*44
+
+DISABLE *54,*55,*56
+ENABLE	ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0, 1100,  40,"エラーリカバリー   (C/Tスキャン)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,115,300, 330,  25,"測定点数",
+!^L03,^F01, 25,300,290, 25,"光量閾値 ",
+!^L04,^F01, 25,320,290, 25,"ワーク上面閾値",
+!^L05,^F01,420,320,290, 25,"mm",
+^L02,^F01,115,420, 330,  25,"測定点数誤差 ",
+^L03,^F01,115,445, 330,  25,"           許容値",
+!^L06,^F01, 25,470,290, 25,"測定不能時の補間点数",
+
+! >>> _ERROR_STATE
+^F03,,720,275, 345, 180,"",FONT4
+^L04,^F03,745,300, 345,  25,"エッジペーア探索",
+^L05,^F03,745,330, 345,  25,"データ欠落",
+^L06,^F03,745,360, 345,  25,"中央部異常変化",
+^L07,^F03,745,390, 345,  25,"ノイズ",
+^L08,^F03,745,420, 345,  25,"データ点数",
+!^L12,^F03, 570,410,300,25,,
+!^L13,^F03, 570,440,300,25,,
+!^L14,^F03, 570,470,300,25,,
+! <<< _ERROR_STATE
+
+@FIELD.S_CHINESE
+^L00,,  5,  0, 1100,  40,"Error Recovery   (C/T Scan)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,115,300, 330,  25,"Measurement score",
+!^L03,^F01, 25,300,290, 25,"Light Level Threshold ",
+
+
+!^L04,^F01, 25,320,290, 25,"Limit from Work surface",
+!^L05,^F01,420,320,290, 25,"mm",
+^L02,^F01,115,420, 330,  25,"Measurement score ",
+^L03,^F01,115,445, 330,  25,"           Error tolerance",
+
+!^L06,^F01, 25,470,290, 25,"Unmeasurable Data Completion",
+!^L06,^F01,420,470,290, 25,"point(s)",
+
+! >>> _ERROR_STATE
+^F03,,720,275, 345, 180,"",FONT4
+^L04,^F03,745,300, 345,  25,"Edge Pair Finding",FONT1
+^L05,^F03,745,330, 345,  25,"Data Missing",FONT1
+^L06,^F03,745,360, 345,  25,"Center Points",FONT1
+^L07,^F03,745,390, 345,  25,"Noise",FONT1
+^L08,^F03,745,420, 345,  25,"Theoretical Points",FONT1
+!^L12,^F03, 570,410,300,25,,FONT1
+!^L13,^F03, 570,440,300,25,,FONT1
+!^L14,^F03, 570,470,300,25,,FONT1
+! <<< _ERROR_STATE
+
+@FIELD.T_CHINESE
+^L00,,  5,  0, 1100,  40,"Error Recovery   (C/T Scan)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,115,300, 330,  25,"Measurement score",
+!^L03,^F01, 25,300,290, 25,"Light Level Threshold ",
+
+!^L04,^F01, 25,320,290, 25,"Limit from Work surface",
+!^L05,^F01,420,320,290, 25,"mm",
+^L02,^F01,115,420, 330,  25,"Measurement score ",
+^L03,^F01,115,445, 330,  25,"           Error tolerance",
+
+!^L06,^F01, 25,470,290, 25,"Unmeasurable Data Completion",
+!^L06,^F01,420,470,290, 25,"point(s)",
+
+! >>> _ERROR_STATE
+^F03,,720,275, 345, 180,"",FONT4
+^L04,^F03,745,300, 345,  25,"Edge Pair Finding",FONT1
+^L05,^F03,745,330, 345,  25,"Data Missing",FONT1
+^L06,^F03,745,360, 345,  25,"Center Points",FONT1
+^L07,^F03,745,390, 345,  25,"Noise",FONT1
+^L08,^F03,745,420, 345,  25,"Theoretical Points",FONT1
+!^L12,^F03, 570,410,300,25,,FONT1
+!^L13,^F03, 570,440,300,25,,FONT1
+!^L14,^F03, 570,470,300,25,,FONT1
+! <<< _ERROR_STATE
+
+@FIELD.KOREAN
+^L00,,  5,  0, 1100,  40,"Error Recovery   (C/T Scan)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,115,300, 330,  25,"Measurement score",
+!^L03,^F01, 25,300,290, 25,"Light Level Threshold ",
+
+!^L04,^F01, 25,320,290, 25,"Limit from Work surface",
+!^L05,^F01,420,320,290, 25,"mm",
+^L02,^F01,115,420, 330,  25,"Measurement score ",
+^L03,^F01,115,445, 330,  25,"           Error tolerance",
+
+!^L06,^F01, 25,470,290, 25,"Unmeasurable Data Completion",
+!^L06,^F01,420,470,290, 25,"point(s)",
+
+! >>> _ERROR_STATE
+^F03,,720,275, 345, 180,"",FONT4
+^L04,^F03,745,300, 345,  25,"Edge Pair Finding",FONT1
+^L05,^F03,745,330, 345,  25,"Data Missing",FONT1
+^L06,^F03,745,360, 345,  25,"Center Points",FONT1
+^L07,^F03,745,390, 345,  25,"Noise",FONT1
+^L08,^F03,745,420, 345,  25,"Theoretical Points",FONT1
+!^L12,^F03, 570,410,300,25,,FONT1
+!^L13,^F03, 570,440,300,25,,FONT1
+!^L14,^F03, 570,470,300,25,,FONT1
+! <<< _ERROR_STATE
+
+@FIELD
+^L00,,  5,  0, 1100,  40,"Error Recovery   (C/T Scan)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,115,300, 330,  25,"Measurement score",
+!^L03,^F01, 25,300,290, 25,"Light Level Threshold ",
+
+!^L04,^F01, 25,320,290, 25,"Limit from Work surface",
+!^L05,^F01,420,320,290, 25,"mm",
+^L02,^F01,115,420, 330,  25,"Measurement score ",
+^L03,^F01,115,445, 330,  25,"           Error tolerance",
+
+!^L06,^F01, 25,470,290, 25,"Unmeasurable Data Completion",
+!^L06,^F01,420,470,290, 25,"point(s)",
+
+! >>> _ERROR_STATE
+^F03,,720,275, 345, 180,"",FONT4
+^L04,^F03,745,300, 345,  25,"Edge Pair Finding",FONT1
+^L05,^F03,745,330, 345,  25,"Data Missing",FONT1
+^L06,^F03,745,360, 345,  25,"Center Points",FONT1
+^L07,^F03,745,390, 345,  25,"Noise",FONT1
+^L08,^F03,745,420, 345,  25,"Theoretical Points",FONT1
+!^L12,^F03, 570,410,300,25,,FONT1
+!^L13,^F03, 570,440,300,25,,FONT1
+!^L14,^F03, 570,470,300,25,,FONT1
+! <<< _ERROR_STATE
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,0,$TITLE_C,5,$TITLE_BACK_C
+!Retry Line Scan,F1
+^B01,^F01,110,110, 160, 160,"",FONT7,25074,1001
+!Next Line Scan F2
+^B05,^F01,310,110, 160, 160,"",FONT7,35001,1002
+!Pass,F3
+^B02,^F01,510,110, 160, 160,"Stop_Scan",FONT7,31560,1003
+!このワーク、やめる。,F4
+!^B03,^F01,535, 80,140,140,"",FONT7,25101,1004
+!Abort Full Auto,F5
+!^B04,^F01,705, 80,140,140,"",FONT7,31240,1005
+
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!	^B08,^F01,365,270,140,140,"",,31620,1008
+
+!取得ポイント数/理想のポイント数
+^T01,^F01,435,295, 110,  25,ERR_LSD_POINT:0,N,8,*,1,,RYL,GE=0,,
+^L02,^T01,550,300,  30,  30," /",
+^T02,^F01,570,295, 110,  25,ERR_LSD_IDEAL:0,N,8,*,1,,RYL,GE=0,,
+
+!光量の閾値
+!^T03,^F01,300,295,100, 25,LIGHT_TH_OPT:0,N,3,*,#PEAK_MODE,,RYL,GE=0,LE=255,
+
+!変位の閾値±
+!^T04,^F01,300,315,100, 25,MES_RSV:0,N,7.3,MM,#PEAK_MODE,,RYL,,,
+
+!ポイント閾値
+^T06,^F01,435,425, 110,  25,LSD_ERROR_MES:0,N,8,*,0,,RYL,GE=0,,
+^L06,^F01,570,430,  20,  25,"%",
+
+!測定不能時の補間点数
+!^T06,^F01,300,465,100, 25,SENSOR_HOLD:0,N,4,*,0,,RYL,,,
+
+! >>> _ERROR_STATE
+!エラー詳細
+!NGR:緑 NRD:赤 NPLピンク
+!OK/Fail/--
+^L07,^F01,950,296,  55,  25,$ERROR_STATE[0],,1,"NBK",5,$STATE_COLOR[0],1,,
+!^B07,^F01,780,253,60,28,"Detail",
+^L08,^F01,950,326,  55,  25,$ERROR_STATE[1],,1,"NBK",5,$STATE_COLOR[1],1,,
+!^B08,^F01,780,283,60,28,"Detail",
+^L09,^F01,950,356,  55,  25,$ERROR_STATE[2],,1,"NBK",5,$STATE_COLOR[2],1,,
+!^B09,^F01,780,313,60,28,"Detail",
+^L10,^F01,950,386,  55,  25,$ERROR_STATE[3],,1,"NBK",5,$STATE_COLOR[3],1,,
+!^B10,^F01,780,343,60,28,"Detail",
+^L11,^F01,950,416,  55,  25,$ERROR_STATE[4],,1,"NBK",5,$STATE_COLOR[4],1,,
+!^B11,^F01,780,373,60,28,"Detail",
+!^L12,^F01,720,406,50,25,$ERROR_STATE[5],,1,"NBK",5,$STATE_COLOR[5],1,,
+!^B12,^F01,780,403,60,28,"Detail",
+!^L13,^F01,720,436,50,25,$ERROR_STATE[6],,1,"NBK",5,$STATE_COLOR[6],1,,
+!^B13,^F01,780,433,60,28,"Detail",
+!^L14,^F01,720,466,50,25,$ERROR_STATE[7],,1,"NBK",5,$STATE_COLOR[7],1,,
+!^B14,^F01,780,463,60,28,"Detail",
+! <<< _ERROR_STATE
+
+@FKEY
+! F1 ﾘﾄﾗｲ
+^*21,NSET #CTRECLASERF 2,MENU $ERRSDF
+! F3 中止
+^*22,NSET #CTRECLASERF 1,NSET MANU_FLAG 0,MENU $ERRSDF
+
+! F4 現在のﾜｰｸをﾊﾟｽ
+! _DATA_STORAGE_AUTO_SET >>>
+!^*23,NSET #RECLASERF 3,MENU $ERRSDF
+!^*23, %%0 WMAuto "ALI_LSD SETSMPL", NSET #RECLASERF 3,MENU $ERRSDF
+! _DATA_STORAGE_AUTO_SET <<<
+
+! F5 ﾌﾙｵｰﾄ中止
+! _DATA_STORAGE_AUTO_SET >>>
+!^*24,NSET #RECLASERF 3,NSET FULL_BREAK 1,MENU $ERRSDF
+!^*24, %%0 WMAuto "ALI_LSD SETSMPL", NSET #RECLASERF 3,NSET FULL_BREAK 1,MENU $ERRSDF
+! _DATA_STORAGE_AUTO_SET <<<
+
+! F2 次のﾗｲﾝ
+^*25,NSET #CTRECLASERF 4,MENU $ERRSDF
+! <<<< _ERROR_STATE
+!^B07, MENU RECLASER_DET1.SDF
+!^B08, MENU RECLASER_DET2.SDF
+!^B09, MENU RECLASER_DET3.SDF
+!^B10, MENU RECLASER_DET4.SDF
+!^B11, MENU RECLASER_DET5.SDF
+! >>> _ERROR_STATE
+
+^ENT,UPDATE_VM, %%2 W,SECSEVT 72, %%0 RunProc "COMMON XIS_NOW_WAFER NEWSET"
+
+!^*03,NSET #RECLASERF 3,MENU ERREDIT.SDF
+
+^B01,=^*21
+^B02,=^*22
+^B03,=^*23
+^B04,=^*24
+^B05,=^*25
+^B15,=^ENT
+
+!^B03,=^*03
+
+@END

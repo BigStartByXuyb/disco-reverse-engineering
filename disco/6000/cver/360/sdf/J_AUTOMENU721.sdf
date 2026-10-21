@@ -1,0 +1,136 @@
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=J_AUTOMENU721.SDM
+INCLUDE=$INC_INDEX_JOG_ENA:1
+INCLUDE=$INC_INDEX_THETA_ENA:1
+INCLUDE=$INC_INDEX_CST_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+INCLUDE=$INC_DIR_ALL_DIS:1
+
+%%6 SetMinPanel
+NSET COVER_PASS 1
+SSET UNIT $UNIT_MODE
+
+!センサー状態を表示するＤＬＬ
+!軸名は、順番を表示順にしてください。
+!引数は、次の通りです		  "表示位置		 " "軸名	　 " "フォントの添え字"
+
+!_BSA >>>
+!	?if SCMP $OP_BSA YES
+DLLNORTN IODll CreateAxisView  "730 150 315  80" "im" "2"
+!	?endif
+!_BSA <<<
+
+!_BSA >>>
+!	?if SCMP $OP_BSA YES
+SSET JIKUNAME i
+!_BSA <<<
+
+%%0 BmpJikuDosa
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE	*01,*02,*03,*04,*05,*06,*07,*08,*09,*10
+
+ENABLE  *54,*55
+DISABLE	*56
+ENABLE	ENT
+DISABLE *60
+
+@FIELD.JAPANESE
+^L00,,   5,   0,1260,  40,"軸動作    (7.2.1)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,^F01, 105,  60, 120,  20,"軸選択",,,,2
+
+^F02,^F01,1110,  70, 150, 100,"ユニット",
+^O01,^F02,  +5, +25,  65,  25,"mm",UNIT,S,"MM",,SSET UNIT MM,READ_VMTEXT
+^O02,^F02,  +5, +65,  65,  25,"inch",UNIT,S,"INCH",,SSET UNIT INCH,READ_VMTEXT
+
+
+^L02,^L01, +120,  +0,   70,  20,"速度(",,,,3
+^L03,^L02,  +70,  +0,   60,  20,MMS[0],,,,2
+^L04,^L03,  +60,  +0,   20,  20,")"
+^L05,^L02, +150,  +0,  110,  20,"インデックス(",,,,3
+^L06,^L05, +110,  +0,   40,  20,MM[0],,,,2
+^L07,^L06,  +40,  +0,   15,  20,")"
+^L08,^L05, +165,  +0,   90,  20,"現在位置(",,,,3
+^L09,^L08,  +90,  +0,   40,  20,MM[0],,,,2
+^L10,^L09,  +40,  +0,   20,  20,")"
+
+@FIELD
+^L00,,   5,   0,1260,  40,"Axis Operation    (7.2.1)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F02,^F01,1110,  70, 150, 100,"Unit",
+^O01,^F02,  +5, +25,  65,  25,"mm",UNIT,S,"MM",,SSET UNIT MM,READ_VMTEXT
+^O02,^F02,  +5, +65,  65,  25,"inch",UNIT,S,"INCH",,SSET UNIT INCH,READ_VMTEXT
+
+^L01,^F01, 105,  60, 120,  20,"Axis name",,,,2
+
+^L02,^L01, +120,  +0,   70,  20,"Speed(",,,,3
+^L03,^L02,  +70,  +0,   60,  20,MMS[0],,,,2
+^L04,^L03,  +60,  +0,   20,  20,")"
+^L05,^L02, +150,  +0,  110,  20,"Index(",,,,3
+^L06,^L05, +110,  +0,   40,  20,MM[0],,,,2
+^L07,^L06,  +40,  +0,   15,  20,")"
+^L08,^L05, +165,  +0,   90,  20,"Current(",,,,3
+^L09,^L08,  +90,  +0,   40,  20,MM[0],,,,2
+^L10,^L09,  +40,  +0,   20,  20,")"
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!Enter
+^B15,^F02,1118, 518, 134,  70,"",,1215
+!Exit
+^B16,^F02,1118, 596, 134,  70,"",,1216
+
+! 縦の間隔：40*9=360
+!_BSA >>>
+!	?if SCMP $OP_BSA YES
+^B20,^L01,  +0,  +30, 120,  25,"BMY",,#BMP_JIKUDOSA[#AXIS_DOKO_SI]
+^B21,^L01,  +0,  +70, 120,  25,"BMZ",,#BMP_JIKUDOSA[#AXIS_DOKO_SM]
+!速度
+^T01,^L02,135, 90, 105,  25,IDX_INDEXSPEED[#AXIS_DOKO_SI],N,8.3,MM,0,,RYL,GE=0,LE=#MAX_SPEED[#AXIS_DOKO_SI],
+^T02,^T01,120, 40, 105,  25,IDX_INDEXSPEED[#AXIS_DOKO_SM],N,8.3,MM,0,,RYL,GE=0,LE=#MAX_SPEED[#AXIS_DOKO_SM],
+!インデックス
+^T11,^T01,160,  0, 105,  25,IDX_INDEXSIZE[#AXIS_DOKO_SI],N,7.3,MM,0,,RYL,,,
+^T12,^T11,  0, 40, 105,  25,IDX_INDEXSIZE[#AXIS_DOKO_SM],N,7.3,MM,0,,RYL,,,
+!現在位置
+^T23,^T11,150,  3, 105,  25,IDX_CURRENTPOS[#AXIS_DOKO_SI],N,7.3,MM,2,,RYL,,,
+^T24,^T23,  0, 40, 105,  25,IDX_CURRENTPOS[#AXIS_DOKO_SM],N,7.3,MM,2,,RYL,,,
+!_BSA <<<
+
+!センサー状態
+! 横の間隔：45*7=315
+^L13,^F01,730, 60,  50,  20," ORG",
+^L14,^L13,775, 60,  50,  20," CW",
+^L15,^L14,820, 60,  50,  20," CCW",
+^L16,^L15,865, 60,  50,  20,"SETUP",
+^L17,^L16,910, 60,  50,  20," ALM",
+^L18,^L17,955, 60,  50,  20,"PULSE",
+^L19,^L18,1000, 60,  50,  20," COIN",
+
+
+@FKEY
+^*54,DLLNORTN IODll ExitIOView ,MENU MENU70.SDF
+^ENT,UPDATE_VM,%%1 DmWrite "$ENV_DATA JIKU DAT $ENV_DDF JIKU DDF"
+
+^B16,=^*54
+^B15,=^ENT
+
+
+!_BSA >>>
+!	?if SCMP $OP_BSA YES
+^B20,SSET JIKUNAME i,%%0 BmpJikuDosa,DISP_BTN
+^B21,SSET JIKUNAME m,%%0 BmpJikuDosa,DISP_BTN
+!	?endif
+!_BSA <<<
+
+@LOOP
+%%0 RunProc "CNTREAD AXIS"
+
+@CLOSE
+DLLNORTN IODll ExitIOView	!おまじない
+
+@END
+

@@ -1,0 +1,137 @@
+! Created with toSDsfm(ver.1.00)
+! _PB_SUBCT 怴婯嶌惉
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+
+%%0 ComClr
+%%5 CmdToIPU "DISPLAY -1",%%5 CmdToIPU "wndset hide"
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE	*01,*02,*03
+DISABLE *04,*05,*06,*07,*08,*09,*10
+
+ENABLE	*16
+DISABLE	*12,*13,*11,*14,*15,*17,*18,*19,*20
+
+DISABLE *21,*22,*23,*24,*25,*26,*27,*28,*29,*30
+DISABLE *31,*32,*33,*34,*35,*36,*37,*38,*39,*40
+DISABLE	*41,*42,*43,*44
+
+ENABLE  *54
+!傾儔乕儉僋儕傾偱偒側偄傛偆偵丅惓幃懳墳偱尦偵栠偡
+DISABLE *55
+DISABLE *56
+DISABLE	ENT
+
+
+@FIELD.JAPANESE
+^L00,,  5,  0, 1260,  40,"儚乕僋姡憞杊巭",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,100,340, 990,  30,"僄儔乕敪惗帪偼EXIT偟偰偐傜傾儔乕儉/僋儕傾傪墴偟偰壓偝偄丅",FONT8,,,2
+
+?if SNCP $OP_LENS_SHUTTER YES
+?if SCMP $OP_CT_W_CURTAIN YES
+?if SCMP $CT_W_CURTAIN_PASS YES {AND} ~MC_TRANSFER_MODE == 0
+^L02,^F01,510,150, 200,  20,"C/T僂僅乕僞僇乕僥儞"
+?endif
+?endif
+?endif
+@FIELD.S_CHINESE
+^L00,,  5,  0, 1260,  40,"加工物干燥防止机能",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,100,340, 990,  30,"如果发生错误请退出然后按警报解除",FONT8,,,2
+
+?if SNCP $OP_LENS_SHUTTER YES
+?if SCMP $OP_CT_W_CURTAIN YES
+?if SCMP $CT_W_CURTAIN_PASS YES {AND} ~MC_TRANSFER_MODE == 0
+^L02,^F01,510,150, 200,  20,"C/T水幕"
+?endif
+?endif
+?endif
+@FIELD.T_CHINESE
+^L00,,  5,  0, 1260,  40,"爱狸ňゎ诀",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,100,340, 990,  30,"狦祇ネ岿粇叫癶礛牡厨秆埃",FONT8,,,2
+
+?if SNCP $OP_LENS_SHUTTER YES
+?if SCMP $OP_CT_W_CURTAIN YES
+?if SCMP $CT_W_CURTAIN_PASS YES {AND} ~MC_TRANSFER_MODE == 0
+^L02,^F01,510,150, 200,  20,"C/T辊"
+?endif
+?endif
+?endif
+@FIELD.KOREAN
+^L00,,  5,  0, 1260,  40,"况农 扒炼 规瘤 悼累",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,100,340, 990,  30,"俊矾 惯积 矫\, EXIT阑 穿弗 饶 舅恩/努府绢 滚瓢阑 喘矾林绞矫坷",FONT8,,,2
+
+?if SNCP $OP_LENS_SHUTTER YES
+?if SCMP $OP_CT_W_CURTAIN YES
+?if SCMP $CT_W_CURTAIN_PASS YES {AND} ~MC_TRANSFER_MODE == 0
+^L02,^F01,510,150, 200,  20,"C/T 况磐 目瓢"
+?endif
+?endif
+?endif
+@FIELD
+^L00,,  5,  0, 1260,  40,"Keep Workpiece Wet",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,100,340, 990,  30,"If an error occurs\, press <Alarm/Clr> after pressing <EXIT>.",FONT8,,,2
+
+?if SNCP $OP_LENS_SHUTTER YES
+?if SCMP $OP_CT_W_CURTAIN YES
+?if SCMP $CT_W_CURTAIN_PASS YES {AND} ~MC_TRANSFER_MODE == 0
+^L02,^F01,510,150, 200,  20,"C/T Water curtain"
+?endif
+?endif
+?endif
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+
+!F1:
+^B01,^F01,110, 80, 160, 160,"Start",FONT3,31560,1001
+!F2:
+^B02,^F01,310, 80, 160, 160,"Stop" ,FONT3,31560,1002
+
+?if SNCP $OP_LENS_SHUTTER YES
+! 尠旝嬀僔儍僢僞乕巊梡帪偼CTWC偑On偺傑傑夋柺傪敳偗傜傟偨偔側偄偺偱儃僞儞旕昞帵
+?if SCMP $OP_CT_W_CURTAIN YES
+?if SCMP $CT_W_CURTAIN_PASS YES {AND} ~MC_TRANSFER_MODE == 0
+! C/T Water Curtain on/off button
+!^L11,^F01,395,110,140, 80,"C/T Water curtain"
+^B03,^F01,510,170,  67,  70,"ON/OFF",
+?endif
+?endif
+?endif
+
+@FKEY
+^*01,%%0 Err,%%0 Initial,NCMP #CT_W_CTN_KEEP_WET 0 && %%0 ComClr,%%0 LogW "MANU KeepWorkWetPbOn",%%0 MAuto "J_CLNWET PBERR_M"
+^*02,%%0 Err,NNCP #CT_W_CTN_KEEP_WET 0 && %%0 ComClr,%%0 LogW "MANU KeepWorkWetPbOff",NSET #CT_W_CTN_KEEP_WET 3, %%7 EqWait MANU_FLAG
+^*54,%%0 Err,%%0 Initial,KEYSIM ^B90
+^B90,NCMP #CT_W_CTN_KEEP_WET 0 && %%0 WMAuto "PBCOMMON RESTORE_POS",MENU PB_STOP.SDF || %%0 LogW "MANU KeepWorkWetPbOff",NSET #CT_W_CTN_KEEP_WET 3, %%7 EqWait MANU_FLAG, %%0 WMAuto "PBCOMMON RESTORE_POS",MENU PB_STOP.SDF
+
+?if SNCP $OP_LENS_SHUTTER YES
+?if SCMP $OP_CT_W_CURTAIN YES
+?if SCMP $CT_W_CURTAIN_PASS YES {AND} ~MC_TRANSFER_MODE == 0
+^*03,%%0 Err,%%0 Initial,KEYSIM ^B91
+^B91,NCMP #CT_W_CTN_KEEP_WET 0 && %%0 MAuto "WATER CTWCTN TGL" || NSET COMMENT 74
+?endif
+?endif
+?endif
+
+^B01,=^*01
+^B02,=^*02
+?if SNCP $OP_LENS_SHUTTER YES
+?if SCMP $OP_CT_W_CURTAIN YES
+?if SCMP $CT_W_CURTAIN_PASS YES {AND} ~MC_TRANSFER_MODE == 0
+^B03,=^*03
+?endif
+?endif
+?endif
+^B16,=^*54
+
+@LOOP
+DISP_BTN
+
+@END
+

@@ -1,0 +1,58 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=MENUKEY
+
+@FIELD
+!Direct-5,F1
+^B01 ,^F01, 58, 15,134, 70,"",     ,21360,1001
+!Direct-1,F2
+^B02 ,^F01,228, 15,134, 70,"",     ,21350,1002
+!Direct+1,F3
+^B03 ,^F01,398, 15,134, 70,"",     ,21330,1003
+!Direct+5,F4
+^B04 ,^F01,568, 15,134, 70,"",     ,21340,1004
+!F5
+^B05 ,^F01,738, 15,134, 70,"",FONT7,
+!FA
+!SP1
+^B101,^F01,908, 15,134, 70,"",FONT7
+!F6
+^B06 ,^F01, 58, 90,134, 70,"",FONT7,
+!F7
+^B07 ,^F01,228, 90,134, 70,"",FONT7,
+!Focus,F8
+^B08 ,^F01,398, 90,134, 70,"",FONT7,20460,1008
+!F9
+^B09 ,^F01,568, 90,134, 70,"",FONT7,
+!Change Magnif,F10
+^B10 ,^F01,738, 90,134, 70,"",FONT7,
+!FB
+!SP2
+^B102,^F01,908, 90,134, 70,"",FONT7
+
+@FKEY
+! ＾B101,^B102ボタンは　^B101,=^*0A,^B102,=^*0B で定義
+
+^*01,NCMP #AUTO_L_FLAG 0,%%0 WMAuto "LIGHT MANUAL -5D"
+^*02,NCMP #AUTO_L_FLAG 0,%%0 WMAuto "LIGHT MANUAL -1D"
+^*03,NCMP #AUTO_L_FLAG 0,%%0 WMAuto "LIGHT MANUAL +1D"
+^*04,NCMP #AUTO_L_FLAG 0,%%0 WMAuto "LIGHT MANUAL +5D"
+!^*05,
+!^*06,
+!^*07,
+^*08,NCMP #MANU_FLAG 0, %%0 KeepDown "" "FOCUS SUPER 50000 #FOCUS_LONG" "W=0", MENU FOCUS.SDF
+!^*09,
+!^*10,
+
+^B01,=^*01
+^B02,=^*02
+^B03,=^*03
+^B04,=^*04
+!^B05D,=^*05
+!^B06,=^*06
+!^B07D,=^*07
+^B08D,=^*08
+!^B09D,=^*09
+!^B10,=^*10
+
+@END

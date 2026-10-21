@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ParameterList>
+	<Parameter id="00001" name="Trq" unit="%" collectionMode="MAINTE" isContext="false" conv="1 0 10 0">
+		<DisplayName lang="en" val="Torque"/>
+		<DisplayName lang="ja" val="トルク"/>
+	</Parameter>
+</ParameterList>

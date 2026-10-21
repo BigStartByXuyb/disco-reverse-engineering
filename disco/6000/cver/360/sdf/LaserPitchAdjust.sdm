@@ -1,0 +1,99 @@
+! Created with toSDsfm(ver.1.00)
+! >>>>>>>>>> _HEIGHT_ORDER (New File)
+
+@INIT
+SCRNTYPE=MENUKEY
+!
+!ボタンのみ記述する事
+!
+!	＜制限＞
+!	ボタン  ：１０
+!	フレーム：１
+!
+@FIELD
+^F1,,   5,   0,1260, 174,,FONT1
+
+!_ADJ_JITAN
+!F1:
+?if NCMP #PITCH_AUTO 1
+!F1:
+^B01,^F01,  58,  15, 134,  70,"X_ADJ_EXE",,21560,1001
+!F2:
+^B02,^F01, 228,  15, 134,  70,"Y_ADJ_EXE",,21560,1002
+!F3:
+^B03,^F01, 398,  15, 134,  70,"CCS_ADJ_EXE",,21560,1003
+!F4:
+^B04,^F01, 568,  15, 134,  70,"",,21560,1004
+!F5:
+^B05,^F01, 738,  15, 134,  70,"",,21560,1005
+^B101,^F1, 908,  15, 134,  70,"",FONT7
+!F6:
+^B06,^F01,  58,  90, 134,  70,"",,21560,1006
+?else
+!F1:
+^B01,^F01,  58,  15, 134,  70,"X_Z1ADJ_EXE",,21560,1001
+!F2:
+^B02,^F01, 228,  15, 134,  70,"Y_Z1ADJ_EXE",,21560,1002
+!F3:
+^B03,^F01, 398,  15, 134,  70,"X_Z2ADJ_EXE",,21560,1003
+!F4:
+^B04,^F01, 568,  15, 134,  70,"Y_Z2ADJ_EXE",,21560,1004
+!F5:
+^B05,^F01, 738,  15, 134,  70,"Z1_SUB_ADJ_EXE",,21560,1005
+^B101,^F1, 908,  15, 134,  70,"",FONT7
+!F6:
+^B06,^F01,  58,  90, 134,  70,"Z2_SUB_ADJ_EXE",,21560,1006
+?endif
+!Light,F7
+^B07,^F01, 228,  90, 134,  70,"",FONT7,20560,1007
+!Focus,F8
+^B08,^F01, 398,  90, 134,  70,"",FONT7,20460,1008
+!F9: Device Set
+^B09,^F1, 568,  90, 134,  70,"WCS_Data",FONT6,21560,1009
+!Change Magnif
+^B10,^F01, 738,  90, 134,  70,"",FONT7,20190,1010
+^B102,^F1, 908,  90, 134,  70,"",FONT7
+
+^F02,,1105,   0, 160, 174,,FONT1
+! ここに追加ボタン
+!
+!  該当ボタンの処理を記述
+!
+@FKEY
+!_PITCH_MISS
+!%%0 FunctionConfirm "2 LMENT**_CONFIRM 1408"を追加します
+!_ADJ_JITAN
+?if NCMP #PITCH_AUTO 1
+!新方式では補正軸を画面で設定→実行ボタン１つずつ
+^*01,%%0 FunctionConfirm "2 LMENTX_CONFIRM 1408",%%0 ManuFlag,%%0 Initial,%%0 Err,UPDATE_VM,%%0 DevSet,%%2 R,%%0 VacCheck 0,%%0 RunProc "LSD_MAINT WCSPITCHX"
+^*02,%%0 FunctionConfirm "2 LMENTY_CONFIRM 1408",%%0 ManuFlag,%%0 Initial,%%0 Err,UPDATE_VM,%%0 DevSet,%%2 R,%%0 VacCheck 0,%%0 RunProc "LSD_MAINT WCSPITCHY"
+^*03,%%0 FunctionConfirm "2 LMENTC_CONFIRM 1408",%%0 ManuFlag,%%0 Initial,%%0 Err,UPDATE_VM,%%0 DevSet,%%2 R,%%0 VacCheck 0,%%0 RunProc "LSD_MAINT CCSPITCH"
+^*04,
+^*05,
+^*06,
+?else
+^*01,%%0 FunctionConfirm "2 LMENTX1_CONFIRM 1408",%%0 ManuFlag,%%0 Initial,%%0 Err,UPDATE_VM,%%0 DevSet,%%2 R,%%0 VacCheck 0,%%0 MAuto "ALI_LSD WCSPITCHX Z1"
+^*02,%%0 FunctionConfirm "2 LMENTY1_CONFIRM 1408",%%0 ManuFlag,%%0 Initial,%%0 Err,UPDATE_VM,%%0 DevSet,%%2 R,%%0 VacCheck 0,%%0 MAuto "ALI_LSD WCSPITCHY Z1"
+^*03,%%0 FunctionConfirm "2 LMENTX2_CONFIRM 1408",%%0 ManuFlag,%%0 Initial,%%0 Err,UPDATE_VM,%%0 DevSet,%%2 R,%%0 VacCheck 0,%%0 MAuto "ALI_LSD WCSPITCHX Z2"
+^*04,%%0 FunctionConfirm "2 LMENTY2_CONFIRM 1408",%%0 ManuFlag,%%0 Initial,%%0 Err,UPDATE_VM,%%0 DevSet,%%2 R,%%0 VacCheck 0,%%0 MAuto "ALI_LSD WCSPITCHY Z2"
+^*05,%%0 FunctionConfirm "2 LMENTC1_CONFIRM 1408",%%0 ManuFlag,%%0 Initial,%%0 Err,UPDATE_VM,%%0 DevSet,%%2 R,%%0 VacCheck 0,%%0 MAuto "ALI_LSD CCSPITCH Z1"
+^*06,%%0 FunctionConfirm "2 LMENTC2_CONFIRM 1408",%%0 ManuFlag,%%0 Initial,%%0 Err,UPDATE_VM,%%0 DevSet,%%2 R,%%0 VacCheck 0,%%0 MAuto "ALI_LSD CCSPITCH Z2"
+?endif
+^*07,NCMP #AUTO_L_FLAG 0 && %%0 KeepDown "" "LIGHT AUTO" "W=2", MENU LIGHT.SDF || NSET AUTO_L_FLAG 2
+^*08,%%0 KeepDown "" "FOCUS SUPER 50000 #FOCUS_LONG" "W=0", MENU FOCUS.SDF
+^*09,%%0 ManuFlag,%%5 CmdToIPU "wndset hide",%%5 livestop,MENU WCS_Data.SDF
+^*10,%%0 WMAuto "DISP MAG TGL"
+
+^B01,=^*01
+^B02,=^*02
+^B03,=^*03
+^B04,=^*04
+^B05,=^*05
+^B06,=^*06
+^B07D,=^*07
+^B08D,=^*08
+^B09,=^*09
+^B10,=^*10
+
+@END
+

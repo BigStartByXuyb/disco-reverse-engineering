@@ -1,0 +1,213 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+! _GEM300 >>
+?if SCMP $GEMMODE_PRIV MENU10.SDF
+MENUKEY=NOBUTTON.SDM
+?elseif SCMP $GEMMODE_PRIV MENU10G.SDF
+MENUKEY=NOBUTTON.SDM
+?elseif SCMP $GEMMODE_PRIV MENU10G2.SDF
+MENUKEY=NOBUTTON.SDM
+?elseif SCMP $GEMMODE_PRIV MENU10G3.SDF
+MENUKEY=NOBUTTON.SDM
+?elseif SCMP $GEMMODE_PRIV MENU13.SDF
+MENUKEY=NOBUTTON.SDM
+?elseif SCMP $GEMMODE_PRIV MENU14.SDF
+MENUKEY=NOBUTTON.SDM
+?elseif SCMP $GEMMODE_PRIV STOP.SDF
+MENUKEY=NOBUTTON.SDM
+?elseif SCMP $GEMMODE_PRIV STOP1.SDF
+MENUKEY=NOBUTTON.SDM
+?elseif SCMP $GEMMODE_PRIV G3OPE.SDF
+MENUKEY=NOBUTTON.SDM
+?elseif SCMP $GEMMODE_PRIV LOADPORT2.SDF
+MENUKEY=NOBUTTON.SDM
+?elseif SCMP $GEMMODE_PRIV LOADPORT3.SDF
+MENUKEY=NOBUTTON.SDM
+?elseif SCMP $GEMMODE_PRIV LOADPORT4.SDF
+MENUKEY=NOBUTTON.SDM
+?elseif SCMP $GEMMODE_PRIV MENU10G4.SDF
+MENUKEY=NOBUTTON.SDM
+?else
+MENUKEY=GEM.SDM
+?endif
+
+! _GEM300 <<
+SSET UPER_MENU_SDF MENU00.SDF
+SCMP $FA_MODE 1 && NSET RemoteLocal 1 || NSET RemoteLocal 0
+SCMP $COM_MODE 3 && NSET ControlMode 1 || NSET ControlMode 0
+
+! _GEM300 >>
+!藤蛋膾唫蓪膫褟o偝傟傞偙偲傕偁傞偺偱hide偵偟偰偍偒傑偡
+%%5 CmdToIPU "DISPLAY -1",%%5 CmdToIPU "wndset hide"
+NSET #PreInitCommState #InitCommState
+
+SSET $STMP[0]:2 "C:\disco\6000\CVer\360\IMG\C_GEM_00D.BMP"
+NCMP #InitCommState 2 || SSET $STMP[1]:2 "C:\disco\6000\CVer\360\IMG\C_GEM_01D.BMP" && SSET $STMP[1]:2 "C:\disco\6000\CVer\360\IMG\C_GEM_01E.BMP"
+NCMP #InitCommState 1 ,NCMP #CommunicationState 0 && SSET $STMP[2]:2 "C:\disco\6000\CVer\360\IMG\C_GEM_02E.BMP" || SSET $STMP[2]:2 "C:\disco\6000\CVer\360\IMG\C_GEM_02D.BMP"
+NCMP #ControlState 1 || SSET $STMP[3]:2 "C:\disco\6000\CVer\360\IMG\C_GEM_03D.BMP" && SSET $STMP[3]:2 "C:\disco\6000\CVer\360\IMG\C_GEM_03E.BMP"
+NCMP #ControlState 2 || SSET $STMP[4]:2 "C:\disco\6000\CVer\360\IMG\C_GEM_04D.BMP" && SSET $STMP[4]:2 "C:\disco\6000\CVer\360\\IMG\C_GEM_04E.BMP"
+NCMP #ControlState 3 || SSET $STMP[5]:2 "C:\disco\6000\CVer\360\\IMG\C_GEM_05D.BMP" && SSET $STMP[5]:2 "C:\disco\6000\CVer\360\IMG\C_GEM_05E.BMP"
+NCMP #ControlState 4 || SSET $STMP[6]:2 "C:\disco\6000\CVer\360\IMG\C_GEM_06D.BMP" && SSET $STMP[6]:2 "C:\disco\6000\CVer\360\\IMG\C_GEM_06E.BMP"
+NCMP #ControlState 5 || SSET $STMP[7]:2 "C:\disco\6000\CVer\360\IMG\C_GEM_07D.BMP" && SSET $STMP[7]:2 "C:\disco\6000\CVer\360\\IMG\C_GEM_07E.BMP"
+NCMP #InitCommState 1, NCMP #CommunicationState 1 && SSET $STMP[8]:2 "C:\disco\6000\CVer\360\IMG\C_GEM_08E.BMP" || SSET $STMP[8]:2 "C:\disco\6000\CVer\360\IMG\C_GEM_08D.BMP"
+
+NCMP #InitCommState 1 && NSET #DisableBtn[0]:2 0 || NSET #DisableBtn[0]:2 1
+NNCP #ControlState 4,NNCP #ControlState 5 && NSET #DisableBtn[1]:2 1 || NSET #DisableBtn[1]:2 0
+NCMP #DisableBtn[1]:2 0, NNCP #InitCommState 1, NSET #DisableBtn[1]:2 1
+NCMP #InitCommState 1, NCMP #ControlState 3 && NSET #DisableBtn[2]:2 0 || NSET #DisableBtn[2]:2 1
+
+@MAIN
+DISABLE *05
+ENABLE  *02,*03,*04,*01,*06,*07,*08,*09
+?if SCMP $OP_GEM300 YES
+ENABLE *10
+?else
+DISABLE *10
+?endif
+DISABLE *0A
+ENABLE  *0B
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"Communication Mode Select",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!	^F02,    , 800,  60, 250, 110,"Off-line / On-line Switch",
+!	^O01,^F02, +70, +25, 100,  25,"Off-Line,ControlMode,N,"0,,UPDATE_VM,SECS OFFLINE
+!	^O02,^F02, +70, +65, 100,  25,"On-Line,ControlMode,N,"1,,UPDATE_VM,SECS ONLINE
+!	
+!	^F03,    , 800, 200, 250, 100,"Local / Remote switch",
+!	^O11,^F03, +70, +25, 100,  25,"Local,RemoteLocal,N,"0,,UPDATE_VM,SECS LOCAL
+!	^O12,^F03, +70, +65, 100,  25,"Remote,RemoteLocal,N,"1,,UPDATE_VM,SECS REMOTE
+!	
+@FIELD.S_CHINESE
+!	!	廲曽岦丗1005
+!	!	墶曽岦丗508
+!	!
+^L00,,  5,  0,1260,  40,"选择通信模式",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!	
+!	^F02,"切断/接通 转换",
+!	^O01,"切断,ControlMode,N,"0,,UPDATE_VM,SECS OFFLINE
+!	^O02,"接通,ControlMode,N,"1,,UPDATE_VM,SECS ONLINE
+!	
+!	^F03,"主机/遥控 转换",
+!	^O11,"主机,RemoteLocal,N,"0,,UPDATE_VM,SECS LOCAL
+!	^O12,"遥控,RemoteLocal,N,"1,,UPDATE_VM,SECS REMOTE
+!	
+!	^I01,^F01,  50,  50, 134,  70,"12_033.bmp"
+!	
+@FIELD.T_CHINESE
+!	!	廲曽岦丗1005
+!	!	墶曽岦丗508
+!	!
+^L00,,  5,  0,1260,  40,"匡拒硄獺家Α",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!	
+!	^F02,"ち耞/钡硄 锣传",
+!	^O01,"ち耞,ControlMode,N,"0,,UPDATE_VM,SECS OFFLINE
+!	^O02,"钡硄,ControlMode,N,"1,,UPDATE_VM,SECS ONLINE
+!	
+!	^F03,"诀/换北 锣传",
+!	^O11,"诀,RemoteLocal,N,"0,,UPDATE_VM,SECS LOCAL
+!	^O12,"换北,RemoteLocal,N,"1,,UPDATE_VM,SECS REMOTE
+!	
+!	^I02,^F01,  50,  50, 134,  70,"12_033.bmp"
+!
+@FIELD.KOREAN
+!	!	廲曽岦丗1005
+!	!	墶曽岦丗508
+!	!
+^L00,,  5,  0,1260,  40,"Communication Mode Select",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!	
+!	^F02,"Off-line / On-line Switch",
+!	^O01,"Off-Line,ControlMode,N,"0,,UPDATE_VM,SECS OFFLINE
+!	^O02,"On-Line,ControlMode,N,"1,,UPDATE_VM,SECS ONLINE
+!	
+!	^F03,"Local / Remote switch",
+!	^O11,"Local,RemoteLocal,N,"0,,UPDATE_VM,SECS LOCAL
+!	^O12,"Remote,RemoteLocal,N,"1,,UPDATE_VM,SECS REMOTE
+!	
+!	^I03,^F01,  50,  50, 134,  70,"12_033.bmp"
+!	
+@FIELD
+!	!	廲曽岦丗1005
+!	!	墶曽岦丗508
+!	!
+^L00,,  5,  0,1260,  40,"Communication Mode Select",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!	
+!	^F02,"Off-line / On-line Switch",
+!	^O01,"Off-Line,ControlMode,N,"0,,UPDATE_VM,SECS OFFLINE
+!	^O02,"On-Line,ControlMode,N,"1,,UPDATE_VM,SECS ONLINE
+!	
+!	^F03,"Local / Remote switch",
+!	^O11,"Local,RemoteLocal,N,"0,,UPDATE_VM,SECS LOCAL
+!	^O12,"Remote,RemoteLocal,N,"1,,UPDATE_VM,SECS REMOTE
+!	
+!	^I03,^F01,  50,  50, 134,  70,"12_033.bmp"
+
+@FIELD.COMMON
+^B20,^F01,850,340, 200,  60,"OFF-LINE<->ON-LINE",,,,,#DisableBtn[0]:2
+^B21,^B20,850,415, 200,  60,"LOCAL<->REMOTE",,,,,#DisableBtn[1]:2
+^B22,^B21,850,490, 200,  60,"Equipment OFF-LINE",,,,,#DisableBtn[2]:2
+
+!Exit
+^B16,^F01,1118,596, 134,  70,"",FONT7,1216
+
+^I02,,120, 75, 580, 500,"C:\disco\6000\CVer\360\IMG\C_CONTROL_STATE.bmp"
+^N10,,130,120, 178,  44,,,,,,,,,,,,$STMP[0]:2		!Enabled			(NoChange)	adj
+^N11,,303, 85, 138,  44,,,,,,,,,,,,$STMP[1]:2		!Disabled						adj
+^N12,,145,172, 178,  44,,,,,,,,,,,,$STMP[2]:2		!NotCommunicating				adj
+^N13,,246,283, 145,  62,,,,,,,,,,,,$STMP[3]:2		!EquipmentOffline				-
+^N14,,436,293,  84, 126,,,,,,,,,,,,$STMP[4]:2		!AttemptOnline					adj
+^N15,,266,378, 105,  50,,,,,,,,,,,,$STMP[5]:2		!HostOffline					-
+^N16,,286,488, 105,  49,,,,,,,,,,,,$STMP[6]:2		!Local							-
+^N17,,423,488, 105,  49,,,,,,,,,,,,$STMP[7]:2		!Remote							-
+^N18,,410,172, 248,  44,,,,,,,,,,,,$STMP[8]:2		!Comminacting					adj
+
+@FKEY
+^*54,MENU $GEMMODE_PRIV
+!^ENT,UPDATE_VM,%%1 DmWrite "$ENV_DATA ROT DAT $ENV_DDF ROT DDF"
+
+! _GEM300 >>
+^ENT,DLLNORTN GemFunc BackupGem300State,UPDATE_VM,DLLNORTN GEMini GEMini W COMM,NCMP #InitCommState 1 && KEYSIM *80 || DLLNORTN GemFunc GEM300Operation Disable,MENU SECSMODE.SDF
+! Disable偐傜Enable偵愗傝姺偊偨偺偱GEM300傪弶婜壔偟傑偡
+^*80, NCMP #PreInitCommState 2 && DLLNORTN GemFunc Gem300PortInit,MENU SECSMODE.SDF
+
+!EquipmentOffline側傜Online堏峴ocal or Remote側傜Offline堏峴
+^B20,NCMP #ControlState 1 && SECS ONLINE || KEYSIM ^*90
+^*90,NNCP #ControlState 4, NNCP #ControlState 5 || SECS OFFLINE,DLLNORTN GemFunc GEM300Operation NotRemote
+!Local側傜Remote傊emote側傜Local傊
+^B21,NCMP #ControlState 4 && SECS REMOTE || KEYSIM ^*91
+^*91,NCMP #ControlState 5 && SECS LOCAL,DLLNORTN GemFunc GEM300Operation NotRemote
+!HostOffline側傜EquipmentOffline傊
+^B22,NCMP #ControlState 3 && SECS OFFLINE,DLLNORTN GemFunc GEM300Operation NotRemote
+! _GEM300 <<
+
+^B16,=^*54
+!^B15,=^ENT
+
+@LOOP
+NCMP #InitCommState 2 || SSET $PRESTMP[1]:2 $STMP[1]:2, SSET $STMP[1]:2 "C:\disco\6000\CVer\360\IMG\C_GEM_01D.BMP" && SSET $PRESTMP[1]:2 $STMP[1]:2,SSET $STMP[1]:2 "C:\disco\6000\CVer\360\IMG\C_GEM_01E.BMP"
+NCMP #InitCommState 1 , NCMP #CommunicationState 0 && SSET $PRESTMP[2]:2 $STMP[2]:2,SSET $STMP[2]:2 "C:\disco\6000\CVer\360\IMG\C_GEM_02E.BMP" || SSET $PRESTMP[2]:2 $STMP[2]:2,SSET $STMP[2]:2 "C:\disco\6000\CVer\360\IMG\C_GEM_02D.BMP"
+NCMP #ControlState 1 || SSET $PRESTMP[3]:2 $STMP[3]:2,SSET $STMP[3]:2 "C:\disco\6000\CVer\360\IMG\C_GEM_03D.BMP" && SSET $PRESTMP[3]:2 $STMP[3]:2,SSET $STMP[3]:2 "C:\disco\6000\CVer\360\IMG\C_GEM_03E.BMP"
+NCMP #ControlState 2 || SSET $PRESTMP[4]:2 $STMP[4]:2,SSET $STMP[4]:2 "C:\disco\6000\CVer\360\IMG\C_GEM_04D.BMP" && SSET $PRESTMP[4]:2 $STMP[4]:2,SSET $STMP[4]:2 "C:\disco\6000\CVer\360\IMG\C_GEM_04E.BMP"
+NCMP #ControlState 3 || SSET $PRESTMP[5]:2 $STMP[5]:2,SSET $STMP[5]:2 "C:\disco\6000\CVer\360\IMG\C_GEM_05D.BMP" && SSET $PRESTMP[5]:2 $STMP[5]:2,SSET $STMP[5]:2 "C:\disco\6000\CVer\360\IMG\C_GEM_05E.BMP"
+NCMP #ControlState 4 || SSET $PRESTMP[6]:2 $STMP[6]:2,SSET $STMP[6]:2 "C:\disco\6000\CVer\360\IMG\C_GEM_06D.BMP" && SSET $PRESTMP[6]:2 $STMP[6]:2,SSET $STMP[6]:2 "C:\disco\6000\CVer\360\IMG\C_GEM_06E.BMP"
+NCMP #ControlState 5 || SSET $PRESTMP[7]:2 $STMP[7]:2,SSET $STMP[7]:2 "C:\disco\6000\CVer\360\IMG\C_GEM_07D.BMP" && SSET $PRESTMP[7]:2 $STMP[7]:2,SSET $STMP[7]:2 "C:\disco\6000\CVer\360\IMG\C_GEM_07E.BMP"
+NCMP #InitCommState 1, NCMP #CommunicationState 1 && SSET $PRESTMP[8]:2 $STMP[8]:2,SSET $STMP[8]:2 "C:\disco\6000\CVer\360\IMG\C_GEM_08E.BMP" || SSET $PRESTMP[8]:2 $STMP[8]:2,SSET $STMP[8]:2 "C:\disco\6000\CVer\360\IMG\C_GEM_08D.BMP"
+
+SCMP $PRESTMP[1]:2 $STMP[1]:2 || DISP_FBTN_W
+SCMP $PRESTMP[2]:2 $STMP[2]:2 || DISP_FBTN_W
+SCMP $PRESTMP[3]:2 $STMP[3]:2 || DISP_FBTN_W
+SCMP $PRESTMP[4]:2 $STMP[4]:2 || DISP_FBTN_W
+SCMP $PRESTMP[5]:2 $STMP[5]:2 || DISP_FBTN_W
+SCMP $PRESTMP[6]:2 $STMP[6]:2 || DISP_FBTN_W
+SCMP $PRESTMP[7]:2 $STMP[7]:2 || DISP_FBTN_W
+SCMP $PRESTMP[8]:2 $STMP[8]:2 || DISP_FBTN_W
+
+?if NCMP #InitCommState 1
+NNCP #ControlState 4,NNCP #ControlState 5 && NSET #PreDisableBtn[1]:2 #DisableBtn[1]:2,NSET #DisableBtn[1]:2 1 || NSET #PreDisableBtn[1]:2 #DisableBtn[1]:2,NSET #DisableBtn[1]:2 0
+NCMP #ControlState 3 && NSET #PreDisableBtn[2]:2 #DisableBtn[2]:2,NSET #DisableBtn[2]:2 0 || NSET #PreDisableBtn[2]:2 #DisableBtn[2]:2,NSET #DisableBtn[2]:2 1
+NCMP #PreDiasbaleBtn[1]:2 #DisableBtn[1]:2 || DISP_BTN_W
+NCMP #PreDiasbaleBtn[2]:2 #DisableBtn[2]:2 || DISP_BTN_W
+?endif
+
+@END

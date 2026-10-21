@@ -1,0 +1,95 @@
+! Created with toSDsfm(ver.1.00)
+! >>>>>>>>>> _HEIGHT_ORDER (New File)
+
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=LaserPitchAdjustSubCt1.SDM
+SSET UNIT MM
+%%0 ComClr
+
+@MAIN
+DISABLE *0A,*0B
+DISABLE	*01,*02,*03,*04,*05,*06,*08,*09
+DISABLE *07
+ENABLE  *10
+DISABLE  *13
+ENABLE *DEV_OPEN
+DISABLE	*11,*12,*14,*15,*16,*17,*18,*19,*20
+
+DISABLE *21,*22,*23,*24,*25,*26,*27,*28,*29,*30
+DISABLE *31,*32,*33,*34,*35,*36,*37,*38,*39,*40
+DISABLE	*41,*42,*43,*44
+
+ENABLE  *54,*55
+DISABLE *56
+ENABLE	ENT
+
+@FIELD.JAPANESE
+
+^L00,,  5,  0, 1100,  40,"Z1 - Y軸　サブC/T補正データ入力 ",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD.S_CHINESE
+^L00,,  5,  0, 1100,  40,"Z1 - Y Axis Sub C/T Data Adjust Input ",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD.T_CHINESE
+^L00,,  5,  0, 1100,  40,"Z1 - Y Axis Sub C/T Data Adjust Input ",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD.KOREAN
+
+^L00,,  5,  0, 1100,  40,"Z1 - Y Axis Sub C/T Data Adjust Input ",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD
+
+^L00,,  5,  0, 1100,  40,"Z1 - Y Axis Sub C/T Data Adjust Input ",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,0,$TITLE_C,5,$TITLE_BACK_C
+
+^B12,^F02,1118,128, 134,  70,"Z2-Y_Adjust",,21560
+!_SUBCT_DATA_MODIFY >>>
+^B13,^F02,1118,220, 134,  70,"Data_Modify",,21560
+!<<< _SUBCT_DATA_MODIFY
+
+!グリッドの設定
+^G01,^F01, 25, 50,825,410,100, 4,COL,150,
+!表題の設定
+^X01,^G01,ROW,"No   1","No   2","No   3","No   4","No   5","No   6","No   7","No   8","No   9","No  10"
+^X02,^G01,ROW,"No  11","No  12","No  13","No  14","No  15","No  16","No  17","No  18","No  19","No  20"
+^X03,^G01,ROW,"No  21","No  22","No  23","No  24","No  25","No  26","No  27","No  28","No  29","No  30"
+^X04,^G01,ROW,"No  31","No  32","No  33","No  34","No  35","No  36","No  37","No  38","No  39","No  40"
+^X05,^G01,ROW,"No  41","No  42","No  43","No  44","No  45","No  46","No  47","No  48","No  49","No  50"
+^X06,^G01,ROW,"No  51","No  52","No  53","No  54","No  55","No  56","No  57","No  58","No  59","No  60"
+^X07,^G01,ROW,"No  61","No  62","No  63","No  64","No  65","No  66","No  67","No  68","No  69","No  70"
+^X08,^G01,ROW,"No  71","No  72","No  73","No  74","No  75","No  76","No  77","No  78","No  79","No  80"
+^X09,^G01,ROW,"No  81","No  82","No  83","No  84","No  85","No  86","No  87","No  88","No  89","No  90"
+^X10,^G01,ROW,"No  91","No  92","No  93","No  94","No  95","No  96","No  97","No  98","No  99","No 100"
+
+^X11,^G01,COL,"Y Position","Z1 Left Adjust Value","Z1 Center Adjust Value","Z1 Right Adjust Value"
+^X12,^G01,WIDTH,1500,2500,2500,2500,2500
+^X13,^G01,HIGH,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400
+
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+!入力データ
+^R01,^G01,PITCH_ADJ_SCT2Y,N,10.6,MM,
+^R02,^G01,SUBCT2_YPIT_L_VAL,N,10.6,MM,GE=-300000,LE=300000
+^R03,^G01,SUBCT2_YPIT_C_VAL,N,10.6,MM,GE=-300000,LE=300000
+^R04,^G01,SUBCT2_YPIT_R_VAL,N,10.6,MM,GE=-300000,LE=300000
+
+
+@FKEY
+^*54,MENU LaserPitchAdjust.SDF
+^ENT,UPDATE_VM,%%0 XZAdjustEndTag "Z1SUB",%%1 DmWrite "$ENV_DATA MAKER DAT $ENV_DDF MAKER DDF"
+
+^B12,%%5 CmdToIPU "wndset hide",%%5 livestop,MENU LaserPitchAdjustSubCt2.SDF
+!_SUBCT_DATA_MODIFY >>>
+^B13,%%0 DataModify "Y1",MENU LaserPitchAdjustSubCt1.SDF
+!<<< _SUBCT_DATA_MODIFY
+^B16,=^*54
+^B15,=^ENT
+
+@END

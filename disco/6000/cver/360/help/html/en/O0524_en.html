@@ -1,0 +1,55 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>O0524: No workpiece at frame centering. Press &lt;Alarm/Clr&gt; and remove it.<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>What was detected</h4></th>
+				<td width="500">There is no workpiece on the frame centering section although it should be there at that timing.<br/>The timing when a workpiece is expected to be located on the frame centering section<br/>・During load<br/>From when the push-pull section of the lower arm draws a workpiece from the cassette until when the lower arm picks up the workpiece.<br/>・During unload<br/>From when the lower arm places a workpiece on the frame centering section until when the push-pull section of the lower arm brings the workpiece back to the cassette.</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>During what operation it occurred</h4></th>
+				<td width="500">While the lower arm or push-pull section transports a workpiece from the frame centering section.</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>State after detection</h4></th>
+				<td width="500">The full automation operation stops.</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>What to do</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">Phenomenon</th>
+							<th width="150">Probable causes</th>
+							<th width="150">Remedy</th>
+						</tr>
+						<tr>
+							<td>There is no workpiece on the frame centering section.</td>
+							<td>The workpiece dropped before it should have been carried to the frame centering section.</td>
+							<td>See "Recovery" below.</td>
+						</tr>
+						<tr>
+							<td>The error occurs although there is a workpiece on the frame centering section.</td>
+							<td>Failure in the sensor of the lower arm, push-pull section or frame centering section.</td>
+							<td>Contact your nearest DISCO Service Office.</td>
+						</tr>
+						<tr>
+							<td>Inappropriate workpiece position on the frame centering section.</td>
+							<td>Failure of the frame centering guide.</td>
+							<td>Contact your nearest DISCO Service Office.</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>Recovery</h4></th>
+				<td width="500">(1) Cancel the alarm.<br/>(2) Press the Disco logo button at the upper left of the screen to lock the screen.<br/>(3) Ensure that there is no workpiece that dropped inside the machine. If there is any, remove it.<br/>(4) Press the &lt;Close&gt; button to release the lock of the screen.<br/>(5) Press the &lt;System Initial&gt; button of the Direct Operation keyboard.<br/>(6) The SYSTEM INITIAL screen appears.<br/>(7) Press the &lt;F1 (Enforce)&gt; button.<br/>(8) The error of O1265 occurs. (This error occurs to reaffirm that there is no workpiece inside the machine.)<br/>(9) Cancel the alarm.<br/>(10) Reaffirm that there is no workpiece left inside the machine. And then press the &lt;F1 (Enforce)&gt; button. (If there is workpiece left inside the machine, it might result in breakage of the workpiece or machine.)<br/>(11) System initialization is conducted.<br/>(12) The screen goes back to the MAIN MENU screen [0.0].</td>
+			</tr>
+		</table>
+	</body>
+</html>

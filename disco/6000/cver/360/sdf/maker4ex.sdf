@@ -1,0 +1,190 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=MAKER4ex.SDM
+INCLUDE=$INC_AUX_ONLY:1
+DLLNORTN DMD DmRead "$ENV_DATA SETUP DAT"
+SSET UNIT MM
+%%0 ComClr
+NSET SPC_TUN_RESULT1 0
+NSET SPC_TUN_RESULT2 0
+%%0 RunProc "NCSLEVEL"
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE	*01,*02,*03,*07,*08
+DISABLE	*04,*05,*06,*09,*10
+
+ENABLE  *54,*55
+DISABLE *56
+ENABLE	ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"Maker Data 4 Ex (Maker NCS Data)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+?if SCMP $OP_FASTNCS YES
+^L04,^F02,610, 70, 300,  20,"最終チェック許容値",
+^L05,^L04,610,100, 300,  20,"リトライ後洗浄水",
+^L06,^L05,610,130, 300,  20,"水除去退避量",
+^L07,^L06,610,160, 300,  20,"水除去比率",
+^L08,^L07,610,190, 300,  20,"異常電圧チェックしきい値"
+^L70,^F02,1115,145, 145,  20,"電圧-距離補正値",
+?endif
+
+^F03,^F01,590,310, 495,350,"NCSアンプリモート調整",
+^L21,^F03,610,340, 380, 20,"出力電圧特性チェック",
+^L22,^L21,610,370, 300, 20,"しきい値(上側)",
+^L23,^L22,610,400, 300, 20,"しきい値(下側)",
+^L24,^L23,610,430, 300, 40,"特性取得時ブロー時間",
+^L25,^L24,610,460, 300, 20,"NCS3動作リトライ回数",
+
+?if NCMP #NCS_RMT_AVAIL 1
+^K21,^L25,605,485, 300, 30,"電圧レベルUP/DOWNボタン",FNCS_RMTTUN_UD_BTN,N,1,0,,0
+^K22,^K21,605,515, 300, 30,"カット中エラーセットアップフラグ残",FNCS_RMT_CUT_REM,N,1,0,,0
+?else
+^K21,^L25,605,485, 300, 30,"電圧レベルUP/DOWNボタン",FNCS_RMTTUN_UD_BTN,N,1,0,,2
+^K22,^K21,605,515, 300, 30,"カット中エラーセットアップフラグ残",FNCS_RMT_CUT_REM,N,1,0,,2
+?endif
+
+^F04,^F03,610,545, 380,110,"テスト：指定値チューニング：5V",
+?if NCMP #NCS_RMT_AVAIL 1
+^L26,^F04,630,620, 100, 25,"結果",
+^L27,^F04,650,565, 180, 20,"*要システムイニシャル",FONT2
+?else
+^L26,^F04,630,620, 100, 25,"無効",
+?endif
+
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Maker Data 4 Ex (Maker NCS Data)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?if SCMP $OP_FASTNCS YES
+^L04,^F02,610, 70, 300,  20,"Last check limit",
+^L05,^L04,610,100, 300,  20,"NCS block wash time after retry",
+^L06,^L05,610,130, 300,  20,"Blow Esc.Up stroke",
+^L07,^L06,610,160, 300,  20,"Water remove ratio",
+^L08,^L07,610,190, 300,  20,"Abnormal voltage check threshold",FONT1
+^L70,^F02,1115,145, 145,  20,"Vol-Dis_CorrVal",
+?endif
+
+^F03,^F01,590,310, 495,350,"NCS amplifiler remote tuning",
+^L21,^F03,610,340, 380, 20,"Output voltage charactristics check",
+^L22,^L21,610,370, 300, 20,"Upper threshold",
+^L23,^L22,610,400, 300, 20,"Lower threshold",
+^L24,^L23,610,430, 300, 40,"Blow time of charactristics data sampling",FONT1
+^L25,^L24,610,460, 300, 20,"NCS3 retry times",
+
+?if NCMP #NCS_RMT_AVAIL 1
+^K21,^L25,605,485, 300, 30,"Voltage level UP/DOWN buttons",FNCS_RMTTUN_UD_BTN,N,1,0,,0
+^K22,^K21,605,515, 300, 30,"Remain Setup Flag:Error in cutting",FNCS_RMT_CUT_REM,N,1,0,,0
+?else
+^K21,^L25,605,485, 300, 30,"Voltage level UP/DOWN buttons",FNCS_RMTTUN_UD_BTN,N,1,0,,2
+^K22,^K21,605,515, 300, 30,"Remain Setup Flag:Error in cutting",FNCS_RMT_CUT_REM,N,1,0,,2
+?endif
+
+^F04,^F03,610,545, 380,110,"Test:SPC Tuning:5V",
+?if NCMP #NCS_RMT_AVAIL 1
+^L26,^F04,630,620, 100, 25,"Result",
+^L27,^F04,650,565, 180, 20,"*Must System Initial",FONT1
+?else
+^L26,^F04,630,620, 100, 25,"Disable",
+?endif
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!PRE
+^B11,^F02,1118, 50, 134, 70,"",FONT7,20830
+!Enter
+^B15,^F02,1118,518, 134, 70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134, 70,"",FONT7,1216
+
+?if NCMP #NCS_RMT_AVAIL 1
+^B21,^L27,850,565,  50, 50,"Z1",
+^B22,^L27,910,565,  50, 50,"Z2",
+?endif
+
+?if SCMP $OP_FASTNCS YES
+^T19,^L04,910, 65,  85, 25,FNCS_ECCDIS         ,N,4  ,* ,0,,RYL,GE=1 ,LE=10
+^L11,^T19,1000, 70,  45, 20,"um" ,FONT1
+^T20,^L05,910, 95,  85, 25,FNCS_RETRY_WASH_TIME,N,3  ,* ,0,,RYL,GE=0 ,LE=999,
+^L12,^T20,1000,100,  45, 20,"sec",FONT1
+^T30,^L06,910,125,  85, 25,BLOW_ZW_UP_DIS      ,N,7.3,MM,0,,RYL,GE=00,LE=20000000,
+^L13,^T30,1000,130,  45, 20,MM[0],FONT1
+^T31,^L07,910,155,  85, 25,FNCS_NCSBLOW_RATE   ,N,3  ,* ,0,,RYL,GE=0 ,LE=100,
+^L14,^T31,1000,160,  45, 20,"%"  ,FONT1
+^T32,^L08,910,185,  85, 25,FNCS_ABNORMAL_VOL_TH,N,3  ,* ,0,,RYL,GE=0 ,LE=999,
+^L15,^T32,1000,190,  45, 20,"mV" ,FONT1
+^L71,^L70,1125,170,  30, 20,"Z1",
+^L72,^L71,1125,195,  30, 20,"Z2",
+^T17,^L71,1155,165,  30, 25,NCS_VGAP,B,2,*,2,,RYL,,,
+^L73,^T17,1190,170,  55, 20,"mV/um",
+^T18,^L72,1155,190,  30, 25,NCS_VGAP2,B,2,*,2,,RYL,,,
+^L74,^T18,1190,195,  55, 20,"mV/um",
+
+^K03,^F01,110, 60, 285, 40,"Eccentricity measurement",NCS_ECC_MEAS       ,S,"YES","NO",,0,,
+^K05,^K03,110,140, 285, 40,"NCS Prism Blow bef NCS"  ,NCS_BLOW_ON_BEF    ,N,1,0,
+^K06,^K05,110,180, 285, 40,"NCS Blade Blow bef NCS"  ,NCS_BLD_BLOW_ON_BEF,N,1,0,
+^K07,^K06,110,220, 285, 40,"Ecc_Meas_MinPos Check"   ,NCS_ECC_MIN_CHK    ,N,1,0,
+^K08,^K07,110,260, 285, 40,"In Cut NCS Blow bef NCS" ,NCS_BLOW_IN_CUT    ,S,"YES","NO",,0,,
+^K09,^K08,110,300, 345, 40,"Regist Ecc. Amount"      ,FNCS_BLDECCREG     ,N,1,0,
+!>>>_NCS_BLD_CNDTN
+^K10,^K09,110,340, 345, 40,"NCS chipping log(all)"   ,NCS_CHIPLOG_ALL    ,N,1,0,FONT1,
+^K11,^K10,110,380, 345, 40,"NCS chipping graph"      ,NCS_CHIP_GRAPH     ,N,1,0,FONT1,
+!<<<_NCS_BLD_CNDTN
+
+^F05,,100,430, 475,230,"NCS Mist Watching Data",
+^L31,^F05,130,460, 285, 20,"Number of Checking OK",
+^T01,^L31,415,455,  80, 25,MIST_SER_NUM,N,3  ,*   ,0,,RYL,GE=0,LE=20
+^L32,^L31,130,490, 285, 20,"Limit of Diff. Samp. Data",
+^T02,^L32,415,485,  80, 25,MIST_SER_LMT,N,5.3,1000,0,,RYL,GE=0,LE=1000
+^L33,^T02,500,490,  20, 20,"V",
+^L34,^L32,130,520, 285, 20,"Limit of Last. Samp. Data",
+^T03,^L34,415,515,  80, 25,MIST_END_LMT,N,5.3,1000,0,,RYL,GE=0,LE=1000
+^L35,^T03,500,520,  20, 20,"V",
+^L36,^L34,130,550, 285, 20,"Limit of Sum.  Samp. Data",
+^T04,^L36,415,545,  80, 25,MIST_SUM_LMT,N,5.3,1000,0,,RYL,GE=0,LE=1000
+^L37,^T04,500,550,  20, 20,"V",
+^L38,^L36,130,580, 285, 20,"Maximum Watching Time",
+^T05,^L38,415,575,  80, 25,MIST_WATCH_T,N,3  ,*   ,0,,RYL,GE=0,LE=99
+^L39,^T05,500,580,  55, 20,"sec",
+^K06,^L38,130,610, 170, 40,"Log Detail",MIST_LOG_DTL,N,1,0,
+?endif
+
+?if NCMP #NCS_RMT_AVAIL 1
+^T22,^L22,910,365,  80, 25,FNCS_RMTTUN_LMTU ,N,3.1,10,0,,RYL,GE=0,LE=20,
+^T23,^L23,910,395,  80, 25,FNCS_RMTTUN_LMTL ,N,3.1,10,0,,RYL,GE=0,LE=20,
+^T24,^L24,910,425,  80, 25,FNCS_RMTTUN_BLOWT,N,3  ,* ,0,,RYL,GE=0,LE=999,
+^T25,^L25,910,455,  80, 25,FNCS_RMTTUN_RETRY,N,3  ,* ,0,,RYL,GE=0,LE=999,
+?else
+^T22,^L22,910,365,  80, 25,FNCS_RMTTUN_LMTU ,N,3.1,10,2,,
+^T23,^L23,910,395,  80, 25,FNCS_RMTTUN_LMTL ,N,3.1,10,2,,
+^T24,^L24,910,425,  80, 25,FNCS_RMTTUN_BLOWT,N,3  ,* ,2,,
+^T25,^L25,910,455,  80, 25,FNCS_RMTTUN_RETRY,N,3  ,* ,2,,
+?endif
+
+^L28,^T22,995,370,  30, 20,"%",
+^L29,^T23,995,400,  30, 20,"%",
+^L30,^T24,995,430,  30, 20,"s",
+^L31,^T25,995,460,  60, 20,"times",
+
+?if NCMP #NCS_RMT_AVAIL 1
+^T26,^B21,850,620,  50, 25,SPC_TUN_RESULT1,N,3,*,2,
+^T27,^B22,910,620,  50, 25,SPC_TUN_RESULT2,N,3,*,2,
+?endif
+
+@FKEY
+^*54,MENU MAKER4.SDF
+^ENT,UPDATE_VM,%%1 DmWrite "$ENV_DATA SETUP DAT $ENV_DDF SETUP DDF"
+^B11,MENU MAKER4.SDF
+
+^B16,=^*54
+^B15,=^ENT
+
+?if NCMP #NCS_RMT_AVAIL 1
+!NCS常時洗浄水｢0｣設定対応含め､setup.dmbで対応しました｡
+^B21,%%0 Initial,NSET SPC_TUN_RESULT1 0,UPDATE_VM,%%0 RunCmd "SETUP /O"
+^B22,%%0 Initial,NSET SPC_TUN_RESULT2 0,UPDATE_VM,%%0 RunCmd "SETUP /O2"
+?endif
+
+@END

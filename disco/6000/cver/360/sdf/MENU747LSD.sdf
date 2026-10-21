@@ -1,0 +1,59 @@
+! Created with toSDsfm(ver.1.00)
+! _DELETE_LSD_GRAPH新規ファイル
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+%%6 SetMinPanel		! Opepane消す
+
+@MAIN
+DISABLE	*01,*02,*03,*04,*05,*06,*07,*08,*09,*10
+
+ENABLE	*54
+DISABLE	*55,*56
+ENABLE	ENT
+
+@FIELD.JAPANESE
+^L00,    ,  5,  0, 1260,  40,"LSD データ設定 (7.4.7.7.LSD)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^F02,    ,100, 50,  400,  75,"グラフ出力",
+^F03,^F02,100,130,  400,  75,"グラフ削除",
+^K01,^F03,110,150,  235,  20,"自動削除",GRAPH_AUTO_DELETE,S,"YES","NO",
+^L01,^K01,110,170,  180,  20,"保存期間(日)",
+
+@FIELD
+^L00,    ,  5,  0, 1260,  40,"LSD Setting Data (7.4.7.7.LSD)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!グラフ出力
+^F02,    ,100, 50,  400,  75,"Graph export",
+!グラフ削除
+^F03,^F02,100,130,  400,  75,"Graph delete",
+!自動削除
+^K01,^F03,110,150,  235,  20,"Auto delete",GRAPH_AUTO_DELETE,S,"YES","NO",
+!保存期間(日)
+^L01,^K01,110,170,  180,  20,"Retention period (Day)",
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,0,$TITLE_C,5,$TITLE_BACK_C
+
+!保存期間(日)
+^T01,^L01,310,170,  70,  25,RETENTION_PERIOD,N,6  ,* ,0,,RYL,,,
+
+!Enter
+^B15,,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,,1118,596, 134,  70,"",FONT7,1216
+
+^B01,^F02,110, 75, 100,  45,"All graph\nexport",
+^B02,^F03,390,150, 100,  45,"All graph\ndelete",
+
+@FKEY
+^*54, MENU MENU747.SDF
+^ENT, UPDATE_VM,%%1 DmWrite "$ENV_DATA MACHINE DAT $ENV_DDF MACHINE DDF"
+^B01, DLLRTN CCanvas bulkCopyGraph
+^B02, DLLRTN CCanvas bulkDeleteGraph
+
+^B15,=^ENT
+^B16,=^*54
+
+@LOOP
+
+@END

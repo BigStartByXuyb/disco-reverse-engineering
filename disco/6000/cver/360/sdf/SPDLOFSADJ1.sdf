@@ -1,0 +1,153 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=MENU4349.SDM
+INCLUDE=$INC_INDEX_JOG_ENA:1
+INCLUDE=$INC_INDEX_THETA_DIS:1
+INCLUDE=$INC_INDEX_CST_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+
+SSET UNIT $UNIT_SET
+SSET BACKSDF $PRESENT_SDF
+%%5 CmdToIPU "wndset show"
+%%5 CmdToIPU "wndsize -1"
+%%5 CmdToIPU "DISPLAY 0 0 1"
+%%5 CmdToIPU "CLEAR 2"
+%%5 RoiKeyEx "O"
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE  *01,*02,*03,*04,*06,*07,*08,*09,*10
+DISABLE *05
+ENABLE	*13,*16
+DISABLE	*11,*12,*14,*15,*17,*18,*19,*20
+
+ENABLE	*54,*55
+DISABLE *56
+ENABLE	ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"スピンドルオフセット調整 (6.10.7.1)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,    ,660, 50, 345,  20,"カーフを中心に移動し、",
+^L02,^L01,660, 70, 345,  20,"枠をカーフ認識範囲に設定して",
+^L03,^L02,660, 90, 345,  20,"ＥＮＴＥＲキーを押して下さい。",
+
+^L04,^L03,660,150, 135,  20,"今回の合わせ",
+^L05,^L04,870,150,  45,  20,"軸",
+
+^L06,^L04,660,190, 170,  20,"カーフ認識範囲",
+^L07,^L06,890,220,  80,  20,"ピクセル",
+^L08,^L07,890,250,  80,  20,"ピクセル",
+
+^L09,^L06,660,310, 170,  20,"オフセット量",
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"Spindle Offset Adjustment (6.10.7.1)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,    ,660, 50, 345,  20,"Please move kerf in the center",
+^L02,^L01,660, 70, 345,  20,"set a frame as the kerf recognition range",
+^L03,^L02,660, 90, 345,  20,"and push the ENTER key.",
+
+^L04,^L03,660,150, 135,  20,"Now Adjust",
+^L05,^L04,870,150,  45,  20,"Axis",
+
+^L06,^L04,660,190, 170,  20,"kerf recognition range",
+^L07,^L06,890,220,  80,  20,"pixel",
+^L08,^L07,890,250,  80,  20,"pixel",
+
+^L09,^L06,660,310, 170,  20,"Offset",
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"Spindle Offset Adjustment (6.10.7.1)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,    ,660, 50, 345,  20,"Please move kerf in the center",
+^L02,^L01,660, 70, 345,  20,"set a frame as the kerf recognition range",
+^L03,^L02,660, 90, 345,  20,"and push the ENTER key.",
+
+^L04,^L03,660,150, 135,  20,"Now Adjust",
+^L05,^L04,870,150,  45,  20,"Axis",
+
+^L06,^L04,660,190, 170,  20,"kerf recognition range",
+^L07,^L06,890,220,  80,  20,"pixel",
+^L08,^L07,890,250,  80,  20,"pixel",
+
+^L09,^L06,660,310, 170,  20,"Offset",
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"Spindle Offset Adjustment (6.10.7.1)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,    ,660, 50, 345,  20,"Please move kerf in the center",
+^L02,^L01,660, 70, 345,  20,"set a frame as the kerf recognition range",
+^L03,^L02,660, 90, 345,  20,"and push the ENTER key.",
+
+^L04,^L03,660,150, 135,  20,"Now Adjust",
+^L05,^L04,870,150,  45,  20,"Axis",
+
+^L06,^L04,660,190, 170,  20,"kerf recognition range",
+^L07,^L06,890,220,  80,  20,"pixel",
+^L08,^L07,890,250,  80,  20,"pixel",
+
+^L09,^L06,660,310, 170,  20,"Offset",
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Spindle Offset Adjustment (6.10.7.1)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,    ,660, 50, 345,  20,"Please move kerf in the center",
+^L02,^L01,660, 70, 345,  20,"set a frame as the kerf recognition range",
+^L03,^L02,660, 90, 345,  20,"and push the ENTER key.",
+
+^L04,^L03,660,150, 135,  20,"Now Adjust",
+^L05,^L04,870,150,  45,  20,"Axis",
+
+^L06,^L04,660,190, 170,  20,"kerf recognition range",
+^L07,^L06,890,220,  80,  20,"pixel",
+^L08,^L07,890,250,  80,  20,"pixel",
+
+^L09,^L06,660,310, 170,  20,"Offset",
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!IPU枠上辺,左辺,下辺,右辺
+^L70,, 91, 50,  562,    9,"",,0,,,"NBK"
+^L71,^L70, 91, 50,   25,  498,"",,0,,,"NBK"
+^L72,^L70, 91,539,  562,    9,"",,0,,,"NBK"
+^L73,^L70,628, 50,   25,  498,"",,0,,,"NBK"
+
+^B11,^F02,1118, 50, 134,  70,"",,20560,
+^B12,^F02,1118,128, 134,  70,"",,20460,
+!^B13,^F02,872,180,134, 70,"",FONT7
+!^B14,^F02,872,260,134, 70,"",FONT7
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+^T01,^L04,820,140,  45,  35,HAIR_AXIS,S,2,*,32,,RYL,,,FONT4
+^L10,^L06,765,220,  45,  20,"X  : ",
+^T02,^L10,820,215,  55,  25,CCS_TMP_TWX,N,4,*,2,,,
+^L11,^L10,765,250,  45,  20,"Y  : ",
+^T03,^L11,820,245,  55,  25,CCS_TMP_TWY,N,4,*,2,,,
+?if SCMP $HAIR_AXIS Z1
+^T04,^L09,820,305, 100,  25,CCS_KERF_X1,N,7.3,MM,2,,RYL,,
+?else
+^T04,^L09,820,305, 100,  25,CCS_KERF_X2,N,7.3,MM,2,,RYL,,
+?endif
+^L12,^T04,925,310,  55,  20,MM[0],
+
+@FKEY
+^*54,%%0 ManuFlag,NSET HAIRLINF 0,%%0 RunCmd "DISP CAMERA HI",%%0 WMAuto "COMMON HOME",%%5 CmdToIPU "wndset hide",%%5 livestop,NSET HOSEI_OK 0,MENU MENU610.SDF
+^ENT,%%0 ManuFlag,%%0 WMAuto "CCSETUP MENT_STD KERF ADJ",NSET #SPNDL_REV #SPNDL_REV_BK,NSET SPNDL_REV2 #SPNDL_REV_BK2,%%1 DmWrite "$ENV_DATA SETUP DAT $ENV_DDF SETUP DDF"
+
+^B11D,NCMP #AUTO_L_FLAG 0 && %%0 ManuFlag,%%0 KeepDown "" "LIGHT AUTO" "W=2", MENU LIGHT.SDF || NSET AUTO_L_FLAG 2
+^B12D,%%0 ManuFlag,%%0 KeepDown "" "FOCUS SUPER 50000 #FOCUS_LONG" "W=0", MENU FOCUS.SDF
+
+^B16,=^*54
+^B15,=^ENT
+
+!@LOOP
+!NNCP #EMSTOP 0,NNCP #EMSTOP 5,%%5 CmdToIPU "wndset hide",%%5 livestop,NSET #COMMENT 40,MENU MENU610.SDF
+
+@END

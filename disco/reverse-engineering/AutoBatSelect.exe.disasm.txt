@@ -1,0 +1,1604 @@
+
+Dump of file 6000\cver\360\bin\AutoBatSelect.exe
+
+File Type: EXECUTABLE IMAGE
+
+  00401000: mov         eax,dword ptr ds:[004031FCh]
+  00401005: ret
+  00401006: nop
+  00401007: nop
+  00401008: nop
+  00401009: nop
+  0040100A: nop
+  0040100B: nop
+  0040100C: nop
+  0040100D: nop
+  0040100E: nop
+  0040100F: nop
+  00401010: mov         eax,403288h
+  00401015: ret
+  00401016: nop
+  00401017: nop
+  00401018: nop
+  00401019: nop
+  0040101A: nop
+  0040101B: nop
+  0040101C: nop
+  0040101D: nop
+  0040101E: nop
+  0040101F: nop
+  00401020: push        esi
+  00401021: mov         esi,ecx
+  00401023: push        0
+  00401025: call        00401D52
+  0040102A: mov         dword ptr [esi],4032C0h
+  00401030: mov         eax,esi
+  00401032: pop         esi
+  00401033: ret
+  00401034: nop
+  00401035: nop
+  00401036: nop
+  00401037: nop
+  00401038: nop
+  00401039: nop
+  0040103A: nop
+  0040103B: nop
+  0040103C: nop
+  0040103D: nop
+  0040103E: nop
+  0040103F: nop
+  00401040: push        esi
+  00401041: mov         esi,ecx
+  00401043: call        00401060
+  00401048: test        byte ptr [esp+8],1
+  0040104D: je          00401058
+  0040104F: push        esi
+  00401050: call        00401D58
+  00401055: add         esp,4
+  00401058: mov         eax,esi
+  0040105A: pop         esi
+  0040105B: ret         4
+  0040105E: nop
+  0040105F: nop
+  00401060: jmp         00401D5E
+  00401065: nop
+  00401066: nop
+  00401067: nop
+  00401068: nop
+  00401069: nop
+  0040106A: nop
+  0040106B: nop
+  0040106C: nop
+  0040106D: nop
+  0040106E: nop
+  0040106F: nop
+  00401070: call        00401080
+  00401075: jmp         00401090
+  0040107A: nop
+  0040107B: nop
+  0040107C: nop
+  0040107D: nop
+  0040107E: nop
+  0040107F: nop
+  00401080: mov         ecx,404148h
+  00401085: jmp         00401020
+  0040108A: nop
+  0040108B: nop
+  0040108C: nop
+  0040108D: nop
+  0040108E: nop
+  0040108F: nop
+  00401090: push        4010A0h
+  00401095: call        00401F8E
+  0040109A: pop         ecx
+  0040109B: ret
+  0040109C: nop
+  0040109D: nop
+  0040109E: nop
+  0040109F: nop
+  004010A0: mov         ecx,404148h
+  004010A5: jmp         00401060
+  004010AA: nop
+  004010AB: nop
+  004010AC: nop
+  004010AD: nop
+  004010AE: nop
+  004010AF: nop
+  004010B0: push        0FFFFFFFFh
+  004010B2: push        4021C9h
+  004010B7: mov         eax,dword ptr fs:[00000000h]
+  004010BD: push        eax
+  004010BE: mov         dword ptr fs:[00000000h],esp
+  004010C5: sub         esp,0F4h
+  004010CB: push        esi
+  004010CC: mov         esi,ecx
+  004010CE: push        0
+  004010D0: call        00401D8E
+  004010D5: add         esp,4
+  004010D8: mov         ecx,esi
+  004010DA: call        00401D88
+  004010DF: push        0
+  004010E1: lea         ecx,[esp+0Ch]
+  004010E5: call        00401290
+  004010EA: mov         edx,dword ptr [esi+74h]
+  004010ED: push        ecx
+  004010EE: lea         eax,[esp+0Ch]
+  004010F2: mov         ecx,esp
+  004010F4: mov         dword ptr [esp+8],esp
+  004010F8: push        edx
+  004010F9: mov         dword ptr [esp+00000108h],0
+  00401104: mov         dword ptr [esi+20h],eax
+  00401107: call        00401D82
+  0040110C: lea         ecx,[esp+0Ch]
+  00401110: call        004019B0
+  00401115: lea         ecx,[esp+8]
+  00401119: call        00401D7C
+  0040111E: cmp         eax,1
+  00401121: jne         0040112F
+  00401123: mov         eax,dword ptr [esp+68h]
+  00401127: mov         dword ptr [esi+000000C4h],eax
+  0040112D: jmp         0040113E
+  0040112F: cmp         eax,2
+  00401132: jne         0040113E
+  00401134: mov         dword ptr [esi+000000C4h],0FFFFFFFFh
+  0040113E: lea         ecx,[esp+000000F0h]
+  00401145: mov         dword ptr [esp+00000100h],3
+  00401150: call        00401D76
+  00401155: lea         ecx,[esp+000000ACh]
+  0040115C: mov         byte ptr [esp+00000100h],2
+  00401164: call        00401D70
+  00401169: lea         ecx,[esp+6Ch]
+  0040116D: mov         byte ptr [esp+00000100h],1
+  00401175: call        00401D6A
+  0040117A: lea         ecx,[esp+8]
+  0040117E: mov         dword ptr [esp+00000100h],0FFFFFFFFh
+  00401189: call        00401D64
+  0040118E: mov         ecx,dword ptr [esp+000000F8h]
+  00401195: xor         eax,eax
+  00401197: mov         dword ptr fs:[00000000h],ecx
+  0040119E: pop         esi
+  0040119F: add         esp,100h
+  004011A5: ret
+  004011A6: nop
+  004011A7: nop
+  004011A8: nop
+  004011A9: nop
+  004011AA: nop
+  004011AB: nop
+  004011AC: nop
+  004011AD: nop
+  004011AE: nop
+  004011AF: nop
+  004011B0: push        0FFFFFFFFh
+  004011B2: push        402201h
+  004011B7: mov         eax,dword ptr fs:[00000000h]
+  004011BD: push        eax
+  004011BE: mov         dword ptr fs:[00000000h],esp
+  004011C5: push        ecx
+  004011C6: push        esi
+  004011C7: mov         esi,ecx
+  004011C9: mov         dword ptr [esp+4],esi
+  004011CD: lea         ecx,[esi+000000E8h]
+  004011D3: mov         dword ptr [esp+10h],2
+  004011DB: call        00401D76
+  004011E0: lea         ecx,[esi+000000A4h]
+  004011E6: mov         byte ptr [esp+10h],1
+  004011EB: call        00401D70
+  004011F0: lea         ecx,[esi+64h]
+  004011F3: mov         byte ptr [esp+10h],0
+  004011F8: call        00401D6A
+  004011FD: mov         ecx,esi
+  004011FF: mov         dword ptr [esp+10h],0FFFFFFFFh
+  00401207: call        00401D64
+  0040120C: mov         ecx,dword ptr [esp+8]
+  00401210: pop         esi
+  00401211: mov         dword ptr fs:[00000000h],ecx
+  00401218: add         esp,10h
+  0040121B: ret
+  0040121C: nop
+  0040121D: nop
+  0040121E: nop
+  0040121F: nop
+  00401220: push        esi
+  00401221: mov         esi,ecx
+  00401223: call        00401D94
+  00401228: mov         eax,dword ptr [esi+000000C4h]
+  0040122E: pop         esi
+  0040122F: ret
+  00401230: ret         4
+  00401233: nop
+  00401234: nop
+  00401235: nop
+  00401236: nop
+  00401237: nop
+  00401238: nop
+  00401239: nop
+  0040123A: nop
+  0040123B: nop
+  0040123C: nop
+  0040123D: nop
+  0040123E: nop
+  0040123F: nop
+  00401240: ret
+  00401241: nop
+  00401242: nop
+  00401243: nop
+  00401244: nop
+  00401245: nop
+  00401246: nop
+  00401247: nop
+  00401248: nop
+  00401249: nop
+  0040124A: nop
+  0040124B: nop
+  0040124C: nop
+  0040124D: nop
+  0040124E: nop
+  0040124F: nop
+  00401250: call        00401260
+  00401255: jmp         00401270
+  0040125A: nop
+  0040125B: nop
+  0040125C: nop
+  0040125D: nop
+  0040125E: nop
+  0040125F: nop
+  00401260: mov         ecx,404210h
+  00401265: jmp         00401B00
+  0040126A: nop
+  0040126B: nop
+  0040126C: nop
+  0040126D: nop
+  0040126E: nop
+  0040126F: nop
+  00401270: push        401280h
+  00401275: call        00401F8E
+  0040127A: pop         ecx
+  0040127B: ret
+  0040127C: nop
+  0040127D: nop
+  0040127E: nop
+  0040127F: nop
+  00401280: mov         ecx,404210h
+  00401285: jmp         00401B30
+  0040128A: nop
+  0040128B: nop
+  0040128C: nop
+  0040128D: nop
+  0040128E: nop
+  0040128F: nop
+  00401290: push        0FFFFFFFFh
+  00401292: push        40223Fh
+  00401297: mov         eax,dword ptr fs:[00000000h]
+  0040129D: push        eax
+  0040129E: mov         dword ptr fs:[00000000h],esp
+  004012A5: push        ecx
+  004012A6: mov         eax,dword ptr [esp+14h]
+  004012AA: push        esi
+  004012AB: push        edi
+  004012AC: mov         esi,ecx
+  004012AE: push        eax
+  004012AF: push        66h
+  004012B1: mov         dword ptr [esp+10h],esi
+  004012B5: call        00401E90
+  004012BA: lea         edi,[esi+64h]
+  004012BD: mov         dword ptr [esp+14h],0
+  004012C5: mov         ecx,edi
+  004012C7: call        00401E8A
+  004012CC: mov         dword ptr [edi],403554h
+  004012D2: lea         edi,[esi+000000A4h]
+  004012D8: mov         byte ptr [esp+14h],1
+  004012DD: mov         ecx,edi
+  004012DF: call        00401E8A
+  004012E4: mov         dword ptr [edi],403490h
+  004012EA: lea         ecx,[esi+000000E8h]
+  004012F0: mov         byte ptr [esp+14h],2
+  004012F5: call        00401E84
+  004012FA: mov         byte ptr [esp+14h],3
+  004012FF: mov         dword ptr [esi],4033B8h
+  00401305: call        00401E7E
+  0040130A: push        80h
+  0040130F: push        0Eh
+  00401311: push        80h
+  00401316: call        00401E78
+  0040131B: push        eax
+  0040131C: call        dword ptr ds:[0040327Ch]
+  00401322: mov         ecx,dword ptr [esp+0Ch]
+  00401326: mov         dword ptr [esi+000000E4h],eax
+  0040132C: mov         eax,esi
+  0040132E: pop         edi
+  0040132F: pop         esi
+  00401330: mov         dword ptr fs:[00000000h],ecx
+  00401337: add         esp,10h
+  0040133A: ret         4
+  0040133D: nop
+  0040133E: nop
+  0040133F: nop
+  00401340: push        esi
+  00401341: mov         esi,ecx
+  00401343: call        004011B0
+  00401348: test        byte ptr [esp+8],1
+  0040134D: je          00401358
+  0040134F: push        esi
+  00401350: call        00401D58
+  00401355: add         esp,4
+  00401358: mov         eax,esi
+  0040135A: pop         esi
+  0040135B: ret         4
+  0040135E: nop
+  0040135F: nop
+  00401360: push        esi
+  00401361: mov         esi,ecx
+  00401363: push        edi
+  00401364: mov         edi,dword ptr [esp+0Ch]
+  00401368: lea         eax,[esi+64h]
+  0040136B: push        eax
+  0040136C: push        3EAh
+  00401371: push        edi
+  00401372: call        00401E96
+  00401377: add         esi,0A4h
+  0040137D: push        esi
+  0040137E: push        3ECh
+  00401383: push        edi
+  00401384: call        00401E96
+  00401389: pop         edi
+  0040138A: pop         esi
+  0040138B: ret         4
+  0040138E: nop
+  0040138F: nop
+  00401390: mov         eax,dword ptr ds:[0040316Ch]
+  00401395: ret
+  00401396: nop
+  00401397: nop
+  00401398: nop
+  00401399: nop
+  0040139A: nop
+  0040139B: nop
+  0040139C: nop
+  0040139D: nop
+  0040139E: nop
+  0040139F: nop
+  004013A0: mov         eax,403368h
+  004013A5: ret
+  004013A6: nop
+  004013A7: nop
+  004013A8: nop
+  004013A9: nop
+  004013AA: nop
+  004013AB: nop
+  004013AC: nop
+  004013AD: nop
+  004013AE: nop
+  004013AF: nop
+  004013B0: sub         esp,30h
+  004013B3: push        esi
+  004013B4: push        edi
+  004013B5: mov         esi,ecx
+  004013B7: call        00401EAE
+  004013BC: mov         eax,dword ptr [esi+000000E4h]
+  004013C2: mov         ecx,dword ptr [esi+20h]
+  004013C5: mov         edi,dword ptr ds:[00403268h]
+  004013CB: push        eax
+  004013CC: push        1
+  004013CE: push        80h
+  004013D3: push        ecx
+  004013D4: call        edi
+  004013D6: mov         edx,dword ptr [esi+000000E4h]
+  004013DC: mov         eax,dword ptr [esi+20h]
+  004013DF: push        edx
+  004013E0: push        0
+  004013E2: push        80h
+  004013E7: push        eax
+  004013E8: call        edi
+  004013EA: cmp         dword ptr [esi+000000ECh],1
+  004013F1: je          0040147D
+  004013F7: push        ebx
+  004013F8: push        1
+  004013FA: mov         ecx,esi
+  004013FC: call        00401EA8
+  00401401: mov         edx,dword ptr [esi+00000084h]
+  00401407: mov         ebx,dword ptr ds:[00403264h]
+  0040140D: lea         ecx,[esp+2Ch]
+  00401411: mov         edi,eax
+  00401413: push        ecx
+  00401414: push        edx
+  00401415: call        ebx
+  00401417: mov         ecx,dword ptr [esi+20h]
+  0040141A: lea         eax,[esp+0Ch]
+  0040141E: push        eax
+  0040141F: push        ecx
+  00401420: call        dword ptr ds:[00403280h]
+  00401426: mov         eax,dword ptr [edi+20h]
+  00401429: lea         edx,[esp+1Ch]
+  0040142D: push        edx
+  0040142E: push        eax
+  0040142F: call        ebx
+  00401431: mov         eax,dword ptr [esp+14h]
+  00401435: mov         ebx,dword ptr [esp+24h]
+  00401439: mov         ecx,dword ptr [esp+38h]
+  0040143D: mov         edx,dword ptr [esp+0Ch]
+  00401441: push        45h
+  00401443: push        0
+  00401445: push        0
+  00401447: sub         eax,ebx
+  00401449: push        ecx
+  0040144A: mov         ecx,dword ptr [esp+2Ch]
+  0040144E: sub         eax,edx
+  00401450: add         eax,ecx
+  00401452: mov         ecx,edi
+  00401454: cdq
+  00401455: sub         eax,edx
+  00401457: sar         eax,1
+  00401459: push        eax
+  0040145A: push        0
+  0040145C: call        00401EA2
+  00401461: push        1
+  00401463: mov         ecx,edi
+  00401465: call        00401E9C
+  0040146A: push        2
+  0040146C: mov         ecx,esi
+  0040146E: call        00401EA8
+  00401473: push        0
+  00401475: mov         ecx,eax
+  00401477: call        00401E9C
+  0040147C: pop         ebx
+  0040147D: mov         ecx,esi
+  0040147F: call        00401560
+  00401484: pop         edi
+  00401485: mov         eax,1
+  0040148A: pop         esi
+  0040148B: add         esp,30h
+  0040148E: ret
+  0040148F: nop
+  00401490: sub         esp,64h
+  00401493: push        esi
+  00401494: mov         esi,ecx
+  00401496: mov         eax,dword ptr [esi+20h]
+  00401499: push        eax
+  0040149A: call        dword ptr ds:[00403274h]
+  004014A0: test        eax,eax
+  004014A2: je          0040153A
+  004014A8: push        ebx
+  004014A9: push        edi
+  004014AA: push        esi
+  004014AB: lea         ecx,[esp+20h]
+  004014AF: call        00401EC0
+  004014B4: mov         edi,dword ptr [esp+20h]
+  004014B8: lea         eax,[esp+1Ch]
+  004014BC: mov         ecx,dword ptr [esi+20h]
+  004014BF: push        0
+  004014C1: neg         eax
+  004014C3: sbb         eax,eax
+  004014C5: and         eax,edi
+  004014C7: push        eax
+  004014C8: push        27h
+  004014CA: push        ecx
+  004014CB: call        dword ptr ds:[00403268h]
+  004014D1: mov         edi,dword ptr ds:[00403270h]
+  004014D7: push        0Bh
+  004014D9: call        edi
+  004014DB: push        0Ch
+  004014DD: mov         ebx,eax
+  004014DF: call        edi
+  004014E1: mov         edi,eax
+  004014E3: mov         eax,dword ptr [esi+20h]
+  004014E6: lea         edx,[esp+0Ch]
+  004014EA: push        edx
+  004014EB: push        eax
+  004014EC: call        dword ptr ds:[00403280h]
+  004014F2: mov         ecx,dword ptr [esi+000000E4h]
+  004014F8: mov         eax,dword ptr [esp+18h]
+  004014FC: push        ecx
+  004014FD: mov         ecx,dword ptr [esp+14h]
+  00401501: sub         eax,ecx
+  00401503: sub         eax,edi
+  00401505: inc         eax
+  00401506: cdq
+  00401507: sub         eax,edx
+  00401509: mov         edx,dword ptr [esp+10h]
+  0040150D: sar         eax,1
+  0040150F: push        eax
+  00401510: mov         eax,dword ptr [esp+1Ch]
+  00401514: sub         eax,edx
+  00401516: sub         eax,ebx
+  00401518: inc         eax
+  00401519: cdq
+  0040151A: sub         eax,edx
+  0040151C: mov         edx,dword ptr [esp+28h]
+  00401520: sar         eax,1
+  00401522: push        eax
+  00401523: push        edx
+  00401524: call        dword ptr ds:[0040326Ch]
+  0040152A: lea         ecx,[esp+1Ch]
+  0040152E: call        00401EBA
+  00401533: pop         edi
+  00401534: pop         ebx
+  00401535: pop         esi
+  00401536: add         esp,64h
+  00401539: ret
+  0040153A: mov         ecx,esi
+  0040153C: call        00401EB4
+  00401541: pop         esi
+  00401542: add         esp,64h
+  00401545: ret
+  00401546: nop
+  00401547: nop
+  00401548: nop
+  00401549: nop
+  0040154A: nop
+  0040154B: nop
+  0040154C: nop
+  0040154D: nop
+  0040154E: nop
+  0040154F: nop
+  00401550: mov         eax,dword ptr [ecx+000000E4h]
+  00401556: ret
+  00401557: nop
+  00401558: nop
+  00401559: nop
+  0040155A: nop
+  0040155B: nop
+  0040155C: nop
+  0040155D: nop
+  0040155E: nop
+  0040155F: nop
+  00401560: mov         eax,dword ptr fs:[00000000h]
+  00401566: push        0FFFFFFFFh
+  00401568: push        402287h
+  0040156D: push        eax
+  0040156E: mov         dword ptr fs:[00000000h],esp
+  00401575: sub         esp,0B4h
+  0040157B: push        ebx
+  0040157C: push        ebp
+  0040157D: push        esi
+  0040157E: push        edi
+  0040157F: mov         edi,dword ptr ds:[0040300Ch]
+  00401585: mov         ebp,ecx
+  00401587: push        404114h
+  0040158C: call        edi
+  0040158E: xor         ebx,ebx
+  00401590: mov         dword ptr ds:[00404228h],eax
+  00401595: cmp         eax,ebx
+  00401597: jne         004015AC
+  00401599: push        ebx
+  0040159A: push        ebx
+  0040159B: push        404108h
+  004015A0: mov         ecx,ebp
+  004015A2: call        00401F2C
+  004015A7: jmp         00401941
+  004015AC: mov         esi,dword ptr ds:[00403000h]
+  004015B2: push        4040F8h
+  004015B7: push        eax
+  004015B8: call        esi
+  004015BA: cmp         eax,ebx
+  004015BC: mov         dword ptr ds:[00404220h],eax
+  004015C1: jne         004015D6
+  004015C3: push        ebx
+  004015C4: push        ebx
+  004015C5: push        4040E4h
+  004015CA: mov         ecx,ebp
+  004015CC: call        00401F2C
+  004015D1: jmp         00401941
+  004015D6: mov         eax,dword ptr ds:[00404228h]
+  004015DB: push        4040D4h
+  004015E0: push        eax
+  004015E1: call        esi
+  004015E3: cmp         eax,ebx
+  004015E5: mov         dword ptr ds:[0040421Ch],eax
+  004015EA: jne         004015FF
+  004015EC: push        ebx
+  004015ED: push        ebx
+  004015EE: push        4040C0h
+  004015F3: mov         ecx,ebp
+  004015F5: call        00401F2C
+  004015FA: jmp         00401941
+  004015FF: push        404098h
+  00401604: call        edi
+  00401606: cmp         eax,ebx
+  00401608: mov         dword ptr ds:[00404224h],eax
+  0040160D: jne         00401622
+  0040160F: push        ebx
+  00401610: push        ebx
+  00401611: push        404088h
+  00401616: mov         ecx,ebp
+  00401618: call        00401F2C
+  0040161D: jmp         00401941
+  00401622: push        404074h
+  00401627: push        eax
+  00401628: call        esi
+  0040162A: cmp         eax,ebx
+  0040162C: mov         dword ptr ds:[00404218h],eax
+  00401631: jne         00401646
+  00401633: push        ebx
+  00401634: push        ebx
+  00401635: push        40405Ch
+  0040163A: mov         ecx,ebp
+  0040163C: call        00401F2C
+  00401641: jmp         00401941
+  00401646: push        6
+  00401648: push        404210h
+  0040164D: call        eax
+  0040164F: mov         edx,dword ptr ds:[00404214h]
+  00401655: mov         eax,404210h
+  0040165A: mov         ecx,dword ptr [ebp+000000C4h]
+  00401660: add         esp,8
+  00401663: neg         eax
+  00401665: mov         esi,dword ptr ds:[00403268h]
+  0040166B: push        1
+  0040166D: sbb         eax,eax
+  0040166F: and         eax,edx
+  00401671: push        eax
+  00401672: push        30h
+  00401674: push        ecx
+  00401675: call        esi
+  00401677: mov         edi,dword ptr ds:[00404214h]
+  0040167D: mov         eax,404210h
+  00401682: mov         edx,dword ptr [ebp+00000084h]
+  00401688: push        1
+  0040168A: neg         eax
+  0040168C: sbb         eax,eax
+  0040168E: and         eax,edi
+  00401690: push        eax
+  00401691: push        30h
+  00401693: push        edx
+  00401694: call        esi
+  00401696: lea         ecx,[esp+20h]
+  0040169A: call        00401F26
+  0040169F: mov         eax,dword ptr [ebp+000000E8h]
+  004016A5: mov         dword ptr [esp+000000CCh],ebx
+  004016AC: cmp         byte ptr [eax],0
+  004016AF: je          004016BB
+  004016B1: mov         ecx,eax
+  004016B3: push        ecx
+  004016B4: push        404058h
+  004016B9: jmp         004016DA
+  004016BB: lea         eax,[esp+34h]
+  004016BF: push        eax
+  004016C0: push        ebx
+  004016C1: push        404050h
+  004016C6: push        ebx
+  004016C7: call        dword ptr ds:[0040421Ch]
+  004016CD: add         esp,10h
+  004016D0: lea         ecx,[esp+34h]
+  004016D4: push        ecx
+  004016D5: push        404040h
+  004016DA: lea         edx,[esp+4Ch]
+  004016DE: push        edx
+  004016DF: call        dword ptr ds:[00403248h]
+  004016E5: add         esp,0Ch
+  004016E8: lea         eax,[esp+44h]
+  004016EC: lea         ecx,[esp+20h]
+  004016F0: push        ebx
+  004016F1: push        4000h
+  004016F6: push        eax
+  004016F7: call        00401F20
+  004016FC: test        eax,eax
+  004016FE: jne         00401727
+  00401700: push        ebx
+  00401701: push        ebx
+  00401702: push        404034h
+  00401707: mov         ecx,ebp
+  00401709: call        00401F2C
+  0040170E: lea         ecx,[esp+20h]
+  00401712: mov         dword ptr [esp+000000CCh],0FFFFFFFFh
+  0040171D: call        00401F1A
+  00401722: jmp         00401941
+  00401727: lea         ecx,[esp+10h]
+  0040172B: call        00401E84
+  00401730: lea         ecx,[esp+14h]
+  00401734: mov         byte ptr [esp+000000CCh],1
+  0040173C: call        00401E84
+  00401741: lea         ecx,[esp+44h]
+  00401745: mov         byte ptr [esp+000000CCh],2
+  0040174D: push        ecx
+  0040174E: push        ebx
+  0040174F: push        40402Ch
+  00401754: push        ebx
+  00401755: call        dword ptr ds:[0040421Ch]
+  0040175B: add         esp,10h
+  0040175E: lea         ecx,[esp+14h]
+  00401762: push        40h
+  00401764: call        00401F14
+  00401769: lea         edx,[esp+44h]
+  0040176D: lea         ecx,[esp+14h]
+  00401771: push        edx
+  00401772: call        00401F0E
+  00401777: lea         eax,[esp+10h]
+  0040177B: lea         ecx,[esp+20h]
+  0040177F: push        eax
+  00401780: call        00401F08
+  00401785: test        eax,eax
+  00401787: je          004018F9
+  0040178D: mov         esi,dword ptr ds:[0040324Ch]
+  00401793: mov         ecx,dword ptr [esp+14h]
+  00401797: mov         edx,dword ptr [esp+10h]
+  0040179B: push        ecx
+  0040179C: push        edx
+  0040179D: call        esi
+  0040179F: add         esp,8
+  004017A2: test        eax,eax
+  004017A4: je          004017D0
+  004017A6: mov         eax,dword ptr [esp+10h]
+  004017AA: push        404020h
+  004017AF: push        eax
+  004017B0: call        esi
+  004017B2: add         esp,8
+  004017B5: test        eax,eax
+  004017B7: je          004017D0
+  004017B9: lea         ecx,[esp+10h]
+  004017BD: push        ecx
+  004017BE: lea         ecx,[esp+24h]
+  004017C2: call        00401F08
+  004017C7: test        eax,eax
+  004017C9: jne         00401793
+  004017CB: jmp         004018F9
+  004017D0: lea         ecx,[esp+10h]
+  004017D4: call        00401F02
+  004017D9: lea         edx,[esp+10h]
+  004017DD: lea         ecx,[esp+20h]
+  004017E1: push        edx
+  004017E2: call        00401F08
+  004017E7: test        eax,eax
+  004017E9: je          004018F9
+  004017EF: mov         eax,dword ptr [esp+10h]
+  004017F3: cmp         byte ptr [eax],40h
+  004017F6: je          004018F9
+  004017FC: lea         ecx,[esp+10h]
+  00401800: call        00401EFC
+  00401805: mov         eax,dword ptr [esp+10h]
+  00401809: cmp         byte ptr [eax],3Bh
+  0040180C: je          004018DA
+  00401812: mov         ecx,dword ptr [eax-8]
+  00401815: test        ecx,ecx
+  00401817: jle         004018DA
+  0040181D: lea         ecx,[esp+18h]
+  00401821: call        00401E84
+  00401826: push        0
+  00401828: lea         ecx,[esp+14h]
+  0040182C: mov         byte ptr [esp+000000D0h],3
+  00401834: call        00401EF6
+  00401839: push        eax
+  0040183A: call        dword ptr ds:[00403250h]
+  00401840: add         esp,4
+  00401843: lea         ecx,[esp+10h]
+  00401847: mov         edi,eax
+  00401849: push        2Ch
+  0040184B: call        00401EF0
+  00401850: inc         eax
+  00401851: lea         ecx,[esp+1Ch]
+  00401855: push        eax
+  00401856: push        ecx
+  00401857: lea         ecx,[esp+18h]
+  0040185B: call        00401EEA
+  00401860: push        eax
+  00401861: lea         ecx,[esp+1Ch]
+  00401865: mov         byte ptr [esp+000000D0h],4
+  0040186D: call        00401EE4
+  00401872: lea         ecx,[esp+1Ch]
+  00401876: mov         byte ptr [esp+000000CCh],3
+  0040187E: call        00401D76
+  00401883: test        edi,edi
+  00401885: jle         004018BC
+  00401887: mov         edx,dword ptr [esp+18h]
+  0040188B: push        0
+  0040188D: push        0
+  0040188F: push        0
+  00401891: push        0
+  00401893: lea         esi,[ebp+000000A4h]
+  00401899: push        edx
+  0040189A: push        ebx
+  0040189B: push        1
+  0040189D: mov         ecx,esi
+  0040189F: call        00401EDE
+  004018A4: push        edi
+  004018A5: push        0
+  004018A7: push        0
+  004018A9: push        0
+  004018AB: push        0
+  004018AD: push        4
+  004018AF: push        0
+  004018B1: push        ebx
+  004018B2: mov         ecx,esi
+  004018B4: call        00401ED8
+  004018B9: inc         ebx
+  004018BA: jmp         004018C9
+  004018BC: mov         eax,dword ptr [esp+18h]
+  004018C0: lea         ecx,[ebp+64h]
+  004018C3: push        eax
+  004018C4: call        00401ED2
+  004018C9: lea         ecx,[esp+18h]
+  004018CD: mov         byte ptr [esp+000000CCh],2
+  004018D5: call        00401D76
+  004018DA: lea         ecx,[esp+10h]
+  004018DE: call        00401F02
+  004018E3: lea         ecx,[esp+10h]
+  004018E7: push        ecx
+  004018E8: lea         ecx,[esp+24h]
+  004018EC: call        00401F08
+  004018F1: test        eax,eax
+  004018F3: jne         004017EF
+  004018F9: lea         ecx,[esp+14h]
+  004018FD: mov         byte ptr [esp+000000CCh],1
+  00401905: call        00401D76
+  0040190A: lea         ecx,[esp+10h]
+  0040190E: mov         byte ptr [esp+000000CCh],0
+  00401916: call        00401D76
+  0040191B: lea         ecx,[esp+20h]
+  0040191F: call        00401ECC
+  00401924: lea         ecx,[esp+20h]
+  00401928: mov         dword ptr [esp+000000CCh],0FFFFFFFFh
+  00401933: call        00401F1A
+  00401938: push        0
+  0040193A: mov         ecx,ebp
+  0040193C: call        00401EC6
+  00401941: mov         ecx,dword ptr [esp+000000C4h]
+  00401948: pop         edi
+  00401949: pop         esi
+  0040194A: pop         ebp
+  0040194B: pop         ebx
+  0040194C: mov         dword ptr fs:[00000000h],ecx
+  00401953: add         esp,0C0h
+  00401959: ret
+  0040195A: nop
+  0040195B: nop
+  0040195C: nop
+  0040195D: nop
+  0040195E: nop
+  0040195F: nop
+  00401960: push        esi
+  00401961: mov         esi,ecx
+  00401963: push        0
+  00401965: push        0
+  00401967: mov         eax,dword ptr [esi+000000C4h]
+  0040196D: push        1042h
+  00401972: push        eax
+  00401973: call        dword ptr ds:[00403268h]
+  00401979: push        eax
+  0040197A: lea         ecx,[esi+000000A4h]
+  00401980: call        00401F38
+  00401985: mov         ecx,esi
+  00401987: mov         dword ptr [esi+60h],eax
+  0040198A: call        00401F32
+  0040198F: pop         esi
+  00401990: ret
+  00401991: nop
+  00401992: nop
+  00401993: nop
+  00401994: nop
+  00401995: nop
+  00401996: nop
+  00401997: nop
+  00401998: nop
+  00401999: nop
+  0040199A: nop
+  0040199B: nop
+  0040199C: nop
+  0040199D: nop
+  0040199E: nop
+  0040199F: nop
+  004019A0: jmp         00401F3E
+  004019A5: nop
+  004019A6: nop
+  004019A7: nop
+  004019A8: nop
+  004019A9: nop
+  004019AA: nop
+  004019AB: nop
+  004019AC: nop
+  004019AD: nop
+  004019AE: nop
+  004019AF: nop
+  004019B0: push        0FFFFFFFFh
+  004019B2: push        4022A8h
+  004019B7: mov         eax,dword ptr fs:[00000000h]
+  004019BD: push        eax
+  004019BE: mov         dword ptr fs:[00000000h],esp
+  004019C5: sub         esp,0C0h
+  004019CB: push        ebx
+  004019CC: push        esi
+  004019CD: push        edi
+  004019CE: mov         ebx,ecx
+  004019D0: mov         edi,dword ptr [esp+000000DCh]
+  004019D7: xor         eax,eax
+  004019D9: or          ecx,0FFFFFFFFh
+  004019DC: mov         dword ptr [ebx+000000ECh],eax
+  004019E2: repne scas  byte ptr es:[edi]
+  004019E4: not         ecx
+  004019E6: sub         edi,ecx
+  004019E8: mov         dword ptr [esp+000000D4h],eax
+  004019EF: lea         edx,[esp+4Ch]
+  004019F3: mov         eax,ecx
+  004019F5: mov         esi,edi
+  004019F7: mov         edi,edx
+  004019F9: shr         ecx,2
+  004019FC: rep movs    dword ptr es:[edi],dword ptr [esi]
+  004019FE: mov         ecx,eax
+  00401A00: lea         edx,[esp+4Ch]
+  00401A04: and         ecx,3
+  00401A07: rep movs    byte ptr es:[edi],byte ptr [esi]
+  00401A09: lea         ecx,[esp+0Ch]
+  00401A0D: push        ecx
+  00401A0E: push        edx
+  00401A0F: mov         ecx,ebx
+  00401A11: call        00401A80
+  00401A16: cmp         eax,1
+  00401A19: jle         00401A33
+  00401A1B: mov         eax,dword ptr [esp+10h]
+  00401A1F: mov         al,byte ptr [eax]
+  00401A21: cmp         al,63h
+  00401A23: je          00401A29
+  00401A25: cmp         al,43h
+  00401A27: jne         00401A33
+  00401A29: mov         dword ptr [ebx+000000ECh],1
+  00401A33: mov         ecx,dword ptr [esp+0Ch]
+  00401A37: push        ecx
+  00401A38: lea         ecx,[ebx+000000E8h]
+  00401A3E: call        00401F44
+  00401A43: lea         ecx,[esp+000000DCh]
+  00401A4A: mov         dword ptr [esp+000000D4h],0FFFFFFFFh
+  00401A55: call        00401D76
+  00401A5A: mov         ecx,dword ptr [esp+000000CCh]
+  00401A61: pop         edi
+  00401A62: pop         esi
+  00401A63: pop         ebx
+  00401A64: mov         dword ptr fs:[00000000h],ecx
+  00401A6B: add         esp,0CCh
+  00401A71: ret         4
+  00401A74: nop
+  00401A75: nop
+  00401A76: nop
+  00401A77: nop
+  00401A78: nop
+  00401A79: nop
+  00401A7A: nop
+  00401A7B: nop
+  00401A7C: nop
+  00401A7D: nop
+  00401A7E: nop
+  00401A7F: nop
+  00401A80: push        esi
+  00401A81: mov         esi,dword ptr [esp+8]
+  00401A85: xor         edx,edx
+  00401A87: xor         eax,eax
+  00401A89: cmp         byte ptr [esi],0
+  00401A8C: je          00401AEC
+  00401A8E: push        ebx
+  00401A8F: push        ebp
+  00401A90: mov         ebp,dword ptr [esp+14h]
+  00401A94: push        edi
+  00401A95: mov         edi,ebp
+  00401A97: mov         bl,byte ptr [edx+esi]
+  00401A9A: lea         ecx,[edx+esi]
+  00401A9D: cmp         bl,22h
+  00401AA0: je          00401AD3
+  00401AA2: cmp         bl,20h
+  00401AA5: je          00401AD3
+  00401AA7: cmp         bl,9
+  00401AAA: je          00401AD3
+  00401AAC: mov         dword ptr [edi],ecx
+  00401AAE: mov         cl,byte ptr [ecx]
+  00401AB0: inc         eax
+  00401AB1: add         edi,4
+  00401AB4: cmp         cl,22h
+  00401AB7: je          00401AD7
+  00401AB9: cmp         cl,20h
+  00401ABC: je          00401AD7
+  00401ABE: cmp         cl,9
+  00401AC1: je          00401AD7
+  00401AC3: mov         cl,byte ptr [edx+esi+1]
+  00401AC7: inc         edx
+  00401AC8: test        cl,cl
+  00401ACA: je          00401AD7
+  00401ACC: cmp         cl,22h
+  00401ACF: jne         00401AB9
+  00401AD1: jmp         00401AD7
+  00401AD3: mov         byte ptr [ecx],0
+  00401AD6: inc         edx
+  00401AD7: cmp         byte ptr [edx+esi],0
+  00401ADB: jne         00401A97
+  00401ADD: mov         dword ptr [ebp+eax*4],0
+  00401AE5: pop         edi
+  00401AE6: pop         ebp
+  00401AE7: pop         ebx
+  00401AE8: pop         esi
+  00401AE9: ret         8
+  00401AEC: mov         ecx,dword ptr [esp+0Ch]
+  00401AF0: pop         esi
+  00401AF1: mov         dword ptr [ecx+eax*4],0
+  00401AF8: ret         8
+  00401AFB: nop
+  00401AFC: nop
+  00401AFD: nop
+  00401AFE: nop
+  00401AFF: nop
+  00401B00: mov         eax,ecx
+  00401B02: mov         dword ptr [eax+4],0
+  00401B09: mov         dword ptr [eax],403614h
+  00401B0F: ret
+  00401B10: push        esi
+  00401B11: mov         esi,ecx
+  00401B13: call        00401B30
+  00401B18: test        byte ptr [esp+8],1
+  00401B1D: je          00401B28
+  00401B1F: push        esi
+  00401B20: call        00401D58
+  00401B25: add         esp,4
+  00401B28: mov         eax,esi
+  00401B2A: pop         esi
+  00401B2B: ret         4
+  00401B2E: nop
+  00401B2F: nop
+  00401B30: push        0FFFFFFFFh
+  00401B32: push        4022C8h
+  00401B37: mov         eax,dword ptr fs:[00000000h]
+  00401B3D: push        eax
+  00401B3E: mov         dword ptr fs:[00000000h],esp
+  00401B45: push        ecx
+  00401B46: push        esi
+  00401B47: mov         esi,ecx
+  00401B49: mov         dword ptr [esp+4],esi
+  00401B4D: mov         dword ptr [esi],40363Ch
+  00401B53: mov         dword ptr [esp+10h],0
+  00401B5B: call        00401F5C
+  00401B60: mov         ecx,dword ptr [esp+8]
+  00401B64: mov         dword ptr [esi],403628h
+  00401B6A: pop         esi
+  00401B6B: mov         dword ptr fs:[00000000h],ecx
+  00401B72: add         esp,10h
+  00401B75: ret
+  00401B76: nop
+  00401B77: nop
+  00401B78: nop
+  00401B79: nop
+  00401B7A: nop
+  00401B7B: nop
+  00401B7C: nop
+  00401B7D: nop
+  00401B7E: nop
+  00401B7F: nop
+  00401B80: mov         al,byte ptr [esp+4]
+  00401B84: push        esi
+  00401B85: mov         esi,ecx
+  00401B87: test        al,1
+  00401B89: mov         dword ptr [esi],403628h
+  00401B8F: je          00401B9A
+  00401B91: push        esi
+  00401B92: call        00401D58
+  00401B97: add         esp,4
+  00401B9A: mov         eax,esi
+  00401B9C: pop         esi
+  00401B9D: ret         4
+  00401BA0: mov         dword ptr [ecx],403628h
+  00401BA6: ret
+  00401BA7: nop
+  00401BA8: nop
+  00401BA9: nop
+  00401BAA: nop
+  00401BAB: nop
+  00401BAC: nop
+  00401BAD: nop
+  00401BAE: nop
+  00401BAF: nop
+  00401BB0: push        esi
+  00401BB1: mov         esi,ecx
+  00401BB3: call        00401BD0
+  00401BB8: test        byte ptr [esp+8],1
+  00401BBD: je          00401BC8
+  00401BBF: push        esi
+  00401BC0: call        00401D58
+  00401BC5: add         esp,4
+  00401BC8: mov         eax,esi
+  00401BCA: pop         esi
+  00401BCB: ret         4
+  00401BCE: nop
+  00401BCF: nop
+  00401BD0: push        0FFFFFFFFh
+  00401BD2: push        4022E8h
+  00401BD7: mov         eax,dword ptr fs:[00000000h]
+  00401BDD: push        eax
+  00401BDE: mov         dword ptr fs:[00000000h],esp
+  00401BE5: push        ecx
+  00401BE6: push        esi
+  00401BE7: mov         esi,ecx
+  00401BE9: mov         dword ptr [esp+4],esi
+  00401BED: mov         dword ptr [esi],40363Ch
+  00401BF3: mov         dword ptr [esp+10h],0
+  00401BFB: call        00401F5C
+  00401C00: mov         ecx,dword ptr [esp+8]
+  00401C04: mov         dword ptr [esi],403628h
+  00401C0A: pop         esi
+  00401C0B: mov         dword ptr fs:[00000000h],ecx
+  00401C12: add         esp,10h
+  00401C15: ret
+  00401C16: nop
+  00401C17: nop
+  00401C18: nop
+  00401C19: nop
+  00401C1A: nop
+  00401C1B: nop
+  00401C1C: nop
+  00401C1D: nop
+  00401C1E: nop
+  00401C1F: nop
+  00401C20: mov         eax,dword ptr [ecx+20h]
+  00401C23: push        0
+  00401C25: push        eax
+  00401C26: call        dword ptr ds:[00403278h]
+  00401C2C: ret
+  00401C2D: nop
+  00401C2E: nop
+  00401C2F: nop
+  00401C30: mov         eax,dword ptr [ecx+20h]
+  00401C33: push        1
+  00401C35: push        eax
+  00401C36: call        dword ptr ds:[00403278h]
+  00401C3C: ret
+  00401C3D: nop
+  00401C3E: nop
+  00401C3F: nop
+  00401C40: push        esi
+  00401C41: mov         esi,ecx
+  00401C43: call        00401D6A
+  00401C48: test        byte ptr [esp+8],1
+  00401C4D: je          00401C58
+  00401C4F: push        esi
+  00401C50: call        00401D58
+  00401C55: add         esp,4
+  00401C58: mov         eax,esi
+  00401C5A: pop         esi
+  00401C5B: ret         4
+  00401C5E: nop
+  00401C5F: nop
+  00401C60: push        esi
+  00401C61: mov         esi,ecx
+  00401C63: call        00401D70
+  00401C68: test        byte ptr [esp+8],1
+  00401C6D: je          00401C78
+  00401C6F: push        esi
+  00401C70: call        00401D58
+  00401C75: add         esp,4
+  00401C78: mov         eax,esi
+  00401C7A: pop         esi
+  00401C7B: ret         4
+  00401C7E: nop
+  00401C7F: nop
+  00401C80: jmp         dword ptr ds:[00403204h]
+  00401C86: jmp         dword ptr ds:[004031F8h]
+  00401C8C: jmp         dword ptr ds:[004031F4h]
+  00401C92: jmp         dword ptr ds:[00403104h]
+  00401C98: jmp         dword ptr ds:[00403014h]
+  00401C9E: jmp         dword ptr ds:[00403018h]
+  00401CA4: jmp         dword ptr ds:[0040301Ch]
+  00401CAA: jmp         dword ptr ds:[00403020h]
+  00401CB0: jmp         dword ptr ds:[00403024h]
+  00401CB6: jmp         dword ptr ds:[00403028h]
+  00401CBC: jmp         dword ptr ds:[0040302Ch]
+  00401CC2: jmp         dword ptr ds:[00403030h]
+  00401CC8: jmp         dword ptr ds:[00403034h]
+  00401CCE: jmp         dword ptr ds:[00403038h]
+  00401CD4: jmp         dword ptr ds:[0040303Ch]
+  00401CDA: jmp         dword ptr ds:[00403040h]
+  00401CE0: jmp         dword ptr ds:[00403044h]
+  00401CE6: jmp         dword ptr ds:[00403048h]
+  00401CEC: jmp         dword ptr ds:[0040304Ch]
+  00401CF2: jmp         dword ptr ds:[00403050h]
+  00401CF8: jmp         dword ptr ds:[00403054h]
+  00401CFE: jmp         dword ptr ds:[00403058h]
+  00401D04: jmp         dword ptr ds:[0040305Ch]
+  00401D0A: jmp         dword ptr ds:[00403060h]
+  00401D10: jmp         dword ptr ds:[00403064h]
+  00401D16: jmp         dword ptr ds:[00403068h]
+  00401D1C: jmp         dword ptr ds:[0040306Ch]
+  00401D22: jmp         dword ptr ds:[00403070h]
+  00401D28: jmp         dword ptr ds:[00403074h]
+  00401D2E: jmp         dword ptr ds:[00403078h]
+  00401D34: jmp         dword ptr ds:[0040307Ch]
+  00401D3A: jmp         dword ptr ds:[00403080h]
+  00401D40: jmp         dword ptr ds:[00403084h]
+  00401D46: jmp         dword ptr ds:[00403088h]
+  00401D4C: jmp         dword ptr ds:[0040308Ch]
+  00401D52: jmp         dword ptr ds:[00403090h]
+  00401D58: jmp         dword ptr ds:[00403094h]
+  00401D5E: jmp         dword ptr ds:[00403098h]
+  00401D64: jmp         dword ptr ds:[0040309Ch]
+  00401D6A: jmp         dword ptr ds:[004030A0h]
+  00401D70: jmp         dword ptr ds:[004030A4h]
+  00401D76: jmp         dword ptr ds:[004030A8h]
+  00401D7C: jmp         dword ptr ds:[004030ACh]
+  00401D82: jmp         dword ptr ds:[004030B0h]
+  00401D88: jmp         dword ptr ds:[004030B4h]
+  00401D8E: jmp         dword ptr ds:[004030B8h]
+  00401D94: jmp         dword ptr ds:[004030BCh]
+  00401D9A: jmp         dword ptr ds:[004030C0h]
+  00401DA0: jmp         dword ptr ds:[004030C4h]
+  00401DA6: jmp         dword ptr ds:[004030C8h]
+  00401DAC: jmp         dword ptr ds:[004030CCh]
+  00401DB2: jmp         dword ptr ds:[004030D0h]
+  00401DB8: jmp         dword ptr ds:[004030D4h]
+  00401DBE: jmp         dword ptr ds:[004030D8h]
+  00401DC4: jmp         dword ptr ds:[004030DCh]
+  00401DCA: jmp         dword ptr ds:[004030E0h]
+  00401DD0: jmp         dword ptr ds:[004030E4h]
+  00401DD6: jmp         dword ptr ds:[004030E8h]
+  00401DDC: jmp         dword ptr ds:[004030ECh]
+  00401DE2: jmp         dword ptr ds:[004030F0h]
+  00401DE8: jmp         dword ptr ds:[004030F4h]
+  00401DEE: jmp         dword ptr ds:[004030F8h]
+  00401DF4: jmp         dword ptr ds:[004030FCh]
+  00401DFA: jmp         dword ptr ds:[00403100h]
+  00401E00: jmp         dword ptr ds:[00403200h]
+  00401E06: jmp         dword ptr ds:[00403108h]
+  00401E0C: jmp         dword ptr ds:[0040310Ch]
+  00401E12: jmp         dword ptr ds:[00403110h]
+  00401E18: jmp         dword ptr ds:[00403114h]
+  00401E1E: jmp         dword ptr ds:[00403118h]
+  00401E24: jmp         dword ptr ds:[0040311Ch]
+  00401E2A: jmp         dword ptr ds:[00403120h]
+  00401E30: jmp         dword ptr ds:[00403124h]
+  00401E36: jmp         dword ptr ds:[00403128h]
+  00401E3C: jmp         dword ptr ds:[0040312Ch]
+  00401E42: jmp         dword ptr ds:[00403130h]
+  00401E48: jmp         dword ptr ds:[00403134h]
+  00401E4E: jmp         dword ptr ds:[00403138h]
+  00401E54: jmp         dword ptr ds:[0040313Ch]
+  00401E5A: jmp         dword ptr ds:[00403140h]
+  00401E60: jmp         dword ptr ds:[00403144h]
+  00401E66: jmp         dword ptr ds:[00403148h]
+  00401E6C: jmp         dword ptr ds:[0040314Ch]
+  00401E72: jmp         dword ptr ds:[00403150h]
+  00401E78: jmp         dword ptr ds:[00403154h]
+  00401E7E: jmp         dword ptr ds:[00403158h]
+  00401E84: jmp         dword ptr ds:[0040315Ch]
+  00401E8A: jmp         dword ptr ds:[00403160h]
+  00401E90: jmp         dword ptr ds:[00403164h]
+  00401E96: jmp         dword ptr ds:[00403168h]
+  00401E9C: jmp         dword ptr ds:[00403170h]
+  00401EA2: jmp         dword ptr ds:[00403174h]
+  00401EA8: jmp         dword ptr ds:[00403178h]
+  00401EAE: jmp         dword ptr ds:[0040317Ch]
+  00401EB4: jmp         dword ptr ds:[00403180h]
+  00401EBA: jmp         dword ptr ds:[00403184h]
+  00401EC0: jmp         dword ptr ds:[00403188h]
+  00401EC6: jmp         dword ptr ds:[0040318Ch]
+  00401ECC: jmp         dword ptr ds:[00403190h]
+  00401ED2: jmp         dword ptr ds:[00403194h]
+  00401ED8: jmp         dword ptr ds:[00403198h]
+  00401EDE: jmp         dword ptr ds:[0040319Ch]
+  00401EE4: jmp         dword ptr ds:[004031A0h]
+  00401EEA: jmp         dword ptr ds:[004031A4h]
+  00401EF0: jmp         dword ptr ds:[004031A8h]
+  00401EF6: jmp         dword ptr ds:[004031ACh]
+  00401EFC: jmp         dword ptr ds:[004031B0h]
+  00401F02: jmp         dword ptr ds:[004031B4h]
+  00401F08: jmp         dword ptr ds:[004031B8h]
+  00401F0E: jmp         dword ptr ds:[004031BCh]
+  00401F14: jmp         dword ptr ds:[004031C0h]
+  00401F1A: jmp         dword ptr ds:[004031C4h]
+  00401F20: jmp         dword ptr ds:[004031C8h]
+  00401F26: jmp         dword ptr ds:[004031CCh]
+  00401F2C: jmp         dword ptr ds:[004031D0h]
+  00401F32: jmp         dword ptr ds:[004031D4h]
+  00401F38: jmp         dword ptr ds:[004031D8h]
+  00401F3E: jmp         dword ptr ds:[004031DCh]
+  00401F44: jmp         dword ptr ds:[004031E0h]
+  00401F4A: jmp         dword ptr ds:[004031E4h]
+  00401F50: jmp         dword ptr ds:[004031E8h]
+  00401F56: jmp         dword ptr ds:[004031ECh]
+  00401F5C: jmp         dword ptr ds:[004031F0h]
+  00401F62: cmp         dword ptr ds:[00404250h],0FFFFFFFFh
+  00401F69: jne         00401F77
+  00401F6B: push        dword ptr [esp+4]
+  00401F6F: call        dword ptr ds:[0040325Ch]
+  00401F75: pop         ecx
+  00401F76: ret
+  00401F77: push        40424Ch
+  00401F7C: push        404250h
+  00401F81: push        dword ptr [esp+0Ch]
+  00401F85: call        0040210E
+  00401F8A: add         esp,0Ch
+  00401F8D: ret
+  00401F8E: push        dword ptr [esp+4]
+  00401F92: call        00401F62
+  00401F97: neg         eax
+  00401F99: sbb         eax,eax
+  00401F9B: pop         ecx
+  00401F9C: neg         eax
+  00401F9E: dec         eax
+  00401F9F: ret
+  00401FA0: jmp         dword ptr ds:[00403254h]
+  00401FA6: int         3
+  00401FA7: int         3
+  00401FA8: int         3
+  00401FA9: int         3
+  00401FAA: int         3
+  00401FAB: int         3
+  00401FAC: int         3
+  00401FAD: int         3
+  00401FAE: int         3
+  00401FAF: int         3
+  00401FB0: push        ebp
+  00401FB1: mov         ebp,esp
+  00401FB3: push        0FFFFFFFFh
+  00401FB5: push        403650h
+  00401FBA: push        402136h
+  00401FBF: mov         eax,dword ptr fs:[00000000h]
+  00401FC5: push        eax
+  00401FC6: mov         dword ptr fs:[00000000h],esp
+  00401FCD: sub         esp,68h
+  00401FD0: push        ebx
+  00401FD1: push        esi
+  00401FD2: push        edi
+  00401FD3: mov         dword ptr [ebp-18h],esp
+  00401FD6: xor         ebx,ebx
+  00401FD8: mov         dword ptr [ebp-4],ebx
+  00401FDB: push        2
+  00401FDD: call        dword ptr ds:[00403238h]
+  00401FE3: pop         ecx
+  00401FE4: or          dword ptr ds:[0040424Ch],0FFFFFFFFh
+  00401FEB: or          dword ptr ds:[00404250h],0FFFFFFFFh
+  00401FF2: call        dword ptr ds:[00403234h]
+  00401FF8: mov         ecx,dword ptr ds:[00404240h]
+  00401FFE: mov         dword ptr [eax],ecx
+  00402000: call        dword ptr ds:[00403230h]
+  00402006: mov         ecx,dword ptr ds:[0040423Ch]
+  0040200C: mov         dword ptr [eax],ecx
+  0040200E: mov         eax,dword ptr ds:[0040322Ch]
+  00402013: mov         eax,dword ptr [eax]
+  00402015: mov         dword ptr ds:[00404248h],eax
+  0040201A: call        00402135
+  0040201F: cmp         dword ptr ds:[00404140h],ebx
+  00402025: jne         00402033
+  00402027: push        402132h
+  0040202C: call        dword ptr ds:[00403228h]
+  00402032: pop         ecx
+  00402033: call        00402120
+  00402038: push        404018h
+  0040203D: push        404014h
+  00402042: call        0040211A
+  00402047: mov         eax,dword ptr ds:[00404238h]
+  0040204C: mov         dword ptr [ebp-6Ch],eax
+  0040204F: lea         eax,[ebp-6Ch]
+  00402052: push        eax
+  00402053: push        dword ptr ds:[00404234h]
+  00402059: lea         eax,[ebp-64h]
+  0040205C: push        eax
+  0040205D: lea         eax,[ebp-70h]
+  00402060: push        eax
+  00402061: lea         eax,[ebp-60h]
+  00402064: push        eax
+  00402065: call        dword ptr ds:[00403220h]
+  0040206B: push        404010h
+  00402070: push        404000h
+  00402075: call        0040211A
+  0040207A: add         esp,24h
+  0040207D: mov         eax,dword ptr ds:[0040321Ch]
+  00402082: mov         esi,dword ptr [eax]
+  00402084: mov         dword ptr [ebp-74h],esi
+  00402087: cmp         byte ptr [esi],22h
+  0040208A: jne         004020C6
+  0040208C: inc         esi
+  0040208D: mov         dword ptr [ebp-74h],esi
+  00402090: mov         al,byte ptr [esi]
+  00402092: cmp         al,bl
+  00402094: je          0040209A
+  00402096: cmp         al,22h
+  00402098: jne         0040208C
+  0040209A: cmp         byte ptr [esi],22h
+  0040209D: jne         004020A3
+  0040209F: inc         esi
+  004020A0: mov         dword ptr [ebp-74h],esi
+  004020A3: mov         al,byte ptr [esi]
+  004020A5: cmp         al,bl
+  004020A7: je          004020AD
+  004020A9: cmp         al,20h
+  004020AB: jbe         0040209F
+  004020AD: mov         dword ptr [ebp-30h],ebx
+  004020B0: lea         eax,[ebp-5Ch]
+  004020B3: push        eax
+  004020B4: call        dword ptr ds:[00403008h]
+  004020BA: test        byte ptr [ebp-30h],1
+  004020BE: je          004020D1
+  004020C0: movzx       eax,word ptr [ebp-2Ch]
+  004020C4: jmp         004020D4
+  004020C6: cmp         byte ptr [esi],20h
+  004020C9: jbe         004020A3
+  004020CB: inc         esi
+  004020CC: mov         dword ptr [ebp-74h],esi
+  004020CF: jmp         004020C6
+  004020D1: push        0Ah
+  004020D3: pop         eax
+  004020D4: push        eax
+  004020D5: push        esi
+  004020D6: push        ebx
+  004020D7: push        ebx
+  004020D8: call        dword ptr ds:[00403004h]
+  004020DE: push        eax
+  004020DF: call        00402142
+  004020E4: mov         dword ptr [ebp-68h],eax
+  004020E7: push        eax
+  004020E8: call        dword ptr ds:[00403218h]
+  004020EE: mov         eax,dword ptr [ebp-14h]
+  004020F1: mov         ecx,dword ptr [eax]
+  004020F3: mov         ecx,dword ptr [ecx]
+  004020F5: mov         dword ptr [ebp-78h],ecx
+  004020F8: push        eax
+  004020F9: push        ecx
+  004020FA: call        00402114
+  004020FF: pop         ecx
+  00402100: pop         ecx
+  00402101: ret
+  00402102: mov         esp,dword ptr [ebp-18h]
+  00402105: push        dword ptr [ebp-78h]
+  00402108: call        dword ptr ds:[00403210h]
+  0040210E: jmp         dword ptr ds:[00403244h]
+  00402114: jmp         dword ptr ds:[00403214h]
+  0040211A: jmp         dword ptr ds:[00403224h]
+  00402120: push        30000h
+  00402125: push        10000h
+  0040212A: call        0040213C
+  0040212F: pop         ecx
+  00402130: pop         ecx
+  00402131: ret
+  00402132: xor         eax,eax
+  00402134: ret
+  00402135: ret
+  00402136: jmp         dword ptr ds:[0040323Ch]
+  0040213C: jmp         dword ptr ds:[00403240h]
+  00402142: push        dword ptr [esp+10h]
+  00402146: push        dword ptr [esp+10h]
+  0040214A: push        dword ptr [esp+10h]
+  0040214E: push        dword ptr [esp+10h]
+  00402152: call        0040219A
+  00402157: ret         10h
+  0040215A: call        00401E7E
+  0040215F: mov         ecx,dword ptr [esp+4]
+  00402163: mov         edx,dword ptr [esp+8]
+  00402167: test        ecx,ecx
+  00402169: mov         byte ptr [eax+14h],cl
+  0040216C: mov         dword ptr [eax+00001040h],edx
+  00402172: jne         0040217D
+  00402174: push        0FFFFFFFDh
+  00402176: call        dword ptr ds:[00403258h]
+  0040217C: pop         ecx
+  0040217D: push        1
+  0040217F: pop         eax
+  00402180: ret         8
+  00402183: jmp         00402188
+  00402188: push        600h
+  0040218D: push        0
+  0040218F: call        0040215A
+  00402194: mov         byte ptr ds:[00404244h],al
+  00402199: ret
+  0040219A: jmp         dword ptr ds:[00403208h]
+  004021A0: lea         ecx,[ebp+FFFFFF04h]
+  004021A6: jmp         004011B0
+  004021AB: lea         ecx,[ebp+FFFFFF04h]
+  004021B1: jmp         00401D64
+  004021B6: lea         ecx,[ebp+FFFFFF68h]
+  004021BC: jmp         00401D6A
+  004021C1: lea         ecx,[ebp-58h]
+  004021C4: jmp         00401D70
+  004021C9: mov         eax,403660h
+  004021CE: jmp         00401FA0
+  004021D3: int         3
+  004021D4: int         3
+  004021D5: int         3
+  004021D6: int         3
+  004021D7: int         3
+  004021D8: int         3
+  004021D9: int         3
+  004021DA: int         3
+  004021DB: int         3
+  004021DC: int         3
+  004021DD: int         3
+  004021DE: int         3
+  004021DF: int         3
+  004021E0: mov         ecx,dword ptr [ebp-10h]
+  004021E3: jmp         00401D64
+  004021E8: mov         ecx,dword ptr [ebp-10h]
+  004021EB: add         ecx,64h
+  004021EE: jmp         00401D6A
+  004021F3: mov         ecx,dword ptr [ebp-10h]
+  004021F6: add         ecx,0A4h
+  004021FC: jmp         00401D70
+  00402201: mov         eax,4036A0h
+  00402206: jmp         00401FA0
+  0040220B: int         3
+  0040220C: int         3
+  0040220D: int         3
+  0040220E: int         3
+  0040220F: int         3
+  00402210: mov         ecx,dword ptr [ebp-10h]
+  00402213: jmp         00401D64
+  00402218: mov         ecx,dword ptr [ebp-10h]
+  0040221B: add         ecx,64h
+  0040221E: jmp         00401D6A
+  00402223: mov         ecx,dword ptr [ebp-10h]
+  00402226: add         ecx,0A4h
+  0040222C: jmp         00401D70
+  00402231: mov         ecx,dword ptr [ebp-10h]
+  00402234: add         ecx,0E8h
+  0040223A: jmp         00401D76
+  0040223F: mov         eax,4036D8h
+  00402244: jmp         00401FA0
+  00402249: int         3
+  0040224A: int         3
+  0040224B: int         3
+  0040224C: int         3
+  0040224D: int         3
+  0040224E: int         3
+  0040224F: int         3
+  00402250: lea         ecx,[ebp+FFFFFF50h]
+  00402256: jmp         00401F1A
+  0040225B: lea         ecx,[ebp+FFFFFF40h]
+  00402261: jmp         00401D76
+  00402266: lea         ecx,[ebp+FFFFFF44h]
+  0040226C: jmp         00401D76
+  00402271: lea         ecx,[ebp+FFFFFF48h]
+  00402277: jmp         00401D76
+  0040227C: lea         ecx,[ebp+FFFFFF4Ch]
+  00402282: jmp         00401D76
+  00402287: mov         eax,403718h
+  0040228C: jmp         00401FA0
+  00402291: int         3
+  00402292: int         3
+  00402293: int         3
+  00402294: int         3
+  00402295: int         3
+  00402296: int         3
+  00402297: int         3
+  00402298: int         3
+  00402299: int         3
+  0040229A: int         3
+  0040229B: int         3
+  0040229C: int         3
+  0040229D: int         3
+  0040229E: int         3
+  0040229F: int         3
+  004022A0: lea         ecx,[ebp+4]
+  004022A3: jmp         00401D76
+  004022A8: mov         eax,403760h
+  004022AD: jmp         00401FA0
+  004022B2: int         3
+  004022B3: int         3
+  004022B4: int         3
+  004022B5: int         3
+  004022B6: int         3
+  004022B7: int         3
+  004022B8: int         3
+  004022B9: int         3
+  004022BA: int         3
+  004022BB: int         3
+  004022BC: int         3
+  004022BD: int         3
+  004022BE: int         3
+  004022BF: int         3
+  004022C0: mov         ecx,dword ptr [ebp-10h]
+  004022C3: jmp         00401BA0
+  004022C8: mov         eax,403788h
+  004022CD: jmp         00401FA0
+  004022D2: int         3
+  004022D3: int         3
+  004022D4: int         3
+  004022D5: int         3
+  004022D6: int         3
+  004022D7: int         3
+  004022D8: int         3
+  004022D9: int         3
+  004022DA: int         3
+  004022DB: int         3
+  004022DC: int         3
+  004022DD: int         3
+  004022DE: int         3
+  004022DF: int         3
+  004022E0: mov         ecx,dword ptr [ebp-10h]
+  004022E3: jmp         00401BA0
+  004022E8: mov         eax,4037B0h
+  004022ED: jmp         00401FA0
+
+  Summary
+
+        1000 .data
+        1000 .rdata
+        1000 .rsrc
+        2000 .text

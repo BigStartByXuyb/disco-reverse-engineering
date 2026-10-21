@@ -1,0 +1,136 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+!MENUKEY=ABCNUTTORQUE.SDM
+MENUKEY=BASIC.SDM
+
+NCMP #IDX_INDEXSPEED[#AXIS_DOKO_A] 0 && NSET IDX_INDEXSPEED[#AXIS_DOKO_A] 500000	
+NCMP #IDX_INDEXSPEED[#AXIS_DOKO_H] 0 && NSET IDX_INDEXSPEED[#AXIS_DOKO_H] 500000
+
+%%0 RunProc "WATER WHLCOVER OPEN3"
+
+@MAIN
+ENABLE	*01,*02,*03,*04,*05,*06,*07,*08,*09,*10
+!DISABLE	*11,*12,*13,*14,*15,*16,*17,*18,*19,*20
+DISABLE	*11,*12,*13,*14,*15,*17,*18,*19,*20
+
+DISABLE *21,*22
+ENABLE *23,*24,*25,*26,*27,*28
+DISABLE *29,*30
+DISABLE *31,*32,*33,*34,*35,*36,*37,*38
+ENABLE *39,*40,*41,*42,*43,*44
+
+ENABLE  *54,*55
+DISABLE	*56
+ENABLE	ENT
+
+@FIELD.JAPANESE
+^L000,     ,  5,  0,1260,  40,"ABC NUT TORQUE  (7.12.15)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F300,     ,100,340, 990, 175,""                                                         ,FONT4
+^L311,^F300,560,435, 485, 200,"é°ãÔÇéÊÇËïtÇØÇΩÇ‹Ç‹ÇÃé≤à⁄ìÆÇÕÅAëïíuåÃè·ÇÃå¥àˆÇ∆Ç»ÇËÇ‹Ç∑ÅB",FONT1
+^L312,^L311,560,455, 485, 200,"à⁄ìÆëOÇ…é°ãÔÇ™éÊÇËäOÇ≥ÇÍÇƒÇ¢ÇÈÇ±Ç∆ÇÅ@ïKÇ∏Ç≤ämîFÇ≠ÇæÇ≥Ç¢ÅB",FONT1
+^L313,^L312,560,475, 485, 200,""                                                          ,FONT1
+
+@FIELD.S_CHINESE
+^L000,     ,  5,  0,1260,  40,"ABCµ∂º–≈§æÿ  (7.12.15)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F300,     ,100,340, 990, 175,""                                                                       ,FONT4
+^L311,^F300,560,435, 485, 200,"‘⁄◊∞”–º–æﬂµƒ«Èøˆœ¬“∆∂Ø÷˜÷·"                              ,FONT1
+^L312,^L311,560,455, 485, 200,"ø…ƒ‹ª·µº÷¬…Ë±∏π ’œ"                                  ,FONT1
+^L313,^L312,560,475, 485, 200,"‘⁄“∆∂Ø÷Æ«∞«ÎºÏ≤Èº–æﬂ «∑Ò“—–∂œ¬",FONT1
+
+@FIELD.T_CHINESE
+^L000,     ,  5,  0,1260,  40,"ABC§Mß®ß·Øx  (7.12.15)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F300,     ,100,340, 990, 175,""                                                                       ,FONT4
+^L311,^F300,560,435, 485, 200,"¶b∏À¶≥ß®®„™∫±°™p§U≤æ∞ •D∂b"                              ,FONT1
+^L312,^L311,560,455, 485, 200,"•iØ‡∑|æ…≠P≥]≥∆¨GªŸ"                                  ,FONT1
+^L313,^L312,560,475, 485, 200,"¶b≤æ∞ §ß´eΩ–¿À¨dß®®„¨Oß_§w®¯§U",FONT1
+
+@FIELD.KOREAN
+^L000,     ,  5,  0,1260,  40,"ABC ≥ ∆Æ ≈‰≈©  (7.12.15)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F300,     ,100,340, 990, 175,""                                                                       ,FONT4
+^L311,^F300,560,435, 485, 200,"¡ˆ±◊∏¶ ¿Â¬¯«— √§∑Œ √‡¿ª ¿ÃµøΩ√≈∞¥¬ ∞Õ¿∫"                                ,FONT1
+^L312,^L311,560,455, 485, 200,"¿Âƒ° ∞Ì¿Â¿« ø¯¿Œ¿Ã µÀ¥œ¥Ÿ."                                             ,FONT1
+^L313,^L312,560,475, 485, 200,"¿Ãµø ¿¸ø° ¡ˆ±◊∏¶ ¡¶∞≈«ﬂ¥¬¡ˆ π›µÂΩ√ »Æ¿Œ«ÿ¡÷Ω Ω√ø¿."                     ,FONT1
+
+@FIELD
+^L000,     ,  5,  0,1260,  40,"ABC NUT TORQUE  (7.12.15)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F300,     ,100,340, 990, 175,""                                                                       ,FONT4
+^L311,^F300,560,435, 485, 200,"Axis movement which has attached the JIG."                              ,FONT1
+^L312,^L311,560,455, 485, 200,"It becomes a cause of device failure."                                  ,FONT1
+^L313,^L312,560,475, 485, 200,"Please be sure to confirm that the JIG is removed before Axis movement.",FONT1
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160,  40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!_TRQ_SEMIAUTO
+!TRQ_â¸ëP
+^B11,^F02,1118, 50, 134,  70,"",FONT7,20720
+
+!Enter
+!	^B15,^F01, 872, 340, 134,  70,"",,1215
+!Exit
+^B16,^F01,1118,596, 134,  70,"",,1216
+
+! _ABC_
+^F100,^F300,100, 50, 990, 108,"ABC-Nut-Z1"      ,FONT4
+^B101,^F100,165, 90, 130,  40,"SlowScan"        ,FONT1
+^B102,^F100,365, 90, 130,  40,"Measurement"     ,FONT1
+^B103,^F100,560, 90, 130,  40,"Stop/Reset"      ,FONT1
+^B104,^F100,830, 90, 160,  40,"NutSld Free/Back",FONT1
+
+^F200,^F100,100,165, 990, 108,"ABC-Nut-Z2"      ,FONT4
+^B201,^F200,165,205, 130,  40,"SlowScan"        ,FONT1
+^B202,^F200,365,205, 130,  40,"Measurement"     ,FONT1
+^B203,^F200,560,205, 130,  40,"Stop/Reset"      ,FONT1
+^B204,^F200,830,205, 160,  40,"NutSld Free/Back",FONT1
+
+! _ABC_
+!	^F300,     , 115, 340, 965, 143,""                ,FONT4
+^L310,^F300,165,375, 110,  20,"ABC-X"           ,FONT1
+^T311,^F300,165,395, 105,  25,ABC_NUTTORQUE_X,N,5.1,MM,2,,RYL,,,
+^L320,^F300,365,375, 110,  20,"ABC-Z"           ,FONT1
+^T321,^F300,365,395, 105,  25,ABC_NUTTORQUE_Z,N,5.1,MM,2,,RYL,,,
+^B301,^F300,560,385, 130,  40,"Go Position"     ,FONT1
+
+@FKEY
+!_TRQ_SEMIAUTO
+^B11,%%1 DmRead "$ENV_DATA JIKU DAT", MENU ABCMNT_NUTTOR2.SDF
+
+^*01,UPDATE_VM ,%%0 ScanKey "INDEX FDRS A JOG L-" "INDEX FDRS A SLOW"
+^*02,UPDATE_VM ,%%0 MAuto "ABC NUT_LIMMOVE Z1"
+^*03,%%0 RunProc "Syoki LDAH"
+^*08,%%0 MAuto "ABCSUB NUTTGR 0 Z1"
+
+^*04,UPDATE_VM ,%%0 ScanKey "INDEX FDRS H JOG L-" "INDEX FDRS H SLOW"
+^*05,UPDATE_VM ,%%0 MAuto "ABC NUT_LIMMOVE Z2"
+^*06,%%0 RunProc "Syoki LDAH"
+^*09,%%0 MAuto "ABCSUB NUTTGR 0 Z2"
+
+^*07,UPDATE_VM, %%0 MAuto "ABC NUTTORQPOS_MOVE"
+
+^*54, MENU ABCMNT_MAIN.SDF
+^ENT,
+
+^B16,=^*54
+^B15,=^ENT
+
+^B101D,=^*01
+^B102D,=^*02
+^B103,=^*03
+^B104,=^*08
+
+^B201D,=^*04
+^B202D,=^*05
+^B203,=^*06
+^B204,=^*09
+
+^B301,=^*07
+
+@LOOP
+@END

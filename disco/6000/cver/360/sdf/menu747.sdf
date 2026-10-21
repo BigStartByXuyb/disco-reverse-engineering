@@ -1,0 +1,336 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=menu747.SDM
+INCLUDE=$INC_AUX_ONLY:1
+DLLNORTN DMD DmRead "$ENV_DATA SETUP DAT"
+SSET UNIT MM
+%%0 ComClr
+
+@MAIN
+DISABLE *0A,*0B
+?if SCMP $OP_GEM300 "YES"
+ENABLE	*03
+?else
+DISABLE	*03
+?endif
+?if %%0 ChkCndBdCheck "ALL"
+ENABLE	*04
+?else
+DISABLE	*04
+?endif
+! _SPINNER_TRQ_SEQ_CHG
+!DISABLE	*01,*02,*05,*06,*07,*08,*09,*10
+ENABLE	*05
+?if NNCP #NEW_UPS_PASS 0
+ENABLE	*06
+?else
+DISABLE *06
+?endif
+!_DELETE_LSD_GRAPH >>>
+?if SCMP $OP_HEIGHT_ORDER YES
+ENABLE	*07
+?else
+DISABLE *07
+?endif
+!_DELETE_LSD_GRAPH <<<
+
+DISABLE	*01,*02,*08,*09,*10
+
+ENABLE  *54,*55
+DISABLE *56
+ENABLE	ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"儐乕僓乕愝掕僨乕僞   (7.4.7)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F02,,100, 50, 300, 265,"B.B.D挷惍僨乕僞",
+^L01,^F02,115, 75, 140,  20,"恘愭弌偟検",
+^L02,^L01,265, 75, 170,  20,"杹栒儗儀儖",
+
+! 傑偩僴乕僪僜僼僩偲傕愝寁偱偒偰偄側偄偨傔
+^K01,^F02,115,320, 235,  40,"帺摦抂柺廋惓",AUTO_FDRESS,S,"YES","NO",
+
+^F03,^F02,100,360, 455, 120,"僽儗乕僪岎姺僫價僎乕僔儑儞 僨乕僞",
+^K02,^F03,115,385, 200,  40,"椉幉慖戰",BLD_RPLC_NV_DUAL,N,1,0,
+^L20,^F03,115,435, 200,  20,"拞屆僽儗乕僪幆暿梡ID",
+^L21,^F03,115,505, 285,  60,"僽儗乕僪昳庬(弶婜抣)",
+
+!_DRS_BL_WEAR_LIM >>>
+?if %%0 ChkCndBdCheck "ALL"
+?else
+^F04,^F02,600, 50, 490, 140,"僐儞僨傿僔儑僯儞僌(僪儗僗)屻僙僢僩傾僢僾杹栒検僠僃僢僋"
+^K03,^F04,615, 70, 100,  40,"桳岠",PB_BL_WEAR_LIM,S,"YES","NO",
+^L22,^F04,835, 95, 100,  20,"Z1幉",,,,2
+^L23,^L22,950, 95, 100,  20,"Z2幉",,,,2
+^L24,^F04,625,120, 195,  20,"尭彮儕儈僢僩"
+^L25,^L24,625,155, 195,  20,"憹壛儕儈僢僩"
+?endif
+!_DRS_BL_WEAR_LIM <<<
+
+! _SP_AIR_WATER_ERR_WAIT >>>>>
+^F05,^F04,600,200, 400, 160,"僗僺儞僫晹擇棳懱 僄儔乕懸偪帪娫",
+^L28,^F05,820,220,  90,  20,"懸偪",
+^L29,^L28,920,220,  90,  20,"抶墑",
+^L30,^F05,610,245, 100,  20,"僄傾乕埑椡",
+^L31,^L30,710,245, 100,  20,"忋尷抣",
+^L32,^L31,710,275, 100,  20,"壓尷抣",
+?if SNCP $AVAL_NAME[120] ""
+^L33,^L30,610,305, 100,  20,"悈棳検",
+^L34,^L33,710,305, 100,  20,"忋尷抣",
+^L35,^L34,710,335, 100,  20,"壓尷抣",
+?endif
+! _SP_AIR_WATER_ERR_WAIT <<<<<
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"用户设定数据   (7.4.7)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^F02,,100, 50, 300, 265,"B.B.D调整数据",
+^L01,^F02,115, 75, 140,  20,"刀刃露出量",
+^L02,^L01,265, 75, 170,  20,"磨耗等级",
+
+^K01,^F02,115,320, 235,  40,"自动整面研磨",AUTO_FDRESS,S,"YES","NO",
+
+^F03,^F02,100,360, 455, 120,"刀片更换导航数据",
+^K02,^F03,115,385, 200,  40,"两轴选择",BLD_RPLC_NV_DUAL,N,1,0,
+^L20,^F03,115,435, 200,  20,"旧刀片识别用ID",
+^L21,^F03,115,505, 285,  60,"Blade spec(Initial data)",
+
+!_DRS_BL_WEAR_LIM >>>
+?if %%0 ChkCndBdCheck "ALL"
+?else
+^F04,^F02,600, 50, 490, 140,"刀片修正（磨刀）后测高磨耗量检测"
+^K03,^F04,615, 70, 100,  40,"有效",PB_BL_WEAR_LIM,S,"YES","NO",
+^L22,^F04,835, 95, 100,  20,"Z1轴",,,,2
+^L23,^L22,950, 95, 100,  20,"Z2轴",,,,2
+^L24,^F04,625,120, 195,  20,"减少极限值"
+^L25,^L24,625,155, 195,  20,"增加极限值"
+?endif
+!_DRS_BL_WEAR_LIM <<<
+
+! _SP_AIR_WATER_ERR_WAIT >>>>>
+^F05,^F04,600,200, 400, 160,"Atomizing Nozzle error wait time",
+^L28,^F05,820,220,  90,  20,"Wait",
+^L29,^L28,920,220,  90,  20,"Delay",
+^L30,^F05,610,245, 100,  20,"Air Pressure",
+^L31,^L30,710,245, 100,  20,"上限值",
+^L32,^L31,710,275, 100,  20,"下限值",
+?if SNCP $AVAL_NAME[120] ""
+^L33,^L30,610,305, 100,  20,"Water Flow",
+^L34,^L33,710,305, 100,  20,"上限值",
+^L35,^L34,710,335, 100,  20,"下限值",
+?endif
+! _SP_AIR_WATER_ERR_WAIT <<<<<
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"ノめ砞﹚计沮   (7.4.7)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^F02,,100, 50, 300, 265,"B.B.D秸俱计沮",
+^L01,^F02,115, 75, 140,  20,"臩秖",
+^L02,^L01,265, 75, 170,  20,"縤祘",
+^K01,^F02,115,320, 235,  40,"笆狠タ",AUTO_FDRESS,S,"YES","NO",
+
+^F03,^F02,100,360, 455, 120,"传旧计沮",
+^K02,^F03,115,385, 200,  40,"ㄢ禸匡拒",BLD_RPLC_NV_DUAL,N,1,0,
+^L20,^F03,115,435, 200,  20,"侣醚ノID",
+^L21,^F03,115,505, 285,  60,"Blade spec(Initial data)",
+
+!_DRS_BL_WEAR_LIM >>>
+?if %%0 ChkCndBdCheck "ALL"
+?else
+^F04,^F02,600, 50, 490, 140,"俱(縤)代蔼縤秖浪代"
+^K03,^F04,615, 70, 100,  40,"Τ",PB_BL_WEAR_LIM,S,"YES","NO",
+^L22,^F04,835, 95, 100,  20,"Z1禸",,,,2
+^L23,^L22,950, 95, 100,  20,"Z2禸",,,,2
+^L24,^F04,625,120, 195,  20,"搭ぶ伐"
+^L25,^L24,625,155, 195,  20,"糤伐"
+?endif
+!_DRS_BL_WEAR_LIM <<<
+
+! _SP_AIR_WATER_ERR_WAIT >>>>>
+^F05,^F04,600,200, 400, 160,"Atomizing Nozzle error wait time",
+^L28,^F05,820,220,  90,  20,"Wait",
+^L29,^L28,920,220,  90,  20,"Delay",
+^L30,^F05,610,245, 100,  20,"Air Pressure",
+^L31,^L30,710,245, 100,  20,"",
+^L32,^L31,710,275, 100,  20,"",
+?if SNCP $AVAL_NAME[120] ""
+^L33,^L30,610,305, 100,  20,"Water Flow",
+^L34,^L33,710,305, 100,  20,"",
+^L35,^L34,710,335, 100,  20,"",
+?endif
+! _SP_AIR_WATER_ERR_WAIT <<<<<
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"蜡历 汲沥 单捞磐   (7.4.7)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^F02,,100, 50, 300, 265,"B.B.D 炼沥 单捞磐",
+^L01,^F02,115, 75, 140,  20,"朝倒免樊",
+^L02,^L01,265, 75, 170,  20,"付葛 饭骇",
+^K01,^F02,115,320, 235,  40,"磊悼 窜搁 荐沥",AUTO_FDRESS,S,"YES","NO",
+
+^F03,^F02,100,360, 455, 120,"喉饭捞靛 背券 匙厚霸捞记 单捞磐",
+^K02,^F03,115,385, 200,  40,"剧 绵 急琶",BLD_RPLC_NV_DUAL,N,1,0,
+^L20,^F03,115,435, 200,  20,"吝绊 喉饭捞靛 ID",
+^L21,^F03,115,505, 285,  60,"Blade spec(Initial data)",
+
+!_DRS_BL_WEAR_LIM >>>
+?if %%0 ChkCndBdCheck "ALL"
+?else
+^F04,^F02,600, 50, 490, 140,"牧叼寂醋(靛饭胶) 饶 悸诀付葛樊 眉农"
+^K03,^F04,615, 70, 100,  40,"蜡瓤",PB_BL_WEAR_LIM,S,"YES","NO",
+^L22,^F04,835, 95, 100,  20,"Z1绵",,,,2
+^L23,^L22,950, 95, 100,  20,"Z2绵",,,,2
+^L24,^F04,625,120, 195,  20,"皑家 窍茄摹"
+^L25,^L24,625,155, 195,  20,"刘啊 惑茄摹"
+?endif
+!_DRS_BL_WEAR_LIM <<<
+
+! _SP_AIR_WATER_ERR_WAIT >>>>>
+^F05,^F04,600,200, 400, 160,"Atomizing Nozzle error wait time",
+^L28,^F05,820,220,  90,  20,"Wait",
+^L29,^L28,920,220,  90,  20,"Delay",
+^L30,^F05,610,245, 100,  20,"Air Pressure",
+^L31,^L30,710,245, 100,  20,"惑茄摹",
+^L32,^L31,710,275, 100,  20,"窍茄摹",
+?if SNCP $AVAL_NAME[120] ""
+^L33,^L30,610,305, 100,  20,"Water Flow",
+^L34,^L33,710,305, 100,  20,"惑茄摹",
+^L35,^L34,710,335, 100,  20,"窍茄摹",
+?endif
+! _SP_AIR_WATER_ERR_WAIT <<<<<
+
+@FIELD
+^L00,,  5,  0,1260,  40,"User Define Data   (7.4.7)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^F02,,100, 50, 300, 265,"B.B.D Adjust",
+^L01,^F02,115, 75, 140,  20,"Exposure",
+^L02,^L01,265, 75, 170,  20,"Abrasion level",
+^K01,^F02,115,320, 235,  40,"Auto Flange Dress",AUTO_FDRESS,S,"YES","NO",
+
+^F03,^F02,100,360, 455, 120,"Blade Replacement Navigation Data",
+^K02,^F03,115,385, 200,  40,"Dual Axis",BLD_RPLC_NV_DUAL,N,1,0,
+^L20,^F03,115,435, 200,  20,"Used Blade ID",
+^L21,^F03,115,505, 285,  60,"Blade spec(Initial data)",
+
+!_DRS_BL_WEAR_LIM >>>
+?if %%0 ChkCndBdCheck "ALL"
+?else
+^F04,^F02,600, 50, 490, 140,"Blade wear check after Conditioning (Dressing)"
+^K03,^F04,615, 70, 100,  40,"Apply",PB_BL_WEAR_LIM,S,"YES","NO",
+^L22,^F04,835, 95, 100,  20,"Z1-Axis",,,,2
+^L23,^L22,950, 95, 100,  20,"Z2-Axis",,,,2
+^L24,^F04,625,120, 195,  20,"Excessive wear"
+^L25,^L24,625,155, 195,  20,"Insufficient wear"
+?endif
+!_DRS_BL_WEAR_LIM <<<
+
+! _SP_AIR_WATER_ERR_WAIT >>>>>
+^F05,^F04,600,200, 400, 160,"Atomizing Nozzle error wait time",
+^L28,^F05,820,220,  90,  20,"Wait",
+^L29,^L28,920,220,  90,  20,"Delay",
+^L30,^F05,610,245, 100,  20,"Air Pressure",
+^L31,^L30,710,245, 100,  20,"Upper limit",
+^L32,^L31,710,275, 100,  20,"Lower limit",
+?if SNCP $AVAL_NAME[120] ""
+^L33,^L30,610,305, 100,  20,"Water Flow",
+^L34,^L33,710,305, 100,  20,"Upper limit",
+^L35,^L34,710,335, 100,  20,"Lower limit",
+?endif
+! _SP_AIR_WATER_ERR_WAIT <<<<<
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+
+^T01,^L01,115,100,  80,  25,BBD_EXP_VAL[0],N,5.3,MM,0,,RYL,,,
+^L01,^T01,200,105,  80,  20, "mm"
+^T02,^L02,265,100,  80,  25,BBD_ABR_VAL[0],N,3  ,* ,0,,RYL,,,
+^L02,^T02,350,105,  80,  20, "%"
+
+^T03,^T01,115,130,  80,  25,BBD_EXP_VAL[1],N,5.3,MM,0,,RYL,,,
+^L03,^T03,200,135,  80,  20,"mm"
+^T04,^T02,265,130,  80,  25,BBD_ABR_VAL[1],N,3  ,* ,0,,RYL,,,
+^L04,^T04,350,135,  80,  20,"%"
+
+^T05,^T03,115,160,  80,  25,BBD_EXP_VAL[2],N,5.3,MM,0,,RYL,,,
+^L05,^T05,200,165,  80,  20,"mm"
+^T06,^T04,265,160,  80,  25,BBD_ABR_VAL[2],N,3  ,* ,0,,RYL,,,
+^L06,^T06,350,165,  80,  20,"%"
+
+^T07,^T05,115,190,  80,  25,BBD_EXP_VAL[3],N,5.3,MM,0,,RYL,,,
+^L07,^T07,200,195,  80,  20,"mm"
+^T08,^T06,265,190,  80,  25,BBD_ABR_VAL[3],N,3  ,* ,0,,RYL,,,
+^L08,^T08,350,195,  80,  20,"%"
+
+^T09,^T07,115,220,  80,  25,BBD_EXP_VAL[4],N,5.3,MM,0,,RYL,,,
+^L09,^T09,200,225,  80,  20,"mm"
+^T10,^T08,265,220,  80,  25,BBD_ABR_VAL[4],N,3  ,* ,0,,RYL,,,
+^L10,^T10,350,225,  80,  20,"%"
+
+^T11,^T09,115,250,  80,  25,BBD_EXP_VAL[5],N,5.3,MM,0,,RYL,,,
+^L11,^T11,200,255,  80,  20,"mm"
+^T12,^T10,265,250,  80,  25,BBD_ABR_VAL[5],N,3  ,* ,0,,RYL,,,
+^L12,^T12,350,255,  80,  20,"%"
+
+^T13,^T11,115,280,  80,  25,BBD_EXP_VAL[6],N,5.3,MM,0,,RYL,,,
+^L13,^T13,200,285,  80,  20,"mm"
+^T14,^T12,265,280,  80,  25,BBD_ABR_VAL[6],N,3  ,* ,0,,RYL,,,
+^L14,^T14,350,285,  80,  20,"%"
+
+!^L20,^F03,x,x,x,x,"拞屆僽儗乕僪幆暿梡ID",
+^C01,^L20,345,425, 200, 200,INIT_UBLD_ID ,S,15 ,* ,,30
+^D01,^C01,"Blank"       ,"BLANK" 
+^D02,^C01,"Lot_ID"      ,"LOT_ID"
+^D03,^C01,"Zx_Date_Time","DATE"  
+
+! _ABC_INIT_BLADE_ID
+! 僽儗乕僪昳庬(弶婜抣)
+^C02,^L21,345,495, 200, 200,INIT_BLADE_ID ,S,15 ,* ,,30
+^D21,^C02,"Blank"     ,"BLANK" 
+^D22,^C02,"Parts No." ,"PARTS_NO"
+
+!_DRS_BL_WEAR_LIM >>>
+?if %%0 ChkCndBdCheck "ALL"
+?else
+!^L12,^F02,460, 95,260, 20,"尭彮匦"
+^T15,^L24,835,115, 100,  25,PB_LIM_L,N,7.3,MM,0,,RYL,GE=0,
+^T16,^T15,950,115, 100,  25,PB_LI2_L,N,7.3,MM,0,,RYL,GE=0,
+^L26,^T16,1055,120,  45,  20,MM[0],
+!^L14,^F02,460,125,260, 20,"憹壛匦"
+^T17,^L25,835,150, 100,  25,PB_LIM_G,N,7.3,MM,0,,RYL,GE=0,
+^T18,^T17,950,150, 100,  25,PB_LI2_G,N,7.3,MM,0,,RYL,GE=0,
+^L27,^T18,1055,155,  45,  20,MM[0],
+?endif
+!_DRS_BL_WEAR_LIM <<<
+
+! _SP_AIR_WATER_ERR_WAIT >>>>>
+^T22,^L28,810,240,  55,  25,SP_N2_U_T,N, 2 ,*,0,,RYL,,,
+^T23,^T22,810,270,  55,  25,SP_N2_D_T,N, 2 ,*,0,,RYL,,,
+^T24,^L29,910,240,  55,  25,SP_N2_U_SKIP,N, 2 ,*,0,,RYL,,,
+^T25,^T24,910,270,  55,  25,SP_N2_D_SKIP,N, 2 ,*,0,,RYL,,,
+^L36,^T22,870,245,  30,  20,"s",
+^L37,^L36,870,275,  30,  20,"s",
+^L38,^T24,970,245,  30,  20,"s",
+^L39,^L38,970,275,  30,  20,"s",
+?if SNCP $AVAL_NAME[120] ""
+^T26,^T23,810,300,  55,  25,SP_W_U_T,N, 2 ,*,0,,RYL,,,
+^T27,^T26,810,330,  55,  25,SP_W_D_T,N, 2 ,*,0,,RYL,,,
+^T28,^T25,910,300,  55,  25,SP_W_U_SKIP,N, 2 ,*,0,,RYL,,,
+^T29,^T28,910,330,  55,  25,SP_W_D_SKIP,N, 2 ,*,0,,RYL,,,
+^L40,^L37,870,305,  30,  20,"s",
+^L41,^L40,870,335,  30,  20,"s",
+^L42,^L39,970,305,  30,  20,"s",
+^L43,^L42,970,335,  30,  20,"s",
+?endif
+! _SP_AIR_WATER_ERR_WAIT <<<<<
+
+@FKEY
+^*54,MENU MENU74.SDF
+^ENT,UPDATE_VM,%%1 DmWrite "$ENV_DATA MACHINE DAT $ENV_DDF MACHINE DDF"
+
+^B16,=^*54
+^B15,=^ENT
+
+@END

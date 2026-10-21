@@ -1,0 +1,161 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=MENUKEY
+!
+!ボタンのみ記述する事
+!
+!	＜制限＞
+!	ボタン  ：１０
+!	フレーム：１
+!
+@FIELD
+!	^F1,,   5,   0,1260, 174,,FONT1
+
+!	^F02,,1105,   0, 160, 174,,FONT1
+
+^L1,,   5,  1, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L2,,   5,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L3,,1105,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L4,,1265,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L5,,   5,170, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+
+! ここに追加ボタン
+!
+!  該当ボタンの処理を記述
+!
+@FKEY
+! ＾B101,^B102ボタンは　^B101,=^*0A,^B102,=^*0B で定義
+
+! オペパネ1ページ目
+!Setup
+^*11,%%0 RunCmd "COMMON ZOOM_CHK STOP",SSET SETUP_SDF $PRESENT_SDF,NCMP #AUTO_FLAG 0 , NCMP #AUTO_CT_FLAG 0 && %%0 Manu,%%0 Initial,%%1 DmRead "$ENV_DATA SETUP DAT",%%0 SetupSelect "MENU432 MENU431",MENU $SETSDF || %%0 Manu,%%0 Initial,%%0 SetupSelect "MENU432 MENU431",MENU $SETSDF
+
+!Device Data
+!連打されたときに以下が二回実行されて、デバイスデータ画面から戻れなくなる不具合暫定対応
+^*12,%%0 ComClr ,%%0 AutoFlagChk  && KEYSIM ^*REP_87 || KEYSIM ^*REP_88
+
+!Aux
+^*13,SNCP $PRESENT_SDF AUX_MENU.SDF , SSET AUX_SDF $PRESENT_SDF,MENU AUX_MENU.SDF
+
+!New Cst
+?if SCMP $OP_GEM300 "YES"
+?if NCMP #LP_GEM300_USE 0
+^*14,%%0 Err,%%0 AutoFlag, %%0 ManuFlag, UPDATE_VM, KEYSIM ^*NCT_CHK
+?else
+^*14,%%0 ChkManualNewCst && %%0 Err,%%0 AutoFlag, %%0 ManuFlag, UPDATE_VM, KEYSIM ^*NCT_CHK || NSET COMMENT 73
+?endif
+?else
+^*14,%%0 Err,%%0 AutoFlag, %%0 ManuFlag, UPDATE_VM, KEYSIM ^*NCT_CHK
+?endif
+^*NCT_CHK,%%0 CWAuto "FULLAUTO CHECK_NEW_CASSETTE" && KEYSIM ^*NEW_CST || %%0 IsNewCstOk , KEYSIM ^*NEW_CST
+^*NEW_CST,%%0 CWAuto "FULLAUTO NEWCST",%%0 LogW "NWCST #CASSET_NO ~CASSET_STAR ~CASSET_END",READ_VMWK
+
+!ST Vac
+! Auto中はTGL1を呼びます。(既存機のまま：そのモードでバキューム)
+! 手動のTGLの時は以下の動作となります
+!	OFF : バキュームをOFFして不明ワークにする（既存機はWORK_STをそのままにしています）手動ONしたワークはカセットに戻しません
+!	ON  : S/Tにワークがないことを確認してOnする
+!		現在のMCモードと同じ時は、S/TにワークがなければバキュームON
+!	    	現在のMCモードと異なる時は、装置内にワークが1枚もないことを確認してからモードを変更してバキュームON(ワークがあるときはワーク混在となるのでできません)
+^*15,%%0 LogW "MANU ST_Vacuum",NCMP #ERRF 0 && %%0 Clean , KEYSIM ^*STVAC_TGL || %%0 Clean,NNCP #ST_VAC_OFF_OK 0,%%0 RunProc "STVAC TGL1"
+^*STVAC_TGL,%%0 CWAuto "STVAC TGL_VACON_CHK" && KEYSIM ^*CHK_STVAC_ON || %%0 LogW "MANU ST_Vacuum_Off", %%0 CWAuto "STVAC OFF", BSET WORK_ST 0
+^*CHK_STVAC_ON,%%0 SelectTwoWayMode "#LCL_TWOWAY",%%0 CheckTwoWay "#LCL_TWOWAY" && KEYSIM ^*STVAC_ON || KEYSIM ^*ST_CHG_MCMODE
+^*ST_CHG_MCMODE,%%0 WMAuto "FULLAUTO CHECK_TWOWAY EXCEPT ST",%%0 WMAuto "FULLAUTO CHANGE_TWOWAY TGL",KEYSIM ^*STVAC_ON
+^*STVAC_ON,%%0 LogW "MANU ST_Vacuum_ON", %%0 CWAuto "STVAC ON"
+!Sys Init
+! _WATER_ES >>>>>
+!^*16, %%0 AutoFlagChk , %%0 ToShell "SYSINIT" || MENU SYSINIT.SDF
+^*16, NCMP #WTES_RUNF 2 && KEYSIM ^*WTES_SYSINIT || KEYSIM ^*STD_SYSINIT
+^*STD_SYSINIT, %%0 AutoFlagChk , %%0 ToShell "SYSINIT", %%0 RunCmd "WATERES INIT" || MENU SYSINIT.SDF
+^*WTES_SYSINIT, %%0 ToShell "SYSINIT",NNCP #WTES_RUNF 0, MENU MENU00.SDF !イニシャル失敗でもMENU00へ戻る
+! _WATER_ES <<<<<
+
+!Spindle
+^*17,%%0 LogW "MANU Spindle",%%0 Initial,%%0 CAuto1 "SPNDL TGL"
+
+!Cut Water
+^*18,%%0 LogW "MANU CutWater",%%0 CWAuto1 "WATER TGL"
+
+!Option
+^*19,
+
+!CT Vac
+! Auto中はATGLを呼びます。(既存機のまま：そのモードでバキューム)
+! 手動のTGLの時は以下の動作となります
+!	OFF : バキュームをOFFして不明ワークにする（既存機はWORK_CTをそのままにしています）手動ONしたワークはカセットに戻しません
+!	ON  : C/Tにワークがないことを確認してOnする
+!		現在のMCモードと同じ時は、C/TにワークがなければバキュームON
+!	    	現在のMCモードと異なる時は、装置内にワークが1枚もないことを確認してからモードを変更してバキュームON(ワークがあるときはワーク混在となるのでできません)
+^*20,NNCP #AUTO_FLAG 0 , NNCP #AUTO_CT_FLAG 0 , NNCP #CT_VAC_OFF_OK 0 && %%0 LogW "MANU CT_Vacuum",%%0 RunCmd "CTVAC ATGL" || %%0 RunCmd "COMMON LD_SHUTTER CLOSE /A", KEYSIM ^*CTVAC_TGL
+^*CTVAC_TGL,%%0 CWAuto_Ct "CTVAC TGL_VACON_CHK" && KEYSIM ^*CHK_CTVAC_ON || %%0 LogW "MANU CT_Vacuum_Off", %%0 CWAuto_Ct "CTVAC OFF", BSET WORK_CT 0
+^*CHK_CTVAC_ON,%%0 SelectTwoWayMode "#LCL_TWOWAY",%%0 CheckTwoWay "#LCL_TWOWAY" && KEYSIM ^*CTVAC_ON || KEYSIM ^*CT_CHG_MCMODE
+^*CT_CHG_MCMODE,%%0 WMAuto "FULLAUTO CHECK_TWOWAY EXCEPT CT",%%0 WMAuto "FULLAUTO CHANGE_TWOWAY TGL",KEYSIM ^*CTVAC_ON
+^*CTVAC_ON,%%0 LogW "MANU CT_Vacuum_ON", %%0 CWAuto_Ct "CTVAC ON"
+
+!Casset UP/DOWN
+^*21,%%0 JogKey2 "FULLAUTO CASSETUP" ""
+^*22,%%0 JogKey2 "FULLAUTO CASSETDOWN" ""
+!23～28 JOG動作
+^*23,%%0 ScanKey "INDEX T+ 5000 #SCAN_SPDT" "INDEX T+S SLOW"
+^*24,%%0 ScanKey "INDEX T- 5000 #SCAN_SPDT" "INDEX T-S SLOW"
+^*25,%%0 ScanKey "INDEX X+ 1000 #SCAN_SPDX" "INDEX X+S SLOW"
+^*26,%%0 ScanKey "INDEX X- 1000 #SCAN_SPDX" "INDEX X+S SLOW"
+^*27,%%0 ScanKey "INDEX Y- 1000 #SCAN_SPDY" "INDEX Y+S SLOW"
+^*28,%%0 ScanKey "INDEX Y+ 1000 #SCAN_SPDY" "INDEX Y+S SLOW"
+!29～36 INDEX動作
+^*29,%%0 JogKey2 "FULLAUTO CASSETUP" ""
+^*30,%%0 JogKey2 "FULLAUTO CASSETDOWN" ""
+^*31,%%0 JogKey "INDEX T+I"
+^*32,%%0 JogKey "INDEX T-I"
+^*33,%%0 JogKey "INDEX X+I"
+^*34,%%0 JogKey "INDEX X-I"
+^*35,%%0 JogKey "INDEX Y-I"
+^*36,%%0 JogKey "INDEX Y+I"
+!37～44 SCR/INDEX動作
+^*37,%%0 JogKey2 "FULLAUTO CASSETUP" ""
+^*38,%%0 JogKey2 "FULLAUTO CASSETDOWN" ""
+^*39,%%0 JogKey "INDEX T+M 1000000 #MAX_SPEED"
+^*40,%%0 JogKey "INDEX T-M 1000000 #MAX_SPEED"
+^*41,%%0 JogKey "INDEX X+M 480000 #MAX_SPEED"
+^*42,%%0 JogKey "INDEX X-M 480000 #MAX_SPEED"
+^*43,%%0 JogKey "INDEX Y-M 480000 #MAX_SPEED"
+^*44,%%0 JogKey "INDEX Y+M 480000 #MAX_SPEED"
+! オペパネインデックス画面のカセット動作(追加)
+^*45,%%0 JogKey2 "FULLAUTO CASSETTO_INSP" ""
+^*46,%%0 JogKey2 "FULLAUTO CASSETTO_STANDBY" ""
+
+^*63,%%2 DriveSelect "WRITE",%%0 ScrnCopyCheck,%%6 ScrnCpyStart
+!_LOGVIEW3
+^*64,PROCESS LOGVIEW3.EXE, %%0 ShowWindowHandle "Log Viewer" "SW_RESTORE", %%6 SetOpeLogvwOn, %%0 HideTaskBar
+^*65,PROCESS OPERATIONMANAGER.EXE, %%0 ShowWindowHandle "Log Analyzer" "SW_RESTORE", %%6 SetOpeLogvwOn,%%0 HideTaskBar
+^*66,%%0 ShowHelp,%%6 SetOpeLogvwOn
+
+!連打されたときに以下が二回実行されて、デバイスデータ画面から戻れなくなる不具合暫定対応
+^*REP_87,SCMP $PRESENT_SDF MENU30.SDF || SSET DEVSDF $PRESENT_SDF ,MENU MENU30.SDF
+^*REP_88,SCMP $PRESENT_SDF OPEDEV0.SDF || SSET DEVSDF $PRESENT_SDF,MENU OPEDEV0.SDF
+
+! オペパネダイレクト画面2ページ目
+! 機能データ見る
+!^*B1, NCMP #IS_FULLAUTO 0, %%0 ManuFlag, %%0 AutoFlag, %%0 Err, %%1 DmRead "$ENV_DATA MACHINE DAT", MENU MENU53.SDF
+^*B1, 
+! ユーザデータ見る
+!^*B2, NCMP #IS_FULLAUTO 0, %%0 ManuFlag, %%0 AutoFlag, %%0 Err, %%1 DmRead "$ENV_DATA MACHINE DAT", %%0 ComClr, MENU MENU74.SDF
+^*B2, 
+! Reserve
+^*B3, 
+! Reserve
+^*B4, 
+! Reserve
+^*B5, 
+! Reserve
+^*B6, 
+! Reserve
+^*B7, 
+! Reserve
+^*B8, 
+! Reserve
+^*B9, 
+! Reserve
+^*BA, 
+
+@END

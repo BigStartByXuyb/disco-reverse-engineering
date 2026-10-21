@@ -1,0 +1,273 @@
+
+Dump of file 6000\cver\360\bin\SIIF3.dll
+
+File Type: DLL
+
+  Section contains the following exports for SIIF3.dll
+
+    00000000 characteristics
+    4FED16C2 time date stamp Fri Jun 29 10:45:22 2012
+        0.00 version
+           1 ordinal base
+         172 number of functions
+         172 number of names
+
+    ordinal hint RVA      name
+
+          1    0 00003990 SIIF3_CloseDevice
+          2    1 00001A40 SIIF3_DataStorageGetData
+          3    2 00001B90 SIIF3_DataStorageGetStatus
+          4    3 00001B80 SIIF3_DataStorageInit
+          5    4 00001A20 SIIF3_DataStorageStart
+          6    5 00001A30 SIIF3_DataStorageStop
+          7    6 00002F40 SIIF3_GetAlarmLevel
+          8    7 00003830 SIIF3_GetAlarmOutputForm
+          9    8 00003800 SIIF3_GetAnalogChannel
+         10    9 00003540 SIIF3_GetAnalogScaling
+         11    A 00001550 SIIF3_GetCalcDataALL
+         12    B 00001380 SIIF3_GetCalcDataMulti
+         13    C 000012E0 SIIF3_GetCalcDataSingle
+         14    D 000030C0 SIIF3_GetCalcMethod
+         15    E 00003510 SIIF3_GetCalcMode
+         16    F 00003740 SIIF3_GetDataStorage
+         17   10 00003640 SIIF3_GetDisplayUnit
+         18   11 000033C0 SIIF3_GetFilter
+         19   12 00003090 SIIF3_GetLaserCtrlGroup
+         20   13 00001C00 SIIF3_GetLight
+         21   14 00002F70 SIIF3_GetMask
+         22   15 00002E30 SIIF3_GetMeasureMode
+         23   16 00003670 SIIF3_GetMeasureType
+         24   17 00003060 SIIF3_GetMedian
+         25   18 00002E60 SIIF3_GetNumAlarm
+         26   19 000038F0 SIIF3_GetNumOfUsedAnalogCh
+         27   1A 00003850 SIIF3_GetNumOfUsedHeads
+         28   1B 000038A0 SIIF3_GetNumOfUsedOut
+         29   1C 00002ED0 SIIF3_GetNumRecovery
+         30   1D 00003460 SIIF3_GetOffset
+         31   1E 00003140 SIIF3_GetOutAddSub
+         32   1F 000031A0 SIIF3_GetOutOperation
+         33   20 00002CC0 SIIF3_GetPanel
+         34   21 000019E0 SIIF3_GetProgramNo
+         35   22 000032C0 SIIF3_GetScaling
+         36   23 000036D0 SIIF3_GetStorageTarget
+         37   24 00003720 SIIF3_GetStrobeTime
+         38   25 000036A0 SIIF3_GetSynchronization
+         39   26 00002D30 SIIF3_GetTolerance
+         40   27 00003700 SIIF3_GetToleranceComparatorOutputFormat
+         41   28 00003430 SIIF3_GetTriggerMode
+         42   29 00003960 SIIF3_OpenDeviceETHER
+         43   2A 00003980 SIIF3_OpenDeviceUsb
+         44   2B 00001FD0 SIIF3_SetAlarmLevel
+         45   2C 00002B70 SIIF3_SetAlarmOutputForm
+         46   2D 00002B30 SIIF3_SetAnalogChannel
+         47   2E 00002770 SIIF3_SetAnalogScaling
+         48   2F 000021E0 SIIF3_SetCalcMethod
+         49   30 00002730 SIIF3_SetCalcMode
+         50   31 00002A50 SIIF3_SetDataStorage
+         51   32 000028F0 SIIF3_SetDisplayUnit
+         52   33 000025C0 SIIF3_SetFilter
+         53   34 000021A0 SIIF3_SetLaserCtrlGroup
+         54   35 00002010 SIIF3_SetMask
+         55   36 00001E90 SIIF3_SetMeasureMode
+         56   37 00002930 SIIF3_SetMeasureType
+         57   38 00002160 SIIF3_SetMedian
+         58   39 00001ED0 SIIF3_SetNumAlarm
+         59   3A 00002C60 SIIF3_SetNumOfUsedAnalogCh
+         60   3B 00002BA0 SIIF3_SetNumOfUsedHeads
+         61   3C 00002C00 SIIF3_SetNumOfUsedOut
+         62   3D 00001F50 SIIF3_SetNumRecovery
+         63   3E 00002660 SIIF3_SetOffset
+         64   3F 00002270 SIIF3_SetOutAddSub
+         65   40 000022C0 SIIF3_SetOutOperation
+         66   41 00001CE0 SIIF3_SetPanel
+         67   42 00001950 SIIF3_SetPanelLock
+         68   43 000019B0 SIIF3_SetProgramNo
+         69   44 000018D0 SIIF3_SetResetMulti
+         70   45 00001870 SIIF3_SetResetSingle
+         71   46 00001920 SIIF3_SetResetSync
+         72   47 00002440 SIIF3_SetScaling
+         73   48 000029B0 SIIF3_SetStorageTarget
+         74   49 00002A20 SIIF3_SetStrobeTime
+         75   4A 00002970 SIIF3_SetSynchronization
+         76   4B 000016B0 SIIF3_SetTimingMulti
+         77   4C 00001630 SIIF3_SetTimingSingle
+         78   4D 00001700 SIIF3_SetTimingSync
+         79   4E 00001D30 SIIF3_SetTolerance
+         80   4F 000029F0 SIIF3_SetToleranceComparatorOutputFormat
+         81   50 00002620 SIIF3_SetTriggerMode
+         82   51 000017D0 SIIF3_SetZeroMulti
+         83   52 00001750 SIIF3_SetZeroSingle
+         84   53 00001820 SIIF3_SetZeroSync
+         85   54 00003940 SIIF3_StartMeasure
+         86   55 00003950 SIIF3_StopMeasure
+         87   56 00003990 _SIIF3_CloseDevice@0
+         88   57 00001A40 _SIIF3_DataStorageGetData@16
+         89   58 00001B90 _SIIF3_DataStorageGetStatus@8
+         90   59 00001B80 _SIIF3_DataStorageInit@0
+         91   5A 00001A20 _SIIF3_DataStorageStart@0
+         92   5B 00001A30 _SIIF3_DataStorageStop@0
+         93   5C 00002F40 _SIIF3_GetAlarmLevel@8
+         94   5D 00003830 _SIIF3_GetAlarmOutputForm@4
+         95   5E 00003800 _SIIF3_GetAnalogChannel@8
+         96   5F 00003540 _SIIF3_GetAnalogScaling@20
+         97   60 00001550 _SIIF3_GetCalcDataALL@8
+         98   61 00001380 _SIIF3_GetCalcDataMulti@8
+         99   62 000012E0 _SIIF3_GetCalcDataSingle@8
+        100   63 000030C0 _SIIF3_GetCalcMethod@12
+        101   64 00003510 _SIIF3_GetCalcMode@8
+        102   65 00003740 _SIIF3_GetDataStorage@8
+        103   66 00003640 _SIIF3_GetDisplayUnit@8
+        104   67 000033C0 _SIIF3_GetFilter@12
+        105   68 00003090 _SIIF3_GetLaserCtrlGroup@8
+        106   69 00001C00 _SIIF3_GetLight@12
+        107   6A 00002F70 _SIIF3_GetMask@16
+        108   6B 00002E30 _SIIF3_GetMeasureMode@8
+        109   6C 00003670 _SIIF3_GetMeasureType@8
+        110   6D 00003060 _SIIF3_GetMedian@8
+        111   6E 00002E60 _SIIF3_GetNumAlarm@8
+        112   6F 000038F0 _SIIF3_GetNumOfUsedAnalogCh@4
+        113   70 00003850 _SIIF3_GetNumOfUsedHeads@4
+        114   71 000038A0 _SIIF3_GetNumOfUsedOut@4
+        115   72 00002ED0 _SIIF3_GetNumRecovery@8
+        116   73 00003460 _SIIF3_GetOffset@8
+        117   74 00003140 _SIIF3_GetOutAddSub@12
+        118   75 000031A0 _SIIF3_GetOutOperation@8
+        119   76 00002CC0 _SIIF3_GetPanel@8
+        120   77 000019E0 _SIIF3_GetProgramNo@4
+        121   78 000032C0 _SIIF3_GetScaling@20
+        122   79 000036D0 _SIIF3_GetStorageTarget@8
+        123   7A 00003720 _SIIF3_GetStrobeTime@4
+        124   7B 000036A0 _SIIF3_GetSynchronization@8
+        125   7C 00002D30 _SIIF3_GetTolerance@16
+        126   7D 00003700 _SIIF3_GetToleranceComparatorOutputFormat@4
+        127   7E 00003430 _SIIF3_GetTriggerMode@8
+        128   7F 00003960 _SIIF3_OpenDeviceETHER@4
+        129   80 00003980 _SIIF3_OpenDeviceUsb@0
+        130   81 00001FD0 _SIIF3_SetAlarmLevel@8
+        131   82 00002B70 _SIIF3_SetAlarmOutputForm@4
+        132   83 00002B30 _SIIF3_SetAnalogChannel@8
+        133   84 00002770 _SIIF3_SetAnalogScaling@20
+        134   85 000021E0 _SIIF3_SetCalcMethod@12
+        135   86 00002730 _SIIF3_SetCalcMode@8
+        136   87 00002A50 _SIIF3_SetDataStorage@8
+        137   88 000028F0 _SIIF3_SetDisplayUnit@8
+        138   89 000025C0 _SIIF3_SetFilter@12
+        139   8A 000021A0 _SIIF3_SetLaserCtrlGroup@8
+        140   8B 00002010 _SIIF3_SetMask@16
+        141   8C 00001E90 _SIIF3_SetMeasureMode@8
+        142   8D 00002930 _SIIF3_SetMeasureType@8
+        143   8E 00002160 _SIIF3_SetMedian@8
+        144   8F 00001ED0 _SIIF3_SetNumAlarm@8
+        145   90 00002C60 _SIIF3_SetNumOfUsedAnalogCh@4
+        146   91 00002BA0 _SIIF3_SetNumOfUsedHeads@4
+        147   92 00002C00 _SIIF3_SetNumOfUsedOut@4
+        148   93 00001F50 _SIIF3_SetNumRecovery@8
+        149   94 00002660 _SIIF3_SetOffset@8
+        150   95 00002270 _SIIF3_SetOutAddSub@12
+        151   96 000022C0 _SIIF3_SetOutOperation@8
+        152   97 00001CE0 _SIIF3_SetPanel@8
+        153   98 00001950 _SIIF3_SetPanelLock@4
+        154   99 000019B0 _SIIF3_SetProgramNo@4
+        155   9A 000018D0 _SIIF3_SetResetMulti@4
+        156   9B 00001870 _SIIF3_SetResetSingle@4
+        157   9C 00001920 _SIIF3_SetResetSync@0
+        158   9D 00002440 _SIIF3_SetScaling@20
+        159   9E 000029B0 _SIIF3_SetStorageTarget@8
+        160   9F 00002A20 _SIIF3_SetStrobeTime@4
+        161   A0 00002970 _SIIF3_SetSynchronization@8
+        162   A1 000016B0 _SIIF3_SetTimingMulti@8
+        163   A2 00001630 _SIIF3_SetTimingSingle@8
+        164   A3 00001700 _SIIF3_SetTimingSync@4
+        165   A4 00001D30 _SIIF3_SetTolerance@16
+        166   A5 000029F0 _SIIF3_SetToleranceComparatorOutputFormat@4
+        167   A6 00002620 _SIIF3_SetTriggerMode@8
+        168   A7 000017D0 _SIIF3_SetZeroMulti@8
+        169   A8 00001750 _SIIF3_SetZeroSingle@8
+        170   A9 00001820 _SIIF3_SetZeroSync@4
+        171   AA 00003940 _SIIF3_StartMeasure@0
+        172   AB 00003950 _SIIF3_StopMeasure@0
+
+  Section contains the following imports:
+
+    CmnLib.dll
+              10005000 Import Address Table
+              1000536C Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                   71 GetCalcData
+                   7B IsRcSuccess
+                   6D ConvertByteArrayToInt
+                   86 SetTiming
+                   83 SetAutoZero
+                   84 SetReset
+                   85 SetSetting
+                   88 StartMeasure
+                   8A StopMeasure
+                   7E OpenDeviceETHER
+                   75 GetSetting
+                   7F OpenUsb
+                   89 StartStorage
+                   6C CloseDevice
+                   8B StopStorage
+                   6F DataStorageGetData
+                   6A ClearStorageStatus
+                   76 GetStorageStatus
+                   7C IsStorageExecuting
+                   78 GetWaveData
+                   6E ConvertIntToByteArray
+
+    MSVCR80.dll
+              10005094 Import Address Table
+              10005400 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                   99 __dllonexit
+                  282 _lock
+                  328 _onexit
+                  17B _except_handler4_common
+                  3F3 _unlock
+                   8F __clean_type_info_names_internal
+                  153 _crt_debugger_hook
+                   6D __CppXcptFilter
+                  113 _adjust_fdiv
+                  11D _amsg_exit
+                  211 _initterm_e
+                  168 _decode_pointer
+                  173 _encoded_null
+                  293 _malloc_crt
+                  172 _encode_pointer
+                  4F4 free
+                  52B malloc
+                  210 _initterm
+                  53A memset
+
+    KERNEL32.dll
+              10005058 Import Address Table
+              100053C4 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                  279 GetSystemTimeAsFileTime
+                  1C1 GetCurrentProcessId
+                  1C5 GetCurrentThreadId
+                  293 GetTickCount
+                  3A7 QueryPerformanceCounter
+                   DE DisableThreadLibraryCalls
+                  300 IsDebuggerPresent
+                  4A5 SetUnhandledExceptionFilter
+                  4D3 UnhandledExceptionFilter
+                  1C0 GetCurrentProcess
+                  4C0 TerminateProcess
+                  2E9 InterlockedCompareExchange
+                  4B2 Sleep
+                  2EC InterlockedExchange
+
+  Summary
+
+        1000 .data
+        2000 .rdata
+        1000 .reloc
+        1000 .rsrc
+        4000 .text

@@ -1,0 +1,276 @@
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+!MENUKEY=MAKER64.SDM
+MENUKEY=J_AUTOMK64_EAD.SDM
+SSET UNIT MM
+%%0 ComClr
+
+@MAIN
+ENABLE	*01,*02,*03,*05,*06,*07,*08
+DISABLE *04,*09,*10
+ENABLE  *13
+DISABLE	*11,*12,*14,*15,*16,*17,*18,*19,*20
+
+DISABLE *21,*22,*23,*24,*25,*26,*27,*28,*29,*30
+DISABLE *31,*32,*33,*34,*35,*36,*37,*38,*39,*40
+DISABLE	*41,*42,*43,*44
+
+ENABLE  *54,*55
+DISABLE *56
+ENABLE	ENT
+
+@FIELD.JAPANESE
+
+^L01,^F01, 10, 55,115,15 ,"ÉXÉPÅ[ÉãÉÇÅ[Éh",FONT10
+^L01,^F01, 10, 85,115,15 ,"ÉMÉAî‰ [ mm ]",FONT10
+^L01,^F01, 10,115,115,15 ,"ÉMÉAî‰ [/Pulse]",FONT10
+^L01,^F01, 10,145,115,15 ,"íEí≤ãñóeíl [mm]",FONT10
+^L01,^F01, 10,170,115,15 ,"ï‚ê≥èIóπãñóeíl",FONT10
+^L01,^F01, 10,185,115,15 ,"         [ mm ]",FONT10
+^L01,^F01, 10,200,115,15 ,"ï‚ê≥ÿƒ◊≤âÒêî",FONT10
+^L01,^F01, 10,225,115,15 ,"êUìÆí‚é~îªíf",FONT10
+^L01,^F01, 10,240,115,15 ,"  ãñóeíl [ mm ]",FONT10
+^L01,^F01, 10,255,115,15 ,"êUìÆí‚é~ë“Çøéûä‘",FONT10
+^L01,^F01, 10,270,115,15 ,"        [ msec ]",FONT10
+^L01,^F01, 10,285,115,15 ,"êUìÆí‚é~ÉTÉCÉNÉã",FONT10
+^L01,^F01, 10,300,115,15 ,"  éûä‘  [ msec ]",FONT10
+^L01,^F01, 10,315,115,15 ,"êUìÆí‚é~ë“Çø",FONT10
+^L01,^F01, 10,330,115,15 ,"  ÉäÉgÉâÉCâÒêî",FONT10
+^L01,^F01, 10,345,115,15 ,"ägí£ÉfÅ[É^",FONT10
+^L01,^F01, 10,360,115,15 ,"          (No.1)",FONT10
+^L01,^F01, 10,375,115,15 ,"ägí£ÉfÅ[É^",FONT10
+^L01,^F01, 10,390,115,15 ,"          (No.2)",FONT10
+^L01,^F01, 10,405,115,15 ,"ägí£ÉfÅ[É^",FONT10
+^L01,^F01, 10,420,115,15 ,"          (No.3)",FONT10
+^L01,^F01, 10,435,115,15 ,"ägí£ÉfÅ[É^",FONT10
+^L01,^F01, 10,450,115,15 ,"          (No.4)",FONT10
+^L01,^F01, 10,465,115,15 ,"ägí£ÉfÅ[É^",FONT10
+^L01,^F01, 10,480,115,15 ,"          (No.5)",FONT10
+
+!ÉOÉäÉbÉhÇÃê›íË
+^G02,,125, 30,745,460,15,19,ROW,,FONT2,FONT10
+!ï\ëËÇÃê›íË
+^X01,^G02,ROW,"Scale Mode"
+^X02,^G02,ROW,"Gear Ratio [ mm ]"
+^X03,^G02,ROW,"Gear Ratio [ /Pulse ]"
+^X04,^G02,ROW,"Permissible of Step Out [ mm ]"
+^X05,^G02,ROW,"Permissible of Final Stop [ mm ]"
+^X06,^G02,ROW,"Retry Count"
+^X07,^G02,ROW,"Permissible of Vibration Stop [ mm ]"
+^X08,^G02,ROW,"Vibration Stop Time [ msec ]"
+^X09,^G02,ROW,"Vibration Stop Cycle Time [ msec ]"
+^X10,^G02,ROW,"Vibration Stop Retry Times"
+^X11,^G02,ROW,"Expansion (No.1)"
+^X12,^G02,ROW,"Expansion (No.2)"
+^X13,^G02,ROW,"Expansion (No.3)"
+^X14,^G02,ROW,"Expansion (No.4)"
+^X15,^G02,ROW,"Expansion (No.5)"
+!^X01,^G02,ROW,"ÉXÉPÅ[ÉãÉÇÅ[Éh"
+!^X02,^G02,ROW,"ÉMÉAî‰ [ mm ]"
+!^X03,^G02,ROW,"ÉMÉAî‰ [ /Pulse ]"
+!^X04,^G02,ROW,"íEí≤ãñóeíl [ mm ]"
+!^X05,^G02,ROW,"ï‚ê≥èIóπãñóeíl [ mm ]"
+!^X06,^G02,ROW,"ï‚ê≥ÉäÉgÉâÉCâÒêî"
+!^X07,^G02,ROW,"êUìÆí‚é~îªífãñóeíl [ mm ]"
+!^X08,^G02,ROW,"êUìÆí‚é~ë“Çøéûä‘ [ msec ]"
+!^X09,^G02,ROW,"êUìÆí‚é~ÉTÉCÉNÉãéûä‘ [ msec ]"
+!^X10,^G02,ROW,"êUìÆí‚é~ë“ÇøÉäÉgÉâÉCâÒêî"
+!^X11,^G02,ROW,"ägí£ÉfÅ[É^ (No.1)"
+!^X12,^G02,ROW,"ägí£ÉfÅ[É^ (No.2)"
+!^X13,^G02,ROW,"ägí£ÉfÅ[É^ (No.3)"
+!^X14,^G02,ROW,"ägí£ÉfÅ[É^ (No.4)"
+!^X15,^G02,ROW,"ägí£ÉfÅ[É^ (No.5)"
+^X16,^G02,COL,"X1","Y1","Z1","Theta1","Nozzle","Frame CNT","PushPull","Elevator","Spinner","","Y2","Z2","X2","Theta2","MY1","MY2","MZ1","MZ2","Upper ARM"
+^X17,^G02,HIGH,300,440,440,440,440,440,440,440,440,440,440,440,440,440,440,440
+^X18,^G02,WIDTH,0,910,910,910,910,0,0,0,0,0,0,910,910,910,910,910,910,910,910,0
+
+
+@FIELD.S_CHINESE
+
+^L01,^F01, 10, 55,115,15 ,"∂®Œª≥ﬂƒ£ Ω",FONT10
+^L01,^F01, 10, 80,115,15 ,"≥›¬÷±»",FONT10
+^L01,^F01, 10, 95,115,15 ,"          [ mm ]",FONT10
+^L01,^F01, 10,110,115,15 ,"≥›¬÷±»",FONT10
+^L01,^F01, 10,125,115,15 ,"      [ /¬ˆ≥Â ]",FONT10
+^L01,^F01, 10,150,115,15 ,"≥¨µ˜»›–Ì÷µ[ mm ]",FONT10
+^L01,^F01, 10,170,115,15 ,"ø…»›–Ìµƒ∂Ø◊˜",FONT10
+^L01,^F01, 10,185,115,15 ," ÕÍ≥…÷µ [mm]",FONT10
+^L01,^F01, 10,200,115,15 ,"÷ÿ–¬–ﬁ’^L01,^F01, 10,225,115,15 ,"’Ò∂ØÕ£÷π",FONT10
+^L01,^F01, 10,240,115,15 ," ≈–∂œ»›–Ì÷µ [mm]",FONT10
+^L01,^F01, 10,255,115,15 ,"’Ò∂ØÕ£÷π",FONT10
+^L01,^F01, 10,270,115,15 ," µ»¥^L01,^F01, 10,285,115,15 ,"’Ò∂ØÕ£÷π",FONT10
+^L01,^F01, 10,300,115,15 ," ÷‹∆⁄     [msec]",FONT10
+^L01,^F01, 10,315,115,15 ,"’Ò∂ØÕ£÷πµ»¥^L01,^F01, 10,330,115,15 ," ÷ÿ∏¥¥Œ ^L01,^F01, 10,350,115,15 ,"¿©’π≤Œ ^L01,^F01, 10,380,115,15 ,"¿©’π≤Œ ^L01,^F01, 10,410,115,15 ,"¿©’π≤Œ ^L01,^F01, 10,440,115,15 ,"¿©’π≤Œ ^L01,^F01, 10,470,115,15 ,"¿©’π≤Œ 
+
+
+!ÉOÉäÉbÉhÇÃê›íË
+^G02,,125, 30,745,460,15,19,ROW,,FONT2,FONT10
+!ï\ëËÇÃê›íË(é¿ç€Ç…ÇÕï\é¶Ç≥ÇÍÇ‹ÇπÇÒ)
+^X01,^G02,ROW,"Scale Mode"
+^X02,^G02,ROW,"Gear Ratio [ mm ]"
+^X03,^G02,ROW,"Gear Ratio [ /Pulse ]"
+^X04,^G02,ROW,"Permissible of Step Out [ mm ]"
+^X05,^G02,ROW,"Permissible of Final Stop [ mm ]"
+^X06,^G02,ROW,"Retry Count"
+^X07,^G02,ROW,"Permissible of Vibration Stop [ mm ]"
+^X08,^G02,ROW,"Vibration Stop Time [ msec ]"
+^X09,^G02,ROW,"Vibration Stop Cycle Time [ msec ]"
+^X10,^G02,ROW,"Vibration Stop Retry Times"
+^X11,^G02,ROW,"Expansion (No.1)"
+^X12,^G02,ROW,"Expansion (No.2)"
+^X13,^G02,ROW,"Expansion (No.3)"
+^X14,^G02,ROW,"Expansion (No.4)"
+^X15,^G02,ROW,"Expansion (No.5)"
+^X16,^G02,COL,"X1","Y1","Z1","Theta1","Nozzle","Frame CNT","PushPull","Elevator","Spinner","","Y2","Z2","X2","Theta2","MY1","MY2","MZ1","MZ2","Upper ARM"
+^X17,^G02,HIGH,300,440,440,440,440,440,440,440,440,440,440,440,440,440,440,440
+^X18,^G02,WIDTH,0,910,910,910,910,0,0,0,0,0,0,910,910,910,910,910,910,910,910,0
+
+
+
+@FIELD.T_CHINESE
+
+^L01,^F01, 10, 55,115,15 ,"©w¶Ï§ÿº“¶°",FONT10
+^L01,^F01, 10, 80,115,15 ,"æ¶Ω¸§Ò",FONT10
+^L01,^F01, 10, 95,115,15 ,"          [ mm ]",FONT10
+^L01,^F01, 10,110,115,15 ,"æ¶Ω¸§Ò",FONT10
+^L01,^F01, 10,125,115,15 ,"      [ /Øﬂ®R ]",FONT10
+^L01,^F01, 10,150,115,15 ,"∂WΩ’Æe≥\≠»[ mm ]",FONT10
+^L01,^F01, 10,170,115,15 ,"•iÆe≥\™∫∞ ß@",FONT10
+^L01,^F01, 10,185,115,15 ," ßπ¶®≠» [mm]",FONT10
+^L01,^F01, 10,200,115,15 ,"≠´∑s≠◊•ø¶∏º∆",FONT10
+^L01,^F01, 10,225,115,15 ,"Æ∂∞ ∞±§Ó",FONT10
+^L01,^F01, 10,240,115,15 ," ßP¬_Æe≥\≠» [mm]",FONT10
+^L01,^F01, 10,255,115,15 ,"Æ∂∞ ∞±§Ó",FONT10
+^L01,^F01, 10,270,115,15 ," µ•´›Æ…∂° [msec]",FONT10
+^L01,^F01, 10,285,115,15 ,"Æ∂∞ ∞±§Ó",FONT10
+^L01,^F01, 10,300,115,15 ," ©P¥¡     [msec]",FONT10
+^L01,^F01, 10,315,115,15 ,"Æ∂∞ ∞±§Óµ•´›",FONT10
+^L01,^F01, 10,330,115,15 ," ≠´Ω∆¶∏º∆",FONT10
+^L01,^F01, 10,350,115,15 ,"¬XÆi∞—º∆  (No.1)",FONT10
+^L01,^F01, 10,380,115,15 ,"¬XÆi∞—º∆  (No.2)",FONT10
+^L01,^F01, 10,410,115,15 ,"¬XÆi∞—º∆  (No.3)",FONT10
+^L01,^F01, 10,440,115,15 ,"¬XÆi∞—º∆  (No.4)",FONT10
+^L01,^F01, 10,470,115,15 ,"¬XÆi∞—º∆  (No.5)",FONT10
+
+
+
+!ÉOÉäÉbÉhÇÃê›íË
+^G02,,125, 30,745,460,15,19,ROW,,FONT2,FONT10
+!ï\ëËÇÃê›íË(é¿ç€Ç…ÇÕï\é¶Ç≥ÇÍÇ‹ÇπÇÒ)
+^X01,^G02,ROW,"Scale Mode"
+^X02,^G02,ROW,"Gear Ratio [ mm ]"
+^X03,^G02,ROW,"Gear Ratio [ /Pulse ]"
+^X04,^G02,ROW,"Permissible of Step Out [ mm ]"
+^X05,^G02,ROW,"Permissible of Final Stop [ mm ]"
+^X06,^G02,ROW,"Retry Count"
+^X07,^G02,ROW,"Permissible of Vibration Stop [ mm ]"
+^X08,^G02,ROW,"Vibration Stop Time [ msec ]"
+^X09,^G02,ROW,"Vibration Stop Cycle Time [ msec ]"
+^X10,^G02,ROW,"Vibration Stop Retry Times"
+^X11,^G02,ROW,"Expansion (No.1)"
+^X12,^G02,ROW,"Expansion (No.2)"
+^X13,^G02,ROW,"Expansion (No.3)"
+^X14,^G02,ROW,"Expansion (No.4)"
+^X15,^G02,ROW,"Expansion (No.5)"
+^X16,^G02,COL,"X1","Y1","Z1","Theta1","Nozzle","Frame CNT","PushPull","Elevator","Spinner","","Y2","Z2","X2","Theta2","MY1","MY2","MZ1","MZ2","Upper ARM"
+^X17,^G02,HIGH,300,440,440,440,440,440,440,440,440,440,440,440,440,440,440,440
+^X18,^G02,WIDTH,0,910,910,910,910,0,0,0,0,0,0,910,910,910,910,910,910,910,910,0
+
+@FIELD
+
+^L01,^F01, 10, 55,115,15 ,"Scale Mode",FONT10
+^L01,^F01, 10, 80,115,15 ,"Gear Ratio",FONT10
+^L01,^F01, 10, 95,115,15 ,"          [ mm ]",FONT10
+^L01,^F01, 10,110,115,15 ,"Gear Ratio",FONT10
+^L01,^F01, 10,125,115,15 ,"      [ /Pulse ]",FONT10
+^L01,^F01, 10,140,115,15 ,"Permissible of",FONT10
+^L01,^F01, 10,155,115,15 ," Step Out [ mm ]",FONT10
+^L01,^F01, 10,170,115,15 ,"Permissible of",FONT10
+^L01,^F01, 10,185,115,15 ," Final Stop [mm]",FONT10
+^L01,^F01, 10,200,115,15 ,"Retry Count",FONT10
+^L01,^F01, 10,225,115,15 ,"Permissible of",FONT10
+^L01,^F01, 10,240,115,15 ," Vib. Stop  [mm]",FONT10
+^L01,^F01, 10,255,115,15 ,"Vibration Stop",FONT10
+^L01,^F01, 10,270,115,15 ," Time   [ msec ]",FONT10
+^L01,^F01, 10,285,115,15 ,"Vibration Stop",FONT10
+^L01,^F01, 10,300,115,15 ," CycleTime[msec]",FONT10
+^L01,^F01, 10,315,115,15 ,"Vibration Stop",FONT10
+^L01,^F01, 10,330,115,15 ," Retry Times",FONT10
+^L01,^F01, 10,345,115,15 ,"Expansion",FONT10
+^L01,^F01, 10,360,115,15 ,"          (No.1)",FONT10
+^L01,^F01, 10,375,115,15 ,"Expansion",FONT10
+^L01,^F01, 10,390,115,15 ,"          (No.2)",FONT10
+^L01,^F01, 10,405,115,15 ,"Expansion",FONT10
+^L01,^F01, 10,420,115,15 ,"          (No.3)",FONT10
+^L01,^F01, 10,435,115,15 ,"Expansion",FONT10
+^L01,^F01, 10,450,115,15 ,"          (No.4)",FONT10
+^L01,^F01, 10,465,115,15 ,"Expansion",FONT10
+^L01,^F01, 10,480,115,15 ,"          (No.5)",FONT10
+
+
+
+!ÉOÉäÉbÉhÇÃê›íË
+^G02,,125, 30,745,460,15,19,ROW,,FONT2,FONT10
+!ï\ëËÇÃê›íË(é¿ç€Ç…ÇÕï\é¶Ç≥ÇÍÇ‹ÇπÇÒ)
+^X01,^G02,ROW,"Scale Mode"
+^X02,^G02,ROW,"Gear Ratio [ mm ]"
+^X03,^G02,ROW,"Gear Ratio [ /Pulse ]"
+^X04,^G02,ROW,"Permissible of Step Out [ mm ]"
+^X05,^G02,ROW,"Permissible of Final Stop [ mm ]"
+^X06,^G02,ROW,"Retry Count"
+^X07,^G02,ROW,"Permissible of Vibration Stop [ mm ]"
+^X08,^G02,ROW,"Vibration Stop Time [ msec ]"
+^X09,^G02,ROW,"Vibration Stop Cycle Time [ msec ]"
+^X10,^G02,ROW,"Vibration Stop Retry Times"
+^X11,^G02,ROW,"Expansion (No.1)"
+^X12,^G02,ROW,"Expansion (No.2)"
+^X13,^G02,ROW,"Expansion (No.3)"
+^X14,^G02,ROW,"Expansion (No.4)"
+^X15,^G02,ROW,"Expansion (No.5)"
+^X16,^G02,COL,"X1","Y1","Z1","Theta1","Nozzle","Frame CNT","PushPull","Elevator","Spinner","","Y2","Z2","X2","Theta2","MY1","MY2","MZ1","MZ2","Upper ARM"
+^X17,^G02,HIGH,300,440,440,440,440,440,440,440,440,440,440,440,440,440,440,440
+^X18,^G02,WIDTH,0,910,910,910,910,0,0,0,0,0,0,910,910,910,910,910,910,910,910,0
+
+@FIELD.COMMON
+^F01,    , 5, 0,1005,508,"Scale  Data ",FONT4
+
+^F02,    ,867,  0,143,508,"",FONT4
+!^B11,^F02,872, 20,134, 70,"Start",FONT7
+!^B12,^F02,872,100,134, 70,"Stop",FONT7
+!^B13,^F02,872,180,134, 70,"",FONT7
+!^B14,^F02,872,260,134, 70,"",FONT7
+!Enter
+^B15,^F02,872,340,134, 70,"",FONT7,1215
+!Exit
+^B16,^F02,872,420,134, 70,"",FONT7,1216
+
+
+!ì¸óÕÉfÅ[É^
+^R30,^G02,SCL_MODE,N, ,*,
+^R31,^G02,SCL_GEAR_NM,N,8.6,MM,
+^R32,^G02,SCL_GEAR_PULSE,N, ,*,
+^R33,^G02,SCL_COR_ERR,N,8.6,MM,
+^R34,^G02,SCL_COR_PRM,N,8.6,MM,
+^R35,^G02,SCL_COR_RETRY,N, ,*,
+^R36,^G02,SCL_VIB_PRM,N,8.6,MM,
+^R37,^G02,SCL_VIB_TIME,N, ,*,
+^R38,^G02,SCL_VIB_CYCTIME,N, ,*,
+^R39,^G02,SCL_VIB_RETRY,N, ,*,
+^R40,^G02,SCL_EX1,N, ,*,
+^R41,^G02,SCL_EX2,N, ,*,
+^R42,^G02,SCL_EX3,N, ,*,
+^R43,^G02,SCL_EX4,N, ,*,
+^R44,^G02,SCL_EX5,N, ,*,
+
+
+@FKEY
+!^*54,MENU MAKER1.SDF
+!^ENT,NSET INITIALF 0,UPDATE_VM,%%1 DmWrite "$ENV_DATA MAKER DAT $ENV_DDF MAKER DDF",%%0 RunProc "Syoki XYZTNFCESVWGUIJMQD"
+^*54,MENU $JATM_PREJ_SDF
+^ENT,NSET INITIALF 0,NSET JATM_AXINI_X 0,NSET JATM_AXINI_Y 0,NSET JATM_AXINI_Z 0,NSET JATM_AXINI_T 0,NSET JATM_AXINI_V 0,NSET JATM_AXINI_W 0,NSET JATM_AXINI_G 0,NSET JATM_AXINI_I 0,NSET JATM_AXINI_M 0,NSET JATM_AXINI_U 0,NSET JATM_AXINI_J 0,NSET JATM_AXINI_Q 0,UPDATE_VM,%%1 DmWrite "$ENV_DATA MAKER DAT $ENV_DDF MAKER DDF",%%0 RunProc "Syoki XYZTNFCESVWGUIJMQD"
+
+^B16,=^*54
+^B15,=^ENT
+
+@END

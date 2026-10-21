@@ -1,0 +1,163 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=MENU312_OP.SDM
+INCLUDE=$INC_INDEX_DIS:1
+!%%0 ComClr
+%%5 CmdToIPU "DISPLAY -1",%%5 CmdToIPU "wndset hide"
+SSET UNIT:0 $UNIT_DEV:0
+
+@MAIN
+!僨僶僀僗傾僀僐儞儃僞儞偱偺僆乕僾儞NG偱僋儘乕僘OK
+DISABLE	*DEV_OPEN
+ENABLE	*DEV_CLOSE
+
+ENABLE *0A,*0B
+ENABLE *01,*02,*03,*04,*05,*06,*07,*08,*09,*10
+
+ENABLE *16
+ENABLE  *54
+DISABLE *55,*56
+DISABLE	ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"僗儘乕僀儞 僗儘乕傾僂僩",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?if SCMP $OP_SLOW_IO YES
+!_CHG_ACCEL
+^F02,^F01,100, 60, 525, 100,"壛尭懍嫍棧"
+^L01,^F02,120, 90, 285,  20,"憲傝懍搙偺壛懍嫍棧"
+^L02,^L01,120,130, 285,  20,"憲傝懍搙偺尭懍嫍棧"
+
+!_MULTI_SPEED
+^F03,^F01,100,180, 525, 180,"掅懍嬫娫"
+^L03,^F03,120,210, 285,  20,"壛懍慜偺憲傝懍搙"
+^L04,^L03,120,250, 285,  20,"丂丂丂丂丂丂嫍棧"
+^L05,^L04,120,290, 285,  20,"尭懍屻偺憲傝懍搙"
+^L06,^L05,120,330, 285,  20,"丂丂丂丂丂丂嫍棧"
+
+^F04,^F01,100,380, 525,  60,"幚峴幉(僗僥僢僾僇僢僩帪偺傒桳岠)"
+^K01,^F04,200,400,  90,  40,"Z1",MULTI_SPD_GO1[0]:0,S,"YES","NO",,2,,
+^K02,^F04,370,400,  90,  40,"Z2",MULTI_SPD_GO2[0]:0,S,"YES","NO",,2,,
+?endif
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"Slow In Slow Out",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?if SCMP $OP_SLOW_IO YES
+!_CHG_ACCEL
+^F02,^F01,100, 60, 525, 100,"加减速距离"
+^L01,^F02,120, 90, 285,  20,"进刀加速距离"
+^L02,^L01,120,130, 285,  20,"进刀减速距离"
+
+!_MULTI_SPEED
+^F03,^F01,100,180, 525, 180,"低速区间"
+^L03,^F03,120,210, 285,  20,"加速前进刀速度"
+^L04,^L03,120,250, 285,  20,"          距离"
+^L05,^L04,120,290, 285,  20,"减速后进刀速度"
+^L06,^L05,120,330, 285,  20,"          距离"
+
+^F04,^F01,100,380, 525,  60,"实行轴（StepCut时有效）"
+^K01,^F04,200,400,  90,  40,"Z1",MULTI_SPD_GO1[0]:0,S,"YES","NO",,2,,
+^K02,^F04,370,400,  90,  40,"Z2",MULTI_SPD_GO2[0]:0,S,"YES","NO",,2,,
+?endif
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"Slow In Slow Out",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+?if SCMP $OP_SLOW_IO YES
+!_CHG_ACCEL
+^F02,^F01,100, 60, 525, 100,"搭硉禯瞒"
+^L01,^F02,120, 90, 285,  20,"秈硉禯瞒"
+^L02,^L01,120,130, 285,  20,"秈搭硉禯瞒"
+
+!_MULTI_SPEED
+^F03,^F01,100,180, 525, 180,"硉跋丁"
+^L03,^F03,120,210, 285,  20,"硉玡秈硉"
+^L04,^L03,120,250, 285,  20,"          禯瞒"
+^L05,^L04,120,290, 285,  20,"搭硉秈硉"
+^L06,^L05,120,330, 285,  20,"          禯瞒"
+
+^F04,^F01,100,380, 525,  60,"龟︽禸StepCutΤ"
+^K01,^F04,200,400,  90,  40,"Z1",MULTI_SPD_GO1[0]:0,S,"YES","NO",,2,,
+^K02,^F04,370,400,  90,  40,"Z2",MULTI_SPD_GO2[0]:0,S,"YES","NO",,2,,
+?endif
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"Slow In Slow Out",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?if SCMP $OP_SLOW_IO YES
+!_CHG_ACCEL
+^F02,^F01,100, 60, 525, 100,"啊皑加 芭府"
+^L01,^F02,120, 90, 285,  20,"目泼 加档狼 啊加 芭府"
+^L02,^L01,120,130, 285,  20,"目泼 加档狼 皑加 芭府"
+
+!_MULTI_SPEED
+^F03,^F01,100,180, 525, 180,"历加 备埃"
+^L03,^F03,120,210, 285,  20,"啊加傈狼 目泼 加档"
+^L04,^L03,120,250, 285,  20,"　　　　　　芭府"
+^L05,^L04,120,290, 285,  20,"皑加饶狼 目泼 加档"
+^L06,^L05,120,330, 285,  20,"　　　　　　芭府"
+
+^F04,^F01,100,380, 525,  60,"角青 绵(胶跑 目泼矫父 蜡瓤)"
+^K01,^F04,200,400,  90,  40,"Z1",MULTI_SPD_GO1[0]:0,S,"YES","NO",,2,,
+^K02,^F04,370,400,  90,  40,"Z2",MULTI_SPD_GO2[0]:0,S,"YES","NO",,2,,
+?endif
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Slow In Slow Out",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+?if SCMP $OP_SLOW_IO YES
+!_CHG_ACCEL
+^F02,^F01,100, 60, 525, 100,"Acceleration distance"
+^L01,^F02,120, 90, 285,  20,"The acceleration distance of the feed speed"
+^L02,^L01,120,130, 285,  20,"The deceleration distance of the feed speed"
+
+!_MULTI_SPEED
+^F03,^F01,100,180, 525, 180,"Low speed period"
+^L03,^F03,120,210, 285,  20,"Feed speed before acceleration"
+^L04,^L03,120,250, 285,  20,"Distance before acceleration"
+^L05,^L04,120,290, 285,  20,"Feed speed after deceleration"
+^L06,^L05,120,330, 285,  20,"Distance after deceleration"
+
+^F04,^F01,100,380, 525,  60,"Applicate Axis(only for STEP CUT)"
+^K01,^F04,200,400,  90,  40,"Z1",MULTI_SPD_GO1[0]:0,S,"YES","NO",,2,,
+^K02,^F04,370,400,  90,  40,"Z2",MULTI_SPD_GO2[0]:0,S,"YES","NO",,2,,
+?endif
+
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!^B11,^F02,872, 20,134, 70,"Start",FONT7
+!^B12,^F02,872,100,134, 70,"Stop",FONT7
+!^B13,^F02,872,180,134, 70,"",FONT7
+!^B14,^F02,872,260,134, 70,"",FONT7
+!Enter
+!^B15,^F02,872,340,134, 70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+?if SCMP $OP_SLOW_IO YES
+!_CHG_ACCEL
+^T01,^L01,405, 85, 100,  25,CHG_ACCEL_DIS:0,N,7.3,MM,1,,RYL,GE=0,LE=#WORK_MAX,
+^L07,^T01,510, 90,  45,  20,MM[0],
+^T02,^L02,405,125, 100,  25,CHG_DECEL_DIS:0,N,7.3,MM,1,,RYL,GE=0,LE=#WORK_MAX,
+^L08,^T02,510,130,  45,  20,MM[0],
+
+!_MULTI_SPEED
+^T03,^L03,405,205, 100,  25,BEFORE_ACCEL_SPD:0,N,7.3,MM,1,,RYL,GE=0,LE=#MAX_SPEED[0],
+^L09,^T03,510,210,  80,  20,MMS[0],
+^T04,^L04,405,245, 100,  25,BEFORE_ACCEL_DIS:0,N,7.3,MM,1,,RYL,GE=0,LE=#WORK_MAX,
+^L10,^T04,510,250,  45,  20,MM[0],
+^T05,^L05,405,285, 100,  25,AFTER_DECEL_SPD:0,N,7.3,MM,1,,RYL,GE=0,LE=#MAX_SPEED[0],
+^L11,^T05,510,290,  80,  20,MMS[0],
+^T06,^L06,405,325, 100,  25,AFTER_DECEL_DIS:0,N,7.3,MM,1,,RYL,GE=0,LE=#WORK_MAX,
+^L12,^T06,510,330,  45,  20,MM[0],
+?endif
+
+@FKEY
+!僨僶僀僗僨乕僞夋柺偺EXIT偱張棟偑偁傞応崌偼@CLOSE婰擖丄EXIT偱偒側偄敾掕偑偁傞側傜僨僶僀僗傾僀僐儞偱僋儘乕僘(*DEV_CLOS)傪DISABLE偵偟偰偔偩偝偄
+^*54,MENU $OPSP_RETURN_SDF
+
+^B16,=^*54
+^B15,=^ENT
+
+@END

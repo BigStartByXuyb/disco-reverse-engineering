@@ -1,0 +1,54 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>E0557: Z2轴冷却水流量异常。<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>检出内容</h4></th>
+				<td width="500">由于Z2轴冷却水流量（1.0 L/min以上）不足，流量传感器接收到了相关信号</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>检测时机</h4></th>
+				<td width="500">常时检测</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>检出后机器的动作</h4></th>
+				<td width="500">Z1、Z2轴退避到上端，主轴停止旋转。<br/>X轴返回到显微镜下。Y、θ轴减速停止。切割水停止供给。</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>异常内容及<br/>确认部位</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">异常情况</th>
+							<th width="150">原因</th>
+							<th width="150">处理</th>
+						</tr>
+						<tr>
+							<td>供给水在1.0 L/min以下，发生错误</td>
+							<td>供给水的压力低下</td>
+							<td>确认供给水的管路有无折断或堵塞</td>
+						</tr>
+						<tr>
+							<td rowspan="2">供给水在1.0 L/min以上，发生错误</td>
+							<td>流量传感器不良</td>
+							<td>更换传感器</td>
+						</tr>
+						<tr>
+							<td>流量传感器的接线断线</td>
+							<td>与本公司服务部联系</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>错误发生后的<br/>恢复步骤</h4></th>
+				<td width="500">（1）取消警报<br/>（2）确认主轴冷却水的流量在1.0 L/min以上<br/>（3）重新进行操作</td>
+			</tr>
+		</table>
+	</body>
+</html>

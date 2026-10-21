@@ -1,0 +1,29 @@
+! Created with toSDsfm(ver.1.00)
+@FIELD.JAPANESE
+^B01,^F1,  58,  15, 134,  70,"USBにコピー",,21560,1001
+^B09,^F1, 568,  90, 134,  70,"保存画像削除",,21560,1009
+
+@FIELD
+^B01,^F1,  58,  15, 134,  70,"Copy_to_USB",,21560,1001
+^B09,^F1, 568,  90, 134,  70,"Delete_images",,21560,1009
+
+@FIELD.COMMON
+^L1,,  5,  1, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L2,,  5,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L3,,1105,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L4,,1265,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L5,,  5,170, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+
+
+@FKEY
+! ＾B101,^B102ボタンは　^B101,=^*0A,^B102,=^*0B で定義
+
+^*01,SCMP $TEMP_DRIVE_DISP "USB", %%2 DriveSelect "WRITE" , %%2 RunBat $ENV_CMD CopyBmpsToUsb.bat $TEMP_ENV_DRIVE_PATH
+^*09,%%2 RunBat $ENV_CMD DeleteBmps.bat ""
+
+
+^B01, =^*01
+^B09, =^*09
+
+@END
+

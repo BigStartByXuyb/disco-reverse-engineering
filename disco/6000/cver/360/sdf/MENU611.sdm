@@ -1,0 +1,98 @@
+! Created with toSDsfm(ver.1.00)
+! >>>>>>>>>> _HEIGHT_ORDER (New File)
+
+@INIT
+SCRNTYPE=MENUKEY
+!
+!ボタンのみ記述する事
+!
+!	＜制限＞
+!	ボタン  ：１０
+!	フレーム：１
+!
+@FIELD
+^F1,,   5,   0,1260, 174,,FONT1
+!F1:Z1 Mentenance
+^B01,^F1,  58,  15, 134,  70,"",FONT0,25052,1101
+!F2:Z2 Mentenance
+^B02,^F1, 228,  15, 134,  70,"",FONT0,25054,1102
+!F3:Z1/Z2 Mentenance
+^B03,^F1, 398,  15, 134,  70,"",FONT0,25053,1103
+!F4:
+!^B04,^F1,535, 15,134, 70,"Pos_Adjust",,21560,1004
+^B04,^F1, 568,  15, 134,  70,"",,35007,1004
+! _CT_MEASURE >>>
+!F5: C/T上面測定 (C/T Measure)
+^B05,^F1, 738,  15, 134,  70,"",FONT0,35042,1005
+^B101,^F1, 908,  15, 134,  70,"",FONT7
+! _CT_MEASURE <<<
+!F6:
+^B06,^F1,  58,  90, 134,  70,"",FONT7,
+!F7:
+^B07,^F1, 228,  90, 134,  70,"",FONT7,
+!F8:
+!^B08,^F1,365, 90,134, 70,"",FONT7,
+!F9:
+!^B09,^F1,535, 90,134, 70,"",FONT7,
+!F10:
+!^B10,^F1,705, 90,134, 70,"",FONT0,25049,1010
+
+?if SCMP $OP_PB_SUBCT YES
+!F8:	SUB C/T Z1 ﾊﾞｷｭｰﾑON/OFF
+^B08,^F1, 398,  90, 134,  70,"",FONT7,32191,1008
+!F10:	SUB C/T Z2 ﾊﾞｷｭｰﾑON/OFF
+^B10,^F1, 738,  90, 134,  70,"",FONT7,32192,1010
+^B102,^F1, 908,  90, 134,  70,"",FONT7
+?else
+!F8:
+^B08,^F1, 398,  90, 134,  70,"",FONT7,
+!F10:
+^B10,^F1, 738,  90, 134,  70,"",FONT7,
+^B102,^F1, 908,  90, 134,  70,"",FONT7
+?endif
+!F09:	CCS SUBC/TﾊﾞｷｭｰﾑON/OFF
+^B09,^F1, 568,  90, 134,  70,"",FONT0,35000,1009
+
+^F02,,1105,   0, 160, 174,,FONT1
+! ここに追加ボタン
+!
+!  該当ボタンの処理を記述
+!
+@FKEY
+^*01,%%0 Err,%%0 Initial,%%0 MAuto "ALI_LSD MENT MENT1"
+^*02,%%0 Err,%%0 Initial,%%0 MAuto "ALI_LSD MENT MENT2"
+^*03,%%0 Err,%%0 Initial,%%0 MAuto "ALI_LSD MENT MENT3"
+! _POSADJXY_KAI >>>
+!^*04,%%0 DevSet,%%2 R,%%0 MeasureChk,%%0 VacCheck 0,SSET ME_SDF $PRESENT_SDF,%%0 WMAuto "ManuAli MANUSTART",NSET MEASUREF 2,%%0 WMAuto "LIGHT NOW",MENU LaserPosAdjust.SDF
+^*04,%%0 DevSet,%%2 R,%%0 MeasureChk,%%0 VacCheck 0,SSET ME_SDF $PRESENT_SDF,%%0 WMAuto "ManuAli MANUSTART",NSET MEASUREF 2,%%0 WMAuto "LIGHT NOW", NSET NOW_COUNT 0, MENU LaserPosAdjust.SDF
+! _POSADJXY_KAI <<<
+
+! _CT_MEASURE >>>
+! C/T上面測定 (C/T Measure)
+^*05,MENU CTMEASURE.SDF
+! _CT_MEASURE <<<
+
+?if SCMP $OP_PB_SUBCT YES
+^*08,%%0 Err,%%0 Initial,%%0 WMAuto "PBCOMMON BOARD1_VAC"
+^*10,%%0 Err,%%0 Initial,%%0 WMAuto "PBCOMMON BOARD2_VAC"
+?endif
+
+^*09,%%0 Err,%%0 Initial,%%0 WMAuto "CCSetup MENT VAC TGL"
+
+^B01,=^*01
+^B02,=^*02
+^B03,=^*03
+^B04,=^*04
+
+! _CT_MEASURE >>>
+^B05,=^*05
+! _CT_MEASURE <<<
+
+?if SCMP $OP_PB_SUBCT YES
+^B08,=^*08
+^B10,=^*10
+?endif
+^B09,=^*09
+
+
+@END

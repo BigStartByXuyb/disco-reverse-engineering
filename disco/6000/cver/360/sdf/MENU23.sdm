@@ -1,0 +1,143 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=MENUKEY
+!
+!ボタンのみ記述する事
+!
+!	＜制限＞
+!	ボタン  ：１０
+!	フレーム：１
+!
+@FIELD
+^L1,,   5,  1, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L2,,   5,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L3,,1105,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L4,,1265,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L5,,   5,170, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+
+!Auto Align,F1
+?if NCMP #IS_FULLAUTO[0] 0
+^B01,^F01,  58,  15, 134,  70,"",FONT7,20080,1001
+?else
+^B01,^F01,  58,  15, 134,  70,"",FONT7,
+?endif
+!F2
+?if %%0 EdgeAliCheck
+?if NNCP #IS_FULLAUTO 1
+^B02,^F01, 228,  15, 134,  70,"",FONT1,25391,1002
+?else
+^B02,^F01, 228,  15, 134,  70,"",FONT7,
+?endif
+?else
+^B02,^F01, 228,  15, 134,  70,"",FONT7,
+?endif
+?if SCMP $OP_ALICSP YES
+!Align Result,F3
+^B03,^F01, 398,  15, 134,  70,"",FONT7,25150,1003
+?else
+!F3
+^B03,^F01, 398,  15, 134,  70,"",FONT7,
+?endif
+!Narrow Hair,F4
+^B04,^F01, 568,  15, 134,  70,"",FONT7,20670,1004
+!Align Theta,F5
+^B05,^F01, 738,  15, 134,  70,"",FONT7,20060,1005
+!SP1
+^B101,^F1, 908,  15, 134,  70,"",FONT7
+!F6
+?if SCMP $EVAL_XENON YES
+^B06,^F01,  58,  90, 134,  70,"SaveResult",,21560,1006
+?else
+^B06,^F01,  58,  90, 134,  70,"",FONT7,
+?endif
+!Light,F7
+^B07,^F01, 228,  90, 134,  70,"",FONT7,20560,1007
+!Focus,F8
+^B08,^F01, 398,  90, 134,  70,"",FONT7,20460,1008
+!Widen Hair,F9
+^B09,^F01, 568,  90, 134,  70,"",FONT7,21070,1009
+!Change Magnif,F10
+^B10,^F01, 738,  90, 134,  70,"",FONT7,20190,1010
+!SP2
+^B102,^F1, 908,  90, 134,  70,"",FONT7
+
+! ここに追加ボタン
+
+!
+!  該当ボタンの処理を記述
+!
+@FKEY
+! ＾B101,^B102ボタンは　^B101,=^*0A,^B102,=^*0B で定義
+
+?if SCMP $OP_ALICSP YES
+^*01,%%0 ManuFlag,KEYSIM ^*88
+?else
+?if NCMP #IS_FULLAUTO[0] 0
+^*01,%%0 CAuto_Ct "AUTO1 ALI",MENU MENU231.SDF
+?endif
+?endif
+!^*01,%%0 WMAuto "ALI",%%5 CmdToIPU "DISP L0"
+?if %%0 EdgeAliCheck
+?if NCMP #IS_FULLAUTO[0] 1
+^*02,
+?else
+?if SCMP $OP_ALICSP YES
+?if NCMP #CSP_MANU 1
+! ALI_SPが1のままだとAUTO1終了時にMENU23を抜ける可能性があるので、一度ALI_SPを0にします
+^*02,%%0 ManuFlag,NCMP #CT_PAUSE 1,NSET ALI_SP 0,NSET EXIT 1,%%7 EqWait "AUTO_CT_FLAG 0",NSET CSP_MANU 1,NSET ALI_SP 1,NSET DI_FLAG 6,NSET EDGE_PNO 1,SSET TEACH_BACK $PRESENT_SDF,%%0 WMAuto "TEACH CH_E",MENU MENU221EM.SDF
+?else
+^*02,%%0 ManuFlag,NSET DI_FLAG 6,NSET EDGE_PNO 1,SSET TEACH_BACK $PRESENT_SDF, %%0 WMAuto "TEACH CH_E", MENU MENU221EM.SDF
+?endif
+?else
+^*02,%%0 ManuFlag,NSET DI_FLAG 6,NSET EDGE_PNO 1,SSET TEACH_BACK $PRESENT_SDF, %%0 WMAuto "TEACH CH_E", MENU MENU221EM.SDF
+?endif
+?endif
+?else
+^*02,
+?endif
+?if SCMP $OP_ALICSP YES
+^*03,NSET MAN_RES_ALI 1, SSET ALIRESSDF $PRESENT_SDF, MENU ALI_RES1.SDF
+?else
+^*03,
+?endif
+^*04,%%5 Hair_Line_Key "-"
+?if NCMP #IS_FULLAUTO[0] 0
+^*05,%%0 KeepDown "TEACH AUTO_THETA" "THETA THETA" "M=556 W=2"
+?else
+^*05,%%0 KeepDown "TEACH AUTO_THETA" "THETA THETA" "M=556 W=0"
+?endif
+?if SCMP $EVAL_XENON YES
+^*06,%%0 ComClr,%%2 DriveSelect "WRITE",%%0 XeAliChkSave
+?else
+^*06,
+?endif
+!普通に押すとLIGHT.SDFへ 長押しで自動光量 自動光量中に押すと自動光量モード切替
+?if NCMP #IS_FULLAUTO[0] 0
+^*07,NCMP #AUTO_L_FLAG 0 && %%0 KeepDown "" "LIGHT AUTO" "W=2", MENU LIGHT.SDF || NSET AUTO_L_FLAG 2
+?else
+^*07,NCMP #AUTO_L_FLAG 0 && %%0 KeepDown "" "LIGHT AUTO" "W=0", MENU LIGHT.SDF || NSET AUTO_L_FLAG 2
+?endif
+^*08,%%0 KeepDown "" "FOCUS SUPER 50000 #FOCUS_LONG" "W=0", MENU FOCUS.SDF
+^*09,%%5 Hair_Line_Key "+"
+^*10,%%0 WMAuto "DISP MAG TGL"
+
+?if SCMP $OP_ALICSP YES
+! ALI_SP設定時を考慮し、ALI_CSPを中止して再度AUTO1 ALIを実行するようにします
+! ALI_SPが1のままだとAUTO1終了時にMENU23を抜ける可能性があるので、一度ALI_SPを0にします
+^*88,NCMP #CSP_MANU 1 && NCMP #CT_PAUSE 1, NSET CSP_MANU -1, NSET ALI_SP 0,NSET EXIT 1,%%7 EqWait "AUTO_CT_FLAG 0",%%0 CAuto_Ct "AUTO1 ALI",NSET ALI_SP 1, MENU MENU231.SDF || %%0 CAuto_Ct "AUTO1 ALI",MENU MENU231.SDF
+?endif
+
+^B01,=^*01
+^B02,=^*02
+^B03,=^*03
+^B04D,=^*04
+^B05D,=^*05
+^B06,=^*06
+^B07D,=^*07
+^B08D,=^*08
+^B09D,=^*09
+^B10,=^*10
+
+
+@END
+

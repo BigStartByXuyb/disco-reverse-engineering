@@ -1,0 +1,94 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+INCLUDE=$INC_INDEX_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+!僨僶僢僋梡
+
+@MAIN
+DISABLE *0A,*0B
+DISABLE *01,*02,*03,*04,*05,*06,*07,*08,*09,*10
+ENABLE	*13,*16
+DISABLE	*11,*12,*14,*15,*17,*18,*19,*20
+
+ENABLE  *54,*55
+DISABLE *56
+ENABLE	ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"抂柺廋惓僨乕僞 僐僺乕 (7.1.L3)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,^F01,375,110, 225,  25,"僐僺乕尦僨乕僞 No.",
+
+^L02,^F01,375,170, 225,  25,"僐僺乕愭僨乕僞 No.",
+
+^L03,^F01,350,240, 575,  25,"僐僺乕尦偺抂柺廋惓僨乕僞 No.偑昞帵偝傟偰偄傑偡丅",FONT5
+^L04,^F01,295,270, 690,  25,"僐僺乕愭偺抂柺廋惓僨乕僞 No.傪擖椡偟丄ENTER儃僞儞傪墴偟偰偔偩偝偄丅",FONT5
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"整面研磨参数复制 (7.1.L3)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,^F01,375,110, 225,  25,"整面研磨参数原型No.",
+
+^L02,^F01,375,170, 225,  25,"复制整面研磨参数No.",
+
+^L03,^F01,350,240, 575,  25,"显示整面研磨参数原型No. 输入复制整面研磨参数No.按ENTER钮。",FONT5
+^L04,^F01,295,270, 690,  25,"",FONT5
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"俱縤把计狡籹  (7.1.L3)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,^F01,375,110, 225,  25,"俱縤把计No.",
+
+^L02,^F01,375,170, 225,  25,"狡籹俱縤把计No.",
+
+^L03,^F01,350,240, 575,  25,"陪ボ俱縤把计No. 块狡籹俱縤把计No.ENTER秙",FONT5
+^L04,^F01,295,270, 690,  25,"",FONT5
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"窜搁荐沥 单捞磐 墨乔 (7.1.L3)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,^F01,375,110, 225,  25,"墨乔盔夯 单捞磐 No.",
+
+^L02,^F01,375,170, 225,  25,"墨乔茄 单捞磐 No.",
+
+^L03,^F01,350,240, 575,  25,"墨乔盔夯狼 窜搁荐沥单捞磐 No.啊 钎矫登绢 乐嚼聪促.",FONT5
+^L04,^F01,295,270, 690,  25,"墨乔茄 窜搁荐沥单捞磐 No.甫 涝仿窍绊 ENTER滚瓢阑 喘矾林技夸.",FONT5
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Flange Dressing Data Copy (7.1.L3)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,^F01,375,110, 225,  25,"Copy from No.",
+
+^L02,^F01,375,170, 225,  25,"to No.",
+
+^L03,^F01,350,240, 575,  25,"Flange Dressing data No. of copy source is displayed.",FONT5
+^L04,^F01,295,270, 690,  25,"Enter flange dressing data No. of copy destination and press ENTER .",FONT5
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!^B11,^F02,872, 20,134, 70,"Start",FONT7
+!^B12,^F02,872,100,134, 70,"Stop",FONT7
+!^B13,^F02,872,180,134, 70,"",FONT7
+!^B14,^F02,872,260,134, 70,"",FONT7
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+^T01,^F01,605,105, 170,  25,FDR_NO,S,8,*,1,RYL,,,
+
+!^T02,^F01,450,125,150, 25,NEW_FDR_NO,S,1,*,0,,RYL,,
+!抬操柤8暥帤(揔惓暥帤)枠懳墳偲偡傞
+^T02,^F01,605,165, 170,  25,NEW_FDR_NO,S,8,*,0,,RYL,,
+
+@FKEY
+^*54,MENU MENU71LIST.SDF
+^ENT,UPDATE_VM,%%3 CopyFdr "$ENV_FDRS" "$ENV_FDRS",MENU MENU71LIST.SDF
+
+^B16,=^*54
+^B15,=^ENT
+
+@END

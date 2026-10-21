@@ -1,0 +1,49 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>B0028: Setup error (No detection.)<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>What was detected</h4></th>
+				<td width="500">Setup was not completed when the Z-axis has reached the software defined lower-end.</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>During what operation it occurred</h4></th>
+				<td width="500">During setup operation.</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>State after detection</h4></th>
+				<td width="500">The Z-axis returns to its origin and the setup operation terminates.<br/>・Setup data value registration does not take place.</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>What to do</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">Phenomenon</th>
+							<th width="150">Probable causes</th>
+							<th width="150">Remedy</th>
+						</tr>
+						<tr>
+							<td rowspan="2">The error recurs when setup is attempted again.</td>
+							<td>The blade outside diameter entry is incorrect.</td>
+							<td>Correct the blade outside diameter value entered from the BLADE REPLACEMENT screen.</td>
+						</tr>
+						<tr>
+							<td>The servicing maker data is improper.</td>
+							<td>Contact your nearest DISCO Service Office.</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>Recovery</h4></th>
+				<td width="500">(1) Cancel the alarm.<br/>(2) Select the setup operation again.<br/>[During auto setup]<br/>(1) Cancel the alarm, then the ERROR RECOVERY (SETUP) screen is displayed.<br/>(2) Perform the error recovery steps indicated on the screen.</td>
+			</tr>
+		</table>
+	</body>
+</html>

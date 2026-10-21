@@ -1,0 +1,54 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>E0557: Z2軸スピンドル冷却水が異常です。<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>検出内容</h4></th>
+				<td width="500">Z2軸冷却水流量（1.0 L/min以上）の不足により、流量センサに入力があった</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>検出のタイミング</h4></th>
+				<td width="500">常時検知</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>検出後の機械動作</h4></th>
+				<td width="500">Z1、Z2軸がアップエンドまで退避し、スピンドルは回転停止。<br/>X軸は、顕微鏡下まで戻る。Y、θ軸は減速停止。切削水は停止。</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>異常内容や<br/>確認箇所</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">こんなときは</th>
+							<th width="150">こんな理由で</th>
+							<th width="150">こうします</th>
+						</tr>
+						<tr>
+							<td>供給水が1.0 L/min未満でエラーが発生</td>
+							<td>供給水の圧力の低下</td>
+							<td>供給水の配管折れ、またはつまりがないか確認する</td>
+						</tr>
+						<tr>
+							<td rowspan="2">供給水が1.0 L/min以上であるがエラーが発生</td>
+							<td>流量センサの不良</td>
+							<td>センサを交換する</td>
+						</tr>
+						<tr>
+							<td>流量センサラインの断線</td>
+							<td>弊社サービス部門に連絡</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>エラー発生後の<br/>復帰手順</h4></th>
+				<td width="500">（1）アラームキャンセル<br/>（2）スピンドル冷却水の流量が1.0 L/min以上であることを確認する<br/>（3）再度作業を行う</td>
+			</tr>
+		</table>
+	</body>
+</html>

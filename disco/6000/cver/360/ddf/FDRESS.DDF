@@ -1,0 +1,14 @@
+;
+;	端面修正デファインデータ（共通）
+;
+UNIT_FDRS	= "" $Now						; ユニットモード
+AXIS_NAME	= "" $Now						; ドレス動作軸（Ｚ１：Ｚ２）
+WORK_SIZE1	= 0	$Now						; ドレスストローク
+SPNDL_REV	= 0	$Now						; スピンドル回転数
+CH1_IDX[10]	= {0,0,0,0,0,0,0,0,0,0} $Now	; インデックス
+CH1_SPD[10]	= {0,0,0,0,0,0,0,0,0,0}	$Now	; カットスピード
+FLANGE_NO	= 0	$Now						; スパークアウト回数
+FLANGE_TOL	= 0	$Now						; トータル回数
+FLANGE_SPDX	= 10000000 $Now					; 低速スキャン速度（X）
+FLANGE_SPDY	= 5000000 $Now					; 低速スキャン速度（Y）
+FLANGE_MODE	= "MOUNT" $Now					; FLANGE or MOUNT(fileは共通にした)

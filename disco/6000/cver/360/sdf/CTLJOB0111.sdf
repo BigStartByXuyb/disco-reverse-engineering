@@ -1,0 +1,146 @@
+! Created with toSDsfm(ver.1.00)
+!*******************************************************************************
+!*
+!* FILE NAME : CTLJOB0111.SDF
+!*
+!*	■[コントロールジョブ／プロセスジョブ 関連画面] コントロール・ジョブ／キャリアID編集
+!*
+!*		◎更新履歴◎
+!*		 [日付]				[名前]				[理由]
+!*		------------------------------------------------------------------------
+!*		　2009/10/30		 m.kitahira			 新規作成
+!*		------------------------------------------------------------------------
+!*
+!*******************************************************************************
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=CTLJOB011.SDM
+
+INCLUDE=CJPJMENU.inc
+INCLUDE=CJPJError.inc
+
+INCLUDE=$INC_ALL_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+
+!*** 初期化 ********** Start *
+SSET CJ_OE_SelectFile:5 $L_L_JobID:5
+
+NSET F_BTN_CJEU:5 1
+SSET BTN_NAME_EU:5 "Edit"
+NSET F_TXT_EDITCARRIER:5 2
+SSET EditCarrierID:5 ""
+
+SSET L_CARRIERID:5 ""
+SSET NMA_L_CARRIERID_NMA[0] ""
+SSET NMA_L_CARRIERID_NMA[1] ""
+
+?if SCMP $ListFilePath:5 ""
+SSET ListFilePath:5 ".\"
+?endif
+!*** 初期化 ************ End *
+
+
+@MAIN
+ENABLE *F0 ,*F1 ,*F2 ,*F3 ,*F4 ,*F5 ,*F6 ,*F7 ,*F8 ,*F9 ,*FA ,*FB ,*FC ,*FD ,*FE ,*FF
+
+!Exit ﾎﾞﾀﾝ処理
+ENABLE *54
+!GEM からの要求ｺｰﾄﾞ
+ENABLE *F9 ,*FA
+!GEM からの応答ｺｰﾄﾞ
+ENABLE *FE ,*FF
+
+
+@FIELD.JAPANESE
+
+@FIELD.S_CHINESE
+
+@FIELD.T_CHINESE
+
+@FIELD
+
+@FIELD.COMMON
+!****************************
+!* Frame
+!****************************
+^L00,,  5,  0,1260,  40,"Control Job Operation / Edit CarrierID",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!Edit Carrier ID
+^F02,,105,170, 830, 480,"Edit Carrier ID"
+
+!CarrierInputSpec List
+^F03,,125,230, 790, 400,""
+
+!****************************
+!* Label (Item Name)
+!****************************
+^L01,^F01,105, 60, 110,  25," File Name"
+^L02,^L01,105,110, 110,  25," Date"
+^L03,^L02,105,140, 110,  25," CtrlJobID"
+
+^L04,^F02,115,200, 110,  25," Carrier ID"
+
+!****************************
+!* Label (Value)
+!****************************
+^L21,^L01,235, 55, 660,  25,$CJ_OE_SelectFile:5		,FONT1,0,"",4,"NWH",3
+^L22,^L02,235,105, 240,  25,$CJ_OE_Date:5				,FONT1,0,"",4,"NWH",3
+^L23,^L03,235,135, 240,  25,$CJ_OE_CtrlJobID:5		,FONT1,0,"",4,"NWH",3
+
+!****************************
+!* Text (Value)
+!****************************
+^T01,^L04,235,195, 555,  25,$EditCarrierID:5			,S,40,*,#F_TXT_EDITCARRIER:5,,,,,FONT1
+
+!****************************
+!* Label & List
+!****************************
+^L70,^F03,135,260, 760,  25," CarrierID"				,font1,0,"NWH",4,"RGB",0,,,,0,0,160
+^A01,^F03,135,285, 760, 330,$ListFilePath:5			,$LISTFILE_CJ_E_CARR:5,2,L_CARRIERID:5,1,FONT19,25,1,10,25,01100, UPDATE_VM, KEYSIM ^N105
+
+!****************************
+!* Button
+!****************************
+!Back
+^B20,^F01,965,600, 110,  50,"Back",FONT1,,,,#F_BTN_CJBACK:5
+!Save
+^B26,^F01,965, 55, 110,  50,"Save",FONT1,,,,#F_BTN_CJSave:5
+
+!Edit/Update
+^B25,^T01,805,185, 110,  50,$BTN_NAME_EU:5			,FONT1,,,,#F_BTN_CJEU:5
+
+
+@FKEY
+!Back
+^B20,MENU CTLJOB011.SDF
+!Save
+^B21,UPDATE_VM, KEYSIM ^N101, KEYSIM ^N250
+
+!Edit/Update
+^B25,UPDATE_VM, SNCP $EditCarrierID:5 "" && KEYSIM ^N200 || UPDATE_VM, NSET CJPJ_ErrNo:5 16, KEYSIM ^N902
+
+
+!すべてのﾎﾞﾀﾝ有効
+^N100, NSET F_BTN_CJBACK:5 0, NSET F_BTN_CJSave:5 0, NSET F_BTN_CJEU:5 0, DISP_BTN
+!すべてのﾎﾞﾀﾝ無効
+^N101, NSET F_BTN_CJBACK:5 1, NSET F_BTN_CJSave:5 1, NSET F_BTN_CJEU:5 1, DISP_BTN
+
+!Edit/Updateﾎﾞﾀﾝの有効／無効切り替え
+^N105, SSET EditCarrierID:5 $L_CARRIERID:5 ,SNCP $EditCarrierID:5 "" && NSET F_BTN_CJEU:5 0, DISP_BTN || NSET F_BTN_CJEU:5 1, DISP_BTN
+
+!Edit/Updateﾎﾞﾀﾝ押下処理
+^N200, SCMP $BTN_NAME_EU:5 "Edit" && KEYSIM ^N210 || KEYSIM ^N220
+!Editﾎﾞﾀﾝ	※ﾃｷｽﾄ入力を有効にし、『UPDATE』ﾎﾞﾀﾝへ切り替え
+^N210, NSET F_TXT_EDITCARRIER:5 0, SSET BTN_NAME_EU:5 "Update", UPDATE_VM, READ_VM, DISP_BTN
+!Updateﾎﾞﾀﾝ	※ﾃｷｽﾄ入力を有効にし、『UPDATE』ﾎﾞﾀﾝへ切り替え
+^N220, KEYSIM ^N101, %%10 UpdateCarrierIDList #JOBTYPE_CJ:5 $L_CARRIERID:5 $EditCarrierID:5 $LISTFILE_CJ_E_CARR:5 "ErrorMsg" && KEYSIM ^N221 || KEYSIM ^N100, UPDATE_VM, NSET CJPJ_ErrNo:5 17, KEYSIM ^N902
+^N221, KEYSIM ^N100, NSET F_TXT_EDITCARRIER:5 2, SSET BTN_NAME_EU:5 "Edit", SSET L_CARRIERID $EditCarrierID, UPDATE_VM, DISP_BTN, READ_VM
+
+!Saveﾎﾞﾀﾝ押下処理
+^N250, %%10 SaveCarrierIDList #JOBTYPE_CJ:5 $CJ_OE_SelectFile:5 $LISTFILE_CJ_E_CARR:5 "ErrorMsg" && KEYSIM ^N100, READ_VM || KEYSIM ^N100, UPDATE_VM, NSET CJPJ_ErrNo:5 18, KEYSIM ^N902
+
+@LOOP
+
+
+@END

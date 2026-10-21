@@ -1,0 +1,85 @@
+! Created with toSDsfm(ver.1.00)
+!!!_RTEX_FSD
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=J_CAMROT.SDM
+INCLUDE=$INC_INDEX_THETA_ENA:1
+INCLUDE=$INC_INDEX_JOG_ENA:1
+
+SSET UNIT $UNIT_MODE
+%%6 SetMinPanel
+%%0 ComClr
+
+%%5 CmdToIPU "wndset show",%%5 CmdToIPU "wndsize -1"
+%%5 CmdToIPU "DISPLAY 0 0 1"
+%%5 CmdToIPU "CLEAR 2"
+%%5 CmdToIPU "LINE 2 64 240 576 240 green"
+
+%%0 WMAuto "LIGHT NOW"
+
+@MAIN
+DISABLE *0A,*0B
+DISABLE	*03,*04,*06,*09
+
+DISABLE *12,*16,*20
+
+ENABLE  *01,*02,*05,*07,*08,*10
+ENABLE  *54,*55,ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"カメラ回転角度調整",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L10,    ,660, 50, 200,  20,"表示中チャンネル:"
+^L11,^L10,660,110, 200,  20,"回転角度:"
+
+^L20,^L10,680,250, 400,  20,"自動測定は、C/T中心付近で"
+^L21,^L10,680,270, 400,  20,"ターゲットを画面中心に移動させて実行して下さい。"
+
+^B11,^F02,1118, 50,134, 70,"表示更新",
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Camera rotation angle adjustment",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L10,    ,660, 50, 200,  20,"Displaying channel:"
+^L11,^L10,660,110, 200,  20,"Rotation angle:"
+
+^L20,^L10,680,250, 400,  20,"Unsing "Auto Execute"\, move the target mark to screen center,"
+^L21,^L10,680,270, 400,  20,"and execute near C/T center."
+
+^B11,^F02,1118, 50,134, 70,"Display update",
+
+@FIELD.COMMON
+^L3,^L99 ,1105,  0, 160,  40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!IPU枠上辺,左辺,下辺,右辺
+^L70,, 91, 50, 562,   9,"",,0,,,"NBK"
+^L71,^L70, 91, 50,  25, 498,"",,0,,,"NBK"
+^L72,^L70, 91,539, 562,   9,"",,0,,,"NBK"
+^L73,^L70,628, 50,  25, 498,"",,0,,,"NBK"
+
+^T10,^L10,690, 70,  90,  25,LCL_CAMROT_NAME,S,*,,1,
+^T11,^L11,690,130,  90,  25,LCL_CAMROT_VAL[0],N,7.3,DEG,0,,RYL,GE=-500000,LE=500000,
+^L12,^T11,785,135,  30,  20,"deg"
+
+^B20,^T11,690,160,  90,  40,"-0.05",
+^B21,^T11,785,160,  90,  40,"+0.05",
+
+!Enter
+^B15,^F02,1118,518,134,  70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596,134,  70,"",FONT7,1216
+
+@FKEY
+^B11,UPDATE_VM, %%0 WMAuto "J_CAMROT UPDATE"
+
+^B20,UPDATE_VM, %%0 WMAuto "J_CAMROT STEP -50000 -500000", TEXTUP ^T11, UPDATE_VM
+^B21,UPDATE_VM, %%0 WMAuto "J_CAMROT STEP +50000 +500000", TEXTUP ^T11, UPDATE_VM
+
+^ENT,UPDATE_VM, %%0 WMAuto "J_CAMROT ENTER", %%1 DmWrite "$ENV_DATA MAKER DAT $ENV_DDF MAKER DDF"
+^*54,%%0 WMAuto "J_CAMROT EXIT", %%5 CmdToIPU "wndset hide", %%5 livestop, %%0 RunProc "WATER OFF cm", MENU J_CAMCH.SDF
+
+^B16,=^*54
+^B15,=^ENT
+
+@END

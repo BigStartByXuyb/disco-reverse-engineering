@@ -1,0 +1,49 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>B1463: ブレード外径が異常です。Z1（Z2）: *.*** mm<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>検出内容</h4></th>
+				<td width="500">ブレード交換画面［4.1］で設定されたブレード外径とセットアップ結果から算出されたブレード外径との差が許容値を超えた</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>検出のタイミング</h4></th>
+				<td width="500">ブレード交換後の最初のセットアップ実行時</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>検出後の機械動作</h4></th>
+				<td width="500">セットアップデータ値の登録は行わない</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>異常内容や<br/>確認箇所</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">こんなときは</th>
+							<th width="150">こんな理由で</th>
+							<th width="150">こうします</th>
+						</tr>
+						<tr>
+							<td rowspan="2">正しいブレードが装着されているのにエラーが発生する</td>
+							<td>ブレード外径の設定ミス</td>
+							<td>設定値を修正する</td>
+						</tr>
+						<tr>
+							<td>メンテナンスセットアップで得られた基準値が異常</td>
+							<td>メンテナンスセットアップを再度実行する</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>エラー発生後の<br/>復帰手順</h4></th>
+				<td width="500">（1）アラームキャンセル<br/>（2）ブレードを交換<br/>オートセットアップ中<br/>（1）アラームキャンセル後、エラーリカバリ（オートセットアップ）画面を表示する<br/>（2）『フルオート中止』ボタンを押してフルオートメーションを中止する<br/>（3）ブレードを交換</td>
+			</tr>
+		</table>
+	</body>
+</html>

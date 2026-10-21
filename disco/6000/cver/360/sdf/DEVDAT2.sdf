@@ -1,0 +1,1410 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=DEVDAT2.SDM
+INCLUDE=$INC_INDEX_DIS:1
+!ÉfÉoÉbÉNóp
+
+!âÊñ çƒì«Ç›çûÇ›Ç≥ÇÍÇÈÇ©Ç‡ÇµÇÍÇ»Ç¢ÇÃÇ≈énÇﬂÇ…ÉZÉbÉg
+SSET MENU312_SDF $PRESENT_SDF
+
+SSET UNIT:0 $UNIT_DEV:0
+
+!%%0 ComClr
+
+%%5 CmdToIPU "DISPLAY -1",%%5 CmdToIPU "wndset hide"
+
+NSET OLD_CH1_HEI2_DISP[0]:0 #CH1_HEI2_DISP[0]:0
+NSET #LCL_KC_PB_NOTSUBCT:0 1 
+NSET #PB_Z1_DISP:0 1 {AND} NSET #PB_Z2_DISP:0 1
+
+?if NNCP #LCL_STD_WORNING_COM 0
+! stdã@Ç…Ç»ÇÃÇ…ÉnÅ[ÉtÉJÉbÉgÇ‚ÉèÅ[ÉNî¿ëóÇÃê›íËÇ™Ç†ÇÈÇ∆Ç´ÇÕì«Ç›éÊÇËâÊñ Ç…ìWäJÇµÇƒÉRÉÅÉìÉgï\é¶
+! G3469  ÉnÅ[ÉtÉJÉbÉgÇÃÉfÅ[É^Ç≈Ç∑ÅBégópÇ≈Ç´Ç‹ÇπÇÒÅB                                                   
+! G3470  ÉèÅ[ÉNî¿ëóÇÃÉfÅ[É^Ç≈Ç∑ÅBégópÇ≈Ç´Ç‹ÇπÇÒÅB                                                     
+NSET COMMENT #LCL_STD_WORNING_COM
+?endif
+SNCP $CUT_MODE[0]:0 SUB_INDEX, SNCP $CUT_PROC[0]:0 STEP && NSET CH1_HEI2_DISP:0 0 || NSET CH1_HEI2_DISP:0 1
+NNCP #CH1_HEI2_DISP[0]:0 #OLD_CH1_HEI2_DISP[0]:0 && MENU $MENU312_SDF
+NSET ALI_READY 0
+
+?if SCMP $OP_DBG YES
+!	%%0 ChkProcTblH 0
+?endif
+
+! ã§í êÿçÌêÖÉfÅ[É^
+SSET TMP_COM_WATER $COM_WATER:0
+%%0 UpdateStayClnFunc "0" "TMP_COM_WATER"
+
+%%0 TotalThick 0
+@MAIN
+!ÉfÉoÉCÉXÉAÉCÉRÉìÉ{É^ÉìÇ≈ÇÃÉIÅ[ÉvÉìNGÇ≈ÉNÉçÅ[ÉYOK
+DISABLE	*DEV_OPEN
+ENABLE	*DEV_CLOSE
+
+
+ENABLE	*0B
+
+?if %%0 ChkCndBdCheck "ALL"
+! êªïiópDevÇÃKEYSIMèàóùóp
+ENABLE *DEV_PRODUCT
+?else
+DISABLE *DEV_PRODUCT
+?endif
+
+?if SCMP $DEV_KIND_H_F:0 "YES"
+ENABLE	*09
+?else
+DISABLE *09
+?endif
+
+?if SCMP $OP_ALICSP YES
+ENABLE	*01
+?elseif SCMP $OP_DBG YES
+ENABLE	*01
+?else
+DISABLE *01
+?endif
+
+ENABLE *02,*03,*04,*05,*06,*07,*08,*0A
+DISABLE *10
+
+!>>>_TERM_BTN_VALID
+ENABLE  *60		! YOMITORIä÷åWÇ»ÇµÅBÇ¢Ç∏ÇÍÇ≈Ç‡OK
+!>>>_TERM_BTN_VALID
+ENABLE	*13,*16
+DISABLE	*11,*12,*14,*15,*17,*18,*19,*20
+
+ENABLE  *54
+DISABLE *55,*56
+DISABLE	ENT
+
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"ÉfÉoÉCÉXÉfÅ[É^",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^L00,100, 55, 165,  20,"ÉfÉoÉCÉXÉfÅ[É^ No.",
+^L02,^L01,100,140,  60,  20,"íPà ",
+^L03,^L02,100,170, 180,  20,"ÉXÉsÉìÉhÉãâÒì]êî",
+^L04,^L03,100,200, 240,  20,"ÉJÉbÉgÉÇÅ[Éh"
+^L05,^L04,340,200, 110,  20,"ÉJÉbÉgï˚ñ@",
+! _HEIGHT_ORDER >>>
+!^F02,^L04,    , +70, 480, 140,"ÉèÅ[ÉNå`èÛÇ∆ÉTÉCÉY(ROUND=â~å` SQUARE=ï˚å`)",
+!^L06,^F02, +10, +80, 160,  20,"â~å`ÉèÅ[ÉN"
+!^L07,^L06,    , +30, 160,  20,"ï˚å`ÉèÅ[ÉN",
+!^L08,^L07, -10, +40, 160,  20,"å˙Ç≥",
+!^L09,^L08, +40, +20,  60,  20,"ÉèÅ[ÉN",
+?if SCMP $OP_HEIGHT_ORDER YES {AND} NCMP #PEAK_MODE 1
+^F02,  ^L04,100,270, 480, 140,"ÉèÅ[ÉNå`èÛÇ∆ÉTÉCÉY(ROUND=â~å` SQUARE=ï˚å`)",
+^L06,  ^F02,110,350, 160,  20,"â~å`ÉèÅ[ÉN"
+^L07,  ^L06,110,380, 160,  20,"ï˚å`ÉèÅ[ÉN",
+^L08,  ^L07,100,420, 160,  20,"",
+^L109, ^L08,110,440,  90,  20,"ÉèÅ[ÉNëçå˙",
+^F04,  ^F02,100,570, 480, 65,"ÉèÅ[ÉNëçå˙",
+^L100,^F04,110,600,  90,  20,"ï\ñ ñå",
+!^L101,^L100,  +0, +30,  90,  20,"ÉVÉäÉRÉì",
+^L101,^F04,355,600,  80,  20,"â∫ëwñå",
+?else
+^F02,^L04,100,270, 480, 140,"ÉèÅ[ÉNå`èÛÇ∆ÉTÉCÉY(ROUND=â~å` SQUARE=ï˚å`)",
+^L06,^F02,110,350, 160,  20,"â~å`ÉèÅ[ÉN"
+^L07,^L06,110,380, 160,  20,"ï˚å`ÉèÅ[ÉN",
+^L08,^L07,100,420, 160,  20,"å˙Ç≥",
+^L09,^L08,140,440,  60,  20,"ÉèÅ[ÉN",
+?endif
+! _HEIGHT_ORDER <<<
+
+
+! _BUMP_THICK >>>>>
+!^L10,^L08,+255, +20,  60,  20,"ÉeÅ[Év",
+! _HEIGHT_ORDER >>>
+!?if SCMP $OP_BUMP_THICK YES
+!	^L10,^L08,+255, +20,  60,  20,"ÉeÅ[Év",
+!	^L92,^L10,    , +30,  60,  20,"ÉoÉìÉv",
+!?else
+!	^L10,^L08,+255, +20,  60,  20,"ÉeÅ[Év",
+!?endif
+?if SCMP $OP_HEIGHT_ORDER YES {AND} SCMP $OP_LSD_THICK YES {AND} SCMP $LSD_KIND THICK
+?if SCMP $OP_BUMP_THICK YES
+^L10,^L08,355,440,  80,  50,"Substrate",
+^L112,^L10,355,455,  80,  50," ÉeÅ[Év",
+^L92,^L10,355,500,  80,  25,"ÉoÉìÉv",
+?else
+^L10,^L08,355,440,  80,  50,"Substrate",
+^L112,^L10,355,455,  80,  50," ÉeÅ[Év",
+?endif
+?else
+?if SCMP $OP_BUMP_THICK YES
+^L10,^L08,355,440,  80,  50,"ÉeÅ[Év",
+^L92,^L10,355,500,  80,  25,"ÉoÉìÉv",
+?else
+^L10,^L08,355,440,  80,  50,"ÉeÅ[Év",
+?endif
+?endif
+! _HEIGHT_ORDER <<<
+! _BUMP_THICK <<<<<
+
+?if SCMP $DEV_KIND_H_F:0 "YES"
+?if SCMP $LSD_MODE POINT {AND} SCMP $LSD_TAR_MEA_OFFS_F YES
+^L111,^L01,600, 80, 100,  20,"ï\ñ ñåíÍ",
+?endif
+^L11,^L01,600,100, 150,  20,"êÿÇËçûÇ›ó ",
+?else
+! _HEIGHT_ORDER >>>
+!^L11,^L01,+500, +45, 150,  20,"ÉuÉåÅ[ÉhÉnÉCÉg",
+?if SCMP $OP_HEIGHT_ORDER YES {AND} SCMP $DEPTH_DISP:0 YES
+?if SCMP $LSD_MODE POINT {AND} SCMP $LSD_TAR_MEA_OFFS_F YES
+^L111,^L01,600, 80, 100,  20,"ï\ñ ñåíÍ",
+?endif
+^L11,^L01,600,100, 150,  20,"êÿÇËçûÇ›ó ",
+?else
+^L11,^L01,600,100, 150,  20,"ÉuÉåÅ[ÉhÉnÉCÉg",
+?endif
+! _HEIGHT_ORDER <<<
+?endif
+^L12,^L11,600,130, 150,  20,"ëóÇËë¨ìx",
+^L13,^L12,600,160, 150,  20,"ÉCÉìÉfÉbÉNÉX",
+^L14,^L13,600,200, 150,  20,"Zé≤ÉIÅ[ÉgÉ_ÉEÉì",
+^L15,^L14,750,200, 120,  20,"ÉXÉyÉbÉNí∑",
+^L16,^L14,930,200, 120,  20,"É_ÉEÉìó ",
+! _X_ADJ à íuí≤êÆ >>>>>
+!^L17,^L14,    , +90, 200,  20,"ÉvÉäÉJÉbÉg ÉXÉyÉbÉN",
+^L17,^L14,600,290, 180,  20,"ÉvÉäÉJÉbÉg ÉXÉyÉbÉN",
+! _X_ADJ à íuí≤êÆ <<<<<
+! _X_ADJ >>>>>
+^L91,^L17,850,290, 150,  20,"1ÉâÉCÉìÉJÉbÉgèIóπï‚ê≥",
+! _X_ADJ <<<<<
+
+^K01,^L08,100,470, 240,  40,"ã§í êÙèÚÉfÅ[É^"  ,COM_CLN:0  ,S,"YES","NO",,2,,
+^K02,^K01,340,470, 240,  40,"ã§í êÿçÌêÖÉfÅ[É^",COM_WATER:0,S,"YES","NO",,2,,
+
+?if SCMP $OP_FRAME_JUMP YES
+^K03,^K01,100,515, 240,  40,"ÉtÉåÅ[ÉÄîÚÇ—âzÇµ",FRAME_JUMP[0]:0,S,"YES","NO",,2,,
+?endif
+
+^F03,^L17,600,325, 490, 245,"ÉIÅ[ÉgÉZÉbÉgÉAÉbÉv",
+^L18,^F03,610,360, 240,  20,"ÉIÅ[ÉgÉZÉbÉgÉAÉbÉvÉ^ÉCÉ~ÉìÉO"
+^C01,^L18,860,345, 210, 175,SETUP_AUTO:0,S,6,*,FONT0,35,,,,1
+^D15,^C01,"î¿ëóíÜ"  ,"HANDLE"
+^D14,^C01,"ÉJÉbÉgëO","BEFORE"
+^D13,^C01,"ÉJÉbÉgíÜ","YES"   
+^D12,^C01,"ÉJÉbÉgå„","NO"    
+
+^L19,^L18,610,400, 480,  20,"é¿çsä‘äu(ãóó£)"
+^L20,^L19,610,450, 480,  20,"é¿çsä‘äu(ñ{êî)",
+^L21,^L20,865,475,  40,  20,"ñ{",
+^L22,^L20,1045,475,  40,  20,"ñ{",
+
+!µ∞ƒæØƒ±ØÃﬂï–é≤Ç…ìØä˙Ç≈Ç´ÇÈê›íË
+^O04,^L20,790,520, 160,  25,"Z2Ç∆ìØä˙"    ,SETUP_WITH:0,S,"Z2",,10,SSET SETUP_WITH:0 Z2,NSET #WITH_Z2:0 1,NSET #WITH_Z1:0 0,MENU $MENU312_SDF
+^O05,^L20,950,520, 160,  25,"Z1Ç∆ìØä˙"    ,SETUP_WITH:0,S,"Z1",,10,SSET SETUP_WITH:0 Z1,NSET #WITH_Z1:0 1,NSET #WITH_Z2:0 0,MENU $MENU312_SDF
+^O06,^O04,630,520, 160,  25,"ìØä˙Ç≥ÇπÇ»Ç¢",SETUP_WITH:0,S,"NO",,10,SSET SETUP_WITH:0 NO,NSET #WITH_Z1:0 0,NSET #WITH_Z2:0 0,MENU $MENU312_SDF
+!ÉfÉoÉCÉXÉfÅ[É^ÇÃéÌï ëIë
+?if SCMP $OP_DBG YES {OR} NNCP #LCL_STD_WORNING_COM 0
+^L25,^F02,1110, 50, 140, 20,"ÉJÉbÉgéÌï ",FONT1
+
+^L70,^L25,1110,120, 140, 20,"î¿ëóëIë",FONT1
+
+^C20,^L70,1106,140, 158, 140,DEV_TRANSFER:0,N,9,*,FONT1,35,,1,,1,,RENEWAL
+^D01,^C20,"Auto(à»â∫éQè∆)",0
+^D02,^C20,"ÉtÉåÅ[ÉÄî¿ëó",1
+^D03,^C20,"ÉèÅ[ÉNî¿ëó",2
+
+?if #DEV_TRANSFER:0 == 0
+?if $DEV_KIND_H_F:0 == "YES"
+^L71,^L70,1120,183,160,20,"ÉèÅ[ÉNî¿ëó",FONT1
+?else
+^L71,^L70,1120,183,160,20,"ÉtÉåÅ[ÉÄî¿ëó",FONT1
+?endif
+?else
+^L71,^L70,1120,183,160,20,"",FONT1
+?endif
+
+?endif ! OP_DBG
+
+
+?if %%0 ChkCndBdCheck "ALL"
+?if SCMP $OP_DBG YES {OR} NNCP #LCL_STD_WORNING_COM 0
+^L72,^L70,1110,280, 140,  20,"ÉfÉoÉCÉXéÌï ",FONT1
+?else
+^L73,^L70,1110, 50, 140,  20,"ÉfÉoÉCÉXéÌï ",FONT1
+?endif
+?endif
+
+?if #DEV_TRANSFER:0 == 2 {OR} (NCMP #DEV_TRANSFER:0 0 {AND} SCMP $DEV_KIND_H_F:0 "YES")
+^L26,^K01,340,540, 100,  20,"ÉIÉäÉtÉâäp"
+!µÿÃ◊îFéØäp
+^T61,^L26,440,535,  90,  25,ORIFLA_DEG:0,N,8.3,DEG,1,,RYL,GE=0,,
+^L27,^T61,535,540,  90,  20,"Å}5Åã"
+?endif
+
+?if NNCP #LCL_STD_WORNING_COM 0
+! stdã@Ç…Ç»ÇÃÇ…ÉnÅ[ÉtÉJÉbÉgÇ‚ÉèÅ[ÉNî¿ëóÇÃê›íËÇ™Ç†ÇÈÇ∆Ç´ÇÕOPEDEVÇ…ìWäJÇµÇ‹Ç∑
+?if NCMP #LCL_STD_WORNING_COM 3470
+^L80,^L00, 90,600,990,25,"ÉèÅ[ÉNî¿ëóópÇÃÉfÅ[É^Ç≈Ç∑ÅBÅuENTERÅvÉ{É^ÉìÇ≈ÉtÉåÅ[ÉÄî¿ëóópÇ…ïœçXÇµÇ‹Ç∑ÅB",FONT3,,"",2,"",
+^L81,^L80, 90,625,990,25,"î¿ëóëIëÇÅuÉtÉåÅ[ÉÄî¿ëóÅvÇ÷ïœçXÇµÇ‹Ç∑ÅB",FONT3,,"",2,""
+?else
+^L80,^L00, 90,600,990,25,"ÉnÅ[ÉtÉJÉbÉgópÇÃÉfÅ[É^Ç≈Ç∑ÅBÅuENTERÅvÉ{É^ÉìÇ≈ÉtÉãÉJÉbÉgópÇ…ïœçXÇµÇ‹Ç∑ÅB",FONT3,,"",2,""
+^L81,^L80, 90,625,990,25,"ÉJÉbÉgéÌï ÇÅuFullCutÅvÅAî¿ëóëIëÇÅuÉtÉåÅ[ÉÄî¿ëóÅvÇ÷ïœçXÇµÅAÅuALI_NSDÅvÇçÌèúÇµÇ‹Ç∑",FONT3,,"",2,""
+?endif
+?endif
+
+! _HEIGHT_ORDER >>>
+?if SCMP $DEV_KIND_H_F:0 "YES"
+?else
+?if SCMP $OP_HEIGHT_ORDER YES
+^K05,    ,1118,400,140, 40,"êÿÇËçûÇ›ï\é¶",DEPTH_DISP:0,S,"YES","NO",FONT1,,2,UPDATE_VM:0,%%0 Height_Depth_Calculation 0 #D_CH_N,%%0 SubIdxMake 0 #D_CH_N R,MENU $PRESENT_SDF
+?endif
+?endif
+! _HEIGHT_ORDER <<<
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"«–∏Ó≤Œ ˝",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^L00,100, 55, 165,  20,"«–∏Ó≤Œ ˝No.",
+^L02,^L01,100,140,  60,  20,"µ•Œª",
+^L03,^L02,100,170, 180,  20,"÷˜÷·◊™ÀŸ",
+^L04,^L03,100,200, 240,  20,"«–∏Óƒ£ Ω"
+^L05,^L04,340,200, 110,  20,"«–∏Ó∑Ω∑®",
+! _HEIGHT_ORDER >>>
+!^F02,"º”π§ŒÔ–Œ◊¥º∞≥ﬂ¥Á£®ROUND£Ω‘≤–Œ SQUARE=∑Ω–Œ£©",
+!^L06,"‘≤–Œº”π§ŒÔ"
+!^L07,"∑Ω–Œº”π§ŒÔ",
+!^L08,"∫Ò∂»",
+!^L09,"º”π§ŒÔ",
+?if SCMP $OP_HEIGHT_ORDER YES
+?if NCMP #PEAK_MODE 1
+^F02,  ^L04,100,270, 480, 140,"º”π§ŒÔ–Œ◊¥º∞≥ﬂ¥Á£®ROUND£Ω‘≤–Œ SQUARE=∑Ω–Œ£©",
+^L06,  ^F02,110,350, 160,  20,"‘≤–Œº”π§ŒÔ"
+^L07,  ^L06,110,380, 160,  20,"∑Ω–Œº”π§ŒÔ",
+^L08,  ^L07,100,420, 160,  20,"",
+^L109, ^L08,110,440,  90,  20,"◊‹∫Ò∂»",
+^L100,^F04,110,600,  90,  20,"±Ì√Êƒ§",
+!^L101,"πË",
+^L101,^F04,355,600,  80,  20,"Lower film",
+?else
+^F02,  ^L04,100,270, 480, 140,"º”π§ŒÔ–Œ◊¥º∞≥ﬂ¥Á£®ROUND£Ω‘≤–Œ SQUARE=∑Ω–Œ£©",
+^L06,  ^F02,110,350, 160,  20,"‘≤–Œº”π§ŒÔ"
+^L07,  ^L06,110,380, 160,  20,"∑Ω–Œº”π§ŒÔ",
+^L08,  ^L07,100,420, 160,  20,"∫Ò∂»",
+^L09,^L08,140,440,  60,  20,"º”π§ŒÔ",
+?endif
+?else
+^F02,  ^L04,100,270, 480, 140,"º”π§ŒÔ–Œ◊¥º∞≥ﬂ¥Á£®ROUND£Ω‘≤–Œ SQUARE=∑Ω–Œ£©",
+^L06,  ^F02,110,350, 160,  20,"‘≤–Œº”π§ŒÔ"
+^L07,  ^L06,110,380, 160,  20,"∑Ω–Œº”π§ŒÔ",
+^L08,  ^L07,100,420, 160,  20,"∫Ò∂»",
+^L09,^L08,140,440,  60,  20,"º”π§ŒÔ",
+?endif
+! _HEIGHT_ORDER <<<
+
+! _BUMP_THICK >>>>>
+!^L10,"Ω∫¥¯",
+! _HEIGHT_ORDER >>>
+!?if SCMP $OP_BUMP_THICK YES
+!	^L10,"Ω∫¥¯",
+!	^L91,"Bump",
+!?else
+!	^L10,"Ω∫¥¯",
+!?endif
+?if SCMP $OP_HEIGHT_ORDER YES
+?if SCMP $OP_LSD_THICK YES
+?if SCMP $LSD_KIND THICK
+?if SCMP $OP_BUMP_THICK YES
+^L10,^L08,355,440,  80,  50,"Substrate",
+^L112,^L10,355,455,  80,  50," Ω∫¥¯",
+^L91,^L17,850,290, 150,  20,"Bump",
+?else
+^L10,^L08,355,440,  80,  50,"Substrate Ω∫¥¯",
+^L112,^L10,355,455,  80,  50," Ω∫¥¯",
+?endif
+?else
+?if SCMP $OP_BUMP_THICK YES
+^L10,^L08,355,440,  80,  50,"Ω∫¥¯",
+^L91,^L17,850,290, 150,  20,"Bump",
+?else
+^L10,^L08,355,440,  80,  50,"Ω∫¥¯",
+?endif
+?endif
+?else
+?if SCMP $OP_BUMP_THICK YES
+^L10,^L08,355,440,  80,  50,"Ω∫¥¯",
+^L91,^L17,850,290, 150,  20,"Bump",
+?else
+^L10,^L08,355,440,  80,  50,"Ω∫¥¯",
+?endif
+?endif
+?else
+?if SCMP $OP_BUMP_THICK YES
+^L10,^L08,355,440,  80,  50,"Ω∫¥¯",
+^L91,^L17,850,290, 150,  20,"Bump",
+?else
+^L10,^L08,355,440,  80,  50,"Ω∫¥¯",
+?endif
+?endif
+! _HEIGHT_ORDER <<<
+! _BUMP_THICK <<<<<
+?if SCMP $DEV_KIND_H_F:0 "YES"
+?if SCMP $LSD_MODE POINT {AND} SCMP $LSD_TAR_MEA_OFFS_F YES
+^L111,^L01,600, 80, 100,  20,"Film bottom",
+?endif
+^L11,^L01,600,100, 150,  20,"«–»Î¡ø",
+?else
+! _HEIGHT_ORDER >>>
+!^L11,"µ∂∆¨∏ﬂ∂»",
+?if SCMP $OP_HEIGHT_ORDER YES
+?if SCMP $DEPTH_DISP:0 YES
+?if SCMP $LSD_MODE POINT {AND} SCMP $LSD_TAR_MEA_OFFS_F YES
+^L111,^L01,600, 80, 100,  20,"Film bottom",
+?endif
+^L11,^L01,600,100, 150,  20,"«–»Î¡ø",
+?else
+^L11,^L01,600,100, 150,  20,"µ∂∆¨∏ﬂ∂»",
+?endif
+?else
+^L11,^L01,600,100, 150,  20,"µ∂∆¨∏ﬂ∂»",
+?endif
+! _HEIGHT_ORDER <<<
+?endif
+^L12,^L11,600,130, 150,  20,"Ω¯µ∂ÀŸ∂»",
+^L13,^L12,600,160, 150,  20,"≤ΩΩ¯",
+^L14,^L13,600,200, 150,  20,"Z÷·◊‘∂Øœ¬Ωµ",
+^L15,^L14,750,200, 120,  20,"πÊ∏Ò≥§∂»",
+^L16,^L14,930,200, 120,  20,"œ¬Ωµ¡ø",
+^L17,^L14,600,290, 180,  20,"‘§«–πÊ∏Ò",
+! _X_ADJ >>>>>
+^L91,^L17,850,290, 150,  20,"1Line Cut End Adj",
+! _X_ADJ <<<<<
+
+^K01,^L08,100,470, 240,  40,"π≤Õ®«Âœ¥ ˝æ›",COM_CLN:0    ,S,"YES","NO",,2,,
+^K02,^K01,340,470, 240,  40,"π≤Õ®«–∏ÓÀÆ ˝æ›",COM_WATER:0,S,"YES","NO",,2,,
+?if SCMP $OP_FRAME_JUMP YES
+^K03,^K01,100,515, 240,  40,"øÚº‹‘Ωπ˝",FRAME_JUMP[0]:0  ,S,"YES","NO",,2,,
+?endif
+
+^F03,^L17,600,325, 490, 245,"◊‘∂Ø≤‚∏ﬂ",
+^L18,^F03,610,360, 240,  20,"◊‘∂Ø≤‚∏ﬂ ±ª˙"
+^C01,^L18,860,345, 210, 175,SETUP_AUTO:0,S,6,*,FONT0,35,,,,1
+^D15,^C01,"∞·ÀÕ÷–","HANDLE"
+^D14,^C01,"«–∏Ó«∞","BEFORE"
+^D13,^C01,"«–∏Ó÷–","YES"   
+^D12,^C01,"«–∏Ó∫Û","NO"    
+
+^L19,^L18,610,400, 480,  20," µ––º‰∏Ù£®æ‡¿Î£©"
+^L20,^L19,610,450, 480,  20," µ––º‰∏Ù£®Ãı ˝£©",
+^L21,^L20,865,475,  40,  20,"Ãı",
+^L22,^L20,1045,475,  40,  20,"Ãı",
+
+!µ∞ƒæØƒ±ØÃﬂï–é≤Ç…ìØä˙Ç≈Ç´ÇÈê›íË
+^O04,^L20,790,520, 160,  25,"”ÎZ2Õ¨≤Ω",SETUP_WITH:0,S,"Z2",,10,SSET SETUP_WITH:0 Z2,NSET #WITH_Z2:0 1,NSET #WITH_Z1:0 0,MENU $MENU312_SDF
+^O05,^L20,950,520, 160,  25,"”ÎZ1Õ¨≤Ω",SETUP_WITH:0,S,"Z1",,10,SSET SETUP_WITH:0 Z1,NSET #WITH_Z1:0 1,NSET #WITH_Z2:0 0,MENU $MENU312_SDF
+^O06,^O04,630,520, 160,  25,"≤ªÕ¨≤Ω"  ,SETUP_WITH:0,S,"NO",,10,SSET SETUP_WITH:0 NO,NSET #WITH_Z1:0 0,NSET #WITH_Z2:0 0,MENU $MENU312_SDF
+!ÉfÉoÉCÉXÉfÅ[É^ÇÃéÌï ëIë
+?if SCMP $OP_DBG YES {OR} NNCP #LCL_STD_WORNING_COM 0
+^L25,^F02,1110, 50, 140, 20,"«–∏Ó÷÷¿‡",FONT1
+
+^L70,^L25,1110,120, 140, 20,"∞·ÀÕ—°‘Ò",FONT1
+^C20,^L70,1106,140, 158, 140,DEV_TRANSFER:0,N,9,*,FONT2,35,,1,,1,,RENEWAL
+^D01,^C20,"Auto(as follows:)",0
+^D02,^C20,"øÚº‹∞·ÀÕ",1
+^D03,^C20,"º”π§ŒÔ∞·ÀÕ",2
+
+?if #DEV_TRANSFER:0 == 0
+?if $DEV_KIND_H_F:0 == "YES"
+^L71,^L70,1120,183,160,20,"º”π§ŒÔ∞·ÀÕ",FONT1
+?else
+^L71,^L70,1120,183,160,20,"øÚº‹∞·ÀÕ",FONT1
+?endif
+?else
+^L71,^L70,1120,183,160,20,"",FONT1
+?endif
+
+?endif ! OP_DBG
+
+?if %%0 ChkCndBdCheck "ALL"
+?if SCMP $OP_DBG YES {OR} NNCP #LCL_STD_WORNING_COM 0
+^L72,^L70,1110,280, 140,  20," ˝æ›¿‡±",FONT1
+?else
+^L73,^L70,1110, 50, 140,  20," ˝æ›¿‡±",FONT1
+?endif
+?endif
+
+
+?if #DEV_TRANSFER:0 == 2 {OR} (NCMP #DEV_TRANSFER:0 0 {AND} SCMP $DEV_KIND_H_F:0 "YES")
+^L26,^K01,340,540, 100,  20,"∑ΩœÚ ∂±Ω«"
+!µÿÃ◊îFéØäp
+^T61,^L26,440,535,  90,  25,ORIFLA_DEG:0,N,8.3,DEG,1,,RYL,GE=0,,
+^L27,^T61,535,540,  90,  20,"°¿5°„"
+?endif
+
+?if NNCP #LCL_STD_WORNING_COM 0
+! stdã@Ç…Ç»ÇÃÇ…ÉnÅ[ÉtÉJÉbÉgÇ‚ÉèÅ[ÉNî¿ëóÇÃê›íËÇ™Ç†ÇÈÇ∆Ç´ÇÕOPEDEVÇ…ìWäJÇµÇ‹Ç∑
+?if NCMP #LCL_STD_WORNING_COM 3470
+^L80,^L00, 90,600,990,25,"’‚ «”√”⁄º”π§ŒÔ∞·ÀÕµƒ ˝æ›°£ π”√°∞ ENTER°±∞¥≈•∏¸∏ƒŒ™”√”⁄øÚº‹",FONT3,,"",2,"",
+^L81,^L80, 90,625,990,25,"Ω´∞·ÀÕ—°‘Ò∏¸∏ƒŒ™°∞øÚº‹∞·ÀÕ°±",FONT3,,"",2,""
+?else
+^L80,^L00, 90,600,990,25,"∞Î«–∏Ó”√ ˝æ›°£ π”√°∞ ENTER°±∞¥≈•∏¸∏ƒŒ™»´«–∏Ó",FONT3,,"",2,"",
+^L81,^L80, 90,625,990,25,"Ω´«–∏Ó¿‡–Õ∏¸∏ƒŒ™°∞»´«–∏Ó°±£¨Ω´∞·ÀÕ—°‘Ò∏¸∏ƒŒ™°∞øÚº‹∞·ÀÕ°±£¨»ª∫Û…æ≥˝°∞ ALI_NSD°±",FONT3,,"",2,""
+?endif
+?endif
+
+! _HEIGHT_ORDER >>>
+?if SCMP $DEV_KIND_H_F:0 "YES"
+?else
+?if SCMP $OP_HEIGHT_ORDER YES
+^K05,    ,1118,400,140, 40,"Depth Disp.",DEPTH_DISP:0,S,"YES","NO",FONT1,,2,UPDATE_VM:0,%%0 Height_Depth_Calculation 0 #D_CH_N,%%0 SubIdxMake 0 #D_CH_N R,MENU $PRESENT_SDF
+?endif
+?endif
+! _HEIGHT_ORDER <<<
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"§¡≥Œ∞—º∆",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^L00,100, 55, 165,  20,"§¡≥Œ∞—º∆No.",
+^L02,^L01,100,140,  60,  20,"≥Ê¶Ï",
+^L03,^L02,100,170, 180,  20,"•D∂b¬‡≥t",
+^L04,^L03,100,200, 240,  20,"§¡≥Œº“¶°"
+^L05,^L04,340,200, 110,  20,"§¡≥Œ§Ë™k",
+! _HEIGHT_ORDER >>>
+!^F02,"•[§u™´ßŒ™¨§Œ§ÿ§o°]ROUND°◊∂ÍßŒ SQUARE°◊§ËßŒ°^",
+!^L06,"∂ÍßŒ•[§u™´"
+!^L07,"§ËßŒ•[§u™´",
+!^L08,"´p´◊",
+!^L09,"•[§u™´",
+?if SCMP $OP_HEIGHT_ORDER YES
+?if NCMP #PEAK_MODE 1
+^F02,  ^L04,100,270, 480, 140,"•[§u™´ßŒ™¨§Œ§ÿ§o°]ROUND°◊∂ÍßŒ SQUARE°◊§ËßŒ°^",
+^L06,  ^F02,110,350, 160,  20,"∂ÍßŒ•[§u™´"
+^L07,  ^L06,110,380, 160,  20,"§ËßŒ•[§u™´",
+^L08,  ^L07,100,420, 160,  20,"",
+^L109, ^L08,110,440,  90,  20,"¡`´p´◊",
+^L100,^F04,110,600,  90,  20,"™Ì≠±Ω§",
+!^L101,"™ø",
+^L101,^F04,355,600,  80,  20,"Lower film",
+?else
+^F02,  ^L04,100,270, 480, 140,"•[§u™´ßŒ™¨§Œ§ÿ§o°]ROUND°◊∂ÍßŒ SQUARE°◊§ËßŒ°^",
+^L06,  ^F02,110,350, 160,  20,"∂ÍßŒ•[§u™´"
+^L07,  ^L06,110,380, 160,  20,"§ËßŒ•[§u™´",
+^L08,  ^L07,100,420, 160,  20,"´p´◊",
+^L09,^L08,140,440,  60,  20,"•[§u™´",
+?endif
+?else
+^F02,  ^L04,100,270, 480, 140,"•[§u™´ßŒ™¨§Œ§ÿ§o°]ROUND°◊∂ÍßŒ SQUARE°◊§ËßŒ°^",
+^L06,  ^F02,110,350, 160,  20,"∂ÍßŒ•[§u™´"
+^L07,  ^L06,110,380, 160,  20,"§ËßŒ•[§u™´",
+^L08,  ^L07,100,420, 160,  20,"´p´◊",
+^L09,^L08,140,440,  60,  20,"•[§u™´",
+?endif
+! _HEIGHT_ORDER <<<
+
+! _BUMP_THICK >>>>>
+!^L10,"Ω¶±a",
+! _HEIGHT_ORDER >>>
+!?if SCMP $OP_BUMP_THICK YES
+!	^L10,"Ω¶±a",
+!	^L91,"Bump",
+!?else
+!	^L10,"Ω¶±a",
+!?endif
+?if SCMP $OP_HEIGHT_ORDER YES
+?if SCMP $OP_LSD_THICK YES
+?if SCMP $LSD_KIND THICK
+?if SCMP $OP_BUMP_THICK YES
+^L10,^L08,355,440,  80,  50,"Substrate Ω¶±a",
+^L112,^L10,355,455,  80,  50," Ω¶±a",
+^L91,^L17,850,290, 150,  20,"Bump",
+?else
+^L10,^L08,355,440,  80,  50,"Substrate",
+^L112,^L10,355,455,  80,  50," Ω¶±a",
+?endif
+?else
+?if SCMP $OP_BUMP_THICK YES
+^L10,^L08,355,440,  80,  50,"Ω¶±a",
+^L91,^L17,850,290, 150,  20,"Bump",
+?else
+^L10,^L08,355,440,  80,  50,"Ω¶±a",
+?endif
+?endif
+?else
+?if SCMP $OP_BUMP_THICK YES
+^L10,^L08,355,440,  80,  50,"Ω¶±a",
+^L91,^L17,850,290, 150,  20,"Bump",
+?else
+^L10,^L08,355,440,  80,  50,"Ω¶±a",
+?endif
+?endif
+?else
+?if SCMP $OP_BUMP_THICK YES
+^L10,^L08,355,440,  80,  50,"Ω¶±a",
+^L91,^L17,850,290, 150,  20,"Bump",
+?else
+^L10,^L08,355,440,  80,  50,"Ω¶±a",
+?endif
+?endif
+! _HEIGHT_ORDER <<<
+! _BUMP_THICK <<<<<
+?if SCMP $DEV_KIND_H_F:0 "YES"
+?if SCMP $LSD_MODE POINT {AND} SCMP $LSD_TAR_MEA_OFFS_F YES
+^L111,^L01,600, 80, 100,  20,"Film bottom",
+?endif
+^L11,^L01,600,100, 150,  20,"§¡§J∂q",
+?else
+! _HEIGHT_ORDER >>>
+!^L11,"§M§˘∞™´◊",
+?if SCMP $OP_HEIGHT_ORDER YES
+?if SCMP $DEPTH_DISP:0 YES
+?if SCMP $LSD_MODE POINT {AND} SCMP $LSD_TAR_MEA_OFFS_F YES
+^L111,^L01,600, 80, 100,  20,"Film bottom",
+?endif
+^L11,^L01,600,100, 150,  20,"§¡§J∂q",
+?else
+^L11,^L01,600,100, 150,  20,"§M§˘∞™´◊",
+?endif
+?else
+^L11,^L01,600,100, 150,  20,"§M§˘∞™´◊",
+?endif
+! _HEIGHT_ORDER <<<
+?endif
+^L12,^L11,600,130, 150,  20,"∂i§M≥t´◊",
+^L13,^L12,600,160, 150,  20,"®B∂i",
+^L14,^L13,600,200, 150,  20,"Z∂b¶€∞ §U≠∞",
+^L15,^L14,750,200, 120,  20,"≥WÆÊ™¯´◊",
+^L16,^L14,930,200, 120,  20,"§U≠∞∂q",
+^L17,^L14,600,290, 180,  20,"πw§¡≥WÆÊ",
+! _X_ADJ >>>>>
+^L91,^L17,850,290, 150,  20,"1Line Cut End Adj",
+! _X_ADJ <<<<<
+
+^K01,^L08,100,470, 240,  40,"¶@≥q≤M¨~º∆æ⁄",COM_CLN:0    ,S,"YES","NO",,2,,
+^K02,^K01,340,470, 240,  40,"¶@≥q§¡≥Œ§Ùº∆æ⁄",COM_WATER:0,S,"YES","NO",,2,,
+?if SCMP $OP_FRAME_JUMP YES
+^K03,^K01,100,515, 240,  40,"Æÿ¨[∂VπL",FRAME_JUMP[0]:0  ,S,"YES","NO",,2,,
+?endif
+
+^F03,^L17,600,325, 490, 245,"¶€∞ ¥˙∞™",
+^L18,^F03,610,360, 240,  20,"¶€∞ ¥˙∞™Æ…æ˜"
+^C01,^L18,860,345, 210, 175,SETUP_AUTO:0,S,6,*,FONT0,35,,,,1
+^D15,^C01,"∑h∞e§§","HANDLE"
+^D14,^C01,"§¡≥Œ´e","BEFORE"
+^D13,^C01,"§¡≥Œ§§","YES"   
+^D12,^C01,"§¡≥Œ´·","NO"    
+
+^L19,^L18,610,400, 480,  20,"πÍ¶Ê∂°πj°]∂Z¬˜°^"
+^L20,^L19,610,450, 480,  20,"πÍ¶Ê∂°πj°]±¯º∆°^",
+^L21,^L20,865,475,  40,  20,"±¯",
+^L22,^L20,1045,475,  40,  20,"±¯",
+
+!µ∞ƒæØƒ±ØÃﬂï–é≤Ç…ìØä˙Ç≈Ç´ÇÈê›íË
+^O04,^L20,790,520, 160,  25,"ªPZ2¶P®B",SETUP_WITH:0,S,"Z2",,10,SSET SETUP_WITH:0 Z2,NSET #WITH_Z2:0 1,NSET #WITH_Z1:0 0,MENU $MENU312_SDF
+^O05,^L20,950,520, 160,  25,"ªPZ1¶P®B",SETUP_WITH:0,S,"Z1",,10,SSET SETUP_WITH:0 Z1,NSET #WITH_Z1:0 1,NSET #WITH_Z2:0 0,MENU $MENU312_SDF
+^O06,^O04,630,520, 160,  25,"§£¶P®B"  ,SETUP_WITH:0,S,"NO",,10,SSET SETUP_WITH:0 NO,NSET #WITH_Z1:0 0,NSET #WITH_Z2:0 0,MENU $MENU312_SDF
+
+!ÉfÉoÉCÉXÉfÅ[É^ÇÃéÌï ëIë
+?if SCMP $OP_DBG YES {OR} NNCP #LCL_STD_WORNING_COM 0
+^L25,^F02,1110, 50, 140, 20,"§¡≥Œ∫ÿ√˛",FONT1
+
+^L70,^L25,1110,120, 140, 20,"∑h∞eøÔæ‹",FONT1
+^C20,^L70,1106,140, 158, 140,DEV_TRANSFER:0,N,9,*,FONT2,35,,1,,1,,RENEWAL
+^D01,^C20,"Auto(as follows:)",0
+^D02,^C20,"Æÿ¨[∑h∞e",1
+^D03,^C20,"•[§u™´∑h∞e",2
+
+?if #DEV_TRANSFER:0 == 0
+?if $DEV_KIND_H_F:0 == "YES"
+^L71,^L70,1120,183,160,20,"•[§u™´∑h∞e",FONT1
+?else
+^L71,^L70,1120,183,160,20,"Æÿ¨[∑h∞e",FONT1
+?endif
+?else
+^L71,^L70,1120,183,160,20,"",FONT1
+?endif
+
+?endif ! OP_DBG
+
+?if %%0 ChkCndBdCheck "ALL"
+?if SCMP $OP_DBG YES {OR} NNCP #LCL_STD_WORNING_COM 0
+^L72,^L70,1110,280, 140,  20,"º∆æ⁄√˛ßO",FONT1
+?else
+^L73,^L70,1110, 50, 140,  20,"º∆æ⁄√˛ßO",FONT1
+?endif
+?endif
+
+
+?if #DEV_TRANSFER:0 == 2 {OR} (NCMP #DEV_TRANSFER:0 0 {AND} SCMP $DEV_KIND_H_F:0 "YES")
+^L26,^K01,340,540, 100,  20,"§Ë¶V√—ßO®§"
+!µÿÃ◊îFéØäp
+^T61,^L26,440,535,  90,  25,ORIFLA_DEG:0,N,8.3,DEG,1,,RYL,GE=0,,
+^L27,^T61,535,540,  90,  20,"°”5¢X"
+?endif
+
+?if NNCP #LCL_STD_WORNING_COM 0
+! stdã@Ç…Ç»ÇÃÇ…ÉnÅ[ÉtÉJÉbÉgÇ‚ÉèÅ[ÉNî¿ëóÇÃê›íËÇ™Ç†ÇÈÇ∆Ç´ÇÕOPEDEVÇ…ìWäJÇµÇ‹Ç∑
+?if NCMP #LCL_STD_WORNING_COM 3470
+^L80,^L00, 90,600,990,25,"≥o¨O•Œ©Û•[§u™´∑h∞e™∫º∆æ⁄°C®œ•Œ°ß ENTER°®´ˆ∂sßÛßÔ¨∞•Œ©ÛÆÿ¨[",FONT3,,"",2,"",
+^L81,^L80, 90,625,990,25,"±N∑h∞eøÔæ‹ßÛßÔ¨∞°ßÆÿ¨[∑h∞e°®",FONT3,,"",2,""
+?else
+^L80,^L00, 90,600,990,25,"•b§¡≥Œ•Œº∆æ⁄°C®œ•Œ°ß ENTER°®´ˆ∂sßÛßÔ¨∞•˛§¡≥Œ",FONT3,,"",2,"",
+^L81,^L80, 90,625,990,25,"±N§¡≥Œ√˛´¨ßÛßÔ¨∞°ß•˛§¡≥Œ°®°A±N∑h∞eøÔæ‹ßÛßÔ¨∞°ßÆÿ¨[∑h∞e°®°AµM´·ßR∞£°ß ALI_NSD°®",FONT3,,"",2,""
+?endif
+?endif
+
+! _HEIGHT_ORDER >>>
+?if SCMP $DEV_KIND_H_F:0 "YES"
+?else
+?if SCMP $OP_HEIGHT_ORDER YES
+^K05,    ,1118,400,140, 40,"Depth Disp.",DEPTH_DISP:0,S,"YES","NO",FONT1,,2,UPDATE_VM:0,%%0 Height_Depth_Calculation 0 #D_CH_N,%%0 SubIdxMake 0 #D_CH_N R,MENU $PRESENT_SDF
+?endif
+?endif
+! _HEIGHT_ORDER <<<
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"µπŸ¿ÃΩ∫ µ•¿Ã≈Õ",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^L00,100, 55, 165,  20,"µπŸ¿ÃΩ∫ µ•¿Ã≈Õ No.",FONT2
+^L02,^L01,100,140,  60,  20,"¿Ø¥÷",
+^L03,^L02,100,170, 180,  20,"Ω∫«…µÈ »∏¿¸ºˆ",
+^L04,^L03,100,200, 240,  20,"ƒø∆√ ∏µÂ"
+^L05,^L04,340,200, 110,  20,"ƒø∆√ πÊπ˝",
+! _HEIGHT_ORDER >>>
+!^F02,"øˆ≈© «¸≈¬øÕ ªÁ¿Ã¡Ó(ROUND=ø¯«¸ SQUARE=πÊ«¸)",
+!^L06,"ø¯«¸ øˆ≈©"
+!^L07,"πÊ«¸ øˆ≈©",
+!^L08,"µŒ≤≤",
+!^L09,"øˆ≈©",
+?if SCMP $OP_HEIGHT_ORDER YES
+?if NCMP #PEAK_MODE 1
+^F02,  ^L04,100,270, 480, 140,"øˆ≈© «¸≈¬øÕ ªÁ¿Ã¡Ó(ROUND=ø¯«¸ SQUARE=πÊ«¸)",
+^L06,  ^F02,110,350, 160,  20,"ø¯«¸ øˆ≈©"
+^L07,  ^L06,110,380, 160,  20,"πÊ«¸ øˆ≈©",
+^L08,  ^L07,100,420, 160,  20,"",
+^L109, ^L08,110,440,  90,  20,"Total THK",
+^L100,^F04,110,600,  90,  20,"Film",
+!^L101,"Silicon",
+^L101,^F04,355,600,  80,  20,"Lower film",
+?else
+^F02,  ^L04,100,270, 480, 140,"øˆ≈© «¸≈¬øÕ ªÁ¿Ã¡Ó(ROUND=ø¯«¸ SQUARE=πÊ«¸)",
+^L06,  ^F02,110,350, 160,  20,"ø¯«¸ øˆ≈©"
+^L07,  ^L06,110,380, 160,  20,"πÊ«¸ øˆ≈©",
+^L08,  ^L07,100,420, 160,  20,"µŒ≤≤",
+^L09,^L08,140,440,  60,  20,"øˆ≈©",
+?endif
+?else
+^F02,  ^L04,100,270, 480, 140,"øˆ≈© «¸≈¬øÕ ªÁ¿Ã¡Ó(ROUND=ø¯«¸ SQUARE=πÊ«¸)",
+^L06,  ^F02,110,350, 160,  20,"ø¯«¸ øˆ≈©"
+^L07,  ^L06,110,380, 160,  20,"πÊ«¸ øˆ≈©",
+^L08,  ^L07,100,420, 160,  20,"µŒ≤≤",
+^L09,^L08,140,440,  60,  20,"øˆ≈©",
+?endif
+! _HEIGHT_ORDER <<<
+
+
+
+! _BUMP_THICK >>>>>
+!^L10,"≈◊¿Ã«¡",
+! _HEIGHT_ORDER >>>
+!?if SCMP $OP_BUMP_THICK YES
+!	^L10,"≈◊¿Ã«¡",
+!	^L91,"Bump",
+!?else
+!	^L10,"≈◊¿Ã«¡",
+!?endif
+?if SCMP $OP_HEIGHT_ORDER YES
+?if SCMP $OP_LSD_THICK YES
+?if SCMP $LSD_KIND THICK
+?if SCMP $OP_BUMP_THICK YES
+^L10,^L08,355,440,  80,  50,"Substrate",
+^L112,^L10,355,455,  80,  50,"≈◊¿Ã«¡",
+^L91,^L17,850,290, 150,  20,"Bump",
+?else
+^L10,^L08,355,440,  80,  50,"Substrate",
+^L112,^L10,355,455,  80,  50,"≈◊¿Ã«¡",
+?endif
+?else
+?if SCMP $OP_BUMP_THICK YES
+^L10,^L08,355,440,  80,  50,"≈◊¿Ã«¡",
+^L91,^L17,850,290, 150,  20,"Bump",
+?else
+^L10,^L08,355,440,  80,  50,"≈◊¿Ã«¡",
+?endif
+?endif
+?else
+?if SCMP $OP_BUMP_THICK YES
+^L10,^L08,355,440,  80,  50,"≈◊¿Ã«¡",
+^L91,^L17,850,290, 150,  20,"Bump",
+?else
+^L10,^L08,355,440,  80,  50,"≈◊¿Ã«¡",
+?endif
+?endif
+?else
+?if SCMP $OP_BUMP_THICK YES
+^L10,^L08,355,440,  80,  50,"≈◊¿Ã«¡",
+^L91,^L17,850,290, 150,  20,"Bump",
+?else
+^L10,^L08,355,440,  80,  50,"≈◊¿Ã«¡",
+?endif
+?endif
+! _HEIGHT_ORDER <<<
+! _BUMP_THICK <<<<<
+
+?if SCMP $DEV_KIND_H_F:0 "YES"
+?if SCMP $LSD_MODE POINT {AND} SCMP $LSD_TAR_MEA_OFFS_F YES
+^L111,^L01,600, 80, 100,  20,"Film bottom",
+?endif
+^L11,^L01,600,100, 150,  20,"ƒø∆√ ±Ì¿Ã",
+?else
+! _HEIGHT_ORDER >>>
+!^L11,"∫Ì∑π¿ÃµÂ «œ¿Ã∆Æ",
+?if SCMP $OP_HEIGHT_ORDER YES
+?if SCMP $DEPTH_DISP:0 YES
+?if SCMP $LSD_MODE POINT {AND} SCMP $LSD_TAR_MEA_OFFS_F YES
+^L111,^L01,600, 80, 100,  20,"Film bottom",
+?endif
+^L11,^L01,600,100, 150,  20,"ƒø∆√ ±Ì¿Ã",
+?else
+^L11,^L01,600,100, 150,  20,"∫Ì∑π¿ÃµÂ «œ¿Ã∆Æ",
+?endif
+?else
+^L11,^L01,600,100, 150,  20,"∫Ì∑π¿ÃµÂ «œ¿Ã∆Æ",
+?endif
+! _HEIGHT_ORDER <<<
+?endif
+^L12,^L11,600,130, 150,  20,"ƒø∆√ º”µµ",
+^L13,^L12,600,160, 150,  20,"¿Œµ¶Ω∫",
+^L14,^L13,600,200, 150,  20,"Z√‡ ø¿≈‰ ¥ŸøÓ",
+^L15,^L14,750,200, 120,  20,"Ω∫∆Â ±Ê¿Ã",
+^L16,^L14,930,200, 120,  20,"¥ŸøÓ ∑Æ",
+^L17,^L14,600,290, 180,  20,"«¡∏Æƒ∆ Ω∫∆Â",
+! _X_ADJ >>>>>
+^L91,^L17,850,290, 150,  20,"1Line Cut End Adj",
+! _X_ADJ <<<<<
+
+^K01,^L08,100,470, 240,  40,"∞¯≈Î ºº¡§ µ•¿Ã≈Õ",COM_CLN:0  ,S,"YES","NO",,2,,
+^K02,^K01,340,470, 240,  40,"∞¯≈Î ¿˝ªËºˆ µ•¿Ã≈Õ",COM_WATER:0,S,"YES","NO",,2,,
+?if SCMP $OP_FRAME_JUMP YES
+^K03,^K01,100,515, 240,  40,"«¡∑π¿” ¡°«¡",FRAME_JUMP[0]:0   ,S,"YES","NO",,2,,
+?endif
+
+^F03,^L17,600,325, 490, 245,"ø¿≈‰ º¬æ˜",
+^L18,^F03,610,360, 240,  20,"ø¿≈‰ º¬æ˜ ≈∏¿Ãπ÷"
+^C01,^L18,860,345, 210, 175,SETUP_AUTO:0,S,6,*,FONT0,35,,,,1
+^D15,^C01,"π›º€¡ﬂ" ,"HANDLE"
+^D14,^C01,"ƒø∆√ ¿¸","BEFORE"
+^D13,^C01,"ƒø∆√ ¡ﬂ","YES"   
+^D12,^C01,"ƒø∆√ »ƒ","NO"    
+
+^L19,^L18,610,400, 480,  20,"Ω««‡ ∞£∞›(∞≈∏Æ)"
+^L20,^L19,610,450, 480,  20,"Ω««‡ ∞£∞›(∂Û¿Œ ºˆ)",
+^L21,^L20,865,475,  40,  20,"∂Û¿Œ",
+^L22,^L20,1045,475,  40,  20,"∂Û¿Œ",
+
+!?? ?? ??? ???? ?? ??
+^O04,^L20,790,520, 160,  25,"Z2øÕ µø±‚"       ,SETUP_WITH:0,S,"Z2",,10,SSET SETUP_WITH:0 Z2,NSET #WITH_Z2:0 1,NSET #WITH_Z1:0 0,MENU $MENU312_SDF
+^O05,^L20,950,520, 160,  25,"Z1øÕ µø±‚"       ,SETUP_WITH:0,S,"Z1",,10,SSET SETUP_WITH:0 Z1,NSET #WITH_Z1:0 1,NSET #WITH_Z2:0 0,MENU $MENU312_SDF
+^O06,^O04,630,520, 160,  25,"µø±‚»≠ «œ¡ˆ æ ¿Ω",SETUP_WITH:0,S,"NO",,10,SSET SETUP_WITH:0 NO,NSET #WITH_Z1:0 0,NSET #WITH_Z2:0 0,MENU $MENU312_SDF
+!ÉfÉoÉCÉXÉfÅ[É^ÇÃéÌï ëIë
+?if SCMP $OP_DBG YES {OR} NNCP #LCL_STD_WORNING_COM 0
+^L25,^F02,1110, 50, 140, 20,"ƒø∆√ ¡æ∑˘",FONT1
+
+^L70,^L25,1110,120, 140, 20,"π›º€ º±≈√",FONT1
+^C20,^L70,1106,140, 158, 140,DEV_TRANSFER:0,N,9,*,FONT2,35,,1,,1,,RENEWAL
+^D01,^C20,"Auto(¿Ã«œ ¬¸¡∂:)",0
+^D02,^C20,"«¡∑π¿” π›º€",1
+^D03,^C20,"øˆ≈© π›º€",2
+
+?if #DEV_TRANSFER:0 == 0
+?if $DEV_KIND_H_F:0 == "YES"
+^L71,^L70,1120,183,160,20,"øˆ≈© π›º€",FONT1
+?else
+^L71,^L70,1120,183,160,20,"«¡∑π¿” π›º€",FONT1
+?endif
+?else
+^L71,^L70,1120,183,160,20,"",FONT1
+?endif
+?endif ! OP_DBG
+
+?if %%0 ChkCndBdCheck "ALL"
+?if SCMP $OP_DBG YES {OR} NNCP #LCL_STD_WORNING_COM 0
+^L72,^L70,1110,280, 140,  20,"µπŸ¿ÃΩ∫ ¡æ∑˘",FONT1
+?else
+^L73,^L70,1110, 50, 140,  20,"µπŸ¿ÃΩ∫ ¡æ∑˘",FONT1
+?endif
+?endif
+
+
+?if #DEV_TRANSFER:0 == 2 {OR} (NCMP #DEV_TRANSFER:0 0 {AND} SCMP $DEV_KIND_H_F:0 "YES")
+^L26,^K01,340,540, 100,  20,"ø¿∏Æ»ƒ∂Û ∞¢µµ"
+!µÿÃ◊îFéØäp
+^T61,^L26,440,535,  90,  25,ORIFLA_DEG:0,N,8.3,DEG,1,,RYL,GE=0,,
+^L27,^T61,535,540,  90,  20,"°æ5°∆"
+?endif
+
+?if NNCP #LCL_STD_WORNING_COM 0
+! stdã@Ç…Ç»ÇÃÇ…ÉnÅ[ÉtÉJÉbÉgÇ‚ÉèÅ[ÉNî¿ëóÇÃê›íËÇ™Ç†ÇÈÇ∆Ç´ÇÕOPEDEVÇ…ìWäJÇµÇ‹Ç∑
+?if NCMP #LCL_STD_WORNING_COM 3470
+^L80,^L00, 90,600,990,25,"øˆ≈© π›º€øÎ µ•¿Ã≈Õ¿‘¥œ¥Ÿ. "ENTER"πˆ∆∞¿ª ¥≠∑Ø «¡∑π¿” π›º€øÎ µ•¿Ã≈Õ∑Œ ∫Ø∞Ê«’¥œ¥Ÿ.",FONT3,,"",2,"",
+^L81,^L80, 90,625,990,25,"π›º€ º±≈√¿ª "«¡∑π¿” π›º€"¿∏∑Œ ∫Ø∞Ê«’¥œ¥Ÿ.",FONT3,,"",2,""
+?else
+^L80,^L00, 90,600,990,25,"«œ«¡ƒ∆øÎ µ•¿Ã≈Õ¿‘¥œ¥Ÿ. "ENTER" πˆ∆∞¿ª ¥≠∑Ø «Æƒ∆ øÎ µ•¿Ã≈Õ∑Œ ∫Ø∞Ê«’¥œ¥Ÿ.",FONT3,,"",2,"",
+^L81,^L80, 90,625,990,25,"ƒ∆∆√ ¡æ∑˘∏¶ "«Æƒ∆"\, π›º€ º±≈√¿ª "«¡∑π¿” π›º€"¿∏∑Œ ∫Ø∞Ê »ƒ "ALI_NSD"∏¶ ªË¡¶«’¥œ¥Ÿ.",FONT3,,"",2,""
+?endif
+?endif
+
+! _HEIGHT_ORDER >>>
+?if SCMP $DEV_KIND_H_F:0 "YES"
+?else
+?if SCMP $OP_HEIGHT_ORDER YES
+^K05,    ,1118,400,140, 40,"Depth Disp.",DEPTH_DISP:0,S,"YES","NO",FONT1,,2,UPDATE_VM:0,%%0 Height_Depth_Calculation 0 #D_CH_N,%%0 SubIdxMake 0 #D_CH_N R,MENU $PRESENT_SDF
+?endif
+?endif
+! _HEIGHT_ORDER <<<
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Device Data",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^L00,100, 55, 165,  20,"Device data No.",
+^L02,^L01,100,140,  60,  20,"Unit",
+^L03,^L02,100,170, 180,  20,"Spindle revolution",
+^L04,^L03,100,200, 240,  20,"Cut mode"
+^L05,^L04,340,200, 110,  20,"Cut method",
+! _HEIGHT_ORDER >>>
+!^F02,"Work shape and size",
+!^L06,"Round"
+!^L07,"Square",
+!^L08,"Thickness",
+!^L09,"Work",
+?if SCMP $OP_HEIGHT_ORDER YES
+?if NCMP #PEAK_MODE 1
+^F02,  ^L04,100,270, 480, 140,"Work shape and size",
+^L06,  ^F02,110,350, 160,  20,"Round"
+^L07,  ^L06,110,380, 160,  20,"Square",
+^L08,  ^L07,100,420, 160,  20,"",
+^L109, ^L08,110,440,  90,  20,"Total THK",
+^L100,^F04,110,600,  90,  20,"Film",
+!^L101,"Silicon",
+^L101,^F04,355,600,  80,  20,"Lower film",
+?else
+^F02,  ^L04,100,270, 480, 140,"Work shape and size",
+^L06,  ^F02,110,350, 160,  20,"Round"
+^L07,  ^L06,110,380, 160,  20,"Square",
+^L08,  ^L07,100,420, 160,  20,"Thickness",
+^L09,^L08,140,440,  60,  20,"Work",
+?endif
+?else
+^F02,  ^L04,100,270, 480, 140,"Work shape and size",
+^L06,  ^F02,110,350, 160,  20,"Round"
+^L07,  ^L06,110,380, 160,  20,"Square",
+^L08,  ^L07,100,420, 160,  20,"Thickness",
+^L09,^L08,140,440,  60,  20,"Work",
+?endif
+! _HEIGHT_ORDER <<<
+
+! _BUMP_THICK >>>>>
+!^L10,"Tape",
+! _HEIGHT_ORDER >>>
+!?if SCMP $OP_BUMP_THICK YES
+!	^L10,"Tape",
+!	^L91,"Bump",
+!?else
+!	^L10,"Tape",
+!?endif
+?if SCMP $OP_HEIGHT_ORDER YES
+?if SCMP $OP_LSD_THICK YES
+?if SCMP $LSD_KIND THICK
+?if SCMP $OP_BUMP_THICK YES
+^L10,^L08,355,440,  80,  50,"Substrate",
+^L112,^L10,355,455,  80,  50," Tape",
+^L91,^L17,850,290, 150,  20,"Bump",
+?else
+^L10,^L08,355,440,  80,  50,"Substrate",
+^L112,^L10,355,455,  80,  50," Tape",
+?endif
+?else
+?if SCMP $OP_BUMP_THICK YES
+^L10,^L08,355,440,  80,  50,"Tape",
+^L91,^L17,850,290, 150,  20,"Bump",
+?else
+^L10,^L08,355,440,  80,  50,"Tape",
+?endif
+?endif
+?else
+?if SCMP $OP_BUMP_THICK YES
+^L10,^L08,355,440,  80,  50,"Tape",
+^L91,^L17,850,290, 150,  20,"Bump",
+?else
+^L10,^L08,355,440,  80,  50,"Tape",
+?endif
+?endif
+?else
+?if SCMP $OP_BUMP_THICK YES
+^L10,^L08,355,440,  80,  50,"Tape",
+^L91,^L17,850,290, 150,  20,"Bump",
+?else
+^L10,^L08,355,440,  80,  50,"Tape",
+?endif
+?endif
+! _HEIGHT_ORDER <<<
+! _BUMP_THICK <<<<<
+?if SCMP $DEV_KIND_H_F:0 "YES"
+?if SCMP $LSD_MODE POINT {AND} SCMP $LSD_TAR_MEA_OFFS_F YES
+^L111,^L01,600, 80, 100,  20,"Film bottom",
+?endif
+^L11,^L01,600,100, 150,  20,"Cut depth",
+?else
+! _HEIGHT_ORDER >>>
+!^L11,"Blade height",
+?if SCMP $OP_HEIGHT_ORDER YES
+?if SCMP $DEPTH_DISP:0 YES
+?if SCMP $LSD_MODE POINT {AND} SCMP $LSD_TAR_MEA_OFFS_F YES
+^L111,^L01,600, 80, 100,  20,"Film bottom",
+?endif
+^L11,^L01,600,100, 150,  20,"Cut depth",
+?else
+^L11,^L01,600,100, 150,  20,"Blade height",
+?endif
+?else
+^L11,^L01,600,100, 150,  20,"Blade height",
+?endif
+! _HEIGHT_ORDER <<<
+?endif
+^L12,^L11,600,130, 150,  20,"Feed speed",
+^L13,^L12,600,160, 150,  20,"Index",
+^L14,^L13,600,200, 150,  20,"Auto down",
+^L15,^L14,750,200, 120,  20,"Spec. length",
+^L16,^L14,930,200, 120,  20,"Down length",
+^L17,^L14,600,290, 180,  20,"Precut process",
+! _X_ADJ >>>>>
+^L91,^L17,850,290, 150,  20,"1Line Cut End Adj",
+! _X_ADJ <<<<<
+
+^K01,^L08,100,470, 240,  40,"Common clean data",COM_CLN:0  ,S,"YES","NO",,2,,
+^K02,^K01,340,470, 240,  40,"Common water data",COM_WATER:0,S,"YES","NO",,2,,
+?if SCMP $OP_FRAME_JUMP YES
+^K03,^K01,100,515, 240,  40,"Frame jump",FRAME_JUMP[0]:0   ,S,"YES","NO",,2,,
+?endif
+
+^F03,^L17,600,325, 490, 245,"Auto setup",
+^L18,^F03,610,360, 240,  20,"Auto setup timing"
+^C01,^L18,860,345, 210, 175,SETUP_AUTO:0,S,6,*,FONT0,35,,,,1
+^D15,^C01,"During transport","HANDLE"
+^D14,^C01,"Before cutting"  ,"BEFORE"
+^D13,^C01,"During cutting"  ,"YES"   
+^D12,^C01,"After cutting"   ,"NO"    
+
+^L19,^L18,610,400, 480,  20,"Interval (length)"
+^L20,^L19,610,450, 480,  20,"Interval (lines)",
+^L21,^L20,865,475,  40,  20,"lines",
+^L22,^L20,1045,475,  40,  20,"lines",
+
+!Ç«ÇøÇÁÇ©ÇÃé≤Ç∆ìØéûÇ…Ç≈Ç´ÇÈê›íË
+^O04,^L20,790,520, 160,  25,"Sync With Z2",SETUP_WITH:0,S,"Z2",,10,SSET SETUP_WITH:0 Z2,NSET #WITH_Z2:0 1,NSET #WITH_Z1:0 0,MENU $MENU312_SDF
+^O05,^L20,950,520, 160,  25,"Sync With Z1",SETUP_WITH:0,S,"Z1",,10,SSET SETUP_WITH:0 Z1,NSET #WITH_Z1:0 1,NSET #WITH_Z2:0 0,MENU $MENU312_SDF
+^O06,^O04,630,520, 160,  25,"Individual"  ,SETUP_WITH:0,S,"NO",,10,SSET SETUP_WITH:0 NO,NSET #WITH_Z1:0 0,NSET #WITH_Z2:0 0,MENU $MENU312_SDF
+
+!ÉfÉoÉCÉXÉfÅ[É^ÇÃéÌï ëIë
+?if SCMP $OP_DBG YES {OR} NNCP #LCL_STD_WORNING_COM 0
+^L25,^F02,1110, 50, 140, 20,"Cut type",FONT1
+
+^L70,^L25,1110,120, 140, 20,"Transfer select",FONT1
+^C20,^L70,1106,140, 158, 140,DEV_TRANSFER:0,N,9,*,FONT2,35,,1,,1,,RENEWAL
+^D01,^C20,"Auto(as follows:)",0
+^D02,^C20,"Frame transfer",1
+^D03,^C20,"Work transfer",2
+
+?if #DEV_TRANSFER:0 == 0
+?if $DEV_KIND_H_F:0 == "YES"
+^L71,^L70,1120,183,160,20,"Work transfer",FONT1
+?else
+^L71,^L70,1120,183,160,20,"Frame transfer",FONT1
+?endif
+?else
+^L71,^L70,1120,183,160,20,"",FONT1
+?endif
+?endif ! OP_DBG
+
+?if %%0 ChkCndBdCheck "ALL"
+?if SCMP $OP_DBG YES {OR} NNCP #LCL_STD_WORNING_COM 0
+^L72,^L70,1110,280, 140,  20,"Kind of Device",FONT1
+?else
+^L73,^L70,1110, 50, 140,  20,"Kind of Device",FONT1
+?endif
+?endif
+
+?if #DEV_TRANSFER:0 == 2 {OR} (NCMP #DEV_TRANSFER:0 0 {AND} SCMP $DEV_KIND_H_F:0 "YES")
+^L26,^K01,340,540, 100,  20,"O.F. ang."
+!µÿÃ◊îFéØäp
+^T61,^L26,440,535,  90,  25,ORIFLA_DEG:0,N,8.3,DEG,1,,RYL,GE=0,,
+^L27,^T61,535,540,  90,  20,"Å}5Åã"
+?endif
+
+?if NNCP #LCL_STD_WORNING_COM 0
+! stdã@Ç…Ç»ÇÃÇ…ÉnÅ[ÉtÉJÉbÉgÇ‚ÉèÅ[ÉNî¿ëóÇÃê›íËÇ™Ç†ÇÈÇ∆Ç´ÇÕOPEDEVÇ…ìWäJÇµÇ‹Ç∑
+?if NCMP #LCL_STD_WORNING_COM 3470
+^L80,^L00, 90,600,990,25,"The data of work transfer. Change in frame transfer in the "ENTER" button",FONT3,,"",2,"",
+^L81,^L80, 90,625,990,25,"Change Transfer select to "frame transfer"",FONT3,,"",2,""
+?else
+^L80,^L00, 90,600,990,25,"The data for the Halfcut. Change for Fullcut in the "ENTER" button.",FONT3,,"",2,"",
+^L81,^L80, 90,625,990,25,"Change Cut Type to "Fullcut"\,Transfer select to "Frame transfer" and remove "ALI_NSD"",FONT3,,"",2,""
+?endif
+?endif
+
+! _HEIGHT_ORDER >>>
+?if SCMP $DEV_KIND_H_F:0 "YES"
+?else
+?if SCMP $OP_HEIGHT_ORDER YES
+^K05,    ,1118,400,140, 40,"Depth Disp.",DEPTH_DISP:0,S,"YES","NO",FONT1,,2,UPDATE_VM:0,%%0 Height_Depth_Calculation 0 #D_CH_N,%%0 SubIdxMake 0 #D_CH_N R,MENU $PRESENT_SDF
+?endif
+?endif
+! _HEIGHT_ORDER <<<
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!^B11,^F02,872, 20,134, 70,"",FONT7,1211
+!^B12,^F02,872,100,134, 70,"",FONT7,1212
+!^B13,^F02,872,180,134, 70,"",FONT7,1213
+!^B14,^F02,872,260,134, 70,"",FONT7,1214
+
+?if NNCP #LCL_STD_WORNING_COM 0
+! StdópÇ…ÉfÅ[É^ïœçXÇ∑ÇÈENTER
+^B14,^F02,1118,518, 134, 70,"",FONT7,1215
+?if NNCP #LCL_STD_WORNING_COM 3470
+^L82,^L25,1110, 65, 145,  3,"",FONT0,,"",,"NYL"
+^L84,^L11,600,115, 145,  3,"",FONT0,,"",,"NYL"
+?endif
+^L83,^L70,1110,135, 145,  3,"",FONT0,,"",,"NYL"
+
+?endif
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+!ÉfÉoÉCÉXÉfÅ[É^ÇÃéÌï ëIë
+?if SCMP $OP_DBG YES {OR} NNCP #LCL_STD_WORNING_COM 0
+^C14,^L25,1106, 70, 158, 140,DEV_KIND_H_F:0,S,9,*,FONT1,35,,1,,1,,RENEWAL
+^D01,^C14,"Halfcut(Depth)","YES"
+^D02,^C14,"Fullcut(Height)","NO"
+
+?endif	!$OP_DBG
+
+?if %%0 ChkCndBdCheck "ALL"
+?if SCMP $OP_DBG YES {OR} NNCP #LCL_STD_WORNING_COM 0
+?if SCMP $PB_MODE:0 PRODUCT {AND} (SCMP $TMP_DEV_NO:0 "000" {OR} SCMP $TMP_DEV_NO:0 "111")
+! PB_MODEÇ™PRODUCTÇÃ000Ç∆111ÇÕPB_MODEïœçXïsâ¬
+^C50,^L72,1106,300, 160, 180,PB_MODE:0,S,7,*,,35,,,,1
+?else
+^C50,^L72,1106,300, 160, 180,PB_MODE:0,S,7,*,,35,,,,1
+?endif
+?else
+^C50,^L73,1106, 70, 160, 180,PB_MODE:0,S,7,*,,35,,,,1
+?endif
+^D50,^C50,"Product","PRODUCT"
+
+?if SCMP $TMP_DEV_NO:0 "000" {OR} SCMP $TMP_DEV_NO:0 "111"
+!Productà»äOÇÃëIëéàèoÇ≥Ç»Ç¢
+?else
+?if SCMP $OP_PB_SUBCT YES
+^D51,^C50,"SubCT","SUBCT"
+?endif
+?if SCMP $OP_PB_CST YES
+^D52,^C50,"Cst"  ,"CST"  
+?elseif SCMP $OP_PB_SPCST YES
+^D52,^C50,"SpCst","SPCST"
+?endif
+! ÉIÅ[ÉgÉtÉâÉbÉgÉhÉåÉX
+?if SCMP $OP_PB_SUBCT_FLAT YES
+^D53,^C50,"SubCT(Flat)","SUBCT_FLAT"
+?endif
+?if SCMP $OP_PB_CST_FLAT YES
+^D54,^C50,"Cst(Flat)","CST_FLAT"
+?endif
+?if SCMP $OP_PB_SPCST_FLAT YES
+^D54,^C50,"SpCst(Flat)","SPCST_FLAT"
+?endif
+
+?endif
+?endif
+
+^T01,^L01,265, 50, 120,  25,DEV_DIR:0,S,30,*,1,,RYL,,,FONT0
+^L31,^T01,390, 55,  30,  25,"/ ",
+^T02,^L01,405, 50, 680,  25,TMP_DEV_NO:0,S,50,*,1,,RYL,,,FONT0
+^T03,^L01,150, 80, 430,  25,DEV_ID:0 ,S,40,*,1,,RYL,,,FONT0
+^L32,^T03,100, 85,  30,  20,"ID",
+
+!^L04,^F01, 25, 105, 55,   20,"íPà ",
+^O01,^L02,185,135,  65,  25,"mm"  ,UNIT_DEV:0,S,"MM"  ,,10,SSET UNIT:0 MM  ,READ_VMTEXT:0
+^O02,^L02,280,135,  65,  25,"inch",UNIT_DEV:0,S,"INCH",,10,SSET UNIT:0 INCH,READ_VMTEXT:0
+
+!^L05,^F01, 25, 145, 120,  20,"ΩÀﬂ›ƒﬁŸâÒì]êî",
+^T04,^L03,280,165,  90,  25,SPNDL_REV:0 ,N,5,*,1,,RYL,GE=#SPNDL_REV_MIN,LE=#SPNDL_MAX[0],
+^L33,^T04,255,170,  40,  20,"Z1",
+^L34,^T04,375,170,  40,  20,"/min",
+^T05,^L03,445,165,  90,  25,SPNDL_REV2:0,N,5,*,1,,RYL,GE=#SPNDL_REV_MIN,LE=#SPNDL_MAX[0],
+^L35,^T05,420,170,  40,  20,"Z2",
+^L36,^T05,540,170,  40,  20,"/min",
+
+!^L52,^F01, 25,175,100, 20,"∂Øƒ”∞ƒﬁ"
+^C02,^L04,100,220,240, 205,CUT_MODE[0]:0,S,9,*,FONT0,35,,,,1
+^D01,^C02,"A","A"
+^D02,^C02,"B","B"
+^D03,^C02,"A_UP","A_UP"
+^D04,^C02,"B_ZKEEP","B_ZKEEP"
+^D05,^C02,"SUB_INDEX","SUB_INDEX"
+
+!^L53,^F01,230,175,100, 20,"∂Øƒï˚ñ@",
+?if SNCP $CUT_MODE[0]:0 SUB_INDEX
+^C03,^L05,340,220, 240, 205,CUT_PROC[0]:0,S,5,*,,35,,,,1
+^D06,^C03,"Z1"     ,"Z1"     
+^D07,^C03,"Z2"     ,"Z2"     
+^D08,^C03,"DUAL"   ,"DUAL"   
+^D09,^C03,"STEP"   ,"STEP"   
+?if SCMP $OP_DUALNJ YES
+^D10,^C03,"DUAL_NJ","DUAL_NJ"
+?endif
+?else
+^L37,^C03,340,220, 240,  40,"- Sub Index -",FONT0,0,,5,,3
+?endif
+
+! _HEIGHT_ORDER >>>
+!"‹∞∏å`èÛ(ROUND=â~å` SQUARE=ï˚å`)Ç∆ª≤Ωﬁ",
+!^C04,^F02, +170, +25, 160, 110,CUT_PAT:0,S,7,*,,35,,,,1
+!^D10,^C04,"ROUND" ,"ROUND" 
+!^D11,^C04,"SQUARE","SQUARE"
+
+!"â~å`‹∞∏"
+!^T06,^L06,    ,    ,  90,  25,WORK_SIZER:0   ,N,7.3,MM,1,,RYL,GE=0,LE=#WORK_MAX,
+!^L38,^T06,    ,    ,  40,  20,MM[0]:0,
+!"ï˚å`‹∞∏",
+!^T07,^L07,    ,    ,  90,  25,WORK_SIZE1[0]:0,N,7.3,MM,1,,RYL,GE=0,LE=#WORK_MAX,
+!^L39,^T07, -35,    ,  40,  20,"Ch1",
+!^L40,^T07,    ,    ,  40,  20,MM[0]:0,
+!^T08,^L07,+335,    ,  90,  25,WORK_SIZE2[0]:0,N,7.3,MM,1,,RYL,GE=0,LE=#WORK_MAX,
+!^L41,^T08, -35,    ,  40,  20,"Ch2",
+!^L42,^T08,    ,    ,  40,  20,MM[0]:0,
+
+!"å˙Ç≥",
+!"‹∞∏",
+!^T09,^L09,    ,    , 110, 25,WORK_THICK:0,N,6.3,MM,1,,RYL,,,
+!^L43,^T09,    ,    ,  40, 20,MM[0]:0,
+!"√∞Ãﬂ",
+!^T10,^L10,    ,    , 110, 25,TAPE_THICK:0,N,6.3,MM,1,,RYL,,,
+!^L44,^T10,    ,    ,  40, 20,MM[0]:0,
+
+?if SCMP $OP_HEIGHT_ORDER YES
+?if NCMP #PEAK_MODE 1
+!"‹∞∏å`èÛ(ROUND=â~å` SQUARE=ï˚å`)Ç∆ª≤Ωﬁ",
+^C04,^F02,270,295, 160, 110,CUT_PAT:0,S,7,*,,35,,,,1
+^D10,^C04,"ROUND" ,"ROUND" 
+^D11,^C04,"SQUARE","SQUARE"
+
+!"â~å`‹∞∏"
+^T06,^L06,270,345,  90,  25,WORK_SIZER:0   ,N,7.3,MM,1,,RYL,GE=0,LE=#WORK_MAX,
+^L38,^T06,365,350,  40,  20,MM[0]:0,
+!"ï˚å`‹∞∏",
+^T07,^L07,270,375,  90,  25,WORK_SIZE1[0]:0,N,7.3,MM,1,,RYL,GE=0,LE=#WORK_MAX,
+^L39,^T07,235,380,  40,  20,"Ch1",
+^L40,^T07,365,380,  40,  20,MM[0]:0,
+^T08,^L07,445,375,  90,  25,WORK_SIZE2[0]:0,N,7.3,MM,1,,RYL,GE=0,LE=#WORK_MAX,
+^L41,^T08,410,380,  40,  20,"Ch2",
+^L42,^T08,540,380,  40,  20,MM[0]:0,
+
+!"ÉèÅ[ÉNëwå˙",
+^T109,^L109,200,435, 110, 25,WORK_THICK:0,N,7.4,MM,2,,RYL,,,
+^L43,^T109,315,440,  40, 20,MM[0]:0,
+
+! ï\ñ ñå
+^T100,^L100,200,595,110, 25,FILM_THICK:0,N,7.4,MM,1,,RYL,,,
+^L200,^T100,315,600, 40, 20,MM[0]:0,
+!ÉVÉäÉRÉì(â∫ëwñå)
+^T101,^L101,435,595,110, 25,SI_THICK:0,N,7.4,MM,1,,RYL,,,
+^L201,^T101,550,600, 30, 20,MM[0]:0,
+
+!"SubstrateÉeÅ[Évﬂ",
+^T10,^L10,435,435, 110, 25,TAPE_THICK:0,N,7.4,MM,1,,RYL,,,
+^L44,^T10,550,440,  40, 20,MM[0]:0,
+?else
+!"‹∞∏å`èÛ(ROUND=â~å` SQUARE=ï˚å`)Ç∆ª≤Ωﬁ",
+^C04,^F02,270,295, 160, 110,CUT_PAT:0,S,7,*,,35,,,,1
+^D10,^C04,"ROUND" ,"ROUND" 
+^D11,^C04,"SQUARE","SQUARE"
+
+!"â~å`‹∞∏"
+^T06,^L06,270,345,  90,  25,WORK_SIZER:0   ,N,7.3,MM,1,,RYL,GE=0,LE=#WORK_MAX,
+^L38,^T06,365,350,  40,  20,MM[0]:0,
+!"ï˚å`‹∞∏",
+^T07,^L07,270,375,  90,  25,WORK_SIZE1[0]:0,N,7.3,MM,1,,RYL,GE=0,LE=#WORK_MAX,
+^L39,^T07,235,380,  40,  20,"Ch1",
+^L40,^T07,365,380,  40,  20,MM[0]:0,
+^T08,^L07,445,375,  90,  25,WORK_SIZE2[0]:0,N,7.3,MM,1,,RYL,GE=0,LE=#WORK_MAX,
+^L41,^T08,410,380,  40,  20,"Ch2",
+^L42,^T08,540,380,  40,  20,MM[0]:0,
+
+!"å˙Ç≥",
+!"‹∞∏",
+^T09,^L09,200,435, 110, 25,WORK_THICK:0,N,7.4,MM,1,,RYL,,,
+^L43,^T09,315,440,  40, 20,MM[0]:0,
+!"√∞Ãﬂ",
+^T10,^L10,435,435, 110, 25,TAPE_THICK:0,N,7.4,MM,1,,RYL,,,
+^L44,^T10,550,440,  40, 20,MM[0]:0,
+?endif
+?else
+!"‹∞∏å`èÛ(ROUND=â~å` SQUARE=ï˚å`)Ç∆ª≤Ωﬁ",
+^C04,^F02,270,295, 160, 110,CUT_PAT:0,S,7,*,,35,,,,1
+^D10,^C04,"ROUND" ,"ROUND" 
+^D11,^C04,"SQUARE","SQUARE"
+
+!"â~å`‹∞∏"
+^T06,^L06,270,345,  90,  25,WORK_SIZER:0   ,N,7.3,MM,1,,RYL,GE=0,LE=#WORK_MAX,
+^L38,^T06,365,350,  40,  20,MM[0]:0,
+!"ï˚å`‹∞∏",
+^T07,^L07,270,375,  90,  25,WORK_SIZE1[0]:0,N,7.3,MM,1,,RYL,GE=0,LE=#WORK_MAX,
+^L39,^T07,235,380,  40,  20,"Ch1",
+^L40,^T07,365,380,  40,  20,MM[0]:0,
+^T08,^L07,445,375,  90,  25,WORK_SIZE2[0]:0,N,7.3,MM,1,,RYL,GE=0,LE=#WORK_MAX,
+^L41,^T08,410,380,  40,  20,"Ch2",
+^L42,^T08,540,380,  40,  20,MM[0]:0,
+
+!^L15,^F01, 30, 415,  90, 20,"å˙Ç≥",
+!^L16,^F01, 60, 445,  50, 20,"‹∞∏",
+^T09,^L09,200,435, 110, 25,WORK_THICK:0,N,6.3,MM,1,,RYL,,,
+^L43,^T09,315,440,  40, 20,MM[0]:0,
+!^L18,^F01,250, 445,  50, 20,"√∞Ãﬂ",
+^T10,^L10,435,435, 110, 25,TAPE_THICK:0,N,6.3,MM,1,,RYL,,,
+^L44,^T10,550,440,  40, 20,MM[0]:0,
+?endif
+! _HEIGHT_ORDER <<<
+
+! _BUMP_THICK >>>>>
+?if SCMP $OP_BUMP_THICK YES
+!^L91,"ÉoÉìÉv",
+^T91,^L91,1000,285, 110, 25,BUMP_THICK:0,N,6.3,MM,1,,RYL,GE=0,LE=5000000
+^L92,^T91,1115,290, 40, 20,MM[0]:0,
+?endif
+! _BUMP_THICK <<<<<
+
+?if SCMP $OP_SCI YES
+^N01,^K01,373,493,200, 40,$LCL_STAYCLN_FUNC,4,0,10,0,"NBL","NBK",,,0,,"C:\DISCO\6000\Cver\360\img\LinkBlack.bmp",FONT0
+?endif
+
+!----------------------------------------------------------------
+!^L20,^F01,440, 30,110, 20,"Ãﬁ⁄∞ƒﬁ ≤ƒ",
+?if SCMP $DEV_KIND_H_F:0 "YES"
+?if NCMP #LCL_STD_WORNING_COM 3469
+^L84,^L11,600,115, 145,  3,"",FONT0,,"",,"NYL"
+?endif
+! _HEIGHT_ORDER >>>
+!^T11,^L11,    ,    ,  90, 25,CH1_HEI[0]:0,N,6.3,MM,1,,RYL,GE=-9999999,LE=5000000,
+?if SCMP $OP_HEIGHT_ORDER YES
+^T11,^L11,750, 95,  90, 25,CH1_HEI[0]:0,N,7.4,MM,1,,RYL,GE=-9999999,LE=5000000,
+?else
+^T11,^L11,750, 95,  90, 25,CH1_HEI[0]:0,N,6.3,MM,1,,RYL,GE=-9999999,LE=5000000,
+?endif
+! _HEIGHT_ORDER <<<
+?else
+! _HEIGHT_ORDER >>>
+!^T11,^L11,    ,    ,  90, 25,CH1_HEI[0]:0,N,6.3,MM,1,,RYL,GE=0,LE=5000000,
+?if SCMP $OP_HEIGHT_ORDER YES
+?if SCMP $DEPTH_DISP:0 YES
+^T11,^L11,750, 95,  90, 25,CH1_DEP[0]:0,N,7.4,MM,2,,RYL,GE=-9999999,LE=5000000,
+?else
+^T11,^L11,750, 95,  90, 25,CH1_HEI[0]:0,N,7.4,MM,1,,RYL,GE=0,LE=5000000,
+?endif
+?else
+^T11,^L11,750, 95,  90, 25,CH1_HEI[0]:0,N,6.3,MM,1,,RYL,GE=0,LE=5000000,
+?endif
+! _HEIGHT_ORDER <<<
+?endif
+^L46,^T11,845,100,  40, 20,MM[0]:0,
+?if NCMP #CH1_HEI2_DISP:0 1
+! SUB_INDEX Ç© STEP
+?if SCMP $DEV_KIND_H_F:0 "YES"
+! _HEIGHT_ORDER >>>
+!^T12,^L11,+350,    ,  90,  25,CH1_HEI2[0]:0,N,6.3,MM,1,,RYL,GE=-9999999,LE=5000000,
+?if SCMP $OP_HEIGHT_ORDER YES
+^T12,^L11,950, 95,  90,  25,CH1_HEI2[0]:0,N,7.4,MM,1,,RYL,GE=-9999999,LE=5000000,
+?else
+^T12,^L11,950, 95,  90,  25,CH1_HEI2[0]:0,N,6.3,MM,1,,RYL,GE=-9999999,LE=5000000,
+?endif
+! _HEIGHT_ORDER <<<
+?else
+! _HEIGHT_ORDER >>>
+!^T12,^L11,+350,    ,  90,  25,CH1_HEI2[0]:0,N,6.3,MM,1,,RYL,GE=0,LE=5000000,
+?if SCMP $OP_HEIGHT_ORDER YES
+?if SCMP $DEPTH_DISP:0 YES
+^T12,^L11,950, 95,  90,  25,CH1_DEP2[0]:0,N,7.4,MM,2,,RYL,GE=-9999999,LE=5000000,
+?else
+^T12,^L11,950, 95,  90,  25,CH1_HEI2[0]:0,N,7.4,MM,1,,RYL,GE=0,LE=5000000,
+?endif
+?else
+^T12,^L11,950, 95,  90,  25,CH1_HEI2[0]:0,N,6.3,MM,1,,RYL,GE=0,LE=5000000,
+?endif
+! _HEIGHT_ORDER <<<
+?endif
+^L45,^T11,730,100,  20,  20,"1",
+^L47,^T12,930,100,  20,  20,"2",
+^L48,^T12,1045,100,  40,  20,MM[0]:0,
+?endif
+
+!^L25,^F01,440, 70,120, 20,"ëóÇËë¨ìx",
+^T13,^L12,750,125,  90,  25,CH1_SPD[0]:0,N,8.3,MM,1,,RYL,GE=0,LE=#MAX_SPEED[0],
+^L49,^T13,845,130,  65,  20,MMS[0]:0,
+
+!^L27,^F01,440,110, 70, 20,"≤›√ﬁØ∏Ω",
+^T14,^L13,750,155,  90,  25,INDEX_CH1:0,N,8.4,MM,1,,RYL,GE=0,LE=#WORK_MAX,
+^L50,^T14,710,160,  40,  20,"Ch1",
+^L51,^T14,845,160,  40,  20,MM[0]:0,
+^T15,^L13,950,155,  90,  25,INDEX_CH2:0,N,8.4,MM,1,,RYL,GE=0,LE=#WORK_MAX,
+^L52,^T15,910,160,  40,  20,"Ch2",
+^L53,^T15,1045,160,  40,  20,MM[0]:0,
+
+!^L32,^F01,440, 140, 100,  20,"Zé≤µ∞ƒ¿ﬁ≥›",
+!^L33,^F01,580, 140, 130,  20,"ΩÕﬂØ∏í∑",
+!^L34,^F01,745, 140, 120,  20,"¿ﬁ≥›ó ",
+^T16,^L15,750,220, 110,  25,AUTODOWN_L:0,N,8.3,M,1,,RYL,GE=0,,
+^L55,^T16,865,225,  40,  20,M[0]:0,
+^T17,^L16,930,220, 110,  25,AUTODOWN_Z:0,N,7.4,MM,1,,RYL,GE=0,LE=100000,
+^L56,^T17,1045,225,  40,  20,MM[0]:0,
+
+^L54,^T16,720,225,  40,  20,"Z1",
+^T18,^L15,750,250, 110,  25,AUTODOWN_L2:0,N,8.3,M,1,,RYL,GE=0,,
+^L57,^T18,720,255,  40,  20,"Z2",
+^L58,^T18,865,255,  40,  20,M[0]:0,
+
+^T19,^L16,930,250, 110,  25,AUTODOWN_Z2:0,N,7.4,MM,1,,RYL,GE=0,LE=100000,
+^L59,^T19,1045,255,  40,  20,MM[0]:0,
+
+!^L41,^F01,440,250,180, 20,"Ãﬂÿ∂Øƒ ΩÕﬂØ∏ No.",
+^T20,^L17,780,285,  45,  25,PSPEC_NO:0  ,S,1  ,*,1,,RYL,,,
+^L60,^T20,750,290,  30,  20,"No.",
+! _X_ADJ >>>>>
+!^L91,^L17,+280,    , 240,  20,"1ÉâÉCÉìÉJÉbÉgèIóπï‚ê≥",
+^C05,^L91,1000,285,  90, 100,SKIPX_USE:0,S,7,*,,35,,,,1
+^D16,^C05,"NO"
+^D17,^C05,"YES"
+! _X_ADJ <<<<<
+
+!^L42,^F07,460,345,200, 20,"é¿çsä‘äu(ãóó£)"
+^T21,^L19,750,420, 110,  25,SETUP_LEN:0,N,9.3,M,1,,RYL,GE=0,,
+^L62,^T21,865,425,  40,  20,M[0]:0,
+!^L47,^F07,460,395,200, 20,"é¿çsä‘äu(ñ{êî)",
+^T23,^L20,750,470, 110,  25,SETUP_COU:0,N,5  ,*,1,,RYL,GE=0,,
+!^L49,^F07,645, 425,  50,  20,"ñ{",
+^L61,^T21,725,425,  40,  20,"Z1",
+^L65,^T23,725,475,  40,  20,"Z1",
+!"é¿çsä‘äu(ãóó£)"
+^T22,^L19,930,420, 110,  25,SETUP_LEN2:0,N,9.3,M,1,,RYL,GE=0,,
+^L63,^T22,905,425,  40,  20,"Z2",
+^L64,^T22,1045,425,  40,  20,M[0]:0,
+!"é¿çsä‘äu(ñ{êî)",
+^T24,^L20,930,470, 110,  25,SETUP_COU2:0,N,5,*,1,,RYL,GE=0,,
+^L66,^T24,905,475,  40,  20,"Z2",
+
+@FKEY
+
+
+@FKEY
+!ÉfÉoÉCÉXÉfÅ[É^âÊñ ÇÃEXITÇ≈èàóùÇ™Ç†ÇÈèÍçáÇÕ@CLOSEãLì¸ÅAEXITÇ≈Ç´Ç»Ç¢îªíËÇ™Ç†ÇÈÇ»ÇÁÉfÉoÉCÉXÉAÉCÉRÉìÇ≈ÉNÉçÅ[ÉY(*DEV_CLOS)ÇDISABLEÇ…ÇµÇƒÇ≠ÇæÇ≥Ç¢
+!DEVDAT2/READDEV2
+^*54,MENU $DEVSDF2
+^B14,NCMP #LCL_STD_UPDATE_NG 0 && %%0 ChgToStdDevH 0,%%2 WH 0,%%0 SetDevOpenSdf 0 0 ,MENU $DEV_OPEN_SDF|| NSET COMMENT 73
+
+?if SCMP $OP_SCI YES
+^N01,SSET TMP_COM_WATER $COM_WATER:0,MENU DEVDAT46.SDF
+?endif 
+
+^B16,=^*54
+^B15,=^ENT
+
+@END

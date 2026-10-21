@@ -1,0 +1,99 @@
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+%%6 SetMinPanel
+@MAIN
+DISABLE *01,*02,*03,*04,*05,*06,*07,*08,*09,*10,*55,*56,*96,ENT
+ENABLE *54
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"ƒZƒbƒgƒAƒbƒv   (4.3)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"²â¸ß  (4.3)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"´ú°ª  (4.3)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"¼Â¾÷   (4.3)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+@FIELD
+^L00,,  5,  0,1260,  40,"Setup     (4.3)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD.COMMON
+^LOF,,5,0,1260,40,"OFFLINE BLADE F3 - VIEW ONLY",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!^B11,^F02,872, 20,134, 70,"Start",FONT7
+!^B12,^F02,872,100,134, 70,"Stop",FONT7
+!^B13,^F02,872,180,134, 70,"",FONT7
+!^B14,^F02,872,260,134, 70,"",FONT7
+!^B15,^F02,872,340,134, 70,"Enter",FONT7
+!Exit
+
+!NON Contact,F1
+!>>>_BLDNV_CCS_BEF_NCS
+!ƒn[ƒtƒJƒbƒg‹@Žd—l‚ÅB
+?if SCMP $OP_DBG YES
+!ƒiƒr’†‚È‚ç‚ÎB
+?if NCMP #LCL_BLDNV_SETUP 1
+!ƒZƒbƒgƒAƒbƒvƒtƒ‰ƒO—Ž‚¿ƒ`ƒFƒbƒN
+!æ‚¸Z1ƒ`ƒFƒbƒN
+?if NCMP #SETUPF1 0
+!ƒ{ƒ^ƒ“‚ðƒsƒ“ƒNˆÍ‚¢
+^L04,^F01,100, 70, 180, 180,"",,0,,1,"RGB",0,0,0,0,183,135,139
+!‚©‚ÂZ2ƒ`ƒFƒbƒN
+?if NCMP #SETUPF2 0
+!‰º•”‚ÉÂ•¶Žš‚ÅZ1Z2Ž²•\Ž¦F‚±‚±‚É‚ÄA^B01‘Š‘ÎÀ•W‚Å‚È‚­A
+!â‘ÎÀ•WŽw’è‚Å‘‚«‚Ü‚·B5‚Í•¶Žš”z’u‚ªã‰º¶‰E‚Ì’†‰›B
+^L05,^F01,160,260,  60,  40,"Z1Z2",FONT4,0,"NBL",5,,,
+?else
+!“¯Z1Ž²•\Ž¦
+^L05,^F01,160,260,  60,  40,"Z1",FONT4,0,"NBL",5,,,
+?endif
+!ŽŸ‚ÉZ2ƒ`ƒFƒbƒN
+?elseif NCMP #SETUPF2 0
+!ƒ{ƒ^ƒ“‚ðƒsƒ“ƒNˆÍ‚¢
+^L04,^F01,100, 70, 180, 180,"",,0,,1,"RGB",0,0,0,0,183,135,139
+!“¯Z2Ž²•\Ž¦	
+^L05,^F01,160,260,  60,  40,"Z2",FONT4,0,"NBL",5,,,
+?endif
+?endif
+?endif
+!<<<_BLDNV_CCS_BEF_NCS
+^B01,^F01,110, 80, 160, 160,"",,30630,1001
+?if NCMP #LCL_BLDNV_SETUP 1
+!ƒiƒr’†‚Åƒ[ƒN‚ª‘¶Ý‚·‚éê‡‚Í•\Ž¦‚µ‚È‚¢B
+?if NCMP #LCL_BLDNV_WORK_ON 1
+?else
+!Contact,F2
+^B02,^F01,310, 80, 160, 160,"",,30210,1002
+!Sensor Calibration
+^B03,^F01,510, 80, 160, 160,"",,30870,1003
+?endif
+?else
+!Contact,F2
+^B02,^F01,310, 80, 160, 160,"",,30210,1002
+!Sensor Calibration
+^B03,^F01,510, 80, 160, 160,"",,30870,1003
+?endif
+?if SCMP $OP_DBG YES
+!Choper Cut Setup,F4
+^B04,^F01,710, 80, 160, 160,"",,25056,1004
+?endif
+
+?if %%0 ChkCndBdCheck "SUBCT" {AND} SCMP $OP_PB_CSETUP YES
+! 6363‚Å‚ÍƒTƒuCTã‚Å‚ÌÚGƒZƒbƒgƒAƒbƒv‚Í‚Å‚«‚Ü‚¹‚ñ
+! OP_PB_CSETUP ‚ð YES ‚É‚·‚éê‡‚Íƒn[ƒh‚Ì‰ü‘¢‚ª•K—v‚Å‚·B
+! SubC/T-Contact,F5
+^B05,^F01,910, 80, 160, 160,"",,32215,1005
+! _ABC_
+?if SCMP $OP_ABC YES
+!½Ìß×¯¼­¶ÊÞ°ŠJ•Â
+^B86,^F01,1118,265, 134,  70,"",FONT1,32623,
+?endif
+?endif
+
+
+
+^B16,^F02,1118,596,134,70,"",FONT7,1216
+@FKEY
+^*54,MENU BLADEOF.SDF
+^B16,=^*54
+@END

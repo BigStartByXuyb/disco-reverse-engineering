@@ -1,0 +1,167 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=ABCLIGHT.SDM
+
+%%0 WMAuto "LIGHT ABC_NOW"
+
+NCMP #SET_LIGHT_SDF 0 && NSET SET_LIGHT_SDF 1 , SSET ABC_PREV_LIGHT_SDF $PRIV_SDF
+%%5 CmdToIPU "wndset show",%%5 CmdToIPU "wndsize -1",%%5 CmdToIPU "DISPLAY 0 0 1"
+
+@MAIN
+ENABLE	*01,*02,*03,*04
+ENABLE	*13,*16
+DISABLE	*05,*06,*07,*08,*09,*10,*11,*12,*14,*15,*17,*18,*19,*20
+
+ENABLE	*23,*24,*25,*26,*27,*28
+ENABLE	*31,*32,*33,*34,*35,*36,*39,*40
+ENABLE	*41,*42,*43,*44
+DISABLE *21,*22,*29,*30,*37,*38
+
+ENABLE	*54,*55
+DISABLE *56
+ENABLE	ENT
+
+@FIELD.JAPANESE
+!^F01,   ,   5,   0,1005, 508,"Lighting Adjustment",FONT4
+^L00,    ,  5,  0,1260,  40,"ABC 岝 検 挷 惍",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,    ,730,140, 170,  20,"僨僼僅儖僩岝検",
+^L02,^L01,755,165,  45,  20,"LED",
+^L03,^L02,860,165,  20,  20,"%",
+!^L05,   , 580, 160,  40,  20,"LED2",
+!^L06,   , 670, 160,  20,  20,"%",
+
+^L04,^L01,730,225, 170,  20,"尰岝検",
+^L05,^L04,755,250,  45,  20,"LED",
+!^L08,   , 580, 245,  40,  20,"LED2",
+
+^L06,    ,710,340, 345,  25,"ENTER儃僞儞偱尰岝検傪"       ,FONT9
+^L07,^L06,710,370, 355,  25,"僨僼僅儖僩岝検偵搊榐偟傑偡丅",FONT9
+^L08,^L07,710,400, 355,  25,""                            ,FONT9
+!^L16,,540,360,300, 25,"to DEFAULT light level.",FONT9
+
+^L09,^L05,755,285, 170,  25,"Retry LED",
+^L10,^L09,905,285,  30,  20,"亇",
+
+@FIELD.S_CHINESE
+!^F01,    , 5, 0,1005,508,"Lighting Adjustment",FONT4
+
+^L00,    ,  5,  0,1260,  40,"ABC 光量调整",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,    ,730,140, 170,  20,"初期光量",
+^L02,^L01,755,165,  45,  20,"LED",
+^L03,^L02,860,165,  20,  20,"%",
+!^L05,   , 580, 160,  30,  20,"LED2",
+!^L06,   , 670, 160,  20,  20,"%",
+
+^L04,^L01,730,225, 170,  20,"目前光量",
+^L05,^L04,755,250,  45,  20,"LED",
+!^L08,,580,245, 30,20 ,"LED2",
+
+^L06,    ,710,340, 345,  25,"按ENTER钮后目前光量",FONT9
+^L07,^L06,710,370, 355,  25,"作为初期光量保存"   ,FONT9
+^L08,^L07,710,400, 355,  25,""                   ,FONT9
+!^L16,,540,360,300, 25,"to DEFAULT light level.",FONT9
+
+^L09,^L05,755,285, 170,  25,"Retry LED",
+^L10,^L09,905,285,  30,  20,"±",
+
+@FIELD.T_CHINESE
+!^F01,    , 5, 0,1005,508,"Lighting Adjustment",FONT4
+
+^L00,    ,  5,  0,1260,  40,"ABC 秖秸俱",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,    ,730,140, 170,  20,"戳秖",
+^L02,^L01,755,165,  45,  20,"LED",
+^L03,^L02,860,165,  20,  20,"%",
+!^L05,,580,160, 30,20 ,"LED2",
+!^L06,,670,160, 20,20 ,"%",
+
+^L04,^L01,730,225, 170,  20,"ヘ玡秖",
+^L05,^L04,755,250,  45,  20,"LED",
+!^L08,,580,245, 30,20 ,"LED2",
+
+^L06,    ,710,340, 345,  25,"ENTER秙ヘ玡秖",FONT9
+^L07,^L06,710,370, 355,  25,"戳秖玂"   ,FONT9
+^L08,^L07,710,400, 355,  25,""                   ,FONT9
+!^L16,,540,360,300, 25,"to DEFAULT light level.",FONT9
+
+^L09,^L05,755,285, 170,  25,"Retry LED",
+^L10,^L09,905,285,  30,  20,"∮",
+
+@FIELD.KOREAN
+!^F01,    , 5, 0,1005,508,"Lighting Adjustment",FONT4
+
+^L00,    ,  5,  0,1260,  40,"ABC 堡樊 炼沥",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,    ,730,140, 170,  20,"叼弃飘 堡樊",
+^L02,^L01,755,165,  45,  20,"LED",
+^L03,^L02,860,165,  20,  20,"%",
+!^L05,,580,160, 30,20 ,"LED2",
+!^L06,,670,160, 20,20 ,"%",
+
+^L04,^L01,730,225, 170,  20,"泅犁 堡樊",
+^L05,^L04,755,250,  45,  20,"LED",
+!^L08,,580,245, 30,20 ,"LED2",
+
+^L06,    ,710,340, 345,  25,"ENTER滚瓢栏肺 泅犁 堡樊阑"             ,FONT9
+^L07,^L06,710,370, 355,  25,"叼弃飘 堡樊栏肺 殿废钦聪促.",FONT9
+^L08,^L07,710,400, 355,  25,""        ,FONT9
+
+^L09,^L05,755,285, 170,  25,"Retry LED",
+^L10,^L09,905,285,  30,  20,"+-",
+
+@FIELD
+!^F01,    , 5, 0,1005,508,"Lighting Adjustment",FONT4
+
+^L00,    ,  5,  0,1260,  40,"ABC Lighting Adjustment",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,    ,730,140, 170,  20,"Default level",
+^L02,^L01,755,165,  45,  20,"LED",
+^L03,^L02,860,165,  20,  20,"%",
+!^L05,,580,160, 30,20 ,"LED2",
+!^L06,,670,160, 20,20 ,"%",
+
+^L04,^L01,730,225, 170,  20,"Now level",
+^L05,^L04,755,250,  45,  20,"LED",
+!^L08,,580,245, 30,20 ,"LED2",
+
+^L06,    ,710,340, 345,  25,"Press ENTER button"             ,FONT9
+^L07,^L06,710,370, 355,  25,"to register current light level",FONT9
+^L08,^L07,710,400, 355,  25,"to DEFAULT light level."        ,FONT9
+
+^L09,^L05,755,285, 170,  25,"Retry LED",
+^L10,^L09,905,285,  30,  20,"亇",
+
+@FIELD.COMMON
+^L3,^L99 ,1105,  0,  160,   40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!Enter
+^B15,^F02,1118,518,  134,   70,"",FONT7,1215
+!Exit
+^B16,^B15,1118,596,  134,   70,"",FONT7,1216
+
+!IPU榞忋曈,嵍曈,壓曈,塃曈
+^L70,, 91, 50,  562,    9,"",,0,,,"NBK"
+^L71,^L70, 91, 50,   25,  498,"",,0,,,"NBK"
+^L72,^L70, 91,539,  562,    9,"",,0,,,"NBK"
+^L73,^L70,628, 50,   25,  498,"",,0,,,"NBK"
+
+^T02,,800,160,  45,  25,ABC_LED_LIGHT[#ABC_BARAXIS],N,3,*,2,,,
+!^T03,,620,155, 40,25 ,ABC_LED_LIGHT[2],B,3,*,2,,,
+
+^M01,^L05,800,245,200,25,S_ABC_LED_NOW,2,0,0,100,PEEK,ABC_LED_NOW,"NYL",0,"NBK",1,100,"NYL",100,"NYL",4,
+!^M01,,620,240,200,25,S_ABC_LED2_NOW,2,0,0,100,PEEK,ABC_LED2_NOW,"NYL",0,"NBK",1,100,"NYL",100,"NYL",4,
+
+^T09,,935,280,  65,  25,ABC_LED_RETRY_LEVEL[#ABC_BARAXIS],N,3,*,,,RYL,
+
+@FKEY
+^*54, NCMP #AUTO_L_FLAG 0, NSET SET_LIGHT_SDF 0,%%5 CmdToIPU "wndset hide", %%0 WMAuto "LIGHT ABC_OFF",%%1 DmRead "$ENV_DATA BLADEINF DAT", MENU $ABC_PREV_LIGHT_SDF
+!^ENT, NCMP #AUTO_L_FLAG 0,%%0 WMAuto "LIGHT ABC_UPDATE"
+^ENT, NCMP #AUTO_L_FLAG 0,UPDATE_VM,%%0 WMAuto "LIGHT ABC_UPDATE",%%1 DmWrite "$ENV_DATA BLADEINF DAT $ENV_DDF BLADEINF DDF"
+^B16,=^*54
+^B15,=^ENT
+
+@END

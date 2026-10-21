@@ -1,0 +1,81 @@
+;韓国語用　FONT設定ﾌｧｲﾙ
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;FontCSet(多言語対応で使用)
+FONTCSET[0] = 129
+FONTCSET[1] = 129
+FONTCSET[2] = 129
+FONTCSET[3] = 129
+FONTCSET[4] = 129
+FONTCSET[5] = 129
+FONTCSET[6] = 129
+FONTCSET[7] = 129
+FONTCSET[8] = 129
+FONTCSET[9] = 129
+FONTCSET[10] = 129
+FONTCSET[11] = 129
+;;FONT12-15はSDSのアルファベット・数値や段取り替えナビの記号のみ対応。他言語文字使用不可です。
+FONTCSET[12] = 128
+FONTCSET[13] = 128
+FONTCSET[14] = 128
+FONTCSET[15] = 128
+FONTCSET[16] = 128
+;;FONT19は等幅用です。アルファベットのみ対応。ハングルには使用不可です
+FONTCSET[19] = 128
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;DefFontCSet(多言語対応で使用)
+DEFFONTCSET = 129
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;FONT名  BatangChe DotumChe GulimChe
+FONTNAME[0] = "Malgun Gothic"
+FONTNAME[1] = "Malgun Gothic"
+FONTNAME[2] = "Malgun Gothic"
+FONTNAME[3] = "Malgun Gothic"
+FONTNAME[4] = "Malgun Gothic"
+FONTNAME[5] = "Malgun Gothic"
+FONTNAME[6] = "Malgun Gothic"
+FONTNAME[7] = "Malgun Gothic"
+FONTNAME[8] = "Malgun Gothic"
+FONTNAME[9] = "Malgun Gothic"
+FONTNAME[10] = "Malgun Gothic"
+FONTNAME[11] = "Malgun Gothic"
+;;FONT12-15はSDSのアルファベット・数値や段取り替えナビの記号のみ対応。他言語文字使用不可です。
+FONTNAME[12] = "Meiryo"
+FONTNAME[13] = "Meiryo"
+FONTNAME[14] = "Meiryo"
+FONTNAME[15] = "Meiryo"
+FONTNAME[16] = "Meiryo"
+;;FONT19は等幅用です。アルファベットのみ対応。ハングルには使用不可です
+FONTNAME[19] = "MS Gothic"
+
+;
+;基本的に言語によって変更するのはここまでです。
+;ここから下はなるべく変更しないでください。
+; -->韓国語（ハングル）は2バイト文字で長くなりがちのためフォント変えました
+;
+;;;;;;;;;;;;;;;;;;     0,   1,   2,   3,   4,   5,   6,  7,   8,    9,  10,  11,  12,  13,  14,  15,  16, 17, 18, 19
+;;FONT SIZE
+FONTSIZE[20]	= {   10,   9,   8,  14,  16,  10,  12,  16,  14,  12,   7,  32,  11,   9,  12,  10,   8,  0,  0,  9 }
+
+;;FONT 文字の太さ
+FONTWEIGHT[20]	= { 1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,  0,  0,1000 }
+;;FONT ｲﾀﾘｯｸを使うかどうか　1で使用
+FONTITARIC[20]	= {     0,   0,   0,  0,   0,   1,   0,   1,   1,   1,   0,   0,   0,   0,   0,   0,   0,  0,  0,  0 }
+
+DEFFONTNAME = "Malgun Gothic"
+DEFFONTSIZE[0]	= { 10 }
+DEFFONTWEIGHT[0]= { 500 }
+DEFFONTITARIC[0]= { 0}
+
+;;;;;;;;;;;;;;;;;
+;; FONT自動計算名
+;;;;;;;;;;;;;;;;;
+
+FONT_AUTO_NAME[0] = "FONT_AUTO"
+FONT_AUTO_NAME[1] = "FONT_AUTO_SDS_DEV"
+
+;;;;;;;;;;;;;;;;;
+;; FONT使用INDEX設定
+;;;;;;;;;;;;;;;;;
+
+;； 優先順でならべる 
+FONT_AUTO[4] = { 3, 0, 1, 2 }
+FONT_AUTO_SDS_DEV[4] = { 12, 15, 13 ,16 }
+

@@ -1,0 +1,204 @@
+! Created with toSDsfm(ver.1.00)
+!
+!_KWBT_AUTO_ROT
+!
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=J_AUTOCENT.SDM
+INCLUDE=$INC_INDEX_THETA_ENA:1
+INCLUDE=$INC_INDEX_JOG_ENA:1
+INCLUDE=$INC_INDEX_CST_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+
+%%6 SetMinPanel,
+SSET AVAL_CHG_PAGE NONE,
+%%5 CmdToIPU "wndset show",
+%%5 CmdToIPU "wndsize -1",
+%%5 CmdToIPU "DISPLAY 0 0 1",
+%%0 RunProc "COMMON XIS_WAFER_SHAPE ROTATION",
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE 	*02,*05,*07,*08,*10
+DISABLE	*01,*03,*04,*06,*09
+ENABLE	*13,*16,
+DISABLE	*11,*12,*14,*15,*17,*18,*19,*20,
+
+ENABLE	*A0,*A1,*A2,*A3,*A4,*A5,*A6,*A7,
+
+ENABLE	*54,*55,*60,
+DISABLE *56,
+ENABLE	ENT,
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"âÒì]é≤çáÇÌÇπ (J_AUTOCENT)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F02,^F01,710, 60, 385,  90,"é©ìÆë™íËëOÇÃê›íË",
+^L01,^F02,720, 90,  60,  20,"çÇî{",
+^L02,^L01,720,120,  60,  20,"í·î{",
+
+^F03,^F02,710,150, 385,  90,"åªç›ÇÃê›íË",
+^L03,^F03,720,180,  60,  20,"çÇî{",
+^L04,^L03,720,210,  60,  20,"í·î{",
+
+^L05,^F03,730,255, 140,  20,"å∞î˜ãæî{ó¶",
+
+^L06,^L05,730,285, 225,  20,"åıó í≤êÆ",
+^L07,^L06,730,310,  80,  20,"óééÀ",
+^L08,^L07,730,360,  80,  20,"éŒåı",
+
+^F04,^F01,1115, 60, 145,  90,"é©ìÆë™íËåãâ ",
+^L09,^F04,1125, 90,  40,  20,"Lo:",
+^L10,^L09,1125,120,  40,  20,"Hi:",
+
+^F05,^F04,1115,155, 145, 130,"é©ìÆë™íËê›íË",
+^L11,^F05,1125,175, 120,  20,"å∞î˜ãæ",
+^L12,^L11,1125,230, 120,  20,"é©ìÆåıó í≤êÆ",
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Rotation Alignment (J_AUTOCENT)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F02,^F01,710, 60, 385,  90,"Before Auto Mes.",
+^L01,^F02,720, 90,  60,  20,"Hi",
+^L02,^L01,720,120,  60,  20,"Lo",
+
+^F03,^F02,710,150, 385,  90,"After",
+^L03,^F03,720,180,  60,  20,"Hi",
+^L04,^L03,720,210,  60,  20,"Lo",
+
+^L05,^F03,730,255, 140,  20,"Magnification",
+
+^L06,^L05,730,285, 225,  20,"Lighting level",
+^L07,^L06,730,310,  80,  20,"Dir",
+^L08,^L07,730,360,  80,  20,"Obl",
+
+^F04,^F01,1115, 60, 145,  90,"Auto Mes.Result",FONT2
+^L09,^F04,1125, 90,  40,  20,"Lo:",FONT1
+^L10,^L09,1125,120,  40,  20,"Hi:",FONT1
+
+^F05,^F04,1115,155, 145, 130,"Auto Mes.Setting",FONT2
+^L11,^F05,1125,175, 120,  20,"Mag",FONT1
+^L12,^L11,1125,230, 120,  20,"Auto Dir Adj",FONT1
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!IPUògè„ï”,ç∂ï”,â∫ï”,âEï”
+^L70,, 91, 50,  562,    9,"",,0,,,"NBK"
+^L71,^L70, 91, 50,   25,  498,"",,0,,,"NBK"
+^L72,^L70, 91,539,  562,    9,"",,0,,,"NBK"
+^L73,^L70,628, 50,   25,  498,"",,0,,,"NBK"
+
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215,
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216,
+
+!-------(óééÀÉ{É^Éì)---------------------
+^B71,^L07,830,310,  55,  45,"-5",FONT4,
+^B72,^B71,900,310,  55,  45,"-1",FONT4,
+^B73,^B72,970,310,  55,  45,"+1",FONT4,
+^B74,^B73,1040,310,  55,  45,"+5",FONT4,
+!-------(éŒåıÉ{É^Éì)---------------------
+^B75,^L08,830,360,  55,  45,"-5",FONT4,
+^B76,^B75,900,360,  55,  45,"-1",FONT4,
+^B77,^B76,970,360,  55,  45,"+1",FONT4,
+^B78,^B77,1040,360,  55,  45,"+5",FONT4,
+!-------(JOGÉ{É^Éì)---------------------
+^F06,^L06,710,405, 385, 135,"",FONT6,
+!^B29,^F06, +35, -25,  90,  30,"Hi-speed",FONT0,#SCAN_HI_SPEED,
+^L13,^F06,715,420,  90,  35,"SCAN",FONT6,
+^B25,^F06,745,460,  90,  50,"",FONT7,25238,
+^B26,^B25,975,460,  90,  50,"",FONT7,25239,
+^B27,^B25,860,425,  90,  50,"",FONT7,25237,
+^B28,^B25,860,480,  90,  50,"",FONT7,25240,
+!----------------------------------------
+
+!ë™íËëOÇÃê›íË
+^L14,^L01,785, 90,  20,  20,"X",
+^L15,^L14,930, 90,  20,  20,"Y",
+^T14,,805, 85,  90,  25,TMP_ALU_CX_HI,N,8.3,MM,2,,RYL,,,,
+^T15,,950, 85,  90,  25,TMP_ALU_CY_HI,N,8.3,MM,2,,RYL,,,,
+^L16,^T15,1045, 90,  45,  20,MM[0],,
+
+^L17,^L02,785,120,  20,  20,"X",
+^L18,^L17,930,120,  20,  20,"Y",
+^T17,,805,115,  90,  25,TMP_ALU_CX_LO,N,8.3,MM,2,,RYL,,,,
+^T18,,950,115,  90,  25,TMP_ALU_CY_LO,N,8.3,MM,2,,RYL,,,,
+^L19,^T18,1045,120,  45,  20,MM[0],,
+
+!åªç›ÇÃê›íË
+^L20,^L03,785,180,  20,  20,"X",
+^L21,^L20,930,180,  20,  20,"Y",
+^T20,,805,175,  90,  25,ALU_CX_HI,N,8.3,MM,2,,RYL,,,,
+^T21,,950,175,  90,  25,ALU_CY_HI,N,8.3,MM,2,,RYL,,,,
+^L22,^T21,1045,180,  45,  20,MM[0],,
+
+^L23,^L04,785,210,  20,  20,"X",
+^L24,^L23,930,210,  20,  20,"Y",
+^T23,,805,205,  90,  25,ALU_CX_LO,N,8.3,MM,2,,RYL,,,,
+^T24,,950,205,  90,  25,ALU_CY_LO,N,8.3,MM,2,,RYL,,,,
+^L25,^T24,1045,210,  45,  20,MM[0],,
+
+!å∞î˜ãæî{ó¶
+^T05,,870,250,  45,  25,ALU_MAG_NOW,S,2,*,32,,RYL,,,
+
+!åıó í≤êÆ
+^T07,^L07,750,330,  45,  25,ALU_DIR_NOW,N,2,*,2,,,
+^L26,^T07,800,335,  20,  20,"%",
+^T08,^L08,750,380,  45,  25,ALU_OBL_NOW,N,2,*,2,,,
+^L27,^T08,800,385,  20,  20,"%",
+
+!é©ìÆë™íËåãâ 
+^T09,,1165, 85,  65,  25,KWBT_AUTOROT_RSLT_L,S,,*,2,,,
+^T10,,1165,115,  65,  25,KWBT_AUTOROT_RSLT_H,S,,*,2,,,
+
+!é©ìÆë™íËê›íË
+^C01,^L11,1125,195, 125, 200,LCL_KWBT_AUTOROTMAG,N,,*,,,,1
+^D01,^C01,"Lo",0
+^D02,^C01,"Hi",1
+^D03,^C01,"Both",2
+
+^C02,^L12,1125,250, 125, 200,LCL_KWBT_AUTOROTDIR,N,,*,,,,1
+^D01,^C02,"No",0
+^D02,^C02,"Yes",1
+
+@FKEY
+^*54,%%0 WMAuto "COMMON HOME",%%5 CmdToIPU "wndset hide",%%5 livestop,%%5 CmdToIPU "CLEAR 2",%%1 DmRead "$ENV_DATA MACHINE DAT",MENU $J_AUTOCENTBACKSDF
+^ENT,%%0 Manu,UPDATE_VM,%%1 DmWrite "$ENV_DATA MACHINE DAT $ENV_DDF MACHINE DDF"
+
+^*A0,NCMP #AUTO_L_FLAG 0,%%0 WMAuto "LIGHT MANUAL -5D"
+^*A1,NCMP #AUTO_L_FLAG 0,%%0 WMAuto "LIGHT MANUAL -1D"
+^*A2,NCMP #AUTO_L_FLAG 0,%%0 WMAuto "LIGHT MANUAL +1D"
+^*A3,NCMP #AUTO_L_FLAG 0,%%0 WMAuto "LIGHT MANUAL +5D"
+^*A4,NCMP #AUTO_L_FLAG 0,%%0 WMAuto "LIGHT MANUAL -5O"
+^*A5,NCMP #AUTO_L_FLAG 0,%%0 WMAuto "LIGHT MANUAL -1O"
+^*A6,NCMP #AUTO_L_FLAG 0,%%0 WMAuto "LIGHT MANUAL +1O"
+^*A7,NCMP #AUTO_L_FLAG 0,%%0 WMAuto "LIGHT MANUAL +5O"
+
+^B11,
+^B12,
+^B13,
+^B14,
+^B15, =^ENT,
+^B16, =^*54,
+^B25D,=^*25,
+^B26D,=^*26,
+^B27D,=^*27,
+^B28D,=^*28,
+^B29, =^*77,
+^B71, =^*A0,
+^B72, =^*A1,
+^B73, =^*A2,
+^B74, =^*A3,
+^B75, =^*A4,
+^B76, =^*A5,
+^B77, =^*A6,
+^B78, =^*A7,
+
+@LOOP
+NNCP #EMSTOP 0,NNCP #EMSTOP 5,%%5 CmdToIPU "wndset hide",%%5 livestop,NSET COMMENT 40,MENU $J_AUTOCENTBACKSDF,
+
+@END
+

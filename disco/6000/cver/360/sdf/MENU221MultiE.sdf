@@ -1,0 +1,242 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=MENU221MultiE.SDM
+?if NCMP #CP_ENTRY_FLAG 0
+INCLUDE=$INC_INDEX_THETA_ENA:1
+INCLUDE=$INC_INDEX_JOG_ENA:1
+?else
+INCLUDE=$INC_INDEX_THETA_DIS:1
+INCLUDE=$INC_INDEX_JOG_DIS:1
+?endif
+INCLUDE=$INC_INDEX_CST_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+!_OP_IR >>>
+?if SCMP $OP_IR YES
+INCLUDE=SP_Panel.sdf
+?endif
+!_OP_IR <<<	
+%%5 CmdToIPU "CLEAR 2", %%5 CmdToIPU "wndset show",%%5 CmdToIPU "wndsize -1",%%5 CmdToIPU "DISPLAY 0 0 1",%%5 drawHairLine "2 C"
+NSET WORK_THETA 2
+
+! _MULTI_3EDGE_
+! ƒGƒbƒW•â•üƒXƒŒƒbƒhŠJŽn
+%%0 WMAuto "FINDEDGE EDGEARSTART"
+! _MULTI_3EDGE_
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE	*01,*02,*03,*04,*05,*06,*07,*08,*09,*10
+ENABLE	*16
+ENABLE *DEV_OPEN
+DISABLE	*11,*12,*13,*14,*15,*17,*18,*19,*20
+
+ENABLE	*54,*55,*56
+ENABLE	ENT
+
+@FIELD.JAPANESE
+^L00,    ,  5,  0,1260,  40,"ƒ[ƒNƒGƒbƒWƒGƒ“ƒgƒŠ[ (2.2.1.E)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,660, 50, 170,  20,"Œ°”÷‹¾”{—¦",
+^L02,^F01,660, 85, 110,  20,"ƒGƒbƒW”Ô†",
+
+^B30,^F02,670,130, 134,  70,"ƒGƒ“ƒgƒŠ[",FONT6
+^B31,^F02,845,130, 134,  70,"Ž©“®Œõ—Ê"  ,FONT6
+               
+^F01,^F01,660,330, 345, 120,"‹–—e’l",
+^L11,^F01,795,360, 135,  20,"’†S‚¸‚ê"
+^L12,^F01,890,360, 110,  20,"ƒ[ƒN’¼Œa"
+^L13,^F01,675,390, 135,  20,"‚¸‚ê—Ê"
+^L14,^F01,675,420, 180,  20,"‚Î‚ç‚Â‚«"
+               
+^F02,^F01,660,210, 345, 110,"ƒŠƒgƒ‰ƒC“®ì",
+^L21,^F01,710,230, 195,  20,"‚x•ûŒü"
+^L22,^F01,870,230, 195,  20,"ƒÆ•ûŒü"
+^L23,^F01,775,255, 195,  20,"‰ñ"
+^L24,^F01,935,255, 195,  20,"‰ñ"
+^L25,^F05,685,290, 135,  20,"ƒÆ•ûŒüƒCƒ“ƒfƒbƒNƒX"
+^L26,^F05,950,290, 135,  20,"‹"
+               
+^L31,^F01,1120,240, 150,  25,"ƒ[ƒNƒYƒŒ‹——£",
+^L32,^F01,1120,300, 150,  25,"‘ª’èƒ[ƒN’¼Œa",
+
+@FIELD.S_CHINESE
+^L00,    ,  5,  0,1260,  40,"¼Ó¹¤Îï±ßÔµÊ¶±ð (2.2.1.E)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,660, 50, 170,  20,"ÏÔÎ¢¾µ±¶ÂÊ",
+^L02,^F01,660, 85, 110,  20,"±ßÔµºÅÂë",
+
+^B30,^F02,670,130, 134,  70,"Ê¶±ð",FONT6
+^B31,^F02,845,130, 134,  70,"×Ô¶¯¹âÁ¿",FONT6
+
+^F01,^F01,660,330, 345, 120,"ÈÝÐíÖµ",
+^L11,^F01,795,360, 135,  20,"ÖÐÐÄÆ«ÒÆ"
+^L12,^F01,890,360, 110,  20,"¼Ó¹¤ÎïÖ±¾¶"
+^L13,^F01,675,390, 135,  20,"Æ«ÒÆ"
+^L14,^F01,675,420, 180,  20,"Æ«Àë"
+
+^F02,^F01,660,210, 345, 110,"ÖØÊÔ",
+^L21,^F01,710,230, 195,  20,"Y·½Ïò"
+^L22,^F01,870,230, 195,  20,"¦È·½Ïò"
+^L23,^F01,775,255, 195,  20,"´Î"
+^L24,^F01,935,255, 195,  20,"´Î"
+^L25,^F05,685,290, 135,  20,"¦È·½Ïò ²½½øÖµ"
+^L26,^F05,950,290, 135,  20,"¡ã"
+
+^L31,^F01,1120,240, 150,  25,"¼Ó¹¤ÎïÆ«ÒÆ¾àÀë",
+^L32,^F01,1120,300, 150,  25,"²â¶¨¼Ó¹¤ÎïÖ±¾¶",
+
+@FIELD.T_CHINESE
+^L00,    ,  5,  0,1260,  40,"¥[¤uª«Ãä½tÃÑ§O (2.2.1.E)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,660, 50, 170,  20,"Åã·LÃèÃÑ§O",
+^L02,^F01,660, 85, 110,  20,"Ãä½t¸¹½X",
+
+^B30,^F02,670,130, 134,  70,"ÃÑ§O",FONT6
+^B31,^F02,845,130, 134,  70,"¦Û°Ê¥ú¶q",FONT6
+
+^F01,^F01,660,330, 345, 120,"®e³\­È",
+^L11,^F01,795,360, 135,  20,"¤¤¤ß°¾²¾"
+^L12,^F01,890,360, 110,  20,"¥[¤uª«ª½®|"
+^L13,^F01,675,390, 135,  20,"°¾²¾"
+^L14,^F01,675,420, 180,  20,"°¾®t­È"
+
+^F02,^F01,660,210, 345, 110,"­«¸Õ",
+^L21,^F01,710,230, 195,  20,"Y¤è¦V"
+^L22,^F01,870,230, 195,  20,"£c¤è¦V"
+^L23,^F01,775,255, 195,  20,"¦¸"
+^L24,^F01,935,255, 195,  20,"¦¸"
+^L25,^F05,685,290, 135,  20,"£c¤è¦V ¨B¶i­È"
+^L26,^F05,950,290, 135,  20,"¢X"
+
+^L31,^F01,1120,240, 150,  25,"¥[¤uª«°¾²¾¶ZÂ÷",
+^L32,^F01,1120,300, 150,  25,"´ú©w¥[¤uª«ª½®|",
+
+@FIELD.KOREAN
+^L00,    ,  5,  0,1260,  40,"¿öÅ© ¿§Áö ¿£Æ®¸® (2.2.1.E)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,660, 50, 170,  20,"Çö¹Ì°æ ¹èÀ²",
+^L02,^F01,660, 85, 110,  20,"¿§Áö ¹øÈ£",
+
+^B30,^F02,670,130, 134,  70,"¿£Æ®¸®",FONT6
+^B31,^F02,845,130, 134,  70,"ÀÚµ¿±¤·®",FONT6
+
+^F01,^F01,660,330, 345, 120,"Çã¿ëÄ¡",
+^L11,^F01,795,360, 135,  20,"Áß½É ¾î±ß³²"
+^L12,^F01,890,360, 110,  20," ¿öÅ© Á÷°æ"
+^L13,^F01,675,390, 135,  20,"¾î±ß³­ ¾ç"
+^L14,^F01,675,420, 180,  20,"ÆíÂ÷"
+
+^F02,^F01,660,210, 345, 110,"Àç½Ãµµ",
+^L21,^F01,710,230, 195,  20,"Y ¹æÇâ"
+^L22,^F01,870,230, 195,  20,"¥è ¹æÇâ"
+^L23,^F01,775,255, 195,  20,"È¸"
+^L24,^F01,935,255, 195,  20,"È¸"
+^L25,^F05,685,290, 135,  20,"¥è ¹æÇâ ÀÎµ¦½º"
+^L26,^F05,950,290, 135,  20,"¡Æ"
+
+^L31,^F01,1120,240, 150,  25,"Áß½É ÀÌÅ» °Å¸®",
+^L32,^F01,1120,300, 150,  25,"ÃøÁ¤ ¿öÅ© Á÷°æ",
+
+@FIELD
+^L00,    ,  5,  0,1260,  40,"Workpiece Edge Teach (2.2.1.E)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,660, 50, 170,  20,"Magnification",
+^L02,^F01,660, 85, 110,  20,"Edge No.",
+
+^B30,^F02,670,130, 134,  70,"ENTRY",FONT6
+^B31,^F02,845,130, 134,  70,"AUTO LIGHT",FONT6
+
+^F01,^F01,660,330, 345, 120,"Tolerance",
+^L11,^F01,795,360, 135,  20,"Center offset"
+^L12,^F01,890,360, 110,  20,"Workpiece Diameter"
+^L13,^F01,675,390, 135,  20,"Offset"
+^L14,^F01,675,420, 180,  20,"Deviation"
+
+^F02,^F01,660,210, 345, 110,"Retry",
+^L21,^F01,710,230, 195,  20,"Y dir."
+^L22,^F01,870,230, 195,  20,"ƒÆ dir."
+^L23,^F01,775,255, 195,  20,"times"
+^L24,^F01,935,255, 195,  20,"times"
+^L25,^F05,685,290, 135,  20,"ƒÆ dir. index"
+^L26,^F05,950,290, 135,  20,"‹"
+
+^L31,^F01,1120,240, 150,  25,"Center Offset",
+^L32,^F01,1120,300, 150,  25,"Workpiece Dia.",
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!IPU˜gã•Ó,¶•Ó,‰º•Ó,‰E•Ó
+^L70,, 91, 50,  562,    9,"",,0,,,"NBK"
+^L71,^L70, 91, 50,   25,  498,"",,0,,,"NBK"
+^L72,^L70, 91,539,  562,    9,"",,0,,,"NBK"
+^L73,^L70,628, 50,   25,  498,"",,0,,,"NBK"
+
+!^B11,^F02,872, 20,134, 70,"",FONT7,1211
+!Stop
+^B12,^F02,1118,128, 134,  70,"",FONT7,1212
+!^B13,^F02,872,180,134, 70,"",FONT7
+!^B14,^F02,872,260,134, 70,"",FONT7
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+^T01,^F01,835, 50,  45,  25,ALU_MAG_NOW      ,S,2,*,2,,,
+^T02,^F01,835, 80,  45,  30,EDGE_PNO         ,N,2,*,2,,,,,
+               
+^T03,^F01,710,250,  55,  25,EDGE_RET         ,N,2  ,*  ,0,,RYL,GE=0,LE=99
+^T90,^F05,870,250,  55,  25,EDGE_RET_T       ,N,2  ,*  ,0,,RYL,GE=0,LE=99
+^T91,^F05,835,285, 100,  25,EDGE_RET_T_IDX   ,N,7.3,DEG,0,,RYL,GE=0,LE=360000000
+               
+^T05,^F01,800,385,  70,  25,EDGE_PER         ,N,7.3,MM ,0,,RYL,GE=0
+!^L08,^F01,620,430, 50, 25,MM[0]
+^T05,^F01,800,415,  70,  25,EDGE_OFF_DEV_TOL ,N,7.3,MM ,0,,RYL,GE=0
+!^L08,^F01,620,460, 50, 25,MM[0]
+^T11,^F01,890,385,  70,  25,EDGE_DIAMETER_PER,N,7.3,MM ,0,,RYL,GE=0
+^L31,^F01,970,390,  55,  25,MM[0]
+^T11,^F01,890,415,  70,  25,EDGE_DIA_DEV_TOL ,N,7.3,MM ,0,,RYL,GE=0
+^L31,^F01,970,420,  55,  25,MM[0]
+          
+!^L06,^F01,880,280, 70, 25,"Ü°¸½ÞÚ",
+^T05,^F01,1120,260, 100,  25,WORK_OFFSET_LEN  ,N,7.4,MM ,2,,RYL
+^L07,^F01,1230,270,  45,  25,MM[0]
+!^L20,^F01,880,340,100, 25,"‘ª’èÜ°¸’¼Œa",
+^T20,^F01,1120,320, 100,  25,WORK_DIAMETER    ,N,7.3,MM ,2,,RYL
+^L21,^F01,1230,330,  45,  25,MM[0]
+
+@FKEY
+^*54,%%0 WMAuto "FINDEDGE EDGEARSTOP",NSET DRAW_EDGE_ENABLE 0,NNCP #DI_FLAG 6 && %%7 EqWait "MANU_FLAG 0", %%5 CmdToIPU "wndset hide",%%5 livestop,MENU TEACHEX.SDF || %%7 EqWait "MANU_FLAG 0", %%0 WMAuto "DISP MAG HI",%%5 CmdToIPU "FILL 0",%%0 WMAuto "ManuAli MANUSTART",MENU $TEACH_BACK
+^*56,NSET FEDGE_STOP 1
+^ENT,UPDATE_VM,%%0 WMAuto "ENTRY SAVE_EP"
+^B16,=^*54
+^B12,=^*56
+^B15,=^ENT
+! _MULTI_3EDGE_
+^B30,%%0 WMAuto "FINDEDGE ENTRY_3EDGE", NSET DRAW_EDGE_ENABLE 0
+!	^B31,%%0 WMAuto "FINDEDGE DECIDELIGHT", NSET DRAW_EDGE_ENABLE 0
+^B31,%%0 WMAuto "FINDEDGE AUTOLIGHT"  , NSET DRAW_EDGE_ENABLE 0
+! _MULTI_3EDGE_
+
+^*31,%%0 JogKey "INDEX T+M 90000000 #MAX_SPEED"
+^*32,%%0 JogKey "INDEX T-M 90000000 #MAX_SPEED"
+
+@LOOP
+! ’P‘Ì´ÝÄØ°
+! _3P_EDGE_ALI >>>>>>>>>>>>>>>>>>>>>
+!NCMP #ENTRY_FLAG 3, NCMP #DI_FLAG 4 && %%7 EqWait "MANU_FLAG 0", NSET ENTRY_FLAG 0, MENU MENU224.SDF
+NCMP #ENTRY_FLAG 3, NCMP #DI_FLAG 4 && %%7 EqWait "MANU_FLAG 0", NSET ENTRY_FLAG 0,%%0 WMAuto "FINDEDGE EDGEARSTOP",NSET DRAW_EDGE_ENABLE 0,MENU MENU224E.SDF
+! _3P_EDGE_ALI <<<<<<<<<<<<<<<<<<<<<
+! ÏÆ­±Ù±×²ÒÝÄ‚©‚ç‚ÌŒÄ‚Ño‚µ
+NCMP #ENTRY_FLAG 3, NCMP #DI_FLAG 6 && %%7 EqWait "MANU_FLAG 0", NSET ENTRY_FLAG 0, %%0 WMAuto "DISP MAG HI",%%5 CmdToIPU "FILL 0",%%0 WMAuto "ManuAli MANUSTART",MENU $TEACH_BACK
+! ’Êí‚ÌÃ¨°Á
+! _3P_EDGE_ALI >>>>>>>>>>>>>>>>>>>>>
+!NCMP #ENTRY_FLAG 3, NNCP #DI_FLAG 4, NNCP #DI_FLAG 6 && %%7 EqWait "MANU_FLAG 0", NSET ENTRY_FLAG 0,%%0 WMAuto "TEACH CH+ MENU222.SDF MENU224.SDF",MENU $TEACH_SDF
+NCMP #ENTRY_FLAG 3, NNCP #DI_FLAG 4, NNCP #DI_FLAG 6 && %%7 EqWait "MANU_FLAG 0", NSET ENTRY_FLAG 0,%%0 WMAuto "TEACH CH+ MENU222.SDF MENU224E.SDF",MENU $TEACH_SDF
+! _3P_EDGE_ALI <<<<<<<<<<<<<<<<<<<<<
+! _INF_RB_REFDIE
+!NCMP #ENTRY_FLAG 3 && %%7 EqWait "MANU_FLAG 0", NSET ENTRY_FLAG 0, SSET BCRR_DATA ?,%%0 WMAuto "TEACH BCR_READY MENU221E.SDF MENU222.SDF",MENU $TEACH_SDF
+! _MULTI_3EDGE_
+NCMP #DRAW_EDGE_ENABLE 0, NSET DRAW_EDGE_ENABLE 1
+! _MULTI_3EDGE_
+
+@CLOSE
+
+@END

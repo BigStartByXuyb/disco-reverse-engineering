@@ -1,0 +1,49 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>E0012: スプラッシュカバーが開きました。<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>検出内容</h4></th>
+				<td width="500">スプラッシュカバーのセーフティスイッチに入力があった</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>検出のタイミング</h4></th>
+				<td width="500">スピンドル回転中、およびX､Y､Z､θ軸の動作中に検知</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>検出後の機械動作</h4></th>
+				<td width="500">Z軸がアップエンドまで退避し、スピンドルは回転停止。X､Y､θ軸の駆動は即停止。切削水は停止。<br/>・スピンドル回転しているときはカバーが開きません。</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>異常内容や<br/>確認箇所</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">こんなときは</th>
+							<th width="150">こんな理由で</th>
+							<th width="150">こうします</th>
+						</tr>
+						<tr>
+							<td rowspan="2">カバーを閉じた状態でもエラーが発生する</td>
+							<td>カバーセンサの不良</td>
+							<td>センサを交換する。<br/>弊社サービス部門に連絡</td>
+						</tr>
+						<tr>
+							<td>センサラインの断線</td>
+							<td>弊社サービス部門に連絡</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>エラー発生後の<br/>復帰手順</h4></th>
+				<td width="500">（1）スプラッシュカバーを閉める<br/>（2）アラームキャンセル<br/>（3）『START』ボタンにて続行、または『EXIT』ボタンにて作業を中止する</td>
+			</tr>
+		</table>
+	</body>
+</html>

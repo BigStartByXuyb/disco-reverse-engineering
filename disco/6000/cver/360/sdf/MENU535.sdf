@@ -1,0 +1,619 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=MENU535.SDM
+INCLUDE=$INC_INDEX_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+%%0 ComClr
+
+NSET #TMP_X0	720
+NSET #TMP_X1	840
+NSET #TMP_X2	960
+NSET #TMP_X3 	960
+?if SCMP $OP_CT_W_CURTAIN YES
+?if SCMP $CT_W_CURTAIN_PASS  YES
+?if SCMP $CT_W_CURTAIN_VALVE YES
+NSET #TMP_X1	810
+NSET #TMP_X2	900
+NSET #TMP_X3 	990
+?endif
+?endif
+?endif
+
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE	*01,*02,*03,*04
+DISABLE *06,*07,*09
+?if SCMP $OP_SCI YES
+ENABLE	*05
+?else
+DISABLE	*05
+?endif
+?if SCMP $OP_DBG YES
+ENABLE  *08,*10
+?else
+DISABLE *08,*10
+?endif
+ENABLE	*13,*16
+DISABLE	*11,*12,*14,*15,*17,*18,*19,*20
+
+ENABLE  *54,*55
+DISABLE *56
+ENABLE	ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"ÉEÉHÅ[É^Å[ ÉvÉçÉOÉâÉÄ ÉÅÉìÉeÉiÉìÉX     (5.3.5)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F03,,100, 50, 400, 220,"Z1 ã§í êÿçÌêÖÉfÅ[É^ (L/min)"
+
+! _FLOW_INDEP_CTRL >>>>>
+?if SCMP $OP_FLOW_INDEP_CTRL YES
+^L61,^F03,180, 95,  75,  25,"ÉuÉåÅ[Éh",FONT1
+^L62,^L61,180,110,  75,  25,"ÉNÅ[ÉâÅ[ ëO",FONT1
+^L63,^L61,255, 95,  75,  25,"ÉuÉåÅ[Éh",FONT1
+^L64,^L63,255,110,  75,  25,"ÉNÅ[ÉâÅ[ å„",FONT1
+^L65,^L64,330,110,  75,  25,"ÉVÉÉÉèÅ[",FONT1
+^L66,^L65,405,110,  75,  25,"ÉXÉvÉåÅ[",FONT1
+?else
+!^L42,^F03, +115, +30, 110,  25,"ÉuÉåÅ[Éh",FONT1
+!^L11,^L42,   +5, +30,  75,  25,"ÉNÅ[ÉâÅ[",FONT1
+^L42,^F03,220, 95,  75,  25,"ÉuÉåÅ[Éh",FONT1
+^L11,^L42,220,110,  75,  25,"ÉNÅ[ÉâÅ[",FONT1
+^L13,^L11,295,110,  75,  25,"ÉVÉÉÉèÅ[",FONT1
+^L14,^L13,370,110,  75,  25,"ÉXÉvÉåÅ[",FONT1
+?endif
+! _FLOW_INDEP_CTRL <<<<<
+
+^L46,^F03,105,180, 110,  25,"â∫å¿ê›íË"
+
+
+^F04,^F03,100,290, 400, 220,"Z2 ã§í êÿçÌêÖÉfÅ[É^ (L/min)"
+             
+! _FLOW_INDEP_CTRL >>>>>
+?if SCMP $OP_FLOW_INDEP_CTRL YES
+^L71,^F04,180,335,  75,  25,"ÉuÉåÅ[Éh",FONT1
+^L72,^L71,180,350,  75,  25,"ÉNÅ[ÉâÅ[ ëO",FONT1
+^L73,^L71,255,335,  75,  25,"ÉuÉåÅ[Éh",FONT1
+^L74,^L73,255,350,  75,  25,"ÉNÅ[ÉâÅ[ å„",FONT1
+^L75,^L74,330,350,  75,  25,"ÉVÉÉÉèÅ[",FONT1
+^L76,^L75,405,350,  75,  25,"ÉXÉvÉåÅ[",FONT1
+?else
+!^L45,^F04, +115, +30, 110,  25,"ÉuÉåÅ[Éh",FONT1
+!^L15,^L45,   +5, +30,  75,  25,"ÉNÅ[ÉâÅ[",FONT1
+^L45,^F04,220,335,  75,  25,"ÉuÉåÅ[Éh",FONT1
+^L15,^L45,220,350,  75,  25,"ÉNÅ[ÉâÅ[",FONT1
+^L17,^L15,295,350,  75,  25,"ÉVÉÉÉèÅ[",FONT1
+^L18,^L17,370,350,  75,  25,"ÉXÉvÉåÅ[",FONT1
+?endif
+! _FLOW_INDEP_CTRL <<<<<
+
+^L47,^F04,105,420, 110,  25,"â∫å¿ê›íË"
+
+
+
+^F06,^F03,530, 50, 550, 500,"ìÆçÏê›íË"
+!_WATER_PROG_FCHC>>>
+^L50,^F06,655,150, 300,  25,"ìÆçÏê›íËÇÕï âÊñ Ç…Ç»ÇËÇ‹ÇµÇΩÅB"
+^L51,^L50,655,180, 300,  25,"NEXTÉ{É^ÉìÇâüÇµÇƒâ∫Ç≥Ç¢ÅB"
+
+
+!	^L24,^F06,#TMP_X0-45,+45, 110,  25,"êÿçÌêÖ"             ,,,,2
+!	^L50,^L24,        +0,-20, 110,  20,"",
+
+!	^L25,^L24,#TMP_X1-25, +0, 110,  25,"ÉJÅ[ÉeÉì"           ,,,,2
+!	^L51,^L25,        +0,-20, 110,  20,"ÉGÉAÅ["             ,,,,2
+
+!?if DLLRTN CMN CtWCurtainValveNotUse
+! ìØä˙ÅF "C/T W∂∞√› & ≥´∞¿∞∂∞√›" Çè„â∫Ç…ï\é¶
+!	^L26,^L25,#TMP_X3-25, +0, 135,  25,"C/T WÉJÅ[ÉeÉì"      ,,,,2
+!	^L52,^L26,        +0,-20, 135,  20,"ÉEÉHÅ[É^Å[ÉJÅ[ÉeÉì ",,,,2
+!?else
+!	^L27,^L25,#TMP_X2-25, +0, 110,  25,"ÉJÅ[ÉeÉì"           ,,,,2
+!	^L53,^L27,        +0,-20, 110,  20,"ÉEÉHÅ[É^Å["         ,,,,2
+!?endif
+
+!?if SCMP $OP_CT_W_CURTAIN YES
+!?if SCMP $CT_W_CURTAIN_PASS  YES
+!?if SCMP $CT_W_CURTAIN_VALVE YES
+!	^L37,^L27,#TMP_X3-25, +0, 110,  25,"WÉJÅ[ÉeÉì"          ,,,,2
+!	^L54,^L37,        +0,-20, 110,  20,"C/T"                ,,,,2
+!	^L10,^L37,+0,+20, 110,  40,"(ÉtÉåÅ[ÉÄî¿ëóéûóLå¯)"          ,FONT2,,,2
+!?endif
+!?endif
+!?endif
+
+!	^L28,^F06,+10,+85, 170,  25,"ÉAÉCÉhÉãíÜ",
+!	^L29,^L28, +0,+50, 170,  25,"ÉtÉãÉIÅ[ÉgÉXÉ^Å[Ég",
+!	^L30,^L29, +0,+50, 170,  25,"ÉAÉâÉCÉÅÉìÉgíÜ",
+!	^L31,^L30, +0,+50, 170,  25,"ÉJÉbÉgíÜ",
+!	^L32,^L31, +0,+50, 170,  25,"àÍéûí‚é~",
+!	^L33,^L32, +0,+50, 170,  25,"ÉJÅ[ÉtÉ`ÉFÉbÉN",
+!	^L34,^L33, +0,+50, 170,  25,"ÉèÅ[ÉNtoÉNÉäÅ[Éì",
+
+!	^L36,^F01, 540, 480, 520,  20,"* Ç±ÇÃÉfÅ[É^ÇOFFÇ…ÇµÇΩèÍçáÅAêÖìHÇ™ÉXÉsÉìÉiïîÇ…óéÇøÇÈéñÇ™Ç†ÇËÇ‹Ç∑ÅB",FONT0
+!	^L38,^F01, 540, 500, 520,  20,"   íçà”ÇÃè„ÅAê›íËÇµÇƒâ∫Ç≥Ç¢ÅB",FONT0
+!_WATER_PROG_FCHC<<<
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"π©ÀÆ≥Ã–ÚŒ¨ª§   (5.3.5)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F03,,100, 50, 400, 220,"Z1 π≤”√«–∏ÓÀÆ≤Œ ˝(L/min)"
+^L46,^F03,105,180, 110,  25,"œ¬º´œﬁ…Ë∂®"
+
+! _FLOW_INDEP_CTRL >>>>>
+?if SCMP $OP_FLOW_INDEP_CTRL YES
+^L61,^F03,180, 95,  75,  25,"µ∂∆¨"     ,FONT1
+^L62,^L61,180,110,  75,  25,"¿‰»¥ÀÆ «∞",FONT1
+^L63,^L61,255, 95,  75,  25,"µ∂∆¨"     ,FONT1
+^L64,^L63,255,110,  75,  25,"¿‰»¥ÀÆ ∫Û",FONT1
+^L65,^L64,330,110,  75,  25,"≈Á¡‹ÀÆ"   ,FONT1
+^L66,^L65,405,110,  75,  25,"≈Á…‰ÀÆ"   ,FONT1
+?else
+^L42,^F03,220, 95,  75,  25,"µ∂∆¨"     ,FONT1
+^L11,^L42,220,110,  75,  25,"¿‰»¥ÀÆ"   ,FONT1
+^L13,^L11,295,110,  75,  25,"≈Á¡‹ÀÆ"   ,FONT1
+^L14,^L13,370,110,  75,  25,"≈Á…‰ÀÆ"   ,FONT1
+?endif
+! _FLOW_INDEP_CTRL <<<<<
+
+^F04,^F03,100,290, 400, 220,"Z2π≤”√«–∏ÓÀÆ≤Œ ˝(L/min)"
+^L47,^F04,105,420, 110,  25,"œ¬º´œﬁ…Ë∂®"
+
+! _FLOW_INDEP_CTRL >>>>>
+?if SCMP $OP_FLOW_INDEP_CTRL YES
+^L71,^F04,180,335,  75,  25,"µ∂∆¨"     ,FONT1
+^L72,^L71,180,350,  75,  25,"¿‰»¥ÀÆ «∞",FONT1
+^L73,^L71,255,335,  75,  25,"µ∂∆¨"     ,FONT1
+^L74,^L73,255,350,  75,  25,"¿‰»¥ÀÆ ∫Û",FONT1
+^L75,^L74,330,350,  75,  25,"≈Á¡‹ÀÆ"   ,FONT1
+^L76,^L75,405,350,  75,  25,"≈Á…‰ÀÆ"   ,FONT1
+?else
+^L45,^F04,220,335,  75,  25,"µ∂∆¨"     ,FONT1
+^L15,^L45,220,350,  75,  25,"¿‰»¥ÀÆ"   ,FONT1
+^L17,^L15,295,350,  75,  25,"≈Á¡‹ÀÆ"   ,FONT1
+^L18,^L17,370,350,  75,  25,"≈Á…‰ÀÆ"   ,FONT1
+?endif
+! _FLOW_INDEP_CTRL <<<<<
+
+
+^F06,^F03,530, 50, 550, 500,"∂Ø◊˜…Ë∂®"
+!_WATER_PROG_FCHC>>>
+^L50,^F06,655,150, 300,  25,"Switch is on next page."
+^L51,^L50,655,180, 300,  25,"Please press NEXT."
+
+!	^L24,"«–∏ÓÀÆ" ,,,,2
+!	^L50,"",
+
+!	^L25,"∆¯¡±"   ,,,,2
+!	^L51,"",
+
+!?if DLLRTN CMN CtWCurtainValveNotUse
+!	^L26,"C/TÀÆ¡±",,,,2
+!	^L52,"ÀÆ¡±"   ,,,,2
+!?else
+!	^L27,"ÀÆ¡±"   ,,,,2
+!	^L53,""       ,,,,2
+!?endif
+
+!?if SCMP $OP_CT_W_CURTAIN YES
+!?if SCMP $CT_W_CURTAIN_PASS  YES
+!?if SCMP $CT_W_CURTAIN_VALVE YES
+!	^L37,"ÀÆ¡±"   ,,,,2
+!	^L54,"C/T"    ,,,,2
+!	^L10,"(»´◊‘∂Ø«–∏Ó ±”––ß)"
+!	^L10,"(øÚº‹∞·ÀÕ ±”––ß)"
+!?endif
+!?endif
+!?endif
+
+!	^L28,"ø’◊™ ±",
+!	^L29,"»´◊‘∂Øø™ º",
+!	^L30,"∂‘◊º÷–",
+!	^L31,"«–∏Ó÷–",
+!	^L32,"‘›Õ£",
+!	^L33,"µ∂∫€ºÏ≤‚",
+!	^L34,"º”π§ŒÔ°˙«Âœ¥",
+
+!	^L36,"* ¥À≤Œ ˝OFF ±£¨ÀÆµŒ”–ø…ƒ‹¬‰»Î¿Î–ƒ«Âœ¥≤ø°£",FONT1
+!	^L38,"",
+!_WATER_PROG_FCHC<<<
+
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"®—§Ùµ{ß«∫˚≈@   (5.3.5)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F03,,100, 50, 400, 220,"Z1 ¶@•Œ§¡≥Œ§Ù∞—º∆(L/min)"
+^L46,^F03,105,180, 110,  25,"§U≠≠≥]©w"
+
+! _FLOW_INDEP_CTRL >>>>>
+?if SCMP $OP_FLOW_INDEP_CTRL YES
+^L61,^F03,180, 95,  75,  25,"§M§˘"     ,FONT1
+^L62,^L61,180,110,  75,  25,"ßN´o§Ù ´e",FONT1
+^L63,^L61,255, 95,  75,  25,"§M§˘"     ,FONT1
+^L64,^L63,255,110,  75,  25,"ßN´o§Ù ´·",FONT1
+^L65,^L64,330,110,  75,  25,"ºQ≤O§Ù"   ,FONT1
+^L66,^L65,405,110,  75,  25,"ºQÆg§Ù"   ,FONT1
+?else
+^L42,^F03,220, 95,  75,  25,"§M§˘"     ,FONT1
+^L11,^L42,220,110,  75,  25,"ßN´o§Ù"   ,FONT1
+^L13,^L11,295,110,  75,  25,"ºQ≤O§Ù"   ,FONT1
+^L14,^L13,370,110,  75,  25,"ºQÆg§Ù"   ,FONT1
+?endif
+! _FLOW_INDEP_CTRL <<<<<
+
+^F04,^F03,100,290, 400, 220,"Z2¶@•Œ§¡≥Œ§Ù∞—º∆(L/min)"
+^L47,^F04,105,420, 110,  25,"§U≠≠≥]©w"
+
+! _FLOW_INDEP_CTRL >>>>>
+?if SCMP $OP_FLOW_INDEP_CTRL YES
+^L71,^F04,180,335,  75,  25,"§M§˘"     ,FONT1
+^L72,^L71,180,350,  75,  25,"ßN´o§Ù ´e",FONT1
+^L73,^L71,255,335,  75,  25,"§M§˘"     ,FONT1
+^L74,^L73,255,350,  75,  25,"ßN´o§Ù ´·",FONT1
+^L75,^L74,330,350,  75,  25,"ºQ≤O§Ù"   ,FONT1
+^L76,^L75,405,350,  75,  25,"ºQÆg§Ù"   ,FONT1
+?else
+^L45,^F04,220,335,  75,  25,"§M§˘"     ,FONT1
+^L15,^L45,220,350,  75,  25,"ßN´o§Ù"   ,FONT1
+^L17,^L15,295,350,  75,  25,"ºQ≤O§Ù"   ,FONT1
+^L18,^L17,370,350,  75,  25,"ºQÆg§Ù"   ,FONT1
+?endif
+! _FLOW_INDEP_CTRL <<<<<
+
+
+^F06,^F03,530, 50, 550, 500,"∞ ß@≥]©w"
+!_WATER_PROG_FCHC>>>
+^L50,^F06,655,150, 300,  25,"Switch is on next page."
+^L51,^L50,655,180, 300,  25,"Please press NEXT."
+
+!	^L24,"§¡≥Œ§Ù" ,,,,2
+!	^L50,"",
+
+!	^L25,"Æ√Æ"   ,,,,2
+!	^L51,"",
+
+!?if DLLRTN CMN CtWCurtainValveNotUse
+! ìØä˙ÅF "C/T W∂∞√› & ≥´∞¿∞∂∞√›" Çè„â∫Ç…ï\é¶
+!	^L26,"C/T§Ù√Æ",,,,2
+!	^L52,"§Ù√Æ"   ,,,,2
+!?else
+!	^L27,"§Ù√Æ"   ,,,,2
+!	^L53,""       ,,,,2
+!?endif
+
+!?if SCMP $OP_CT_W_CURTAIN YES
+!?if SCMP $CT_W_CURTAIN_PASS  YES
+!?if SCMP $CT_W_CURTAIN_VALVE YES
+!	^L37,"§Ù√Æ"  ,,,,2
+!	^L54,"C/T"   ,,,,2
+!	^L10,"(•˛¶€∞ §¡≥Œ?¶≥Æƒ)"
+!	^L10,"(Æÿ¨[∑h∞eÆ…¶≥Æƒ)"
+!?endif
+!?endif
+!?endif
+
+!	^L28,"™≈¬‡Æ…",
+!	^L29,"•˛¶€∞ ∂}©l",
+!	^L30,"πÔ∑«§§",
+!	^L31,"§¡≥Œ§§",
+!	^L32,"º»∞±",
+!	^L33,"§M≤™¿À¥˙",
+!	^L34,"•[§u™´°˜≤M¨~",
+
+!	^L36,"*¶π∞—º∆OFFÆ…°A§Ù∫w¶≥•iØ‡∏®§J¬˜§ﬂ≤M¨~≥°°C",FONT1
+!	^L38,"",
+!_WATER_PROG_FCHC<<<
+
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"øˆ≈Õ «¡∑Œ±◊∑• ∏ﬁ¿Œ≈Õ≥ÕΩ∫     (5.3.5)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F03,,100, 50, 400, 220,"Z1 ∞¯≈Î ¿˝ªËºˆ µ•¿Ã≈Õ (L/min)"
+^L46,^F03,105,180, 110,  25,"«œ«— º≥¡§"
+
+! _FLOW_INDEP_CTRL >>>>>
+?if SCMP $OP_FLOW_INDEP_CTRL YES
+^L61,^F03,180, 95,  75,  25,"∫Ì∑π¿ÃµÂ",FONT1
+^L62,^L61,180,110,  75,  25,"ƒ∑Ø ¿¸" ,FONT1
+^L63,^L61,255, 95,  75,  25,"∫Ì∑π¿ÃµÂ",FONT1
+^L64,^L63,255,110,  75,  25,"ƒ∑Ø »ƒ" ,FONT1
+^L65,^L64,330,110,  75,  25,"ª˛øˆ"    ,FONT1
+^L66,^L65,405,110,  75,  25,"Ω∫«¡∑π¿Ã",FONT1
+?else
+^L42,^F03,220, 95,  75,  25,"∫Ì∑π¿ÃµÂ",FONT1
+^L11,^L42,220,110,  75,  25,"ƒ∑Ø"    ,FONT1
+^L13,^L11,295,110,  75,  25,"ª˛øˆ"    ,FONT1
+^L14,^L13,370,110,  75,  25,"Ω∫«¡∑π¿Ã",FONT1
+?endif
+! _FLOW_INDEP_CTRL <<<<<
+
+^F04,^F03,100,290, 400, 220,"Z2 ∞¯≈Î ¿˝ªËºˆ µ•¿Ã≈Õ (L/min)"
+^L47,^F04,105,420, 110,  25,"«œ«— º≥¡§"
+
+! _FLOW_INDEP_CTRL >>>>>
+?if SCMP $OP_FLOW_INDEP_CTRL YES
+^L71,^F04,180,335,  75,  25,"∫Ì∑π¿ÃµÂ",FONT1
+^L72,^L71,180,350,  75,  25,"ƒ∑Ø ¿¸" ,FONT1
+^L73,^L71,255,335,  75,  25,"∫Ì∑π¿ÃµÂ",FONT1
+^L74,^L73,255,350,  75,  25,"ƒ∑Ø »ƒ" ,FONT1
+^L75,^L74,330,350,  75,  25,"ª˛øˆ"    ,FONT1
+^L76,^L75,405,350,  75,  25,"Ω∫«¡∑π¿Ã",FONT1
+?else
+^L45,^F04,220,335,  75,  25,"∫Ì∑π¿ÃµÂ",FONT1
+^L15,^L45,220,350,  75,  25,"ƒ∑Ø"    ,FONT1
+^L17,^L15,295,350,  75,  25,"ª˛øˆ"    ,FONT1
+^L18,^L17,370,350,  75,  25,"Ω∫«¡∑π¿Ã",FONT1
+?endif
+! _FLOW_INDEP_CTRL <<<<<
+
+
+^F06,^F03,530, 50, 550, 500,"µø¿€ º≥¡§"
+!_WATER_PROG_FCHC>>>
+^L50,^F06,655,150, 300,  25,"Switch is on next page."
+^L51,^L50,655,180, 300,  25,"Please press NEXT."
+
+!	^L24,"¿˝ªËºˆ"      ,,,,2
+!	^L50,"",
+
+!	^L25,"ø°æÓ ƒø∆∞"   ,,,,2
+!	^L51,"",
+
+!?if DLLRTN CMN CtWCurtainValveNotUse
+! ìØä˙ÅF "C/T ?? ?? & ?? ??" ? ??? ??
+!	^L26,"C/T øˆ≈Õ ƒø∆∞",,,,2
+!	^L52,"øˆ≈Õ ƒø∆∞"   ,,,,2
+!?else
+!	^L27,"øˆ≈Õ ƒø∆∞"   ,,,,2
+!	^L53,""            ,,,,2
+!?endif
+
+!?if SCMP $OP_CT_W_CURTAIN YES
+!?if SCMP $CT_W_CURTAIN_PASS  YES
+!?if SCMP $CT_W_CURTAIN_VALVE YES
+!	^L37,"øˆ≈Õ ƒø∆∞"   ,,,,2
+!	^L54,"C/T  "       ,,,,2
+!	!^L10,"(??? ?? ??? ??)"
+!	^L10,"(«¡∑π¿” π›º€ Ω√ø°∏∏ ¿Ø»ø)"
+!?endif
+!?endif
+!?endif
+
+!	^L28,"æ∆¿ÃµÈ∏µ ¡ﬂ",
+!	^L29,"«Æ ø¿≈‰ Ω√¿€",
+!	^L30,"æÛ∂Û¿Œ∏’∆Æ ¡ﬂ",
+!	^L31,"ƒø∆√ ¡ﬂ",
+!	^L32,"¿œΩ√ ¡§¡ˆ",
+!	^L33,"ƒø«¡ √º≈©",
+!	^L34,"ø˛¿Ã∆€ ≈¨∏∞",
+
+!	^L36,"* ¿Ã µ•¿Ã≈Õ∏¶ OFF∑Œ º≥¡§«“ ∞ÊøÏ Ω∫«…≥ ∫Œø° π∞¿Ã ∂≥æÓ¡˙ºˆ ¿÷Ω¿¥œ¥Ÿ.",FONT1
+!	^L38,"  ¡÷¿««œø© º≥¡§«œΩ Ω√ø¿.",FONT1
+!_WATER_PROG_FCHC<<<
+
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Water Program Data Maintenance     (5.3.5)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F03,,100, 50, 400, 220,"Z1 Flow setting (L/min)"
+^L46,^F03,105,180, 110,  25,"Low limit"
+
+! _FLOW_INDEP_CTRL >>>>>
+?if SCMP $OP_FLOW_INDEP_CTRL YES
+^L61,^F03,180, 95,  75,  25,"Blade"   ,FONT1
+^L62,^L61,180,110,  75,  25,"Cooler F",FONT1
+^L63,^L61,255, 95,  75,  25,"Blade"   ,FONT1
+^L64,^L63,255,110,  75,  25,"Cooler R",FONT1
+^L65,^L64,330,110,  75,  25,"Shower"  ,FONT1
+^L66,^L65,405,110,  75,  25,"Spray"   ,FONT1
+?else
+^L42,^F03,220, 95,  75,  25,"Blade"   ,FONT1
+^L11,^L42,220,110,  75,  25,"Cooler"  ,FONT1
+^L13,^L11,295,110,  75,  25,"Shower"  ,FONT1
+^L14,^L13,370,110,  75,  25,"Spray"   ,FONT1
+?endif
+! _FLOW_INDEP_CTRL <<<<<
+
+^F04,^F03,100,290, 400, 220,"Z2 Flow setting (L/min)"
+^L47,^F04,105,420, 110,  25,"Low limit"
+
+! _FLOW_INDEP_CTRL >>>>>
+?if SCMP $OP_FLOW_INDEP_CTRL YES
+^L71,^F04,180,335,  75,  25,"Blade"   ,FONT1
+^L72,^L71,180,350,  75,  25,"Cooler F",FONT1
+^L73,^L71,255,335,  75,  25,"Blade"   ,FONT1
+^L74,^L73,255,350,  75,  25,"Cooler R",FONT1
+^L75,^L74,330,350,  75,  25,"Shower"  ,FONT1
+^L76,^L75,405,350,  75,  25,"Spray"   ,FONT1
+?else
+^L45,^F04,220,335,  75,  25,"Blade"    ,FONT1
+^L15,^L45,220,350,  75,  25,"Cooler"   ,FONT1
+^L17,^L15,295,350,  75,  25,"Shower"   ,FONT1
+^L18,^L17,370,350,  75,  25,"Spray"    ,FONT1
+?endif
+! _FLOW_INDEP_CTRL <<<<<
+
+
+^F06,^F03,530, 50, 550, 500,"Switch"
+!_WATER_PROG_FCHC>>>
+^L50,^F06,655,150, 300,  25,"Switch is on next page."
+^L51,^L50,655,180, 300,  25,"Please press NEXT."
+
+!	^L50,"Cut"          ,,,,2
+!	^L24,"water"        ,,,,2
+
+!	^L51,"Air"          ,,,,2
+!	^L25,"curtain"      ,,,,2
+
+!?if DLLRTN CMN CtWCurtainValveNotUse
+! ìØä˙ÅF "C/T W∂∞√› & ≥´∞¿∞∂∞√›" Çè„â∫Ç…ï\é¶
+!	^L26,"C/T W curtain",,,,2
+!	^L52,"Water curtain",,,,2
+!?else
+!	^L27,"curtain"      ,,,,2
+!	^L53,"Water"        ,,,,2
+!?endif
+
+!?if SCMP $OP_CT_W_CURTAIN YES
+!?if SCMP $CT_W_CURTAIN_PASS  YES
+!?if SCMP $CT_W_CURTAIN_VALVE YES
+!	^L37,"curtain"      ,,,,2
+!	^L54,"C/T W"        ,,,,2
+!	^L10,"(Only frame transfer)"
+!?endif
+!?endif
+!?endif
+
+!	^L28,"Idling",
+!	^L29,"Auto_start",
+!	^L30,"Align",
+!	^L31,"Cut",
+!	^L32,"Cut_pause",
+!	^L33,"Kerf_check",
+!	^L34,"To_clean",
+
+!	^L36," * Caution: If you set this OFF\, water droplets might fall on the spinner section.",FONT1
+!	^L38,"",
+!_WATER_PROG_FCHC<<<
+
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!^B11,^F02,872, 20,134, 70,"Start",FONT7
+!NEXT
+^B11,^F02,1118, 50, 134,  70,"",FONT7,20720
+
+
+!^B12,^F02,872,100,134, 70,"Stop",FONT7
+!^B13,^F02,872,180,134, 70,"",FONT7
+!^B14,^F02,872,260,134, 70,"",FONT7
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+! Z1
+! _FLOW_INDEP_CTRL >>>>>
+?if SCMP $OP_FLOW_INDEP_CTRL YES
+^T61,^L62,180,135,  65,  25,FLOW_COM_SET[0],N,6.2,1000,0,,RYL,GE=0                  ,LE=#FLOW_UPPER_LIM,
+^T62,^L64,255,135,  65,  25,FLOW_COM_SET[1],N,6.2,1000,0,,RYL,GE=0                  ,LE=#FLOW_UPPER_LIM,
+^T63,^L65,330,135,  65,  25,FLOW_COM_SET[2],N,6.2,1000,0,,RYL,GE=#FLOW_SHW_LOWER_LIM,LE=#FLOW_UPPER_LIM,
+^T64,^L66,405,135,  65,  25,FLOW_COM_SET[3],N,6.2,1000,0,,RYL,GE=0                  ,LE=#FLOW_UPPER_LIM,
+^T65,^L62,180,175,  65,  25,FLOW_COM_ERR[0],N,6.2,1000,0,,RYL,GE=0                  ,LE=#FLOW_UPPER_LIM,
+^T66,^L64,255,175,  65,  25,FLOW_COM_ERR[1],N,6.2,1000,0,,RYL,GE=0                  ,LE=#FLOW_UPPER_LIM,
+^T67,^L65,330,175,  65,  25,FLOW_COM_ERR[2],N,6.2,1000,0,,RYL,GE=#FLOW_SHW_LOWER_LIM,LE=#FLOW_UPPER_LIM,
+^T68,^L66,405,175,  65,  25,FLOW_COM_ERR[3],N,6.2,1000,0,,RYL,GE=0                  ,LE=#FLOW_UPPER_LIM,
+?else
+^T11,^L11,220,135,  65,  25,FLOW_COM_SET[0],N,6.2,1000,0,,RYL,GE=0                  ,LE=#FLOW_UPPER_LIM,
+^T13,^L13,295,135,  65,  25,FLOW_COM_SET[2],N,6.2,1000,0,,RYL,GE=#FLOW_SHW_LOWER_LIM,LE=#FLOW_UPPER_LIM,
+^T14,^L14,370,135,  65,  25,FLOW_COM_SET[3],N,6.2,1000,0,,RYL,GE=0                  ,LE=#FLOW_UPPER_LIM,
+^T11,^L11,220,175,  65,  25,FLOW_COM_ERR[0],N,6.2,1000,0,,RYL,GE=0                  ,LE=#FLOW_UPPER_LIM,
+^T13,^L13,295,175,  65,  25,FLOW_COM_ERR[2],N,6.2,1000,0,,RYL,GE=#FLOW_SHW_LOWER_LIM,LE=#FLOW_UPPER_LIM,
+^T14,^L14,370,175,  65,  25,FLOW_COM_ERR[3],N,6.2,1000,0,,RYL,GE=0                  ,LE=#FLOW_UPPER_LIM,
+?endif
+! _FLOW_INDEP_CTRL <<<<<
+
+!Z2
+! _FLOW_INDEP_CTRL >>>>>
+?if SCMP $OP_FLOW_INDEP_CTRL YES
+^T71,^L72,180,375,  65,  25,FLOW_COM_SET[4],N,6.2,1000,0,,RYL,GE=0                  ,LE=#FLOW_UPPER_LIM,
+^T72,^L74,255,375,  65,  25,FLOW_COM_SET[5],N,6.2,1000,0,,RYL,GE=0                  ,LE=#FLOW_UPPER_LIM,
+^T73,^L75,330,375,  65,  25,FLOW_COM_SET[6],N,6.2,1000,0,,RYL,GE=#FLOW_SHW_LOWER_LIM,LE=#FLOW_UPPER_LIM,
+^T74,^L76,405,375,  65,  25,FLOW_COM_SET[7],N,6.2,1000,0,,RYL,GE=0                  ,LE=#FLOW_UPPER_LIM,
+^T75,^L72,180,415,  65,  25,FLOW_COM_ERR[4],N,6.2,1000,0,,RYL,GE=0                  ,LE=#FLOW_UPPER_LIM,
+^T76,^L74,255,415,  65,  25,FLOW_COM_ERR[5],N,6.2,1000,0,,RYL,GE=0                  ,LE=#FLOW_UPPER_LIM,
+^T77,^L75,330,415,  65,  25,FLOW_COM_ERR[6],N,6.2,1000,0,,RYL,GE=#FLOW_SHW_LOWER_LIM,LE=#FLOW_UPPER_LIM,
+^T78,^L76,405,415,  65,  25,FLOW_COM_ERR[7],N,6.2,1000,0,,RYL,GE=0                  ,LE=#FLOW_UPPER_LIM,
+?else
+^T15,^L15,220,375,  65,  25,FLOW_COM_SET[4],N,6.2,1000,0,,RYL,GE=0                  ,LE=#FLOW_UPPER_LIM,
+^T17,^L17,295,375,  65,  25,FLOW_COM_SET[6],N,6.2,1000,0,,RYL,GE=#FLOW_SHW_LOWER_LIM,LE=#FLOW_UPPER_LIM,
+^T18,^L18,370,375,  65,  25,FLOW_COM_SET[7],N,6.2,1000,0,,RYL,GE=0                  ,LE=#FLOW_UPPER_LIM,
+^T15,^L15,220,415,  65,  25,FLOW_COM_ERR[4],N,6.2,1000,0,,RYL,GE=0                  ,LE=#FLOW_UPPER_LIM,
+^T17,^L17,295,415,  65,  25,FLOW_COM_ERR[6],N,6.2,1000,0,,RYL,GE=#FLOW_SHW_LOWER_LIM,LE=#FLOW_UPPER_LIM,
+^T18,^L18,370,415,  65,  25,FLOW_COM_ERR[7],N,6.2,1000,0,,RYL,GE=0                  ,LE=#FLOW_UPPER_LIM,
+?endif
+! _FLOW_INDEP_CTRL <<<<<
+
+
+!_WATER_PROG_FCHC>>>
+!	^K01,^L25, #TMP_X0, 135,  65,  40,"ON",WATER_IDLE[ 0],S,"ON","OFF",
+!	^K02,^L25, #TMP_X0, 185,  65,  40,"ON",WATER_AUTO[ 0],S,"ON","OFF",
+!	?if SCMP $OP_LENS_SHUTTER YES
+!	^L03,^L25, #TMP_X0, 250,  65,  40,"OFF"								!±◊≤“›ƒOFFå≈íË
+!	^L35,^L25, #TMP_X0, 300,  55,  25,"ON",
+!	^L04,^L25, #TMP_X0, 350,  65,  40,"OFF",							!àÍéûí‚é~éûOFFå≈íË
+!	^L05,^L25, #TMP_X0, 395,  65,  40,"OFF"								!∂∞Ã¡™Ø∏OFFå≈íË
+!	?else
+!	^K03,^L25, #TMP_X0, 235,  65,  40,"ON",WATER_ALI[  0],S,"ON","OFF",
+!	^L35,^L25, #TMP_X0, 300,  55,  25,"ON",
+!	^K04,^L25, #TMP_X0, 335,  65,  40,"ON",WATER_PAUSE[0],S,"ON","OFF",
+!	^K05,^L25, #TMP_X0, 385,  65,  40,"ON",WATER_KERFC[0],S,"ON","OFF",
+!	?endif
+!	^K06,^L25, #TMP_X0, 435,  65,  40,"ON",WATER_TOCLN[0],S,"ON","OFF",
+
+!	^K07,^F01, #TMP_X1, 135,  65,  40,"ON",WATER_IDLE[ 1],S,"ON","OFF",
+!	^K08,^F01, #TMP_X1, 185,  65,  40,"ON",WATER_AUTO[ 1],S,"ON","OFF",
+!	^K09,^F01, #TMP_X1, 235,  65,  40,"ON",WATER_ALI[  1],S,"ON","OFF",
+!	^K10,^F01, #TMP_X1, 285,  65,  40,"ON",WATER_CUT[  1],S,"ON","OFF",
+!	^K11,^F01, #TMP_X1, 335,  65,  40,"ON",WATER_PAUSE[1],S,"ON","OFF",
+!	^K12,^F01, #TMP_X1, 385,  65,  40,"ON",WATER_KERFC[1],S,"ON","OFF",
+!	^K13,^F01, #TMP_X1, 435,  65,  40,"ON",WATER_TOCLN[1],S,"ON","OFF",
+!	^L70,^F01,#TMP_X1+53, 450,  25,  30,"(*)",FONT10
+
+!?if DLLRTN CMN CtWCurtainValveNotUse
+! ìØä˙
+!?else
+! ì∆óß Ç‹ÇΩÇÕ "C/T W∂∞√›" égÇÌÇ»Ç¢ or Ç»Çµ ÇÃÇ∆Ç´ÇÕÅA"≥´∞¿∞∂∞√›" Ç∆ÇµÇƒégóp
+!	^K14,^F01, #TMP_X2, 135,  65,  40,"ON",WATER_IDLE[ 2],S,"ON","OFF",
+!	^K15,^F01, #TMP_X2, 185,  65,  40,"ON",WATER_AUTO[ 2],S,"ON","OFF",
+!	?if SCMP $OP_LENS_SHUTTER YES
+!	^L16,^F01, #TMP_X2, 250,  65,  40,"OFF",							!±◊≤“›ƒOFFå≈íË
+!	^K17,^F01, #TMP_X2, 285,  65,  40,"ON",WATER_CUT[  2],S,"ON","OFF",
+!	^L18,^F01, #TMP_X2, 350,  65,  40,"OFF",							!àÍéûí‚é~éûÇ…OFFå≈íË
+!	^L19,^F01, #TMP_X2, 395,  65,  40,"OFF",							!∂∞Ã¡™Ø∏éûOFFå≈íË
+!	?else
+!	^K16,^F01, #TMP_X2, 235,  65,  40,"ON",WATER_ALI[  2],S,"ON","OFF",
+!	^K17,^F01, #TMP_X2, 285,  65,  40,"ON",WATER_CUT[  2],S,"ON","OFF",
+!	^K18,^F01, #TMP_X2, 335,  65,  40,"ON",WATER_PAUSE[2],S,"ON","OFF",
+!	^K19,^F01, #TMP_X2, 385,  65,  40,"ON",WATER_KERFC[2],S,"ON","OFF",
+!	?endif
+!	^K20,^F01, #TMP_X2, 435,  65,  40,"ON",WATER_TOCLN[2],S,"ON","OFF",
+!?endif
+
+
+!?if SCMP $OP_CT_W_CURTAIN YES
+!?if SCMP $CT_W_CURTAIN_PASS  YES
+!	! ìØä˙ÇÃÇ∆Ç´ÇÕÅA"≥´∞¿∞∂∞√›" åì "C/T W∂∞√›" Ç∆ÇµÇƒégóp
+!	! ì∆óßÇÃÇ∆Ç´ÇÕÅA"C/T W∂∞√›" Ç∆ÇµÇƒégóp
+!	^L60,^F01, #TMP_X3, 145,  65,  40,"OFF",							!±≤ƒﬁŸíÜOFFå≈íË			
+!	^L61,^F01, #TMP_X3, 195,  65,  40,"OFF",							!ÃŸµ∞ƒΩ¿∞ƒOFFå≈íË
+!	?if SCMP $OP_LENS_SHUTTER YES
+!	^L62,^F01, #TMP_X3, 250,  65,  40,"OFF",							!±◊≤“›ƒOFFå≈íË
+!	^K24,^F01, #TMP_X3, 285,  65,  40,"ON",WATER_CUT[  3],S,"ON","OFF",
+!	^L63,^F01, #TMP_X3, 350,  65,  40,"OFF",							!àÍéûí‚é~éûÇ…OFFå≈íË
+!	^L64,^F01, #TMP_X3, 395,  65,  40,"OFF",							!∂∞Ã¡™Ø∏éûOFFå≈íË
+!	?else
+!	^K23,^F01, #TMP_X3, 235,  65,  40,"ON",WATER_ALI[  3],S,"ON","OFF",
+!	^K24,^F01, #TMP_X3, 285,  65,  40,"ON",WATER_CUT[  3],S,"ON","OFF",
+!	^K25,^F01, #TMP_X3, 335,  65,  40,"ON",WATER_PAUSE[3],S,"ON","OFF",
+!	^K26,^F01, #TMP_X3, 385,  65,  40,"ON",WATER_KERFC[3],S,"ON","OFF",
+!	?endif
+!	^K27,^F01, #TMP_X3, 435,  65,  40,"ON",WATER_TOCLN[3],S,"ON","OFF",
+!?endif
+!?endif
+!_WATER_PROG_FCHC<<<
+
+
+@FKEY
+^*54,MENU MENU53.SDF
+^ENT,UPDATE_VM,%%1 DmWrite "$ENV_DATA MACHINE DAT $ENV_DDF MACHINE DDF"
+!_WATER_PROG_FCHC>>>
+^B11,MENU MENU535ex.SDF
+!_WATER_PROG_FCHC<<<
+
+
+^B16,=^*54
+^B15,=^ENT
+
+@END

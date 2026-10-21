@@ -1,0 +1,81 @@
+GEM_PASS = "YES"
+InitCommState = 1
+GEM_ESTTM = 30
+InitControlState = 2
+OnlineSubState = 4
+OfflineSubState = 2
+OnlineFailure = 1
+GEM_OTSMAX = 0
+GEM_OTSRMAX = 0
+GEM_TO_TC = 0
+TimeFormat = 1
+MDLN ="DFD-6000"
+SoftwareRevisionCode  = "1.0"
+TimeSet = "ENABLE"
+COMM_SCENARIO = "USE"
+OnlineS1F13 = "TRUE"
+HeartBeat = 60
+Protocol = "SECS-I"
+AlarmIDOffset = 0
+
+ComPort = 1
+GEM_BRATE = 9600
+GEM_DEVID = 1
+GEM_TO_T1 = 1000
+GEM_TO_T2 = 2000
+GEM_TO_T3 = 25
+GEM_TO_T4 = 30
+GEM_RETRY = 3
+GEM_TRANS = 0
+GEM_Contention = "MASTER"
+GEM_DupCheck = "YES"
+
+HSMS_RemoteNode_IP = ""
+HSMS_ConnectMode = "ACTIVE"
+HSMS_PortNo = 5000
+GEM_TO_T5 = 10
+GEM_TO_T6 = 5
+GEM_TO_T7 = 10
+GEM_TO_T8 = 5
+HSMS_RemoteCheck = "YES"
+
+E87_PASS = "YES"
+; ---> (_GEM300)
+IDREAD_PASS[0] = "NO"
+IDREAD_PASS[1] = "NO"
+; <--- (_GEM300)
+Bypass_ReadID = 1
+; ---> (_GEM300)
+SLOTMAP_PASS[0] = "YES"
+SLOTMAP_PASS[1] = "YES"
+; <--- (_GEM300)
+; ---> _E87_0709_AMV_CONT_OPTION
+E_AMV_OPTION = 1		; beforeで必ずデフォルト1を入れること
+; <--- _E87_0709_AMV_CONT_OPTION
+MaxSpoolTransmit=2
+OverWriteSpool=0
+SpoolMax=100
+Spool=1
+SpoolSF[0] = ""
+SpoolSF[1] = ""
+SpoolSF[2] = ""
+SpoolSF[3] = ""
+SpoolSF[4] = ""
+SpoolSF[5] = ""
+SpoolSF[6] = ""
+SpoolSF[7] = ""
+SpoolSF[8] = ""
+SpoolSF[9] = ""
+
+; ---> (_GEM300)
+DATAID_INC = 0
+
+CJDeleteTrigger = "JOB_COMPLETE"
+PJDeleteTrigger = "JOB_COMPLETE"
+
+DisableNeedsProcess = "NO"
+DisableSlotOccupied = "NO"
+SkippedCondition = "Mapping"
+
+SP_CID_SPC = "NO"
+; <--- (_GEM300)

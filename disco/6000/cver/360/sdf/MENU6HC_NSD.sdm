@@ -1,0 +1,64 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=MENUKEY
+!
+!ボタンのみ記述する事
+!
+!	＜制限＞
+!	ボタン  ：１０
+!	フレーム：１
+!
+@FIELD
+^L1,,   5,  1, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L2,,   5,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L3,,1105,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L4,,1265,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L5,,   5,170, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+
+!F1:Z1 Mentenance
+^B01,^F1,  58,  15, 134,  70,"",FONT0,25052,1101
+!F2:Z2 Mentenance
+^B02,^F1, 228,  15, 134,  70,"",FONT0,25054,1102
+!F3:Z1/Z2 Mentenance
+^B03,^F1, 398,  15, 134,  70,"",FONT0,25053,1103
+!F4:
+^B04,^F1, 568,  15, 134,  70,"",FONT7,
+!F5:
+^B05,^F1, 738,  15, 134,  70,"",FONT0,25048,1105
+!SP1
+^B101,  , 908,  15, 134,  70,"",FONT7
+!F6:
+^B06,^F1,  58,  90, 134,  70,"",FONT7,
+!F7:
+^B07,^F1, 228,  90, 134,  70,"",FONT7,
+!F8:
+^B08,^F1, 398,  90, 134,  70,"",FONT7,
+!F9:
+^B09,^F1, 568,  90, 134,  70,"",FONT0,25107,1009
+!F10:
+^B10,^F1, 738,  90, 134,  70,"",FONT0,25049,1010
+!SP2
+^B102,  , 908,  90, 134,  70,"",FONT7
+
+! ここに追加ボタン
+!
+!  該当ボタンの処理を記述
+!
+@FKEY
+! ＾B101,^B102ボタンは　^B101,=^*0A,^B102,=^*0B で定義
+
+^*01,%%0 Err,%%0 Initial,%%0 MAuto "ALI_NSD MENT MENT1"
+^*02,%%0 Err,%%0 Initial,%%0 MAuto "ALI_NSD MENT MENT2"
+^*03,%%0 Err,%%0 Initial,%%0 MAuto "ALI_NSD MENT MENT3"
+^*05,%%0 Err,%%0 Initial,%%0 CWAuto "SPNDL OFF",%%0 WMAuto "CCSetup MENT_2WAY START MOVE"
+^*09,%%0 Err,%%0 Initial,%%0 WMAuto "ALI_NSD MENT AIR"
+^*10,%%0 Err,%%0 Initial,%%0 CWAuto "SPNDL OFF",%%0 WMAuto "CCSetup MENT_2WAY VAC TGL"
+
+^B01,=^*01
+^B02,=^*02
+^B03,=^*03
+^B05,=^*05
+^B09,=^*09
+^B10,=^*10
+
+@END

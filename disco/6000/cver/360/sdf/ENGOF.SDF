@@ -1,0 +1,161 @@
+! Created with toSDsfm(ver.1.00)
+
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=BASIC.SDM
+INCLUDE=$INC_ALL_ENA:1
+INCLUDE=$INC_SDS_ENA:1
+
+NSET COVER_PASS 0
+%%6 UnsetUrawaza
+%%6 SetDirPanel		! DirectÉ{É^Éì
+
+?if NCMP #OP_MAINTLOG 2
+! DLLèâä˙âª
+DLLNORTN MaintDll.dll InitDll
+! âÊëúópVMïœêîìWäJ
+DLLNORTN MaintDll.dll IconSet "MENU70.sdf"
+?endif
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE	*01,*02,*03,*04,*05,*06,*07,*10
+?if NCMP #OP_MAINTLOG 2
+!F8É{É^ÉìÇÕì¡éÍédól(ì¡Ç…Åwì¡éÍÉpÉXÉèÅ[Éhã@î\Åx)Ç∆ÉoÉbÉeÉBÉìÉOÇ∑ÇÈâ¬î\ê´Ç™
+!Ç†ÇËÇ‹Ç∑ÇÃÇ≈íçà”/åüì¢ÇµÇƒâ∫Ç≥Ç¢ÅB
+ENABLE *08
+?else
+DISABLE *08
+?endif
+
+! _HEIGHT_ORDER >>>
+!DISABLE	*09
+ENABLE	*09
+! _HEIGHT_ORDER <<<
+
+! _ABC_ >>>
+ENABLE	*12
+! _ABC_ <<<
+
+ENABLE  *54,*55
+DISABLE *56
+DISABLE ENT
+ENABLE  *60
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"ÉGÉìÉWÉjÉAÉäÉìÉOÅ@ÉÅÉìÉeÉiÉìÉX     (7.0)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"π§≥Ã Œ¨–ﬁ     (7.0)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"§uµ{ ∫˚≠◊     (7.0)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"ø£¡ˆ¥œæÓ∏µ°°∏ﬁ¿Œ≈Õ≥ÕΩ∫     (7.0)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Engineering Maintenance     (7.0)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!Conditioning,F1
+^B01,^F01,110, 80, 160, 160,"",,30200,1001
+!Axis Operation,F2
+^B02,^F01,310, 80, 160, 160,"",,30050,1102
+!I/O Check,F3
+^B03,^F01,510, 80, 160, 160,"",,30460,1003
+!User Define Data,F4
+^B04,^F01,710, 80, 160, 160,"",,30940,1004
+!Secs/Gem Setup,F5
+^B05,^F01,910, 80, 160, 160,"",,30860,1005
+!Device Data Maintenance
+^B06,^F01,110,280, 160, 160,"",,22003,1006
+!Scheduler,F7
+^B07,^F01,310,280, 160, 160,"",,30850,1007
+
+?if NCMP #OP_MAINTLOG 2
+! Maint log ,F8
+!F8É{É^ÉìÇÕì¡éÍédól(ì¡Ç…Åwì¡éÍÉpÉXÉèÅ[Éhã@î\Åx)Ç∆ÉoÉbÉeÉBÉìÉOÇ∑ÇÈâ¬î\ê´Ç™
+!Ç†ÇËÇ‹Ç∑ÇÃÇ≈íçà”/åüì¢ÇµÇƒâ∫Ç≥Ç¢ÅB
+^B08,^F01,510,280, 160, 160,"",,MENT_IMAGE[9]:7,1008
+?endif
+
+! _HEIGHT_ORDER >>>
+! L.S.D.ÉÅÉìÉeÉiÉìÉX,F9
+?if SCMP $OP_HEIGHT_ORDER YES
+^B09,^F01,710,280,160,160,"",,35002,1009
+?endif
+! _HEIGHT_ORDER <<<
+
+!Other Infomation & Maintenance,F10
+^B10,^F01,910,280, 160, 160,"",,32160,1010
+
+! å≥ÅXDBGédólÇÕMENU78ÇæÇ¡ÇΩÇÒÇ≈Ç∑Ç™ÅAè„ãLÇ∆ÉoÉbÉeÉBÉìÉOÇµÇƒÇ¢ÇÈÇÊÇ§Ç»ÇÃÇ≈7BÇ…ïœçXÇµÇ‹Ç∑ÅBíçà”ÇµÇƒÇ≠ÇæÇ≥Ç¢
+?if SCMP $OP_DBG "YES"
+^B11,^F01,110,480, 160, 160,"",,25057,1011
+?endif
+
+! _ABC_ >>>
+?if SCMP $OP_ABC YES
+^B12,^F01,310,480, 160, 160,"",,32614,1012
+?endif
+! _ABC_ <<<
+
+!Maker Conf.,F15
+^B15,^F01,910,480, 160, 160,"",,30520,1015
+
+!Exit
+^B16,^F02,1118,596, 134,  70,"",,1216
+
+
+
+@FKEY
+^*01,%%0 ComClr,%%0 S_CLASS_CHK MENU71LIST.SDF,MENU EGLIST.SDF
+^*02,%%0 ComClr,%%0 S_CLASS_CHK MENU72.SDF,MENU EG72.SDF
+^*03,%%0 ComClr,%%0 S_CLASS_CHK IOCHECK.SDF,MENU EGIO.SDF
+^*04,%%0 ComClr,%%0 S_CLASS_CHK MENU74.SDF,%%1 DmRead "$ENV_DATA MACHINE DAT" , MENU EG74.SDF
+^*05,%%0 ComClr,%%0 OP_Check OP_SECS,%%0 S_CLASS_CHK GEM.SDF,SSET GEM_PRIV ENGOF.SDF ,%%0 VarCmpSetScr "#InitCommState 1 GEM2.SDF GEM.SDF",MENU $DECIDED_SDF
+^*06,%%0 ComClr,%%0 S_CLASS_CHK DEVMENT.SDF,MENU EGDEV.SDF
+^*07,%%0 ComClr,%%0 S_CLASS_CHK MSCHE.SDF,MENU EGSCH.SDF
+?if NCMP #OP_MAINTLOG 2
+!F8É{É^ÉìÇÕì¡éÍédól(ì¡Ç…Åwì¡éÍÉpÉXÉèÅ[Éhã@î\Åx)Ç∆ÉoÉbÉeÉBÉìÉOÇ∑ÇÈâ¬î\ê´Ç™
+!Ç†ÇËÇ‹Ç∑ÇÃÇ≈íçà”/åüì¢ÇµÇƒâ∫Ç≥Ç¢ÅB
+^*08,%%0 ComClr,%%0 S_CLASS_CHK MAINTENANCE00.SDF,MENU MAINTENANCE00.SDF
+?endif
+! _HEIGHT_ORDER >>>
+?if SCMP $OP_HEIGHT_ORDER YES
+^*09,MENU EG79.SDF
+?else
+^*09,
+?endif
+! _HEIGHT_ORDER <<<
+^*10,%%0 ComClr,%%0 S_CLASS_CHK MENU7A.SDF,MENU EG7A.SDF
+^*54,MENU MENUOF.SDF
+
+^B01,=^*01
+^B02,=^*02
+^B03,=^*03
+^B04,=^*04
+^B05,=^*05
+^B06,=^*06
+^B07,=^*07
+^B08,=^*08
+^B09,=^*09
+^B10,=^*10
+^B11,%%0 ComClr,%%0 S_CLASS_CHK MENU7B.SDF,MENU ENGHB.SDF
+!_ABC_ >>>
+?if SCMP $OP_ABC YES
+^B12,%%0 ComClr,%%0 S_CLASS_CHK ABCMNT_MAIN.SDF,%%0 CWAuto "WATER OFF WFUCP",%%0 CWAuto "SPNDL OFF",MENU ABCMNT_MAIN.SDF
+?else
+^B12,
+?endif
+!_ABC_ <<<
+^B13,
+^B14,
+^B15,%%1 DmRead "$ENV_DATA MAKER DAT",%%1 DmRead "$ENV_DATA SETUP DAT",MENU MKV01.SDF
+
+^B16,=^*54
+
+@END

@@ -1,0 +1,63 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>K0043: カーフチェック : チッピング面積が広すぎます。<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>検出内容</h4></th>
+				<td width="500">チッピング面積が、カーフチェックデータ画面［3.1.8.2］で設定されている『チッピング面積』の値よりも大きいと認識した</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>検出のタイミング</h4></th>
+				<td width="500">カーフチェック実行時</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>検出後の機械動作</h4></th>
+				<td width="500">カーフチェック停止。X軸は顕微鏡下で待機（一時停止状態）</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>異常内容や<br/>確認箇所</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">こんなときは</th>
+							<th width="150">こんな理由で</th>
+							<th width="150">こうします</th>
+						</tr>
+						<tr>
+							<td rowspan="3">画面を確認するとチッピングが大きい</td>
+							<td>ブレードが欠けている</td>
+							<td>ブレードを交換する</td>
+						</tr>
+						<tr>
+							<td>ハブマウント、またはフランジの端面の状態が悪い</td>
+							<td>端面修正作業を行う</td>
+						</tr>
+						<tr>
+							<td>ブレード先端、および側面状態が悪い</td>
+							<td>再プリカットを行う</td>
+						</tr>
+						<tr>
+							<td>画面を確認するとカーフラインの横にテグパターンがある</td>
+							<td>テグパターンをチッピングとして認識している</td>
+							<td>チェック位置の変更でテグパターンを外す</td>
+						</tr>
+						<tr>
+							<td>エラーが頻繁に発生する</td>
+							<td>カーフチェックデータ画面［3.1.8.2］の『チッピング面積』の値が小さい</td>
+							<td>カーフチェックデータ画面［3.1.8.2］の『チッピング面積』の値を修正する</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>エラー発生後の<br/>復帰手順</h4></th>
+				<td width="500">（1）アラームキャンセル後、エラーリカバリ（カーフチェック）画面を表示する<br/>（2）リカバリ画面に従い、作業を行う</td>
+			</tr>
+		</table>
+	</body>
+</html>

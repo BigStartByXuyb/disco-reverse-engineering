@@ -1,0 +1,62 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>E0711: Cut water flow (SHW) lower limit<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>What was detected</h4></th>
+				<td width="500">The flow rate of the wheel coolant water (Shower) drops to under the predefined flow rate.<br/>・This flow rate setting can be made either on a device data or on the WATER PROGRAM DATA MAINTENANCE screen [5.3.5].</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>During what operation it occurred</h4></th>
+				<td width="500">At any time while the wheel coolant water is supplied.</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>State after detection</h4></th>
+				<td width="500">The Z-axis retreats to the upper end and the X-axis returns to the position under the microscope. The Y- and θ- axes reduce speed and stop. The supply of wheel coolant water stops.</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>What to do</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">Phenomenon</th>
+							<th width="150">Probable causes</th>
+							<th width="150">Remedy</th>
+						</tr>
+						<tr>
+							<td rowspan="3">The wheel coolant water flow rate does not reach the predefined flow rate.</td>
+							<td>The flow rate controller is defective.</td>
+							<td>Replace the flow rate controller.</td>
+						</tr>
+						<tr>
+							<td>Supply pressure has declined.</td>
+							<td>Check the bending or clogging in the water supply pipe.</td>
+						</tr>
+						<tr>
+							<td>Foreign matter in the inline filter</td>
+							<td>Replace the mesh filter inside the inline filter (see Section 5-6 in Chapter F).</td>
+						</tr>
+						<tr>
+							<td rowspan="2">The error occurs even when the wheel coolant water flow rate has already reached the predefined flow rate.</td>
+							<td>The flow rate sensor in the flow rate controller is defective.</td>
+							<td>Replace the flow rate controller.</td>
+						</tr>
+						<tr>
+							<td>The line in the flow rate sensor is broken.</td>
+							<td>Contact your nearest DISCO Service Office.</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>Recovery</h4></th>
+				<td width="500">(1) Cancel the alarm.<br/>(2) Press the &lt;Sensor&gt; button to call up the SENSOR STATUS screen.<br/>(3) Make sure that the flow rate of "SHOWER" on the &lt;WATER&gt; Page.<br/>(4) Turn ON the wheel coolant water and resumes operation.</td>
+			</tr>
+		</table>
+	</body>
+</html>

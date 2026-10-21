@@ -1,0 +1,73 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=GEM.SDM
+
+%%6 SetMinPanel
+SSET UPER_MENU_SDF MENU00.SDF
+SSET GEMMODE_PRIV GEM.SDF
+
+?if NCMP #InitCommState 1
+NSET #SECS_EDIT 1
+?else
+NSET #SECS_EDIT 0
+?endif
+
+@MAIN
+ENABLE  *01,*02,*03,*04,*05,*06,*07,*08,*09
+DISABLE *0A,*0B,*10
+
+ENABLE	*13,*16
+DISABLE	*11,*12,*14,*15,*17,*18,*19,*20
+
+ENABLE  *54
+DISABLE *55,*56
+ENABLE ENT
+
+! „ª„ª„ª„ª„ª„ª„ª„ª„ª„ª JAPANESE „ª„ª„ª„ª„ª„ª„ª„ª„ª„ª
+! „ª„ª„ª„ª„ª„ª„ª„ª„ª„ª CHINESE  „ª„ª„ª„ª„ª„ª„ª„ª„ª„ª
+! „ª„ª„ª„ª„ª„ª„ª„ª„ª„ª ENGLISH  „ª„ª„ª„ª„ª„ª„ª„ª„ª„ª
+!
+!	c•ûŒüF1005
+!	‰¡•ûŒüF508
+!
+
+@FIELD.COMMON
+^L00,,  5,  0,1260,  40,"GEM Option",FONT4,1,$TITLE_C,5,$TITLE_BACK_C	
+
+! _ALARM_S6F11
+^F03,,100, 50, 480, 120,"AlarmID Setting"
+
+^L01,^F03,120, 80, 250,  20,"Auto renewal",
+^C01,^L01,370, 75, 160, 200,ALARM_S6F11[0],N,,*,,25,,,,#SECS_EDIT,
+^D01,^C01,"ENABLE",1
+^D02,^C01,"DISABLE",0
+
+! _ALARM_S6F11
+^L02,^L01,120,115, 250,  20,"AlarmID Offset",
+^C02,^L02,370,110, 160, 200,IS_OFFSET[0],N,,*,,25,,,,#SECS_EDIT,
+^D01,^C02,"ENABLE",1
+^D02,^C02,"DISABLE",0
+
+! Button
+!^B11,^F02,872, 20,134, 70,"Start",FONT7
+!^B12,^F02,872,100,134, 70,"Stop",FONT7
+!^B13,^F02,872,180,134, 70,"",FONT7
+!^B14,^F02,872,260,134, 70,"",FONT7
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+
+@FKEY
+! „ª„ª„ª„ª„ª„ª„ª„ª„ª„ª FKEY     „ª„ª„ª„ª„ª„ª„ª„ª„ª„ª
+^*54,MENU $GEM_PRIV
+^ENT,DLLNORTN GemFunc BackupGem300State,%%0 SecsParaSet,UPDATE_VM,%%1 DmWrite "$ENV_DATA GEM DAT $ENV_DDF GEM DDF", DLLNORTN GEMini GEMini W COMM, NCMP #InitCommState 1 && DLLNORTN GemFunc Gem300PortInit, MENU GEM_OPTION.SDF || DLLNORTN GemFunc GEM300Operation Disable
+
+
+^B15,=^ENT
+^B16,=^*54
+
+@END

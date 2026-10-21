@@ -1,0 +1,55 @@
+! Created with toSDsfm(ver.1.00)
+! _PB_BC >>>>> New File
+@INIT
+SCRNTYPE=MENUKEY
+!
+!ボタンのみ記述する事
+!
+!	＜制限＞
+!	ボタン  ：１０
+!	フレーム：１
+!
+@FIELD
+^F01,,   5,   0,1260, 174,,FONT1
+^F02,,1105,   0, 160, 174,,FONT1
+
+!F1
+^B01,^F01,  58,  15, 134,  70,"",,
+!F2
+^B02,^F01, 228,  15, 134,  70,"",,
+!F3
+^B03,^F01, 398,  15, 134,  70,"",,
+!F4
+^B04,^F01, 568,  15, 134,  70,"",,
+!F5
+^B05,^F01, 738,  15, 134,  70,"",,
+^B101,^F1, 908,  15, 134,  70,"",FONT7
+!F6
+^B06,^F01,  58,  90, 134,  70,"",,
+!F7,Light
+^B07,^F01, 228,  90, 134,  70,"",,20560,1007
+!F8,Focus
+^B08,^F01, 398,  90, 134,  70,"",,20460,1008
+!F9,Board_Info
+^B09,^F01, 568,  90, 134,  70,"Board_Info",,21560,1009
+!F10,HELP
+^B10,^F01, 738,  90, 134,  70,"",,31700,1010
+^B102,^F1, 908,  90, 134,  70,"",FONT7
+
+@FKEY
+!普通に押すとLIGHT.SDFへ 長押しで自動光量 自動光量中に押すと自動光量モード切替
+?if NCMP #IS_FULLAUTO[0] 0
+^*07,NCMP #AUTO_L_FLAG 0 && %%0 KeepDown "" "LIGHT AUTO" "W=2", MENU LIGHT.SDF || NSET AUTO_L_FLAG 2
+?else
+^*07,NCMP #AUTO_L_FLAG 0 && %%0 KeepDown "" "LIGHT AUTO" "W=0", MENU LIGHT.SDF || NSET AUTO_L_FLAG 2
+?endif
+^*08,%%0 KeepDown "" "FOCUS SUPER 50000 #FOCUS_LONG" "W=0", MENU FOCUS.SDF
+^*09,MENU PBBC_INFO.SDF
+^*10,MENU READBARCODE_ON_CT_HELP.SDF
+
+^B07D,=^*07
+^B08D,=^*08
+^B09,=^*09
+^B10,=^*10
+@END
+

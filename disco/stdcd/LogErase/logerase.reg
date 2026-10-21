@@ -1,0 +1,6 @@
+REGEDIT4
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Disco\LogDBDlg]
+"DaoErrorNo"=dword:00000000
+"PreCompact"=dword:00000000
+

@@ -1,0 +1,54 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>E0018: Spindle cooling water flow error.<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>What was detected</h4></th>
+				<td width="500">A signal input was received by the flow rate sensor due to insufficient flow rate of the spindle coolant water (the rate should normally be 1.0 L/min or higher).</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>During what operation it occurred</h4></th>
+				<td width="500">At any time.</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>State after detection</h4></th>
+				<td width="500">The Z-axis retreats to the upper end. The spindle stops rotation. The X-axis returns to a location beneath the microscope. The Y- and θ-axes decelerate and stop. The supply of wheel coolant water stops.</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>What to do</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">Phenomenon</th>
+							<th width="150">Probable causes</th>
+							<th width="150">Remedy</th>
+						</tr>
+						<tr>
+							<td>The error occurs when the flow rate is lower than 1.0 L/min.</td>
+							<td>The spindle coolant supply pressure is too low.</td>
+							<td>Check that the spindle coolant water piping is not bent or clogged.</td>
+						</tr>
+						<tr>
+							<td rowspan="2">The error occurs when the flow rate is 1.0 L/min higher.</td>
+							<td>The flow rate sensor is defective.</td>
+							<td>Replace the sensor.</td>
+						</tr>
+						<tr>
+							<td>The flow rate sensor line is broken.</td>
+							<td>Contact your nearest DISCO Service Office.</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>Recovery</h4></th>
+				<td width="500">(1) Cancel the alarm.<br/>(2) Make sure that the flow rate of the spindle coolant water is 1.0 L/min or higher.<br/>(3) Resume the operation.</td>
+			</tr>
+		</table>
+	</body>
+</html>

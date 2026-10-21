@@ -1,0 +1,22 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=MENUKEY
+!
+@FIELD
+^L1,,   5,  1, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L2,,   5,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L3,,1105,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L4,,1265,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L5,,   5,170, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+
+!F6:
+^B06,^F1,  58,  90, 134,  70,"",FONT0,25206,1006
+
+! ‚±‚±‚É’Ç‰Áƒ{ƒ^ƒ“
+!
+@FKEY
+^*06,NSET FROM_BSEL 1,SSET SDFUSEDBLD $PRESENT_SDF,MENU USEDBLD_BN.SDF
+
+^B06,=^*06
+
+@END

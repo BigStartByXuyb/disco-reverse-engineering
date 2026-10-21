@@ -1,0 +1,21 @@
+[GEM300_PROPERTY]
+BypassReadID = "False"
+SetUpName = "unknown"
+CJWaitForSlotMapVerification = "True"
+SubstrateReaderEnabled = "False"
+
+[GEM300_OPT_PROPERTY]
+PRJobQueueSpaceMax = 30
+CJQueueSpaceMax = 1
+DefaultCapacity = 13
+AutoCarrierAttrUpdate = "True"
+DisableNeedsProcess = "False"
+DisableSlotOccupied = "False"
+CJDeleteTrigger = "CARRIER_DELETE"
+PJDeleteTrigger = "CARRIER_DELETE"
+UseObjIDForObjSpec = "True"
+CreateCarrierAtPort = "False"
+CarrierSubstLocDelimiter = "_"
+
+[GEM300_SYS_PROPERTY]
+Gem300EvtQueMax = 200

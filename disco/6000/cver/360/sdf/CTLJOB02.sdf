@@ -1,0 +1,91 @@
+! Created with toSDsfm(ver.1.00)
+!*******************************************************************************
+!*
+!* FILE NAME : CTLJOB02.SDF
+!*
+!*	■[コントロールジョブ／プロセスジョブ 関連画面] コントロール・ジョブ／編集画面
+!*
+!*		◎更新履歴◎
+!*		 [日付]				[名前]				[理由]
+!*		------------------------------------------------------------------------
+!*		　2009/10/27		 m.kitahira			 新規作成
+!*		------------------------------------------------------------------------
+!*
+!*******************************************************************************
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+
+INCLUDE=CJPJMENU.inc
+INCLUDE=$INC_ALL_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+
+@MAIN
+DISABLE *01,*02,*03,*04,*05,*06,*07,*08,*09,*10
+DISABLE	*11,*12,*13,*14,*15,*16,*17,*18,*19,*20
+
+ENABLE  *21,*22,*29,*30
+DISABLE *23,*24,*25,*26,*27,*28
+ENABLE  *37,*38
+DISABLE *31,*32,*33,*34,*35,*36,*39,*40
+DISABLE	*41,*42,*43,*44
+
+DISABLE  *54,*55,*56
+DISABLE ENT
+
+@FIELD.JAPANESE
+
+@FIELD.S_CHINESE
+
+@FIELD.T_CHINESE
+
+@FIELD
+
+@FIELD.COMMON
+!****************************
+!* Frame
+!****************************
+^L00,,  5,  0,1260,  40,"Control Job Edit",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!****************************
+!* Label & List
+!****************************
+^L01,^F01,105,115,  63,  25," No."					,FONT1,0,"NWH",4,"RGB",0,,,,0,0,160
+^L02,^L01,170,115, 153,  25," Date"					,FONT1,0,"NWH",4,"RGB",0,,,,0,0,160
+^L03,^L02,325,115, 745,  25," CtrlJobID"				,FONT1,0,"NWH",4,"RGB",0,,,,0,0,160
+^A01,,105,140, 965, 380,$ListFilePath:5			,$LISTFILE_CJ_C_FILE:5,3,L_CtrlJobID:5,3,FONT19,25,1,10,25,01100,UPDATE_VM
+
+!****************************
+!* Button
+!****************************
+!Refresh
+^B20,^F01,945, 55, 110,  50,"Refresh"					,FONT1,,,,#F_BTN_CJRefresh:5
+
+^F02,,110,520, 440,  80,""
+!New
+^B21,^F02,123,540, 110,  50, "New"					,FONT1,,,,
+!Edit
+^B22,^B21,248,540, 110,  50,"Edit"					,FONT1,,,,
+!Delete
+^B23,^B22,428,540, 110,  50,"Delete"					,FONT1,,,,
+
+
+
+@FKEY
+!Refresh
+^B20,UPDATE_VM, KEYSIMW ^N610
+
+!Newﾎﾞﾀﾝ
+^B21, %%10 CreateCJFileDelete $CJPJEDITFOLDER:5 $LISTFILE_CJ_PJSEL:5,%%10 CreateCJFileDelete $CJPJEDITFOLDER:5 $LISTFILE_CJ_PE:5,KEYSIMW ^N631 && KEYSIMW ^N505, NSET CJ_NEW_EDIT_F:5 1,MENU CTLJOB021.SDF
+
+!Editﾎﾞﾀﾝ
+^B22,SNCP $L_CtrlJobID:5 "" && %%10 CreateCJEdit $ENV_CJ:5 $L_CtrlJobID:5,READ_VMTEXT,KEYSIMW ^N631 , KEYSIMW ^N505, NSET CJ_NEW_EDIT_F:5 0,MENU CTLJOB021.SDF
+
+!Deleteﾎﾞﾀﾝ
+^B23,%%10 FileDelete $ENV_CJ:5 $L_CtrlJobID:5 "CJ" || UPDATE_VM , KEYSIMW ^N610
+
+
+@LOOP
+
+@END

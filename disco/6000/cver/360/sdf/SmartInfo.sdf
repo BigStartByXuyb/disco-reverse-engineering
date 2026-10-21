@@ -1,0 +1,130 @@
+! Created with toSDsfm(ver.1.00)
+
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=BASIC.SDM
+INCLUDE=$INC_DIR_ALL_DIS:1
+INCLUDE=$INC_INDEX_ENA:1
+INCLUDE=$INC_SDS_DIS:1
+
+@MAIN
+DISABLE *0A,*0B
+DISABLE *01,*02,*03,*04,*05,*06,*07,*08,*09,*10
+
+ENABLE  *54
+DISABLE *55,*56
+DISABLE ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"S.M.A.R.T 情報",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"S.M.A.R.T Information",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"S.M.A.R.T Information",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"S.M.A.R.T Information",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD
+^L00,,  5,  0,1260,  40,"S.M.A.R.T Information",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+! FN_RAID >>>>>
+?if SCMP $OP_RAID YES
+^F03,^F01, 90, 40,1000, 310,"Disk 1",
+^F04,^F01, 90,355,1000, 310,"Disk 2",
+?endif
+! FN_RAID <<<<<
+
+^T01,^F01,100, 60, 345,  25,SMART_ID_MODEL,S,,*,2,,,
+^T02,^T01,100, 90, 345,  25,SMART_ID_FRMREV,S,,*,2,,,
+^T03,^T02,100,120, 345,  25,SMART_ID_SERIALNUM,S,,*,2,,,
+
+
+!グリッドの設定
+! FN_RAID >>>>>
+?if SCMP $OP_RAID YES
+^G01,^F01,480, 60,588,280, 30, 2,COL,100,
+?else
+^G01,^F01,480, 60,588,490, 30, 2,COL,100,
+?endif
+! FN_RAID <<<<<
+!表題の設定
+^X01,^G01,ROW,"No   1","No   2","No   3","No   4","No   5","No   6","No   7","No   8","No   9","No  10"
+^X02,^G01,ROW,"No  11","No  12","No  13","No  14","No  15","No  16","No  17","No  18","No  19","No  20"
+^X03,^G01,ROW,"No  21","No  22","No  23","No  24","No  25","No  26","No  27","No  28","No  29","No  30"
+^X04,^G01,COL,"ID","Information"
+^X05,^G01,WIDTH,2000,2000,4000
+^X06,^G01,HIGH,	400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,
+
+!入力データ
+^R01,^G01,SMART_ATTRI_ID,S,,*,
+^R02,^G01,SMART_ATTRI_INFO,S,,*,
+
+! FN_RAID >>>>>
+?if SCMP $OP_RAID YES
+^T11,^F01,100,375, 345,  25,SMART_ID_MODEL[1],S,,*,2,,,
+^T12,^T11,100,405, 345,  25,SMART_ID_FRMREV[1],S,,*,2,,,
+^T13,^T12,100,435, 345,  25,SMART_ID_SERIALNUM[1],S,,*,2,,,
+
+!グリッドの設定
+^G11,^F01,480,375,588,280, 30, 2,COL,100,
+!表題の設定
+^X11,^G11,ROW,"No   1","No   2","No   3","No   4","No   5","No   6","No   7","No   8","No   9","No  10"
+^X12,^G11,ROW,"No  11","No  12","No  13","No  14","No  15","No  16","No  17","No  18","No  19","No  20"
+^X13,^G11,ROW,"No  21","No  22","No  23","No  24","No  25","No  26","No  27","No  28","No  29","No  30"
+^X14,^G11,COL,"ID","Information"
+^X15,^G11,WIDTH,2000,2000,4000
+^X16,^G11,HIGH,	400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,400,
+
+!入力データ
+^R11,^G11,SMART_ATTRI_ID1,S,,*,
+^R12,^G11,SMART_ATTRI_INFO1,S,,*,
+?endif
+! FN_RAID <<<<<
+
+!^B11,^F02,872, 20,134, 70,"",FONT7,1211
+!^B12,^F02,872,100,134, 70,"",FONT7,1212
+!^B13,^F02,872,180,134, 70,"",FONT7,1213
+!^B14,^F02,872,260,134, 70,"",FONT7,1214
+!^B15,^F02,872,340,134, 70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+@FKEY
+!^*01,
+!^*02,
+!^*03,
+!^*04,
+!^*05,
+!^*06,
+!^*07,
+!^*08,
+!^*09,
+!^*10,
+^*54,MENU HardDisk.SDF
+
+^B01,=^*01
+^B02,=^*02
+^B03,=^*03
+^B04,=^*04
+^B05,=^*05
+^B06,=^*06
+^B07,=^*07
+^B08,=^*08
+^B09,=^*09
+^B10,=^*10
+
+^B11,
+^B12,
+^B13,
+^B14,
+^B15,
+^B16,=^*54
+
+@END

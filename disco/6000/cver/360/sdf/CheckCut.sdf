@@ -1,0 +1,289 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=CheckCut.SDM
+INCLUDE=$INC_INDEX_THETA_ENA:1
+INCLUDE=$INC_INDEX_JOG_ENA:1
+INCLUDE=$INC_INDEX_CST_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+%%5 CmdToIPU "wndset SHOW_NOTGRI",%%5 CmdToIPU "wndsize -1"
+NCMP #KC_LIVESTOP 0 && %%4 Disp "M2" || %%5 CmdToIPU "livestop hide"
+!	%%5 CmdToIPU "DISPLAY 0 0 1",%%5 drawHairLine "2 C"
+NCMP #TMP_CT_W_CURTAIN_OK 1 && %%0 RunProc "WATER ON m" || %%0 RunProc "WATER ON cm"
+?if NCMP #KC_READ_ONLY 1
+?else
+NSET COMMENT 102
+?endif
+%%0 KerfLight "W KC_DIR_MAE KC_OBL_MAE KC_OBL_XY_MAE"	!尰嵼偺岝検傪僶僢僋傾僢僾
+!_OP_IR >>>
+?if SCMP $OP_IR YES
+?if NCMP #LCL_KCG_FROM 3
+?else
+%%0 KerfGamma "LW MAE"
+NSET LCL_KCG_FROM 3
+?endif
+?endif
+!_OP_IR <<<
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE	*07,*08
+DISABLE *01,*02,*03,*04,*05,*06,*09,*10
+
+ENABLE	*11,*13,*16,*17,*18
+DISABLE	*12,*14,*15,*19,*20
+
+ENABLE	*54,*55,*56,ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"僇僢僩嵪傒僠僃僢僋梡僨乕僞",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!-----	尰岝検	-----
+^L01,^F01,1115,135, 160,  20,"尰岝検(%)",FONT1
+^L02,^L01,1120,160,  40,  20,"棊幩",FONT1,,,4
+^L03,^L02,1120,190,  40,  20,"幬岝",FONT1,,,4
+?if NCMP #OBL_XY 1
+^L04,^L03,1170,220,  90,  20,"曽岦",FONT1,,,4
+?else
+?endif
+
+^F02,^L01,660, 50, 375, 160,"僇僢僩嵪傒僠僃僢僋僨乕僞",
+^L05,^F02,720, 80, 225,  40,"僇僢僩嵪傒僠僃僢僋梡僨乕僞",
+^L06,^F02,675,125,  75,  20,"岝検"
+^L07,^L06,755,125,  45,  20,"棊幩 ",FONT0,,,3
+^L08,^L06,885,125,  45,  20,"幬岝 ",FONT0,,,3
+?if NCMP #OBL_XY 1
+^L09,^L08,845,155,  90,  20,"曽岦 ",FONT0,,,3
+?else
+?endif
+^L10,^L06,675,185, 110,  20,"僇乕僼揰悢",
+!^L65,^F05,495,170,100,  20,"僇乕僼暆(忋尷)",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,251,211
+!^L66,^F05,495,200,100,  20,"     (壓尷)",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,251,211
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"已切割检测数据",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!-----	尰岝検	-----
+^L01,^F01,1115,135, 160,  20,"目前光量(%)",FONT1
+^L02,^L01,1120,160,  40,  20,"直射 ",FONT1,,,4
+^L03,^L02,1120,190,  40,  20,"斜射 ",FONT1,,,4
+?if NCMP #OBL_XY 1
+^L04,^L03,1170,220,  90,  20,"方向",FONT1,,,4
+?else
+?endif
+
+^F02,^L01,660, 50, 375, 160,"已切割检测数据",
+^L05,^F02,720, 80, 225,  40,"已切割检测用数据",
+^L06,^F02,675,125,  75,  20,"光量"
+^L07,^L06,755,125,  45,  20,"直射 ",FONT0,,,3
+^L08,^L06,885,125,  45,  20,"斜射 ",FONT0,,,3
+?if NCMP #OBL_XY 1
+^L09,^L08,845,155,  90,  20,"方向",FONT0,,,3
+?else
+?endif
+^L10,^L06,675,185, 110,  20,"刀痕点数",
+!^L65,"刀痕宽度(上限)",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,251,211
+!^L66,"        (下限)",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,251,211
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"ち澄浪代ノ计沮",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!-----	尰岝検	-----
+^L01,^F01,1115,135, 160,  20,"ヘ玡秖(%)",FONT1
+^L02,^L01,1120,160,  40,  20,"甮 ",FONT1,,,4
+^L03,^L02,1120,190,  40,  20,"弊甮 ",FONT1,,,4
+?if NCMP #OBL_XY 1
+^L04,^L03,1170,220,  90,  20,"よ",FONT1,,,4
+?else
+?endif
+
+^F02,^L01,660, 50, 375, 160,"ち澄浪计沮",
+^L05,^F02,720, 80, 225,  40,"ち澄浪代ノ计沮",
+^L06,^F02,675,125,  75,  20,"秖"
+^L07,^L06,755,125,  45,  20,"甮 ",FONT0,,,3
+^L08,^L06,885,125,  45,  20,"弊甮 ",FONT0,,,3
+?if NCMP #OBL_XY 1
+^L09,^L08,845,155,  90,  20,"よ",FONT0,,,3
+?else
+?endif
+^L10,^L06,675,185, 110,  20,"勃瞯",
+!^L65,"勃糴()",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,251,211
+!^L66,"        ()",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,251,211
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"目泼 肯丰 眉农侩 单捞磐",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!-----	尰岝検	-----
+^L01,^F01,1115,135, 160,  20,"泅犁堡樊(%)",FONT1
+^L02,^L01,1120,160,  40,  20,"倡荤 ",FONT1,,,4
+^L03,^L02,1120,190,  40,  20,"荤堡 ",FONT1,,,4
+?if NCMP #OBL_XY 1
+^L04,^L03,1170,220,  90,  20,"规氢",FONT1,,,4
+?else
+?endif
+
+^F02,^L01,660, 50, 375, 160,"目泼 肯丰 眉农 单捞磐",
+^L05,^F02,720, 80, 225,  40,"目泼 肯丰 眉农 单捞磐",
+^L06,^F02,675,125,  75,  20,"堡樊"
+^L07,^L06,755,125,  45,  20,"倡荤 ",FONT0,,,3
+^L08,^L06,885,125,  45,  20,"荤堡 ",FONT0,,,3
+?if NCMP #OBL_XY 1
+^L09,^L08,845,155,  90,  20,"规氢",FONT0,,,3
+?else
+?endif
+^L10,^L06,675,185, 110,  20,"目橇 痢荐",
+!^L65,"目橇 气(惑茄)",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,251,211
+!^L66,"     (窍茄)",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,251,211
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Cut work check when alignment",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!-----	尰岝検	-----
+^L01,^F01,1115,135, 160,  20,"Current light(%)",FONT1
+^L02,^L01,1120,160,  40,  20,"Dir ",FONT1,,,4
+^L03,^L02,1120,190,  40,  20,"Obl ",FONT1,,,4
+?if NCMP #OBL_XY 1
+^L04,^L03,1170,220,  90,  20,"Direction ",FONT1,,,4
+?else
+?endif
+
+^F02,^L01,660, 50, 375, 160,"Cut work check when alignment",
+^L05,^F02,720, 80, 225,  40,"Cut work check data",
+^L06,^F02,675,125,  75,  20,"Light level"
+^L07,^L06,755,125,  45,  20,"Dir ",FONT0,,,3
+^L08,^L06,885,125,  45,  20,"Obl ",FONT0,,,3
+?if NCMP #OBL_XY 1
+^L09,^L08,845,155,  90,  20,"Direction ",FONT0,,,3
+?else
+?endif
+^L10,^L06,675,185, 110,  20,"Kerf score",
+!^L65,"Kerf width(MAX)",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,251,211
+!^L66,"          (MIN)",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,251,211
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!IPU榞忋曈,嵍曈,壓曈,塃曈
+^L70,, 91, 50,  562,    9,"",,0,,,"NBK"
+^L71,^L70, 91, 50,   25,  498,"",,0,,,"NBK"
+^L72,^L70, 91,539,  562,    9,"",,0,,,"NBK"
+^L73,^L70,628, 50,   25,  498,"",,0,,,"NBK"
+
+!Start
+^B11,^F01,1118, 50, 134,  70,"",FONT7,1211
+!Enter
+?if NCMP #KC_READ_ONLY 1
+?else
+^B15,^F01,1118,518, 134,  70,"",FONT7,1215
+?endif
+!Exit
+^B16,^F01,1118,596, 134,  70,"",FONT7,1216
+
+!-----	尰岝検	-----
+^T01,^L02,1165,160,  40,  25,ALU_DIR_NOW, N ,3,*,2,,RYL,,,FONT1
+^T02,^L03,1165,190,  40,  25,ALU_OBL_NOW, N ,3,*,2,,RYL,,,FONT1
+?if NCMP #OBL_XY 1
+^T03,^L04,1125,220,  40,  25,S_OBL_LED_XY,S,3,*,22,,,,,FONT1
+?else
+?endif
+
+?if NCMP #KC_READ_ONLY 1
+?else
+!-------(棊幩丒幬岝儃僞儞)---------------------
+^B21,^F02,1118,295,  65,  32,"",,25118,	! 棊幩 + 5
+^B22,^B21,1118,330,  65,  32,"",,25117,	! 棊幩 + 1
+^B23,^B22,1118,365,  65,  32,"",,25119,	! 棊幩 - 1
+^B24,^B23,1118,400,  65,  32,"",,25120,	! 棊幩 - 5
+
+^B25,^B21,1188,295,  65,  32,"",,25122,	! 幬岝 + 5
+^B26,^B25,1188,330,  65,  32,"",,25121,	! 幬岝 + 1
+^B27,^B26,1188,365,  65,  32,"",,25123,	! 幬岝 - 1
+^B28,^B27,1188,400,  65,  32,"",,25124,	! 幬岝 - 5
+!----------------------------------------------
+?endif
+
+!----攚宨-------
+!^I01,^F01, 535,23,200,400,"C:\disco\6000\CVER\360\img\BGCol_Recognision_Recovery.bmp"
+
+!^F02,"僇僢僩嵪傒僠僃僢僋僨乕僞",
+?if NCMP #KC_READ_ONLY 1
+^K01,^F02,675, 70, 225,  40,"",CUT_CHK_DATA:0,S,"YES","NO",,2,,
+?else
+^K01,^F02,675, 70, 225,  40,"",CUT_CHK_DATA:0,S,"YES","NO",,,,
+?endif
+
+!^L07,"棊幩"
+^T04,^L07,800,120,  55,  25,KC_DIR_MAE:0,N,3,*,#KC_READ_ONLY,,RYL,GE=0,LE=100,
+^L11,^T04,860,125,  20,  20,"%",
+!^L08,"幬岝"
+^T05,^L08,930,120,  55,  25,KC_OBL_MAE:0,N,3,*,#KC_READ_ONLY,,RYL,GE=0,LE=100,
+^L12,^T05,990,125,  20,  20,"%",
+?if NCMP #OBL_XY 1
+^C09,^L09,935,150,  90,  90,KC_OBL_XY_MAE:0,N, 9 ,*,FONT1,20,,,,#KC_READ_ONLY
+^D01,^C09,"XY",0
+^D02,^C09,"X",1
+^D03,^C09,"Y",2
+?else
+?endif
+
+!^L10,"僇乕僼揰悢"
+^T06,^L10,785,180,  90,  25,KC_PNT_MAE:0,N,2,*,#KC_READ_ONLY,,RYL,GE=0,,
+^L13,^T06,880,185,  25,  20,"%",
+!!^L65,^F01, 480, 160, 100,  20,"僇乕僼暆(忋尷)"
+!^T09,^F05, 630, 155,  80,  25,KC_MAX_MAE:0,N,7.3,MM,,,RYL,GE=0,,
+!^L09,^F05, 715, 160,  40,  15,MM[0]:0,
+!!^L66,^F01, 480, 190, 100,  20,"     (壓尷)",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,251,211
+!^T06,^F05, 630, 185,  80,  25,KC_MIN_MAE:0,N,7.3,MM,,,RYL,GE=0,,
+!^L10,^F05,715,190, 40, 15,MM[0]:0,FONT0,0,"RGB",1,"RGB",0,0,0,0,254,251,211
+
+
+@FKEY
+!_OP_IR >>>
+! _OP_IR_KCTEACH >>>>>
+! 尰忬偙偺夋柺偱僇僢僩嵪傒僠僃僢僋偼幚峴偱偒側偄偱偡偑丄傕偟傗傞側傜廔傢偭偨偁偲偡偖KerfGamma R偟偰栠偡傛偆偵偟偰偔偩偝偄
+! 僨僶僀僗僨乕僞傊偺曐懚偼岝検挷惍夋柺偱傗傞傛偆偵偟偨偺偱偙偙偺張棟偑偄傜側偔側傝傑偟偨
+!?if SCMP $OP_IR YES
+!^*54,%%0 KerfLight "R  KC_DIR_MAE KC_OBL_MAE KC_OBL_XY_MAE" , %%0 KerfGamma "R MAE",%%5 CmdToIPU "DISPLAY 0 0 1",%%5 drawHairLine "2 C",NSET DTWICE_COM 0,MENU STOP.SDF
+!^*56,%%0 KerfLight "R KC_DIR_MAE KC_OBL_MAE KC_OBL_XY_MAE",%%0 Err,%%0 Initial, %%0 KerfGamma "R MAE",%%0 OnStartChk "STOP",%%0 RunCmd "DISP CAMERA HI",NSET DTWICE_COM 0,NSET START_STOP 1
+!?if NCMP #KC_READ_ONLY 1
+!^ENT,
+!?else
+!^ENT,UPDATE_VM,%%0 KerfLight "W KC_DIR_MAE KC_OBL_MAE KC_OBL_XY_MAE",%%0 KerfGamma "SW MAE",%%2 DevWriteCut 0,SECSEVT 72
+!?endif
+!?else
+^*54,%%0 KerfLight "R  KC_DIR_MAE KC_OBL_MAE KC_OBL_XY_MAE" ,%%5 CmdToIPU "DISPLAY 0 0 1",%%5 drawHairLine "2 C",NSET DTWICE_COM 0,MENU STOP.SDF
+^*56,%%0 KerfLight "R KC_DIR_MAE KC_OBL_MAE KC_OBL_XY_MAE",%%0 Err,%%0 Initial,%%0 OnStartChk "STOP",%%0 RunCmd "DISP CAMERA HI",NSET DTWICE_COM 0,NSET START_STOP 1
+?if NCMP #KC_READ_ONLY 1
+^ENT,
+?else
+^ENT,UPDATE_VM,%%0 KerfLight "W KC_DIR_MAE KC_OBL_MAE KC_OBL_XY_MAE",%%2 DevWriteCut 0,SECSEVT 72
+?endif
+!?endif
+! _OP_IR_KCTEACH <<<<<
+!_OP_IR <<<
+
+?if NCMP #KC_READ_ONLY 1
+?else
+^B15,=^ENT
+?endif
+^B16,=^*54
+^B11,=^*56
+
+?if NCMP #KC_READ_ONLY 1
+?else
+^B21,NCMP #AUTO_L_FLAG 0,%%0 WMAuto "LIGHT MANUAL +5D",%%0 KerfLight "S_D KC_DIR_MAE KC_OBL_MAE KC_OBL_XY_MAE",TEXTUP $KERF_TEXT,TEXTUP ^T01
+^B22,NCMP #AUTO_L_FLAG 0,%%0 WMAuto "LIGHT MANUAL +1D",%%0 KerfLight "S_D KC_DIR_MAE KC_OBL_MAE KC_OBL_XY_MAE",TEXTUP $KERF_TEXT,TEXTUP ^T01
+^B23,NCMP #AUTO_L_FLAG 0,%%0 WMAuto "LIGHT MANUAL -1D",%%0 KerfLight "S_D KC_DIR_MAE KC_OBL_MAE KC_OBL_XY_MAE",TEXTUP $KERF_TEXT,TEXTUP ^T01
+^B24,NCMP #AUTO_L_FLAG 0,%%0 WMAuto "LIGHT MANUAL -5D",%%0 KerfLight "S_D KC_DIR_MAE KC_OBL_MAE KC_OBL_XY_MAE",TEXTUP $KERF_TEXT,TEXTUP ^T01
+^B25,NCMP #AUTO_L_FLAG 0,%%0 WMAuto "LIGHT MANUAL +5O",%%0 KerfLight "S_O KC_DIR_MAE KC_OBL_MAE KC_OBL_XY_MAE",TEXTUP $KERF_TEXT,TEXTUP ^T02,DISP_CMB $KERF_CMB
+^B26,NCMP #AUTO_L_FLAG 0,%%0 WMAuto "LIGHT MANUAL +1O",%%0 KerfLight "S_O KC_DIR_MAE KC_OBL_MAE KC_OBL_XY_MAE",TEXTUP $KERF_TEXT,TEXTUP ^T02,DISP_CMB $KERF_CMB
+^B27,NCMP #AUTO_L_FLAG 0,%%0 WMAuto "LIGHT MANUAL -1O",%%0 KerfLight "S_O KC_DIR_MAE KC_OBL_MAE KC_OBL_XY_MAE",TEXTUP $KERF_TEXT,TEXTUP ^T02,DISP_CMB $KERF_CMB
+^B28,NCMP #AUTO_L_FLAG 0,%%0 WMAuto "LIGHT MANUAL -5O",%%0 KerfLight "S_O KC_DIR_MAE KC_OBL_MAE KC_OBL_XY_MAE",TEXTUP $KERF_TEXT,TEXTUP ^T02,DISP_CMB $KERF_CMB
+?endif
+
+@LOOP
+NCMP #AUTO_FLAG 0 ,NCMP #AUTO_CT_FLAG 0 , %%0 KerfLight "R KC_DIR_MAE KC_OBL_MAE KC_OBL_XY_MAE",MENU $BACKSDF
+NNCP #CT_STAT 3 && %%0 KerfLight "R KC_DIR_MAE KC_OBL_MAE KC_OBL_XY_MAE",MENU $STOPBAK
+
+@END

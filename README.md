@@ -1,52 +1,92 @@
 # disco-reverse-engineering
 
-DISCO DFD6363 划片机控制软件的**离线运行研究**：环境体检、自愈式启动器、"事件桩"补缺、文件格式分析与逆向笔记。
+**DISCO DFD6363 划片机控制软件的完整离线运行包**：程序本体 + 离线改造副本 + 自愈式启动器 + 逆向笔记。
 
-> ⚠️ **本仓库不包含任何 DISCO 原版程序、数据文件或反汇编产物。**
-> 全部脚本为原创，配合**合法持有**的离线副本使用；仅供内部学习与研究。
+> 🔒 **私有仓 / 仅限内部使用。** 含厂商软件本体与同事的离线改造副本，**不要公开、不要外传**。
+> 配套的离线运行方法、环境诊断脚本与逆向结论为本仓原创。
 
 ![主菜单](docs/img/main-menu.png)
 
-## 背景
-
-同事做了一套"离线查看版"（改造了若干 exe/dll，绕开整机硬件链）。把它部署到一台新电脑时，
-卡在**启动器的环境检查**上——报错只给结果不给原因。本仓库是我们针对这件事做的三样东西：
-
-1. **环境预检**（一次列全、每项标"能不能自动修"）
-2. **自愈式启动器**（能装的自动装、装不了的报清楚，不早退）
-3. **事件桩**（绕过一个缺失组件的取证与方案）
-
-成果：在一台**没有装 x86 Access Database Engine、也无法安装它**的机器上，
-离线版照常跑到中文主菜单（见上图），只损失"履歴/日志数据库"一个功能。
-
-## 快速开始
+## 一条命令跑起来
 
 ```powershell
-# ① 体检（只读，10 项一次列全，每项标 ✓通过/可自动修/阻塞/仅报告）
-powershell -NoProfile -ExecutionPolicy Bypass -File tools\offline-launcher\Check-DiscoEnv.ps1
+# ① 部署到 C:\Disco（约 320 MB / 4200 个文件）
+powershell -NoProfile -ExecutionPolicy Bypass -File setup.ps1
 
-# ② 启动（自愈式：先修后起；ACE 缺失时自动走"事件桩"路线并告知代价）
+# ② 启动（自愈式：先环境预检，能修的自动修，缺的说清楚，然后启动）
 powershell -NoProfile -ExecutionPolicy Bypass -File tools\offline-launcher\Start-Disco.ps1
 
-# ③ 停止（先停软件，再收事件桩，带复核）
+# ③ 停止
 powershell -NoProfile -ExecutionPolicy Bypass -File tools\offline-launcher\Stop-Disco.ps1
 ```
 
-前提：离线副本位于 `C:\Disco`（配置与部分二进制写死了绝对路径），且 `C:\temp` 存在。
+**为什么必须是 `C:\Disco`**：离线版的配置与部分二进制里写死了绝对路径。换盘符、或套成
+`C:\Disco\Disco`，都会起不来。`setup.ps1` 就是干这件事的。
+
+## 仓库里有什么
+
+```
+disco/                       ← 完整安装树（部署到 C:\Disco）
+  6000/cver/360/             ← 程序本体
+    bin/                     ← 可执行与 DLL（含 *_offline.exe 改造副本）
+    sdf/                     ← 1341 个屏幕定义（原版 1211 + 离线预览 130）
+    cst/ data/ ddf/ dsbin/   ← 常量、数据、数据定义、模块
+    bat/                     ← 启停脚本（Start-Offline / Stop-Offline / K2.MSR）
+  reverse-engineering/       ← 同事的逆向产物（反汇编 dump、构建脚本、安装器）
+  stdcd/                     ← 安装介质附带
+
+tools/offline-launcher/      ← ★ 本仓核心：环境预检 + 自愈式启动器 + 事件桩
+tools/sdfview/               ← .sdf/.sds/.sdm 屏幕定义解析实验
+tools/vm-data/ vm-holder/    ← .dat 语法摸底 / 环境体检
+tools/vm-ring/ shot/         ← VM 环形缓冲读写 / 窗口截图
+
+docs/                        ← 问题清单、项目入门、逆向过程记录、界面截图
+setup.ps1                    ← 部署脚本
+```
+
+## 原版 vs 离线改造版（重要）
+
+这不是原厂原样的软件。离线版的做法是 **"只加不改"**：
+
+| 项 | 状态 |
+|---|---|
+| 原版 1211 个屏幕定义 | ✅ **逐字节未改动**（0 个不同） |
+| 原版数据（cst / data / ddf / dsbin） | ✅ **逐字节未改动**（0 个不同） |
+| 原版 `NTMMM.EXE` / `Kit6000.exe` / `LogDBDlg.exe` / `STARTUP.SDF` | ✅ **保留原样**，未被覆盖 |
+| **新增**改造副本 | `NTMMM_offline.exe`、`Kit6000_offline.exe`、`LogDBDlg_offline.exe`、`OpMgrOffline.dll`、`DevOffline.dll` |
+| **新增** 130 个离线页面 | `AUTO_VIEW` `MAN_VIEW` `MV01–MV14` `BLADEOF` `OPEROFS` `EAxx` `EGxx`… |
+| **改动** 3 个配置 | `dev\DEV.LIST`、`dev\GLOBAL_DEV.LIST`（设备清单）、`bat\K2.MSR`（14 KB → 3 KB） |
+
+**为什么要改造**：原版在现代 Windows / 现代运行库上有几处兼容性崩溃——
+`LogDBDlg` 请求 `IDispatch` 后按 `DBEngine` 虚表调用会**访问异常**；`Kit6000` 用的
+`OperationManagerDll` 有同类调用；`NTMMM` 的**历史文件写入会闪退**。离线副本修的就是这些。
+**离线版没有引入 bug —— 它是在修原版的 bug。**
+
+## 它为什么能在没有机床的电脑上跑
+
+原版启动链是 `Starter3 → K2.MSR(596行) → EmbeddedOS 注册表 → RAS 板卡 DLL → SH-LAN 对端 → vmsh.dmb`，
+最后一环要**真机那条 SH-LAN 上的另一台电脑**。离线版**不走这条链**，直接：
+
+```
+Vm.exe → UraLog.exe → dm.exe 逐份装数据 → Kit6000_offline → OpePane → NTMMM_offline
+```
 
 ## 三个关键技术点（都取过证）
 
-### ① 卡点的完整因果链
+### ① 启动卡点：一个命名事件
 
 ```
 x86 Access Database Engine (ACE) 缺失
- └→ LogDBDlg_offline（日志数据库组件）初始化失败，起来就退出
+ └→ LogDBDlg_offline 初始化失败，起来就退出
      └→ 没人去压缩日志数据库
          └→ 命名事件 LogDB.Compact.Finished 永远不被置位
              └→ 启动屏的 @LOOP 里 DLLRTN LogDll CompactFinished 永远返回假
                  └→ 永远不执行 MENU MENUOF.SDF
                      └→ 界面永久停在 "Now Log File Under Optimization"
 ```
+
+**注意**：这道"等日志压缩完才能进主菜单"的门是**原版 `STARTUP.SDF` 第 155 行就有的**，
+不是离线版加的（离线版只是把 `MENU00.SDF` 换成了 `MENUOF.SDF`）。
 
 ### ② `CompactFinished` 的全部实现只有 61 字节
 
@@ -57,13 +97,14 @@ bool CompactFinished(void)
 }
 ```
 
-它就是"那个勾打没打上"的查询，没有任何别的依赖 ⇒ **勾可以在外面打**：
+它就是"那个勾打没打上"的查询，没有任何别的依赖 ⇒ **勾可以在外面打**。
 `LogCompactStub.ps1` 常驻进程把事件建出来并置位（手工重置 + 初始已置位，一次生效），
 启动时跳过日志数据库那一步即可。**不修改任何原版文件。**
+代价：日志/历史数据库不可用（"履歴"这类功能）。
 
-### ③ 为什么 x86 ACE 装不上（换新机器最常见的坑）
+### ③ 为什么 x86 ACE 装不上
 
-这台机器装有 **x64 Office（Click-to-Run）**，注册表：
+装有 **x64 Office（Click-to-Run）** 的机器上，注册表：
 
 ```
 HKLM\SOFTWARE\Microsoft\Office\ClickToRun\Configuration
@@ -74,31 +115,22 @@ HKLM\SOFTWARE\Microsoft\Office\ClickToRun\Configuration
 x86 引导器把产品 ID 写进列表，但 **x86 文件装不进 x64 的 C2R 安装**——
 表现为"安装器跑十几分钟、退出码 0、什么都没装"。winget 里的
 `Microsoft.AccessDatabaseEngine.2016` 也只有 x64 包。
-⇒ 在这类机器上，要么装 x86 Office，要么用**虚拟机/干净环境**，要么走**事件桩**。
 
-## 目录
+⇒ 这类机器上要么装 x86 Office，要么用干净环境/虚拟机，要么走**事件桩**。
 
-```
-tools/
-  offline-launcher/   ← 核心：Check-DiscoEnv / Start-Disco / Stop-Disco
-                       LogCompactStub（事件桩）/ Start-Offline-NoLogDb（跳步启动）
-  sdfview/            ← .sdf/.sds/.sdm 屏幕定义解析实验（Python，探索性）
-  vm-data/            ← .dat 变量文件语法摸底
-  vm-holder/          ← 环境体检（进程/命名内核对象/总线/服务）
-  vm-ring/            ← VM 共享内存环形缓冲读写实验
-  shot/               ← 窗口枚举与截图工具
-docs/
-  离线版-问题清单与启动器改进.md   ← 问题分类 + 启动器设计 + 三个方案对比
-  PROJECT-INTRO.md                ← 软件与项目入门
-  REA-逆向过程记录.md             ← 完整逆向过程笔记（启动链/消息总线/VM/屏幕引擎）
-```
+## 环境要求
 
-## 更多截图
+| 项 | 要求 |
+|---|---|
+| 系统 | Windows 10/11 x64（**必须能跑 32 位程序**） |
+| 运行库 | **x86** VC++ 2015-2022（64 位系统也必须装 x86 版） |
+| `C:\temp` | 必须存在（`Dmd.dll` 的编码数据读取固定用它） |
+| Access 数据库引擎 | 有则日志/历史功能完整；**没有也能跑**（自动走事件桩） |
 
-![装载中](docs/img/loading.png)
+`Check-DiscoEnv.ps1` 会把上面每一项的实际状态列出来，并标明"能不能自动修"。
 
 ## 纪律
 
-- 本仓库**永不**收录：DISCO 原版程序、`.sdf/.dat/.DFD` 数据、反汇编 dump、同事的改造版二进制。
-- 脚本只做**环境侧**的事（检测/补目录/装运行库/置位事件），**不改原版任何文件**。
-- 与仓库配合的离线副本，通过原渠道（加密传输）分发，不上 git。
+- **私有仓，内部使用**；不要公开、不要外传、不要用于商业分发。
+- **原始厂商文件不要覆盖**：要改就加 `*_offline` 副本，像现有做法一样。
+- 仓库里**不含运行时日志**（`*.log`、`socklog.txt`、`*.laccdb` 已在 `.gitignore` 里挡掉）。

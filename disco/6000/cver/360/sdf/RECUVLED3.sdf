@@ -1,0 +1,84 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+!椻媝僄傾乕棳検堎忢帪偺張棟傪徠幩姰椆傑偱幚巤偼偡傞傕偺偺
+!張棟懕峴傪墴偣傞宍偵偡傞帠偱懳墳偟傛偆偲巚偭偨偗偳怓乆斚嶨偵側偭偨偺偱庢傝徚偡梊掕
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+
+NSET RECUVF 0
+%%5 CmdToIPU "wndset hide" , %%5 livestop
+DLLNORTN TargetViewDll ExitTargetView
+
+@MAIN
+ENABLE  *01,*02,*03
+DISABLE *04,*05,*06,*07,*08,*09,*10
+
+ENABLE	*13,*16
+DISABLE	*11,*12,*14,*15,*17,*18,*19,*20
+
+DISABLE *21,*22,*23,*24,*25,*26,*27,*28,*29,*30
+DISABLE *31,*32,*33,*34,*35,*36,*37,*38,*39,*40
+DISABLE	*41,*42,*43,*44
+
+ENABLE *56
+DISABLE *54,*55
+DISABLE ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0, 1260,  40,"僄儔乕儕僇僶儕乕   (UV-LED)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+?if SCMP $OP_PREUV YES
+^L01,^F01,120,300,970,25,"F2: 动膽OUV摦嶌帪偼幚峴偱偒傑偣傫丅",FONT3
+?endif
+
+@FIELD.S_CHINESE
+^L00,,  5,  0, 1260,  40,"故障排除 (UV-LED)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?if SCMP $OP_PREUV YES
+^L01,^F01,120,300,970,25,"F2: Cannot perform requested operation while initial UV is in operation.",FONT3
+?endif
+
+@FIELD.T_CHINESE
+^L00,,  5,  0, 1260,  40,"珿毁逼埃 (UV-LED)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?if SCMP $OP_PREUV YES
+^L01,^F01,120,300,970,25,"F2: Cannot perform requested operation while initial UV is in operation.",FONT3
+?endif
+
+@FIELD.KOREAN
+^L00,,  5,  0, 1260,  40,"俊矾 府目滚府   (UV-LED)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?if SCMP $OP_PREUV YES
+^L01,^F01,120,300,970,25,"F2: 目泼 傈 UV悼累矫绰 角青且荐 绝嚼聪促.",FONT3
+?endif
+
+@FIELD
+^L00,,  5,  0, 1260,  40,"Error Recovery   (UV-LED)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?if SCMP $OP_PREUV YES
+^L01,^F01,120,300,970,25,"F2: Cannot perform requested operation while initial UV is in operation.",FONT3
+?endif
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!F1:Continue
+^B01,^F01,110,110, 160, 160,"",FONT1,30220,1001
+
+!F2:UV LIGHTNING SYSTEM PASS
+^B02,^F01,310,110, 160, 160,"",FONT1,30950,1002
+
+!F3:Interrupt Full Auto
+^B03,^F01,510,110, 160, 160,"",FONT1,31240,1003
+
+@FKEY
+^*01,%%0 LogW "ERRRCV UV F1:Continue",NSET RECUVF 4 , MENU $ERRSDF
+?if SCMP $OP_PREUV YES
+^*02,%%0 PreUvWorkChk,%%0 LogW "ERRRCV UV F2:UV_Pass" ,NSET RECUVF 2 , MENU $ERRSDF
+?else
+^*02,%%0 LogW "ERRRCV UV F2:UV_Pass" ,NSET RECUVF 2 , MENU $ERRSDF
+?endif
+^*03,%%0 LogW "ERRRCV UV F3:Abort_fullauto",NSET FULL_BREAK 1 , NSET RECUVF 3 , MENU $ERRSDF
+
+^B01,=^*01
+^B02,=^*02
+^B03,=^*03
+
+@END

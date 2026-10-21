@@ -1,0 +1,117 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=MENUKEY
+!
+!ボタンのみ記述する事
+!
+!	＜制限＞
+!	ボタン  ：１０
+!	フレーム：１
+!
+@FIELD
+^L1,,   5,  1, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L2,,   5,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L3,,1105,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L4,,1265,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L5,,   5,170, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+
+! ALI_CSP変更
+!CSPｱﾗｲﾒﾝﾄﾃﾞｰﾀ,F1
+?if SCMP $OP_ALICSP YES
+^B01 ,^F1,  58,  15, 134,  70,"",FONT7,25133,1001
+?else
+^B01 ,^F1,  58,  15, 134,  70,"",FONT7,
+?endif
+!Device Data 2,F2
+^B02 ,^F1, 228,  15, 134,  70,"",FONT7,25392,1002
+!Align Data,F3
+^B03 ,^F1, 398,  15, 134,  70,"",FONT7,20030,1003
+!Cln/Hndl Data,F4
+^B04 ,^F1, 568,  15, 134,  70,"",FONT7,20210,1004
+!Sub Index,F5
+^B05 ,^F1, 738,  15, 134,  70,"",FONT7,21040,1005
+!SP1
+^B101,^F1, 908,  15, 134,  70,"",FONT7,32429,32425
+!Proc Control,F6
+^B06 ,^F1,  58,  90, 134,  70,"",FONT7,20840,1006
+!Pre Cut Spec.,F7
+^B07 ,^F1, 228,  90, 134,  70,"",FONT7,20820,1007
+!Kerf Data,F8
+^B08 ,^F1, 398,  90, 134,  70,"",FONT7,20540,1008
+!NSD Data,F9
+?if SCMP $DEV_KIND_H_F:1 "YES"
+! _HEIGHT_ORDER >>>
+!^B09 ,^F1, 568,  90, 134,  70,"",FONT7,25032,1009
+?if SCMP $OP_HEIGHT_ORDER YES
+^B09 ,^F1, 568,  90, 134,  70,"",FONT7,,
+?else
+^B09 ,^F1, 568,  90, 134,  70,"",FONT7,25032,1009
+?endif
+! _HEIGHT_ORDER <<<
+?else
+^B09 ,^F1, 568,  90, 134,  70,"",FONT7,,
+?endif
+!Measure,F10
+^B10 ,^F1, 738,  90, 134,  70,"",FONT7,,
+!User SP,SP2
+^B102,^F1, 908,  90, 134,  70,"",FONT7,21490,32426
+
+! ここに追加ボタン
+
+!  該当ボタンの処理を記述
+!
+@FKEY
+! ＾B101,^B102ボタンは　^B101,=^*0A,^B102,=^*0B で定義
+
+! ALI_CSP 追加
+?if SCMP $OP_ALICSP YES
+^*01,MENU OPEDEV1.SDF
+?else
+^*01,
+?endif
+^*02,MENU OPEDEV22.SDF
+^*03,MENU OPEDEV3.SDF
+^*04,SCMP $COM_CLN:1 YES && %%1 DmRead_H "2 $ENV_DATA:0 COM_CLN DAT",MENU OPEDEV4.SDF || MENU OPEDEV4.SDF
+! _HEIGHT_ORDER >>>
+!^*05,%%0 S_ModeH 1,%%0 SubIdxMake 1 1 R,MENU OPEDEV5.SDF
+^*05,UPDATE_VM,%%0 S_ModeH 1,%%0 SubIdxMake 1 1 R,MENU OPEDEV5.SDF
+! _HEIGHT_ORDER <<<
+
+^*0A,%%0 SwitchSdfSearch OPEDEV2_OP "NEXT_SDF" "OPSP_RETURN_SDF", MENU $NEXT_SDF
+
+^*06,MENU OPEDEV6.SDF
+^*07,%%0 ComClr ,%%0 S_CLASS_CHK MENU51.SDF,%%1 DmRead_H "1 $ENV_PRE:0 $PSPEC_NO:1 PRE",%%2 PreH "1 OPEDEV7.SDF OPEDEV71.SDF OPEDEV70.SDF",SSET SDFBLD $PRESENT_SDF,MENU $SDFPRE
+
+^*07,%%0 ComClr ,%%0 S_CLASS_CHK MENU51.SDF && KEYSIM ^*80 || KEYSIM ^*81
+^*80,%%1 DmRead "$ENV_PRE $PSPEC_NO PRE",%%2 Pre MENU511.SDF MENU512.SDF MENU510.SDF ,SSET SDFBLD $PRESENT_SDF,MENU $SDFPRE
+^*81,%%1 DmRead "$ENV_PRE $PSPEC_NO PRE",%%2 Pre DEVDAT7.SDF DEVDAT71.SDF DEVDAT70.SDF ,SSET SDFBLD $PRESENT_SDF,NSET #SP_PRE_F 1,MENU $SDFPRE
+
+^*08,MENU OPEDEV8_Esy.SDF
+?if SCMP $OP_HEIGHT_ORDER YES
+^*09,
+?else
+?if SCMP $DEV_KIND_H_F:1 "YES"		! デバイスデータがハーフカット向けならば
+^*09,MENU OPEDEVHC.SDF
+?else
+^*09,
+?endif
+?endif
+^*10,
+^*0B,%%0 SwitchSdfSearch OPEDEV2_SP "NEXT_SDF" "OPSP_RETURN_SDF", MENU $NEXT_SDF
+
+^B01,=^*01
+^B02,=^*02
+^B03,=^*03
+^B04,=^*04
+^B05,=^*05
+^B101,=^*0A
+^B06,=^*06
+^B07,=^*07
+^B08,=^*08
+^B09,=^*09
+^B10,=^*10
+^B102,=^*0B
+
+
+@END
+

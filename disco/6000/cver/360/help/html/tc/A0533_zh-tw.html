@@ -1,0 +1,53 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>A0533: 對準時間太長。<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>檢出內容</h4></th>
+				<td width="500">對準時間超過了對準參數畫面［3.1.3］中設定的『制限時間』</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>檢測時機</h4></th>
+				<td width="500">在執行自動對準動作時檢測</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>檢出後機器的動作</h4></th>
+				<td width="500">自動對準動作中斷</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>異常內容及<br/>確認部位</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">異常情況</th>
+							<th width="150">原因</th>
+							<th width="150">處理</th>
+						</tr>
+						<tr>
+							<td rowspan="3">故障頻繁發生</td>
+							<td>進行處理的切割參數設定錯誤</td>
+							<td>變更切割參數</td>
+						</tr>
+						<tr>
+							<td>框架上加工物的粘貼角度在θ方向偏移5°以上</td>
+							<td>將粘貼精度控制在5°以內</td>
+						</tr>
+						<tr>
+							<td>對準參數畫面［3.1.3］中設定的『制限時間』過短</td>
+							<td>修改對準參數畫面［3.1.3］中的『制限時間』</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>故障發生後的<br/>恢復步驟</h4></th>
+				<td width="500">（1）取消警報後顯示故障排除（對準）畫面<br/>（2）依照故障排除畫面的指示進行作業</td>
+			</tr>
+		</table>
+	</body>
+</html>

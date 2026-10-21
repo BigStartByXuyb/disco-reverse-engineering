@@ -1,0 +1,203 @@
+! Created with toSDsfm(ver.1.00)
+! >>>>>>>>>> _HEIGHT_ORDER (New File)
+! >>>>>>>>>  _CT_MEASURE
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=CTMEASURES2.SDM
+%%0 ComClr
+%%5 CmdToIPU "DISPLAY -1",%%5 CmdToIPU "wndset hide"
+SSET UNIT:0 $UNIT_DEV:0
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE *01,*02
+DISABLE *03,*04,*05,*06,*07,*08,*09,*10
+ENABLE *DEV_OPEN
+DISABLE	*11,*12,*13,*16,*14,*15,*17,*18,*19,*20
+
+DISABLE *21,*22,*23,*24,*25,*26,*27,*28,*29,*30
+DISABLE *31,*32,*33,*34,*35,*36,*37,*38,*39,*40
+DISABLE	*41,*42,*43,*44
+DISABLE *56
+
+ENABLE  *54,*55
+ENABLE	ENT
+
+
+@FIELD.JAPANESE
+^L00,,  5,  0, 1100,  40,"Ｃ/Ｔ上面測定　データ 3  (6.10.10.5.3)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F02,,115, 80, 915, 120,"ノイズ除去 変化量を超えると補間します。",
+^L01,^F02,140,120, 225,  20, "グラフ上下 変化量",
+!^L02,^F02, 45, 80,200, 20, "グラフ上方向 変化量",
+!^L02,^F02, 45,120,200, 20, "グラフ下方向 変化量",
+
+^L02,^F01,120,225, 225,  20,"エッジ検出方向",
+
+^F03,,115,260, 515, 120,"ワーク中央部の異常警告",
+^L03,^F03,140,300, 225,  20, "チェック区間",
+^L04,^F03,140,340, 225,  20, "異常変化量",
+^L05,^F02,665,120, 225,  20, "補正許容回数",
+
+^F04,,115,390, 515,  80,"測定不能時の補間",
+^L06,^F04,140,430, 225,  20, "補間点数",
+
+!端の無補正範囲(片側) 
+^F05,,115,490, 515,  80,"補正禁止範囲",
+^L07,^F05,140,525, 225,  20, "禁止距離",	
+
+@FIELD.S_CHINESE
+^L00,,  5,  0, 1100,  40,"C/T Surface Measurement Data 3   (6.10.10.5.3)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!__HEIGHT_ATSUMI <-
+
+!ノイズ除去(convex;) 大きさ
+^F02,,115, 80, 915, 120,"Noise rejection interpolate value if it is over the setting ",
+^L01,^F02,140,120, 225,  20,"Change",
+!^L02,^F02, 45, 80,200, 20, "Upper change",
+!^L02,^F02, 45,120,200, 20, "Under change",
+
+!エッジ検出モード INSIDE/OUTSIDE
+^L02,^F01,120,225, 225,  20,"Edge detection dir",
+
+!異常測定検出
+^F03,,115,260, 515, 120,"Work center Warning",
+^L03,^F03,140,300, 225,  20,"Check Section",
+^L04,^F03,140,340, 225,  20,"Abnormal change",
+^L05,^F02,665,120, 225,  20,"Correction allowable number",
+
+!アラーム時のデータ保持
+^F04,,115,390, 515,  80,"Unmeasurable Correct",
+^L06,^F04,140,430, 225,  20,"Number",
+
+!端の無補正範囲(片側) 
+^F05,,115,490, 515,  80,"Non Correction Area",
+^L07,^F05,140,525, 225,  20,"Non correction range",	
+
+@FIELD.T_CHINESE
+^L00,,  5,  0, 1100,  40,"C/T Surface Measurement Data 3   (6.10.10.5.3)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!ノイズ除去(convex;) 大きさ
+^F02,,115, 80, 915, 120,"Noise rejection interpolate value if it is over the setting ",
+^L01,^F02,140,120, 225,  20,"Change",
+!^L02,^F02, 45, 80,200, 20, "Upper change",
+!^L02,^F02, 45,120,200, 20, "Under change",
+
+!エッジ検出モード INSIDE/OUTSIDE
+^L02,^F01,120,225, 225,  20,"Edge detection dir",
+
+!異常測定検出
+^F03,,115,260, 515, 120,"Work center Warning",
+^L03,^F03,140,300, 225,  20,"Check Section",
+^L04,^F03,140,340, 225,  20,"Abnormal change",
+^L05,^F02,665,120, 225,  20,"Correction allowable number",
+
+!アラーム時のデータ保持
+^F04,,115,390, 515,  80,"Unmeasurable Correct",
+^L06,^F04,140,430, 225,  20,"Number",
+
+!端の無補正範囲(片側) 
+^F05,,115,490, 515,  80,"Non Correction Area",
+^L07,^F05,140,525, 225,  20,"Non correction range",	
+
+@FIELD.KOREAN
+^L00,,  5,  0, 1100,  40,"C/T Surface Measurement Data 3   (6.10.10.5.3)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!ノイズ除去(convex;) 大きさ
+^F02,,115, 80, 915, 120,"Noise rejection interpolate value if it is over the setting ",
+^L01,^F02,140,120, 225,  20,"Change",
+!^L02,^F02, 45, 80,200, 20, "Upper change",
+!^L02,^F02, 45,120,200, 20, "Under change",
+
+!エッジ検出モード INSIDE/OUTSIDE
+^L02,^F01,120,225, 225,  20,"Edge detection dir",
+
+!異常測定検出
+^F03,,115,260, 515, 120,"Work center Warning",
+^L03,^F03,140,300, 225,  20,"Check Section",
+^L04,^F03,140,340, 225,  20,"Abnormal change",
+^L05,^F02,665,120, 225,  20,"Correction allowable number",
+
+!アラーム時のデータ保持
+^F04,,115,390, 515,  80,"Unmeasurable Correct",
+^L06,^F04,140,430, 225,  20,"Number",
+
+!端の無補正範囲(片側) 
+^F05,,115,490, 515,  80,"Non Correction Area",
+^L07,^F05,140,525, 225,  20,"Non correction range",	
+
+@FIELD
+^L00,,  5,  0, 1100,  40,"C/T Surface Measurement Data 3   (6.10.10.5.3)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!ノイズ除去(convex;) 大きさ
+^F02,,115, 80, 915, 120,"Noise rejection interpolate value if it is over the setting ",
+^L01,^F02,140,120, 225,  20,"Change",
+!^L02,^F02, 45, 80,200, 20, "Upper change",
+!^L02,^F02, 45,120,200, 20, "Under change",
+
+!エッジ検出モード INSIDE/OUTSIDE
+^L02,^F01,120,225, 225,  20,"Edge detection dir",
+
+!異常測定検出
+^F03,,115,260, 515, 120,"Work center Warning",
+^L03,^F03,140,300, 225,  20,"Check Section",
+^L04,^F03,140,340, 225,  20,"Abnormal change",
+^L05,^F02,665,120, 225,  20,"Correction allowable number",
+
+!アラーム時のデータ保持
+^F04,,115,390, 515,  80,"Unmeasurable Correct",
+^L06,^F04,140,430, 225,  20,"Number",
+
+!端の無補正範囲(片側) 
+^F05,,115,490, 515,  80,"Non Correction Area",
+^L07,^F05,140,525, 225,  20,"Non correction range",	
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,0,$TITLE_C,5,$TITLE_BACK_C
+
+
+! 上下方向の変化量
+^T33,^F01,455,115, 100,  25,CTRAPID_CHG_DATA[0],N,7.4,MM,0,,RYL,,,
+^L53,^F01,565,120,  40,  20,MM[0],
+! 上方向の変化量
+!^T33,^F01,320, 75, 90, 25,CTRAPID_CHG_DATA[0],N,7.4,MM,0,,RYL,,,
+!^L53,^F01,415, 80, 35, 20,MM[0],
+! 下方向の変化量
+!^T33,^F01,320,110, 90, 25,CTRAPID_CHG_DATA[1],N,7.4,MM,0,,RYL,,,
+!^L53,^F01,415,115, 35, 20,MM[0],
+
+^T33,^F01,890,115, 100,  25,CTNOIZE_ERROR_NUM[0],N,5,0,0,,RYL,,,
+
+
+! エッジ検出方向
+^C01,^F01,455,220, 145, 175,CT_SEARCH_DIR,S,5,0,,,,,,0
+^D03,^C01,"INSIDE","INSIDE"
+^D03,^C01,"OUTSIDE","OUTSIDE"
+
+! チェック区間
+^T33,^F01,455,295, 100,  25,CTCENTER_DIS[0],N,7.3,MM,0,,RYL,,,
+^L53,^F01,565,300,  40,  20,MM[0],
+! 異常検出量
+^T33,^F01,455,330, 100,  25,CTCENTER_TH[0],N,7.4,MM,0,,RYL,,,
+^L53,^F01,565,335,  40,  20,MM[0],
+!補間点数
+^T33,^F01,455,430, 100,  25,CT_MES_HOLD[0],N,4,*,0,,RYL,,,
+
+!端の無補正範囲
+^T34,^F01,455,520, 100,  25,CT_INVALIDATE_EDGES,N,7.3,MM,0,,RYL,GE=0,LE=30000000,
+^L55,^F01,565,525, 225,  20,MM[0]
+
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+@FKEY
+!^*54,%%0 ManuFlag, %%0 WMAuto "ALI_LSD MENT END", MENU MENU611.SDF
+^*54,%%0 ManuFlag, %%0 WMAuto "ALI_LSD MENT END", %%0 WMAuto "PBCOMMON STORE_POS", %%0 WMAuto "PBCOMMON MOVE_CHG_POS", MENU MENU611.SDF
+^ENT,UPDATE_VM,%%1 DmWrite "$ENV_DATA MACHINE DAT $ENV_DDF MACHINE DDF"
+^B16,=^*54
+^B15,=^ENT
+
+@END
+

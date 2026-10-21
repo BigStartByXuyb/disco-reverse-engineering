@@ -1,0 +1,66 @@
+! Created with toSDsfm(ver.1.00)
+! >>> _SELF_DIAGNOSIS
+@INIT
+SCRNTYPE=MENUKEY
+!
+!ボタンのみ記述する事
+!
+!	＜制限＞
+!	ボタン  ：１０
+!	フレーム：１
+!
+@FIELD
+!F1,Diagnosis History X
+^B01,^F1, 58, 15,134, 70,"",,32436,1001
+!F2,Diagnosis History Y1
+^B02,^F1,228, 15,134, 70,"",,32437,1002
+!F3,Diagnosis History Y2
+^B03,^F1,398, 15,134, 70,"",,32438,1003
+!F4,Diagnosis History Z1
+^B04,^F1,568, 15,134, 70,"",,32439,1004
+!F5,Diagnosis History Z2
+^B05,^F1,738, 15,134, 70,"",,32440,1005
+!F6
+^B06,^F1, 58, 90,134, 70,"",,21560,1006
+!F7
+!Diagnosis Details Y1
+^B07,^F1,228, 90,134, 70,"",,32442,1007
+!F8
+!Diagnosis Details Y2
+^B08,^F1,398, 90,134, 70,"",,32443,1008
+!F9
+!Diagnosis Details Z1
+^B09,^F1,568, 90,134, 70,"",,32444,1009
+!F10
+!Diagnosis Details Z2
+^B10,^F1,738, 90,134, 70,"",,32445,1010
+!SP1
+^B101,^F1, 908,  15, 134,  70,"",,,
+!SP2
+^B102,^F1, 908,  90, 134,  70,"",
+
+@FKEY
+^*01,%%0 ComClr , DLLRTN GraphModule2 DeleteWnd, MENU DIAGNOSIS_AXIS_X_RET.SDF
+^*02,%%0 ComClr , DLLRTN GraphModule2 DeleteWnd, MENU DIAGNOSIS_AXIS_Y_RET.SDF
+^*03,%%0 ComClr , DLLRTN GraphModule2 DeleteWnd, MENU DIAGNOSIS_AXIS_V_RET.SDF
+^*04,%%0 ComClr , DLLRTN GraphModule2 DeleteWnd, MENU DIAGNOSIS_AXIS_Z_RET.SDF
+^*05,%%0 ComClr , DLLRTN GraphModule2 DeleteWnd, MENU DIAGNOSIS_AXIS_W_RET.SDF
+!^*06,
+^*07,%%0 ComClr , DLLRTN GraphModule2 DeleteWnd, MENU DIAGNOSIS_AXIS_Y_RET_DETAIL.SDF
+^*08,%%0 ComClr , DLLRTN GraphModule2 DeleteWnd, MENU DIAGNOSIS_AXIS_V_RET_DETAIL.SDF
+^*09,%%0 ComClr , DLLRTN GraphModule2 DeleteWnd, MENU DIAGNOSIS_AXIS_Z_RET_DETAIL.SDF
+^*10,%%0 ComClr , DLLRTN GraphModule2 DeleteWnd, MENU DIAGNOSIS_AXIS_W_RET_DETAIL.SDF
+
+^B01, =^*01
+^B02, =^*02
+^B03, =^*03
+^B04, =^*04
+^B05, =^*05
+!^B06, =^*06
+^B07, =^*07
+^B08, =^*08
+^B09, =^*09
+^B10, =^*10
+
+@END
+

@@ -1,0 +1,112 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=OPEDEVVI2.SDM
+INCLUDE=$INC_ALL_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+
+SSET UNIT:1 $UNIT_DEV:1
+
+DLLNORTN TargetViewDll ViewZoom "100 230 630 550" 1
+
+
+@MAIN
+DISABLE *0A,*0B
+
+ENABLE	*01,*02,*03
+DISABLE *04,*05,*06,*07,*08,*09,*10
+
+DISABLE *59
+
+
+ENABLE  *54,*55
+DISABLE *56,*60
+ENABLE	ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"僞乕僎僢僩僨乕僞 (TARGETVI2)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,800, 65,  90,  20,"僞乕僎僢僩"
+^L02,^L01,800, 95,  90,  20,"僗働乕儖"
+^L03,^L02,800,145, 160,  20,"尠旝嬀攞棪"
+^L04,^L03,800,175, 160,  20,"僂傿儞僪僂僒僀僘X"
+^L05,^L04,800,205, 160,  20,"僂傿儞僪僂僒僀僘Y"
+!^L06,^F01, 620,250,140, 20,"岝検(棊幬)"
+!^L07,^F01, 620,280,140, 20,"岝検(幬岝)"
+
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"目标数据 (TARGETVI2)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,800, 65,  90,  20,"目标"
+^L02,^L01,800, 95,  90,  20,"比例"
+^L03,^L02,800,145, 160,  20,"显微镜倍率"
+^L04,^L03,800,175, 160,  20,"视窗尺寸X"
+^L05,^L04,800,205, 160,  20,"视窗尺寸Y"
+!^L06,"光量（直射）"
+!^L07,"光量（斜射）"
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"ヘ夹计沮 (TARGETVI2)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,800, 65,  90,  20,"ヘ夹"
+^L02,^L01,800, 95,  90,  20,"ゑㄒ"
+^L03,^L02,800,145, 160,  20,"陪稬描瞯"
+^L04,^L03,800,175, 160,  20,"跌怠へX"
+^L05,^L04,800,205, 160,  20,"跌怠へY"
+!^L06,"秖甮"
+!^L07,"秖弊甮"
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"鸥百 单捞磐 (TARGETVI2)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,800, 65,  90,  20,"鸥百"
+^L02,^L01,800, 95,  90,  20,"胶纳老"
+^L03,^L02,800,145, 160,  20,"泅固版 硅啦"
+^L04,^L03,800,175, 160,  20,"扩档快 荤捞令X"
+^L05,^L04,800,205, 160,  20,"扩档快 荤捞令Y"
+!^L06,"堡樊(倡荤)"
+!^L07,"堡樊(荤堡)"
+
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Target Data      (TARGETVI2)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,800, 65,  90,  20,"Target"
+^L02,^L01,800, 95,  90,  20,"Scale"
+^L03,^L02,800,145, 160,  20,"Magnification"
+^L04,^L03,800,175, 160,  20,"Window size X"
+^L05,^L04,800,205, 160,  20,"Window size Y"
+!^L06,"Light level dir",
+!^L07,"Light level obl",
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!FDSaveAll
+!^B15,^F02,872,340,134, 70,"",FONT7,1816
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+^T01,,890, 60, 170,  25,TARGET_VIEW_TEXT:1,S,20,*,2,,RYL,
+^T02,,890, 90, 110,  25,TARGET_VIEW_SCL:1,S,10,*,2,,RYL,
+^T03,,960,140,  55,  25,TARGET_VIEW_MAG:1,S,3,*,2,,RYL,
+^T04,,960,170,  55,  25,TARGET_VIEW_TWX:1,N,3,*,2,,RYL,
+^L04,^T04,1020,175,  55,  20,"pixel",
+^T05,,960,200,  55,  25,TARGET_VIEW_TWY:1,N,3,*,2,,RYL,
+^L05,^T05,1020,205,  55,  20,"pixel",
+!偺偙偟偰偍偒傑偡
+!^T06,,   ,   , 50, 25,TARGET_VIEW_DIR:1,N,3,*,2,,RYL,
+!^L06,,   ,   , 30, 20,"%",
+!^T07,,   ,   , 50, 25,TARGET_VIEW_OBL:1,N,3,*,2,,RYL,
+!^L07,,   ,   , 30, 20,"%",
+
+@FKEY
+
+
+!^*59,%%2 DriveSelect "WRITE",DLLNORTN TargetViewDll FDSaveZoom
+
+^*54,DLLNORTN TargetViewDll ExitTargetView , MENU OPEDEVVI1.SDF
+
+^B16,=^*54
+^B15,=^*59
+
+@CLOSE
+DLLNORTN TargetViewDll ExitTargetView
+
+@END

@@ -1,0 +1,57 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>E0019: Insufficient clean air pressure.<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>What was detected</h4></th>
+				<td width="500">The clean air supply pressure has dropped to below the lower limit defined on the SENSOR THRESHOLD DATA screen [6.6].</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>During what operation it occurred</h4></th>
+				<td width="500">At any time.</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>State after detection</h4></th>
+				<td width="500">The Z-axis retreats to the upper end. The spindle stops rotating. The X-axis returns to a location under the microscope. The Y- and θ-axes decelerate and stop. The supply of wheel coolant water stops.</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>What to do</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">Phenomenon</th>
+							<th width="150">Probable causes</th>
+							<th width="150">Remedy</th>
+						</tr>
+						<tr>
+							<td rowspan="2">The error occurs when the clean air supply pressure is lower than the minimum limit</td>
+							<td rowspan="2">The supply pressure of clean air is too low.</td>
+							<td>Check the supply pressure of clean air.</td>
+						</tr>
+						<tr>
+							<td>Check that the clean air piping is not clogged or bent.</td>
+						</tr>
+						<tr>
+							<td rowspan="2">The error occurs when the clean air supply pressure is as same as or higher than the minimum limit.</td>
+							<td>The limit setting of the pressure sensor is improper.</td>
+							<td>Correct the setting of the pressure sensor to 0.2 MPa.</td>
+						</tr>
+						<tr>
+							<td>The pressure sensor is detective</td>
+							<td>Replace the sensor.</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>Recovery</h4></th>
+				<td width="500">(1) Cancel the alarm.<br/>(2) Press the &lt;Sensor&gt; button to call up the SENSOR STATUS screen.<br/>(3) Make sure that the air pressure gauge reads 0.5 MPa.<br/>(4) Effect system initialization.</td>
+			</tr>
+		</table>
+	</body>
+</html>

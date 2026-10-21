@@ -1,0 +1,532 @@
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; 	・このﾌｧｲﾙには 
+;		・フラグとして利用する変数
+;			(VMに$Nowで登録しないとSH － NT のやり取りができません。)
+;		・起動時に必要なデータ
+;		を登録してください。
+;	・NT側だけで使用するものは $Now を外しておいてください
+;	・起動時に一度だけ読み込みます。
+;	・現在使わないものはコメントしてます。必要な時に有効にしてください
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;
+;	NTMMMに必要なもの
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	menu bar 　0：表示　1:非表示
+NTMMMBAR[0] = 1
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	MAX ボタン　0：表示　1:非表示
+NTMMMBAR[1] = 1
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	MIN　ボタン　0：表示　1:非表示
+NTMMMBAR[2] = 1
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	×ボタン 　0：表示　1:非表示
+NTMMMBAR[3] = 1
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;画面の大きさ
+WndWidth[0] = 1280
+WndHeight[0] = 1024
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;WORKエリアのオフセット（Ｙ方向）
+WndWKOffset[0] = 170
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;MENUKEYエリアのオフセット（Ｙ方向）
+WndMEOffset[0] = 840
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;画面の大きさ15inch
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;WndWidth[0] = 1024
+;;WndHeight[0] = 768
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;WORKエリアのオフセット（Ｙ方向）
+;;WndWKOffset[0] = 90
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;MENUKEYエリアのオフセット（Ｙ方向）
+;;WndMEOffset[0] = 590
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;SDFのある場所
+SDF_DIR		= "C:\DISCO\6000\CVER\360\SDF\"
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;最初に表示
+SDF_HOME	= "STARTUP.SDF"
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;NTMMM のﾀｲﾄﾙ名
+NTMMM_TITLE[0] = "NTMMM"
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;ﾏｳｽﾎﾟｼﾞｼｮﾝの表示
+NTMMM_MPOS[0] = 0
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;画面の拡大縮小　0以外で不許可
+NTMMMFIX[0] = 1
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;画面の最小化　1で最小化
+NTMMMMIN[0] = 0
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;ボタンの選択枠表示　1で表示しない
+NTMMM_NO_FOCUSRECT[0] = 0
+
+;NTMMMの背景画像設定
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;; NTMMM背景画像の表示 0:非表示 1:表示
+NTMMM_BKBMP = 0
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;; NTMMM背景画像のファイルパス(フルパス指定）
+ENV_BKBMP =  ""
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;; NTMMM背景画像貼り付け位置(X座標)
+BKBMP_XPOS = 0
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;; NTMMM背景画像貼り付け位置(Y座標)
+BKBMP_YPOS = 90
+
+;	NTMMM　音の設定
+ENV_SND = "C:\DISCO\6000\CVER\360\SOUND\"
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;　ｷｭｰ入力
+NTMMMKeySound[0] = 7
+NTMMMKeySound[1] = 500
+NTMMMKeySound[2] = 20
+NTMMMKeySound[3] = 1
+NTMMMKeySoundWAV = "d_pi.WAV"
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;　テキストコマンド：使用
+SNDTEXT[0] = 7
+SNDTEXT[1] = 500
+SNDTEXT[2] = 20
+SNDTEXT[3] = 1
+SNDTEXTWAV = "d_pi.WAV"
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;　ﾎﾞﾀﾝDOWN：使用
+SNDBTNDN[0] = 7
+SNDBTNDN[1] = 500
+SNDBTNDN[2] = 20
+SNDBTNDN[3] = 1
+SNDBTNDNWAV = "d_pi.WAV"
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;　ﾎﾞﾀﾝ UP：使用しない
+SNDBTNUP[0] = 6
+SNDBTNUP[1] = 500
+SNDBTNUP[2] = 20
+SNDBTNUP[3] = 0
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;　FLATﾎﾞﾀﾝDOWN：使用
+SNDFBTNDN[0] = 7
+SNDFBTNDN[1] = 500
+SNDFBTNDN[2] = 20
+SNDFBTNDN[3] = 1
+SNDFBTNDNWAV = "d_pi.WAV"
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;　FLATﾎﾞﾀﾝ UP：使用しない
+SNDFBTNUP[0] = 6
+SNDFBTNUP[1] = 500
+SNDFBTNUP[2] = 20
+SNDFBTNUP[3] = 0
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;　COMBO BOX：使用
+SNDCOMBO[0] = 7
+SNDCOMBO[1] = 500
+SNDCOMBO[2] = 20
+SNDCOMBO[3] = 1
+SNDCOMBOWAV = "d_pi.WAV"
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;　LIST BOX：使用
+SNDLIST[0] = 7
+SNDLIST[1] = 500
+SNDLIST[2] = 20
+SNDLIST[3] = 1
+SNDLISTWAV = "d_pi.WAV"
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;　RADIO BUTTON：使用
+SNDRADIO[0] = 7
+SNDRADIO[1] = 500
+SNDRADIO[2] = 20
+SNDRADIO[3] = 1
+SNDRADIOWAV = "d_pi.WAV"
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;　CHECK BOX：使用
+SNDCHECK[0] = 7
+SNDCHECK[1] = 500
+SNDCHECK[2] = 20
+SNDCHECK[3] = 1
+SNDCHECKWAV = "d_pi.WAV"
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;　TREE VIEW：使用
+SNDTREE[0] = 7
+SNDTREE[1] = 500
+SNDTREE[2] = 20
+SNDTREE[3] = 1
+SNDTREEWAV = "d_pi.WAV"
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;　SLIDER：使用
+SNDSLIDER[0] = 7
+SNDSLIDER[1] = 500
+SNDSLIDER[2] = 20
+SNDSLIDER[3] = 1
+SNDSLIDERWAV = "d_pi.WAV"
+
+MMM_DateFormat = "yyyy/MM/dd"
+MMM_TimeFormat = "HH:mm:ss"
+DateTimeImage = 0
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;画面表示の単位
+M[2] = {"m","feet"}
+MM[2] ={"mm","inch"}
+MS[2] ={"m/s","feet/s"}
+MMS[2] ={"mm/s","inch/s"}
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;READ_VMTEXT仕様
+NTMMM_VIEWCHK[0] = 0
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;ﾎﾞﾀﾝに移動しないようにするﾌﾗｸﾞ(ｵﾍﾟﾊﾟﾈ使用時)
+BTN_NOTAB = 1
+;
+;	N型 元々Constant.Datにあったもの
+ERRF = 0 $Now
+COMMENT = 0 $Now
+EMSTOP = 0 $Now
+START_STOP = 0 $Now
+BBD_WAIT = 0 $Now
+CUTF = 0 $Now
+CUTF2 = 0 $Now
+FULL_BREAK = 0 $Now
+LOADER_STOP = 0 $Now
+CT_STAT = 0 $Now
+ST_STAT = 0 $Now
+AUTO_STAT = 0 $Now
+ALI_POSX[10] = {0,0,0,0,0,0,0,0,0,0} $Now
+ALI_POSY[10] = {0,0,0,0,0,0,0,0,0,0} $Now
+ALI_POST[10] = {0,0,0,0,0,0,0,0,0,0} $Now
+;TOUKA = 0 $Now
+;TOUKA2 = 0 $Now
+;ARMB_CTRL = 0 $Now
+;TBL_CUR_MAX = 32767 $Now
+;
+;	N型 新規追加分
+;
+;;;;;;;;;;;;;;;;;;;;;;;;;;; NCS透過チェック用（touka.exeを起動後この変数を０で終了）
+TOUKA_CHK = 0 $Now
+;;;;;;;;;;;;;;;;;;;;;;;;;;; debug
+EGOSHI = 0 $Now
+;;;;;;;;;;;;;;;;;;;;;;;;;;; ﾍｱﾗｲﾝ用ﾌﾗｸﾞ
+HAIRLINF = 0 $Now
+;;;;;;;;;;;;;;;;;;;;;;;;;;; 現在のSPEED
+NOW_SPEED = 0 $Now
+;;;;;;;;;;;;;;;;;;;;;;;;;;; 現在のﾊｲﾄ
+NOW_HEIGHT = 0 $Now
+;;;;;;;;;;;;;;;;;;;;;;;;;;; 現在のﾊｲﾄ
+NOW_HEIGHT2 = 0 $Now
+;;;;;;;;;;;;;;;;;;;;;;;;;;; 速度変更
+TMP_SPEED = 0 $Now
+;;;;;;;;;;;;;;;;;;;;;;;;;;; ﾊｲﾄ補正量（Ｂ→Ｎ）
+;TMP_HEIGHT = 0 $Now
+;;;;;;;;;;;;;;;;;;;;;;;;;;; ﾊｲﾄ補正量（Ｂ→Ｎ）
+;TMP_HEIGHT2 = 0 $Now
+;;;;;;;;;;;;;;;;;;;;;;;;;;; ﾍｱﾗｲﾝ合わせ可能ﾌﾗｸﾞ
+HOSEI_OK = 0 $Now
+;;;;;;;;;;;;;;;;;;;;;;;;;;; ｵﾍﾟﾊﾟﾈ？使用：１ 未使用：０
+OPEPANE = 1 $Now
+;;;;;;;;;;;;;;;;;;;;;;;;;;; 搬送リカバリーﾌﾗｸﾞ
+RECHANF = 0 $Now
+;;;;;;;;;;;;;;;;;;;;;;;;;;;CT上の状態
+CT_PAUSE = 0 $Now
+;;;;;;;;;;;;;;;;;;;;;;;;;;;AUTOからのコマンド実行フラグ
+AUTO_FLAG = 0 $Now
+;;;;;;;;;;;;;;;;;;;;;;;;;;;マニュアルコマンド実行フラグ
+MANU_FLAG = 0 $Now
+;;;;;;;;;;;;;;;;;;;;;;;;;;;ｲﾆｼｬﾙ実行フラグ
+INITIALF = 0 $Now
+;;;;;;;;;;;;;;;;;;;;;;;;;;; リカバリーﾌﾗｸﾞ
+RECVERF = 0 $Now
+;;;;;;;;;;;;;;;;;;;;;;;;;;; カバー用。開いたら１
+CE_INIT = 0 $Now
+;;;;;;;;;;;;;;;;;;;;;;;;;;; カバー用。開いたら１ スピンナーの付いてるマシンで使用
+CE_STINIT = 0 $Now
+;;;;;;;;;;;;;;;;;;;;;;;;;;; カバー用。Timer
+CE_TIMERF = 0 $Now
+
+SPNDL_OK = 0 $Now
+BUZZER_OFF = 0 $Now
+ALU_OBL_NOW = 0 $Now
+ALU_DIR_NOW = 20 $Now
+SPNDL_MAX = 60000 $Now
+BLDDSPF = 0 $Now
+AUTO_ALIGN = 0 $Now
+WT_STAT = 0 $Now
+SETUPF1 = 0 $Now
+WATERF = 0 $Now
+WATERF2 = 0 $Now
+SPNDLF = 0 $Now
+NOW_SPNREV1 = 0 $Now
+SPNDLF2 = 0 $Now
+NOW_SPNREV2 = 0 $Now
+EXIT = 0 $Now
+TEACH_FLAG = 0 $Now
+ST_ERR = 0 $Now
+ST_WORK = 0 $Now
+REC_SETUP = 0 $Now
+ADJ_CALL = 0 $Now
+HAN_ADJ_CAL = 0 $Now
+ALI_GO = 0 $Now
+INDEX_OK = 0 $Now
+FORM_FLAG = 0 $Now
+ERR_RSV1[4] = {0,0,0,0} $Now
+ERR_RSV2[4] = {0,0,0,0} $Now
+CLEAN_FLAG = 0 $Now
+CLEAN_WSHF = 0 $Now
+NOW_CUT_L = 0 $Now
+NOW_CUT_L2 = 0 $Now
+TOTAL_CUT_L = 0 $Now
+;
+;COVER_OPEN = 0 $Now
+;MMM_ERR = 0 $Now
+;ARROW_OFF = 0 $Now
+;COVER_PASS = 0 $Now
+;NOW_HEIGHT = 4000000 $Now
+;NOW_HEIGHT2 = 50000 $Now
+;NOW_SPEED = 100000000 $Now
+;CUT_SPEED = 0 $Now
+;TMP_SPEED = 0 $Now
+;CURSOR_X = 55 $Now
+;CURSOR_Y = 5 $Now
+;TBL_ROW_NO = 0 $Now
+;PUSHEDKEY = 42 $Now
+;KEY_DARK = 0 $Now
+;COVER1F = 0 $Now
+;COVER2F = 0 $Now
+;MANU_CLEAN = 0 $Now
+;CLEAN_FLAG = 0 $Now
+;CLEAN_WSHF = 0 $Now
+;STSTOP = 0 $Now
+;OIL_MENT = 0 $Now
+;SPLASH_OFF = 0 $Now
+;ERRM_PASS = 0 $Now
+;WATER_HPF = 0 $Now
+;ALI_ANGLE = 0 $Now
+;FDRESSF = 0 $Now
+;BBD_RECHK = 0 $Now
+;
+;	S型 元々Constant.Datにあったもの
+;
+SOFTREV = "3.01"
+SOFTREVVER = "Ver.3.01"
+DETCT_PASS = "NO" $Now
+DETCT2_PASS = "NO" $Now
+MAC_MODE = "DFD"
+ALU_CH_NOW = "CH1" $Now
+ALU_MAG_NOW = "LO" $Now
+PAT_MODE = "IDLE" $Now
+AUTO_MODE = "IDLE" $Now
+RECSDF = "" $Now
+INTERLOCK = "ON" $Now
+;
+;
+;	S型 新規追加分
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;; 端面修正ﾓｰﾄﾞ
+FLANGE_MODE	= "MOUNT" $Now
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;; 
+MENUSET = "" $Now
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;現在の画面
+PRESENT_SDF = "MENU00.SDF" $Now
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;前の画面
+PRIV_SDF = "MENU.SDF" $Now
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;前の画面
+PRIV_MENU = "MENU00.SDF" $Now
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+LAST_SDF = "MENU00.SDF" $Now
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+PASS_BACK = "MENU00.SDF" $Now
+UNSET_SDF = "" $Now
+MSG_ADD = "" $Now
+TABLE_PRM = "" $Now
+ST_DEV = "" $Now
+CT_DEV = "" $Now
+TMP_ST_DEV = "" $Now
+TMP_DEV_NO = "" $Now
+DEV_NO = "" $Now
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;; カセット***段目のﾃﾞﾊﾞｲｽ名
+DEV1	= "" $Now
+DEV2	= "" $Now
+DEV3	= "" $Now
+DEV4	= "" $Now
+DEV5	= "" $Now
+DEV6	= "" $Now
+DEV7	= "" $Now
+DEV8	= "" $Now
+DEV9	= "" $Now
+DEV10	= "" $Now
+DEV11	= "" $Now
+DEV12	= "" $Now
+DEV13	= "" $Now
+DEV14	= "" $Now
+DEV15	= "" $Now
+DEV16	= "" $Now
+DEV17	= "" $Now
+DEV18	= "" $Now
+DEV19	= "" $Now
+DEV20	= "" $Now
+DEV21	= "" $Now
+DEV22	= "" $Now
+DEV23	= "" $Now
+DEV24	= "" $Now
+DEV25	= "" $Now
+DEV26	= "" $Now
+DEV27	= "" $Now
+DEV28	= "" $Now
+DEV29	= "" $Now
+DEV30	= "" $Now
+DEV31	= "" $Now
+DEV32	= "" $Now
+DEV33	= "" $Now
+DEV34	= "" $Now
+DEV35	= "" $Now
+DEV36	= "" $Now
+DEV37	= "" $Now
+DEV38	= "" $Now
+DEV39	= "" $Now
+DEV40	= "" $Now
+DEV41	= "" $Now
+DEV42	= "" $Now
+DEV43	= "" $Now
+DEV44	= "" $Now
+DEV45	= "" $Now
+DEV46	= "" $Now
+DEV47	= "" $Now
+DEV48	= "" $Now
+DEV49	= "" $Now
+DEV50	= "" $Now
+DEV51	= "" $Now
+DEV52	= "" $Now
+DEV53	= "" $Now
+DEV54	= "" $Now
+DEV55	= "" $Now
+DEV56	= "" $Now
+DEV57	= "" $Now
+DEV58	= "" $Now
+DEV59	= "" $Now
+DEV60	= "" $Now
+DEV61	= "" $Now
+DEV62	= "" $Now
+DEV63	= "" $Now
+DEV64	= "" $Now
+DEV65	= "" $Now
+DEV66	= "" $Now
+DEV67	= "" $Now
+DEV68	= "" $Now
+DEV69	= "" $Now
+DEV70	= "" $Now
+DEV71	= "" $Now
+DEV72	= "" $Now
+DEV73	= "" $Now
+DEV74	= "" $Now
+DEV75	= "" $Now
+DEV76	= "" $Now
+DEV77	= "" $Now
+DEV78	= "" $Now
+DEV79	= "" $Now
+DEV80	= "" $Now
+DEV81	= "" $Now
+DEV82	= "" $Now
+DEV83	= "" $Now
+DEV84	= "" $Now
+DEV85	= "" $Now
+DEV86	= "" $Now
+DEV87	= "" $Now
+DEV88	= "" $Now
+DEV89	= "" $Now
+DEV90	= "" $Now
+DEV91	= "" $Now
+DEV92	= "" $Now
+DEV93	= "" $Now
+DEV94	= "" $Now
+DEV95	= "" $Now
+DEV96	= "" $Now
+DEV97	= "" $Now
+DEV98	= "" $Now
+DEV99	= "" $Now
+DEV100	= "" $Now
+;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;前回の洗浄でーた
+PRE_ST_DEV	= "" $Now
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;前回のカットでーた
+PRE_CT_DEV	= "" $Now
+;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;コメント番号
+COM_MSGNO = 0 $Now
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;フルオートカセット設定データ
+CASSET_NO = 0 $Now
+;
+;
+;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;; BBDレベル
+BBD_TOUKA1 = 0 $Now
+BBD_TOUKA2 = 0 $Now
+;;;;;デバッグ用
+BBD_STAT1 = 0 $Now
+BBD_LV_AVE1 = 0 $Now
+BBD_LV_MAX1 = 0 $Now
+BBD_LV_MIN1 = 0 $Now
+BBD_STAT2 = 0 $Now
+BBD_LV_AVE2 = 0 $Now
+BBD_LV_MAX2 = 0 $Now
+BBD_LV_MIN2 = 0 $Now
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;; EM,キーオフ時の終了動作
+;;	シャットダウン	"SHUTDOWN"
+;;	ログオフ		"LOGOFF"
+;;	登録アプリ終了	"QUITAPPS"
+;;	選択ダイアログ	"DIALOG"
+EMCMD = "DIALOG" $Now
+KEYOFFCMD = "SHUTDOWN" $Now
+
+;;;;;;;;; ﾌﾙｵｰﾄ開始時の選択用ｶｾｯﾄ段数
+CST_SELECT_NO[51] = {0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50 }
+
+;ALU.DATから移動してきました。Ver1.30から！！
+;Root Imageの大きさ
+ALU_RIMG_SIZE[2] = {640,480} $Now
+;Root Imageの中心
+ALU_RIMG_CENTER[2] = {320,240} $Now
+;画像表示用メインウィンドウの位置とサイズ
+ALU_MAIN_WND_RECT[4] = {121,234,512,480} $Now
+;画像表示用子ウィンドウの位置とサイズ
+ALU_DISP_WND0_RECT[4] = {0,0,500,380} $Now
+
+;チャックテーブルの位置
+CT_POSM = 0 $Now
+
+;アライメントパターン 特殊なパターンはブランクに入れて下さい。不要なパターンは削除して左詰めして下さい。
+ALI_PATRN_SEL[16] = {"A","AandB","AorB","AB","ABMacro","EDGE","EDGE2","","","","","","","","",""} $Now
+MACHINE_DATA_PATH = "DiscoDicerData" $Now
+
+;>>> _AXIS_NUM_PLUS
+;軸選択,軸名称パラメータ
+AXIS_JIKUDOSA[40] = {"X", "Y", "Z", "T", "S", "N", "C", "E", "F", "V", "W", "O",   "P",  "B",  "R",  "K",  "U",  "L",  "D",  "A",  "H",  "a",  "b",  "u",  0}
+AXIS_JIKUERR[40]  = {50,  60,  70,  80,  100, 110, 120, 130, 140, 150, 160, 1570, 1580, 2430, 1820, 1830, 1100, 1500, 1510, 1780, 1790, 3720, 3730, 4110,  0}
+
+;back 51 51 51
+TITLE_C = "NWH"	$Now
+TITLE_BACK_C = "STANDARD_BK" $Now
+
+NTMMM_BTN_PTYPE = 1 $Now
+
+; ハーフカットのデバイスデータ色
+HC_DEV_COLOR[3] = {  77,153,191 } $Now
+; ハーフカットのデバイスデータ色
+FC_DEV_COLOR[3] = { 192,192,192 } $Now
+; サブチャックプリボデバイスデータ色
+PB_SUBCT_DEV_COLOR[3] = { 0,214,106 } $Now
+; カセットプリボデバイスデータ色
+PB_CST_DEV_COLOR[3] = { 255,0,106 } $Now
+; カセットプリボデバイスデータ色
+PB_SPCST_DEV_COLOR[3] = { 255,0,106 } $Now
+
+;電源電圧監視(_CPUBD_VCHECK)
+CBVCHK_NAME[8] = {"5V1","12V2","24V1","24V2","24V3","24V4","24V5","24V6"} $Now
+
+
+;		ブレードケース色設定
+BLDCHG[9] = {"BLD_C_DFT","BLD_C_PPL","BLD_C_GRN","BLD_C_PNK","BLD_C_WHT","BLD_C_GRY","BLD_C_YEL","BLD_C_AQU","BLD_C_ORN"} $Now
+
+;_S2F15_SAME_NAME 同名のVM変数対応の不具合修正
+S2F15_SAME_NAME = 0 $Now
+
+
+;;;;;;;;  個別ユーザーパスワード   ;;;;;;;;
+; 画面ITEMの数(バージョンアップ等で標準部分が増える可能性があるので、特殊は配列数を増やして、増やした部分に追加してください)
+USRPW_SCR_ITEM_MAX = 64 $Now
+; 表示順MENU(画面表示に合わせて順番変更可能)
+USRPW_SCREEN_DISP[64] = {"MENU221","MENU30","MENU41","MENU42","MENU43","MENU44","MENU45","MENU47","MENU48","CHGDRS","PB_CST_SLOT","MENU51","MENU52","MENU53","MENU54","MENU61","MENU620","MENU63","MENU64","FSD_MEASURE","ANALOG_USR","MENU67","MENU68SEL","MENU69","MENU610","MENU6B","MENU71LIST","MENU72","IOCHECK","MENU74","MENU746","GEM","DEVMENT","MSCHE","MAINTENANCE00","MENU79_OPTION","MENU7A","MENU7B","ABCMNT_MAIN","","","","","","","","","","","","","","","","","","","","","","","","",""}  $Now
+; 機能ITEMの数(バージョンアップ等で標準部分が増える可能性があるので、特殊は配列数を増やして、増やした部分に追加してください)
+USRPW_FUNC_ITEM_MAX = 16 $Now
+; 表示順Function
+USRPW_FUNC_DISP[16]	= {"HAIR_ADJ","CUTPOS_ADJ","HEIGHT_ADJ","SPEED_CHG","BLADE_CHG","","","","","","","","","","",""} $Now
+; ユーザの数
+USRPW_NO_MAX = 200 $Now
+; ユーザ
+USRPW_NO[200] = {"001","002","003","004","005","006","007","008","009","010","011","012","013","014","015","016","017","018","019","020","021","022","023","024","025","026","027","028","029","030","031","032","033","034","035","036","037","038","039","040","041","042","043","044","045","046","047","048","049","050","051","052","053","054","055","056","057","058","059","060","061","062","063","064","036","066","067","068","069","070","071","072","073","074","075","076","077","078","079","080","081","082","083","084","085","086","087","088","089","090","091","092","093","094","095","096","097","098","099","100","101","102","103","104","105","106","107","108","109","110","111","112","113","114","115","116","117","118","119","120","121","122","123","124","125","126","127","128","129","130","131","132","133","134","135","136","137","138","139","140","141","142","143","144","145","146","147","148","149","150","151","152","153","154","155","156","157","158","159","160","161","162","163","164","165","166","167","168","169","170","171","172","173","174","175","176","177","178","179","180","181","182","183","184","185","186","187","188","189","190","191","192","193","194","195","196","197","198","199","200"} $Now
+
+
+;;;;;;;; Decos Kernel Log ;;;;;;;;
+
+; INT CPU Log
+OP_DKL_LOG_INTCPU = 1 $Now
+
+; BMEM SAVE
+OP_BMEM_SAVE = 1 $Now
+
+; Process Printb Log
+OP_DKL_LOG_PROCESS = 1 $Now
+
+; Task Trace Log
+OP_TASK_TRACE_LOG = 1 $Now
+

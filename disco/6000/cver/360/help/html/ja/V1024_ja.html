@@ -1,0 +1,54 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>V1024: アッパーアームワークバキュームエラー<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>検出内容</h4></th>
+				<td width="500">アッパーアームのバキュームONに対し、バキュームセンサ測定値が設定値に到達しない<br/>バキュームのON/OFFはセンサしきい値データ画面［6.6］の『アッパーアーム下限値』により判断している</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>検出のタイミング</h4></th>
+				<td width="500">アッパーアームのワークバキュームON時</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>検出後の機械動作</h4></th>
+				<td width="500">搬送停止</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>異常内容や<br/>確認箇所</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">こんなときは</th>
+							<th width="150">こんな理由で</th>
+							<th width="150">こうします</th>
+						</tr>
+						<tr>
+							<td rowspan="2">バキューム圧力は十分あるのにエラーが発生する</td>
+							<td>バキューム下限値の設定不良</td>
+							<td>「アッパーアーム下限値」を修正する</td>
+						</tr>
+						<tr>
+							<td>センサの不良</td>
+							<td>センサを交換する</td>
+						</tr>
+						<tr>
+							<td>バキュームが正常動作していない</td>
+							<td>真空エジェクタのつまり</td>
+							<td>真空エジェクタを交換する</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>エラー発生後の<br/>復帰手順</h4></th>
+				<td width="500">（1）アラームキャンセル後、エラーリカバリ（搬送）画面を表示する<br/>（2）リカバリ画面に従い、作業を行う</td>
+			</tr>
+		</table>
+	</body>
+</html>

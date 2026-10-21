@@ -1,0 +1,229 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+INCLUDE=$INC_INDEX_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+
+NSET RECVERF 0
+
+%%5 CmdToIPU "wndset hide" , %%5 livestop
+DLLNORTN TargetViewDll ExitTargetView
+%%0 RunProc "WATER OFF m"
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE  *01,*02,*03,*04,*09,*10
+?if SCMP $REC_START_CUT_BAN YES
+DISABLE *05,*06,*07,*08
+?else
+! CST僐儞僨傿僔儑僯儞僌僇僢僩拞偱偼側偄 偐偮 SubCT草腊兽貾B偑桳岠偺帪
+?if NCMP #PB_CST_CND 0 {AND} %%0 ChkPbSubCt_IntPass
+ENABLE  *05
+DISABLE *06,*07,*08
+?else
+DISABLE *05,*06,*07,*08
+?endif
+?endif
+
+ENABLE	*13,*16
+DISABLE	*11,*12,*14,*15,*17,*18,*19,*20
+
+DISABLE *54,*55,*56
+DISABLE ENT
+
+ENABLE *83
+
+?if SCMP $OP_PB_CST YES {OR} SCMP $OP_PB_SPCST YES
+ENABLE *PB_PROC
+?else
+DISABLE *PB_PROC
+?endif
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"僄儔乕儕僇僶儕乕   (僇乕僼僠僃僢僋)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+?if SCMP $REC_START_CUT_BAN YES
+?else
+!BeforeCut-CND,F5
+! CST僐儞僨傿僔儑僯儞僌僇僢僩拞偱偼側偄 偐偮 SubCT草腊兽貾B偑桳岠偺帪
+?if NCMP #PB_CST_CND 0 {AND} %%0 ChkPbSubCt_IntPass
+^B05,^F01,910, 80, 160, 160,"F5                               \n\n\n\n\n僐儞僨傿僔儑僯儞僌屻\n僇僢僩懕峴",FONT0,,
+?endif
+?endif
+
+?if SCMP $OP_KCERR_MACRO_VIEW YES
+?if SNCP $KERF_ERR_LO_IMG ""
+^L01, ^F01,100,255, 200, 20,"僇乕僼峀堟夋憸",
+^L02, ^F01,505,255, 200, 20,"僇乕僼僠僃僢僋寢壥夋憸",
+?endif
+?endif
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"错误恢复（刀痕测定）",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+?if SCMP $REC_START_CUT_BAN YES
+?else
+!BeforeCut-CND,F5
+! CST僐儞僨傿僔儑僯儞僌僇僢僩拞偱偼側偄 偐偮 SubCT草腊兽貾B偑桳岠偺帪
+?if NCMP #PB_CST_CND 0 {AND} %%0 ChkPbSubCt_IntPass
+^B05,^F01,910, 80, 160, 160,"F5                               \n\n\n\n\n状态调节后\n执行切割",FONT0,,
+?endif
+?endif
+
+?if SCMP $OP_KCERR_MACRO_VIEW YES
+?if SNCP $KERF_ERR_LO_IMG ""
+^L01, ^F01,100,255, 200, 20,"刀痕广域图像",
+^L02, ^F01,505,255, 200, 20,"刀痕检测结果图像",
+?endif
+?endif
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"岿粇確勃代﹚",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+?if SCMP $REC_START_CUT_BAN YES
+?else
+!BeforeCut-CND,F5
+! CST僐儞僨傿僔儑僯儞僌僇僢僩拞偱偼側偄 偐偮 SubCT草腊兽貾B偑桳岠偺帪
+?if NCMP #PB_CST_CND 0 {AND} %%0 ChkPbSubCt_IntPass
+^B05,^F01,910, 80, 160, 160,"F5                               \n\n\n\n\n篈秸竊\n磅︽ち澄",FONT0,,
+?endif
+?endif
+
+?if SCMP $OP_KCERR_MACRO_VIEW YES
+?if SNCP $KERF_ERR_LO_IMG ""
+^L01, ^F01,100,255, 200, 20,"勃約办瓜钩",
+^L02, ^F01,505,255, 200, 20,"勃浪代挡狦瓜钩",
+?endif
+?endif
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"俊矾 府目滚府   (目橇 眉农)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+?if SCMP $REC_START_CUT_BAN YES
+?else
+!BeforeCut-CND,F5
+! CST僐儞僨傿僔儑僯儞僌僇僢僩拞偱偼側偄 偐偮 SubCT草腊兽貾B偑桳岠偺帪
+?if NCMP #PB_CST_CND 0 {AND} %%0 ChkPbSubCt_IntPass
+^B05,^F01,910, 80, 160, 160,"F5                               \n\n\n\n\nStart Cut After\nConditioning",FONT0,,
+?endif
+?endif
+
+?if SCMP $OP_KCERR_MACRO_VIEW YES
+?if SNCP $KERF_ERR_LO_IMG ""
+^L01, ^F01,100,255, 200, 20,"目橇 概农肺 捞固瘤",
+^L02, ^F01,505,255, 200, 20,"目橇 眉农 搬苞",
+?endif
+?endif
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Error Recovery   (Kerf Check)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+?if SCMP $REC_START_CUT_BAN YES
+?else
+!BeforeCut-CND,F5
+! CST僐儞僨傿僔儑僯儞僌僇僢僩拞偱偼側偄 偐偮 SubCT草腊兽貾B偑桳岠偺帪
+?if NCMP #PB_CST_CND 0 {AND} %%0 ChkPbSubCt_IntPass
+^B05,^F01,910, 80, 160, 160,"F5                               \n\n\n\n\nStart Cut After\nConditioning",FONT0,,
+?endif
+?endif
+
+?if SCMP $OP_KCERR_MACRO_VIEW YES
+?if SNCP $KERF_ERR_LO_IMG ""
+^L01, ^F01,100,255, 200, 20,"kerf macro image",
+^L02, ^F01,505,255, 200, 20,"kerf check result",
+?endif
+?endif
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!Retry Kerf Check,F1
+^B01,^F01,110, 80, 160, 160,"",FONT7,30770,1001
+!Kerf Check Teach,F2
+^B02,^F01,310, 80, 160, 160,"",FONT7,30470,1002
+!Stop Adjust,F3
+^B03,^F01,510, 80, 160, 160,"",FONT7,30900,1003
+!Start Cut,F4
+?if SCMP $REC_START_CUT_BAN YES
+?else
+^B04,^F01,710, 80, 160, 160,"",FONT7,30880,1004
+?endif
+!Start/Stop
+!^B11,^F02,872, 20,134, 70,"",FONT7,1217
+
+! _ERR_MACRO_VIEW
+?if SCMP $OP_KCERR_MACRO_VIEW YES
+?if SNCP $KERF_ERR_LO_IMG ""
+^B09,^L01,100,280, 266, 250,"",FONT7, $KERF_ERR_LO_IMG,,,,1
+^B10,^L02,505,280, 266, 250,"",FONT7, $KERF_ERR_HI_IMG,,,,1
+?endif
+?endif
+! _ERR_MACRO_VIEW
+
+@FKEY
+^*01,%%0 LogW "ERRRCV Kerf_Check F1:Retry",NSET RECVERF 1 , MENU $ERRSDF
+
+?if SCMP $KERF_TEACH_PW_USE YES {OR} %%0 SpecialPasswordChk
+?if SCMP $OP_PB_CST YES {OR} SCMP $OP_PB_SPCST YES
+^*02,NSET KC_READ_ONLY 0,%%0 LogW "ERRRCV Kerf_Check F2:Teach",NSET RECVERF 2 , %%7 EqWait "CT_STAT 3" ,NCMP #KC_KANTAN[2] 0 && KEYSIM ^*PB_PROC || SSET PASS_GO KERF_ESY1.SDF,KEYSIM ^*83
+^*PB_PROC,(SCMP $PB_MODE CST {OR} SCMP $PB_MODE SPCST) && SSET PASS_GO KERF_PB.SDF,KEYSIM ^*83 || SSET PASS_GO KERF1-1.SDF,KEYSIM ^*83
+?else
+^*02,NSET KC_READ_ONLY 0,%%0 LogW "ERRRCV Kerf_Check F2:Teach",NSET RECVERF 2 , %%7 EqWait "CT_STAT 3" ,NCMP #KC_KANTAN[2] 0 && SSET PASS_GO KERF1-1.SDF,KEYSIM ^*83 || SSET PASS_GO KERF_ESY1.SDF,KEYSIM ^*83
+?endif
+?else
+?if SCMP $OP_PB_CST YES {OR} SCMP $OP_PB_SPCST YES
+^*02,NSET KC_READ_ONLY 0,%%0 LogW "ERRRCV Kerf_Check F2:Teach",NSET RECVERF 2 , %%7 EqWait "CT_STAT 3" , %%0 RunCmd "LIGHT SET", %%0 RunCmd "DISP CAMERA HI",NCMP #KC_KANTAN[2] 0 && KEYSIM ^*PB_PROC || MENU KERF_ESY1.SDF
+^*PB_PROC,(SCMP $PB_MODE CST {OR} SCMP $PB_MODE SPCST) && MENU KERF_PB.SDF || MENU KERF1-1.SDF
+?else
+^*02,NSET KC_READ_ONLY 0,%%0 LogW "ERRRCV Kerf_Check F2:Teach",NSET RECVERF 2 , %%7 EqWait "CT_STAT 3" , %%0 RunCmd "LIGHT SET", %%0 RunCmd "DISP CAMERA HI",NCMP #KC_KANTAN[2] 0 && MENU KERF1-1.SDF || MENU KERF_ESY1.SDF
+?endif
+?endif
+^*83,%%0 PassChk CHECK DATAKERF ,SCMP $PASS_SDF PASSKERF.SDF && MENU $PASS_SDF || %%0 RunCmd "LIGHT SET", %%0 RunCmd "DISP CAMERA HI", MENU $PASS_SDF
+
+^*03,%%0 LogW "ERRRCV Kerf_Check F3:Stop",NSET RECVERF 2 , %%7 EqWait "CT_STAT 3" , %%0 RunCmd "LIGHT SET", %%0 RunCmd "DISP CAMERA HI",MENU STOP.SDF
+
+?if SCMP $REC_START_CUT_BAN YES
+^*04,
+?else
+^*04,%%0 LogW "ERRRCV Kerf_Check F4:Start",NSET RECVERF 3 , MENU $ERRSDF
+?endif
+
+?if SCMP $REC_START_CUT_BAN YES
+^*05,
+?else
+!BeforeCut-CND,F5
+! CST僐儞僨傿僔儑僯儞僌僇僢僩拞偱偼側偄 偐偮 SubCT草腊兽貾B偑桳岠偺帪
+?if NCMP #PB_CST_CND 0 {AND} %%0 ChkPbSubCt_IntPass
+^*05,%%0 LogW "ERRRCV Kerf_Check F5:StartAfterCND",%%0 WMAuto "PBCOMMON RSV KERF_ERR",NSET RECVERF 3 , MENU $ERRSDF
+?else
+^*05,
+?endif
+?endif
+
+! _ERR_MACRO_VIEW
+?if SCMP $OP_KCERR_MACRO_VIEW YES
+?if SNCP $KERF_ERR_LO_IMG ""
+^*09, %%0 BmpView "KERF_ERR_LO_IMG"
+^*10, %%0 BmpView "KERF_ERR_HI_IMG"
+?endif
+?else
+^*09, 
+^*10, 
+?endif
+! _ERR_MACRO_VIEW
+!^*56,NSET START_STOP 1
+
+^B01,=^*01
+^B02,=^*02
+^B03,=^*03
+^B04,=^*04
+^B05,=^*05
+! _ERR_MACRO_VIEW
+^B09D,=^*09
+^B10D,=^*10
+! _ERR_MACRO_VIEW
+
+!^B11,=^*56
+
+@END

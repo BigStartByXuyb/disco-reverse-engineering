@@ -1,0 +1,112 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+INCLUDE=$INC_ALL_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+
+NSET COMMENT -1
+NSET USER_AXIS_COMFIRM 0
+
+@MAIN
+DISABLE *0A,*0B
+DISABLE	*01,*02,*03,*04,*05,*06,*07,*08,*09,*10
+DISABLE	*51,*52,*53,*55,*56,*57
+ENABLE  *54
+ENABLE  *85
+DISABLE ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"軸ドライバパラメータ抽出",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L11,^F01,110,140, 690,  30,"※軸ドライバから軸パラメータを抽出し、装置に保存します",FONT7
+^L12,^L11,110,170, 690,  30,"  ",FONT7
+^L13,^L12,110,200, 690,  30,"  ",FONT7
+
+!-------------------------------------注意書-------------------------------------------------------------
+^L30,^F01,110,320, 970, 190,"",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L31,^L30,130,330, 915,  30,"■本機能の説明■",FONT3,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L32,^L30,130,360, 915,  20,"・サーボモータ全軸のパラメータを抽出し、装置内に保存します。",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L33,^L30,130,380, 915,  20,"",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L34,^L30,130,410, 915,  20,"・軸パラメータの調整後に実行してください。",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L35,^L30,130,460, 915,  20,"・装置内に保存したデータは、マシンデータバックアップを使用することにより",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L36,^L30,130,480, 915,  20,"　他のデータと一緒に外部メディアに保存することができます。",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"Extaction of Axis Driver Parameter",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L11,^F01,110,140, 690,  30,"CAUTION!",FONT7
+^L12,^L11,110,170, 690,  30," Read the axis parameters from axis drivers",FONT7
+^L13,^L12,110,200, 690,  30," and store it into the machine.",FONT7
+
+!-------------------------------------注意書-------------------------------------------------------------
+^L30,^F01,110,320, 970, 190,"",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L31,^L30,130,330, 915,  30,"[Description of this function]",FONT3,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L32,^L30,130,360, 915,  20,"-Use this function to read the axis parameters from all axis servo drivers",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L33,^L30,130,380, 915,  20,"  and store it into the machine.",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L34,^L30,130,410, 915,  20,"-Use this function only after you have adjusted the axis parameters.",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L35,^L30,130,460, 915,  20,"-Data saved in the machine can be stored in an external media with other data",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L36,^L30,130,480, 915,  20,"  by using the Machine data backup function.",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"Extaction of Axis Driver Parameter",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L11,^F01,110,140, 690,  30,"CAUTION!",FONT7
+^L12,^L11,110,170, 690,  30," Read the axis parameters from axis drivers",FONT7
+^L13,^L12,110,200, 690,  30," and store it into the machine.",FONT7
+
+!-------------------------------------注意書-------------------------------------------------------------
+^L30,^F01,110,320, 970, 190,"",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L31,^L30,130,330, 915,  30,"[Description of this function]",FONT3,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L32,^L30,130,360, 915,  20,"-Use this function to read the axis parameters from all axis servo drivers",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L33,^L30,130,380, 915,  20,"  and store it into the machine.",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L34,^L30,130,410, 915,  20,"-Use this function only after you have adjusted the axis parameters.",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L35,^L30,130,460, 915,  20,"-Data saved in the machine can be stored in an external media with other data",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L36,^L30,130,480, 915,  20,"  by using the Machine data backup function.",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"Extaction of Axis Driver Parameter",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L11,^F01,110,140, 690,  30,"CAUTION!",FONT7
+^L12,^L11,110,170, 690,  30," Read the axis parameters from axis drivers",FONT7
+^L13,^L12,110,200, 690,  30," and store it into the machine.",FONT7
+
+!-------------------------------------注意書-------------------------------------------------------------
+^L30,^F01,110,320, 970, 190,"",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L31,^L30,130,330, 915,  30,"[Description of this function]",FONT3,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L32,^L30,130,360, 915,  20,"-Use this function to read the axis parameters from all axis servo drivers",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L33,^L30,130,380, 915,  20,"  and store it into the machine.",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L34,^L30,130,410, 915,  20,"-Use this function only after you have adjusted the axis parameters.",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L35,^L30,130,460, 915,  20,"-Data saved in the machine can be stored in an external media with other data",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L36,^L30,130,480, 915,  20,"  by using the Machine data backup function.",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Extaction of Axis Driver Parameter",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L11,^F01,110,140, 690,  30,"CAUTION!",FONT7
+^L12,^L11,110,170, 690,  30," Read the axis parameters from axis drivers",FONT7
+^L13,^L12,110,200, 690,  30," and store it into the machine.",FONT7
+
+!-------------------------------------注意書-------------------------------------------------------------
+^L30,^F01,110,320, 970, 190,"",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L31,^L30,130,330, 915,  30,"[Description of this function]",FONT3,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L32,^L30,130,360, 915,  20,"-Use this function to read the axis parameters from all axis servo drivers",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L33,^L30,130,380, 915,  20,"  and store it into the machine.",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L34,^L30,130,410, 915,  20,"-Use this function only after you have adjusted the axis parameters.",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L35,^L30,130,460, 915,  20,"-Data saved in the machine can be stored in an external media with other data",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L36,^L30,130,480, 915,  20,"  by using the Machine data backup function.",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^B01,^F01,920,140, 140, 140,"",,32180,
+
+!Exit
+^B54,^F02,1118,596, 134,  70,"",FONT7,1216
+
+@FKEY
+^B54,MENU Menu7A4.SDF
+^B01,%%0 FunctionConfirm "2 USER_AXIS_COMFIRM 2447",NSET COMMENT 158,%%2 RunBat $ENV_DDF AXPR_UTY.BAT "TAIHI $ENV_DATA",%%0 AxisParamWR "READ $J_AXIS_ALL",%%0 AxisDrvInfoSet "$J_AXIS_ALL",%%1 DmWrite "$ENV_DATA AXIS_PARA DAT $ENV_DDF AXIS_PARA DDF",%%2 RunBat $ENV_DDF AXPR_UTY.BAT "REN $ENV_DATA",NSET COMMENT 2251,MENU Menu7A4.SDF
+
+@END

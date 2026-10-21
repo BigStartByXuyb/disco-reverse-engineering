@@ -1,0 +1,45 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>E1208: Z2축 블레이드 파손. 듀얼컷은 Z1축만으로 처리하고 있습니다.<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>검출내용</h4></th>
+				<td width="500">DUAL컷 실행 시, Z2축 블레이드가 파손되고, Z1축만으로 절삭을 속행했다</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>검출 타이밍</h4></th>
+				<td width="500">워크 절삭 종료 시 및 풀오토메이션 종료 시</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>검출 후 기계동작</h4></th>
+				<td width="500">블레이드를 교환하지 않고 절삭을 실행하려고 했을 때, 메시지「G1164  DUALCUT uses Z1 axis only. Press START to start, and EXIT to cancel. (주:DUAL컷은 Z1축만 동작합니다. START로 개시, EXIT로 캔슬합니다)」가 표시된다</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>이상 내용이나<br/>확인 사항</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">이럴 때는</th>
+							<th width="150">이런 이유로</th>
+							<th width="150">이렇게 합니다</th>
+						</tr>
+						<tr>
+							<td>-</td>
+							<td>-</td>
+							<td>-</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>에러 발생 후<br/>복귀 순서</h4></th>
+				<td width="500">(1)알람 캔슬<br/>(2)블레이드 교환</td>
+			</tr>
+		</table>
+	</body>
+</html>

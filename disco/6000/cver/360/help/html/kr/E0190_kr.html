@@ -1,0 +1,55 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>E0190: 누수가 검출되었습니다.（X축부）<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>검출내용</h4></th>
+				<td width="500">X축에 붙어 있는 누수검출기가 누수를 인식하면 에러가 발생한다.</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>검출 타이밍</h4></th>
+				<td width="500">아무 때나</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>검출 후 기계동작</h4></th>
+				<td width="500">Z축이 업 엔드까지 물러나고 스핀들은 정지.전 축이 구동을 즉각 정지하고 시스템 초기화를 기다리는 상태가 된다.</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>이상 내용이나<br/>확인 사항</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">이럴 때는</th>
+							<th width="150">이런 이유로</th>
+							<th width="150">이렇게 합니다</th>
+						</tr>
+						<tr>
+							<td>워터케이스의 배수가 나쁘다</td>
+							<td>배수구의 여과기 망이 막혀 있다</td>
+							<td>여과기 망을 청소한다<br/>（E 장 3-1 항 를 참조）</td>
+						</tr>
+						<tr>
+							<td>자바라 파손</td>
+							<td>작은 파편 등이 자바라에 찔려 구멍이 뚫렸다.</td>
+							<td>자바라 교환<br/>（F 장 3-1 항 를 참조）</td>
+						</tr>
+						<tr>
+							<td>물은 새지 않는데 에러가 발생한다</td>
+							<td>누수 센서라인 단서</td>
+							<td>폐사 서비스 부문에 연락.</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>에러 발생 후<br/>복귀 순서</h4></th>
+				<td width="500">(1)알람 캔슬<br/>(2)장비 전원을 OFF로 한다<br/>(3)워터케이스의 여과기 망에 작은 파편이 있으면 청소한다.<br/>(4)X축 슬라이드부의 센서부를 확인하고,물이 샜으면 닦는다<br/>(5)자바라가 훼손되었는지 확인한다.훼손되어 있으면 자바라를 교환한다<br/>(6)전원 OFF 후,1분 이상 기다린 후 전원을 넣는다<br/>(7)시스템 초기화를 실행한다<br/>(8)절삭수를 ON으로 하고 배수가 적당한지 확인한다<br/>(9)동작을 재개한다</td>
+			</tr>
+		</table>
+	</body>
+</html>

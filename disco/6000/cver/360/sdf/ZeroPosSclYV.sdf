@@ -1,0 +1,317 @@
+! Created with toSDsfm(ver.1.00)
+!ABS_SCL
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=ZeroPosSclYV.SDM
+INCLUDE=$INC_INDEX_CST_DIS:1
+INCLUDE=$INC_INDEX_THETA_ENA:1
+INCLUDE=$INC_INDEX_JOG_ENA:1
+INCLUDE=$INC_SDS_DIS:1
+INCLUDE=$INC_DIR_ALL_DIS:1
+
+%%6 SetMinPanel
+NSET COVER_PASS 1
+SSET UNIT $UNIT_MODE
+
+!センサー状態を表示するＤＬＬ
+!軸名は、順番を表示順にしてください。
+!引数は、次の通りです		  "表示位置		 " "軸名	　 " "フォントの添え字"
+DLLNORTN IODll CreateAxisView "695 395 315 200" "XYZVW" "2"
+
+SSET JIKUNAME Y
+%%0 BmpJikuDosa
+
+@MAIN
+DISABLE *0A,*0B
+!画面を切り換えるなら必ずMaker.data読み出すこと(下の注：に記載）
+ENABLE	*02,*03,*04,*05,*06,*07,*08,*09,*10
+DISABLE *01
+
+ENABLE  *54,*55
+DISABLE	*56
+ENABLE	ENT
+DISABLE *60
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"Y1Y2スケール原点位置調整(アブソリュートシステム)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F03,^F02,1120, 70, 130, 100,"ユニット",
+^O15,^F03,1130, 95,  65,  25,"mm"  ,UNIT,S,"MM"  ,,SSET UNIT MM  ,READ_VMTEXT
+^O16,^F03,1130,135,  65,  25,"inch",UNIT,S,"INCH",,SSET UNIT INCH,READ_VMTEXT
+
+^L51,^F01,110, 70, 975,  25,"1. Z1Z2軸を待避後、Y1軸をC/T中心位置に移動して「Calc.」ボタンを押して下さい。"                             ,FONT1
+^L52,^L51,110, 90, 975,  25,"2. 上記1からMakerData1画面の[中心位置 チャックテーブル(->スピンドル)Y]* 離れた位置をスケール原点とします。",FONT1
+^L53,^L52,110,113,  90,  25,"   * ( Y1="            ,FONT2,,,3
+^T53,^L53,205,110, 100,  25,SPDL_POSY,N,8.3,MM,2,,,,,FONT2
+^L54,^T53,305,113,  45,  25,MM[0]                   ,FONT2,,,2
+^L55,^L54,350,113,  45,  25," Y2="                  ,FONT2,,,3
+^T54,^L55,400,110, 100,  25,SPDL_POSV,N,8.3,MM,2,,,,,FONT2
+^L56,^T54,500,113,  45,  25,MM[0]                   ,FONT2,,,2
+^L57,^L56,545,113, 345,  25,")"                     ,FONT2
+^L58,^L52,110,138,1035,  25,"3. 「Y1軸移動」ボタンを押すと[ソフトリミット-]・[スケール原点位置]の順に移動します。"                      ,FONT1
+^L59,^L58,110,158, 915,  25,"4. Y2軸も同様に1～3の処理を行います。"                                                                     ,FONT1
+^L60,^L59,110,178, 915,  25,"5. センサの状態を確認して問題なければ、「Enter」ボタンで確定します。"                                      ,FONT1
+
+^F04,^L60,105,195, 985, 100,""
+^L05,^F04,110,230, 190,  25,"スケール原点位置"      ,FONT0,,,3
+^L06,^L05,110,260, 190,  25,"現在設定値"            ,FONT0,,,3
+
+^L61,^L05,295,205, 110,  20,"Y1"                    ,FONT1,,,5
+^L63,^L61,365,205,  45,  20,MM[0]                   ,FONT0,,,
+^B30,^L05,420,215,  70,  70,""                      ,,32173       ! Calc.ﾎﾞﾀﾝ
+
+^L62,^L05,485,205, 110,  20,"Y2"                    ,FONT1,,,5
+^L64,^L62,555,205,  45,  20,MM[0]                   ,FONT0,,,
+^B31,^L05,615,215,  70,  70,""                      ,,32173       ! Calc.ﾎﾞﾀﾝ
+
+^F05,^F01,105,530, 985, 135,"Y1-Y2接近位置設定"
+^L71,^F05,120,550, 850,  25,"1. リミットセンサーが反応するまでY1・Y2を接近させてください。",FONT1
+^L72,^L71,120,570, 850,  25,"    エラーが出たら「Calc.」ボタンを押してください。"          ,FONT1
+^L73,^L72,120,590, 850,  25,"2. 「ENTER」を押して確定してください。"                       ,FONT1
+^L74,^L73,120,610, 800,  25,"    *設定は Y1Y2スケール原点位置の調整後に行ってください。"   ,FONT1
+
+^L76,^F05,670,585, 140,  20,"現在位置",FONT1
+^L77,^L76,800,575,  45,  20,"Y1"      ,FONT1,,,
+^T71,^L77,830,570, 110,  25,IDX_CURRENTPOS[AXIS_DOKO_Y],N,8.4,MM,2,,RYL,,,
+^L78,^L77,950,575,  45,  20,MM[0]     ,FONT1,,,
+^L79,^L77,800,605,  45,  20,"Y2"      ,FONT1,,,
+^T72,^L79,830,600, 110,  25,IDX_CURRENTPOS[AXIS_DOKO_V],N,8.4,MM,2,,RYL,,,
+^L80,^L79,950,605,  45,  20,MM[0]     ,FONT1,,,
+
+^L81,^L76,670,640, 140,  20,"設定値(Y1+Y2)",FONT1
+^T73,^L79,830,635, 110,  25,YV_COLLISION,N,8.4,MM,2,,RYL,,,
+^L82,^L79,950,640,  45,  20,MM[0]          ,FONT1,,,
+
+^B70,^L76,1000,545,  70,  30,"clear",,      ! clearﾎﾞﾀﾝ
+^B71,^L76,1000,585,  70,  70,""     ,,32173 ! Calc.ﾎﾞﾀﾝ
+
+
+^L70,^F02,1120,175, 150,  35,"スケール原点確認",FONT1,
+
+
+^L20,^L05,105,305, 130,  25,"軸選択"      ,FONT1,,,2
+
+^L21,^L20,245,305,  55,  20,"速度"        ,FONT1,,,
+^L22,^L21,305,305,  55,  20,MMS[0]        ,FONT1,,,
+
+^L23,^L21,385,305, 110,  20,"インデックス",FONT1,,,
+^L24,^L23,465,305,  45,  20,MM[0]         ,FONT1,,,
+
+^L26,^L23,525,305,  80,  20,"現在位置"    ,FONT1,,,
+^L27,^L26,605,305,  45,  20,MM[0]         ,FONT1,,,
+
+^B20,^L20,105,330, 120,  25,"X" ,,#BMP_JIKUDOSA[#AXIS_DOKO_X]
+^B21,^B20,105,370, 120,  25,"Y1",,#BMP_JIKUDOSA[#AXIS_DOKO_Y]
+^B22,^B21,105,410, 120,  25,"Z1",,#BMP_JIKUDOSA[#AXIS_DOKO_Z]
+^B23,^B22,105,450, 120,  25,"Y2",,#BMP_JIKUDOSA[#AXIS_DOKO_V]
+^B24,^B23,105,490, 120,  25,"Z2",,#BMP_JIKUDOSA[#AXIS_DOKO_W]
+?if NNCP #LCL_ABS_USE 0
+^L30,^B24,595,525, 345,  25,"*1:スケールの現在位置になります",FONT2
+?endif
+
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Y1Y2 Scale origin position Adjustment ( Absolute system )",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F03,^F02,1120, 70, 130, 100,"Unit",
+^O15,^F03,1130, 95,  65,  25,"mm"  ,UNIT,S,"MM"  ,,SSET UNIT MM  ,READ_VMTEXT
+^O16,^F03,1130,135,  65,  25,"inch",UNIT,S,"INCH",,SSET UNIT INCH,READ_VMTEXT
+
+^L51,^F01,110, 70, 975,  25,"1. Pull-up the Z1Z2 axis. Move Y1 axis to C/T center and press the Calc. button."                        ,FONT1
+^L52,^L51,110, 90, 975,  25,"2. The scale origin position is set by the [Center Position Chuck Talbe (-> Spindle)Y]* in Maker Data 1.",FONT1
+^L53,^L52,110,113,  90,  25,"   * ( Y1="            ,FONT2,,,3
+^T53,^L53,205,110, 100,  25,SPDL_POSY,N,8.3,MM,2,,,,,FONT2
+^L54,^T53,305,113,  45,  25,MM[0]                   ,FONT2,,,2
+^L55,^L54,350,113,  45,  25," Y2="                  ,FONT2,,,3
+^T54,^L55,400,110, 100,  25,SPDL_POSV,N,8.3,MM,2,,,,,FONT2
+^L56,^T54,500,113,  45,  25,MM[0]                   ,FONT2,,,2
+^L57,^L56,545,113, 345,  25,")"                     ,FONT2
+^L58,^L52,110,138,1035,  25,"3. Press the Y1 Move button. The axis will be moved to [Software limit(-)] and [Scale origin position].",FONT1
+^L59,^L58,110,158, 915,  25,"4. Follow step 1 to 3 with Y2 axis."                                                                    ,FONT1
+^L60,^L59,110,178, 915,  25,"5. Press ENTER if the sensor status is not abnormal."                                                   ,FONT1
+
+^F04,^L60,105,195, 985, 100,""
+^L05,^F04,110,230, 190,  25,"Scale origin position",FONT0,,,3
+^L06,^L05,110,260, 190,  25,"Current setting value",FONT0,,,3
+
+^L61,^L05,295,205, 110,  20,"Y1"                   ,FONT1,,,5
+^L63,^L61,365,205,  45,  20,MM[0]                  ,FONT0,,,
+^B30,^L05,420,215,  70,  70,""                     ,,32173
+
+^L62,^L05,485,205, 110,  20,"Y2"                   ,FONT1,,,5
+^L64,^L62,555,205,  45,  20,MM[0]                  ,FONT0,,,
+^B31,^L05,615,215,  70,  70,""                     ,,32173
+
+^F05,^F01,105,530, 985, 135,"Y1-Y2 close setting"
+
+^L71,^F05,120,550, 850,  25,"1. Close Y1-Y2 until detecting limit sensor."              ,FONT1
+^L72,^L71,120,570, 850,  25,"    If the alarm is occered\, press the Calc. button."     ,FONT1
+^L73,^L72,120,590, 850,  25,"2. Press ENTER to determine the data."                     ,FONT1
+^L74,^L73,120,610, 800,  25,"    *Please do setting after Y1Y2 scale origin adjustment.",FONT1
+
+^L76,^F05,670,585, 140,  20,"Current Pos.",FONT1
+^L77,^L76,800,575,  45,  20,"Y1"   ,FONT1,,,
+^T71,^L77,830,570, 110,  25,IDX_CURRENTPOS[AXIS_DOKO_Y],N,8.4,MM,2,,RYL,,,
+^L78,^L77,950,575,  45,  20,MM[0]  ,FONT1,,,
+^L79,^L77,800,605,  45,  20,"Y2"   ,FONT1,,,
+^T72,^L79,830,600, 110,  25,IDX_CURRENTPOS[AXIS_DOKO_V],N,8.4,MM,2,,RYL,,,
+^L80,^L79,950,605,  45,  20,MM[0]  ,FONT1,,,
+
+^L81,^L76,670,640, 140,  20,"Setting(Y1+Y2)",FONT1
+^T73,^L79,830,635, 110,  25,YV_COLLISION,N,8.4,MM,2,,RYL,,,
+^L82,^L79,950,640,  45,  20,MM[0]           ,FONT1,,,
+
+^B70,^L76,1000,545,  70,  30,"clear",,
+^B71,^L76,1000,585,  70,  70,"",,32173
+
+^L70,^F02,1120,175, 150,  35,"Scale origin position",FONT1,
+
+
+^L20,^L05,105,305, 130,  25,"Axis name",FONT1,,,2
+
+^L21,^L20,245,305,  55,  20,"Speed"    ,FONT1,,,
+^L22,^L21,305,305,  55,  20,MMS[0]     ,FONT1,,,
+
+^L23,^L21,385,305, 110,  20,"Index"    ,FONT1,,,
+^L24,^L23,465,305,  45,  20,MM[0]      ,FONT1,,,
+
+^L26,^L23,525,305,  80,  20,"Current"  ,FONT1,,,
+^L27,^L26,605,305,  45,  20,MM[0]      ,FONT1,,,
+
+^B20,^L20,105,330, 120,  25,"X" ,,#BMP_JIKUDOSA[#AXIS_DOKO_X]
+^B21,^B20,105,370, 120,  25,"Y1",,#BMP_JIKUDOSA[#AXIS_DOKO_Y]
+^B22,^B21,105,410, 120,  25,"Z1",,#BMP_JIKUDOSA[#AXIS_DOKO_Z]
+^B23,^B22,105,450, 120,  25,"Y2",,#BMP_JIKUDOSA[#AXIS_DOKO_V]
+^B24,^B23,105,490, 120,  25,"Z2",,#BMP_JIKUDOSA[#AXIS_DOKO_W]
+?if NNCP #LCL_ABS_USE 0
+^L30,^B24,595,525, 345,  25,"*1:Scale origin position",FONT2
+?endif
+
+
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!^B11,^F02,872, 20,134, 70,"Start",
+!^B12,^F02,872,100,134, 70,"Stop",
+^B13,^F02,1118,206, 134,  70,"",FONT7,31910,
+^B14,^F02,1118,284, 134,  70,"",FONT7,31920,
+!Enter
+^B15,^F02,1118,518, 134,  70,"",,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",,1216
+
+
+!スケール原点位置Y1
+?if NCMP #LCL_Y_ABS 1
+^T05,^L05,305,225, 110,  25,ORG_POS_SCALE_UM[#AXIS_DOKO_Y],N,10.4,UM,0,,RYL,,
+?else
+^T05,^L05,305,225, 110,  25,ORG_POS_SCALE_UM[#AXIS_DOKO_Y],N,10.4,UM,1,,RYL,,
+?endif
+!現在位置Y1
+^T06,^L06,305,255, 110,  25,LCL_ORG_P_SCALE_UM[0],N,10.4,UM,2
+
+! 縦の間隔：40*11=440
+
+
+^T21,^L21,245,330, 105,  25,IDX_INDEXSPEED[#AXIS_DOKO_X],N,7.3,MM,0,,RYL,GE=0,LE=#MAX_SPEED[#AXIS_DOKO_X],
+^T22,^L23,385,330, 105,  25,IDX_INDEXSIZE[ #AXIS_DOKO_X],N,8.4,MM,0,,RYL,,,
+^T23,^L26,525,330, 110,  25,IDX_CURRENTPOS[#AXIS_DOKO_X],N,8.4,MM,2,,RYL,,,
+
+^T24,^L21,245,370, 105,  25,IDX_INDEXSPEED[#AXIS_DOKO_Y],N,7.3,MM,0,,RYL,GE=0,LE=#MAX_SPEED[#AXIS_DOKO_Y],
+^T25,^L23,385,370, 105,  25,IDX_INDEXSIZE[ #AXIS_DOKO_Y],N,8.4,MM,0,,RYL,,,
+
+?if NCMP #LCL_Y_ABS 1
+^T26,^L26,525,370, 110,  25,IDX_ABSSCL_POS_UM[#AXIS_DOKO_Y],N,10.4,1000,2,,RYL,,,
+^L65,^T26,640,375,  30,  25,"*1",FONT2
+?endif
+
+^T27,^L21,245,410, 105,  25,IDX_INDEXSPEED[#AXIS_DOKO_Z],N,7.3,MM,0,,RYL,GE=0,LE=#MAX_SPEED[#AXIS_DOKO_Z],
+^T28,^L23,385,410, 105,  25,IDX_INDEXSIZE[ #AXIS_DOKO_Z],N,8.4,MM,0,,RYL,,,
+^T29,^L26,525,410, 110,  25,IDX_CURRENTPOS[#AXIS_DOKO_Z],N,8.4,MM,2,,RYL,,,
+
+!スケール原点位置Y2
+?if NCMP #LCL_V_ABS 1
+^T15,^L05,495,225, 110,  25,ORG_POS_SCALE_UM[#AXIS_DOKO_V],N,10.4,UM,0,,RYL,,
+?else
+^T15,^L05,495,225, 110,  25,ORG_POS_SCALE_UM[#AXIS_DOKO_V],N,10.4,UM,1,,RYL,,
+?endif
+!現在位置Y2
+^T16,^L06,495,255, 110,  25,LCL_ORG_P_SCALE_UM[1],N,10.4,UM,2
+
+
+^T31,^L21,245,450, 105,  25,IDX_INDEXSPEED[#AXIS_DOKO_V],N,7.3,MM,0,,RYL,GE=0,LE=#MAX_SPEED[#AXIS_DOKO_V],
+^T32,^L23,385,450, 105,  25,IDX_INDEXSIZE[ #AXIS_DOKO_V],N,8.4,MM,0,,RYL,,,
+?if NCMP #LCL_V_ABS 1
+^T33,^L26,525,450, 110,  25,IDX_ABSSCL_POS_UM[#AXIS_DOKO_V],N,10.4,1000,2,,RYL,,,
+^L66,^T33,640,455,  30,  25,"*1",FONT2
+?endif
+^T34,^L21,245,490, 105,  25,IDX_INDEXSPEED[#AXIS_DOKO_W],N,7.3,MM,0,,RYL,GE=0,LE=#MAX_SPEED[#AXIS_DOKO_W],
+^T35,^L23,385,490, 105,  25,IDX_INDEXSIZE[ #AXIS_DOKO_W],N,8.4,MM,0,,RYL,,,
+^T36,^L26,525,490, 110,  25,IDX_CURRENTPOS[#AXIS_DOKO_W],N,8.4,MM,2,,RYL,,,
+
+!センサー状態
+! 横の間隔：45*7=315
+^L13,^L13,695,300,  50,  20," ORG" ,,,,7
+^L14,^L13,740,300,  50,  20," CW"  ,,,,7
+^L15,^L14,785,300,  50,  20," CCW" ,,,,7
+^L16,^L15,830,300,  50,  20,"SETUP",,,,7
+^L17,^L16,875,300,  50,  20," ALM" ,,,,7
+^L18,^L17,920,300,  50,  20,"PULSE",,,,7
+^L19,^L18,965,300,  50,  20," COIN",,,,7
+
+
+
+@FKEY
+!注：「Calc.」ボタンで外部スケール原点位置を毎回書き換えている(B31でAxisOrgを使いたいため)ので、Enterせずに抜ける場合は必ずファイルから読み出し、Syokiする必要があります
+!また、今後拡張して画面を切り換えるなら必ずMaker.data読み出すこと
+!手入力もできるため符号の確認すること
+^*54,%%0 ComClr, %%0 Manu,KEYSIM ^B40
+^B40,%%1 DmRead "$ENV_DATA MAKER DAT",%%0 WMAuto "SYOKI YV",DLLNORTN IODll ExitIOView ,MENU MAKER6.SDF || DLLNORTN IODll ExitIOView ,MENU MAKER6.SDF
+
+?if NCMP #LCL_ABS_USE 3
+! YVともAbsScl
+^ENT,%%0 ComClr, %%0 Manu,UPDATE_VM, %%0 WMAuto "AXISCMD SET_ZERO_POS YV", %%1 DmWrite "$ENV_DATA MAKER DAT $ENV_DDF MAKER DDF", %%1 DmWrite "$ENV_DATA JIKU DAT $ENV_DDF JIKU DDF",%%0 WMAuto "AXISCMD PREPARE_ABS_SCL",READ_VMTEXT
+?elseif NCMP #LCL_Y_ABS 1
+! YのみAbsScl
+^ENT,%%0 ComClr, %%0 Manu,UPDATE_VM, %%0 WMAuto "AXISCMD SET_ZERO_POS Y", %%1 DmWrite "$ENV_DATA MAKER DAT $ENV_DDF MAKER DDF", %%1 DmWrite "$ENV_DATA JIKU DAT $ENV_DDF JIKU DDF",%%0 WMAuto "AXISCMD PREPARE_ABS_SCL",READ_VMTEXT
+?elseif NCMP #LCL_V_ABS 1
+! VのみAbsScl
+^ENT,%%0 ComClr, %%0 Manu,UPDATE_VM, %%0 WMAuto "AXISCMD SET_ZERO_POS V", %%1 DmWrite "$ENV_DATA MAKER DAT $ENV_DDF MAKER DDF", %%1 DmWrite "$ENV_DATA JIKU DAT $ENV_DDF JIKU DDF",%%0 WMAuto "AXISCMD PREPARE_ABS_SCL"READ_VMTEXT
+?else
+^ENT,NSET COMMENT 73
+?endif
+
+^B16,=^*54
+^B15,=^ENT
+
+^B20,SSET JIKUNAME X,%%0 BmpJikuDosa,DISP_BTN
+^B21,SSET JIKUNAME Y,%%0 BmpJikuDosa,DISP_BTN
+^B22,SSET JIKUNAME Z,%%0 BmpJikuDosa,DISP_BTN
+!「Y1 Calc.」
+^B30,%%0 ComClr, %%0 WMAuto "AXISCMD CALC_ZERO_POS Y" && READ_VMTEXT || READ_VMTEXT
+
+!「Y1ｽｹｰﾙ原点位置確認」
+^B13,%%0 ComClr, UPDATE_VM, %%0 WMAuto "AXISCMD SET_ZERO_POS Y",%%0 CvopenChk, %%0 JogKey "INDEX CHECK Y MLMT_SCLORG"
+
+!「Y2Calc.」
+^B31,%%0 ComClr, %%0 WMAuto "AXISCMD CALC_ZERO_POS V" && READ_VMTEXT || READ_VMTEXT
+
+^B23,SSET JIKUNAME V,%%0 BmpJikuDosa,DISP_BTN
+^B24,SSET JIKUNAME W,%%0 BmpJikuDosa,DISP_BTN
+
+!「Y2ｽｹｰﾙ原点位置確認」
+^B14,%%0 ComClr, UPDATE_VM, %%0 WMAuto "AXISCMD SET_ZERO_POS V",%%0 CvopenChk, %%0 JogKey "INDEX CHECK V MLMT_SCLORG"
+
+!「接近 Calc.」
+^B70,%%0 ComClr, %%0 WMAuto "AXISCMD CLEAR_YV_COLLISION" && READ_VMTEXT || READ_VMTEXT
+^B71,%%0 ComClr, %%0 WMAuto "AXISCMD SET_YV_COLLISION" && READ_VMTEXT || READ_VMTEXT
+
+@LOOP
+%%0 RunProc "CNTREAD ABSSCL_AXIS YV"
+
+@CLOSE
+DLLNORTN IODll ExitIOView	!おまじない
+
+@END
+

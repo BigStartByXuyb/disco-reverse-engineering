@@ -1,0 +1,61 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+INCLUDE=$INC_INDEX_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+
+NSET RECHANF 0
+%%5 CmdToIPU "wndset hide" , %%5 livestop
+DLLNORTN TargetViewDll ExitTargetView
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE  *01,*02,
+DISABLE *03,*04,*05,*06,*07,*08,*09,*10
+
+ENABLE	*13,*16
+DISABLE	*11,*12,*14,*15,*17,*18,*19,*20
+
+ENABLE *56
+DISABLE *54,*55
+DISABLE ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"ÉGÉâÅ[ÉäÉJÉoÉäÅ[   (î¿ëó)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"π ’œ≈≈≥˝£®∞·‘À£©",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"¨GªŸ±∆∞£°]∑hπB°^",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"ø°∑Ø ∏Æƒøπˆ∏Æ   (π›º€)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Error Recovery   (Handling)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!---Continue, F1
+^B01,^F01,110, 80, 160, 160,"",FONT1,30220,1001
+!---Interrupt Full Auto, F2
+^B02,^F01,310, 80, 160, 160,"",FONT1,31240,1002
+
+!---Start/Stop
+^B11,^F02,1118, 50, 134,  70,"",,1217
+
+
+@FKEY
+^*01,%%0 LogW "ERRRCV handling_4 F1:Continue",NSET RECHANF 1 , MENU $ERRSDF
+^*02,%%0 LogW "ERRRCV handling_4 F2:Abort_fullauto",NSET FULL_BREAK 1 , NSET RECHANF 4 , MENU $ERRSDF
+^*56,%%0 LogW "ERRRCV handling_4 StartStop",NSET START_STOP 1
+
+^B01,=^*01
+^B02,=^*02
+^B11,=^*56
+
+@END

@@ -1,0 +1,162 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+INCLUDE=$INC_INDEX_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+
+%%5 CmdToIPU "wndset hide" , %%5 livestop
+DLLNORTN TargetViewDll ExitTargetView
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE	*01,*02,*03,*04,*06
+DISABLE *05,*07,*08,*09,*10
+ENABLE	*13,*16
+DISABLE	*11,*12,*14,*15,*17,*18,*19,*20
+
+ENABLE  *54,*55
+DISABLE *56
+DISABLE ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"ƒCƒ“ƒXƒyƒNƒVƒ‡ƒ“",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,320,290, 760,  50,"F1: C/Tã‚Ìƒ[ƒN‚ğAƒAƒ“ƒ[ƒh‚ÉƒCƒ“ƒXƒyƒNƒVƒ‡ƒ“ƒJƒZƒbƒg‚Ö”À‘—‚µ‚Ü‚·B",FONT0
+^L02,^F01,320,340, 760,  50,"F2:ƒCƒ“ƒXƒyƒNƒVƒ‡ƒ“ƒJƒZƒbƒg‚É‚ ‚éƒ[ƒN‚ğƒJƒZƒbƒg‚É–ß‚µAƒtƒ‹ƒI[ƒg‚ğ‘±s‚µ‚Ü‚·B",FONT0
+?if SNCP $OP_GEM300 YES
+^L03,^F01,320,390, 760,  50,"F3:ƒCƒ“ƒXƒyƒNƒVƒ‡ƒ“’†‚Éƒtƒ‹ƒI[ƒg‚ğ‘±s‚µ‚Ü‚·BƒCƒ“ƒXƒyƒNƒVƒ‡ƒ“I—¹Œã F4¨F2 ‚Åƒ[ƒN‚ğ–ß‚µ‚Ü‚·B",FONT0
+^L04,^F01,320,440, 760,  50,"F4:ƒGƒŒƒx[ƒ^ˆÚ“®ŒãAƒCƒ“ƒXƒyƒNƒVƒ‡ƒ“ƒJƒZƒbƒg‚ğæ‚èŠO‚¹‚Ü‚·B",FONT0
+^L05,^F01,320,490, 760,  50,"F6:ƒCƒ“ƒXƒyƒNƒVƒ‡ƒ“’†‚Ìƒ[ƒN‚ğƒtƒ‹ƒI[ƒgˆ—‚©‚çœ‚«‚Ü‚·BŒ³‚É–ß‚·–‚Ío—ˆ‚È‚­‚È‚è‚Ü‚·B",FONT0
+?elseif NCMP #LP_GEM300_USE 0
+^L03,^F01,320,390, 760,  50,"F3:ƒCƒ“ƒXƒyƒNƒVƒ‡ƒ“’†‚Éƒtƒ‹ƒI[ƒg‚ğ‘±s‚µ‚Ü‚·BƒCƒ“ƒXƒyƒNƒVƒ‡ƒ“I—¹Œã F4¨F2 ‚Åƒ[ƒN‚ğ–ß‚µ‚Ü‚·B",FONT0
+^L04,^F01,320,440, 760,  50,"F4:ƒGƒŒƒx[ƒ^ˆÚ“®ŒãAƒCƒ“ƒXƒyƒNƒVƒ‡ƒ“ƒJƒZƒbƒg‚ğæ‚èŠO‚¹‚Ü‚·B",FONT0
+^L05,^F01,320,490, 760,  50,"F6:ƒCƒ“ƒXƒyƒNƒVƒ‡ƒ“’†‚Ìƒ[ƒN‚ğƒtƒ‹ƒI[ƒgˆ—‚©‚çœ‚«‚Ü‚·BŒ³‚É–ß‚·–‚Ío—ˆ‚È‚­‚È‚è‚Ü‚·B",FONT0
+?endif
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"¼ì²â",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,320,290, 760,  50,"F1: C/TÉÏµÄ¼Ó¹¤Îï£¬Ğ¶Æ¬Ê±°áÈë¼ì²âÏä¡£",FONT0
+^L02,^F01,320,340, 760,  50,"F2:¼ì²âÏäÖĞµÄ¼Ó¹¤Îï·µ»¹¾§Æ¬ºĞ£¬È«×Ô¶¯¼ÌĞø¡£",FONT0
+?if SNCP $OP_GEM300 YES
+^L03,^F01,320,390, 760,  50,"F3:¼ì²âÖĞÈ«×Ô¶¯¼ÌĞø¡£¼ì²âÍêÁËºóF4¡úF2 ¼Ó¹¤Îï·µ»¹¡£",FONT0
+^L04,^F01,320,440, 760,  50,"F4:Éı½µ»úÒÆ¶¯ºó£¬¼ì²âÏäÈ¥³ı¡£",FONT0
+^L05,^F01,320,490, 760,  50,"F6:¼ì²âÖĞµÄ¼Ó¹¤Îï´ÓÈ«×Ô¶¯´¦ÀíÈ¥³ı£¬²»·µ»¹¡£",FONT0
+?elseif NCMP #LP_GEM300_USE 0
+^L03,^F01,320,390, 760,  50,"F3:¼ì²âÖĞÈ«×Ô¶¯¼ÌĞø¡£¼ì²âÍêÁËºóF4¡úF2 ¼Ó¹¤Îï·µ»¹¡£",FONT0
+^L04,^F01,320,440, 760,  50,"F4:Éı½µ»úÒÆ¶¯ºó£¬¼ì²âÏäÈ¥³ı¡£",FONT0
+^L05,^F01,320,490, 760,  50,"F6:¼ì²âÖĞµÄ¼Ó¹¤Îï´ÓÈ«×Ô¶¯´¦ÀíÈ¥³ı£¬²»·µ»¹¡£",FONT0
+?endif
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"ÀË´ú",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,320,290, 760,  50,"F1: C/T¤Wªº¥[¤uª«¡A¨ø¤ù®É·h¤JÀË´ú½c¡C",FONT0
+^L02,^F01,320,340, 760,  50,"F2:ÀË´ú½c¤¤ªº¥[¤uª«ªğÁÙ´¹¤ù²°¡A¥ş¦Û°ÊÄ~Äò¡C",FONT0
+?if SNCP $OP_GEM300 YES
+^L03,^F01,320,390, 760,  50,"F3:ÀË´ú¤¤¥ş¦Û°ÊÄ~Äò¡CÀË´ú§¹¤F«áF4¡÷F2 ¥[¤uª«ªğÁÙ¡C",FONT0
+^L04,^F01,320,440, 760,  50,"F4:ª@­°¾÷²¾°Ê«á¡AÀË´ú½c¥h°£¡C",FONT0
+^L05,^F01,320,490, 760,  50,"F6:ÀË´ú¤¤ªº¥[¤uª«±q¥ş¦Û°Ê³B²z¥h°£¡A¤£ªğÁÙ¡C",FONT0
+?elseif NCMP #LP_GEM300_USE 0
+^L03,^F01,320,390, 760,  50,"F3:ÀË´ú¤¤¥ş¦Û°ÊÄ~Äò¡CÀË´ú§¹¤F«áF4¡÷F2 ¥[¤uª«ªğÁÙ¡C",FONT0
+^L04,^F01,320,440, 760,  50,"F4:ª@­°¾÷²¾°Ê«á¡AÀË´ú½c¥h°£¡C",FONT0
+^L05,^F01,320,490, 760,  50,"F6:ÀË´ú¤¤ªº¥[¤uª«±q¥ş¦Û°Ê³B²z¥h°£¡A¤£ªğÁÙ¡C",FONT0
+?endif
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"ÀÎ½ºÆå¼Ç",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,320,290, 760,  50,"F1: C/TÀ§ÀÇ ¿öÅ©¸¦ ¾ğ·Îµå½Ã ÀÎ½ºÆå¼Ç Ä«¼¼Æ®·Î ¹İ¼ÛÇÕ´Ï´Ù.",FONT0
+^L02,^F01,320,340, 760,  50,"F2:ÀÎ½ºÆå¼Ç Ä«¼¼Æ®¿¡ ÀÖ´Â ¿öÅ©¸¦ Ä«¼¼Æ®¿¡ µÇµ¹¸°ÈÄ Ç®¿ÀÅä¸¦ °è¼ÓÇÕ´Ï´Ù.",FONT0
+?if SNCP $OP_GEM300 YES
+^L03,^F01,320,390, 760,  50,"F3:ÀÎ½ºÆå¼ÇÁß Ç® ¿ÀÅä¸¦ °è¼ÓÇÕ´Ï´Ù.ÀÎ½ºÆå¼Ç Á¾·áÈÄ F4¡æF2·Î ¿öÅ©¸¦ µÇµ¹¸³´Ï´Ù.",FONT0
+^L04,^F01,320,440, 760,  50,"F4:¿¤·¹º£ÅÍÀÌµ¿ÈÄ ÀÎ½ºÆå¼Ç Ä«¼¼Æ®¸¦ Á¦°ÅÇÒ¼ö ÀÖ½À´Ï´Ù.",FONT0
+^L05,^F01,320,490, 760,  50,"F6:ÀÎ½ºÆå¼ÇÁßÀÇ ¿öÅ©¸¦ Ç® ¿ÀÅäÃ³¸®¿¡¼­ Á¦°ÅÇÕ´Ï´Ù. ¿ø·¡ À§Ä¡·Î µÇµ¹¸±¼ö ¾ø½À´Ï´Ù.",FONT0
+?elseif NCMP #LP_GEM300_USE 0
+^L03,^F01,320,390, 760,  50,"F3:ÀÎ½ºÆå¼ÇÁß Ç® ¿ÀÅä¸¦ °è¼ÓÇÕ´Ï´Ù.ÀÎ½ºÆå¼Ç Á¾·áÈÄ F4¡æF2·Î ¿öÅ©¸¦ µÇµ¹¸³´Ï´Ù.",FONT0
+^L04,^F01,320,440, 760,  50,"F4:¿¤·¹º£ÅÍÀÌµ¿ÈÄ ÀÎ½ºÆå¼Ç Ä«¼¼Æ®¸¦ Á¦°ÅÇÒ¼ö ÀÖ½À´Ï´Ù.",FONT0
+^L05,^F01,320,490, 760,  50,"F6:ÀÎ½ºÆå¼ÇÁßÀÇ ¿öÅ©¸¦ Ç® ¿ÀÅäÃ³¸®¿¡¼­ Á¦°ÅÇÕ´Ï´Ù. ¿ø·¡ À§Ä¡·Î µÇµ¹¸±¼ö ¾ø½À´Ï´Ù.",FONT0
+?endif
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Inspection ",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,320,290, 760,  50,"F1: The workpiece on the chuck table (C/T) will be transported to the inspection cassette when it is ready for unloading.",FONT0
+!	^L06,^F01, 200, 270, 665,  20,"      the inspection cassette when it is ready for unloading.",FONT0
+^L02,^F01,320,340, 760,  50,"F2: After the workpiece in the inspection cassette is returned to the cassette\, the equipment will resume full-auto operation.",FONT0
+!	^L07,^F01, 200, 320, 665,  20,"      the cassette\, the equipment will resume full-auto operation.",FONT0
+?if SNCP $OP_GEM300 YES
+^L03,^F01,320,390, 760,  50,"F3: Full auto operation is continued during the inspection. The workpiece will be returned after the inspection by F2 then F4 button.",FONT0
+!	^L08,^F01, 200, 370, 665,  20,"      will be returned after the inspection by F2 then F4 button.",FONT0
+^L04,^F01,320,440, 760,  50,"F4: After the elevator moves\, the inspection cassette can be removed.",FONT0
+!	^L09,^F01, 200, 430, 665,  20,"F6: Workpiece under inspection will be removed from full-auto operation.",FONT0
+^L05,^F01,320,490, 760,  50,"F6:When selecting this sequence\, this workpiece can not be returned to the full-auto operation.",FONT0
+!	^L10,^F01, 200, 470, 665,  20,"      the full-auto operation.",FONT0
+?elseif NCMP #LP_GEM300_USE 0
+^L03,^F01,320,390, 760,  50,"F3: Full auto operation is continued during the inspection. The workpiece will be returned after the inspection by F2 then F4 button.",FONT0
+!	^L08,^F01, 200, 370, 665,  20,"      will be returned after the inspection by F2 then F4 button.",FONT0
+^L04,^F01,320,440, 760,  50,"F4: After the elevator moves\, the inspection cassette can be removed.",FONT0
+!	^L09,^F01, 200, 430, 665,  20,"F6: Workpiece under inspection will be removed from full-auto operation.",FONT0
+^L05,^F01,320,490, 760,  50,"F6:When selecting this sequence\, this workpiece can not be returned to the full-auto operation.",FONT0
+!	^L10,^F01, 200, 470, 665,  20,"      the full-auto operation.",FONT0
+?endif
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!^B11,^F02,872, 20,134, 70,"Start",FONT7
+!^B12,^F02,872,100,134, 70,"Stop",FONT7
+!^B13,^F02,872,180,134, 70,"",FONT7
+!^B14,^F02,872,260,134, 70,"",FONT7
+!^B15,^F02,872,340,134, 70,"Enter",FONT7
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+^B01,^F01,110, 80, 160, 160,"",FONT7,31500,1001
+!Continue,F2
+^B02,^F01,310, 80, 160, 160,"",FONT7,25148,1002
+?if SNCP $OP_GEM300 YES
+!Ü°¸”²‚«æ‚è(ÌÙµ°Ä‘±s),F3
+^B03,^F01,510, 80, 160, 160,"",FONT7,25127,1003
+!²İ½Íß¸¼®İ½Ã°¼Ş‚Ü‚Å´ÚÍŞ°ÀUP,F4
+^B04,^F01,710, 80, 160, 160,"",FONT7,25128,1004
+!–¢g—p
+!^B05,^F01,705, 80,140,140,"",FONT7,25129,1005
+!²İ½Íß¸¼®İI—¹(ÌÙµ°Ä‘±s),F4
+^B06,^F01,110,280, 160, 160,"",FONT7,25129,1006
+?elseif NCMP #LP_GEM300_USE 0
+!Ü°¸”²‚«æ‚è(ÌÙµ°Ä‘±s),F3
+^B03,^F01,510, 80, 160, 160,"",FONT7,25127,1003
+!²İ½Íß¸¼®İ½Ã°¼Ş‚Ü‚Å´ÚÍŞ°ÀUP,F4
+^B04,^F01,710, 80, 160, 160,"",FONT7,25128,1004
+!–¢g—p
+!^B05,^F01,705, 80,140,140,"",FONT7,25129,1005
+!²İ½Íß¸¼®İI—¹(ÌÙµ°Ä‘±s),F4
+^B06,^F01,110,280, 160, 160,"",FONT7,25129,1006
+?endif
+
+@FKEY
+!_PB_CST
+^*01,NCMP #ICHK_WORK 0,BNCP ~WORK_CT 0,BNCP ~WORK_CT -1,%%0 CheckConditioning "INSPEC",KEYSIM ^B89
+^B89,%%0 RunCmd "COMMON I_CSTCHK",NSET ICHK_WORK ~WORK_CT,%%0 LogW "INSP INSPECT_LATER FULL_AUTO  ~B_ICHK_FIRST ~B_ICHK_NEXT ~WORK_CT",NSET COMMENT 714,MENU $INSPSDF||NSET COMMENT 74
+^*02,%%0 InspChk "RET_WORK",%%0 RunCmd "COMMON I_CSTCHK",%%0 LogW "INSP RESUME_PROCESS FULL_AUTO ~B_ICHK_FIRST ~B_ICHK_NEXT ~WORK_INSPEC",NSET ICHK_GOCUT 2,MENU $INSPSDF
+^*03,%%0 InspChk "INSP_WORK",%%0 LogW "INSP CONTINUE_PROCESS FULL_AUTO ~B_ICHK_FIRST ~B_ICHK_NEXT ~WORK_INSPEC",NSET ICHK_GOCUT 3,MENU $INSPSDF
+^*04,%%0 InspChk "MOVE_ELV",%%0 LogW "INSP ELEVATOR_MOVE FULL_AUTO ~B_ICHK_FIRST ~B_ICHK_NEXT ~WORK_INSPEC",NSET ICHK_GOCUT 4
+^*06,%%0 InspChk "REMOVE_WORK",%%0 LogW "INSP REMOVE_INSP_WORK FULL_AUTO ~B_ICHK_FIRST ~B_ICHK_NEXT ~WORK_INSPEC",NSET ICHK_GOCUT 5,MENU $INSPSDF
+^*54,MENU $INSPSDF
+!^ENT,UPDATE_VM,%%1 DmWrite "$ENV_DATA ROT DAT $ENV_DDF ROT DDF"
+!^*02,NNCP #ICHK_GOCUT 0,%%0 RunCmd "COMMON I_CSTCHK",NSET ICHK_GOCUT 2,MENU $INSPSDF ||NSET COMMENT 74
+!^*03,NCMP #ICHK_GOCUT 4,NSET ICHK_GOCUT 3,MENU $INSPSDF ||NSET COMMENT 74
+!^*04,NNCP #ICHK_GOCUT 0,NSET ICHK_GOCUT 4 ||NSET COMMENT 74
+!^*06,NNCP #ICHK_GOCUT 0,NNCP #ICHK_GOCUT 1,NNCP #ICHK_GOCUT 2,NNCP #ICHK_GOCUT 5,NSET ICHK_GOCUT 5,MENU $INSPSDF ||NSET COMMENT 74
+
+^B01,=^*01
+^B02,=^*02
+^B03,=^*03
+^B04,=^*04
+^B06,=^*06
+
+!^B11,
+!^B12,
+!^B13,
+!^B14,
+!^B15,=^ENT
+^B16,=^*54
+
+@END

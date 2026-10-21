@@ -1,0 +1,53 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>B0593: Z2轴非接触测高的第一次与第二次的差太大。【特殊附件】<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>检出内容</h4></th>
+				<td width="500">Z2轴非接触测高时第一次和第二次的差值大于测高参数1画面[4.7]的『测高容许值：非接触』的设定值</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>检测时机</h4></th>
+				<td width="500">Z2轴测高动作后</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>检出后机器的动作</h4></th>
+				<td width="500">X、Y轴移动到原点并显示警报。<br/>测高参数值不登录</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>异常内容及<br/>确认部位</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">异常情况</th>
+							<th width="150">原因</th>
+							<th width="150">处理</th>
+						</tr>
+						<tr>
+							<td rowspan="3">再次进行测高动作后故障仍然发生</td>
+							<td>容许值过小</td>
+							<td>确认容许值是否为<br/>0.005 mm（标准值）</td>
+						</tr>
+						<tr>
+							<td>非接触测高传感器有污垢</td>
+							<td>对非接触测高传感器部进行清扫，并进行位置调准测高</td>
+						</tr>
+						<tr>
+							<td>测高动作中滴向非接触测高传感器部的水滴造成误检</td>
+							<td>将测高参数1画面[4.7]的『刀片吹气时间』以及『非接触测高部吹气时间』延长</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>错误发生后的<br/>恢复步骤</h4></th>
+				<td width="500">（1）取消警报<br/>（2）再次选择测高动作<br/>自动测高期间<br/>（1）取消警报后显示故障排除（自动测高）画面<br/>（2）依照故障排除画面的指示进行作</td>
+			</tr>
+		</table>
+	</body>
+</html>

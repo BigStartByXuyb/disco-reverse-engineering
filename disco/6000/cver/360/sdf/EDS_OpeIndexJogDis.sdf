@@ -1,0 +1,8 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+@MAIN
+DISABLE	*25,*26,*27,*28
+DISABLE	*33,*34,*35,*36
+DISABLE	*41,*42,*43,*44
+@CLOSE
+@END

@@ -1,0 +1,140 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+INCLUDE=$INC_ALL_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+
+NSET #USER_AXISPW_W_TYPE 0
+NSET COMMENT -1
+
+@MAIN
+DISABLE *0A,*0B
+DISABLE	*01,*02,*03,*04,*05,*06,*07,*08,*09,*10
+DISABLE	*51,*52,*53,*55,*56,*57
+ENABLE  *54
+DISABLE ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"軸ドライバ パラメータ書き込み(軸選択)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!-------------------------------------注意書-------------------------------------------------------------
+^L30,^F01,110,320, 970, 190,"",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L31,^L30,130,330, 915,  30,"■本機能の説明■",FONT3,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L32,^L30,130,360, 915,  20,"・本機能は、故障等による軸ドライバの交換などで、軸ドライバにパラメータを",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L33,^L30,130,380, 915,  20,"　書き込む必要がある場合に使用する機能です。",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L34,^L30,130,410, 915,  20,"・軸ドライバを機械に接続後に実行してください。",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L35,^L30,130,440, 915,  20,"・作業は、ディスコカスタマーエンジニアの指示、依頼によって行ってください。",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L36,^L30,130,460, 915,  20,"　指示無く作業を行った場合、予期せぬ動作により、機械が故障・破損したり、",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L37,^L30,130,480, 915,  20,"　その結果が安全に関して重大な影響を与えるおそれがあります。",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+        
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"Writing Axis Driver Parameter(Select Axis)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!-------------------------------------注意書-------------------------------------------------------------
+^L30,^F01,110,320, 970, 190,"",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L31,^L30,130,330, 915,  30,"[Description of this function]",FONT3,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L32,^L30,130,360, 915,  20,"-Use this function to write parameters into the axis driver if you need to ",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L33,^L30,130,380, 915,  20,"  update the parameters or during after replacing an axis driver.",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L34,^L30,130,410, 915,  20,"-Please make sure the axis drivers is connected before using this function.",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L35,^L30,130,440, 915,  20,"-Please follow the instruction of Disco customer engineer when run this function.",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L36,^L30,130,460, 915,  20,"  Running this function without the instruction can make the unexpected behavior\,",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L37,^L30,130,480, 915,  20,"  machine failure or damage. As a result might be have a sifnificant impact on safety.",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"Writing Axis Driver Parameter(Select Axis)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!-------------------------------------注意書-------------------------------------------------------------
+^L30,^F01,110,320, 970, 190,"",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L31,^L30,130,330, 915,  30,"[Description of this function]",FONT3,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L32,^L30,130,360, 915,  20,"-Use this function to write parameters into the axis driver if you need to ",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L33,^L30,130,380, 915,  20,"  update the parameters or during after replacing an axis driver.",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L34,^L30,130,410, 915,  20,"-Please make sure the axis drivers is connected before using this function.",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L35,^L30,130,440, 915,  20,"-Please follow the instruction of Disco customer engineer when run this function.",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L36,^L30,130,460, 915,  20,"  Running this function without the instruction can make the unexpected behavior\,",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L37,^L30,130,480, 915,  20,"  machine failure or damage. As a result might be have a sifnificant impact on safety.",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"Writing Axis Driver Parameter(Select Axis)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!-------------------------------------注意書-------------------------------------------------------------
+^L30,^F01,110,320, 970, 190,"",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L31,^L30,130,330, 915,  30,"[Description of this function]",FONT3,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L32,^L30,130,360, 915,  20,"-Use this function to write parameters into the axis driver if you need to ",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L33,^L30,130,380, 915,  20,"  update the parameters or during after replacing an axis driver.",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L34,^L30,130,410, 915,  20,"-Please make sure the axis drivers is connected before using this function.",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L35,^L30,130,440, 915,  20,"-Please follow the instruction of Disco customer engineer when run this function.",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L36,^L30,130,460, 915,  20,"  Running this function without the instruction can make the unexpected behavior\,",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L37,^L30,130,480, 915,  20,"  machine failure or damage. As a result might be have a sifnificant impact on safety.",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Writing Axis Driver Parameter(Select Axis)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!-------------------------------------注意書-------------------------------------------------------------
+^L30,^F01,110,320, 970, 190,"",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L31,^L30,130,330, 915,  30,"[Description of this function]",FONT3,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L32,^L30,130,360, 915,  20,"-Use this function to write parameters into the axis driver if you need to ",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L33,^L30,130,380, 915,  20,"  update the parameters or during after replacing an axis driver.",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L34,^L30,130,410, 915,  20,"-Please make sure the axis drivers is connected before using this function.",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L35,^L30,130,440, 915,  20,"-Please follow the instruction of Disco customer engineer when run this function.",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L36,^L30,130,460, 915,  20,"  Running this function without the instruction can make the unexpected behavior\,",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+^L37,^L30,130,480, 915,  20,"  machine failure or damage. As a result might be have a sifnificant impact on safety.",FONT0,0,"RGB",1,"RGB",0,0,0,0,254,254,0,
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^B01,^F01,115, 60, 140,  50,"X"
+^B02,^F01,310, 60, 140,  50,"Y1"
+^B03,^F01,505, 60, 140,  50,"Y2"
+^B04,^F01,705, 60, 140,  50,"Theta"
+!^B05,^F01,705, 50,140,50,""
+
+^B06,^F01,115,150, 140,  50,"Spinner"
+^B07,^F01,310,150, 140,  50,"PushPull"
+^B08,^F01,505,150, 140,  50,"Elevator"
+!^B09,^F01,535,135,140,50,""
+!^B10,^F01,705,135,140,50,""
+
+^B11,^F01,115,240, 140,  50,"LowerArm(Z)"
+^B12,^F01,310,240, 140,  50,"UpperArm(Z)"
+!^B13,^F01,365,220,140,50,"LowerArm(Y)"
+!^B14,^F01,535,220,140,50,""
+!^B15,^F01,705,220,140,50,""
+
+^L01,^B01,115,110, 140,  20,$AXIS_SLAVE_NAME[#AXIS_DOKO_X],,,,2
+^L02,^B02,310,110, 140,  20,$AXIS_SLAVE_NAME[#AXIS_DOKO_Y],,,,2
+^L03,^B03,505,110, 140,  20,$AXIS_SLAVE_NAME[#AXIS_DOKO_V],,,,2
+^L04,^B04,705,110, 140,  20,$AXIS_SLAVE_NAME[#AXIS_DOKO_T],,,,2
+!^L05,^F01,705,110,140,20,""
+
+^L06,^B06,115,200, 140,  20,$AXIS_SLAVE_NAME[#AXIS_DOKO_S],,,,2
+^L07,^B07,310,200, 140,  20,$AXIS_SLAVE_NAME[#AXIS_DOKO_C],,,,2
+^L08,^B08,505,200, 140,  20,$AXIS_SLAVE_NAME[#AXIS_DOKO_E],,,,2
+!^L09,^F01,535,195,140,70,""
+!^L10,^F01,705,195,140,70,""
+
+^L11,^B11,115,290, 140,  20,$AXIS_SLAVE_NAME[#AXIS_DOKO_O],,,,2
+^L12,^B12,310,290, 140,  20,$AXIS_SLAVE_NAME[#AXIS_DOKO_P],,,,2
+!^L14,^F01,535,280,140,70,""
+!^L15,^F01,705,280,140,70,""
+
+!Exit
+^B54,^F02,1118,596, 134,  70,"",FONT7,1216
+
+@FKEY
+
+^B01,%%0 ComClr,SSET USER_AXISPW_SEL "X",NSET USER_AXISPW_DOKO #AXIS_DOKO_X,SSET USER_AXISPW_INFO "X_PARA_DATA_INFO", SSET USER_AXISPW_SEL_N "X",MENU UserAxisParamW.SDF
+^B02,%%0 ComClr,SSET USER_AXISPW_SEL "Y",NSET USER_AXISPW_DOKO #AXIS_DOKO_Y,SSET USER_AXISPW_INFO "Y_PARA_DATA_INFO", SSET USER_AXISPW_SEL_N "Y1",MENU UserAxisParamW.SDF
+^B03,%%0 ComClr,SSET USER_AXISPW_SEL "V",NSET USER_AXISPW_DOKO #AXIS_DOKO_V,SSET USER_AXISPW_INFO "Y2_PARA_DATA_INFO",SSET USER_AXISPW_SEL_N "Y2",MENU UserAxisParamW.SDF
+^B04,%%0 ComClr,SSET USER_AXISPW_SEL "T",NSET USER_AXISPW_DOKO #AXIS_DOKO_T,SSET USER_AXISPW_INFO "T_PARA_DATA_INFO", SSET USER_AXISPW_SEL_N "Theta",MENU UserAxisParamW.SDF
+^B06,%%0 ComClr,SSET USER_AXISPW_SEL "S",NSET USER_AXISPW_DOKO #AXIS_DOKO_S,SSET USER_AXISPW_INFO "SP_PARA_DATA_INFO",SSET USER_AXISPW_SEL_N "Spinner",MENU UserAxisParamW.SDF
+^B07,%%0 ComClr,SSET USER_AXISPW_SEL "C",NSET USER_AXISPW_DOKO #AXIS_DOKO_C,SSET USER_AXISPW_INFO "PP_PARA_DATA_INFO",SSET USER_AXISPW_SEL_N "PushPull",MENU UserAxisParamW.SDF
+^B08,%%0 ComClr,SSET USER_AXISPW_SEL "E",NSET USER_AXISPW_DOKO #AXIS_DOKO_E,SSET USER_AXISPW_INFO "EL_PARA_DATA_INFO",SSET USER_AXISPW_SEL_N "Elevator",MENU UserAxisParamW.SDF
+^B11,%%0 ComClr,SSET USER_AXISPW_SEL "O",NSET USER_AXISPW_DOKO #AXIS_DOKO_O,SSET USER_AXISPW_INFO "LA_PARA_DATA_INFO",SSET USER_AXISPW_SEL_N "LowerArm(Z)",MENU UserAxisParamW.SDF
+^B12,%%0 ComClr,SSET USER_AXISPW_SEL "P",NSET USER_AXISPW_DOKO #AXIS_DOKO_P,SSET USER_AXISPW_INFO "UA_PARA_DATA_INFO",SSET USER_AXISPW_SEL_N "UpperArm(Z)",MENU UserAxisParamW.SDF
+^B13,%%0 ComClr,SSET USER_AXISPW_SEL "B",NSET USER_AXISPW_DOKO #AXIS_DOKO_B,SSET USER_AXISPW_INFO "LY_PARA_DATA_INFO",SSET USER_AXISPW_SEL_N "LowerArm(Y)",MENU UserAxisParamW.SDF
+
+^B54,MENU MENU7A4.SDF
+
+@END

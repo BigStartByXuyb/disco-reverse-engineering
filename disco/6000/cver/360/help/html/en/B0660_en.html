@@ -1,0 +1,53 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>B0660: Blade detective error. (Z1 partial blade breakage)<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>What was detected</h4></th>
+				<td width="500">Z1-axis blade breakage (blade fracture) was detected by the blade breakage detector.</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>During what operation it occurred</h4></th>
+				<td width="500">At any time during cutting.</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>State after detection</h4></th>
+				<td width="500">The Z-axis retreats to the upper end.<br/>The X-axis returns to a location beneath the microscope. The Y- and θ-axes decelerate and stop.</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>What to do</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">Phenomenon</th>
+							<th width="150">Probable causes</th>
+							<th width="150">Remedy</th>
+						</tr>
+						<tr>
+							<td rowspan="3">The Z1-axis blade is not broken but the error occurs, making it impossible to initiate cutting.</td>
+							<td>The Z1-axis blade breakage detector fiber is bent.</td>
+							<td>Replace the Z1-axis fiber.</td>
+						</tr>
+						<tr>
+							<td>The wheel cover section and fiber end face are soiled.</td>
+							<td>Clean the fiber end face.</td>
+						</tr>
+						<tr>
+							<td>Erroneous detection occurs due to blade wear.</td>
+							<td>Readjust the blade breakage detector.</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>Recovery</h4></th>
+				<td width="500">(1) Cancel the alarm, and then the ERROR RECOVERY (BLADE DETECTOR) screen is displayed.<br/>(2) Perform the error recovery steps indicated on the screen.</td>
+			</tr>
+		</table>
+	</body>
+</html>

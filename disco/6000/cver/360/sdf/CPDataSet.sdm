@@ -1,0 +1,106 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=MENUKEY
+!
+!ボタンのみ記述する事
+!
+!	＜制限＞
+!	ボタン  ：１０
+!	フレーム：１
+!
+@FIELD
+^L1,,   5,  1, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L2,,   5,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L3,,1105,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L4,,1265,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L5,,   5,170, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+
+!F1
+^B01,^F01, 58, 15,134, 70,"",FONT1,,1001
+!F2
+^B02,^F01,228, 15,134, 70,"",FONT1,25293,1002
+!F3
+^B03,^F01,398, 15,134, 70,"",FONT1,,1003
+!ADJ Window,F4
+^B04,^F01,568, 15,134, 70,"",FONT7,20020,1004
+?if NCMP #CP_B_TARGET 1
+!F5
+^B05,^F01,738, 15,134, 70,"",FONT7,,
+?else
+!Align Theta,F5
+^B05,^F01,738, 15,134, 70,"",FONT7,20060,1005
+?endif
+!SP1
+^B101,^F01, 908,  15, 134,  70,"",FONT7
+!,F6
+^B06,^F01, 58, 90,134, 70,"",FONT1,,
+?if NCMP #CP_B_TARGET 1
+!F7
+^B07,^F01,228, 90,134, 70,"",FONT7,,
+?else
+!Light,F7
+^B07,^F01,228, 90,134, 70,"",FONT7,20560,1007
+?endif
+!Focus,F8
+^B08,^F01,398, 90,134, 70,"",FONT7,20460,1008
+!F9
+^B09,^F01,568, 90,134, 70,"",FONT7,,
+?if NCMP #CP_B_TARGET 1
+!F10
+^B10,^F01,738, 90,134, 70,"",FONT7,,
+?else
+!Change Magnif,F10
+^B10,^F01,738, 90,134, 70,"",FONT7,20190,1010
+?endif
+!SP2
+^B102,^F01, 908,  90, 134,  70,"",FONT7
+
+! ここに追加ボタン
+
+!
+!  該当ボタンの処理を記述
+!
+@FKEY
+^*01,
+^*02,UPDATE_VM, %%0 SetContourParamH "0 CP_ALI_DATA_CH", MENU CPDataSet.SDF
+^*03,
+^*04,MENU TARGETW.SDF
+!W=2によって、TEACHはWMAutoで、THETAはMAutoで起動します。
+?if NCMP #CP_B_TARGET 1
+^*05,
+?else
+!W=2によって、TEACHはWMAutoで、THETAはMAutoで起動します。
+^*05,DLLNORTN CMN KeepDown "TEACH AUTO_THETA" "THETA THETA" "M=556 W=2"
+?endif
+^*06,
+?if NCMP #CP_B_TARGET 1
+^*07,
+?else
+!普通に押すとLIGHT.SDFへ 長押しで自動光量 自動光量中に押すと自動光量モード切替
+^*07,NCMP #AUTO_L_FLAG 0 && %%0 KeepDown "" "LIGHT AUTO" "W=2", MENU LIGHT.SDF || NSET AUTO_L_FLAG 2
+?endif
+^*08,%%0 KeepDown "" "FOCUS SUPER 50000 #FOCUS_LONG" "W=0", MENU FOCUS.SDF
+^*09,
+?if NCMP #CP_B_TARGET 1
+^*10,
+?else
+^*10,DLLNORTN CMN WMAuto "DISP MAG TGL"
+?endif
+
+^B01,=^*01
+^B02,=^*02
+^B03,=^*03
+^B04,=^*04
+^B06,=^*06
+?if NCMP #CP_B_TARGET 1
+^B05,=^*05
+^B07,=^*07
+?else
+^B05D,=^*05
+^B07D,=^*07
+?endif
+^B08D,=^*08
+^B09,=^*09
+^B10,=^*10
+@END
+

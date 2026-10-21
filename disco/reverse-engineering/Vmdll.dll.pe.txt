@@ -1,0 +1,480 @@
+Microsoft (R) COFF/PE Dumper Version 14.51.36260.0
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+
+Dump of file C:\Disco\6000\cver\360\bin\Vmdll.dll
+
+PE signature found
+
+File Type: DLL
+
+FILE HEADER VALUES
+             14C machine (x86)
+               8 number of sections
+        651E993A time date stamp Thu Oct  5 19:08:42 2023
+               0 file pointer to symbol table
+               0 number of symbols
+              E0 size of optional header
+            2102 characteristics
+                   Executable
+                   32 bit word machine
+                   DLL
+
+OPTIONAL HEADER VALUES
+             10B magic # (PE32)
+           14.00 linker version
+            6C00 size of code
+            7600 size of initialized data
+               0 size of uninitialized data
+            5F9C entry point (10005F9C)
+            1000 base of code
+            8000 base of data
+        10000000 image base (10000000 to 10013FFF)
+            1000 section alignment
+             200 file alignment
+            6.00 operating system version
+            0.00 image version
+            6.00 subsystem version
+               0 Win32 version
+           14000 size of image
+             400 size of headers
+               0 checksum
+               2 subsystem (Windows GUI)
+             140 DLL characteristics
+                   Dynamic base
+                   NX compatible
+          100000 size of stack reserve
+            1000 size of stack commit
+          100000 size of heap reserve
+            1000 size of heap commit
+               0 loader flags
+              10 number of directories
+            BDF0 [     414] RVA [size] of Export Directory
+            C204 [      B4] RVA [size] of Import Directory
+           11000 [     5A8] RVA [size] of Resource Directory
+               0 [       0] RVA [size] of Exception Directory
+               0 [       0] RVA [size] of Certificates Directory
+           12000 [    1148] RVA [size] of Base Relocation Directory
+            ADF0 [      54] RVA [size] of Debug Directory
+               0 [       0] RVA [size] of Architecture Directory
+               0 [       0] RVA [size] of Global Pointer Directory
+            AEA4 [      18] RVA [size] of Thread Storage Directory
+            AE48 [      40] RVA [size] of Load Configuration Directory
+               0 [       0] RVA [size] of Bound Import Directory
+            8000 [     2BC] RVA [size] of Import Address Table Directory
+               0 [       0] RVA [size] of Delay Import Directory
+               0 [       0] RVA [size] of COM Descriptor Directory
+               0 [       0] RVA [size] of Reserved Directory
+
+
+SECTION HEADER #1
+   .text name
+    6BF6 virtual size
+    1000 virtual address (10001000 to 10007BF5)
+    6C00 size of raw data
+     400 file pointer to raw data (00000400 to 00006FFF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+60000020 flags
+         Code
+         Execute Read
+
+SECTION HEADER #2
+  .rdata name
+    4C08 virtual size
+    8000 virtual address (10008000 to 1000CC07)
+    4E00 size of raw data
+    7000 file pointer to raw data (00007000 to 0000BDFF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+40000040 flags
+         Initialized Data
+         Read Only
+
+  Debug Directories
+
+        Time Type        Size      RVA  Pointer
+    -------- ------- -------- -------- --------
+    651E993A cv            42 0000B398     A398    Format: RSDS, {6BF28249-72AF-4123-9DBA-2E264CDC5FBD}, 1, C:\DISCO\6000\V301trunk\360\bin\Vmdll.pdb
+    651E993A feat          14 0000B3DC     A3DC    Counts: Pre-VC++ 11.00=0, C/C++=39, /GS=39, /sdl=0, guardN=35
+    651E993A coffgrp      374 0000B3F0     A3F0
+
+  Section contains the following exports for VMDLL.dll
+
+    00000000 characteristics
+    651E993A time date stamp Thu Oct  5 19:08:42 2023
+        0.00 version
+           1 ordinal base
+          42 number of functions
+          42 number of names
+
+    ordinal hint RVA      name
+
+          1    0 000017F0 Cancel_Stop_VM_Write
+          2    1 00001830 ClearBEntryAll
+          3    2 00001A70 CreateSendNData
+          4    3 00001B10 CreateSendNXData
+          5    4 00001CB0 CreateSendSData
+          6    5 00001D90 CreateSendSXData
+          7    6 00001F70 DMKAIZYO
+          8    7 00001FB0 DMMATTA
+          9    8 00001FF0 DMSendAll
+         10    9 000022B0 EntryVM
+         11    A 000023D0 Get_Value
+         12    B 000024D0 IsVM
+         13    C 00002530 Set_Value
+         14    D 00002570 Stop_VM_Write
+         15    E 00002620 VMDelete
+         16    F 00002700 VMGetAll
+         17   10 00002820 VMGetCount
+         18   11 000028D0 VMGetSize
+         19   12 00002970 VMReadExt
+         20   13 00002A20 VMSendAll
+         21   14 00002D30 VMWriteExt
+         22   15 00003070 VM_AssocAlias
+         23   16 00003140 VM_BRead
+         24   17 000031B0 VM_BReadValue
+         25   18 00003290 VM_BWriteValue
+         26   19 000032B0 VM_BWriteValueMutex
+         27   1A 00003570 VM_BWrite_Not_Send
+         28   1B 00003670 VM_NRead
+         29   1C 000036E0 VM_NReadAlias
+         30   1D 00003800 VM_NReadValue
+         31   1E 00003930 VM_NWriteValue
+         32   1F 00003950 VM_NWriteValueFlag
+         33   20 00003AB0 VM_NWriteValueMutex
+         34   21 00003DA0 VM_NWriteValues
+         35   22 00003E40 VM_NWrite_Not_Send
+         36   23 00003F20 VM_SRead
+         37   24 00003FA0 VM_SReadAlias
+         38   25 00004080 VM_SReadValue
+         39   26 00004150 VM_SWriteValue
+         40   27 00004170 VM_SWriteValueFlag
+         41   28 000042F0 VM_SWriteValueMutex
+         42   29 00004650 VM_SWrite_Not_Send
+
+  Section contains the following imports:
+
+    mfc140.dll
+              10008158 Import Address Table
+              1000C410 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                      Ordinal  3844
+                      Ordinal  5894
+                      Ordinal 12182
+                      Ordinal  8180
+                      Ordinal 12194
+                      Ordinal 12162
+                      Ordinal  5228
+                      Ordinal  5528
+                      Ordinal  5739
+                      Ordinal  9305
+                      Ordinal  5504
+                      Ordinal  5742
+                      Ordinal  5231
+                      Ordinal  5390
+                      Ordinal  5210
+                      Ordinal  7687
+                      Ordinal  6831
+                      Ordinal  7677
+                      Ordinal  5388
+                      Ordinal  8182
+                      Ordinal 10202
+                      Ordinal  9166
+                      Ordinal  1050
+                      Ordinal   324
+                      Ordinal  1448
+                      Ordinal 12555
+                      Ordinal  2004
+                      Ordinal   975
+                      Ordinal  1044
+                      Ordinal   300
+                      Ordinal  5095
+                      Ordinal  1661
+                      Ordinal  2381
+                      Ordinal   993
+                      Ordinal  6323
+                      Ordinal 14582
+                      Ordinal  6324
+                      Ordinal 14583
+                      Ordinal  6322
+                      Ordinal 14581
+                      Ordinal  7964
+                      Ordinal 12474
+                      Ordinal 14380
+                      Ordinal 11927
+                      Ordinal 11928
+                      Ordinal  2027
+                      Ordinal  8429
+                      Ordinal  7618
+                      Ordinal  1468
+                      Ordinal  8347
+                      Ordinal 12190
+                      Ordinal 10383
+                      Ordinal 12869
+                      Ordinal 12806
+                      Ordinal  4580
+                      Ordinal  7961
+                      Ordinal  8285
+                      Ordinal  5336
+                      Ordinal  2484
+                      Ordinal 12485
+                      Ordinal 12484
+                      Ordinal 14509
+                      Ordinal  7886
+                      Ordinal 14507
+                      Ordinal  9353
+                      Ordinal  4143
+                      Ordinal  4082
+                      Ordinal 12888
+                      Ordinal  7688
+                      Ordinal  7905
+                      Ordinal  3841
+                      Ordinal  1510
+                      Ordinal   325
+                      Ordinal  1051
+                      Ordinal  2359
+                      Ordinal  2241
+                      Ordinal  2406
+                      Ordinal  2409
+                      Ordinal  2372
+                      Ordinal  2408
+                      Ordinal   485
+                      Ordinal  2263
+                      Ordinal  2370
+                      Ordinal  2178
+                      Ordinal  2294
+                      Ordinal  2397
+                      Ordinal   486
+                      Ordinal  1509
+
+    KERNEL32.dll
+              10008000 Import Address Table
+              1000C2B8 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                  4F0 SetEvent
+                  34B InitializeSListHead
+                  2D6 GetSystemTimeAsFileTime
+                  20E GetCurrentThreadId
+                  20A GetCurrentProcessId
+                  42D QueryPerformanceCounter
+                  561 TerminateProcess
+                  209 GetCurrentProcess
+                  36D IsProcessorFeaturePresent
+                  2BE GetStartupInfoW
+                  543 SetUnhandledExceptionFilter
+                  582 UnhandledExceptionFilter
+                  367 IsDebuggerPresent
+                   B6 CreateEventW
+                  5AC WaitForSingleObjectEx
+                  3AE LocalAlloc
+                  3A8 LoadLibraryW
+                  267 GetModuleHandleW
+                  264 GetModuleHandleA
+                  263 GetModuleFileNameW
+                  50B SetLastError
+                  3F9 OutputDebugStringA
+                  3A5 LoadLibraryA
+                  199 FormatMessageA
+                  3B2 LocalFree
+                  29D GetProcAddress
+                   B3 CreateEventA
+                   CE CreateMutexA
+                  5AB WaitForSingleObject
+                  48C ReleaseMutex
+                  4A2 ResetEvent
+                  3FA OutputDebugStringW
+                  3A2 LeaveCriticalSection
+                  125 EnterCriticalSection
+                  347 InitializeCriticalSection
+                   7F CloseHandle
+                  105 DeleteCriticalSection
+                  348 InitializeCriticalSectionAndSpinCount
+                  2A2 GetProcessHeap
+                  338 HeapSize
+                  333 HeapFree
+                  336 HeapReAlloc
+                  32F HeapAlloc
+                  332 HeapDestroy
+                  250 GetLastError
+                  440 RaiseException
+                   FE DecodePointer
+
+    USER32.dll
+              100080C8 Import Address Table
+              1000C380 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                  348 UnregisterClassA
+                  246 MessageBoxA
+
+    OLEAUT32.dll
+              100080C0 Import Address Table
+              1000C378 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                      Ordinal     6
+
+    VCRUNTIME140.dll
+              100080D4 Import Address Table
+              1000C38C Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                   48 memset
+                    1 _CxxThrowException
+                   22 __std_exception_destroy
+                   21 __std_exception_copy
+                   23 __std_terminate
+                   10 __CxxFrameHandler3
+                   47 memmove
+                   30 __vcrt_InitializeCriticalSectionEx
+                   35 _except_handler4_common
+                   25 __std_type_info_destroy_list
+
+    api-ms-win-crt-heap-l1-1-0.dll
+              10008100 Import Address Table
+              1000C3B8 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                    8 _callnewh
+                   19 malloc
+                   15 _recalloc
+                   18 free
+
+    api-ms-win-crt-string-l1-1-0.dll
+              10008150 Import Address Table
+              1000C408 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                   8F strncpy
+
+    api-ms-win-crt-runtime-l1-1-0.dll
+              10008114 Import Address Table
+              1000C3CC Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                   23 _errno
+                   41 _seh_filter_dll
+                   3A _invalid_parameter_noinfo
+                   35 _initialize_narrow_environment
+                   36 _initialize_onexit_table
+                   3E _register_onexit_function
+                   24 _execute_onexit_table
+                   1F _crt_atexit
+                   1E _crt_at_quick_exit
+                   17 _cexit
+                   38 _initterm
+                   39 _initterm_e
+                   6A terminate
+                   19 _configure_narrow_argv
+
+SECTION HEADER #3
+   .data name
+     9B8 virtual size
+    D000 virtual address (1000D000 to 1000D9B7)
+     400 size of raw data
+    BE00 file pointer to raw data (0000BE00 to 0000C1FF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+C0000040 flags
+         Initialized Data
+         Read Write
+
+SECTION HEADER #4
+ .SHARED name
+      FC virtual size
+    E000 virtual address (1000E000 to 1000E0FB)
+     200 size of raw data
+    C200 file pointer to raw data (0000C200 to 0000C3FF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+D0000040 flags
+         Initialized Data
+         Shared
+         Read Write
+
+SECTION HEADER #5
+  .gfids name
+      9C virtual size
+    F000 virtual address (1000F000 to 1000F09B)
+     200 size of raw data
+    C400 file pointer to raw data (0000C400 to 0000C5FF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+40000040 flags
+         Initialized Data
+         Read Only
+
+SECTION HEADER #6
+    .tls name
+       9 virtual size
+   10000 virtual address (10010000 to 10010008)
+     200 size of raw data
+    C600 file pointer to raw data (0000C600 to 0000C7FF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+C0000040 flags
+         Initialized Data
+         Read Write
+
+SECTION HEADER #7
+   .rsrc name
+     5A8 virtual size
+   11000 virtual address (10011000 to 100115A7)
+     600 size of raw data
+    C800 file pointer to raw data (0000C800 to 0000CDFF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+40000040 flags
+         Initialized Data
+         Read Only
+
+SECTION HEADER #8
+  .reloc name
+    1148 virtual size
+   12000 virtual address (10012000 to 10013147)
+    1200 size of raw data
+    CE00 file pointer to raw data (0000CE00 to 0000DFFF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+42000040 flags
+         Initialized Data
+         Discardable
+         Read Only
+
+  Summary
+
+        1000 .SHARED
+        1000 .data
+        1000 .gfids
+        5000 .rdata
+        2000 .reloc
+        1000 .rsrc
+        7000 .text
+        1000 .tls

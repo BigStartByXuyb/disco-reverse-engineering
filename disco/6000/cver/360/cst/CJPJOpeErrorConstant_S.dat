@@ -1,0 +1,192 @@
+; ---> (_GEM300)
+;***********************************************************
+;* CJ/PJ Operation 画面用　エラーメッセージ定数
+;***********************************************************
+
+;***********************************************************
+;* [共通] GEMｴﾗｰﾒｯｾｰｼﾞﾀｲﾄﾙ 定数定義 **************** start *
+;***********************************************************
+CJPJ_GEMERRORTITLE[0]	= "Control Job Command Error"
+CJPJ_GEMERRORTITLE[1]	= "Process Job Command Error"
+;* end ****************** [共通] GEMｴﾗｰﾒｯｾｰｼﾞﾀｲﾄﾙ 定数定義 *
+
+;***********************************************************
+;* [共通] ｴﾗｰﾒｯｾｰｼﾞﾀｲﾄﾙ 定数定義 ******************* start *
+;***********************************************************
+CJPJ_ERRORTITLE[0] 		= ""
+CJPJ_ERRORTITLE[1] 		= "Pipe Open Error"
+CJPJ_ERRORTITLE[2] 		= "Pipe Close Error"
+;CJPJ_ERRORTITLE[3] 	= ""
+;CJPJ_ERRORTITLE[4] 	= ""
+;CJPJ_ERRORTITLE[5] 	= ""
+;* end ********************* [共通] ｴﾗｰﾒｯｾｰｼﾞﾀｲﾄﾙ 定数定義 *
+
+;***********************************************************
+;* [共通] ｴﾗｰﾒｯｾｰｼﾞ 定数定義 *********************** start *
+;***********************************************************
+CJPJ_ERRORMSG[0] 		= ""
+CJPJ_ERRORMSG[1] 		= "Pipe Open Error"
+CJPJ_ERRORMSG[2] 		= "Pipe Close Error"
+;CJPJ_ERRORMSG[3] 		= ""
+;CJPJ_ERRORMSG[4] 		= ""
+;CJPJ_ERRORMSG[5] 		= ""
+;* end ************************* [共通] ｴﾗｰﾒｯｾｰｼﾞ 定数定義 *
+
+
+;***********************************************************
+;* [Control Job 関連] ｴﾗｰﾒｯｾｰｼﾞﾀｲﾄﾙ 定数定義 ******* start *
+;***********************************************************
+CJ_ERRORTITLE[0] 		= ""
+CJ_ERRORTITLE[1] 		= "Control Job Operation Error"
+CJ_ERRORTITLE[2] 		= "List Create Error"
+CJ_ERRORTITLE[3] 		= "List Delete Error"
+CJ_ERRORTITLE[4] 		= "List Create Error"
+CJ_ERRORTITLE[5] 		= "List Delete Error"
+CJ_ERRORTITLE[6] 		= "Details Information Acquisition Error"
+CJ_ERRORTITLE[7] 		= "Command Transmitting Error"
+CJ_ERRORTITLE[8] 		= "List Create Error"
+CJ_ERRORTITLE[9] 		= "List Delete Error"
+CJ_ERRORTITLE[10] 		= "All The Choice Error"
+CJ_ERRORTITLE[11] 		= "All The Choice Release Error"
+CJ_ERRORTITLE[12] 		= "Choice Error"
+CJ_ERRORTITLE[13] 		= "Choice Release Error"
+CJ_ERRORTITLE[14] 		= "List Create Error"
+CJ_ERRORTITLE[15] 		= "List Delete Error"
+CJ_ERRORTITLE[16] 		= "CarrierId Set Point Error"
+CJ_ERRORTITLE[17] 		= "CarrierId Renewal Error"
+CJ_ERRORTITLE[18] 		= "CarrierId Preservation Error"
+;CJ_ERRORTITLE[19] 		= ""
+;CJ_ERRORTITLE[20] 		= ""
+;* end ********* [Control Job 関連] ｴﾗｰﾒｯｾｰｼﾞﾀｲﾄﾙ 定数定義 *
+
+;***********************************************************
+;* [Control Job 関連] ｴﾗｰﾒｯｾｰｼﾞ 定数定義 *********** start *
+;***********************************************************
+CJ_ERRORMSG[0] 			= ""
+CJ_ERRORMSG[1] 			= "Control Job Isn't Chosen"
+CJ_ERRORMSG[2] 			= "Failed In The List Formation Of The Control Job"
+CJ_ERRORMSG[3] 			= "Failed In The List Deletion of The Control job"
+CJ_ERRORMSG[4] 			= "Failed In The List Formation Of Control Job File"
+CJ_ERRORMSG[5] 			= "Failed In The List Deletion Of Control Job File"
+CJ_ERRORMSG[6] 			= "Failed In The Acquisition Of Detailed Information"
+CJ_ERRORMSG[7] 			= "Failed In The Transmission Of The Command"
+CJ_ERRORMSG[8] 			= "Failed In The List Formation Of The Career ID"
+CJ_ERRORMSG[9] 			= "Failed In The List Deletion Of The Career ID"
+CJ_ERRORMSG[10] 		= "Failed In All The choices"
+CJ_ERRORMSG[11] 		= "Failed In All The Choice Release"
+CJ_ERRORMSG[12] 		= "Failed In The Choice"
+CJ_ERRORMSG[13] 		= "Failed In A Choice Release"
+CJ_ERRORMSG[14] 		= "Failed In The Details List Formation Variously"
+CJ_ERRORMSG[15] 		= "Failed In The Details List Deletion Variously"
+CJ_ERRORMSG[16] 		= "Career ID Isn't Being Input"
+CJ_ERRORMSG[17] 		= "Failed In The Renewal Of The Career ID"
+CJ_ERRORMSG[18] 		= "Failed In The Preservation Of The Career ID"
+;CJ_ERRORMSG[19] 		= ""
+;CJ_ERRORMSG[20] 		= ""
+;* end ************* [Control Job 関連] ｴﾗｰﾒｯｾｰｼﾞ 定数定義 *
+
+
+;***********************************************************
+;* [Process Job 関連] ｴﾗｰﾒｯｾｰｼﾞﾀｲﾄﾙ 定数定義 ******* start *
+;***********************************************************
+PJ_ERRORTITLE[0] 		= ""
+PJ_ERRORTITLE[1] 		= "Process Job Operation Error"
+PJ_ERRORTITLE[2] 		= "List Create Error"
+PJ_ERRORTITLE[3] 		= "List Delete Error"
+PJ_ERRORTITLE[4] 		= "List Create Error"
+PJ_ERRORTITLE[5] 		= "List Delete Error"
+PJ_ERRORTITLE[6] 		= "Details Information Acquisition Error"
+PJ_ERRORTITLE[7] 		= "Command Transmitting Error"
+PJ_ERRORTITLE[8] 		= "List Create Error"
+PJ_ERRORTITLE[9] 		= "List Delete Error"
+PJ_ERRORTITLE[10] 		= "All The Choice Error"
+PJ_ERRORTITLE[11] 		= "All The Choice Release Error"
+PJ_ERRORTITLE[12] 		= "Choice Error"
+PJ_ERRORTITLE[13] 		= "Choice Release Error"
+PJ_ERRORTITLE[14] 		= "List Create Error"
+PJ_ERRORTITLE[15] 		= "List Delete Error"
+PJ_ERRORTITLE[16] 		= "CarrierId Set Point Error"
+PJ_ERRORTITLE[17] 		= "CarrierId Renewal Error"
+PJ_ERRORTITLE[18] 		= "CarrierId Preservation Error"
+PJ_ERRORTITLE[19] 		= ""
+PJ_ERRORTITLE[20] 		= ""
+;* end ********* [Process Job 関連] ｴﾗｰﾒｯｾｰｼﾞﾀｲﾄﾙ 定数定義 *
+
+;***********************************************************
+;* [Process Job 関連] ｴﾗｰﾒｯｾｰｼﾞ 定数定義 *********** start *
+;***********************************************************
+PJ_ERRORMSG[0] 			= ""
+PJ_ERRORMSG[1] 			= "Process Job Isn't Chosen"
+PJ_ERRORMSG[2] 			= "Failed In The List Formation Of The Process Job"
+PJ_ERRORMSG[3] 			= "Failed In The List Deletion of The Process job"
+PJ_ERRORMSG[4] 			= "Failed In The List Formation Of Process Job File"
+PJ_ERRORMSG[5] 			= "Failed In The List Deletion Of Process Job File"
+PJ_ERRORMSG[6] 			= "Failed In The Acquisition Of Detailed Information"
+PJ_ERRORMSG[7] 			= "Failed In The Transmission Of The Command"
+PJ_ERRORMSG[8] 			= "Failed In The List Formation Of The Career ID"
+PJ_ERRORMSG[9] 			= "Failed In The List Deletion Of The Career ID"
+PJ_ERRORMSG[10] 		= "Failed In All The choices"
+PJ_ERRORMSG[11] 		= "Failed In All The Choice Release"
+PJ_ERRORMSG[12] 		= "Failed In The Choice"
+PJ_ERRORMSG[13] 		= "Failed In A Choice Release"
+PJ_ERRORMSG[14] 		= "Failed In The Details List Formation Variously"
+PJ_ERRORMSG[15] 		= "Failed In The Details List Deletion Variously"
+PJ_ERRORMSG[16] 		= "Career ID Isn't Being Input"
+PJ_ERRORMSG[17] 		= "Failed In The Renewal Of The Career ID"
+PJ_ERRORMSG[18] 		= "Failed In The Preservation Of The Career ID"
+PJ_ERRORMSG[19] 		= ""
+PJ_ERRORMSG[20] 		= ""
+;* end ************* [Process Job 関連] ｴﾗｰﾒｯｾｰｼﾞ 定数定義 *
+
+;***********************************************************
+;* [Carrier 関連] ｴﾗｰﾒｯｾｰｼﾞﾀｲﾄﾙ 定数定義 *********** start *
+;***********************************************************
+CARRIER_ERRORTITLE[0] 	= ""
+CARRIER_ERRORTITLE[1] 	= "List Create Error"
+CARRIER_ERRORTITLE[2] 	= "List Delete Error"
+CARRIER_ERRORTITLE[3] 	= ""
+CARRIER_ERRORTITLE[4] 	= ""
+CARRIER_ERRORTITLE[5] 	= ""
+CARRIER_ERRORTITLE[6] 	= ""
+CARRIER_ERRORTITLE[7] 	= ""
+CARRIER_ERRORTITLE[8] 	= ""
+CARRIER_ERRORTITLE[9] 	= ""
+CARRIER_ERRORTITLE[10] 	= ""
+CARRIER_ERRORTITLE[11] 	= ""
+CARRIER_ERRORTITLE[12] 	= ""
+CARRIER_ERRORTITLE[13] 	= ""
+CARRIER_ERRORTITLE[14] 	= ""
+CARRIER_ERRORTITLE[15] 	= ""
+CARRIER_ERRORTITLE[16] 	= ""
+CARRIER_ERRORTITLE[17] 	= ""
+CARRIER_ERRORTITLE[18] 	= ""
+CARRIER_ERRORTITLE[19] 	= ""
+CARRIER_ERRORTITLE[20] 	= ""
+;* end ************* [Carrier 関連] ｴﾗｰﾒｯｾｰｼﾞﾀｲﾄﾙ 定数定義 *
+
+;***********************************************************
+;* [Carrier 関連] ｴﾗｰﾒｯｾｰｼﾞ 定数定義 *************** start *
+;***********************************************************
+CARRIER_ERRORMSG[0] 	= ""
+CARRIER_ERRORMSG[1] 	= "Failed In The List Formation Of The Career"
+CARRIER_ERRORMSG[2] 	= "Failed In The List Deletion Of The Career"
+CARRIER_ERRORMSG[3] 	= ""
+CARRIER_ERRORMSG[4] 	= ""
+CARRIER_ERRORMSG[5] 	= ""
+CARRIER_ERRORMSG[6] 	= ""
+CARRIER_ERRORMSG[7] 	= ""
+CARRIER_ERRORMSG[8] 	= ""
+CARRIER_ERRORMSG[9] 	= ""
+CARRIER_ERRORMSG[10] 	= ""
+CARRIER_ERRORMSG[11] 	= ""
+CARRIER_ERRORMSG[12] 	= ""
+CARRIER_ERRORMSG[13] 	= ""
+CARRIER_ERRORMSG[14] 	= ""
+CARRIER_ERRORMSG[15] 	= ""
+CARRIER_ERRORMSG[16] 	= ""
+CARRIER_ERRORMSG[17] 	= ""
+CARRIER_ERRORMSG[18] 	= ""
+CARRIER_ERRORMSG[19] 	= ""
+CARRIER_ERRORMSG[20] 	= ""
+;* end ***************** [Carrier 関連] ｴﾗｰﾒｯｾｰｼﾞ 定数定義 *
+; <--- (_GEM300)

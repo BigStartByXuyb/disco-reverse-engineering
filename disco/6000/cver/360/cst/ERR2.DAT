@@ -1,0 +1,1600 @@
+@JAPANESE                                                                                           
+@ENGLISH                                                                                            
+@T_CHINESE                                                                                          
+@S_CHINESE                                                                                          
+@KOREAN                                                                                             
+B0500  僽儗乕僪堎忢専弌丅(Z1)                                                                       
+B0500  Blade irregularity detected (Z1).                                                            
+B0500  钵盽砆浪(Z1)                                                                         
+B0500  刀片异常被检出。(Z1)                                                                         
+B0500  喉饭捞靛 捞惑八免.(Z1)                                                                       
+B0501  僽儗乕僪堎忢専弌丅(Z2)                                                                       
+B0501  Blade irregularity detected (Z2).                                                            
+B0501  钵盽砆浪(Z2)                                                                         
+B0501  刀片异常被检出。(Z2)                                                                         
+B0501  喉饭捞靛 捞惑 八免. (Z2)                                                                     
+V0502  僇僙僢僩偵儚乕僋偑偁傝傑偣傫丅                                                               
+V0502  No workpiece in cassette.                                                                    
+V0502  砆代垂舶い礚                                                                       
+V0502  被测晶片盒中无加工物。                                                                       
+V0502  墨技飘俊 况农啊 绝嚼聪促.                                                                    
+V0503  僼傿儞僈乕僋儔儞僾摦嶌僄儔乕                                                                 
+V0503  Finger clamp error.                                                                          
+V0503  臟Жㄣ笆岿粇                                                                           
+V0503  取片器动作错误。                                                                             
+V0503  俏芭 努伐橇 悼累 俊矾                                                                        
+V0504  儘乕僞儕乕傾乕儉傾僢僾僄儔乕                                                                 
+V0504  Rotary arm up error.                                                                         
+V0504  臂锣羥狜岿粇                                                                             
+V0504  旋转臂上升错误。                                                                             
+V0504  肺磐府鞠 诀 俊矾                                                                             
+V0505  儘乕僞儕乕傾乕儉僟僂儞僄儔乕                                                                 
+V0505  Rotary arm down error.                                                                       
+V0505  臂锣羥岿粇                                                                             
+V0505  旋转臂下降错误。                                                                             
+V0505  肺磐府鞠 促款 俊矾                                                                           
+V0506  儘乕僞儕乕傾乕儉僶僉儏乕儉僄儔乕                                                             
+V0506  Rotary arm vacuum error.                                                                     
+V0506  臂锣羥ノ痷岿粇                                                                           
+V0506  旋转臂用真空错误。                                                                           
+V0506  肺磐府鞠 硅浓 俊矾                                                                           
+V0507  捈摦傾乕儉傾僢僾僄儔乕                                                                       
+V0507  Linear arm up error.                                                                         
+V0507  笆羥狜岿粇                                                                             
+V0507  直动臂上升错误。                                                                             
+V0507  府聪绢鞠 诀 俊矾                                                                             
+V0508  捈摦傾乕儉僟僂儞僄儔乕                                                                       
+V0508  Linear arm down error.                                                                       
+V0508  笆羥岿粇                                                                             
+V0508  直动臂下降错误。                                                                             
+V0508  府聪绢鞠 促款 俊矾                                                                           
+V0509  捈摦傾乕儉僶僉儏乕儉僄儔乕                                                                   
+V0509  Linear arm vacuum error.                                                                     
+V0509  笆羥ノ痷岿粇                                                                           
+V0509  直动臂用真空错误。                                                                           
+V0509  府聪绢鞠 硅浓 俊矾                                                                           
+V0510  捈摦傾乕儉僼儘儞僩僄儞僪僄儔乕                                                               
+V0510  Linear arm front-end error.                                                                  
+V0510  禬筁笆羥玡よ簿笆伐                                                                   
+V0510  超过直动臂前方向移动极限。                                                                   
+V0510  府聪绢鞠 浚靛 俊矾                                                                           
+V0511  捈摦傾乕儉儕傾僄儞僪僄儔乕                                                                   
+V0511  Linear arm rear-end error.                                                                   
+V0511  禬筁笆羥よ簿笆伐                                                                   
+V0511  超过直动臂后方向移动极限。                                                                   
+V0511  府聪绢鞠 府绢浚靛 俊矾                                                                       
+V0512  儚乕僋僶僉儏乕儉僄儔乕                                                                       
+V0512  Workpiece vacuum error.                                                                      
+V0512  ノ痷岿粇                                                                           
+V0512  加工物用真空错误。                                                                           
+V0512  况农 硅浓 俊矾                                                                               
+V0513  僗僺僫乕僥乕僽儖僶僉儏乕儉僄儔乕                                                             
+V0513  Spinner table vacuum error.                                                                  
+V0513  睲瑍痷岿粇                                                                             
+V0513  清洗台真空错误。                                                                             
+V0513  胶乔呈 抛捞喉 硅浓 俊矾                                                                      
+V0514  僗僺僫乕僥乕僽儖傾僢僾僄儔乕                                                                 
+V0514  Spinner table up error.                                                                      
+V0514  睲瑍狜岿粇                                                                             
+V0514  清洗台上升错误。                                                                             
+V0514  胶乔呈 抛捞喉 诀 俊矾                                                                        
+V0515  僗僺僫乕僥乕僽儖僟僂儞僄儔乕                                                                 
+V0515  Spinner table down error.                                                                    
+V0515  睲瑍岿粇                                                                             
+V0515  清洗台下降错误。                                                                             
+V0515  胶乔呈 抛捞喉 促款 俊矾                                                                      
+O0516  僇僙僢僩偵儚乕僋偑偁傝傑偡丅                                                                 
+O0516  Workpiece in cassette.                                                                       
+O0516  Τ垂舶い                                                                         
+O0516  有加工物在晶片盒中。                                                                         
+O0516  墨技飘俊 况农啊 乐嚼聪促.                                                                    
+V0517  僗僺儞僪儖夞揮悢堦抳僄儔乕                                                                   
+V0517  Spindle rpm error.                                                                           
+V0517  禸锣计ぃ璓岿粇                                                                       
+V0517  主轴回转数不一致错误。                                                                       
+V0517  胶巧甸 雀傈荐老摹 俊矾                                                                       
+O0518  僇僙僢僩僙僢僩SW偑OFF偝傟傑偟偨丅                                                            
+O0518  Cassette switch turned OFF.                                                                  
+O0518  垂舶秨闽砆闽超                                                                         
+O0518  晶片盒开关已被关闭。                                                                         
+O0518  墨技飘 胶困摹啊 OFF登菌嚼聪促.                                                               
+O0519  僼儗乕儉僙儞僞儕儞僌偺儚乕僋傪庢傝奜偟偰壓偝偄丅                                             
+O0519  Remove the workpiece on frame centering guide.                                               
+O0519  琜いみ非竟                                                               
+O0519  取下框架中心校准器上的加工物。                                                               
+O0519  橇饭烙季磐傅狼 况农甫 力芭秦 林绞矫坷.                                                       
+O0520  C/T偺儚乕僋傪庢傝奜偟偰壓偝偄丅                                                              
+O0520  Remove the workpiece on C/T.                                                                 
+O0520                                                                         
+O0520  取下工作台上的加工物。                                                                       
+O0520  C/T狼 况农甫 力芭 秦 林绞矫坷..                                                              
+O0521  儘乕僞儕乕傾乕儉偺儚乕僋傪庢傝奜偟偰壓偝偄丅                                                 
+O0521  Remove the workpiece at Rotary Arm.                                                          
+O0521  臂锣羥                                                                         
+O0521  取下旋转臂的加工物。                                                                         
+O0521  肺磐府鞠狼 况农甫 力芭 秦 林技夸.                                                            
+O0522  S/T偺儚乕僋傪庢傝奜偟偰壓偝偄丅                                                              
+O0522  Remove the workpiece on S/T.                                                                 
+O0522  睲瑍                                                                       
+O0522  取下清洗台上的加工物。                                                                       
+O0522  S/T狼 况农甫 力芭 秦 林技夸.                                                                 
+O0523  捈摦傾乕儉偺儚乕僋傪庢傝奜偟偰壓偝偄丅                                                       
+O0523  Remove the workpiece at Linear Arm.                                                          
+O0523  笆羥                                                                         
+O0523  取下直动臂的加工物。                                                                         
+O0523  府聪绢鞠狼 况农甫 力芭 秦 林绞矫坷.                                                          
+O0524  僼儗乕儉僙儞僞儕儞僌偵儚乕僋偑桳傝傑偣傫丅 傾儔乕儉僋儕傾屻妋擣丒庢傝彍偒傪偟偰壓偝偄丅      
+O0524  No workpiece on frame centering. Press <Alarm/Clr> and remove it.                            
+O0524  琜いみ非竟⊿Τ牡厨秆埃叫絋粄                                   
+O0524  框架中心校准器上没有加工物。警报解除后请确认并取下加工物。                                   
+O0524  橇饭烙 季磐傅 况农绝澜. 舅恩 努府绢 饶 力芭秦林绞矫坷.                                       
+O0525  僼儗乕儉偑幬傔偵擖偭偰偄傑偡丅                                                               
+O0525  The frame is oblique.                                                                        
+O0525  垂舶ず臟弊浪                                                                       
+O0525  晶片盒内铁框斜放检出。                                                                       
+O0525  橇饭烙捞 扁匡绢廉 乐嚼聪促.                                                                  
+V0526  UV傾乕儉僼儘儞僩僄儞僪僄儔乕                                                                 
+V0526  UV arm front-end error.                                                                      
+V0526  禬筁UV羥玡よ簿笆伐                                                                     
+V0526  超过UV臂前方向移动极限。                                                                     
+V0526  UV鞠 橇沸飘浚靛 俊矾                                                                         
+V0527  UV傾乕儉儕傾僄儞僪僄儔乕                                                                     
+V0527  UV arm rear-end error.                                                                       
+V0527  禬筁UV羥よ簿笆伐                                                                     
+V0527  超过UV臂后方向移动极限。                                                                     
+V0527  UV鞠 府绢浚靛 俊矾                                                                           
+V0528  UV傾乕儉傾僢僾僄儞僪僄儔乕                                                                   
+V0528  UV arm up-end error.                                                                         
+V0528  禬筁UV羥狜簿笆伐                                                                       
+V0528  超过UV臂上升移动极限。                                                                       
+V0528  UV鞠 诀浚靛 俊矾                                                                             
+V0529  UV傾乕儉僟僂儞僄儞僪僄儔乕                                                                   
+V0529  UV arm down-end error.                                                                       
+V0529  禬筁UV羥簿笆伐                                                                       
+V0529  超过UV臂下降移动极限。                                                                       
+V0529  UV鞠 促款浚靛 俊矾                                                                           
+V0530  UV傾乕儉僶僉儏乕儉僄儔乕                                                                     
+V0530  UV arm vacuum error.                                                                         
+V0530  UV羥痷岿粇                                                                               
+V0530  UV臂真空错误。                                                                               
+V0530  UV鞠 硅浓 俊矾                                                                               
+A0531  儅僋儘丒僞乕僎僢僩偑尒偮偐傝傑偣傫丅                                                         
+A0531  Macro target not found.                                                                      
+A0531  ⊿Τтヘ夹                                                                           
+A0531  没有找到低倍目标。                                                                           
+A0531  付农肺鸥百捞 惯斑登瘤 臼疽嚼聪促.                                                            
+A0532  儈僋儘丒僞乕僎僢僩偑尒偮偐傝傑偣傫丅                                                         
+A0532  Micro target not found.                                                                      
+A0532  ⊿Τт蔼ヘ夹                                                                           
+A0532  没有找到高倍目标。                                                                           
+A0532  固农肺鸥百捞 惯斑登瘤 臼疽嚼聪促.                                                            
+A0533  傾儔僀儊儞僩丒僞僀儉儕儈僢僩                                                                 
+A0533  Alignment time limit over.                                                                   
+A0533  癸非丁筁                                                                               
+A0533  对准时间过长。                                                                               
+A0533  倔扼牢刚飘 鸥烙茄拌甫 坷滚沁嚼聪促.                                                          
+A0534  僀儞僨僢僋僗僠僃僢僋 僷僞乕儞偑尒偮偐傝傑偣傫丅                                              
+A0534  Index check target not found.                                                                
+A0534  ⊿Τт˙秈浪代ヘ夹                                                                     
+A0534  没有找到步进检测的目标。                                                                     
+A0534  牢郸胶 眉农 菩畔捞 惯斑登瘤臼嚼聪促.                                                         
+A0535  僀儞僨僢僋僗僠僃僢僋 Y嵗昗僄儔乕(Y)                                                          
+A0535  Index check Y position error.(Y)                                                             
+A0535  ˙秈浪代Y禸Г夹岿粇(Y)                                                                     
+A0535  步进检测Y轴坐标错误(Y)。                                                                     
+A0535  牢郸胶 眉农 Y谅钎 俊矾(Y)                                                                    
+A0536  僀儞僨僢僋僗僠僃僢僋 X嵗昗僄儔乕(X)                                                          
+A0536  Index check X position error.(X)                                                             
+A0536  ˙秈浪代X禸Г夹岿粇(X)                                                                     
+A0536  步进检测X轴坐标错误(X)。                                                                     
+A0536  牢郸胶 眉农 X谅钎 俊矾(X)                                                                    
+A0537  僠儍儞僱儖娫妏搙嫋梕抣僄儔乕                                                                 
+A0537  Angle between channels error.                                                                
+A0537  channel丁臂锣à砞﹚絛瞅岿粇                                                            
+A0537  channel间θ旋转角度设定范围错误。                                                            
+A0537  盲澄埃 阿档 倾侩摹 俊矾                                                                      
+A0538  兤崌傢偣儕僩儔僀夞悢僄儔乕                                                                   
+A0538  Theta adjustment retry count over.                                                           
+A0538  穝秸非Ω计筁                                                                         
+A0538  θ挑准次数太多错误。                                                                         
+A0538  ヨ嘎勉 犁矫档 雀荐 俊矾                                                                      
+A0539  偙偺儚乕僋偼婛偵僇僢僩偝傟偰偄傑偡丅                                                         
+A0539  This workpiece has been already cut.                                                         
+A0539  砆ち澄筁                                                                         
+A0539  此加工物已被切割过。                                                                         
+A0539  捞 况农绰 捞固 钠泼 登绢乐嚼聪促.                                                            
+A0540  儚乕僋僒僀僘偑堘偄傑偡丅                                                                     
+A0540  Workpiece size is wrong.                                                                     
+A0540  へ岿粇                                                                             
+A0540  加工物尺寸错误。                                                                             
+A0540  况农 荤捞令啊 促辅聪促.                                                                      
+A0541  妏搙擣幆:僗儔僀僗僄儔乕                                                                      
+A0541  ANGLE: Slice level error.                                                                    
+A0541  à醚:岿粇                                                                          
+A0541  角度识别:片級错误。                                                                          
+A0541  阿档牢侥: 浇扼捞胶 饭骇 俊矾                                                                 
+A0542  妏搙擣幆:昁梫側僠僢僾悢偑帇栰撪偵偁傝傑偣傫                                                  
+A0542  ANGLE: Insufficient numbers of die in viewing field.                                         
+A0542  à醚:跌偿い礚┮惠垂计                                                              
+A0542  角度识别:在视野中无所需晶片数。                                                              
+A0542  阿档牢侥:鞘夸茄 抹 荐啊 矫具救俊 绝嚼聪促                                                    
+A0543  妏搙擣幆:儕僩儔僀僆乕僶乕                                                                    
+A0543  ANGLE: Retry over.                                                                           
+A0543  à醚:狡Ω计筁                                                                      
+A0543  角度识别:重复次数过多。                                                                      
+A0543  阿档牢侥:犁矫档坷滚                                                                          
+A0544  僀儞僨僢僋僗應挿寢壥偑堎忢偱偡丅                                                             
+A0544  Index check Y position error.(Y)                                                             
+A0544  ˙秈代挡狦钵盽                                                                           
+A0544  步进测长结果异常。                                                                           
+A0544  牢郸胶 螟厘搬苞 俊矾涝聪促.                                                                  
+A0545  嵟彫擇忔兤崌傢偣偺嫋梕抣僄儔乕偱偡丅                                                         
+A0545  Least square approximation 兤 adjust limit error.                                            
+A0545  程キよ秸非甧砛岿粇                                                               
+A0545  最小平方近似θ调准容許值错误。                                                               
+A0545  弥家2铰ヨ嘎勉狼 倾侩摹俊矾涝聪促.                                                            
+A0546  傾儔僀儊儞僩                                                                                 
+A0546  Alignment                                                                                    
+A0546  癸非                                                                                       
+A0546  对准。                                                                                       
+A0546  倔扼牢刚飘                                                                                   
+A0547  宍忬擣幆:僗儔僀僗僄儔乕                                                                      
+A0547  FORM: Slice level error                                                                      
+A0547  醚:岿粇                                                                          
+A0547  形状识别:片級错误。                                                                          
+A0547  屈惑牢侥:浇扼捞胶俊矾                                                                        
+A0548  傾儔僀儊儞僩                                                                                 
+A0548  Alignment                                                                                    
+A0548  癸非                                                                                       
+A0548  对准。                                                                                       
+A0548  倔扼牢刚飘                                                                                   
+A0549  傾儔僀儊儞僩                                                                                 
+A0549  Alignment                                                                                    
+A0549  癸非                                                                                       
+A0549  对准。                                                                                       
+A0549  倔扼牢刚飘                                                                                   
+A0550  傾儔僀儊儞僩                                                                                 
+A0550  Alignment                                                                                    
+A0550  癸非                                                                                       
+A0550  对准。                                                                                       
+A0550  倔扼牢刚飘                                                                                   
+A0551  儚乕僋岤傒偑僨乕僞偲堘偄傑偡丅                                                               
+A0551  Workpiece thickness is different from data.                                                  
+A0551  玴籔砞﹚把计ぃ璓                                                                 
+A0551  加工物厚度与设定参数不一致。                                                                 
+A0551  况农滴膊啊 单捞磐客 促辅聪促.                                                                
+A0552  僼僅乕僇僗儊儞僥偑幚峴偝傟偰偄傑偣傫丅                                                       
+A0552  Focus maintenance has not been done.                                                         
+A0552  ⊿Τ磅︽礘禯蝴臔                                                                           
+A0552  沒有执行焦距维护。                                                                           
+A0552  器目胶 皋牢磐惩胶啊 角青登瘤 臼疽嚼聪促                                                      
+E0553  儚乕僋僠僃儞僕儍乕儊僀儞僄傾乕偑晄懌偟偰偄傑偡丅                                             
+E0553  Insufficient main air of workpiece changer.                                                  
+E0553  传竟溃ぃì                                                                   
+E0553  加工物更换器主空气圧不足。                                                                   
+E0553  况农 背券狼 皋牢俊绢啊 何练钦聪促.                                                           
+E0554  Z1幉愗嶍悈偑堎忢偱偡丅                                                                       
+E0554  Z1-axis cutting water flow error.                                                            
+E0554  Z1禸ち澄瑈秖钵盽                                                                         
+E0554  Z1轴切割水流量异常。                                                                         
+E0554  Z1绵 例昏荐 俊矾涝聪促. .                                                                    
+E0555  Z2幉愗嶍悈偑堎忢偱偡丅                                                                       
+E0555  Z2-axis cutting water flow error.                                                            
+E0555  Z2禸ち澄瑈秖钵盽                                                                         
+E0555  Z2轴切割水流量异常。                                                                         
+E0555  Z2绵 例昏荐 俊矾涝聪促. .                                                                    
+E0556  Z1幉僗僺儞僪儖椻媝悈偑堎忢偱偡丅                                                             
+E0556  Z1-axis spindle cooling water is irregular.                                                  
+E0556  Z1禸禸玱瑈秖钵盽                                                                     
+E0556  Z1轴主轴冷却水流量异常。                                                                     
+E0556  Z1绵 胶巧甸 趁阿荐 俊矾涝聪促. .                                                             
+E0557  Z2幉僗僺儞僪儖椻媝悈偑堎忢偱偡丅                                                             
+E0557  Z2-axis spindle cooling water flow error.                                                    
+E0557  Z2禸禸玱瑈秖钵盽                                                                     
+E0557  Z2轴主轴冷却水流量异常。                                                                     
+E0557  Z2绵 胶巧甸 趁阿荐 俊矾涝聪促. .                                                             
+E0558  Z1幉僗僺儞僪儖僀儞僶乕僞僄儔乕偱偡丅揹尮嵞搳擖偟偰壓偝偄丅                                   
+E0558  Z1-axis spindle inverter error. Restart machine.                                             
+E0558  Z1禸禸跑瑈竟岿粇叫穝秨诀                                                             
+E0558  Z1轴主轴变频器错误。请重新开机。                                                             
+E0558  Z1绵 胶巧甸 牢滚磐 俊矾涝聪促. 傈盔阑 促矫 难林绞矫坷.                                       
+E0559  Z2幉僗僺儞僪儖僀儞僶乕僞僄儔乕偱偡丅揹尮嵞搳擖偟偰壓偝偄丅                                   
+E0559  Z2-axis spindle inverter error. Restart machine.                                             
+E0559  Z2禸禸跑瑈竟岿粇叫穝秨诀                                                             
+E0559  Z2轴主轴变频器错误。请重新开机。                                                             
+E0559  Z2绵 胶巧甸 牢滚磐 俊矾涝聪促. 傈盔阑 促矫 难林绞矫坷.                                       
+E0560  Z1幉僗僺儞僪儖僆乕僶僸乕僩僄儔乕偱偡丅                                                       
+E0560  Z1-axis spindle overheat error.                                                              
+E0560  Z1禸禸筁荐牡                                                                           
+E0560  Z1轴主轴过热警告。                                                                           
+E0560  Z1绵 胶巧甸 坷滚洒飘 俊矾涝聪促                                                              
+E0561  Z2幉僗僺儞僪儖僆乕僶僸乕僩僄儔乕偱偡丅                                                       
+E0561  Z2-axis spindle overheat error.                                                              
+E0561  Z2禸禸筁荐牡                                                                           
+E0561  Z2轴主轴过热警告。                                                                           
+E0561  Z2绵 胶巧甸 坷滚洒飘 俊矾涝聪促                                                              
+B0562  Z1幉僽儗乕僪恘愭弌偟検偑尷奅偵払偟偰偄傑偡丅僽儗乕僪岎姺偟偰壓偝偄丅                         
+B0562  Z1-axis blade exposure reaches its limit. Replace the blade.                                 
+B0562  Z1禸笷伐叫传                                                           
+B0562  Z1轴刀片刃长到达极限。请更换刀片。                                                           
+B0562  Z1绵 喉饭捞靛 朝剧 茄拌 档崔. 喉饭捞靛甫 背券秦 林绞矫坷.                                    
+B0563  Z2幉僽儗乕僪恘愭弌偟検偑尷奅偵払偟偰偄傑偡丅僽儗乕僪岎姺偟偰壓偝偄丅                         
+B0563  Z2-axis blade exposure reaches its limit. Replace the blade.                                 
+B0563  Z2禸笷伐叫传                                                           
+B0563  Z2轴刀片刃长到达极限。请更换刀片。                                                           
+B0563  Z2绵 喉饭捞靛 朝剧 茄拌 档崔. 喉饭捞靛 背券 秦 林绞矫坷.                                     
+B0564  Z1幉僽儗乕僪偑巊梡尷奅偵払偟偰偄傑偡丅僽儗乕僪岎姺偟偰壓偝偄丅                               
+B0564  Z1-axis blade life reaches its limit. Replace the blade.                                     
+B0564  Z1禸关㏑伐叫传                                                           
+B0564  Z1轴已到刀片寿命极限。请更换刀片。                                                           
+B0564  Z1绵 喉饭捞靛啊 荤侩茄拌 档崔. 喉饭捞靛甫 背券 秦 林绞矫坷.                                  
+B0565  Z2幉僽儗乕僪偑巊梡尷奅偵払偟偰偄傑偡丅僽儗乕僪岎姺偟偰壓偝偄丅                               
+B0565  Z2-axis blade life reaches its limit. Replace the blade.                                     
+B0565  Z2禸关㏑伐叫传                                                           
+B0565  Z2軸己到刀片寿命极限。请更换刀片。                                                           
+B0565  Z2绵 喉饭捞靛啊 荤侩茄拌 档崔. 喉饭捞靛甫 背券 秦 林绞矫坷.                                  
+E0566  僽儗乕僪椻媝悈偑堎忢偱偡丅                                                                   
+E0566  Blade cooling water error.                                                                   
+E0566  玱钵盽                                                                             
+E0566  刀片冷却水异常。                                                                             
+E0566  喉饭捞靛 趁阿荐 俊矾涝聪促. .                                                                
+E0567  儚乕僋愻忩悈偑堎忢偱偡丅                                                                     
+E0567  Workpiece washing water error.                                                               
+E0567  垂瑍瞓钵盽                                                                           
+E0567  晶片的洗浄水异常。                                                                           
+E0567  傀捞欺 技沥荐 俊矾涝聪促. .                                                                  
+V0568  S/T斾掞峈寁僄儔乕                                                                            
+V0568  S/T resistivity error.                                                                       
+V0568  睲瑍筿瞯璸岿粇                                                                         
+V0568  清洗台电阻率计错误。                                                                         
+V0568  S/T厚历亲摹 俊矾                                                                             
+V0569  C/T斾掞峈寁僄儔乕                                                                            
+V0569  C/T resistivity error.                                                                       
+V0569  筿瞯璸岿粇                                                                         
+V0569  工作台电阻率计错误。                                                                         
+V0569  C/T厚历亲摹 俊矾                                                                             
+V0570  S/T崅埑愻忩悈偺埑椡偑掅壓偟偰偄傑偡丅                                                        
+V0570  Pressure of S/T high pressure water dropped.                                                 
+V0570  睲瑍蔼溃瑍瞓溃び                                                                   
+V0570  清洗台高圧洗浄水圧力太低。                                                                   
+V0570  S/T 绊拘 技沥荐狼 拘仿捞 历窍沁嚼聪促.                                                       
+E0571  Z1幉僽儗乕僪椻媝悈偑堎忢偱偡丅                                                               
+E0571  Z1-axis blade cooling water error.                                                           
+E0571  Z1禸玱瑈秖钵盽                                                                     
+E0571  Z1轴刀片冷却水流量异常。                                                                     
+E0571  Z1绵 喉饭捞靛 趁阿荐 俊矾涝聪促.                                                             
+E0572  Z1幉儚乕僋愻忩悈偑堎忢偱偡丅                                                                 
+E0572  Z1-axis workpiece washing water error.                                                       
+E0572  Z1禸垂瑍瞓钵盽                                                                         
+E0572  Z1轴晶片洗浄水异常。                                                                         
+E0572  Z1绵 傀捞欺 技沥荐 俊矾涝聪促.                                                               
+E0573  Z2幉僽儗乕僪椻媝悈偑堎忢偱偡丅                                                               
+E0573  Z2-axis blade cooling water error.                                                           
+E0573  Z2禸玱钵盽                                                                         
+E0573  Z2轴刀片冷却水异常。                                                                         
+E0573  Z2绵 喉饭捞靛 趁阿荐 俊矾涝聪促.                                                             
+E0574  Z2幉儚乕僋愻忩悈偑堎忢偱偡丅                                                                 
+E0574  Z2-axis workpiece washing water error.                                                       
+E0574  Z2禸垂瑍瞓钵盽                                                                         
+E0574  Z2轴晶片洗浄水异常。                                                                         
+E0574  Z2绵 傀捞欺 技沥荐 俊矾涝聪促.                                                               
+E0575  S/T儕儞僗僼儘乕僄儔乕                                                                        
+E0575  S/T rinse flow error.                                                                        
+E0575  睲瑍睲瑍睪瑈隔祇ネ岿粇                                                                   
+E0575  清洗台清洗液流路发生错误。                                                                   
+E0575  S/T 赴胶 敲肺快 俊矾                                                                         
+E0576  弮悈偺埑椡偑掅壓偟偰偄傑偡丅                                                                 
+E0576  Pressure of water dropped.                                                                   
+E0576  溃                                                                             
+E0576  纯水的圧力低下。                                                                             
+E0576  鉴荐 拘仿捞 历窍登绊 乐嚼聪促.                                                               
+E0577  僔儍僢僞乕偑暵偠偰偄傑偣傫丅                                                                 
+E0577  The shutter is not closed.                                                                   
+E0577  籠⊿Τ闽超                                                                               
+E0577  盖子没有关闭。                                                                               
+E0577  寂磐啊 摧囚乐瘤 臼嚼聪促.                                                                    
+E0578  ABC 僇僶乕傪暵偠傞偙偲偑偱偒傑偣傫丅                                                         
+E0578  ABC inner cover cannot be closed.                                                            
+E0578  ABC ず籠礚猭闽超                                                                           
+E0578  ABC 内盖無法关闭。                                                                           
+E0578  ABC 目滚啊 摧洒瘤 臼嚼聪促.                                                                  
+E0579  ABC 僇僶乕傪奐偔偙偲偑偱偒傑偣傫丅                                                           
+E0579  ABC inner cover cannot be opened.                                                            
+E0579  ABC ず籠礚猭ゴ秨                                                                           
+E0579  ABC 内盖無法打开。                                                                           
+E0579  ABC 目滚甫 凯府瘤 臼嚼聪促.                                                                  
+O0580  僶乕僐乕僪儕乕僪僄儔乕                                                                       
+O0580  Barcode read error.                                                                          
+O0580  兵絏弄岿粇                                                                               
+O0580  条码读取错误。                                                                               
+O0580  官内靛 府爹 俊矾                                                                             
+V0581  壱摥娗棟張棟幚峴拞偱偡丅                                                                     
+V0581  Equipment state management system is running.                                                
+V0581  絒笆恨瞶矪瞶タ磅︽い                                                                     
+V0581  稼动管理处理正在执行中。                                                                     
+V0581  啊悼 包府 贸府 角青吝 涝聪促.                                                                
+B0582  Z1幉僙儞僒乕埵抲崌傢偣傪偟偰壓偝偄丅                                                         
+B0582  Z1-axis calibrate sensor.                                                                    
+B0582  叫磅︽Z1禸肚稰竟竚非                                                                   
+B0582  请执行Z1轴传感器位置调准。                                                                   
+B0582  Z1绵 季辑困摹甫 嘎眠绢 林绞矫坷.                                                             
+B0583  Z1幉僙僢僩傾僢僾僄儔乕偱偡丅(僙儞僒乕岆専弌)                                                 
+B0583  Z1-axis setup error (sensor-false detection.)                                                
+B0583  Z1禸代蔼岿粇(肚稰竟粇浪)                                                                 
+B0583  Z1轴测高错误。(传感器误检。)                                                                 
+B0583  Z1绵 悸诀 俊矾涝聪促. (季辑坷八免)                                                           
+B0584  Z1幉僙僢僩傾僢僾僄儔乕偱偡丅(倅幉埵抲晄柧)                                                   
+B0584  Z1-axis setup error (Z-axis position unknown.)                                               
+B0584  Z1禸代蔼岿粇(Z禸竚ぃ)                                                                
+B0584  Z1轴测高错误。(Z轴位置不明。)                                                                
+B0584  Z1绵 悸诀 俊矾涝聪促. (Ｚ绵 困摹阂疙)                                                        
+B0585  Z1幉僙僢僩傾僢僾僄儔乕偱偡丅(僙儞僒乕擖椡柍偟)                                               
+B0585  Z1-axis setup error (No sensor input.)                                                       
+B0585  Z1禸代蔼岿粇(肚稰竟礚块)                                                               
+B0585  Z1軸测高错误。(传感器无输入。)                                                               
+B0585  Z1绵 悸诀 俊矾涝聪促. (季辑涝仿绝澜)                                                         
+B0586  Z1幉旕愙怗僙僢僩傾僢僾偺1夞栚偲2夞栚偺堘偄偑戝偒偡偓傑偡丅                                   
+B0586  Z1-axis non-contact setup has big difference between the first time and second time.         
+B0586  Z1禸獶钡牟代蔼材Ω籔材Ω畉び                                                     
+B0586  Z1轴非接触测高的第一次与第二次的差太大。                                                     
+B0586  Z1绵 厚立盟 悸诀狼 霉锅掳客 滴锅掳 螟沥狼 瞒捞啊 呈公女聪促.                                 
+B0587  Z1幉僽儗乕僪杸栒検偑堎忢偱偡                                                                 
+B0587  Z1-axis blade wear check error.                                                              
+B0587  Z1禸縤秖钵盽                                                                         
+B0587  Z1轴刀片磨耗量异常。                                                                         
+B0587  Z1绵 喉饭捞靛 付葛樊 俊矾涝聪促.                                                             
+B0588  Z1幉僙僢僩傾僢僾僨乕僞偑堎忢偱偡丅                                                           
+B0588  Z1-axis setup data error.                                                                    
+B0588  Z1禸代蔼把计钵盽                                                                           
+B0588  Z1轴测高参数异常。                                                                           
+B0588  Z1绵 悸诀单捞磐 俊矾涝聪促.                                                                  
+B0589  Z2幉僙儞僒乕埵抲崌傢偣傪偟偰壓偝偄丅                                                         
+B0589  Z2-axis calibrate sensor.                                                                    
+B0589  叫磅︽Z2禸肚稰竟竚非                                                                   
+B0589  请执行Z2轴传感器位置调准。                                                                   
+B0589  Z2绵 季辑 困摹甫 嘎眠绢 林绞矫坷.                                                            
+B0590  Z2幉僙僢僩傾僢僾僄儔乕偱偡丅(僙儞僒乕岆専弌)                                                 
+B0590  Z2-axis setup error (sensor-false detection)                                                 
+B0590  Z2禸代蔼岿粇(肚稰竟粇浪)                                                                 
+B0590  Z2轴测高错误。(传感器误检。)                                                                 
+B0590  Z2绵 悸诀 俊矾涝聪促 .(季辑 坷八免)                                                          
+B0591  Z2幉僙僢僩傾僢僾僄儔乕偱偡丅(Z幉埵抲晄柧)                                                    
+B0591  Z2-axis setup error (Z-axis position unknown)                                                
+B0591  Z2禸代蔼岿粇(Z禸竚ぃ)                                                                
+B0591  Z2轴测高错误。(Z轴位置不明。)                                                                
+B0591  Z2绵 悸诀 俊矾涝聪促. (Z绵困摹阂疙)                                                          
+B0592  Z2幉僙僢僩傾僢僾僄儔乕偱偡丅(僙儞僒乕擖椡柍偟)                                               
+B0592  Z2-axis setup error (No sensor input.)                                                       
+B0592  Z2禸代蔼岿粇(肚稰竟礚块)                                                               
+B0592  Z2轴测高错误。(传感器无输入。)                                                               
+B0592  Z2绵 悸诀 俊矾涝聪促. (季辑涝仿绝澜)                                                         
+B0593  Z2幉旕愙怗僙僢僩傾僢僾偺1夞栚偲2夞栚偺堘偄偑戝偒偡偓傑偡丅                                   
+B0593  Z2-axis non-contact setup has big difference between the first time and second time.         
+B0593  Z2禸獶钡牟代蔼材Ω籔材Ω畉び                                                     
+B0593  Z2轴非接触测高的第一次与第二次的差太大。                                                     
+B0593  Z2绵 厚立盟 悸诀狼 霉锅掳客 滴锅掳 螟沥狼 瞒捞啊 呈公女聪促.                                 
+B0594  Z2幉僽儗乕僪杸栒検偑堎忢偱偡                                                                 
+B0594  Z2-axis blade wear check error.                                                              
+B0594  Z2禸縤秖钵盽                                                                         
+B0594  Z2轴刀片磨耗量异常。                                                                         
+B0594  Z2绵 喉饭捞靛 付葛樊 俊矾涝聪促.                                                             
+B0595  Z2幉僙僢僩傾僢僾僨乕僞偑堎忢偱偡丅                                                           
+B0595  Z2-axis setup data error.                                                                    
+B0595  Z2禸代蔼把计钵盽                                                                           
+B0595  Z2轴测高参数异常。                                                                           
+B0595  Z2绵 悸诀 单捞磐 俊矾涝聪促.                                                                 
+A0596  僗僩儕乕僩傾僕儍僗僩僨乕僞偑堎忢偱偡丅嵞僥傿乕僠傪峴偭偰偔偩偝偄丅                           
+A0596  Street adjust data error. Please reteach.                                                    
+A0596  ち絬秸俱把计钵盽叫Ω磅︽ヘ夹醚                                                       
+A0596  切线调整参数异常。请再次执行目标识别。                                                       
+A0596  胶飘府飘 焊沥单捞磐 俊矾涝聪促. 促矫 萍摹甫 角青 秦 林技夸.                                  
+E0597  ABC 僫僢僩傪偮偐傓偙偲偑偱偒傑偣傫丅                                                         
+E0597  ABC Cannnot catch nut.                                                                       
+E0597  ABC 脸碪ぃъ                                                                           
+E0597  ABC 螺帽不能抓住。                                                                           
+E0597  ABC 呈飘甫 棱阑 荐 绝嚼聪促.                                                                 
+E0598  ABC 僽儗乕僪傪偮偐傓偙偲偑偱偒傑偣傫丅                                                       
+E0598  ABC Cannot catch blade.                                                                      
+E0598  ABC 礚猭ъ                                                                           
+E0598  ABC 无法抓取刀片。                                                                           
+E0598  ABC 喉饭捞靛甫 棱阑 荐 绝嚼聪促.                                                             
+E0599  ABC 攔弌僔儕儞僟偑弌傑偣傫丅                                                                 
+E0599  ABC Outlet Cylinder doesn't come out.                                                        
+E0599  ABC 逼禸ぃ                                                                     
+E0599  ABC 排出气缸轴不能伸出。                                                                     
+E0599  ABC 硅免 角赴歹啊 累悼捞 救邓聪促.                                                           
+E0600  ABC 攔弌僔儕儞僟偑栠傝傑偣傫丅                                                               
+E0600  ABC Outlet Cylinder doesn't get back.                                                        
+E0600  ABC 逼禸ぃ癶                                                                     
+E0600  ABC 排出气缸轴不能退回。                                                                     
+E0600  ABC 硅免 角赴歹啊 倒酒坷瘤 臼嚼聪促.                                                         
+E0601  ABC 嫙媼僔儕儞僟偑弌傑偣傫丅                                                                 
+E0601  ABC Supply Cylinder cannot work.                                                             
+E0601  ABC ㄑ倒禸ぃ                                                                     
+E0601  ABC 供给气缸轴不能伸出。                                                                     
+E0601  ABC 傍鞭 角赴歹啊 唱坷瘤 臼嚼聪促.                                                           
+E0602  ABC 嫙媼僔儕儞僟偑栠傝傑偣傫丅                                                               
+E0602  ABC Supply Cylinder cannot return.                                                           
+E0602  ABC ㄑ倒ぃ癶                                                                       
+E0602  ABC 供給气缸不能退回。                                                                       
+E0602  ABC 傍鞭 角赴歹啊 倒酒坷瘤 臼嚼聪促.                                                         
+E0603  ABC 僽儗乕僪傪奜偡偙偲偑偱偒傑偣傫丅                                                         
+E0603  ABC Cannot remove blade.                                                                     
+E0603  ABC ぃ╊                                                                           
+E0603  ABC 刀片不能拆下。                                                                           
+E0603  ABC 喉饭捞靛甫 滑荐 绝嚼聪促.                                                                
+E0604  ABC 僽儗乕僪僗僩僢僇乕偑偁傝傑偣傫丅                                                         
+E0604  ABC Blade stocker is empty.                                                                  
+E0604  ⊿ΤABC ㄑ倒畐                                                                         
+E0604  没有ABC 刀片供给库。                                                                         
+E0604  ABC 喉饭捞靛 胶佩目啊 厚绢 乐嚼聪促.                                                         
+E0605  ABC 僫僢僩掲傔僞僀儉傾僂僩丅                                                                 
+E0605  ABC Nut tightening timeout.                                                                  
+E0605  ABC 脸碪玛候丁筁                                                                       
+E0605  ABC 螺帽锁紧时间过长。                                                                       
+E0605  ABC 呈飘 泪陛 鸥烙酒眶                                                                       
+E0606  ABC NEW僽儗乕僪偑嫙媼僗僩僢僇乕偵偁傝傑偣傫丅                                                
+E0606  ABC New blade supply tocker is empty.                                                        
+E0606  ⊿ΤABC 穝ㄑ倒畐柑                                                               
+E0606  没有ABC 新刀片在刀片供给库里。                                                               
+E0606  ABC NEW喉饭捞靛啊 傍鞭 胶佩目俊绝嚼聪促.                                                     
+E0607  ABC 僫僢僩偑掲傑傝傑偣傫丅                                                                   
+E0607  ABC Nut cannot be set.                                                                       
+E0607  ABC 脸碪玛ぃ候                                                                             
+E0607  ABC 螺帽锁不紧。                                                                             
+E0607  ABC 呈飘啊 泪扁瘤 臼嚼聪促.                                                                  
+O0608  僶乕僐乕僪捠怣偱堎忢側僄儔乕偑敪惗偟傑偟偨丅                                                 
+O0608  Error occurs in barcode data communication.                                                  
+O0608  兵絏硄獺祇ネ钵盽岿粇                                                                     
+O0608  条形码通信发生异常错误。                                                                     
+O0608  官内靛烹脚俊辑 捞惑茄 俊矾啊 惯积 沁嚼聪促.                                                  
+O0609  僶乕僐乕僪僨乕僞偵懳墳偡傞僨僶僀僗No.偑尒偮偐傝傑偣傫丅                                      
+O0609  Cannot find device number corresponding to barcode data.                                     
+O0609  兵絏计沮癸莱ち澄把计No.тぃ                                                          
+O0609  条形码数据对应的切割参数No.找不到。                                                          
+O0609  官内靛 单捞磐俊 措览窍绰 叼官捞胶 No.啊 惯斑登瘤 臼嚼聪促.                                   
+V0610  C/T僋儔儞僾僄儔乕                                                                            
+V0610  C/T clamp error.                                                                             
+V0610  ㏕﹚琜岿粇                                                                           
+V0610  工作台固定架错误。                                                                           
+V0610  C/T 努伐橇 俊矾                                                                              
+V0611  C/T偺儚乕僋傪庢傝彍偄偰嵞搙僼儖僆乕僩僀僯僔儍儖偟偰壓偝偄丅                                  
+V0611  Remove the workpiece on C/T and re-initialize in full auto mode.                             
+V0611  叫盢ǐ笆﹍て                                                 
+V0611  请将工作台的加工物取走，再度作全自动初始化。                                                 
+V0611  C/T狼 况农甫 力芭窍咯 茄锅 歹 钱坷配 捞聪既 秦 林绞矫坷.                                     
+V0612  C/T偺儚乕僋傪庢傝彍偄偰嵞搙僔僗僥儉僀僯僔儍儖偟偰壓偝偄丅                                    
+V0612  Remove the workpiece on C/T and re-initialize system.                                        
+V0612  叫盢ǐ╰参﹍て                                                   
+V0612  请将工作台的加工物取走，再度作系統初始化。                                                   
+V0612  C/T狼 况农甫 力芭窍咯 茄锅 歹 矫胶袍 捞聪既 秦 林绞矫坷.                                     
+V0613  夞揮僥乕僽儖僶僉儏乕儉僄儔乕                                                                 
+V0613  Rotation table vacuum error.                                                                 
+V0613  锣絃痷岿粇                                                                             
+V0613  回转盘真空错误。                                                                             
+V0613  雀傈 抛捞喉 硅浓 俊矾                                                                        
+V0614  僆儕僼儔偑尒偮偐傝傑偣傫丅                                                                   
+V0614  Cannot find orientation flat.                                                                
+V0614  ⊿тよ醚夹癘                                                                         
+V0614  没找到方向识别标记。                                                                         
+V0614  坷府饶扼啊 惯斑登瘤 臼嚼聪促.                                                                
+V0615  UV儔儞僾偑堎忢偱偡丅                                                                         
+V0615  Error occurs in UV lamp.                                                                     
+V0615  UV縊钵盽                                                                                   
+V0615  UV灯异常。                                                                                   
+V0615  UV伐橇 俊矾涝聪促.                                                                           
+V0616  夞揮僥乕僽儖僟僂儞僄儔乕                                                                     
+V0616  Rotation table down error.                                                                   
+V0616  锣絃岿粇                                                                             
+V0616  回转盘下降错误。                                                                             
+V0616  雀傈 抛捞喉 促款 俊矾                                                                        
+V0617  僼儗乕儉僙儞僞儕儞僌僄儔乕                                                                   
+V0617  Frame centering error.                                                                       
+V0617  琜癸い岿粇                                                                               
+V0617  框架对中错误。                                                                               
+V0617  橇饭烙 季磐傅 俊矾                                                                           
+V0618  崅埑愗嶍悈偺埑椡偑掅壓偟偰偄傑偡丅                                                           
+V0618  Pressure of high pressure cutting water dropped.                                             
+V0618  蔼溃ち澄溃び                                                                           
+V0618  高圧切割水压太低。                                                                           
+V0618  绊拘 例昏荐狼 拘仿捞 历窍窍绊乐嚼聪促.                                                       
+V0619  崅埑愗嶍悈偺埑椡偑忋徃偟偰偄傑偡丅                                                           
+V0619  Pressure of high pressure cutting water risen.                                               
+V0619  蔼溃ち澄溃狜                                                                         
+V0619  高压切割水压力上升。                                                                         
+V0619  绊拘 例昏荐狼 拘仿捞 惑铰窍绊乐嚼聪促.                                                       
+X0620  僞乕儞僥乕僽儖幉僐儞僩儘乕儔廋暅晄擻僄儔乕丅揹尮嵞搳擖偟偰壓偝偄丅                           
+X0620  Turn table-axis controller unrecoverable error. Restart machine.                             
+X0620  锣絃禸北竟ぃ確岿粇叫穝秨诀                                                     
+X0620  回转盘轴控制器不能修复错误。请重新开机。                                                     
+X0620  畔抛捞喉绵 牧飘费矾 汗备 阂瓷 俊矾. 傈盔阑 促矫 难林绞矫坷.                                  
+X0621  僞乕儞僥乕僽儖幉晄柧僄儔乕                                                                   
+X0621  Turn table axis unknown error.                                                               
+X0621  锣絃禸ぃ岿粇                                                                           
+X0621  回转盘轴不明错误。                                                                           
+X0621  畔抛捞喉绵 舅荐绝绰俊矾                                                                      
+X0622  僞乕儞僥乕僽儖幉僒乕儃僄儔乕丅揹尮嵞搳擖偟偰壓偝偄丅                                         
+X0622  Turn table-axis servo error. Restart machine.                                                
+X0622  锣絃禸狝岿粇叫穝秨诀                                                               
+X0622  回转盘轴伺服错误。请重新开机。                                                               
+X0622  畔抛捞喉绵 辑焊俊矾. 傈盔阑 促矫 难林绞矫坷.                                                 
+V0623  儘乕僟乕僇僙僢僩僙儞僞儕儞僌僄儔乕                                                           
+V0623  Frame centering error.                                                                       
+V0623  杆场垂舶いみ﹚岿粇                                                                   
+V0623  装片部晶片盒中心定位错误。                                                                   
+V0623  肺歹墨技飘 季磐傅 俊矾                                                                       
+V0624  S/T崅埑愻忩悈偺埑椡偑忋徃偟偰偄傑偡丅                                                        
+V0624  Pressure of S/T high pressure water risen.                                                   
+V0624  睲瑍蔼溃瑍瞓溃狜                                                                   
+V0624  清洗台高压洗浄水压力上升。                                                                   
+V0624  S/T 绊拘 技沥荐狼 拘仿捞 惑铰窍绊 乐嚼聪促.                                                  
+E0625  僇僙僢僩斃憲偱堎忢偑敪惗偟傑偟偨丅                                                           
+E0625  Irregular condition during cassette transferring.                                            
+E0625  垂舶穐癳钵盽祇ネ                                                                         
+E0625  晶片盒搬送异常发生。                                                                         
+E0625  墨技飘 馆价俊辑 捞惑捞 积板嚼聪促.                                                           
+V0626  儘乕僟乕僇僙僢僩僙儞僞儕儞僌傾僢僾僄儔乕                                                     
+V0626  Loader cassette centering up error.                                                          
+V0626  杆场垂舶いみ﹚狜岿粇                                                               
+V0626  装片部晶片盒中心定位上升错误。                                                               
+V0626  肺歹墨技飘 季磐傅 诀 俊矾                                                                    
+V0627  儘乕僟乕僇僙僢僩僙儞僞儕儞僌僟僂儞僄儔乕                                                     
+V0627  Loader cassette centering down error.                                                        
+V0627  杆场垂舶いみ﹚岿粇                                                               
+V0627  装片部晶片盒中心定位上升错误。                                                               
+V0627  肺歹墨技飘 季磐傅 促款 俊矾                                                                  
+V0628  僇僙僢僩埵抲寛傔僲僢僠傾僢僾僄儔乕                                                           
+V0628  Cassette positioning notch up error.                                                         
+V0628  垂舶﹚よ醚狜岿粇                                                             
+V0628  晶片盒定位方向识别形状上升错误。                                                             
+V0628  墨技飘 困摹搬沥 畴摹 诀 俊矾                                                                 
+V0629  僇僙僢僩埵抲寛傔僲僢僠僟僂儞僄儔乕                                                           
+V0629  Cassette positioning notch down error.                                                       
+V0629  垂舶﹚よ醚岿粇                                                             
+V0629  晶片盒定位方向识别形状下降错误。                                                             
+V0629  墨技飘 困摹 搬沥 畴摹 促款 俊矾                                                              
+V0630  儊儞僥僫儞僗僇僶乕偑奐偄偰偄傑偡丅                                                           
+V0630  The maintenance cover is open.                                                               
+V0630  蝴臔籠ゴ秨帝                                                                               
+V0630  维护盖打开着。                                                                               
+V0630  皋牢磐惩胶 目滚啊 凯妨乐嚼聪促.                                                              
+V0631  捈摦傾乕儉僶僉儏乕儉僄儔乕 儚乕僋傪S/T偵僙僢僩偟偰壓偝偄丅                                   
+V0631  Linear arm vacuum error. Set the workpiece on S/T.                                           
+V0631  笆羥痷岿粇叫р竚睲瑍                                                     
+V0631  直动臂真空错误。请把加工物放置清洗台上。                                                     
+V0631  府聪绢鞠 硅浓俊矾. 况农甫 S/T俊 技泼 秦 林绞矫坷.                                            
+A0632  X幉怳傝暆偑戝偒偡偓傑偡兤崌傢偣怳傝暆愝掕傪戝偒偔偟偰壓偝偄丅                                
+A0632  X-axis stroke is too large. Set the 兤 adjust stroke larger.                                 
+A0632  X禸簿笆碩び秸非ノ簿笆碩砞翴                                                  
+A0632  X轴移动幅度太大。θ调准用移动幅度设大一点。                                                  
+A0632  X绵 框流烙 气捞 呈公 女聪促. ヨ嘎勉 框流烙 气 汲沥阑 农霸 秦林技夸.                          
+O0633  僇僙僢僩撪偵枹張棟儚乕僋偑偁傝傑偡丅                                                         
+O0633  Unprocessed workpiece is left in the cassette.                                               
+O0633  垂舶ずΤゼ矪瞶                                                                   
+O0633  晶片盒内有未处理的加工物。                                                                   
+O0633  墨技飘 救俊 固贸府 况农啊 乐嚼聪促.                                                          
+O0634  僇僙僢僩斃擖弌僞僀儉傾僂僩                                                                   
+O0634  Cassette carrying in and out time out.                                                       
+O0634  垂舶穐丁筁                                                                       
+O0634  晶片盒搬出入时间过长。                                                                       
+O0634  墨技飘 救俊 固啊傍 况农啊 乐嚼聪促.                                                          
+O0635  斃擖僇僙僢僩偺僨僶僀僗僨乕僞偑尒偮偐傝傑偣傫丅                                               
+O0635  Device data of the carried cassette cannot be found.                                         
+O0635  穐ノ垂舶ち澄把计тぃ                                                         
+O0635  搬入用晶片盒的加工物切割参数找不到。                                                         
+O0635  馆涝 墨技飘狼 叼官捞胶 单捞磐啊 惯斑登瘤 臼嚼聪促.                                           
+O0636  忋抜僇僙僢僩傪庢傝彍偄偰壓偝偄丅                                                             
+O0636  Remove the upper cassette.                                                                   
+O0636  叫琿垂舶                                                                           
+O0636  请取下上段晶片盒。                                                                           
+O0636  惑窜 墨技飘甫 力芭 秦 林绞矫坷.                                                              
+O0637  壓抜僇僙僢僩傪庢傝彍偄偰壓偝偄丅                                                             
+O0637  Remove the lower cassette.                                                                   
+O0637  叫琿垂舶                                                                           
+O0637  请取下下段晶片盒。                                                                           
+O0637  窍窜 墨技飘甫 力芭 秦 林绞矫坷.                                                              
+O0638  僨僶僀僗僨乕僞偑尒偮偐傝傑偣傫丅                                                             
+O0638  The device data cannot be found.                                                             
+O0638  тぃち澄把计                                                                             
+O0638  找不到切割参数。                                                                             
+O0638  叼官捞胶 单捞磐啊 惯斑登瘤 臼嚼聪促.                                                         
+O0639  僽儗乕僪暆偑堦抳偟偰偄傑偣傫丅                                                               
+O0639  The blade width does not match the data.                                                     
+O0639  玴ぃ璓                                                                             
+O0639  刀片厚度不一致。                                                                             
+O0639  喉饭捞靛气捞 老摹窍瘤 臼嚼聪促.                                                              
+K0640  僟僀専嵏:僇乕僼偑尒偮偐傝傑偣傫丅                                                            
+K0640  Die check: Kerf not found.                                                                   
+K0640  ち勃浪琩:⊿Τтち澄絬                                                                    
+K0640  切痕检查:没有找到切割线。                                                                    
+K0640  促捞八荤: 目橇啊 惯斑登瘤 臼疽嚼聪促.                                                        
+K0641  僟僀専嵏:僆僼僙儞僞乕僄儔乕                                                                  
+K0641  Die check: Off center.                                                                       
+K0641  ち勃浪琩:熬瞒いみ                                                                          
+K0641  切痕检查:偏离中心。                                                                          
+K0641  促捞八荤:坷橇季磐俊矾                                                                        
+K0642  僟僀専嵏:僇乕僼暆偑懢偡偓傑偡丅                                                              
+K0642  Die check: Kerf too wide.                                                                    
+K0642  ち勃浪琩:び糴                                                                              
+K0642  切痕检查:太宽。                                                                              
+K0642  促捞八荤:目橇气捞 呈公 承嚼聪促.                                                             
+K0643  僟僀専嵏:僇乕僼暆偑嵶偡偓傑偡丅                                                              
+K0643  Die check: Kerf too narrow.                                                                  
+K0643  ち勃浪琩:び灿                                                                              
+K0643  切痕检查:太细。                                                                              
+K0643  促捞八荤:目橇气捞 呈公 良嚼聪促.                                                             
+K0644  僟僀専嵏:僠僺儞僌暆偑戝偒偡偓傑偡丅                                                          
+K0644  Die check: Chipping size is too large.                                                       
+K0644  ち勃浪琩:盰娩へび                                                                      
+K0644  切痕检查:崩边尺寸太大。                                                                      
+K0644  促捞八荤:抹俏气捞 呈公 女聪促.                                                               
+K0645  僟僀専嵏:僠僢僺儞僌柺愊偑峀偡偓傑偡丅                                                        
+K0645  Die check: Chipping area is too wide.                                                        
+K0645  ち勃浪琩:盰娩縩び約                                                                      
+K0645  切痕检查:崩边面积太广。                                                                      
+K0645  促捞八荤:抹俏搁利捞 呈公 承嚼聪促.                                                           
+K0646  僟僀専嵏:僞乕僎僢僩偑尒偮偐傝傑偣傫丅                                                        
+K0646  Die check: Target not found.                                                                 
+K0646  ち勃浪琩:ヘ夹⊿Τт                                                                      
+K0646  切痕检查:目标没有找到。                                                                      
+K0646  促捞八荤:鸥百捞 惯斑登瘤 臼嚼聪促.                                                           
+K0647  僟僀専嵏:僞乕僎僢僩偺埵抲偑堎忢偱偡丅                                                        
+K0647  Die check: Target position error.                                                            
+K0647  ち勃浪琩:ヘ夹竚钵盽                                                                      
+K0647  切痕检查:目标位置异常。                                                                      
+K0647  促捞八荤:鸥百狼 困摹啊 捞惑钦聪促.                                                           
+K0648  僟僀専嵏:僠僢僺儞僌傪娷傓僇乕僼暆偑懢偡偓傑偡丅                                              
+K0648  Die check: Kerf too wide. (Include chipping)                                                 
+K0648  ち勃浪琩:び糴(盰娩)                                                                      
+K0648  切痕检查:太宽。(含崩边)                                                                      
+K0648  促捞八荤: 抹俏阑 器窃茄 目橇气捞 呈公 滴伯嚼聪促.                                            
+O0649  僪儗僗儃-僪偑巊梡尷奅偵側傝傑偟偨丅                                                          
+O0649  Dress board life reaches its limit.                                                          
+O0649  俱狾笷ㄏノ关㏑                                                                     
+O0649  修整板达到使用寿命界限。                                                                     
+O0649  靛饭胶焊靛啊 荤侩茄拌俊 档崔 沁嚼聪促.                                                       
+O0650  捠怣僞僀儉傾僂僩僄儔乕                                                                       
+O0650  Communication timeout error.                                                                 
+O0650  硄獺丁禬珿毁                                                                           
+O0650  通信时间超出故障。                                                                           
+O0650  烹脚 鸥烙酒眶 俊矾                                                                           
+E0651  僗僺儞僪儖夁揹棳僄儔乕                                                                       
+E0651  Spindle overcurrent error.                                                                   
+E0651  禸筁筿瑈珿毁                                                                             
+E0651  主轴过电流故障。                                                                             
+E0651  胶巧甸 苞傈幅 俊矾                                                                           
+E0652  悈楻傟傪専抦偟傑偟偨丅(OPTION:楻悈僙儞僒乕)                                                  
+E0652  Water leak is detected.                                                                      
+E0652  浪代簗                                                                                 
+E0652  检测到漏水。                                                                                 
+E0652  拱捞 货绰巴阑 皑瘤沁嚼聪促.(OPTION:穿荐季辑)                                                 
+E0653  僾儕僇僢僩儚乕僋偑偁傝傑偣傫丅                                                               
+E0653  No precut workpiece.                                                                         
+E0653  ⊿Τ箇ち垂                                                                               
+E0653  没有预切晶片。                                                                               
+E0653  橇府钠 傀捞欺啊 绝嚼聪促.                                                                    
+E0654  僾儕僇僢僩僄儕傾偑偁傝傑偣傫丅傾儔乕儉僉儍儞僙儖偱僼儖僆乕僩拞巭偟傑偡丅                     
+E0654  No precut area left. Press Alarm/Clr to cancel full-auto operation.                          
+E0654  ⊿Τ箇ち牡厨秆埃秙いゎ笆巨                                                 
+E0654  没有预切加工片。按警报解除钮中止全自动操作。                                                 
+E0654  橇府钠且 何盒 绝澜. 舅恩阑 秒家秦 钱坷配甫 吝瘤.                                             
+E0655  儚乕僋撍偒摉偰埵抲寛傔晄椙僄儔乕                                                             
+E0655  Workpiece positioning error.                                                                 
+E0655  杆竚ぃ▆珿毁                                                                     
+E0655  加工物安装位置不良故障。                                                                     
+E0655  况农 搓绰镑 困摹搬沥 阂樊 俊矾                                                               
+E0656  僗僞乕僩僀儞僞乕儘僢僋拞偱偡丅                                                               
+E0656  Start interlock in operation.                                                                
+E0656  タ秨﹍羛玛巨                                                                           
+E0656  正在开始联锁操作。                                                                           
+E0656  胶鸥飘 牢磐废 吝 涝聪促.                                                                     
+O0657  僶乕僐乕僪僨乕僞偑堎忢偱偡丅                                                                 
+O0657  An irregular barcode data.                                                                   
+O0657  兵絏把计钵盽                                                                             
+O0657  条形码参数异常。                                                                             
+O0657  官内靛 单捞磐 俊矾涝聪促.                                                                    
+V0658  僼儗乕儉僗僩僢僷偑奐偒傑偣傫丅                                                               
+V0658  Frame stopper cannot be opened.                                                              
+V0658  琜㏕﹚杆竚⊿Τゴ秨                                                                       
+V0658  框架固定装置没有打开。                                                                       
+V0658  橇饭烙 胶配欺啊 凯府瘤 臼嚼聪促.                                                             
+V0659  僼儗乕儉僗僩僢僷偑暵傑傝傑偣傫丅                                                             
+V0659  Frame stopper cannot be closed.                                                              
+V0659  琜㏕﹚杆竚⊿Τ闽超                                                                       
+V0659  框架固定装置没有关闭。                                                                       
+V0659  橇饭烙 胶配欺啊 摧洒瘤 臼嚼聪促.                                                             
+B0660  僽儗乕僪堎忢専弌 (Z1 攋懝専弌)                                                               
+B0660  Blade detection error. (Z1 partial blade breakage)                                           
+B0660  钵盽砆浪Z1场だ瘆穕砆浪                                                         
+B0660  刀片异常被检出。（Z1部分破损被检出）                                                         
+B0660  喉饭捞靛 捞惑 八免  (Z1 颇颊八免)                                                            
+B0661  僽儗乕僪堎忢専弌 (Z1 慡懝専弌)                                                               
+B0661  Blade detection error. (Z1 total blade breakage)                                             
+B0661  钵盽砆浪Z1场瘆穕砆浪                                                         
+B0661  刀片异常被检出。（Z1全部破损被检出）                                                         
+B0661  喉饭捞靛 捞惑 八免 (Z1 傈颊八免)                                                             
+B0662  僽儗乕僪堎忢専弌 (Z2 攋懝専弌)                                                               
+B0662  Blade detection error. (Z2 partial blade breakage)                                           
+B0662  钵盽砆浪Z2 场だ瘆穕砆浪                                                        
+B0662  刀片异常被检出。（Z2 部分破损被检出）                                                        
+B0662  喉饭捞靛 捞惑 八免 (Z2 颇颊八免)                                                             
+B0663  僽儗乕僪堎忢専弌 (Z2 慡懝専弌)                                                               
+B0663  Blade detection error. (Z2 total blade breakage)                                             
+B0663  钵盽砆浪Z2场瘆穕砆浪                                                         
+B0663  刀片异常被检出。（Z2全部破损被检出）                                                         
+B0663  喉饭捞靛 捞惑 八免 (Z2 傈颊八免)                                                             
+E0664  楻悈傪専弌偟傑偟偨丅(僪儗僀儞僞儞僋晹)                                                       
+E0664  Detected water leakage. (Drain tank)                                                         
+E0664  浪代簗钡絚场                                                                     
+E0664  检测出漏水。（接水箱部）                                                                     
+E0664  拱捞 货绰巴阑 八免沁嚼聪促.(靛贰牢 攀农何)                                                   
+E0665  楻悈傪専弌偟傑偟偨丅(僗僺儞僫晹傑偨偼丄棳検僐儞僩儘乕儖儐僯僢僩晹)                           
+E0665  Detected water leakage. (Spinner or Flow controller)                                         
+E0665  浪代簗瑍瞓场┪瑈秖北竟                                                           
+E0665  检测出漏水。（洗净部或流量控制器）                                                           
+E0665  拱捞 货绰巴阑 八免沁嚼聪促.(胶乔呈何 肚绰 蜡樊 牧飘费矾何)                                   
+O0666  僽儗乕僪偺僞僀僾偑堘偄傑偡丅僨僶僀僗僨乕僞傪妋擣偟偰壓偝偄丅                                 
+O0666  Blade type is wrong. Check the device data.                                                  
+O0666  腹Τ粇叫絋粄ち澄把计                                                               
+O0666  刀片型号有误。请确认切割参数。                                                               
+O0666  喉饭捞靛 辆幅 促抚. 叼官捞胶 单捞磐 犬牢 夸噶.                                               
+E0667  Z1幉僽儗乕僪椻媝悈(僼儘儞僩)偑堎忢偱偡丅                                                     
+E0667  Z1-axis blade cooling water error (Front).                                                   
+E0667  Z1禸玱玡钵盽                                                                   
+E0667  Z1軸刀片冷却水（前）异常。                                                                   
+E0667  Z1绵 喉饭捞靛 趁阿荐(橇沸飘)啊 俊矾涝聪促.                                                   
+E0668  Z1幉僽儗乕僪椻媝悈(儕傾)偑堎忢偱偡丅                                                         
+E0668  Z1-axis blade cooling water error (Rear).                                                    
+E0668  Z1禸玱钵盽                                                                   
+E0668  Z1軸刀片冷却水（后）异常。                                                                   
+E0668  Z1绵 喉饭捞靛 趁阿荐(府绢)啊 俊矾涝聪促.                                                     
+E0669  Z2幉僽儗乕僪椻媝悈(僼儘儞僩)偑堎忢偱偡丅                                                     
+E0669  Z2-axis blade cooling water error (Front).                                                   
+E0669  Z2禸玱玡钵盽                                                                   
+E0669  Z2軸刀片冷却水（前）异常。                                                                   
+E0669  Z2绵 喉饭捞靛 趁阿荐(橇沸飘)啊 俊矾涝聪促.                                                   
+E0670  Z2幉僽儗乕僪椻媝悈(儕傾)偑堎忢偱偡丅                                                         
+E0670  Z2-axis blade cooling water error (Rear).                                                    
+E0670  Z2禸玱钵盽                                                                   
+E0670  Z2軸刀片冷却水（后）异常。                                                                   
+E0670  Z2绵 喉饭捞靛 趁阿荐(府绢)啊 俊矾涝聪促.                                                     
+A0671  僼僅乕僇僗偵傛傞僴僀僩曗惓偑戝偒偡偓傑偡丅                                                   
+A0671  Height correction by focusing is too large.                                                  
+A0671  ノ礘禯秈︽蔼タ筁                                                                 
+A0671  利用焦距进行的高度校正过大。                                                                 
+A0671  器目胶俊 蝶弗 臭捞 焊沥捞 呈公 女聪促.                                                       
+E0672  旕愙怗僙僢僩傾僢僾悈偑堎忢偱偡丅                                                             
+E0672  Non-contact setup water flow error.                                                          
+E0672  獶钡牟代蔼钵盽                                                                           
+E0672  非接触测高水异常。                                                                           
+E0672  厚立盟 悸诀荐 俊矾涝聪促.                                                                    
+V0673  懡揰僙僢僩傾僢僾偺嵎偑戝偒偡偓傑偡丅                                                         
+V0673  Multi point setup reappearance error.                                                        
+V0673  翴代蔼岿                                                                           
+V0673  多点测高再度出错。                                                                           
+V0673  钢萍 悸诀狼 瞒啊 呈公 女聪促.                                                                
+K0674  Z幉偺曗惓抣偑戝偒偡偓傑偡丅                                                                  
+K0674  Z-axis correction value is set too large.                                                    
+K0674  Z禸タ筁                                                                            
+K0674  Z軸的校正值过大。                                                                            
+K0674  Z绵狼 焊沥摹啊 呈公 女聪促.                                                                  
+O0675  僗僥僢僾僇僢僩偱Z1Z2偺僽儗乕僪偺僞僀僾偑摨偠偱偡丅僨僶僀僗僨乕僞傪妋擣偟偰壓偝偄丅           
+O0675  Blade types for Z1 and Z2 are the same in step cut. Check the device data.                   
+O0675  顶辫ち澄いZ1Z2腹叫絋粄ち澄把计                                             
+O0675  在阶梯切割中Z1Z2的刀片型号相同。请确认切割参数。                                             
+O0675  胶跑 钠俊辑 Z1Z2  喉饭捞靛 辆幅 鞍澜. 叼官捞胶 单捞磐 犬牢 夸噶.                             
+B0676  僽儗乕僪杹栒検偑尷奅偱偡丅(Z1)                                                               
+B0676  Blade wear amount error (Z1)                                                                 
+B0676  縤秖笷(Z1)                                                                     
+B0676  刀片磨耗量达到界限。(Z1)                                                                     
+B0676  喉饭捞靛 付葛樊捞 茄拌涝聪促.(Z1)                                                            
+B0677  僽儗乕僪杹栒検偑尷奅偱偡丅(Z2)                                                               
+B0677  Blade wear amount error (Z2)                                                                 
+B0677  縤秖笷(Z2)                                                                     
+B0677  刀片磨耗量达到界限。(Z2)                                                                     
+B0677  喉饭捞靛 付葛樊捞 茄拌涝聪促.(Z2)                                                            
+O0678  僀儞僗儁僋僔儑儞僗僥乕僕偺儚乕僋傪庢傝奜偟偰壓偝偄丅                                         
+O0678  Remove the workpiece on inspection stage.                                                    
+O0678  盢浪代                                                                     
+O0678  将检测台上的加工物取下。                                                                     
+O0678  牢胶棋记 胶抛捞瘤狼 况农甫 力芭秦 林绞矫坷.                                                  
+E0679  僗僺儞僪儖夞揮悢忋尷儕儈僢僩僄儔乕       (       rpm   )                                     
+E0679  Spindle rotation upper limit error       (       rpm   )                                     
+E0679  禸锣计珿毁                 (       rpm   )                                     
+E0679  主轴回转数上限限度故障。                 (       rpm   )                                     
+E0679  胶巧甸 雀傈荐 惑茄 茄拌摹 俊矾           (       rpm   )                                     
+E0680  Z1幉僗僺儞僪儖夞揮悢忋尷儕儈僢僩僄儔乕   (       rpm   )                                     
+E0680  Z1 spindle rotation upper limit error    (       rpm   )                                     
+E0680  Z1禸锣计珿毁                 (       rpm   )                                     
+E0680  Z1轴回转数上限限度故障。                 (       rpm   )                                     
+E0680  Z1绵胶巧甸 雀傈荐 惑茄茄拌摹 俊矾        (       rpm   )                                     
+E0681  Z2幉僗僺儞僪儖夞揮悢忋尷儕儈僢僩僄儔乕   (       rpm   )                                     
+E0681  Z2 spindle rotation upper limit error    (       rpm   )                                     
+E0681  Z2禸锣计珿毁                 (       rpm   )                                     
+E0681  Z2轴回转数上限限度故障。                 (       rpm   )                                     
+E0681  Z2绵 胶巧甸雀傈荐 惑茄茄拌摹 俊矾        (       rpm   )                                     
+E0682  僗僺儞僪儖夞揮悢壓尷儕儈僢僩僄儔乕       (       rpm   )                                     
+E0682  Spindle rotation lower limit error       (       rpm   )                                     
+E0682  禸锣计珿毁                 (       rpm   )                                     
+E0682  主轴回转数下限限度故障。                 (       rpm   )                                     
+E0682  胶巧甸雀傈荐 窍茄 茄拌摹 俊矾            (       rpm   )                                     
+E0683  Z1幉僗僺儞僪儖夞揮悢壓尷儕儈僢僩僄儔乕   (       rpm   )                                     
+E0683  Z1 spindle rotation lower limit error    (       rpm   )                                     
+E0683  Z1禸锣计珿毁                 (       rpm   )                                     
+E0683  Z1轴回转数下限限度故障。                 (       rpm   )                                     
+E0683  Z1绵 胶巧甸雀傈荐 窍茄茄拌摹 俊矾        (       rpm   )                                     
+E0684  Z2幉僗僺儞僪儖夞揮悢壓尷儕儈僢僩僄儔乕   (       rpm   )                                     
+E0684  Z2 spindle rotation lower limit error    (       rpm   )                                     
+E0684  Z2禸锣计珿毁                 (       rpm   )                                     
+E0684  Z2轴回转数下限限度故障。                 (       rpm   )                                     
+E0684  Z2绵 胶巧甸雀傈荐 窍茄茄拌摹 俊矾        (       rpm   )                                     
+E0685  僗僺儞僪儖晧壸揹棳忋尷儕儈僢僩僄儔乕     (       mA    )                                     
+E0685  Spindle load current upper limit error   (       mA    )                                     
+E0685  禸璽颤筿瑈珿毁               (       mA    )                                     
+E0685  主轴负荷电流上限限度故障。               (       mA    )                                     
+E0685  胶巧甸 何窍傈幅 惑茄 茄拌摹 俊矾         (       mA    )                                     
+E0686  Z1幉僗僺儞僪儖晧壸揹棳忋尷儕儈僢僩僄儔乕 (       mA    )                                     
+E0686  Z1 spindle load current upper limit error(       mA    )                                     
+E0686  Z1禸璽颤筿瑈珿毁               (       mA    )                                     
+E0686  Z1轴负荷电流上限限度故障。               (       mA    )                                     
+E0686  Z1绵胶巧甸 何窍傈幅 惑茄 茄拌摹 俊矾     (       mA    )                                     
+E0687  Z2幉僗僺儞僪儖晧壸揹棳忋尷儕儈僢僩僄儔乕 (       mA    )                                     
+E0687  Z2 spindle load current upper limit error(       mA    )                                     
+E0687  Z2禸璽颤筿瑈珿毁               (       mA    )                                     
+E0687  Z2轴负荷电流上限限度故障。               (       mA    )                                     
+E0687  Z2绵胶巧甸何窍 傈幅 惑茄 茄拌摹 俊矾     (       mA    )                                     
+E0688  僗僺儞僪儖晧壸揹棳壓尷儕儈僢僩僄儔乕     (       mA    )                                     
+E0688  Spindle load current lower limit error   (       mA    )                                     
+E0688  禸璽颤筿瑈珿毁               (       mA    )                                     
+E0688  主轴负荷电流下限限度故障。               (       mA    )                                     
+E0688  胶巧甸 何窍傈幅 窍茄 茄拌摹 俊矾         (       mA    )                                     
+E0689  Z1幉僗僺儞僪儖晧壸揹棳壓尷儕儈僢僩僄儔乕 (       mA    )                                     
+E0689  Z1 spindle load current lower limit error(       mA    )                                     
+E0689  Z1禸璽颤筿瑈珿毁               (       mA    )                                     
+E0689  Z1轴负荷电流下限限度故障。               (       mA    )                                     
+E0689  Z1绵胶巧甸 何窍傈幅 窍茄 茄拌摹 俊矾     (       mA    )                                     
+E0690  Z2幉僗僺儞僪儖晧壸揹棳壓尷儕儈僢僩僄儔乕 (       mA    )                                     
+E0690  Z2 spindle load current lower limit error(       mA    )                                     
+E0690  Z2禸璽颤筿瑈珿毁               (       mA    )                                     
+E0690  Z2轴负荷电流下限限度故障。               (       mA    )                                     
+E0690  Z2绵胶巧甸 何窍傈幅 窍茄 茄拌摹 俊矾     (       mA    )                                     
+E0691  X幉憲傝懍搙忋尷儕儈僢僩僄儔乕       (             )                                          
+E0691  X axis feed speed upper limit error (             )                                          
+E0691  X禸秈硉珿毁           (             )                                          
+E0691  X轴进刀速度上限限度故障。           (             )                                          
+E0691  X绵 价脚加档 惑茄 茄拌摹 俊矾       (             )                                          
+E0692  X幉憲傝懍搙壓尷儕儈僢僩僄儔乕       (             )                                          
+E0692  X axis feed speed lower limit error (             )                                          
+E0692  X禸秈硉珿毁           (             )                                          
+E0692  X轴进刀速度下限限度故障。           (             )                                          
+E0692  X绵 价脚加档 窍茄 茄拌摹 俊矾       (             )                                          
+E0693  愗嶍悈棳検(BLD F)忋尷儕儈僢僩僄儔乕                                                          
+E0693  Cut water flow (BLD F) upper limit                                                           
+E0693  ち澄瑈秖(BLD F)珿毁                                                              
+E0693  切割水流量(BLD F)上限限度故障。                                                              
+E0693  例昏荐 蜡樊(BLD F) 惑茄 茄拌摹 俊矾                                                          
+E0694  Z1幉愗嶍悈棳検(BLD F)忋尷儕儈僢僩僄儔乕                                                      
+E0694  Z1 cut water flow(BLD F) upper limit                                                         
+E0694  Z1禸ち澄瑈秖(BLD F)珿毁                                                          
+E0694  Z1轴切割水流量(BLD F)上限限度故障。                                                          
+E0694  Z1绵例昏荐蜡樊(BLD F) 惑茄 茄拌摹俊矾                                                        
+E0695  Z2幉愗嶍悈棳検(BLD F)忋尷儕儈僢僩僄儔乕                                                      
+E0695  Z2 cut water flow(BLD F) upper limit                                                         
+E0695  Z2禸ち澄瑈秖(BLD F)珿毁                                                          
+E0695  Z2轴切割水流量(BLD F)上限限度故障。                                                          
+E0695  Z2绵 例昏荐 蜡樊(BLD F) 惑茄 茄拌摹俊矾                                                      
+E0696  愗嶍悈棳検(BLD R)忋尷儕儈僢僩僄儔乕                                                          
+E0696  Cut water flow (BLD R) upper limit                                                           
+E0696  ち澄瑈秖(BLD R)珿毁                                                              
+E0696  切割水流量(BLD R)上限限度故障。                                                              
+E0696  例昏荐 蜡樊(BLD R) 惑茄 茄拌摹 俊矾                                                          
+E0697  Z1幉愗嶍悈棳検(BLD R)忋尷儕儈僢僩僄儔乕                                                      
+E0697  Z1 cut water flow(BLD R) upper limit                                                         
+E0697  Z1禸ち澄瑈秖(BLD R)珿毁                                                          
+E0697  Z1轴切割水流量(BLD R)上限限度故障。                                                          
+E0697  Z1绵 例昏荐蜡樊(BLD R)惑茄 茄拌 摹俊矾                                                       
+E0698  Z2幉愗嶍悈棳検(BLD R)忋尷儕儈僢僩僄儔乕                                                      
+E0698  Z2 cut water flow(BLD R) upper limit                                                         
+E0698  Z2禸ち澄瑈秖(BLD R)珿毁                                                          
+E0698  Z2轴切割水流量(BLD R)上限限度故障。                                                          
+E0698  Z2绵例昏荐蜡樊(BLD R)惑茄 茄拌摹俊矾                                                         
+E0699  愗嶍悈棳検(SHW)忋尷儕儈僢僩僄儔乕                                                            
+E0699  Cut water flow (SHW) upper limit                                                             
+E0699  ち澄瑈秖(SHW)珿毁                                                                
+E0699  切割水流量(SHW)上限限度故障。                                                                
+E0699  例昏 荐蜡樊(SHW) 惑茄 茄拌摹 俊矾                                                            
+E0700  Z1幉愗嶍悈棳検(SHW)忋尷儕儈僢僩僄儔乕                                                        
+E0700  Z1 cut water flow (SHW) upper limit                                                          
+E0700  Z1禸ち澄瑈秖(SHW)珿毁                                                            
+E0700  Z1轴切割水流量(SHW)上限限度故障。                                                            
+E0700  Z1绵 例昏荐 蜡樊(SHW) 惑茄 茄拌摹 俊矾                                                       
+E0701  Z2幉愗嶍悈棳検(SHW)忋尷儕儈僢僩僄儔乕                                                        
+E0701  Z2 cut water flow (SHW) upper limit                                                          
+E0701  Z2禸ち澄瑈秖(SHW)珿毁                                                            
+E0701  Z2轴切割水流量(SHW)上限限度故障。                                                            
+E0701  Z2绵 例昏荐 蜡樊(SHW) 惑茄 茄拌摹 俊矾                                                       
+E0702  愗嶍悈棳検(SP)忋尷儕儈僢僩僄儔乕                                                             
+E0702  Cut water flow (SP) upper limit                                                              
+E0702  ち澄瑈秖(SP)珿毁                                                                 
+E0702  切割水流量(SP)上限限度故障。                                                                 
+E0702  例昏荐 蜡樊(SP) 惑茄 茄拌摹 俊矾                                                             
+E0703  Z1幉愗嶍悈棳検(SP)忋尷儕儈僢僩僄儔乕                                                         
+E0703  Z1 cut water flow (SP) upper limit                                                           
+E0703  Z1禸ち澄瑈秖(SP)珿毁                                                             
+E0703  Z1轴切割水流量(SP)上限限度故障。                                                             
+E0703  Z1绵 例昏荐 蜡樊(SP) 惑茄 茄拌摹 俊矾                                                        
+E0704  Z2幉愗嶍悈棳検(SP)忋尷儕儈僢僩僄儔乕                                                         
+E0704  Z2 cut water flow (SP) upper limit                                                           
+E0704  Z2禸ち澄瑈秖(SP)珿毁                                                             
+E0704  Z2轴切割水流量(SP)上限限度故障。                                                             
+E0704  Z2绵 例昏荐 蜡樊(SP) 惑茄 茄拌摹 俊矾                                                        
+E0705  愗嶍悈棳検(BLD F)壓尷儕儈僢僩僄儔乕                                                          
+E0705  Cut water flow (BLD F) lower limit                                                           
+E0705  ち澄瑈秖(BLD F)珿毁                                                              
+E0705  切割水流量(BLD F)下限限度故障。                                                              
+E0705  例昏荐 蜡樊(BLD F) 窍茄 茄拌摹 俊矾                                                          
+E0706  Z1幉愗嶍悈棳検(BLD F)壓尷儕儈僢僩僄儔乕                                                      
+E0706  Z1 cut water flow(BLD F) lower limit                                                         
+E0706  Z1禸ち澄瑈秖(BLD F)珿毁                                                          
+E0706  Z1轴切割水流量(BLD F)下限限度故障。                                                          
+E0706  Z1绵 例昏荐 蜡樊(BLD F) 窍茄 茄拌摹 俊矾                                                     
+E0707  Z2幉愗嶍悈棳検(BLD F)壓尷儕儈僢僩僄儔乕                                                      
+E0707  Z2 cut water flow(BLD F) lower limit                                                         
+E0707  Z2禸ち澄瑈秖(BLD F)珿毁                                                          
+E0707  Z2轴切割水流量(BLD F)下限限度故障。                                                          
+E0707  Z2绵 例昏荐 蜡樊(BLD F) 窍茄 茄拌摹 俊矾                                                     
+E0708  愗嶍悈棳検(BLD R)壓尷儕儈僢僩僄儔乕                                                          
+E0708  Cut water flow (BLD R) lower limit                                                           
+E0708  ち澄瑈秖(BLD R)珿毁                                                              
+E0708  切割水流量(BLD R)下限限度故障。                                                              
+E0708  例昏荐 蜡樊(BLD R) 窍茄 茄拌摹 俊矾                                                          
+E0709  Z1幉愗嶍悈棳検(BLD R)壓尷儕儈僢僩僄儔乕                                                      
+E0709  Z1 cut water flow(BLD R) lower limit                                                         
+E0709  Z1禸ち澄瑈秖(BLD R)珿毁                                                          
+E0709  Z1轴切割水流量(BLD R)下限限度故障。                                                          
+E0709  Z1绵 例昏荐 蜡樊(BLD R) 窍茄 茄拌摹 俊矾                                                     
+E0710  Z2幉愗嶍悈棳検(BLD R)壓尷儕儈僢僩僄儔乕                                                      
+E0710  Z2 cut water flow(BLD R) lower limit                                                         
+E0710  Z2禸ち澄瑈秖(BLD R)珿毁                                                          
+E0710  Z2轴切割水流量(BLD R)下限限度故障。                                                          
+E0710  Z2绵 例昏荐 蜡樊(BLD R) 窍茄 茄拌摹 俊矾                                                     
+E0711  愗嶍悈棳検(SHW)壓尷儕儈僢僩僄儔乕                                                            
+E0711  Cut water flow (SHW) lower limit                                                             
+E0711  ち澄瑈秖(SHW)珿毁                                                                
+E0711  切割水流量(SHW)下限限度故障。                                                                
+E0711  例昏荐 蜡樊(SHW) 窍茄 茄拌摹 俊矾                                                            
+E0712  Z1幉愗嶍悈棳検(SHW)壓尷儕儈僢僩僄儔乕                                                        
+E0712  Z1 cut water flow (SHW) lower limit                                                          
+E0712  Z1禸ち澄瑈秖(SHW)珿毁                                                            
+E0712  Z1轴切割水流量(SHW)下限限度故障。                                                            
+E0712  Z1绵 例昏荐 蜡樊(SHW) 窍茄 茄拌摹 俊矾                                                       
+E0713  Z2幉愗嶍悈棳検(SHW)壓尷儕儈僢僩僄儔乕                                                        
+E0713  Z2 cut water flow (SHW) lower limit                                                          
+E0713  Z2禸ち澄瑈秖(SHW)珿毁                                                            
+E0713  Z2轴切割水流量(SHW)下限限度故障。                                                            
+E0713  Z2绵 例昏荐 蜡樊(SHW) 窍茄 茄拌摹 俊矾                                                       
+E0714  愗嶍悈棳検(SP)壓尷儕儈僢僩僄儔乕                                                             
+E0714  Cut water flow (SP) lower limit                                                              
+E0714  ち澄瑈秖(SP)珿毁                                                                 
+E0714  切割水流量(SP)下限限度故障。                                                                 
+E0714  例昏荐 蜡樊(SP) 窍茄 茄拌摹 俊矾                                                             
+E0715  Z1幉愗嶍悈棳検(SP)壓尷儕儈僢僩僄儔乕                                                         
+E0715  Z1 cut water flow (SP) lower limit                                                           
+E0715  Z1禸ち澄瑈秖(SP)珿毁                                                             
+E0715  Z1轴切割水流量(SP)下限限度故障。                                                             
+E0715  Z1绵 例昏荐 蜡樊(SP) 窍茄 茄拌摹 俊矾                                                        
+E0716  Z2幉愗嶍悈棳検(SP)壓尷儕儈僢僩僄儔乕                                                         
+E0716  Z2 cut water flow (SP) lower limit                                                           
+E0716  Z2禸ち澄瑈秖(SP)珿毁                                                             
+E0716  Z2轴切割水流量(SP)下限限度故障。                                                             
+E0716  Z2绵 例昏荐 蜡樊(SP) 窍茄 茄拌摹 俊矾                                                        
+E0717  斾掞峈抣忋尷儕儈僢僩僄儔乕          (       M兌cm )                                          
+E0717  Resistivity Upper Limit Error.      (       M兌cm )                                          
+E0717  筿瞯珿毁              (       Mcm )                                          
+E0717  电阻率值上限限度故障。              (       MΩcm )                                          
+E0717  厚历亲摹 惑茄 茄拌摹 俊矾           (       Mヘcm )                                          
+E0718  斾掞峈抣壓尷儕儈僢僩僄儔乕          (       M兌cm )                                          
+E0718  Resistivity Lower Limit Error.      (       M兌cm )                                          
+E0718  筿瞯珿毁              (       Mcm )                                          
+E0718  电阻率值下限限度故障。              (       MΩcm )                                          
+E0718  厚历亲摹 窍茄 茄拌摹 俊矾           (       Mヘcm )                                          
+E0719  愻忩悈埑忋尷儕儈僢僩僄儔乕          (       MPa   )                                          
+E0719  Cleaning Water Pressure Upper Limit.(       MPa   )                                          
+E0719  瑍瞓溃珿毁              (       MPa   )                                          
+E0719  洗净水压上限限度故障。              (       MPa   )                                          
+E0719  技沥 荐拘 惑茄 茄拌摹 俊矾          (       MPa   )                                          
+E0720  愻忩悈埑壓尷儕儈僢僩僄儔乕          (       MPa   )                                          
+E0720  Cleaning Water Pressure Lower Limit.(       MPa   )                                          
+E0720  瑍瞓溃珿毁              (       MPa   )                                          
+E0720  洗净水压下限限度故障。              (       MPa   )                                          
+E0720  技沥 荐拘 窍茄 茄拌摹 俊矾          (       MPa   )                                          
+E0721  愻忩悈斾掞峈抣忋尷儕儈僢僩僄儔乕    (       M兌cm )                                          
+E0721  Cleaning Water Res. Upper Limit.    (       M兌cm )                                          
+E0721  瑍瞓溃筿瞯珿毁      (       Mcm )                                          
+E0721  洗净水压电阻率值上限限度故障。      (       MΩcm )                                          
+E0721  技沥荐 厚历亲摹 惑茄 茄拌摹 俊矾    (       Mヘcm )                                          
+E0722  愻忩悈斾掞峈抣壓尷儕儈僢僩僄儔乕    (       M兌cm )                                          
+E0722  Cleaning Water Res. Lower Limit.    (       M兌cm )                                          
+E0722  瑍瞓溃筿瞯珿毁      (       Mcm )                                          
+E0722  洗净水压电阻率值下限限度故障。      (       MΩcm )                                          
+E0722  技沥荐 厚历亲摹 窍茄 茄拌摹 俊矾    (       Mヘcm )                                          
+E0723  Z1幉愗嶍悈:棳検偑堎忢偱偡丅 (抂嵽旘偽偟)                                                     
+E0723  Z1-axis cutting water: irregular flow rate.(remnant removal)                                 
+E0723  Z1-axis cutting water: irregular flow rate.(remnant removal)                                 
+E0723  Z1-axis cutting water: irregular flow rate.(remnant removal)                                 
+E0723  Z1-axis cutting water: irregular flow rate.(remnant removal)                                 
+E0724  Z2幉愗嶍悈:棳検偑堎忢偱偡丅 (抂嵽旘偽偟)                                                     
+E0724  Z2-axis cutting water: irregular flow rate.(remnant removal)                                 
+E0724  Z2-axis cutting water: irregular flow rate.(remnant removal)                                 
+E0724  Z2-axis cutting water: irregular flow rate.(remnant removal)                                 
+E0724  Z2-axis cutting water: irregular flow rate.(remnant removal)                                 
+E0725  Z1 抂嵽旘偽偟擇棳懱僄傾乕埑椡壓尷儕儈僢僩僄儔乕                                              
+E0725  Z1 remnant removal atomizing nozzle air pressure lower limit error                           
+E0725  Z1 remnant removal atomizing nozzle air pressure lower limit error                           
+E0725  Z1 remnant removal atomizing nozzle air pressure lower limit error                           
+E0725  Z1 remnant removal atomizing nozzle air pressure lower limit error                           
+B0726  BBD摟夁検偑堎忢偱偡丅僽儗乕僪傪嵞妋擣偟偰壓偝偄丅                                            
+B0726  BBD transparency level is irregular. Please recheck the blade.                               
+B0726  瘆穕浪代杆竚硓筁秖钵盽叫Ω絋粄                                                 
+B0726  刀片破損检测装置透过量异常。请再次确认刀片。                                                 
+B0726  BBD 捧苞樊 俊矾涝聪促. 喉饭捞靛甫 促矫 犬牢 秦 林绞矫坷.                                     
+K0727  僇乕僼僠僃僢僋:兤僘儗堎忢偱偡丅                                                              
+K0727  Kerf check: 兤 GAP error.                                                                    
+K0727  勃浪代:竚岿粇                                                                        
+K0727  刀痕检测:θ位置错误。                                                                        
+K0727  目橇眉农:ヨ哈绢唱 俊矾涝聪促.                                                                
+E0728  Z1幉愗嶍悈:棳検偑堎忢偱偡丅 (僽儗乕僪僋乕儔乕 : 僼儘儞僩)                                    
+E0728  Z1-axis cutting water flow error. (blade cooler : front)                                     
+E0728  Z1禸ち澄:糛(玡)钵盽                                                              
+E0728  Z1轴切割水:刀片水喷口(前)异常。                                                              
+E0728  Z1绵 例昏荐: 蜡樊 俊矾涝聪促.  (喉饭捞靛酿矾 : 橇沸飘)                                       
+E0729  Z1幉愗嶍悈:棳検偑堎忢偱偡丅 (僽儗乕僪僋乕儔乕 : 儕傾)                                        
+E0729  Z1-axis cutting water flow error. (blade cooler : rear)                                      
+E0729  Z1禸ち澄:糛()钵盽                                                              
+E0729  Z1轴切割水:刀片水喷口(后)异常。                                                              
+E0729  Z1绵 例昏荐: 蜡樊 俊矾涝聪促.  (喉饭捞靛酿矾 : 府绢)                                         
+E0730  Z1幉愗嶍悈:棳検偑堎忢偱偡丅 (僗僾儗乕)                                                       
+E0730  Z1-axis cutting water flow error. (spray)                                                    
+E0730  糛(玡)钵盽                                                                         
+E0730  刀片水喷口(前)异常。                                                                         
+E0730  Z1绵 例昏荐: 蜡樊 俊矾涝聪促 . (胶橇饭捞)                                                    
+E0731  Z1幉愗嶍悈:棳検偑堎忢偱偡丅 (僔儍儚乕)                                                       
+E0731  Z1-axis cutting water flow error. (shower)                                                   
+E0731  Z1禸ち澄:采糛钵盽                                                                  
+E0731  Z1轴切割水:粒状水喷口异常。                                                                  
+E0731  Z1绵 例昏荐: 蜡樊 俊矾涝聪促.  (箕况)                                                        
+E0732  Z2幉愗嶍悈:棳検偑堎忢偱偡丅 (僽儗乕僪僋乕儔乕 : 僼儘儞僩)                                    
+E0732  Z2-axis cutting water flow error. (blade cooler : front)                                     
+E0732  Z2禸ち澄:糛(玡)钵盽                                                              
+E0732  Z2轴切割水:刀片水喷口(前)异常。                                                              
+E0732  Z2绵 例昏荐:蜡樊 俊矾涝聪促.  (喉饭捞靛酿矾 : 橇沸飘)                                        
+E0733  Z2幉愗嶍悈:棳検偑堎忢偱偡丅 (僽儗乕僪僋乕儔乕 : 儕傾)                                        
+E0733  Z2-axis cutting water flow error. (blade cooler : rear)                                      
+E0733  Z2禸ち澄:糛()钵盽                                                              
+E0733  Z2轴切割水:刀片水喷口(后)异常。                                                              
+E0733  Z2绵 例昏荐: 蜡樊 俊矾涝聪促 . (喉饭捞靛酿矾 : 府绢)                                         
+E0734  Z2幉愗嶍悈:棳検偑堎忢偱偡丅 (僗僾儗乕)                                                       
+E0734  Z2-axis cutting water flow error. (spray)                                                    
+E0734  Z2禸ち澄:铭糛钵盽                                                                  
+E0734  Z2轴切割水:雾状水喷口异常。                                                                  
+E0734  Z2绵 例昏荐: 蜡樊 俊矾涝聪促 . (胶橇饭捞)                                                    
+E0735  Z2幉愗嶍悈:棳検偑堎忢偱偡丅 (僔儍儚乕)                                                       
+E0735  Z2-axis cutting water flow error. (shower)                                                   
+E0735  Z2禸ち澄:采糛钵盽                                                                  
+E0735  Z2轴切割水:粒状水喷口异常。                                                                  
+E0735  Z2绵 例昏荐: 蜡樊 俊矾涝聪促. (箕况)                                                         
+E0736  UV婡擻丗N2偺棳検偑堎忢偱偡丅                                                                 
+E0736  UV light system: flowrate of N2 is irregular.                                                
+E0736  UVN2瑈秖钵盽                                                                       
+E0736  UV功能：N2的流量异常。                                                                       
+E0736  UV扁瓷： N2狼蜡樊 俊矾涝聪促.                                                                
+E0737  弫妸桘億儞僾偺埑椡偑堎忢偱偡丅(Y幉)                                                          
+E0737  Pressure of lubricating oil pump is irregular.                                               
+E0737  柬菲猳溃钵盽(Y禸)                                                                    
+E0737  润滑油泵的压力异常。(Y轴)                                                                    
+E0737  风宏府牧飘 七橇狼 拘仿 俊矾涝聪促.(Y绵)                                                      
+E0738  弫妸桘偑偁傝傑偣傫丅                                                                         
+E0738  There is no lubricating oil.                                                                 
+E0738  ⊿Τ柬菲猳                                                                                 
+E0738  没有润滑油。                                                                                 
+E0738  风宏府牧飘啊 绝嚼聪促.                                                                       
+E0739  弫妸桘傪16暘埲撪偵曗媼偟偰壓偝偄丅                                                           
+E0739  Refuel less than 16 mins lubricating oil.                                                    
+E0739  16だ牧ぇず叫干柬菲猳                                                                   
+E0739  在16分钟之内请补充润滑油。                                                                   
+E0739  风宏府牧飘甫 16盒 捞郴俊 焊鞭秦 林绞矫坷.                                                    
+E0740  弫妸桘偑棳傟偰偄傑偣傫妋擣偟偰壓偝偄丅                                                       
+E0740  Lubricating oil does not spread 乤Please comfirm.                                            
+E0740  柬菲猳⊿Τ瑈笆叫絋粄                                                                     
+E0740  润滑油没有流动。请确认。                                                                     
+E0740  风宏府牧飘啊 儒福瘤 臼嚼聪促. 犬牢 秦 林绞矫坷.                                              
+E0741  弫妸桘偺埑椡偑堎忢偱偡丅(X幉)                                                                
+E0741  Pressure of lubricating oil is irregular.(X-AXIS)                                            
+E0741  柬菲猳溃钵盽(X禸)                                                                        
+E0741  润滑油压力异常。(X轴)                                                                        
+E0741  风宏府牧飘狼 拘仿 俊矾涝聪促.(X绵)                                                           
+E0742  愝旛僪儗僀儞堎忢丅                                                                           
+E0742  Facility drain error.                                                                        
+E0742  逼砞称钵盽                                                                               
+E0742  排水设备异常。                                                                               
+E0742  汲厚 靛贰牢 捞惑.                                                                            
+E0743  儈僗僩僙僷儗乕僞堎忢丅                                                                       
+E0743  Mist separator error.                                                                        
+E0743  铭采だ瞒竟钵盽                                                                         
+E0743  雾状水粒分离器异常。                                                                         
+E0743  固胶飘 技欺饭捞磐 捞惑.                                                                      
+E0744  AE僙儞僒乕僙僢僩傾僢僾偺1夞栚偲2夞栚偺堘偄偑戝偒偡偓傑偡丅                                   
+E0744  AE SENSOR setup reappearance error.                                                          
+E0744  AE肚稰竟代蔼材Ω代﹚籔材Ω代﹚畉筁                                                 
+E0744  AE传感器测高第一次测定与第二次测定差别过大。                                                 
+E0744  AE季辑悸诀狼 霉锅掳客 滴锅掳 螟沥狼 瞒捞啊 呈公 女聪促.                                      
+E0745  A/E僙儞僒乕儐僯僢僩偑愙懕偝傟偰偄傑偣傫丅                                                    
+E0745  A/E sensor disconnected.                                                                     
+E0745  A/E肚稰竟杆竚⊿Τ羛钡                                                                      
+E0745  A/E传感器装置没有联接。                                                                      
+E0745  A/E季辑蜡粗捞 立加登绢乐瘤 臼嚼聪促.                                                         
+E0746  A/E僙儞僒乕偺僗僞乕僩偑偱偒傑偣傫丅                                                          
+E0746  Cannot start A/E sensor.                                                                     
+E0746  A/E肚稰竟ぃ笲︽                                                                          
+E0746  A/E传感器不能运行。                                                                          
+E0746  A/E季辑狼 胶鸥飘啊 登瘤 臼嚼聪促.                                                            
+E0747  僪儗僢僒乕儃乕僪偑偁傝傑偣傫丅                                                               
+E0747  No dress board workpiece.                                                                    
+E0747  ⊿Τ俱狾                                                                                 
+E0747  没有修整板。                                                                                 
+E0747  靛饭胶焊靛啊 绝嚼聪促.                                                                       
+E0748  僪儗僗僄儕傾偑偁傝傑偣傫丅傾儔乕儉僉儍儞僙儖偱僼儖僆乕僩拞巭偟傑偡丅                         
+E0748  No dress area left.  Press Alarm/Clr to cancel full-auto operation.                          
+E0748  ⊿Τ俱烩办牡厨埃秙いゎ笆巨                                                   
+E0748  没有修整领域。按警报消除钮中止全自动操作。                                                   
+E0748  靛饭胶 且 何盒 绝澜. 舅恩 秒家肺 钱坷配 吝瘤.                                                
+V0749  UV儔儞僾偺巊梡椵愊帪娫偵側傝傑偟偨丅                                                         
+V0749  Exceed UV lamp usage life.                                                                   
+V0749  UV縊禬筁ㄏノ关㏑                                                                           
+V0749  UV灯超过使用寿命。                                                                           
+V0749  UV伐橇狼 荤侩 穿利 矫埃俊 档崔 沁嚼聪促.                                                     
+V0750  儚乕僋僶僉儏乕儉僄儔乕(僝乕儞1)                                                              
+V0750  Workpiece vacuum error.(ZONE1)                                                               
+V0750  痷珿毁(ZONE1)                                                                      
+V0750  加工物真空故障。(ZONE1)                                                                      
+V0750  况农 硅浓 俊矾(粮1)                                                                          
+V0751  儚乕僋僶僉儏乕儉僄儔乕(僝乕儞2)                                                              
+V0751  Workpiece vacuum error.(ZONE2)                                                               
+V0751  痷珿毁(ZONE2)                                                                      
+V0751  加工物真空故障。(ZONE2)                                                                      
+V0751  况农 硅浓 俊矾(粮2)                                                                          
+V0752  儚乕僋僶僉儏乕儉僄儔乕(僝乕儞3)                                                              
+V0752  Workpiece vacuum error.(ZONE3)                                                               
+V0752  痷珿毁(ZONE3)                                                                      
+V0752  加工物真空故障。(ZONE3)                                                                      
+V0752  况农 硅浓 俊矾(粮3)                                                                          
+V0753  儚乕僋僶僉儏乕儉僄儔乕(僝乕儞4)                                                              
+V0753  Workpiece vacuum error.(ZONE4)                                                               
+V0753  痷珿毁(ZONE4)                                                                      
+V0753  加工物真空故障。(ZONE4)                                                                      
+V0753  况农 硅浓 俊矾(粮4)                                                                          
+V0754  僶僉儏乕儉億儞僾傊偺悈偺棳検傑偨偼僞儞僋偺悈埵偑堎忢偱偡丅                                   
+V0754  Water flow rate or tank water level of vacuum pump is irregular.                             
+V0754  痷瑈秖┪耫钵盽                                                           
+V0754  真空泵的水的流量或水柜的水位异常。                                                           
+V0754  硅浓 七橇肺 氢窍绰 蜡樊 肚绰 攀农狼 荐困啊 捞惑钦聪促.                                       
+V0755  僶僉儏乕儉億儞僾偑摦嶌偟偰偄傑偣傫丅                                                         
+V0755  Vacuum pump does not work.                                                                   
+V0755  痷⊿Τ笲︽                                                                             
+V0755  真空泵没有运行。                                                                             
+V0755  硅浓 七橇啊 悼累窍瘤 臼嚼聪促.                                                               
+V0756  僶僉儏乕儉億儞僾偺埑椡堎忢偱偡丅                                                             
+V0756  Pressure of vacuum pump is irregular.                                                        
+V0756  痷溃钵盽                                                                             
+V0756  真空泵压力异常。                                                                             
+V0756  硅浓 七橇狼 拘仿 俊矾涝聪促.                                                                 
+E0757  僽儗乕僇偑棊偪偰偄傑偡丅揹尮嵞搳擖偟偰偔偩偝偄丅                                             
+E0757  Breaker down. Please restart the machine.                                                    
+E0757  筿方秨闽砆闽超叫Ωゴ秨筿方秨闽                                                         
+E0757  电源开关被关闭。请再次打开电源开关。                                                         
+E0757  宏饭捞目啊 累悼沁嚼聪促. 傈盔阑 促矫 难林绞矫坷.                                             
+A0758  埵抲巜掕僷儔儊乕僞偑堘偄傑偡丅侾乣俁偺僨乕僞傪擖椡偟偰壓偝偄丅                               
+A0758  Set Position Parameter is Incorrect. Enter Number from 1 to 3.                               
+A0758  竚﹚砞﹚把计Τ粇叫块°⒉把计                                                     
+A0758  位置指定设定参数有误。请输入１～３参数。                                                     
+A0758  困摹 瘤沥 颇扼固磐 促抚. １ⅵ３狼单捞磐甫 涝仿 秦 林绞矫坷.                                  
+E0759  僄儕傾僙儞僒乕偑斀墳偟傑偟偨丅                                                               
+E0759  Area sensor detection error.                                                                 
+E0759  跋办肚稰竟Τは莱                                                                           
+E0759  区域传感器有反应。                                                                           
+E0759  俊府绢 季辑啊 馆览沁嚼聪促.                                                                  
+E0760  僟僋僩憰抲偑堎忢偱偡丅                                                                       
+E0760  Irregularity detected in duct unit.                                                          
+E0760  逼恨杆竚钵盽                                                                             
+E0760  排气管装置异常。                                                                             
+E0760  傣飘 厘厚 俊矾涝聪促.                                                                        
+E0761  楻悈傪専弌偟傑偟偨丅(僪儗僀儞僷儞)                                                           
+E0761  Water leakage detected.(Drain Pan)                                                           
+E0761  簗砆浪逼絃                                                                       
+E0761  漏水被检出。（排水盘）                                                                       
+E0761  拱捞 货绰巴阑 八免 沁嚼聪促.(靛饭牢魄)                                                       
+E0762  僟僋僩晹偺愗傝懼偊偑弌棃傑偣傫丅                                                             
+E0762  Duct unit doesn't change.                                                                    
+E0762  逼恨ぃ砆传                                                                           
+E0762  排气管不能被更换。                                                                           
+E0762  傣飘何狼 傈券捞 救 邓聪促.                                                                   
+E0763  愻忩僽儔僔傾僢僾僄儔乕                                                                       
+E0763  Wash brush up error.                                                                         
+E0763  瑍瞓狜珿毁                                                                             
+E0763  洗净刷上升故障。                                                                             
+E0763  技沥 宏矾矫 诀 俊矾                                                                          
+E0764  愻忩僽儔僔僟僂儞僄儔乕                                                                       
+E0764  Wash brush down error.                                                                       
+E0764  瑍瞓珿毁                                                                             
+E0764  洗净刷下降故障。                                                                             
+E0764  技沥 宏矾矫 促款 俊矾                                                                        
+B0765  Z1幉僽儗乕僪偺僞僀僾偑堘偄傑偡丅僨僶僀僗僨乕僞傪妋擣偟偰壓偝偄丅                             
+B0765  Z1-axis blade type is wrong. Check the device data.                                          
+B0765  Z1禸腹Τ粇叫絋粄ち澄把计                                                           
+B0765  Z1轴刀片型号有误。请确认切割参数。                                                           
+B0765  Z1绵 喉饭捞靛 辆幅 促抚. 叼官捞胶 单捞磐甫 犬牢 秦 林绞矫坷.                                 
+B0766  Z2幉僽儗乕僪偺僞僀僾偑堘偄傑偡丅僨僶僀僗僨乕僞傪妋擣偟偰壓偝偄丅                             
+B0766  Z2-axis blade type is wrong. Check the device data.                                          
+B0766  Z2禸腹Τ粇叫絋粄ち澄把计                                                           
+B0766  Z2轴刀片型号有误。请确认切割参数。                                                           
+B0766  Z2绵 喉饭捞靛 辆幅 促抚. 叼官捞胶 单捞磐甫 犬牢 秦 林绞矫坷.                                 
+E0767  壓抜僇僙僢僩傪廂擺偟偰偔偩偝偄丅                                                             
+E0767  Please place the lower cassette.                                                             
+E0767  叫糷垂舶                                                                             
+E0767  请取下层晶片盒。                                                                             
+E0767  窍窜 墨技飘甫 荐吵秦 林技夸.                                                                 
+E0768  Z1幉愗嶍悈:僽儗乕僪僲僘儖偑堎忢偱偡丅                                                        
+E0768  Z1-axis cutting water error. (blade)                                                         
+E0768  Z1禸ち澄: 糛钵盽                                                                 
+E0768  Z1轴切割水: 刀片水喷口异常。                                                                 
+E0768  Z1绵 例昏荐: 喉饭捞靛 畴榴 俊矾涝聪促.                                                       
+E0769  Z1幉愗嶍悈:僗僾儗乕僲僘儖(僼儘儞僩)偑堎忢偱偡丅                                              
+E0769  Z1-axis cutting water error. (spray front)                                                   
+E0769  Z1禸ち澄:铭糛钵盽                                                                  
+E0769  Z1轴切割水:雾状水喷口异常。                                                                  
+E0769  Z1绵 例昏荐: 胶橇饭捞 畴榴(橇沸飘) 俊矾涝聪促.                                               
+E0770  Z1幉愗嶍悈:僗僾儗乕僲僘儖(儕傾)偑堎忢偱偡丅                                                  
+E0770  Z1-axis cutting water error. (spray rear)                                                    
+E0770  Z1禸ち澄:铭糛钵盽                                                            
+E0770  Z1轴切割水:雾状水喷口（后）异常。                                                            
+E0770  Z1绵 例昏荐: 胶橇饭捞 畴榴(府绢) 俊矾涝聪促.                                                 
+E0771  Z2幉愗嶍悈:僽儗乕僪僲僘儖偑堎忢偱偡丅                                                        
+E0771  Z2-axis cutting water error. (blade)                                                         
+E0771  Z2禸ち澄: 糛钵盽                                                                 
+E0771  Z2轴切割水: 刀片水喷口异常。                                                                 
+E0771  Z2绵 例昏荐: 喉饭捞靛 畴榴 俊矾涝聪促.                                                       
+E0772  Z2幉愗嶍悈:僗僾儗乕僲僘儖(僼儘儞僩)偑堎忢偱偡丅                                              
+E0772  Z2-axis cutting water error. (spray front)                                                   
+E0772  Z2禸ち澄:铭糛玡钵盽                                                            
+E0772  Z2轴切割水:雾状水喷口（前）异常。                                                            
+E0772  Z2绵 例昏荐: 胶橇饭捞 畴榴(橇沸飘) 俊矾涝聪促.                                               
+E0773  Z2幉愗嶍悈:僗僾儗乕僲僘儖(儕傾)偑堎忢偱偡丅                                                  
+E0773  Z2-axis cutting water error. (spray rear)                                                    
+E0773  Z2禸ち澄:铭糛钵盽                                                            
+E0773  Z2轴切割水:雾状水喷口（后）异常。                                                            
+E0773  Z2绵 例昏荐:胶橇饭捞畴榴(府绢) 俊矾涝聪促.                                                   
+E0774  僼傽儞儌乕僞乕偑掆巭偟傑偟偨丅                                                               
+E0774  Fan motor stopped.                                                                           
+E0774  腑皑笷氨ゎ                                                                               
+E0774  风叶马达停止。                                                                               
+E0774  埔 葛磐啊 沥瘤沁嚼聪促.                                                                      
+E0775  儘乕僞儕乕傾乕儉偑怢傃傑偣傫丅                                                               
+E0775  Rotary Arm stretch error.                                                                    
+E0775  臂锣羥⊿Τ甶                                                                             
+E0775  旋转臂没有伸展。                                                                             
+E0775  肺磐府鞠捞 疵绢唱瘤 臼嚼聪促.                                                                
+E0776  儘乕僞儕乕傾乕儉偑弅傒傑偣傫丅                                                               
+E0776  Rotary Arm fold error.                                                                       
+E0776  臂锣羥⊿ΤΜ罽                                                                             
+E0776  旋转臂没有收缩。                                                                             
+E0776  肺磐府鞠捞 临绢甸瘤 臼嚼聪促.                                                                
+E0777  挻壒攇愻忩憰抲僄儔乕                                                                         
+E0777  Ultrasonic generator error                                                                   
+E0777  禬猧瑍瞓杆竚珿毁                                                                         
+E0777  超音波洗浄装置故障。                                                                         
+E0777  檬澜颇 技沥厘厚 俊矾                                                                         
+E0778  挻壒攇愻忩憰抲梡僼儘乕僙儞僒乕堎忢                                                           
+E0778  Water for Ultrasonic generator error                                                         
+E0778  禬猧瑍瞓杆竚ノ糛睴肚稰竟钵盽                                                             
+E0778  超音波洗浄装置用喷淋传感器異常。                                                             
+E0778  檬澜颇 技沥厘厚侩 敲肺快 季辑 捞惑                                                           
+E0779  僀僆僫僀僓乕偺揹尮偑OFF偟傑偟偨丅(儘乕僞儕乕傾乕儉)                                          
+E0779  Ionizer is powered OFF. (Rotary Arm)                                                         
+E0779  繰筿睲埃竟筿方闽超臂锣羥                                                               
+E0779  静电清除器电源关闭。（旋转臂）                                                               
+E0779  捞坷唱捞历狼 傈盔捞 波脸嚼聪促. (肺磐府鞠)                                                   
+E0780  僀僆僫僀僓乕偺揹尮偑OFF偟傑偟偨丅(捈摦傾乕儉)                                                
+E0780  Ionizer is powered OFF. (Unload Arm)                                                         
+E0780  繰筿睲埃竟筿方闽超玡羥                                                               
+E0780  静电清除器电源关闭。（前后臂）                                                               
+E0780  捞坷唱捞历狼 傈盔捞 波脸嚼聪促. (府聪绢鞠)                                                   
+E0781  僺僢僇乕儘乕僟晹偺僇僶乕偑奐偒傑偟偨丅                                                       
+E0781  Picker/Loader Section Cover Open.                                                            
+E0781  竟杆场籠ゴ秨                                                                   
+E0781  取物器装卸部的盖子打开了。                                                                   
+E0781  乔农 肺歹何狼 目滚啊 凯啡嚼聪促.                                                             
+E0782  儅僥僴儞傾乕儉(SV95)偑塃僙儞僒乕偵擖傝傑偣傫丅                                               
+E0782  Material Handler Arm(SV95) Is not detected by Right Sensor.                                  
+E0782  穐笲巨琜(SV95)ぃ秈娩肚稰竟                                                     
+E0782  材料搬运操作架(SV95)不能进入右边传感器。                                                     
+E0782  皋磐府倔 勤甸矾 鞠(SV95)捞 快螟 季辑俊 皑瘤啊 救邓聪促.                                      
+E0783  儅僥僴儞傾乕儉(SV95)偑嵍僙儞僒乕偵擖傝傑偣傫丅                                               
+E0783  Material Handler Arm(SV95) Is not detected by Left Sensor.                                   
+E0783  穐笲巨琜(SV95)ぃ秈オ娩肚稰竟                                                     
+E0783  材料搬运操作架(SV95)不能进入左边传感器。                                                     
+E0783  皋磐府倔 勤甸矾 鞠(SV95)捞 谅螟 季辑俊 皑瘤啊 救邓聪促.                                      
+E0784  僾僢僔儍乕1傾乕儉(SV96)偑塃僙儞僒乕偵擖傝傑偣傫丅                                            
+E0784  Pusher Arm 1(SV96) Is not detected by Right Sensor.                                          
+E0784  崩秈巨琜(SV96)ぃ秈娩肚稰竟                                                         
+E0784  推进操作架(SV96)不能进入右边传感器。                                                         
+E0784  仟寂1鞠(SV96)啊 快螟 季辑俊 皑瘤啊 救邓聪促.                                                 
+E0785  僾僢僔儍乕1傾乕儉(SV96)偑嵍僙儞僒乕偵擖傝傑偣傫丅                                            
+E0785  Pusher Arm 1(SV96) Is not detected by Left Sensor.                                           
+E0785  崩秈巨琜(SV96)ぃ秈オ娩肚稰竟                                                         
+E0785  推进操作架(SV96)不能进入左边传感器。                                                         
+E0785  仟寂1鞠(SV96)啊 谅螟 季辑俊 皑瘤啊 救邓聪促.                                                 
+E0786  僾僢僔儍乕2傾乕儉(SV97)偑塃僙儞僒乕偵擖傝傑偣傫丅                                            
+E0786  Pusher Arm 2(SV97) Is not detected by Right Sensor.                                          
+E0786  崩秈巨琜(SV97)ぃ秈娩肚稰竟                                                         
+E0786  推进操作架(SV97)不能进入右边传感器。                                                         
+E0786  仟寂2鞠(SV97)啊 快螟 季辑俊 皑瘤啊 救邓聪促.                                                 
+E0787  僾僢僔儍乕2傾乕儉(SV97)偑嵍僙儞僒乕偵擖傝傑偣傫丅                                            
+E0787  Pusher Arm 2(SV97) Is not detected by Left Sensor.                                           
+E0787  崩秈巨琜(SV97)ぃ秈オ娩肚稰竟                                                         
+E0787  推进操作架(SV97)不能进入左边传感器。                                                         
+E0787  仟寂2鞠(SV97)啊 谅螟 季辑俊 皑瘤啊 救邓聪促.                                                 
+E0788  僺僢僇乕懁偱儚乕僋偑惓忢偵庴偗庢傟偰偄傑偣傫丅                                               
+E0788  Couldn't load workpiece correctly at picker side.                                            
+E0788  竟ぃタ盽砆钡                                                             
+E0788  在取物器旁加工物不能正常被接取。                                                             
+E0788  侨目率俊辑 况农啊 沥惑利栏肺 罐酒瘤瘤 臼疽嚼聪促.                                            
+E0789  僺僢僇乕偺揹尮偑棊偪傑偟偨丅                                                                 
+E0789  Picker is powered off.                                                                       
+E0789  竟筿方砆闽超                                                                           
+E0789  取物器电源被关闭。                                                                           
+E0789  侨目狼 傈盔捞 波脸嚼聪促.                                                                    
+E0790  斃憲拞偵僺僢僇乕偺揹尮偑棊偪傑偟偨丅                                                         
+E0790  Picker powered off during transfer.                                                          
+E0790  穐癳い竟筿方砆闽超                                                                   
+E0790  在搬送中取物器电源被关闭。                                                                   
+E0790  馆价吝俊 侨目狼 傈盔捞 波脸嚼聪促.                                                           
+E0791  儅僥僴儞僗僥乕僕偵儚乕僋偑偁傝傑偡丅                                                         
+E0791  There is workpiece at material handler stage.                                                
+E0791  穐笲巨Τ                                                                     
+E0791  材料搬运操作台有加工物。                                                                     
+E0791  皋磐府倔 勤甸矾 胶抛捞瘤俊 况农啊 乐嚼聪促.                                                  
+E0792  僼儖僆乕僩僀僯僔儍儖偑弌棃傑偣傫丅                                                           
+E0792  Cannot full auto initial                                                                     
+E0792  笆﹍てぃ秈︽                                                                       
+E0792  全自动初始化不能进行。                                                                       
+E0792  钱坷配 捞聪既捞 救邓聪促.                                                                    
+E0793  僼儖僆乕僩僗僞乕僩偑弌棃傑偣傫                                                               
+E0793  Cannot full auto start                                                                       
+E0793  笆巨ぃ秨﹍                                                                         
+E0793  全自动操作不能开始。                                                                         
+E0793  钱坷配 胶鸥飘啊 救邓聪促.                                                                    
+V0794  帯嬶僶僉儏乕儉僄儔乕                                                                         
+V0794  Jig vacuum error.                                                                            
+V0794  Жㄣ痷珿毁                                                                               
+V0794  夹具真空故障。                                                                               
+V0794  JIG 硅浓 俊矾                                                                                
+E0795  僠儍僢僉儞僌僗僥乕僕僇僶乕偑奐偒傑偟偨丅                                                     
+E0795  The chucking stage cover is open                                                             
+E0795  场籠ゴ秨                                                                       
+E0795  工作台部的盖子打开了。                                                                       
+E0795  么欧 胶抛捞瘤 目滚啊 凯啡嚼聪促.                                                             
+O0796  僔儕傾儖捠怣僄儔乕                                                                           
+O0796  Serial communication error                                                                   
+O0796  硈尿硄獺珿毁                                                                               
+O0796  连续通信故障。                                                                               
+O0796  矫府倔 烹脚 俊矾                                                                             
+E0797  僗僺儞僪儖晧壸揹棳僄儔乕(HI)                                                                 
+E0797  Spindle load current error.(HI)                                                              
+E0797  禸璽颤筿瑈珿毁(HI)                                                                       
+E0797  主轴负荷电流故障。(HI)                                                                       
+E0797  胶巧甸 何窍 傈幅 俊矾(HI)                                                                    
+E0798  僗僺儞僪儖晧壸揹棳僄儔乕(LO)                                                                 
+E0798  Spindle load current error.(LO)                                                              
+E0798  禸璽颤筿瑈珿毁(LO)                                                                       
+E0798  主轴负荷电流故障。(LO)                                                                       
+E0798  胶巧甸 何窍 傈幅 俊矾(LO)                                                                    
+A0799  傾儔僀儊儞僩億僕僔儑儞僨乕僞偑枹擖椡偱偡丅 (X-弶婜埵抲)                                      
+A0799  Alignment position data is incomplete (X-Initial Position) .                                 
+A0799  癸非竚把计ゼ块(X-戳竚)                                                             
+A0799  对准位置参数未输入。(X-初期位置)                                                             
+A0799  倔扼牢刚飘 器瘤记 单捞磐啊 涝仿登瘤 臼疽嚼聪促. (X-檬扁困摹)                                 
+A0800  傾儔僀儊儞僩億僕僔儑儞僨乕僞偑枹擖椡偱偡丅 (Y-弶婜埵抲)                                      
+A0800  Alignment position data is incomplete (Y-Initial Position)                                   
+A0800  癸非竚把计ゼ块(Y-戳竚)                                                             
+A0800  对准位置参数未输入。(Y-初期位置)                                                             
+A0800  倔扼牢刚飘 器瘤记 单捞磐啊 涝仿登瘤 臼疽嚼聪促.(Y-檬扁困摹)                                  
+A0801  Y僀儞僨僢僋僗曗惓嫋梕抣僄儔乕偱偡丅(      儔僀儞栚)                                          
+A0801  Y correction limit error.          (Line no.     )                                           
+A0801  Y˙秈タ甧砛珿毁              (材      )                                              
+A0801  Y步进校正容许值故障。              (第      刀)                                              
+A0801  Y牢郸胶 焊沥倾侩摹 俊矾涝聪促.     (      扼牢掳)                                            
+A0802  兤曗惓嫋梕抣僄儔乕偱偡丅   (      儔僀儞栚)                                                  
+A0802  兤 correction limit error. (Line no.     )                                                   
+A0802  タ甧砛珿毁         (材      )                                                      
+A0802  θ校正容许值故障。         (第      刀)                                                      
+A0802  ヨ焊沥倾侩摹 俊矾涝聪促.   (      扼牢掳)                                                    
+O0803  摿庩僇僢僩偱偼丄摿庩傾儔僀儊儞僩偑昁梫偱偡丅僾儘僙僗傪妋擣偟偰壓偝偄丅                       
+O0803  Special cutting sequence requires special alignment sequence.Please comfirm the process      
+O0803  疭ち澄祘惠璶疭癸非祘叫絋粄美北                                             
+O0803  特殊切割程序需要特殊对准程序。请确认工艺控制表。                                             
+O0803  漂荐钠俊绰 漂荐倔扼牢刚飘 鞘夸. 橇肺技胶甫 犬牢 秦 林绞矫坷.                                 
+B0804  Z1幉僙僢僩傾僢僾埵抲偑堎忢偱偡丅                                                             
+B0804  Z1-axis setup position error.                                                                
+B0804  Z1禸代蔼翴砞﹚竚钵盽                                                                     
+B0804  Z1轴测高点设定位置异常。                                                                     
+B0804  Z1绵 悸诀困摹 俊矾涝聪促.                                                                    
+B0805  Z2幉僙僢僩傾僢僾埵抲偑堎忢偱偡丅                                                             
+B0805  Z2-axis setup position error.                                                                
+B0805  Z2禸代蔼翴砞﹚竚钵盽                                                                     
+B0805  Z2轴测高点设定位置异常。                                                                     
+B0805  Z2绵 悸诀困摹 俊矾涝聪促.                                                                    
+V0806  巆嵽侾儚乕僋僶僉儏乕儉僄儔乕                                                                 
+V0806  Workpiece vacuum error.                                                                      
+V0806  痙痷珿毁                                                                     
+V0806  余留材１加工物真空故障。                                                                     
+V0806  儡犁１ 况农 硅浓 俊矾                                                                        
+V0807  巆嵽俀儚乕僋僶僉儏乕儉僄儔乕                                                                 
+V0807  Workpiece vacuum error.                                                                      
+V0807  痙2痷珿毁                                                                      
+V0807  余留材2加工物真空故障。                                                                      
+V0807  儡犁２ 况农 硅浓 俊矾                                                                        
+E0808  弮悈斾掞峈抣壓尷儕儈僢僩僄儔乕                                                               
+E0808  Deionized Water Resistivity Lower Limit Error.                                               
+E0808  筿瞯珿毁                                                                   
+E0808  纯水电阻率值下限限度故障。                                                                   
+E0808  鉴荐 厚历亲摹 窍茄 茄拌摹 俊矾                                                               
+E0809  扽巁悈斾掞峈抣壓尷儕儈僢僩僄儔乕                                                             
+E0809  Carbonated Water Resistivity Lower Limit Error.                                              
+E0809  阂荒筿瞯珿毁                                                                 
+E0809  碳酸水电阻率值下限限度故障。                                                                 
+E0809  藕魂荐 厚历亲摹 窍茄 茄拌摹 俊矾                                                             
+E0810  愻忩悈埑壓尷僄儔乕                                                                           
+E0810  Cleaning Water Pressure Lower Limit Error.                                                   
+E0810  瑍瞓溃珿毁                                                                           
+E0810  洗浄水压下限故障。                                                                           
+E0810  技沥 荐拘 窍茄 俊矾                                                                          
+E0811  愻忩悈埑忋尷僄儔乕                                                                           
+E0811  Cleaning Water Pressure Upper Limit Error.                                                   
+E0811  瑍瞓溃珿毁                                                                           
+E0811  洗净水压上限故障。                                                                           
+E0811  技沥 荐拘 惑茄 俊矾                                                                          
+E0812  僄傾乕偑晄懌偟偰偄傑偡丅乮僄傾乕僇乕僥儞乯                                                   
+E0812  Insufficient air (air curtain)                                                               
+E0812  Insufficient air (air curtain)                                                               
+E0812  Insufficient air (air curtain)                                                               
+E0812  Insufficient air (air curtain)                                                               
+E0813  愗嶍悈棳検(BLD)忋尷儕儈僢僩僄儔乕                                                            
+E0813  Cutting water flow rate (BLD) upper limit error.                                             
+E0813  Cutting water flow rate (BLD) upper limit error.                                             
+E0813  Cutting water flow rate (BLD) upper limit error.                                             
+E0813  Cutting water flow rate (BLD) upper limit error.                                             
+V0814  僒僽僠儍僢僋僥乕僽儖僶僉儏乕儉僄儔乕丅                                                       
+V0814  Sub chuck table vacuum error.                                                                
+V0814  Sub chuck table vacuum error.                                                                
+V0814  Sub chuck table vacuum error.                                                                
+V0814  Sub chuck table vacuum error.                                                                
+B0815  岎姺偟偨僽儗乕僪偺僙僢僩傾僢僾埵抲偑堎忢偱偡丅                                               
+B0815  Setup position of replacement blade is irregular.                                            
+B0815  Setup position of replacement blade is irregular.                                            
+B0815  Setup position of replacement blade is irregular.                                            
+B0815  Setup position of replacement blade is irregular.                                            
+E0816  僟僀僒乕偲僴儞僪儔乕偺張棟枃悢偑堘偭偰偄傑偡丅                                               
+E0816  Number of workpieces differs between dicer and handler.                                      
+E0816  Number of workpieces differs between dicer and handler.                                      
+E0816  Number of workpieces differs between dicer and handler.                                      
+E0816  Number of workpieces differs between dicer and handler.                                      
+A0817  僞乕僎僢僩娫嫍棧嫋梕抣僄儔乕偱偡丅                                                           
+A0817  Permissible distance between targets error                                                   
+A0817  Permissible distance between targets error                                                   
+A0817  Permissible distance between targets error                                                   
+A0817  Permissible distance between targets error                                                   
+A0818  僞乕僎僢僩偑尒偮偐傝傑偣傫丅                                                                 
+A0818  No target found.                                                                             
+A0818  No target found.                                                                             
+A0818  No target found.                                                                             
+A0818  No target found.                                                                             

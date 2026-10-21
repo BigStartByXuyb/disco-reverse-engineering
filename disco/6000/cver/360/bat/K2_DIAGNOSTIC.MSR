@@ -1,0 +1,64 @@
+LOGDLG OK
+; Reference-based offline startup candidate. Not runtime verified.
+; Adapted to installed 360 data and font files.
+; No MSG commands, hardware initialization or WAITEVENT.
+; Missing icon.dat and SdfFlagSet.exe are deliberately commented.
+; ALU.DAT is not loaded: current K2 notes it was merged into CONSTANT.DAT.
+
+;LOAD c:\disco\6000\cver\360\bin\msgmsock.exe
+;LOAD c:\disco\6000\cver\360\bin\fileio.exe
+LOAD c:\disco\6000\cver\360\bin\vm.EXE
+WAIT 1000
+
+RUN c:\disco\6000\cver\360\bin\dm.exe s c:\disco\6000\cver\360\cst\constant.dat
+;RUN c:\disco\6000\cver\360\bin\dm.exe s c:\disco\6000\cver\360\cst\icon.dat
+RUN c:\disco\6000\cver\360\bin\dm.exe s c:\disco\6000\cver\360\data\super.dat
+RUN c:\disco\6000\cver\360\bin\dm.exe s c:\disco\6000\cver\360\data\maker.dat
+RUN c:\disco\6000\cver\360\bin\dm.exe s c:\disco\6000\cver\360\data\SETUP.dat
+RUN c:\disco\6000\cver\360\bin\dm.exe s c:\disco\6000\cver\360\data\SiChipInf.dat
+RUN c:\disco\6000\cver\360\bin\dm.exe s c:\disco\6000\cver\360\data\BladeInf.dat
+RUN c:\disco\6000\cver\360\bin\dm.exe s c:\disco\6000\cver\360\data\MACHINE.dat
+;RUN c:\disco\6000\cver\360\bin\dm.exe s c:\disco\6000\cver\360\data\alu.dat
+RUN c:\disco\6000\cver\360\bin\dm.exe s c:\disco\6000\cver\360\dev\000.dfd
+RUN c:\disco\6000\cver\360\bin\dm.exe s c:\disco\6000\cver\360\data\gem.dat
+RUN c:\disco\6000\cver\360\bin\dm.exe s c:\disco\6000\cver\360\data\aval.dat
+RUN c:\disco\6000\cver\360\bin\dm.exe s c:\disco\6000\cver\360\data\USER_PASS_ID.dat
+
+SCMP $LANG JAPANESE
+:if RESULT 0 S_CHINESE
+RUN c:\disco\6000\cver\360\bin\dm.exe s c:\disco\6000\cver\360\cst\FONT_J.DAT
+:goto FONT_END
+:S_CHINESE
+SCMP $LANG S_CHINESE
+:if RESULT 0 CHINESE
+RUN c:\disco\6000\cver\360\bin\dm.exe s c:\disco\6000\cver\360\cst\FONT_SCX.DAT
+:goto FONT_END
+:CHINESE
+SCMP $LANG CHINESE
+:if RESULT 0 T_CHINESE
+RUN c:\disco\6000\cver\360\bin\dm.exe s c:\disco\6000\cver\360\cst\FONT_TC.DAT
+:goto FONT_END
+:T_CHINESE
+SCMP $LANG T_CHINESE
+:if RESULT 0 KOREAN
+RUN c:\disco\6000\cver\360\bin\dm.exe s c:\disco\6000\cver\360\cst\FONT_TC.DAT
+:goto FONT_END
+:KOREAN
+SCMP $LANG KOREAN
+:if RESULT 0 HANGUL
+RUN c:\disco\6000\cver\360\bin\dm.exe s c:\disco\6000\cver\360\cst\FONT_K.DAT
+:goto FONT_END
+:HANGUL
+SCMP $LANG HANGUL
+:if RESULT 0 ANOTHER
+RUN c:\disco\6000\cver\360\bin\dm.exe s c:\disco\6000\cver\360\cst\FONT_K.DAT
+:goto FONT_END
+:ANOTHER
+RUN c:\disco\6000\cver\360\bin\dm.exe s c:\disco\6000\cver\360\cst\FONT_E.DAT
+:FONT_END
+
+LOAD c:\disco\6000\cver\360\bin\Kit6000.exe _SNSR_OFF
+LOAD c:\disco\6000\cver\360\bin\Opepane.exe
+WAIT 3000
+LOAD c:\disco\6000\cver\360\bin\NTMMM.EXE
+;LOAD c:\disco\6000\cver\360\bin\SdfFlagSet.exe

@@ -1,0 +1,270 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+SSET UNIT $UNIT_MODE
+%%0 ComClr
+
+! ﾌﾚｰﾑｶｾｯﾄ判定
+?if SCMP $OP_CST_GEM300 "YES"
+NSET #FOUP_DISABLE 1
+?else
+NSET #FOUP_DISABLE 0
+?endif
+
+INCLUDE=$INC_SDS_DIS:1
+INCLUDE=$INC_INDEX_DIS:1
+
+@MAIN
+ENABLE *01,*02,*03,*04,*05,*06,*07,*08,*09,*10
+ENABLE	*13,*16
+DISABLE	*11,*12,*14,*15,*17,*18,*19,*20
+
+ENABLE  *54,*55
+DISABLE *56
+ENABLE	ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0, 1260,  40,"ロードポートデータ2    (7.4.7.GEM.3)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+! ====================== OHT設定 ====================== !
+^F02,    ,100, 55, 465, 235,"OHT通信仕様 タイムアウト設定"
+
+! ====================== ｴﾝﾊﾝｽﾄ設定 ====================== !
+^F03,^F01,570, 55, 500, 340,"ロードポート／キャリア"
+^L01,^F03,580, 80, 205,  20,"アンドック制御",FONT1
+^L02,^F03,580,120, 205,  20,"アンクランプ制御",FONT1
+^L03,^F03,580,160, 205,  20,"ロード完了イベント",FONT1
+^L04,^F03,580,200, 205,  20,"FOUPドア制御",FONT1
+! ---> E84-1109 ﾘｶﾊﾞﾘ対応により削除
+!^L05,^F03,430,200,180, 20,"アクセス違反制御",FONT1
+! <--- E84-1109 ﾘｶﾊﾞﾘ対応により削除
+^L05,^F03,580,240, 250,  20,"搬入シーケンス(マニュアル)",FONT1
+^L06,^F03,580,280, 205,  20,"キャリア完了トリガー",FONT1
+^L07,^F03,580,320, 205,  20,"フルオート終了後クランプ制御",FONT1
+^L17,^F03,580,360, 205,  20,"ApproachingCompleteイベント",FONT1
+
+! ====================== CJ / PJ ====================== !
+?if SCMP $FlexJobDelete ENABLE
+^F04,^F01,570,400, 500, 140,"CJ/PJ"
+?else
+^F05,^F01,570,400, 500,  60,"CJ/PJ"
+?endif
+^L08,^F04,580,426, 205,  20,"PJスロット装置照合",FONT1
+?if SCMP $FlexJobDelete ENABLE
+^L09,^F04,580,466, 205,  20,"CJ削除タイミング",FONT1
+^L10,^F04,580,506, 205,  20,"PJ削除タイミング",FONT1
+?endif
+
+! ====================== E90 STS ====================== !
+^F06,^F01,100,295, 465, 140,"E90 STS"
+^L11,^F06,110,320, 250,  20,"NeedsProcessingイベント",FONT1
+^L12,^F06,110,360, 250,  20,"スロットOccupiedイベント",FONT1
+^L13,^F06,110,400, 250,  20,"Skipped状態の条件",FONT1
+
+! ====================== その他 ====================== !
+^F07,^F01,100,435, 465, 100,"その他"
+^L14,^F07,110,460, 250,  20,"フルオート異常終了イベント",FONT1
+!^L15,^F07, 110, 500, 250,  20,"ターミナルサービス自動表示",FONT1
+
+@FIELD
+^L00,,  5,  0, 1260,  40,"Load Port Data2      (7.4.7.GEM.3)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^F02,    ,100, 55, 465, 235,"OHT Communication Time Out Setting"
+
+^F03,^F01,570, 55, 500, 340,"Load port/Carrier"
+^L01,^F03,580, 80, 205,  20,"Carrier Hold",FONT1
+^L02,^F03,580,120, 205,  20,"Unclamp Control",FONT1
+^L03,^F03,580,160, 205,  20,"Load Complete Event",FONT1
+^L04,^F03,580,200, 205,  20,"FOUP Door Control",FONT1
+! ---> E84-1109 ﾘｶﾊﾞﾘ対応により削除
+!^L05,^F02,430,200,180, 20,"Access violation",FONT1
+! <--- E84-1109 ﾘｶﾊﾞﾘ対応により削除
+^L05,^F03,580,240, 250,  20,"Carrier Loading(MANUAL)",FONT1
+^L06,^F03,580,280, 205,  20,"Carrier Complete by",FONT1
+^L07,^F03,580,320, 205,  20,"After FullAuto(MANUAL)",FONT1
+^L17,^F03,580,360, 205,  20,"Approaching Complete Event",FONT1
+
+?if SCMP $FlexJobDelete ENABLE
+^F04,^F01,570,400, 500, 140,"CJ/PJ"
+?else
+^F05,^F01,570,400, 500,  60,"CJ/PJ"
+?endif
+^L08,^F04,580,426, 205,  20,"Verify PJ's slot",FONT1
+?if SCMP $FlexJobDelete ENABLE
+^L09,^F04,580,466, 205,  20,"CJ Delete Trigger",FONT1
+^L10,^F04,580,506, 205,  20,"PJ Delete Trigger",FONT1
+?endif
+
+! ====================== E90 STS ====================== !
+^F06,^F01,100,295, 465, 140,"E90 STS"
+^L11,^F06,110,320, 250,  20,"NeedsProcessing Event",FONT1
+^L12,^F06,110,360, 250,  20,"Slot Occupied Event",FONT1
+^L13,^F06,110,400, 250,  20,"Skipped event based on",FONT1
+
+^F07,^F01,100,435, 465, 100,"Other"
+^L14,^F07,110,460, 250,  20,"Use Abnormal FullAutoEnd",FONT1
+!^L15,"Auto display S10F3/S10F5",FONT1
+
+@FIELD.COMMON
+
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+! ====================== OHTタイムアウトエラー  ====================== !
+^L01,^F01,120, 90, 320,  20,"TP1 L(U)_REQ ON  - TR_REQ ON      ",FONT1
+^L02,^F01,120,120, 320,  20,"TP2 READY    ON  - BUSY   ON      ",FONT1
+^L03,^F01,120,150, 320,  20,"TP3 BUSY     ON  - CARRIER ON(OFF)",FONT1
+^L04,^F01,120,180, 320,  20,"TP4 L(U)_REQ OFF - BUSY OFF       ",FONT1
+^L05,^F01,120,210, 320,  20,"TP5 READY    OFF - VALID OFF      ",FONT1
+
+?if NCMP #OP_ACCESS_NO_CHANGE 1
+^T01,^F01,455, 88,  80,  30,E84_TIMEOUT[0],N,7.3,M,1,,RYL,,
+^T02,^F01,455,118,  80,  30,E84_TIMEOUT[1],N,7.3,M,1,,RYL,,
+^T03,^F01,455,148,  80,  30,E84_TIMEOUT[2],N,7.3,M,1,,RYL,,
+^T04,^F01,455,178,  80,  30,E84_TIMEOUT[3],N,7.3,M,1,,RYL,,
+^T05,^F01,455,208,  80,  30,E84_TIMEOUT[4],N,7.3,M,1,,RYL,,
+?else
+^T01,^F01,455, 88,  80,  30,E84_TIMEOUT[0],N,7.3,M,0,,RYL,,
+^T02,^F01,455,118,  80,  30,E84_TIMEOUT[1],N,7.3,M,0,,RYL,,
+^T03,^F01,455,148,  80,  30,E84_TIMEOUT[2],N,7.3,M,0,,RYL,,
+^T04,^F01,455,178,  80,  30,E84_TIMEOUT[3],N,7.3,M,0,,RYL,,
+^T05,^F01,455,208,  80,  30,E84_TIMEOUT[4],N,7.3,M,0,,RYL,,
+?endif
+^L11,^F02,540, 90,  20,  20,"s",
+^L12,^F02,540,120,  20,  20,"s",
+^L13,^F02,540,150,  20,  20,"s",
+^L14,^F02,540,180,  20,  20,"s",
+^L15,^F02,540,210,  20,  20,"s",
+
+?if NCMP #OP_FOUP_LOGIC 1
+^L05,^F01,120,240, 320,  20,"Foup Sensor Timeout                      ",FONT1
+^T05,^F01,455,238,  80,  30,FOUP_LOGIC_TIME,N,7.3,M,0,,RYL,,
+^L15,^F02,540,240,  20,  20,"s",
+?endif
+
+?if NCMP #OP_ACCESS_NO_CHANGE 1
+^K01,^F01,120,260, 225,  25," E84 PIO LOG",E84_LOG,S,"YES","NO",,2,,
+?else
+^K01,^F01,120,260, 225,  25," E84 PIO LOG",E84_LOG,S,"YES","NO",,0,,
+?endif
+
+! ====================== E90 STS ====================== !
+!^F06,^F01, 10,255,405,140,"E90 STS"
+!^L25,^F06, 20,280,220, 20,"NeedsProcessingイベント",FONT1
+^C01,^F06,360,310, 200, 100,DisableNeedsProcess,S,,*,,30
+^D01,^C01,"Enable","NO"
+^D02,^C01,"Disable","YES"
+!^L26,^F06, 20,320,220, 20,"スロットOccupiedイベント",FONT1
+^C02,^F06,360,350, 200, 100,DisableSlotOccupied,S,,*,,30
+^D01,^C02,"Enable","NO"
+^D02,^C02,"Disable","YES"
+!^L27,^F06, 20,360,220, 20,"Skipped状態の条件",FONT1
+^C03,^F06,360,390, 200, 100,SkippedCondition,S,,*,,30
+^D01,^C03,"Mapping","Mapping"
+^D02,^C03,"PJ's Slot","PJ"
+
+! ====================== その他 ====================== !
+!^L14,^F07,110,460,250,20,"フルオート異常終了イベント",FONT1
+^C04,^F03,360,450, 200, 100,EnableAbnormalFAE,S,,*,,30
+^D01,^C04,"YES"
+^D02,^C04,"NO"
+
+!^L15,^F07,110,500,250,20,"ターミナルサービス自動画面遷移",FONT1
+!^C05,^F04, 360, 490, 200, 100,AutoTerminalService,S,,*,,30
+!^D01,^C05,"NO"
+!^D02,^C05,"YES"
+
+!^L20,^F04,430,356,180, 20,"PJスロット装置照合",FONT1
+^C06,^F03,830,416, 240, 100,VerifySlotForPJ,S,,*,,30
+^D01,^C06,"NO"
+^D02,^C06,"YES"
+?if SCMP $FlexJobDelete ENABLE
+!^L21,^F04,430,396,180, 20,"CJ削除タイミング",FONT1
+^C07,^F03,830,456, 240, 150,CJDeleteTrigger,S,,*,,30
+^D01,^C07,"CJComplete"   ,"JOB_COMPLETE"
+^D02,^C07,"CarrierDelete","CARRIER_DELETE"
+^D03,^C07,"HostDelete"   ,"DISABLE"
+!^L22,^F04,430,436,180, 20,"PJ削除タイミング",FONT1
+^C08,^F03,830,496, 240, 150,PJDeleteTrigger,S,,*,,30
+^D01,^C08,"PJComplete"   ,"JOB_COMPLETE"
+^D02,^C08,"CarrierDelete","CARRIER_DELETE"
+^D03,^C08,"HostDelete"   ,"DISABLE"
+?endif
+
+! ====================== ｴﾝﾊﾝｽﾄ設定 ====================== !
+!^L01,^F02,440, 60,180, 20,"アンドック制御",FONT1
+^C09,^F02,830, 70, 240, 100,CarrierHold,S,,*,,30,,,,
+^D01,^C09,"EquipmentRelease"
+^D02,^C09,"HostRelease"
+
+!^L02,^F02,440,100,180, 20,"アンクランプ制御",FONT1
+^C10,^F02,830,110, 240, 100,UnclampControl,S,,*,,30,,,,#FOUP_DISABLE,
+^D01,^C10,"CASTrigger"
+^D02,^C10,"AMHSTrigger"
+
+!^L03,^F02,440,140,180, 20,"ロード完了イベント",FONT1
+^C11,^F02,830,150, 240, 100,LoadComleteEvent,S,,*,,30
+^D01,^C11,"AnyCase"
+^D02,^C11,"SeqCompleteCase"
+
+!^L04,^F02,440,180,180, 20,"FOUPドア制御",FONT1
+^C12,^F02,830,190, 240, 100,FOUP_DOOR_CTRL,S,,*,,30,,,,#FOUP_DISABLE,
+^D01,^C12,"IdleOpen"
+^D02,^C12,"IdleClose"
+
+! ---> E84-1109 ﾘｶﾊﾞﾘ対応により削除
+!^L05,^F03,440,220,180, 20,"アクセス違反制御",FONT1
+!^C05,^F02,645,190,210,100,AccessViolationLP,S,,*,,30
+!^D01,^C05,"KeepError"
+!^D02,^C05,"Once"
+! <--- E84-1109 ﾘｶﾊﾞﾘ 対応により削除
+
+^C13,^F02,830,230, 240, 200,ManuLoadSequence,S,,*,,30,,,,1,
+^D01,^C13,"OperatorSW"
+^D02,^C13,"CarrierON"
+?if SNCP $OP_CST_GEM300 "YES"
+^D03,^C13,"StartButton"
+?if NCMP #OP_AUTO_HANDLE 1
+^D04,^C13,"Auto"
+?endif
+?endif
+
+^C14,^F02,830,270, 240, 100,CasComplete,S,,*,,30
+^D01,^C14,"CJComplete"
+^D02,^C14,"Undock"
+
+^C15,^F04,830,310, 240, 100,CLAMP_AFT_FULLAUTO,S,,*,,30,,,,1,
+^D01,^C15,"KEEP_CLAMP"
+^D02,^C15,"UNCLAMP"
+
+^C16,^F03,830,350, 240, 350,CARRIER_AP_COMP,N,2,*,,30
+^D01,^C16,#CST_SELECT_NO[0],,26
+
+@FKEY
+^*54,MENU MENU747GEM.SDF
+!   ENTボタン押下時の動作；
+!  		状態		PARAMEVT_SEND	処理
+!   (A)通常				0			DATファイルをバックアップし、イベント通知します。PARAMEVT_SENDを1にします。
+!  （B)ｲﾍﾞﾝﾄ送信開始後	1			DLLで送信準備中を意味するエラーコメントを表示します。
+!  （C)ﾒｯｾｰｼﾞ作成完了後	2			DLLでPARAMEVT_SENDを0にしてから、PARAMEVT_SEND==0の動作をします。
+
+
+! Foupの場合はRS_INITが必要
+!^ENT,%%1 DmWritePrecheck,%%0 Err, UPDATE_VM, %%0 RunCmd "Common FOUP_CHK",%%1 DatFileBackup "$ENV_DATA MACHINE DAT $ENV_DATA GEM DAT",%%1 DmWrite "$ENV_DATA MACHINE DAT $ENV_DDF MACHINE DDF", KEYSIM *80
+!^*80,%%0 SecsParaSet,UPDATE_VM,%%1 DmWrite "$ENV_DATA GEM DAT $ENV_DDF GEM DDF",  DLLNORTN GEMini GEMini W COMM,SECSEVT 317,%%0 RunCmd "FOUP_1 RS_INIT",%%0 RunCmd "FOUP_2 RS_INIT" ,MENU MENU746.SDF
+
+^ENT,UPDATE_VM,%%1 DmWrite "$ENV_DATA MACHINE DAT $ENV_DDF MACHINE DDF",KEYSIM *80
+!>>> iGEM300組込(iGEM/DSDGEMセレクタブル) By H.Imano
+?if SCMP $OP_IGEM YES
+^*80,%%0 SecsParaSet,UPDATE_VM,%%1 DmWrite "$ENV_DATA GEM DAT $ENV_DDF GEM DDF",  DLLNORTN GEMini GEMini W COMM, SECS CONFIG300
+?else
+^*80,%%0 SecsParaSet,UPDATE_VM,%%1 DmWrite "$ENV_DATA GEM DAT $ENV_DDF GEM DDF",  DLLNORTN GEMini GEMini W COMM
+?endif
+!<<< iGEM300組込(iGEM/DSDGEMセレクタブル) By H.Imano
+
+^B16,=^*54
+^B15,=^ENT
+
+@END

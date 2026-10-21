@@ -1,0 +1,174 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+INCLUDE=$INC_INDEX_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+
+%%4 CmdToIPU "wndset"
+%%4 livestop
+%%5 CmdToGURIIPU "HIDE"
+%%5 CmdToIPU "FREEZE 1 GET",%%5 CmdToIPU "DMA 1"
+
+! PATP梡偺昞帵傾僀僐儞庢摼
+!	?if DLLRTN PATENT PatChk BACK_KERFC
+!		SSET PATP_STR "PAT.P JP2018"
+!	?else
+!		SSET PATP_STR ""
+!	?endif
+! PATP梡偺昞帵傾僀僐儞庢摼
+DLLRTN PATENT SetPatImgVmN BACK_KERFC ICON PATPICON
+
+!AUX傗僞乕儈僫儖偐傜栠偭偰偒偨偲偒偵僼儔僌偑棊偪偰偄傞偲嫮峴偱偒側偄偨傔乮@CLOSE偱僼儔僌傪棊偲偟偰偄傞偨傔乯
+NSET RECYADJF 1
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE  *01,*02
+DISABLE *03,*04,*05,*06,*07,*08,*09,*10
+ENABLE  *13,*16
+DISABLE	*11,*12,*14,*15,*17,*18,*19,*20
+
+ENABLE  *54,*55
+DISABLE *56
+DISABLE ENT
+
+@FIELD.JAPANESE
+!^F01,    , 5, 0,1005,508,"妋擣夋柺   (僇僢僩埵抲曗惓)",FONT4
+^L00,,  5,  0,1260,  40,"妋擣夋柺(僇僢僩埵抲曗惓)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?if NCMP #YADJ_WARN[0] 1
+^L02,^F01,660, 65, 430, 150,"寈崘検傪挻偊偨曗惓傪幚峴偟傛偆偲偟偰偄傑偡丅嫮峴偡傞偲壛岺晄椙傪敪惗偝偣傞嫲傟偑偁傝傑偡丅曗惓埵抲傪嵞妋擣偟偰壓偝偄丅",FONT9,,"NRD"
+^L03,^L02,670,175, 170,  20,"寈崘検",FONT0
+^L04,^L03,670,205, 170,  20,"尰嵼偺曗惓検",FONT0
+?endif
+
+?if NCMP #YADJ_ERROR[0] 1
+^I21,^F01,660,250, 430, 150,#PATPICON
+!	^L21,^F01,540,252,325,150,$PATP_STR,FONT1,,"NRD"
+^L22,^I21,660,273, 430, 150,"尰嵼偺僿傾儔僀儞暆偼揔愗偱偼偁傝傑偣傫丅偙偺曗惓偼偱偒傑偣傫丅",FONT9,,"NRD"
+?elseif NCMP #YADJ_WARN[1] 1
+^I21,^F01,660,250, 430, 150,#PATPICON
+!	^L21,^F01,540,252,325,150,$PATP_STR,FONT1,,"NRD"
+^L22,^I21,660,273, 430, 150,"尰嵼偺僿傾儔僀儞暆偼揔愗偱偼偁傝傑偣傫丅曗惓傪嵞妋擣偟偰偔偩偝偄丅",FONT9,,"NRD"
+?endif
+
+@FIELD.S_CHINESE
+!^F01,    , 5, 0,1005,508,"确认画面（切割位置校正）",FONT4
+^L00,,  5,  0,1260,  40,"确认画面（切割位置校正）",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?if NCMP #YADJ_WARN[0] 1
+^L02,^F01,660, 65, 430, 150,"补偿量将会超出警告值。如果强行补偿，会导致加工品质不良。请再一次确认补偿位置",FONT9,,"NRD"
+^L03,^L02,670,175, 170,  20,"警告值",FONT0
+^L04,^L03,670,205, 170,  20,"当前补偿量",FONT0
+?endif
+
+?if NCMP #YADJ_ERROR[0] 1
+^I21,^F01,660,250, 430, 150,#PATPICON
+!	^L21,$PATP_STR,FONT1,,"NRD"
+^L22,^I21,660,273, 430, 150,"现在的基准线宽度不正确。无法校正。",FONT9,,"NRD"
+?elseif NCMP #YADJ_WARN[1] 1
+^I21,^F01,660,250, 430, 150,#PATPICON
+!	^L21,$PATP_STR,FONT1,,"NRD"
+^L22,^I21,660,273, 430, 150,"现在的基准线宽度不正确。请再次确认校正。",FONT9,,"NRD"
+?endif
+
+@FIELD.T_CHINESE
+!^F01,    , 5, 0,1005,508,"絋粄礶ち澄竚タ",FONT4
+^L00,,  5,  0,1260,  40,"絋粄礶ち澄竚タ",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?if NCMP #YADJ_WARN[0] 1
+^L02,^F01,660, 65, 430, 150,"干纕秖盢穦禬牡狦眏︽干纕穦旧璓珇借ぃ▆叫滁Ω絋粄干纕竚",FONT9,,"NRD"
+^L03,^L02,670,175, 170,  20,"牡",FONT0
+^L04,^L03,670,205, 170,  20,"讽玡干纕秖",FONT0
+?endif
+
+?if NCMP #YADJ_ERROR[0] 1
+^I21,^F01,660,250, 430, 150,#PATPICON
+!	^L21,$PATP_STR,FONT1,,"NRD"
+^L22,^I21,660,273, 430, 150,"瞷膀非絬糴ぃタ絋礚猭タ",FONT9,,"NRD"
+?elseif NCMP #YADJ_WARN[1] 1
+^I21,^F01,660,250, 430, 150,#PATPICON
+!	^L21,$PATP_STR,FONT1,,"NRD"
+^L22,^I21,660,273, 430, 150,"瞷膀非絬糴ぃタ絋叫Ω絋粄タ",FONT9,,"NRD"
+?endif
+
+@FIELD.KOREAN
+!^F01,    , 5, 0,1005,508,"犬牢 拳搁   (目泼 困摹 焊沥)",FONT4
+^L00,,  5,  0,1260,  40,"犬牢 拳搁(目泼 困摹 焊沥)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?if NCMP #YADJ_WARN[0] 1
+^L02,^F01,660, 65, 430, 150," 版绊樊阑 逞绰 焊沥阑 角青窍妨绊 钦聪促.碍青窍搁 啊傍 阂樊捞 惯积且荐 乐嚼聪促. 焊沥困摹甫 犁犬牢秦林绞矫坷.",FONT9,,"NRD"
+^L03,^L02,670,175, 170,  20,"版绊樊",FONT0
+^L04,^L03,670,205, 170,  20,"泅犁 焊沥樊",FONT0
+?endif
+
+?if NCMP #YADJ_ERROR[0] 1
+^I21,^F01,660,250, 430, 150,#PATPICON
+!	^L21,$PATP_STR,FONT1,,"NRD"
+^L22,^I21,660,273, 430, 150," 泅犁 庆绢扼牢 气捞 利例窍瘤 臼嚼聪促. 捞 焊沥篮 阂啊瓷钦聪促.",FONT9,,"NRD"
+?elseif NCMP #YADJ_WARN[1] 1
+^I21,^F01,660,250, 430, 150,#PATPICON
+!	^L21,$PATP_STR,FONT1,,"NRD"
+^L22,^I21,660,273, 430, 150," 泅犁 庆绢扼牢 气捞 利例窍瘤 臼嚼聪促. 焊沥阑 犁犬牢秦林绞矫坷.",FONT9,,"NRD"
+?endif
+
+@FIELD
+!^F01,    , 5, 0,1005,508,"Confirmation Screen   (Cut position adjust)",FONT4
+^L00,,  5,  0,1260,  40,"Confirmation Screen   (Cut pos.adjust)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?if NCMP #YADJ_WARN[0] 1
+^L02,^F01,660, 65, 430, 150," Exceeding "Warning" value. Machining problems might be occurred\, when forcing it. Please reconfirm an Adjusting position.",FONT9,,"NRD"
+^L03,^L02,670,175, 170,  20,"Warning value",FONT0
+^L04,^L03,670,205, 170,  20,"Adjusting value",FONT0
+?endif
+
+?if NCMP #YADJ_ERROR[0] 1
+^I21,^F01,660,250, 430, 150,#PATPICON
+!	^L21,$PATP_STR,FONT1,,"NRD"
+^L22,^I21,660,273, 430, 150," The current hairline width is not suitable. This adjustment can't be done.",FONT9,,"NRD"
+?elseif NCMP #YADJ_WARN[1] 1
+^I21,^F01,660,250, 430, 150,#PATPICON
+!	^L21,$PATP_STR,FONT1,,"NRD"
+^L22,^I21,660,273, 430, 150," The current hairline width is not suitable. Please reconfirm the adjustment.",FONT9,,"NRD"
+?endif
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!IPU榞忋曈,嵍曈,壓曈,塃曈
+^L70,, 91, 50,  562,    9,"",,0,,,"NBK"
+^L71,^L70, 91, 50,   25,  498,"",,0,,,"NBK"
+^L72,^L70, 91,539,  562,    9,"",,0,,,"NBK"
+^L73,^L70,628, 50,   25,  498,"",,0,,,"NBK"
+
+?if NCMP #YADJ_WARN[0] 1
+!	^F10,^L03,-10,-20,430, 80,
+^T01,^L03,840,170, 100,  25,CUTPOS_WARN,N,7.4,MM,1,,,,,
+^L05,^T01,945,175,  55,  25,MM[0],
+^T02,^L04,840,200, 100,  25,YADJ_HOSEI,N,7.4,MM,1,,,,,
+^L06,^T02,945,205,  55,  25,MM[0],
+?endif
+
+?if NCMP #YADJ_WARN[1] 1
+!	^F11,^F01, 700, 280, 385, 100,
+?endif
+
+?if NCMP #YADJ_ERROR[0] 1
+!Abort,F2
+^B02,^L02,910,350, 160, 160,"",FONT7,31220
+?else
+!Enforce,F1
+^B01,^L02,690,350, 160, 160,"",FONT7,31290,1001
+!Abort,F2
+^B02,^B01,900,350, 160, 160,"",FONT7,31220,1002
+?endif
+
+@FKEY
+^*01,%%0 Err,%%0 WMAuto "COMMON Y_ADJ",MENU $BACKYADJSDF || MENU $BACKHADJSDF
+^*02,NSET COMMENT -1,MENU $BACKYADJSDF
+
+
+^B01,=^*01
+^B02,=^*02
+
+@CLOSE
+!动膱蕭u曗惓妋擣夋柺傊偺慗堏梡偺套皋傪棊偲偟傑偡
+NSET RECYADJF 0
+@END

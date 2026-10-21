@@ -1,0 +1,195 @@
+[AeMinus-ALM_NO-J]
+11=制御電圧不足電圧保護
+12=過電圧保護
+13=不足電圧保護
+14=過電流保護
+15=オーバーヒート保護
+16=オーバーロード保護
+18=回生負荷保護
+20=エンコーダ ＡＢ相異保護
+21=エンコーダ 通信異常保護
+22=エンコーダ 結線異常保護
+23=エンコーダ データ異常保護
+24=位相偏差過大保護
+25=ハイブリット偏差過大異常保護
+26=加速度保護
+28=外部スケール異常保護
+29=偏差カウンタオーバーフロー保護
+35=外部スケール結線以上保護
+36=EEPROM パラメータ異常保護
+37=EEPROM チェックコード異常保護
+39=非常停止入力異常
+40=アブソ システムダウン異常保護
+41=アブソ カウンターオーバー異常保護
+42=アブソ スピードオーバー異常保護
+44=アブソ 1回転カウンタ異常保護
+45=アブソ 多回転カウンタ異常保護
+47=アブソ ステータス異常保護
+51=原点復帰異常
+52=Z相誤検出異常
+54=データ未定義異常
+55=駆動禁止検出異常
+58=現在位置オーバーフロー異常
+59=セットアップ異常
+97=制御モード設定異常保護
+
+[AeMinus-ALM_NO-E]
+11=Control voltage undervoltage protection
+12=Overvoltage protection
+13=Undervoltage protection
+14=Overcurrent protection
+15=Overheat protection
+16=Overload protection
+18=Regenerative load protection
+20=Encoder AB differences protection
+21=Encoder communication error protection
+22=Encoder wiring error protection
+23=Encoder data error protection
+24=Phase deviation excessive protection
+25=Hybrid deviation excess error protection
+26=Acceleration protection
+28=External scale error protection
+29=Deviation counter overflow protection
+35=External scale connection over protection
+36=EEPROM parameter error protection
+37=EEPROM check code error protection
+39=Emergency stop input error
+40=Absolute system down error protection
+41=Absolute counter over error protection
+42=Absolute overspeed error protection
+44=1 turn counter error protection absolute
+45=Absolute multi-turn counter error protection
+47=Absolute error protection status
+51=Homing abnormal
+52=Anomaly detection erroneous Z-phase
+54=Undefined data anomaly
+55=Prohibited anomaly detection
+58=Current position overflow abnormal
+59=Setup abnormal
+97=Control mode setting error protection
+
+[AeMinus-ALM_BIT-J]
+0=サーボアラーム
+2=CW駆動禁止異常
+3=CCW駆動禁止異常
+4=振動エラー検出
+7=リセット不可
+
+[AeMinus-ALM_BIT-E]
+0=Servo alarm
+2=CW driving ban abnormal
+3=CCW over-travel ban abnormal
+4=Vibration error detection
+7=Not be reset
+
+[Ae480-DATA_H-J]
+0=ファンモータ異常
+3=スケールアラーム
+4=リトライリミット回数エラー
+7=補正リトライエラー
+
+[Ae480-DATA_H-E]=
+0=Fan motor abnormality
+3=Scale alarm
+4=Retry limit number of error
+7=Retry error correction
+
+[Ae480-DATA_L-J]
+0=システム設定未完了
+1=原点復帰異常
+2=モータ脱調
+3=ドライバ加熱
+4=EMG入力
+5=過電流保護回路動作
+6=＋リミット検知
+7=－リミット検知
+
+[Ae480-DATA_L-E]
+0=System Setup Incomplete
+1=Homing abnormal
+2=Motor step-out
+3=Driver heating
+4=EMG input
+5=Overcurrent protection circuit operation
+6=+ Limit Detection
+7=- Limit Detection
+
+[AeDyna-DATA-J]
+1=メモリエラー
+5=インタフェースボードエラー
+9=バッテリアラーム
+10=データサムエラー
+11=データエラー
+20=ウォッチドッグエラー
+21=カーネルエラー
+30=エンコーダーエラー
+31=座標系異常A
+32=座標系異常B
+39=主電源異常
+40=パワーモジュールエラー
+41=スレーブドライバエラー
+42=オーバスピード
+43=オーバロード
+44=位置偏差過大
+50=サーボノットレディ
+51=位置指令差分値過大
+60=+方向ハードオーバトラベル
+61=-方向ハードオーバトラベル
+62=+方向ソフトオーバトラベル
+63=-方向ソフトオーバトラベル
+70=原点復帰異常
+71=データノットレディ
+72=タイムアウト
+73=演算不可
+80=非常停止
+100=実行不可
+101=操作異常
+110=デバイス競合
+111=不正デバイス
+120=指令翻訳不可
+121=指令フォーマット異常
+122=指令非存在
+130=不正パラメータ・モニタ番号
+131=データ範囲外
+140=登録未完了
+141=容量不足
+
+[AeDyna-DATA-E]
+1=Memory error
+5=Interface board error
+9=Battery alarm
+10=Sam error data
+11=Data error
+20=Watchdog error
+21=Kernel error
+30=Encoder error
+31=A coordinate system abnormality
+32=Coordinate system abnormal B
+39=Mains failure
+40=Power module error
+41=Slave driver error
+42=Overspeed
+43=Overload
+44=Excessive position deviation
+50=Servo not ready
+51=Position command difference value excessive
+60=+ Direction hardware over-travel
+61=- Direction hardware over-travel
+62=+ Direction software overtravel
+63=- Direction software over-travel
+70=Homing abnormal
+71=Data not ready
+72=Time-out
+73=Math not
+80=Emergency stop
+100=Non-executable
+101=Abnormal operation
+110=Device conflict
+111=Rogue device
+120=Directive non-translatable
+121=Instruction format abnormal
+122=Directive absence
+130=Incorrect parameter monitor number
+131=Data out of range
+140=Incomplete registration
+141=Capacity shortage

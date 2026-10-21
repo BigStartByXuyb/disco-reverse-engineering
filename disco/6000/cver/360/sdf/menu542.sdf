@@ -1,0 +1,105 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=MENU542.SDM
+INCLUDE=$INC_INIT_ONLY:1
+SSET SEL_DIR[1] $DEV_DIR
+%%0 ComClr
+%%2 DriveInit
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE  *02,*03,*04,*05,*06,*07,*08,*09,*10
+DISABLE *01
+
+ENABLE  *54,*55
+DISABLE *56
+DISABLE	ENT
+ENABLE	*81
+
+!
+!	俿倰倕倕倁倝倕倵仌俿倎倐俴倝倱倲
+!
+!	W: TreeView		恊ID,x,y,w,h,専嶕奐巒Dir,曐懚愭暥帤倁俵,font,昞帵崅偝,Command-List
+!	A: TabList		恊ID,x,y,w,h,撉崬Dir,撉崬僼傽僀儖,昞帵崁栚悢,曐懚暥帤倁俵,曐懚崁栚俶倧,Font,昞帵崅偝
+!
+!	捛壛僐儅儞僪丗READ_TABLIST 僞僽儕僗僩偺撪梕嵞昞帵
+!
+!	摦嶌愢柧:TreeView偼専嶕奐巒Dir埲壓偺偺僣儕乕傪嶌惉丄弶夞偼偙偺Dir傪曐懚愭VM傊擖傟丄僐儅儞僪傪婲摦丅
+!				摨偠偔丄僣儕乕偺僲乕僪傪慖戰偝傟傞偲丄偦偺僲乕僪偺僼儖僷僗傪曐懚愭VM傊偄傟丄僐儅儞僪傪婲摦丅
+!
+!			TabList偼撉崬傒愭Dir偵撉崬傒僼傽僀儖偑桳傟偽丄偦傟傪撉傒崬傒巜掕偝傟偨崁栚悢暘昞帵偡傞丅
+!				慖戰偝傟傞偲丄巜掕偝傟偨曐懚崁栚No偺僨乕僞傪愗傝弌偟丄恊偵僥僉僗僩偐儔儀儖偑巜掕偝傟偰偄傟偽丄
+!				偦偙偵昞帵偟傑偡丅
+!				VM_UPDATE偱巜掕VM傊偦偺僨乕僞傪曐懚偟傑偡丅
+!
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"僨僶僀僗 僨乕僞 僙乕僽     (5.4.2)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+?if SCMP $KIND_OF_OS WindowsXP
+^L01,^F01,1110,105, 135,  20,"External Unit",FONT1
+^T01,^L01,1110,125, 135,  25,$TEMP_DRIVE_DISP,S,10,*,2,,RYL,,
+?endif
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"切割参数保存     (5.4.2)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+?if SCMP $KIND_OF_OS WindowsXP
+^L01,^F01,1110,105, 135,  20,"外部設備",FONT1
+^T01,^L01,1110,125, 135,  25,$TEMP_DRIVE_DISP,S,10,*,2,,RYL,,
+?endif
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"ち澄把计玂     (5.4.2)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+?if SCMP $KIND_OF_OS WindowsXP
+^L01,^F01,1110,105, 135,  20,"场砞称",FONT1
+^T01,^L01,1110,125, 135,  25,$TEMP_DRIVE_DISP,S,10,*,2,,RYL,,
+?endif
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"叼官捞胶 单捞磐 技捞宏     (5.4.2)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+?if SCMP $KIND_OF_OS WindowsXP
+^L01,^F01,1110,105, 135,  20,"External Unit",FONT1
+^T01,^L01,1110,125, 135,  25,$TEMP_DRIVE_DISP,S,10,*,2,,RYL,,
+?endif
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Save Device Data     (5.4.2)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+?if SCMP $KIND_OF_OS WindowsXP
+^L01,^F01,1110,105, 135,  20,"External Unit",FONT1
+^T01,^L01,1110,125, 135,  25,$TEMP_DRIVE_DISP,S,10,*,2,,RYL,,
+?endif
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!^B11,^F02,872, 20,134, 70,"",FONT7,1211
+!^B12,^F02,872,100,134, 70,"",FONT7,1212
+!^B13,^F02,872,180,134, 70,"",FONT7,1213
+!^B14,^F02,872,260,134, 70,"",FONT7,1214
+!Enter
+!^B15,^F02,872,340,134, 70,"",FONT7,1215
+!Exit
+^B16,^F01,1118,596, 134,  70,"",FONT7,1216
+
+^T01,^F01,105, 80, 225,  30,TMP_SEL_DIR[1],S,,*,2,,RYL,,,FONT6
+
+^T02,^F01,375, 80, 595,  30,TMP_DEV_NO[1],S,,*,0,,,,,FONT6
+^W01,^F01, 105, 120, 260, 480,$ENV_DEV,SEL_DIR[1],FONT6,50,10,1810,1811,0,SSET SET_FILE_DIR "DIR",%%3 SetDir2 "HDDEV", READ_TABLIST
+^A01,^T02,375,120, 700, 480,SEL_DIR[1],"dev.lst",2,SELNAME,1,FONT6,50,2,20,20,10100,SSET SET_FILE_DIR "FILE"
+
+@FKEY
+^*54,%%0 ComClr,MENU MENU54.SDF
+!^ENT,UPDATE_VM,%%3 SelData D,%%2 R ,SSET PASS_GO MENU312.SDF,%%0 PassChk CHECK DEV && SSET DEVSDF1 $PRESENT_SDF,SSET DEVSDF2 $PRESENT_SDF,MENU $PASS_SDF
+
+^B16,=^*54
+!^B15,=^ENT
+
+@LOOP
+%%2 DriveScan
+
+@END

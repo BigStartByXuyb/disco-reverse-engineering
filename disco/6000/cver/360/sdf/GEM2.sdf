@@ -1,0 +1,137 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=GEM.SDM
+
+%%6 SetMinPanel
+SSET UPER_MENU_SDF MENU00.SDF
+SSET GEMMODE_PRIV GEM2.SDF
+
+NCMP #InitControlState[0] 2 && SSET tmpCST "Offline" || SSET tmpCST "Online"
+NCMP #OnlineSubState[0] 4 && SSET tmpOSST "Online/Local" || SSET tmpOSST "Online/Remote"
+NCMP #OnlineFailure[0] 1 && SSET tmpOLFL "Equipment Offline" || SSET tmpOLFL "Host Offline"
+NCMP #TimeFormat[0] 0 && SSET tmpTIME "12Byte: YYMMDDHHmmss" || SSET tmpTIME "16byte: YYYYMMDDHHmmsscc"
+NCMP #OfflineSubState[0] 1 && SSET tmpOFSST "Equipment Offline" || SSET tmpOFSSTx "Equipment Offline"
+NCMP #OfflineSubState[0] 2 && SSET tmpOFSST "Attempt Online" || SSET tmpOFSSTx "Equipment Offline"
+NCMP #OfflineSubState[0] 3 && SSET tmpOFSST "Host Offline" || SSET tmpOFSSTx "Equipment Offline"
+NCMP #Bypass_ReadID[0] 1 && SSET tmpByPassID "TRUE" || SSET tmpByPassID "FALSE"
+NCMP #AlarmIDOffset[0] 1 && SSET tmpAlarmOfs "ENABLE" || SSET tmpAlarmOfs "DISABLE"
+
+@MAIN
+DISABLE *01
+ENABLE  *02,*03,*04,*05,*06,*07,*08,*09,*10
+?if SCMP $OP_GEM300 YES
+ENABLE *10
+?else
+DISABLE *10
+?endif
+ENABLE *0B
+DISABLE *0A
+
+ENABLE	*13,*16
+DISABLE	*11,*12,*14,*15,*17,*18,*19,*20
+
+ENABLE  *54
+DISABLE *55,*56
+ENABLE ENT
+
+@FIELD
+!
+!	c•ûŒüF1005
+!	‰¡•ûŒüF508
+!
+^L00,,  5,  0, 1260,  40,"GEM parameter",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F02,,100, 60, 480, 100,"Communication state",
+^L01,^F02,115, 90, 230,  20,"Function",
+^C01,^L01,345, 80, 210, 200,InitCommState[0],N,,*,,25
+^D01,^C01,"ENABLE",1
+^D02,^C01,"DISABLE",2
+
+^L02,^L01,115,130, 280,  20,"Establish communication timeout",
+^T01,^L02,435,125,  70, 25,GEM_ESTTM[0],N,3,,1,,,,,
+^L03,^T01,510,130,  20,  20,"s",
+
+^F03,,100,165, 480,  95,"Transaction",
+
+^L04,^F03,115,195, 180,  20,"Send open max",
+^T02,^L04,345,190, 70, 25,GEM_OTSMAX[0],N,3,,1,,,,,
+^L05,^L04,115,230, 180,  20,"Receive open max",
+^T03,^L05,345,225, 70, 25,GEM_OTSRMAX[0],N,3,,1,,,,,
+
+^F04,,100,265, 480, 180,"Control state",
+
+^L06,^F04,115,295, 230,  20,"Initial state",
+^T04,^L06,345,290, 210,  25,tmpCST[0],S,,,1,,,,,
+
+^L07,^L06,115,335, 230,  20,"Online substate",
+^T05,^L07,345,330, 210,  25,tmpOSST[0],S,,,1,,,,,
+
+^L08,^L07,115,375, 230,  20,"Offline substate",
+^T06,^L08,345,370, 210, 25,tmpOFSST[0],S,,,1,,,,,
+
+^L09,^L08,115,415, 230,  20,"Online failure",
+^T07,^L09,345,410, 210, 25,tmpOLFL[0],S,,,1,,,,,
+
+^F05,,100,450, 480,  60,"TimeOut",
+^L10,^F05,115,480, 180, 20,"Conversation",
+^T08,^L10,345,475, 70, 25,GEM_TO_TC[0],N,3,,1,,,,,
+^L11,^T05,420,335,  20, 20,"s",
+
+!-------------------------------------------------------
+^F06,,610, 60, 480,  65,"Communication protocol type",
+^T05,^F06,855, 85,210, 25,Protocol[0],S,,,1,,,,,
+
+^F07,,610,130, 480, 260,"Option",
+^L12,^F07,625,160, 230,  20,"S1F13/S1F14 Senario",
+^T05,^L12,855,155,210, 25,COMM_SCENARIO[0],S,,,1,,,,,
+
+^L13,^L12,625,200, 160,  20,"Time format",
+^T05,^L13,785,195,280, 25,tmpTIME[0],S,,,1,,,,,
+
+^L14,^L13,625,240, 230,  20,"Time set(S2F17)",
+^T05,^L14,855,235, 210, 25,TimeSet[0],S,,,1,,,,,
+
+^L15,^L14,625,280, 150,  20,"Heart beat",
+^T16,^L15,855,275, 70, 25,HeartBeat[0],N,3,,1,,,,,
+^L16,^T16,930,280,  20,  20,"s",
+
+^L17,^L15,625,320, 230,  20,"S1F13 send at online",
+^T17,^L17,855,315, 210, 25,OnlineS1F13[0],S,,,1,,,,,
+
+^L18,^L17,625,360, 230,  20,"AlarmID Offset",
+^T05,^L18,855,355, 210, 25,tmpAlarmOfs[0],S,,,1,,,,,
+
+! _GEM300 >>
+!^F08,, 610, 355, 480, 180,"E87 option",
+!^L18,^F08, +15, +30, 230,  20,"E87 function use",
+!^T06,^L18, +230, -5,210, 25,E87_PASS[0],S,3,,1,,,,,
+
+!^L19,^L18,  +0, +40, 230,  20,"ID READ HW READY",
+!^T06,^L19, +230, -5,210, 25,IDREAD_PASS[0],S,3,,1,,,,,
+
+!^L20,^L19,  +0, +40, 230,  20,"Bypass ID READ",
+!^T06,^L20, +230, -5, 210, 25,tmpByPassID[0],S,3,,1,,,,,
+
+!^L21,^L20,  +0, +40, 230,  20,"SLOTMap HW READY",
+!^T06,^L21, +230, -5, 210, 25,SlotMap_PASS[0],S,3,,1,,,,,
+! _GEM300 <<
+
+
+!	^F09,, 867,   0, 143, 506,"",FONT4
+^B02,^F11,1118,518, 134,  70,"",,1215
+^B03,^F11,1118,596, 134,  70,"",,1216
+
+@FKEY
+^*54,MENU $GEM_PRIV
+?if SCMP $OP_IGEM YES
+^ENT,%%0 SecsParaSet,UPDATE_VM,%%1 DmWrite "$ENV_DATA GEM DAT $ENV_DDF GEM DDF",  DLLNORTN GEMini GEMini W COMM, SECS CONFIG, NCMP #InitCommState  2 && MENU GEM.SDF 
+?else
+^ENT,%%0 SecsParaSet,UPDATE_VM,%%1 DmWrite "$ENV_DATA GEM DAT $ENV_DDF GEM DDF",  DLLNORTN GEMini GEMini W COMM, NCMP #InitCommState  2 && MENU GEM.SDF 
+?endif
+
+^B02,=^ENT
+^B03,=^*54
+@END

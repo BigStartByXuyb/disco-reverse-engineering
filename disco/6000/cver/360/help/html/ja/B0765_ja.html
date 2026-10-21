@@ -1,0 +1,49 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>B0765: Z1軸ブレードのタイプが違います。デバイスデータを確認して下さい。<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>検出内容</h4></th>
+				<td width="500">カットするワークに対して正しいZ1軸ブレードが使用されていない（デバイスデータ2画面［3.1.2.2］とブレード交換画面［4.1］で設定されたブレード品種が異なる）</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>検出のタイミング</h4></th>
+				<td width="500">フルオートメーション、オートカット、およびセミオートカットのカット動作開始時</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>検出後の機械動作</h4></th>
+				<td width="500">カット動作を行えない</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>異常内容や<br/>確認箇所</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">こんなときは</th>
+							<th width="150">こんな理由で</th>
+							<th width="150">こうします</th>
+						</tr>
+						<tr>
+							<td rowspan="2">正しいブレードが装着されているのにエラーが発生する</td>
+							<td>デバイスデータ2画面［3.1.2.2］のブレード品種の設定ミス</td>
+							<td>設定値を修正する</td>
+						</tr>
+						<tr>
+							<td>ブレード交換画面［4.1］のブレード品種の設定ミス</td>
+							<td>設定値を修正する</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>エラー発生後の<br/>復帰手順</h4></th>
+				<td width="500">（1）アラームキャンセル<br/>（2）ブレードを交換</td>
+			</tr>
+		</table>
+	</body>
+</html>

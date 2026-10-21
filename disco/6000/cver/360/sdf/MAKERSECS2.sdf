@@ -1,0 +1,88 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=MAKERSECS2.SDM
+SSET UNIT MM
+%%0 ComClr
+
+INCLUDE=$INC_ALL_ENA:1
+INCLUDE=$INC_SDS_ENA:1
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE	*01
+DISABLE	*02,*03,*04,*05,*06,*07,*08,*09,*10
+
+ENABLE  *54,*55
+DISABLE *56
+ENABLE	ENT
+
+@FIELD.JAPANESE
+
+@FIELD
+
+@FIELD.COMMON
+
+^L00,,  5,  0, 1260,  40,"Maker data SECS/OPTION2",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!=============================================  LINE 1 =================================================
+!カセット置かれ/除かれたタイミングにイベント出すかどうか(T社の301、303)
+^K05,^F01,135, 80, 345,  20, " Cassette Load、Unload Event", CASSET_L_U_EVENT,N,1,0,
+!W_View.sdf、W_View_G.sdf カセットの表示左右交換、(GEM300　work番号のため ポート1はロアでworkno 1~30　ポート2はアッパーで31~60)  (_W_VIEW_L_R_SWAP)
+^K06,^F01,135,120, 520,  20, " Showing Position of Cassette Status Screen SWAP", OP_W_VIEW_L_R_SWAP,N,1,0,
+!GEM300 E87ダブルカセットで下段がポート1だから、画面上で上下変更 (_STATUS_U_D_SWAP)
+^K07,^F01,135,160, 435,  20, " CarrierID Status of MENU10 MENU13 SWAP", OP_STATUS_U_D_SWAP,N,1,0,
+!GEM300 アクセスモード変更禁止機能 (_ACCESS_NO_CHANGE)
+^K08,^F01,135,200, 375,  20, " GEM300 Access Mode Not Changable ", OP_ACCESS_NO_CHANGE,N,1,0,
+!GEM300 カセット交換ボタン (_GEM300_CASSET_EXCHANGE)
+^K09,^F01,135,240, 365,  20, " GEM300 Cassette Exchange Button", OP_CASSET_EXCHANGE,N,1,0,
+!GEM300 オートモードでもLOAD、UNLOAD Indicator有効 (_GEM300_AUTO_INDICATOR)
+^K10,^F01,135,280, 455,  20, " LOAD/UNLOAD Indicator Avail in Auto Mode", OP_AUTO_INDICATOR,N,1,0,
+!GEM300 予約キャンセル禁止仕様 (_GEM300_NO_CANCEL_AFTER_RESERVE)
+^K15,^F01,135,320, 285,  20, " No Cancel After Reserve", OP_NO_CANCEL_RSV,N,1,0,
+^K16,^F01,135,360, 375,  20, " No Cancel After Elevator Arrived", OP_NO_CANCEL_ARRIVE,N,1,0,
+^L40,^F04,135,400, 400,  20, "Command Wait Time after RFID read"
+^T17,^F01,500,395,  65,  25,WAIT_HOST_CMD_TIME,N,5,*,0,,RYL,GE=0,LE=5000,
+^L40,^F04,575,400,  45,  20,"msec",
+!GEM300 カセット交換時インジケータ点滅仕様 (_GEM300_CASSET_EXCHANGE_BLINK)
+^K17,^F01,135,440, 435,  20, " Indicator blink for cassette exchange", OP_BLINK_WHEN_EXCHG,N,1,0,
+
+!GEM300使用時 対象スロットがNoFrameだとエラーを出す (_GEM300_NOFRAME_ERR)
+^K18,^F01,135,480, 375,  20, " Error When Draw out without frame", OP_G300_NOFRAME_ERR,N,1,0,
+
+!S1F14と共に出るソフトバージョンをS/Nに (_S1F13_LASER_SPECIAL_FORMAT_SWITCH)
+^K19,^F01,135,520, 260,  20, " S1F14 softver use S/N", OP_S1F14_REPORT_SN,N,1,0,
+
+!=============================================  LINE 2 =================================================
+!誤操作防止機能パス (_GEM300_OPERATOR_ACCESS_LIMIT)
+!^K20,^F01,510, 40,260, 20, " Prevent Operation Mistake",OP_OPEMISS,N,1,0,
+
+!STS生成時の排他修正(_GEM300_STS_T3_TIMEOUT_TAISAKU)
+^K05,^F01,675,120, 345,  20, " STS Create Sema Timing Change", STS_SEMA_TIMING,N,1,0,
+
+!STS生成イベントをCJ Excuting後に(_GEM300_STS_T3_TIMEOUT_TAISAKU)
+^K06,^F01,675,160, 345,  20, " STS Create After CJ Excuting", STS_CREATE_AFTER_CJ,N,1,0,
+
+!GEM300 STS生成時の間隔設定 (_GEM300_STS_T3_TIMEOUT_TAISAKU)
+^L07,^F01,675,200, 200,  20," STS Create Period"
+^T07,^F01,870,195,  80,  25, STS_CREATE_PERIOD,N,5,*,0,,RYL,GE=0,LE=99999,
+^L07,^F01,960,205, 160,  20,"msec"
+
+!^K05,^F01, 510,480,200,20," DVPortNo Amihari",DV_PORTNO_AMI,N,1,0,FONT1
+
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+
+@FKEY
+
+^*54,MENU MAKER7.SDF
+!^ENT,NSET INITIALF 0,UPDATE_VM,%%1 DmWrite "$ENV_DATA MAKER DAT $ENV_DDF MAKER DDF",%%0 RunProc "Syoki XYZTNFCESVWU"
+^ENT,UPDATE_VM,%%1 DmWrite "$ENV_DATA MACHINE DAT $ENV_DDF MACHINE DDF",%%1 DmWrite "$ENV_DATA MAKER DAT $ENV_DDF MAKER DDF",%%1 DmWrite "$ENV_DATA GEM DAT $ENV_DDF GEM DDF",  DLLNORTN GEMini GEMini W COMM
+
+^B16,=^*54
+^B15,=^ENT
+@END

@@ -1,0 +1,74 @@
+;英語用　FONT設定ﾌｧｲﾙ
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;FontCSet(多言語対応で使用)
+FONTCSET[0] = 128
+FONTCSET[1] = 128
+FONTCSET[2] = 128
+FONTCSET[3] = 128
+FONTCSET[4] = 128
+FONTCSET[5] = 128
+FONTCSET[6] = 128
+FONTCSET[7] = 128
+FONTCSET[8] = 128
+FONTCSET[9] = 128
+FONTCSET[10] = 128
+FONTCSET[11] = 128
+FONTCSET[12] = 128
+FONTCSET[13] = 128
+FONTCSET[14] = 128
+FONTCSET[15] = 128
+FONTCSET[19] = 128
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;DefFontCSet(多言語対応で使用)
+DEFFONTCSET = 128
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;FONT名
+FONTNAME[0] =  "Meiryo"
+FONTNAME[1] =  "Meiryo"
+FONTNAME[2] =  "Meiryo"
+FONTNAME[3] =  "Meiryo"
+FONTNAME[4] =  "Meiryo"
+FONTNAME[5] =  "Meiryo"
+FONTNAME[6] =  "Meiryo"
+FONTNAME[7] =  "Meiryo"
+FONTNAME[8] =  "Meiryo"
+FONTNAME[9] =  "Meiryo"
+FONTNAME[10] = "Meiryo"
+FONTNAME[11] = "Meiryo"
+FONTNAME[12] = "Meiryo"
+FONTNAME[13] = "Meiryo"
+;sensorの文字
+FONTNAME[14] = "MS Gothic"
+FONTNAME[15] = "Meiryo"
+FONTNAME[19] = "MS Gothic"
+
+;
+;基本的に言語によって変更するのはここまでです。
+;ここから下はなるべく変更しないでください。
+;
+;;;;;;;;;;;;;;;;;;     0,   1,   2,   3,   4,   5,   6,  7,   8,    9,  10,  11,  12,  13,  14,  15, 16, 17, 18, 19
+;;FONT SIZE
+FONTSIZE[20]	= {   10,   9,   8,  14,  16,  10,  12,  16,  14,  12,   7,  32,  11,   9,  12,  10,  0,  0,  0,  9 }
+;;FONT 文字の太さ
+FONTWEIGHT[20]	= { 1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,  0,  0,  0,1000 }
+;;FONT ｲﾀﾘｯｸを使うかどうか　1で使用
+FONTITARIC[20]	= {     0,   0,   0,  0,   0,   1,   0,   1,   1,   1,   0,   0,   0,   0,   0,   0,  0,  0,  0,  0 }
+
+DEFFONTNAME =  "Meiryo"
+DEFFONTSIZE[0]	= { 10 }
+DEFFONTWEIGHT[0]= { 500 }
+DEFFONTITARIC[0]= { 0}
+
+;;;;;;;;;;;;;;;;;
+;; FONT自動計算名
+;;;;;;;;;;;;;;;;;
+
+FONT_AUTO_NAME[0] = "FONT_AUTO"
+FONT_AUTO_NAME[1] = "FONT_AUTO_SDS_DEV"
+
+;;;;;;;;;;;;;;;;;
+;; FONT使用INDEX設定
+;;;;;;;;;;;;;;;;;
+
+;； 優先順でならべる 
+FONT_AUTO[4] = { 3, 0, 1, 2 }
+FONT_AUTO_SDS_DEV[4] = { 12, 0, 1 ,2 }
+

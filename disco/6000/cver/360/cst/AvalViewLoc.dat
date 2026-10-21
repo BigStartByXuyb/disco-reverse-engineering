@@ -1,0 +1,440 @@
+﻿アナログビューア
+AvalView
+模擬瀏覽器
+模拟浏览器
+아날로그 뷰어
+設定
+Setting
+設定
+設定
+설정
+非表示
+None
+隱藏
+隐藏
+숨기기
+時刻:　
+Time: 
+時間: 
+时间: 
+시간 : 
+測定値:
+Value:
+測量值:
+测量值:
+측정치:
+下限=
+Lo=
+下限=
+下限=
+하한 =
+上限=
+Hi=
+上限=
+上限=
+상한 =
+しきい値=
+TH=
+閾值=
+阈值=
+임계 값 =
+指定の日時にジャンプ
+Jump to date
+跳轉到指定的日期和時間
+跳转到指定的日期和时间
+지정된 날짜 및 시간에 점프
+年
+Year
+年
+年
+년
+月
+Month
+月
+月
+달
+日
+Day
+日
+日
+일
+時
+Hour
+點
+点
+간
+分
+Minute
+分
+分
+분
+秒
+Second
+秒
+秒
+초
+保存形式：
+Save format:
+Save format:
+Save format:
+Save format:
+CSVファイル
+CSV file
+CSV file
+CSV file
+CSV file
+画像ファイル
+Image file
+Image file
+Image file
+Image file
+処理中...
+Processing...
+處理中...
+处理中...
+처리 중 ...
+USBメモリの接続を確認してください。
+Please check the connection of the USB memory.
+請檢查USB存儲器的連接。
+请检查USB存储器的连接。
+USB 메모리의 연결을 확인하십시오.
+ファイルに保存できませんでした。
+Could not save the file.
+我沒有保存該文件。
+我没有保存该文件。
+파일에 저장할 수 없습니다.
+ファイルを保存しました。
+File saving has finished.
+我成功保存該文件。
+我成功保存该文件。
+파일을 저장했습니다.
+時刻
+Time
+時間
+时间
+시간
+USBメモリに保存
+Save to the USB memory
+並保存到USB存儲器
+并保存到USB存储器
+USB 메모리에 저장
+メインエアー圧力
+Main air
+主空氣壓力
+主空气压力
+메인 에어 압력
+クリーンエアー圧力
+Clean air Pressure
+清新的空氣壓力
+清新的空气压力
+클린 에어 압력
+純水圧力
+Water Pressure
+純淨水的壓力
+纯净水的压力
+순수 압력
+Ｃ／Ｔワークバキューム圧力
+C/T Work Vacuum
+C / T的工件真空壓力
+C / T的工件真空压力
+C / T 워크 진공 압력
+Ｓ／Ｔワークバキューム圧力
+S/T Work Vacuum
+S / T的工件真空壓力
+S / T的工件真空压力
+S / T 워크 진공 압력
+高圧ポンプ圧力
+High Pressure Pump
+高壓泵的壓力
+高压泵的压力
+고압 펌프 압력
+Ｃ／Ｔテーブルバキューム圧力
+C/T Table Vacuum
+Ｃ／Ｔ台真空壓力
+Ｃ／Ｔ台真空压力
+C / T 테이블 진공 압력
+Ｕｐｐｅｒアームバキューム圧力
+Upper Arm Vacuum
+上臂真空壓力
+上臂真空压力
+Upper 암 진공 압력
+Ｌｏｗｅｒアームバキューム圧力
+Lower Arm Vacuum
+下臂真空壓力
+下臂真空压力
+Lower 암 진공 압력
+１軸ＢＢＤ
+BBD Level Z1
+1軸ＢＢＤ
+1轴ＢＢＤ
+1 축 BBD
+２軸ＢＢＤ
+BBD Level Z2
+2軸ＢＢＤ
+2轴ＢＢＤ
+2 축 BBD
+１軸スピンドル電流値
+Spindle Current Z1
+1軸主軸電流值
+1轴主轴电流值
+1 축 스핀들 전류 값
+１軸スピンドル回転数
+Spindle Rev. Z1
+1軸主軸轉速
+1轴主轴转速
+1 축 스핀들 회전 수
+２軸スピンドル電流値
+Spindle Current Z2
+2軸主軸電流值
+2轴主轴电流值
+2 축 스핀들 전류 값
+２軸スピンドル回転数
+Spindle Rev. Z2
+2軸旋轉速度
+2轴旋转速度
+2 축 스핀들 회전 수
+１軸ＮＣＳ透過量
+NCS Level Z1
+1軸NCS滲透量
+1轴NCS渗透量
+1 축 NCS 투과량
+２軸ＮＣＳ透過量
+NCS Level Z2
+2軸NCS滲透量
+2轴NCS传输量
+2 축 NCS 투과량
+１軸ブレード切削水流量
+Blade Z1
+1軸刀片切割水流量
+1轴刀片切割水流量
+1 축 블레이드 절삭 수 유량
+１軸シャワー切削水流量
+Shower Z1
+1淋浴軸切削水流量
+1淋浴轴切削水流量
+1 축 샤워 절삭 수 유량
+１軸スプレー切削水流量
+Spray Z1
+1軸切割噴淋水流量
+1轴切割喷淋水流量
+1 축 스프레이 절삭 수 유량
+２軸ブレード切削水流量
+Blade Z2
+2軸刀片切削水流速
+2轴刀片切削水流速
+2 축 블레이드 절삭 수 유량
+２軸シャワー切削水流量
+Shower Z2
+2軸切割淋浴水流量
+2轴切割淋浴水流量
+2 축 샤워 절삭 수 유량
+２軸スプレー切削水流量
+Spray Z2
+2軸切割噴淋水流量
+2轴切割喷淋水流量
+2 축 스프레이 절삭 수 유량
+スピンドルホルダアッパー温度
+Holder Upper Temp
+主軸支架上的溫度
+主轴支架上的温度
+스핀들 홀더 어퍼 온도
+スピンドルホルダロワー温度
+Holder Lower Temp
+主軸座下的溫度
+主轴座下的温度
+스핀들 홀더 로워 온도
+１軸ＮＣＳスタンド温度
+NCS Z1 Temp
+1軸NCS站下溫度
+1轴NCS站下温度
+1 축 NCS 스탠드 온도
+２軸ＮＣＳスタンド温度
+NCS Z2 Temp
+2軸NCS站下溫度
+2轴NCS站下温度
+2 축 NCS 스탠드 온도
+コラム右温度
+Column Temp
+右列溫
+右列温
+칼럼 오른쪽 온도
+Ｃ／Ｔベース温度
+Table Base Temp
+C/T的基準溫度
+C/T的基准温度
+C / T 기반 온도
+θ軸ベース温度
+Theta Base Temp
+θ軸基準溫度
+θ轴基础体温
+θ 축베이스 온도
+切削水温度
+Cutting Water Temp
+切割水溫度
+切割水温度
+절삭 물 온도
+洗浄部２流体Ｎ２圧力
+Atomizing Nozzle  Clean air Press.(S/T)
+清洗第2流體N2壓力
+清洗第2流体N2压力
+세척 부 2 유체 N2 압력
+ＵＶアナログセンサ１
+UV Irradiance 1
+紫外線模擬傳感器1
+紫外线模拟传感器1
+UV 아날로그 센서 1
+ＵＶアナログセンサ２
+UV Irradiance 2
+紫外線模擬傳感器2
+紫外线模拟传感器2
+UV 아날로그 센서 2
+ＵＶアナログセンサ３
+UV Irradiance 3
+紫外線模擬傳感器3
+紫外线模拟传感器3
+UV 아날로그 센서 3
+ＵＶアナログセンサ４
+UV Irradiance 4
+紫外線模擬傳感器4
+紫外线模拟传感器4
+UV 아날로그 센서 4
+ＵＶアナログセンサ５
+UV Irradiance 5
+紫外線模擬傳感器5
+紫外线模拟传感器5
+UV 아날로그 센서 5
+ＵＶアナログセンサ６
+UV Irradiance 6
+紫外線模擬傳感器6
+紫外线模拟传感器6
+UV 아날로그 센서 6
+ＵＶアナログセンサ７
+UV Irradiance 7
+紫外線模擬傳感器7
+紫外线模拟传感器7
+UV 아날로그 센서 7
+ＵＶアナログセンサ８
+UV Irradiance 8
+紫外線模擬傳感器8
+紫外线模拟传感器8
+UV 아날로그 센서 8
+ＵＶアナログセンサ９
+UV Irradiance 9
+紫外線模擬傳感器9
+紫外线模拟传感器9
+UV 아날로그 센서 9
+ＵＶアナログセンサ１０
+UV Irradiance 10
+紫外線模擬傳感器10
+紫外线模拟传感器10
+UV 아날로그 센서 10
+ＣＯ２インジェクタ総流量
+CO2inj. TotalFlow
+噴油器的CO2總流量
+喷油器的CO2总流量
+CO2 인젝터 총 유량
+ＣＯ２インジェクタ比抵抗値
+CO2inj. Resistivity
+CO2注入器電阻
+CO2注入器电阻
+CO2 인젝터 비저항 값
+ＳＣインジェクタ導電率
+SC Inj. Conduct.
+SC噴油器電導率
+SC喷油器电导率
+SC 인젝터 전도성
+冷却水温度
+Cooling Water Temp.
+冷卻液溫度
+冷却液温度
+냉각수 온도
+切削水温度２
+Cutting WaterTemp
+切削水溫度2
+切削水温度2
+절삭 물 온도 2
+環境温度
+Env. Temp
+環境溫度
+环境温度
+환경 온도
+１軸スピンドル温度
+Spindle Z1 temp. Z1
+1軸主軸溫度
+1轴主轴温度
+1 축 스핀들 온도
+２軸スピンドル温度
+Spindle Z2 temp. Z2
+2軸主軸溫度
+2轴主轴温度
+2 축 스핀들 온도
+U/A バキューム圧力(Bernoulli)
+U/A VAC(Bernoulli)
+U/A 真空壓力(Bernoulli)
+U/A 真空压力(Bernoulli)
+U/A 진공 압력(Bernoulli)
+L/A バキューム圧力(Bernoulli)
+L/A Vac(Bernoulli)
+L/A 真空壓力(Bernoulli)
+L/A 真空压力(Bernoulli)
+L/A 진공 압력(Bernoulli)
+ロボットピックバキューム圧力
+Pick Work vacuum
+機械手取物器真空壓力
+机械手取物器真空压力
+로봇 피크의 진공 압력
+P/T ワークバキューム圧力
+P/T Work vacuum
+P/T 工件真空壓力
+P/T 工件真空压力
+P/T 워크 진공 압력
+オリフラセンサー 8inch
+Orifla Sensor 8
+方向識別標記 8inch
+方向识别标记 8inch
+오리프라센서 8inch
+オリフラセンサー 12inch
+Orifla Sensor 12
+方向識別標記 12inch
+方向识别标记 12inch
+오리프라센서 12inch
+サブC/Tバキューム圧力
+Sub C/T vacuum
+Sub C/T 真空壓力
+Sub C/T 真空压力
+Sub C/T 진공 압력
+フープオープナードア
+FoupDoor
+FOUP開關器的門
+FOUP开关器的门
+후프 오프너의 도어
+１軸 サブ C/T バキューム圧力
+Sub C/T Vacuum Z1
+1軸 Sub C/T 真空壓力
+1轴 Sub C/T 真空压力
+1 축 Sub C/T 진공 압력
+２軸 サブ C/T バキューム圧力
+Sub C/T Vacuum Z2
+2軸 Sub C/T 真空壓力
+2轴 Sub C/T 真空压力
+2 축 Sub C/T 진공 압력
+グラフ表示期間
+Graph time span
+圖表時間跨度
+图表时间跨度
+그래프 시간 범위
+変更しない
+not change
+它沒有改變
+它没有改变
+변경하지 않음
+(*) の設定はスクロールしません。
+(*) settings does not scroll.
+(*) 設置不滾動。
+(*) 设置不滚动。
+(*) 설정이 스크롤되지 않습니다.
+キャンセルされました。
+Canceled.
+取消。
+取消。
+취소.

@@ -1,0 +1,111 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=UVLEDMENT1.SDM
+
+%%6 SetMinPanel
+
+NSET COVER_PASS 1
+SSET UNIT $UNIT_MODE
+%%0 RunCmd "UVLED MOVEUPOS /M",
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE	*01,*02,*03,*04,*05,*06,*07,*09,*10
+ENABLE *DEV_OPEN
+ENABLE	*12,*13,*16
+DISABLE	*08,*11,*14,*15,*17,*18,*19
+
+ENABLE	*20,*21,*22,*23,*24,*25,*26,*27,*28
+ENABLE	*31,*32,*33,*34,*35,*36,*39,*40
+ENABLE	*41,*42,*43,*44
+DISABLE *29,*30,*37,*38
+
+ENABLE	*54,*55,*56
+ENABLE	ENT
+
+@FIELD.JAPANESE
+!^F01,    , 5, 0,1005,508,"Lighting Adjustment",FONT4
+
+^L00,    ,  5,  0,1260,  40,"U V 設 定     (6.10.4.6)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^F02,    ,100, 75, 410, 100,"詳細設定",FONT3
+^L02,^F02,120,110, 200,  25,"照度閾値"
+^L03,^L02,465,110,  45,  25,"％"
+^L04,^L02,120,140, 200,  25,"N2パージ待機時間"
+^L05,^L04,465,140,  45,  25,"sec"
+
+^F03,^F02,100,190, 410, 160,"照度  (UV参考値)",FONT3
+^L07,^F03,120,245, 200,  25,"現在　照度",
+^L08,^L07,120,280, 200,  25,"調整時照度",
+^L09,^L08,120,315, 200,  25,"初期値照度",
+
+^L11,^L07,475,245,  45,  25,"％",
+^L12,^L08,475,280,  45,  25,"％",
+^L13,^L09,475,315,  45,  25,"％",
+
+^L10,^F03,365,220, 160,  25,"実出力値",
+
+!	@FIELD.S_CHINESE
+!	@FIELD.T_CHINESE
+!	@FIELD.KOREAN
+
+@FIELD
+^L00,    ,  5,  0,1260,  40,"UV Settings (6.10.4.6)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!"詳細設定"
+^F02,    ,100, 75, 410, 100,"  Advanced Settings  ",FONT3
+^L02,^F02,120,110, 200,  25,"Illuminance threshold"
+^L03,^L02,465,110,  45,  25,"%"
+^L04,^L02,120,140, 200,  25,"N2 purge standby time"
+^L05,^L04,465,140,  45,  25,"sec"
+
+!"照度  (UV参考値)"
+^F03,^F02,100,190, 410, 160,"Illuminance  (UV Reference Value)",FONT3
+^L07,^F03,120,245, 200,  25,"Current illuminance",
+^L08,^L07,120,280, 200,  25,"Adjustment illuminance",
+^L09,^L08,120,315, 200,  25,"Initial illuminance",
+
+^L11,^L07,475,245,  45,  25,"%",
+^L12,^L08,475,280,  45,  25,"%",
+^L13,^L09,475,315,  45,  25,"%",
+
+^L10,^F03,365,220, 160,  25,"Actual output",
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^B15,1118,596, 134,  70,"",FONT7,1216
+!右側バー
+^B11,^B15,1118, 50, 134,  70,"",FONT7,1211
+
+!"詳細設定"
+^T01,^L02,365,105,  85,  25,ILLUMI_THRESHOLD,N,3,*   ,,,RYL,,,   !UV_THRESHLD = AVAL_THRES_L[34]と基本同じ?
+^T02,^L04,365,135,  85,  25,N2_INTERVAL     ,N, ,1000,,,RYL,,,
+
+!"照度  (UV参考値)"
+!実出力値
+^T10,^L07,365,240,  95,  25,UVLED_NOW_ILLUMI[  2],N,8.2,*,2,,RYL,GE=0,,
+^T11,^L08,365,275,  95,  25,UVLED_STD_ILLUMI[  2],N,8.2,*,2,,RYL,GE=0,,
+^T12,^L09,365,310,  95,  25,UVLED_FIRST_ILLUMI[2],N,8.2,*,2,,RYL,GE=0,,
+
+@FKEY
+
+!ON/OFF
+^*56, %%0 Err, %%0 RunCmd "UVLED TEST_CHECK" !この画面でのSTARTは、現在のVF値が前回調光時と比べて、どれほど変化したかを確認する機能
+^*54, %%0 Err, %%0 RunCmd "UVLED SETSTD 1", MENU UVLEDMent.SDF
+^ENT, UPDATE_VM, %%1 DmWrite "$ENV_DATA MACHINE DAT $ENV_DDF MACHINE DDF"
+
+^B11,=^*56
+^B16,=^*54
+^B15,=^ENT
+
+@LOOP
+DISP_BTN
+!%%0 RunProc "UVLED GETPDATA"
+
+@END

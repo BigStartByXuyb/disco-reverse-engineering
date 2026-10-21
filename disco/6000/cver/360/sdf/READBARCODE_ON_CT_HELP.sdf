@@ -1,0 +1,45 @@
+! Created with toSDsfm(ver.1.00)
+! _PB_BC >>>>> New File
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+%%5 CmdToIPU "DISPLAY -1",%%5 CmdToIPU "wndset hide"
+
+@MAIN
+DISABLE *0A,*0B
+DISABLE *01,*02,*03,*04,*05,*06,*07,*08,*09,*10
+ENABLE	*16
+ENABLE *DEV_OPEN
+DISABLE	*11,*12,*13,*14,*15,*17,*18,*19,*20
+
+DISABLE *21,*22,*23,*24,*25,*26,*27,*28,*29,*30
+DISABLE *31,*32,*33,*34,*35,*36,*37,*38,*39,*40
+DISABLE	*41,*42,*43,*44
+
+ENABLE  *54
+DISABLE *55,*56
+DISABLE ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0, 1100,  40,"コンディショニングボード設置方向",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,120, 90, 975,  20,"コンディショニングボードは下図の通り、ロード方向に上辺が向くように設置してください。"
+
+@FIELD
+^L00,,  5,  0, 1100,  40,"Conditioning Board Orientation",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L02,^F01,120, 70, 850,  20,"Place the conditioning board as seen below."
+^L03,^F01,120,100, 850,  20,"The top of the board should be towards the load direction."
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^I01,^F01,400,130,   0,   3,"C:\disco\6000\CVER\360\img\PB_Direction_CT_6361.bmp"
+
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+@FKEY
+^*54,MENU READBARCODE_ON_CT.SDF
+^B16,=^*54
+
+@END

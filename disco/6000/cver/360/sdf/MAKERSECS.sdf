@@ -1,0 +1,112 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=MAKERSECS.SDM
+SSET UNIT MM
+%%0 ComClr
+
+INCLUDE=$INC_ALL_ENA:1
+INCLUDE=$INC_SDS_ENA:1
+
+@MAIN
+ENABLE	*02,
+DISABLE	*01,*03,*04,*05,*06,*07,*08,*09,*10
+DISABLE *0A,*0B
+
+ENABLE  *54,*55
+DISABLE *56
+ENABLE	ENT
+
+@FIELD.JAPANESE
+! ━━━━━━━━━━ JAPANESE ━━━━━━━━━━
+^F01,^F01,105, 60, 475, 120,"RFID特殊仕様"
+! UMC
+^K01,^F01,115, 90, 365,  20," RFIDスペース削除",BCR_TRIMSPACE,N,1,0,FONT1
+
+^F02,^F01,105,190, 475, 120,"OHT特殊仕様"
+! STD OHT不正信号検出
+^K02,^F02,115,220, 345,  20," OHT不正信号検出",OHT_SIGCHK,N,1,0,FONT1,3
+
+^F03,^F01,105,320, 475, 120,"CJ/PJ特殊仕様"
+! CJPJ削除タイミングユーザー設定機能
+^K03,^F03,115,350, 345,  20," CJ/PJ削除タイミングユーザー設定機能",FlexJobDelete,S,"ENABLE","DISABLE",FONT1
+
+^F04,^F01,105,450, 475,  70,"2ポート用"
+! OHT TP3にpresence,placementのロジック監視
+^K04,^F04,115,480, 455,  20, " ポート毎にエラーコード変更",OP_FOUP_LOGIC,N,1,0,FONT1
+! E84搬送時、VALIDが立って入ればｱﾗｰﾑｸﾘｱできないようにする
+!^K14,^F01, 40,470,400, 20, " OHT Valid Alarm",OP_VALID_ALARM,N,1,0,FONT1,,1
+
+^F05,^F01,600, 60, 475, 120,"イベント関連特殊仕様"
+! STD? ｲﾍﾞﾝﾄ送信順序
+^L01,^F05,610, 90, 205,  20,"CJ終了時イベント送信順序",FONT1
+^L02,^L01,680,110, 100,  20,"",FONT1
+^C01,^L01,820, 85, 240, 100,CompleteSequence,S,,*,,25
+^D01,^C01,"CarrierBeforeCJ"
+^D02,^C01,"CJBeforeCarrier"
+
+^F07,^F01,600,380, 475, 140,"クランプ特殊仕様"
+^L06,^F07,610,410, 345,  20,"Host Releaseが有効でもアンドックする",FONT1
+^C02,^L06,960,405, 110, 100,UndockByCancel,N,,*,FONT1,25,,1
+^D01,^C02,"NO",0
+^D02,^C02,"YES",1
+
+@FIELD
+! ━━━━━━━━━━ CHINESE  ━━━━━━━━━━
+! ━━━━━━━━━━ ENGLISH  ━━━━━━━━━━
+^F01,^F01,105, 60, 475, 120,"RFID special specifications"
+! UMC
+^K01,^F01,115, 90, 365,  20," RFID Trim Space",BCR_TRIMSPACE,N,1,0,FONT1
+
+^F02,^F01,105,190, 475, 120,"OHT special specifications"
+! STD OHT不正信号検出
+^K02,^F02,115,220, 345,  20," OHT Signal Check",OHT_SIGCHK,N,1,0,FONT1,3
+
+^F03,^F01,105,320, 475, 120,"CJ/PJ special specifications"
+! CJPJ削除タイミングユーザー設定機能
+^K03,^F03,115,350, 345,  20," Flex deleting Job",FlexJobDelete,S,"ENABLE","DISABLE",FONT1
+
+^F04,^F01,105,450, 475,  70,"2port setting"
+! OHT TP3にpresence,placementのロジック監視
+^K04,^F04,115,480, 455,  20," OHT Foup Logic",OP_FOUP_LOGIC,N,1,0,FONT1
+! E84搬送時、VALIDが立って入ればｱﾗｰﾑｸﾘｱできないようにする
+!^K14,^F01, 40,470,400, 20, " OHT Valid Alarm",OP_VALID_ALARM,N,1,0,FONT1,,1
+
+^F05,^F01,600, 60, 475, 120,"Event special specifications"
+! STD? ｲﾍﾞﾝﾄ送信順序
+^L01,^F05,610, 90, 205,  20,"CJ complete event",FONT1
+^L02,^L01,680,110, 100,  20,"send timing",FONT1
+^C01,^L01,820, 85, 240, 100,CompleteSequence,S,,*,,25
+^D01,^C01,"CarrierBeforeCJ"
+^D02,^C01,"CJBeforeCarrier"
+
+^F07,^F01,600,380, 475, 140,"Clamp special specifications"
+^L06,^F07,610,410, 345,  20,"Undock By Cancel",FONT1
+^C02,^L06,960,405, 110, 100,UndockByCancel,N,,*,FONT1,25,,1
+^D01,^C02,"NO",0
+^D02,^C02,"YES",1
+
+@FIELD.COMMON
+! ━━━━━━━━━━ COMMON   ━━━━━━━━━━
+^L00,,  5,  0, 1260,  40,"Maker data SECS/OPTION",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+
+@FKEY
+! ━━━━━━━━━━ FKEY     ━━━━━━━━━━
+^*54,MENU MAKER7.SDF
+!^ENT,NSET INITIALF 0,UPDATE_VM,%%1 DmWrite "$ENV_DATA MAKER DAT $ENV_DDF MAKER DDF",%%0 RunProc "Syoki XYZTNFCESVWU"
+^ENT,UPDATE_VM,%%1 DmWrite "$ENV_DATA MAKER DAT $ENV_DDF MAKER DDF",%%1 DmWrite "$ENV_DATA GEM DAT $ENV_DDF GEM DDF",  DLLNORTN GEMini GEMini W COMM
+
+
+^B16,=^*54
+^B15,=^ENT
+
+
+@END

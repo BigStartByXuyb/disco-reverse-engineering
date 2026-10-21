@@ -1,0 +1,94 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=MENUKEY
+!
+!ボタンのみ記述する事
+!
+!	＜制限＞
+!	ボタン  ：１０
+!	フレーム：１
+!
+@FIELD
+^L1,,   5,  1, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L2,,   5,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L3,,1105,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L4,,1265,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L5,,   5,170, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+
+!Align Data,F1
+^B01,^F01,  58,  15, 134,  70,"",FONT7,20350,1001
+!F2
+^B02,^F01, 228,  15, 134,  70,"",FONT7,
+!Special Data,F3
+^B03,^F01, 398,  15, 134,  70,"",FONT7,20970,1003
+!F4
+^B04,^F01, 568,  15, 134,  70,"",FONT7,
+!F5
+^B05,^F01, 738,  15, 134,  70,"",FONT7,
+!SP1
+^B101,^F1, 908,  15, 134,  70,"",FONT7,32429,32425
+!CP Alignment,F6
+?if SCMP $OP_CP_ALI YES
+^B06,^F01,  58,  90, 134,  70,"",FONT7,25372,1006
+?else
+^B06,^F01,  58,  90, 134,  70,"",FONT7,
+?endif
+!F7
+^B07,^F01, 228,  90, 134,  70,"",FONT7,
+!F8
+^B08,^F01, 398,  90, 134,  70,"",FONT7,
+!F9
+^B09,^F01, 568,  90, 134,  70,"",FONT7,
+!Measure,F10
+^B10,^F01, 738,  90, 134,  70,"",FONT7,20600,1010
+!User SP,SP2
+^B102,^F1, 908,  90, 134,  70,"",FONT7,21490,32426
+
+
+! ここに追加ボタン
+!
+!  該当ボタンの処理を記述
+!
+@FKEY
+! ＾B101,^B102ボタンは　^B101,=^*0A,^B102,=^*0B で定義
+
+^*01,MENU MENU313.SDF
+^*02,
+^*03,SCMP $ALI_MODE:0 SPECIAL && MENU MENU3133.SDF || NSET COMMENT 98
+^*04,
+^*05,
+^*0A,%%0 SwitchSdfSearch MENU313_OP "NEXT_SDF" "OPSP_RETURN_SDF", MENU $NEXT_SDF
+?if SCMP $OP_CP_ALI YES
+^*06,SSET $CP_ALI_DATA_CH "MAC" ,%%0 GetContourParamH "0 CP_ALI_DATA_CH" ,SSET PREV_CPA_SDF MENU312.SDF,MENU MENU3136.SDF
+?else
+^*06,
+?endif
+^*07,
+^*08,
+^*09,
+^*10,%%0 ComClr,%%0 S_CLASS_CHK MENU52.SDF,%%0 MeasureChk,%%0 VacCheck 0,SSET ME_SDF $PRESENT_SDF,%%0 WMAuto "ManuAli MANUSTART",NSET MEASUREF 2,%%0 WMAuto "LIGHT NOW",MENU MENU52.SDF
+^*0B,%%0 SwitchSdfSearch MENU313_SP "NEXT_SDF" "OPSP_RETURN_SDF", MENU $NEXT_SDF
+
+^B01,=^*01
+^B02,=^*02
+^B03,=^*03
+^B04,=^*04
+^B05,=^*05
+^B101,=^*0A
+^B06,=^*06
+^B07,=^*07
+^B08,=^*08
+^B09,=^*09
+^B10,=^*10
+^B102,=^*0B
+
+!Measureから帰ってきた時対策
+^*31,%%0 JogKey "INDEX T+I"
+^*32,%%0 JogKey "INDEX T-I"
+^*33,%%0 JogKey "INDEX X+I"
+^*34,%%0 JogKey "INDEX X-I"
+^*35,%%0 JogKey "INDEX Y-I"
+^*36,%%0 JogKey "INDEX Y+I"
+
+@END
+

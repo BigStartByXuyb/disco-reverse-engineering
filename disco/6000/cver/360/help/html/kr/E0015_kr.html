@@ -1,0 +1,54 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>E0015: 워터케이스 오버플로우 입니다.<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>검출내용</h4></th>
+				<td width="500">워터케이스 내의 수위가 규정 수위를 넘어 오버블로 센서에 신호가 입력되면 에러가 발생한다.</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>검출 타이밍</h4></th>
+				<td width="500">절삭수 ON, 또는 스피너 세정 동작 시</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>검출 후 기계동작</h4></th>
+				<td width="500">Z축은 업 엔드까지 물러난 후 스핀들은 회전 정지. X,Y,θ축의 구동은 즉각 정지. 절삭수는 정지.</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>이상 내용이나<br/>확인 사항</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">이럴 때는</th>
+							<th width="150">이런 이유로</th>
+							<th width="150">이렇게 합니다</th>
+						</tr>
+						<tr>
+							<td>워터케이스 내의 배수 상태가 나쁜다</td>
+							<td>배수구의 여과기 망이 막혀 있다</td>
+							<td>여과기 망을 청소한다</td>
+						</tr>
+						<tr>
+							<td rowspan="2">워터케이스 내의 수위는 규정을 넘지 않았는데 에러가 발생한다</td>
+							<td>오버블로센서 불량</td>
+							<td>센서 교환</td>
+						</tr>
+						<tr>
+							<td>오버블로센서 라인 절단</td>
+							<td>폐사 서비스 부문에 연락.</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>에러 발생 후<br/>복귀 순서</h4></th>
+				<td width="500">(1)알람 캔슬<br/>(2)워터케이스 내의 여과기 망을 청소한다<br/>(3)절삭수만 ON으로 하고,배수 상태 확인<br/>(4)『START』버튼으로 속행 또는『EXIT』버튼으로 작업을 중지한다</td>
+			</tr>
+		</table>
+	</body>
+</html>

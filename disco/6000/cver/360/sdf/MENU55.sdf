@@ -1,0 +1,269 @@
+! Created with toSDsfm(ver.1.00)
+! _ALI_CSP 捛壛
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=MENU55.SDM
+INCLUDE=$INC_INDEX_THETA_ENA:1
+INCLUDE=$INC_INDEX_JOG_ENA:1
+INCLUDE=$INC_INDEX_CST_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+
+%%6 SetMinPanel
+%%0 WMAuto "INDEX READ XY"
+%%0 RunProc "WATER ON cm"
+!%%2 R
+SSET UNIT $UNIT_MODE
+NCMP #WORK_THETA 1 && NSET COMMENT 101
+%%0 WMAuto "INDEX SYOKI"
+%%5 CmdToIPU "wndset show",%%5 CmdToIPU "wndsize -1"
+%%5 CmdToIPU "DISPLAY -1"
+%%5 CmdToIPU "CLEAR 2"
+!%%5 drawHairLine "2 0"
+%%5 CmdToIPU "LINE 2 245 240 395 240 green"
+%%5 CmdToIPU "LINE 2 320 165 320 315 green"
+!%%0 WMAuto "DISP MAG HI"
+%%5 CmdToIPU "DISPLAY 0 0 1"
+
+?if SCMP $ME_SDF MENU31POSINF.SDF {AND} %%0 ChkCndBdDevSelectH FLAT 0
+SSET CSP_WORK 1
+?endif
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE	*05,*06,*07,*08,*09,*10
+DISABLE	*01,*02,*03,*04
+ENABLE	*13,*16
+DISABLE	*11,*12,*14,*15,*17,*18,*19,*20
+
+ENABLE	*54,*55,*56
+DISABLE	ENT
+
+@FIELD.JAPANESE
+!^F01, ,530,0,255,380,"",FONT4
+^L00,,  5,  0,1260,  40,"儊僕儍乕俀 (5.5)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!	^L01,^F01, 725,  45, 345,  25,"儊僕儍乕俀 (5.5)",FONT4
+
+!	^L02,^F01, 725,  75, 170,  15,"僨僶僀僗 僨乕僞 No",
+!	^L03,^F01, 730, 125,  15,  25,"/",FONT4
+
+^L04,^F01,660, 60, 100,  20,"僠儍儞僱儖",
+
+^L05,^L04,660, 90,  90,  20,"儐僯僢僩",
+^L06,^L05,660,150, 120,  20,"尠旝嬀攞棪"
+
+^L07,^L06,660,180, 170,  20,"幉尰嵼埵抲",
+
+^L08,^F01,1110,380, 150,  20,"堏摦愭儚乕僋No."
+
+^L09,^F01,1110, 60, 145, 100," Ch1偺儚乕僋嵍忋 埵抲傪擖椡偟偰 偔偩偝偄丅",FONT5
+
+@FIELD.S_CHINESE
+!^F01, ,530,0,255,380,"",FONT4
+^L00,,  5,  0,1260,  40,"测量2 (5.5)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!	^L01,"测量2 (5.5)",
+
+!	^L02,"切割参数No.",
+!	^L03,"/",
+
+^L04,^F01,660, 60, 100,  20,"切割方向",
+
+^L05,^L04,660, 90,  90,  20,"单位",
+^L06,^L05,660,150, 120,  20,"显微镜倍率"
+^L07,^L06,660,180, 170,  20,"轴现在位置",
+
+^L08,^F01,1110,380, 150,  20,"移动到工件 No."
+
+^L09,^F01,1110, 60, 145, 100," 輸入工件 CH1坐上方的 位置",FONT5
+
+@FIELD.T_CHINESE
+!^F01, ,530,0,255,380,"",FONT4
+^L00,,  5,  0,1260,  40,"代秖 2 (5.5)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!	^L01,"代秖 2 (5.5)",FONT4
+
+!	^L02,"ち澄把计No.",
+!	^L03,"/",FONT4
+
+^L04,^F01,660, 60, 100,  20,"ち澄よ",
+
+^L05,^L04,660, 90,  90,  20,"虫",
+^L06,^L05,660,150, 120,  20,"陪稬描瞯"
+^L07,^L06,660,180, 170,  20,"禸瞷竚",
+
+^L08,^F01,1110,380, 150,  20,"簿笆ン No."
+
+^L09,^F01,1110, 60, 145, 100," 块ン CH1Гよ 竚",FONT5
+
+@FIELD.KOREAN
+!^F01, ,530,0,255,380,"",FONT4
+^L00,,  5,  0,1260,  40,"皋捞历２ (5.5)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!	^L01,"皋捞历２ (5.5)",FONT4
+
+!	^L02,"叼官捞胶 单捞磐 No",
+!	^L03,"/",FONT4
+
+^L04,^F01,660, 60, 100,  20,"盲澄",
+
+^L05,^L04,660, 90,  90,  20,"蜡粗",
+^L06,^L05,660,150, 120,  20,"泅固版 硅啦"
+
+^L07,^L06,660,180, 170,  20,"绵 泅犁困摹",
+
+^L08,^F01,1110,380, 150,  20,"捞悼厘家 况农No."
+
+^L09,^F01,1110, 60, 145, 100," Ch1狼 况农 哭率困俊 困摹甫 涝仿秦林技夸.",FONT5
+
+@FIELD
+!^F01, ,530,0,255,380,"",FONT4
+^L00,,  5,  0,1260,  40,"Measure2 (5.5)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!	^L01,"Measure2 (5.5)",FONT4
+
+!	^L02,"Device data No",
+!	^L03,"/",FONT4
+
+^L04,^F01,660, 60, 100,  20,"Channel",
+
+^L05,^L04,660, 90,  90,  20,"Unit",
+^L06,^L05,660,150, 120,  20,"Magnification"
+
+^L07,^L06,660,180, 170,  20,"Position",
+
+^L08,^F01,1110,380, 150,  20,"Workpiece No."
+
+^L09,^F01,1110, 60, 145, 100," Please enter upper left corner of workpiece in Ch1.",FONT5
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!IPU榞忋曈,嵍曈,壓曈,塃曈
+^L70,, 91, 50,  562,    9,"",,0,,,"NBK"
+^L71,^L70, 91, 50,   25,  498,"",,0,,,"NBK"
+^L72,^L70, 91,539,  562,    9,"",,0,,,"NBK"
+^L73,^L70,628, 50,   25,  498,"",,0,,,"NBK"
+
+!Start/Stop
+!^B11,^F02,872, 20,134, 70,"",FONT7,1217
+!Stop
+!^B12,^F02,872,100,134, 70,"",FONT7,1212
+!Narrow Hair
+!^B13,^F02,872,180,134, 70,"",FONT7,20670
+!Widen Hair
+!^B14,^F02,872,260,134, 70,"",FONT7,21070
+!^B15,^F02,872,340,134, 70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+!	^T01,^F01, 725,  90, 160,  34,DEV_DIR,S,30,*,1,,RYL,,,FONT1
+!	^T02,^F01, 750, 125, 135,  65,TMP_DEV_NO,S,50,*,1,,RYL,,,FONT1
+
+^T03,^L04,780, 55,  55,  25,ALU_CH_NOW, S ,5,*,2,,RYL
+
+^T04,^L05,780, 85,  55,  25,UNIT, S ,5,*,2,,RYL
+^O01,^L04,670,115,  65,  25,"mm",UNIT,S,"MM",,SSET UNIT MM,READ_VMTEXT
+^O02,^L04,750,115,  65,  25,"inch",UNIT,S,"INCH",,SSET UNIT INCH,READ_VMTEXT
+
+^T05,^L06,780,145,  55,  25,ALU_MAG_NOW,S,3,*,2,,RYL
+
+^L31,^L07,675,210,  20,  20,"X",
+^L11,^L31,675,240,  20,  20,"Y",
+^T06,^L31,695,210, 100,  25,COUNTCT_X,N,8.3,MM,2,,RYL,,
+^T07,^L11,695,240, 100,  25,COUNTCT_Y,N,8.3,MM,2,,RYL,,
+^L10,^T06,800,215,  45,  20,MM[0],
+^L12,^T07,800,245,  45,  20,MM[0],
+
+^L13,^F01,900, 50,  20,  25,"X"
+^L14,^L13,900, 80,  20,  25,"Y"
+?if SCMP $ME_SDF MENU31POSINF.SDF {AND} %%0 ChkCndBdDevSelectH FLAT 0
+?else
+^L15,^L14,900,115,  20,  25,"X"
+^L16,^L15,900,145,  20,  25,"Y"
+^L17,^L16,900,180,  20,  25,"X"
+^L18,^L17,900,210,  20,  25,"Y"
+^L19,^L18,900,245,  20,  25,"X"
+^L20,^L19,900,275,  20,  25,"Y"
+^L21,^L20,900,310,  20,  25,"X"
+^L22,^L21,900,340,  20,  25,"Y"
+^L23,^L22,900,375,  20,  25,"X"
+^L24,^L23,900,405,  20,  25,"Y"
+^L25,^L24,900,440,  20,  25,"X"
+^L26,^L25,900,470,  20,  25,"Y"
+^L27,^L26,900,505,  20,  25,"X"
+^L28,^L27,900,535,  20,  25,"Y"
+^L29,^L28,900,570,  20,  25,"X"
+^L30,^L29,900,600,  20,  25,"Y"
+?endif
+^T08,^L13,920, 50, 100,  25,POS_W_X[1],N,8.3,MM,0,,RYL,,
+^T09,^L14,920, 80, 100,  25,POS_W_Y[1],N,8.3,MM,0,,RYL,,
+?if SCMP $ME_SDF MENU31POSINF.SDF {AND} %%0 ChkCndBdDevSelectH FLAT 0
+?else
+^T10,^L15,920,115, 100,  25,POS_W_X[2],N,8.3,MM,0,,RYL,,
+^T11,^L16,920,145, 100,  25,POS_W_Y[2],N,8.3,MM,0,,RYL,,
+^T12,^L17,920,180, 100,  25,POS_W_X[3],N,8.3,MM,0,,RYL,,
+^T13,^L18,920,210, 100,  25,POS_W_Y[3],N,8.3,MM,0,,RYL,,
+^T14,^L19,920,245, 100,  25,POS_W_X[4],N,8.3,MM,0,,RYL,,
+^T15,^L20,920,275, 100,  25,POS_W_Y[4],N,8.3,MM,0,,RYL,,
+^T16,^L21,920,310, 100,  25,POS_W_X[5],N,8.3,MM,0,,RYL,,
+^T17,^L22,920,340, 100,  25,POS_W_Y[5],N,8.3,MM,0,,RYL,,
+^T18,^L23,920,375, 100,  25,POS_W_X[6],N,8.3,MM,0,,RYL,,
+^T19,^L24,920,405, 100,  25,POS_W_Y[6],N,8.3,MM,0,,RYL,,
+^T20,^L25,920,440, 100,  25,POS_W_X[7],N,8.3,MM,0,,RYL,,
+^T21,^L26,920,470, 100,  25,POS_W_Y[7],N,8.3,MM,0,,RYL,,
+^T22,^L27,920,505, 100,  25,POS_W_X[8],N,8.3,MM,0,,RYL,,
+^T23,^L28,920,535, 100,  25,POS_W_Y[8],N,8.3,MM,0,,RYL,,
+^T24,^L29,920,570, 100,  25,POS_W_X[9],N,8.3,MM,0,,RYL,,
+^T25,^L30,920,600, 100,  25,POS_W_Y[9],N,8.3,MM,0,,RYL,,
+?endif
+
+?if SCMP $ME_SDF MENU31POSINF.SDF {AND} %%0 ChkCndBdDevSelectH FLAT 0
+^T26,^F01,1195,405,  45,  25,CSP_WORK,S,1,*,1,,RYL,
+?else
+^T26,^F01,1195,405,  45,  25,CSP_WORK,S,1,*,0,,RYL,
+?endif
+
+^B01,^T09,1025, 50,  50,  50,"",,3011
+?if SCMP $ME_SDF MENU31POSINF.SDF {AND} %%0 ChkCndBdDevSelectH FLAT 0
+?else
+^B02,^T11,1025,115,  50,  50,"",,3012
+^B03,^T13,1025,180,  50,  50,"",,3013
+^B04,^T15,1025,245,  50,  50,"",,3014
+^B05,^T17,1025,310,  50,  50,"",,3015
+^B06,^T19,1025,375,  50,  50,"",,3016
+^B07,^T21,1025,440,  50,  50,"",,3017
+^B08,^T23,1025,505,  50,  50,"",,3018
+^B09,^T25,1025,570,  50,  50,"",,3019
+?endif
+
+!DEBUG
+!^B01,    , 15, 15,512,480,"512亊480",FONT2,
+
+@FKEY
+
+^B01,%%0 WMAuto "INDEX SET2 1",READ_VMTEXT
+?if SCMP $ME_SDF MENU31POSINF.SDF {AND} %%0 ChkCndBdDevSelectH FLAT 0
+?else
+^B02,%%0 WMAuto "INDEX SET2 2",READ_VMTEXT
+^B03,%%0 WMAuto "INDEX SET2 3",READ_VMTEXT
+^B04,%%0 WMAuto "INDEX SET2 4",READ_VMTEXT
+^B05,%%0 WMAuto "INDEX SET2 5",READ_VMTEXT
+^B06,%%0 WMAuto "INDEX SET2 6",READ_VMTEXT
+^B07,%%0 WMAuto "INDEX SET2 7",READ_VMTEXT
+^B08,%%0 WMAuto "INDEX SET2 8",READ_VMTEXT
+^B09,%%0 WMAuto "INDEX SET2 9",READ_VMTEXT
+?endif
+
+!^B13D, %%5 Hair_Line_Key "-"
+!^B14D, %%5 Hair_Line_Key "+"
+
+^*54,%%5 CmdToIPU "wndset hide",%%5 livestop,NSET MEASUREF 0,%%0 RunProc "WATER OFF cm",MENU $ME_SDF
+!^*56,NSET START_STOP 1
+
+^B16,=^*54
+^B12,=^*56
+@LOOP
+
+@END

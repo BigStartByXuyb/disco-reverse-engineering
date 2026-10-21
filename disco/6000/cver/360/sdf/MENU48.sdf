@@ -1,0 +1,138 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+INCLUDE=$INC_INIT_ONLY:1
+
+%%0 RunCmd "COMMON NCSCOVER OPEN"
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE	*01,*02
+DISABLE *03,*04,*05,*06,*07,*08,*09,*10
+
+ENABLE  *54
+! _ABC_ >>>
+ENABLE  *96
+! _ABC_ <<<
+!ƒAƒ‰[ƒ€ƒNƒŠƒA‚Å‚«‚È‚¢‚æ‚¤‚ÉB³Ž®‘Î‰ž‚ÅŒ³‚É–ß‚·
+DISABLE *55
+DISABLE *56
+DISABLE	ENT
+
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"”ñÚGƒZƒbƒgƒAƒbƒvƒZƒ“ƒT[´‘|        (4.8)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,100,340, 225,  25,"ƒZƒ“ƒT[“dˆ³ƒŒƒxƒ‹    Z1",
+^L02,^L01,100,430, 225,  25,"ƒZƒ“ƒT[“dˆ³ƒŒƒxƒ‹    Z2",
+^L03,^L01,615,340, 125,  25,"(Šî€“dˆ³",
+^L04,^L03,615,430, 125,  25,"(Šî€“dˆ³",
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"·Ç½Ó´¥²â¸ß´«¸ÐÆ÷ÇåÉ¨     (4.8)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,100,340, 225,  25,"´«¸ÐÆ÷µçÑ¹µÈ¼¶   Z1",
+^L02,^L01,100,430, 225,  25,"´«¸ÐÆ÷µçÑ¹µÈ¼¶   Z2",
+^L03,^L01,615,340, 125,  25,"(»ù×¼µçÑ¹",
+^L04,^L03,615,430, 125,  25,"(»ù×¼µçÑ¹",
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"«D±µÄ²´ú°ª¶Ç·P¾¹²M±½    (4.8)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,100,340, 225,  25,"¶Ç·P¾¹¹qÀ£µ¥¯Å   Z1",
+^L02,^L01,100,430, 225,  25,"¶Ç·P¾¹¹qÀ£µ¥¯Å   Z2",
+^L03,^L01,615,340, 125,  25,"(°ò·Ç¹qÀ£",
+^L04,^L03,615,430, 125,  25,"(°ò·Ç¹qÀ£",
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"ºñÁ¢ÃË ¼Â¾÷ ¼¾¼­ Ã»¼Ò      (4.8)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,100,340, 225,  25,"¼¾¼­ Àü¾Ð·¹º§    Z1",
+^L02,^L01,100,430, 225,  25,"¼¾¼­ Àü¾Ð·¹º§    Z2",
+^L03,^L01,615,340, 125,  25,"(±âÁØ Àü¾Ð",
+^L04,^L03,615,430, 125,  25,"(±âÁØ Àü¾Ð",
+
+@FIELD
+^L00,,  5,  0,1260,  40,"N.C.S. Sensor Cleaning        (4.8)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,100,340, 225,  25,"Sensor voltage level  Z1",
+^L02,^L01,100,430, 225,  25,"Sensor voltage level  Z2",
+^L03,^L01,615,340, 125,  25,"(Ref voltage",
+^L04,^L03,615,430, 125,  25,"(Ref voltage",
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+
+!F1:
+^B01,^F01,110, 80, 160, 160,"",,#ICON_NCS_W,1001
+!F2:
+^B02,^F01,310, 80, 160, 160,"",,#ICON_NCS_A,1002
+
+^T01,^L01,385,335, 100,  25,L_NO[0],N,6.2,1000,2,,,,,FONT0
+^L11,^T01,500,340,  30,  25,"V",
+
+^T02,^L03,730,335,  90,  25,B_NCS_VOLREF_Z1,B,6.3,UM,2,,RYL,,,
+^L12,^T02,835,340,  30,  25,"V)",
+
+^T03,^L02,385,425, 100,  25,L_NO2[0],N,6.2,1000,2,,,,,FONT0
+^L13,^T03,500,430,  30,  25,"V",
+^T04,^L04,730,425,  90,  25,B_NCS_VOLREF_Z2,B,6.3,UM,2,,RYL,,,
+^L14,^T04,835,430,  30,  25,"V)",
+
+!Bar Display
+^M01,^L01,100,370,500,30,S_NCS_VOL_PER,2,0,0,6500,PEEK,L_NO[0],"NYL",1,"NBK",0,4900,"NGR",5100,"NYL",4,
+
+^M02,^L02,100,460,500,30,S_NCS_VOL_PER2,2,0,0,6500,PEEK,L_NO2[0],"NYL",1,"NBK",0,4900,"NGR",5100,"NYL",4,
+
+! _ABC_ >>>
+?if SCMP $OP_ABC YES
+^B86,^F01,1118,205, 134,  70,"",FONT1,32623,
+?endif
+! _ABC_ <<<
+
+!   ^M01,^F01,x,y,w,h,TEXT,textPos,Type,rangeMin,rangeMax,peekData,barData,barColor,
+!                   peekFlag,peekColor,peekResetTime,
+!                   borderPoint1,borderPoint1Color,borderPoint2,borderPoint2Color,lineCount
+!
+!       •W€‚u‚lƒf[ƒ^      :   •\Ž¦ƒeƒLƒXƒgƒf[ƒ^
+!       textPos             :   0:”ñ•\Ž¦ 1:‰E’†‰›A2:’†‰›’†‰›A3:¶’†‰›A4:‰Eã
+!       type                :   0:‰¡ 1:c 2:ŽOŠp
+!       rangeMin            :
+!       rangeMax            :
+!       peekData            :   -> •Û‘¶
+!       barData             :
+!       barColor            :   def:SysColor NRD, NBL, NGR, NYL, NWT, NPL, NWH, NBK
+!       peekFlag            :   0:OFF  0ˆÈŠO:ON
+!       peekColor           :   def:SysColor NRD, NBL, NGR, NYL, NWT, NPL, NWH, NBK
+!       peekResetTime       :   1-    (100ms)
+!       borderPoint1        :   1-
+!       borderPoint1Color   :   def:SysColor NRD, NBL, NGR, NYL, NWT, NPL, NWH, NBK
+!       borderPoint2        :   1-
+!       borderPoint2Color   :   def:SysColor NRD, NBL, NGR, NYL, NWT, NPL, NWH, NBK
+!       lineCount           :   0-
+
+!
+!  ŠY“–ƒ{ƒ^ƒ“‚Ìˆ—‚ð‹Lq
+!
+@FKEY
+^*01,%%0 RunProc "WATER TGLNCS U"
+^*02,%%0 RunProc "WATER TGLNCS S"
+^*54,%%0 RunProc "COMMON NCSCOVER CLOSE",NSET TOUKA_CHK 0,NCMP #NCS_WATER_TIME 0 && %%0 RunProc "WATER ON U OFF S",MENU $SDFBLD || %%0 RunProc "WATER OFF SU",MENU $SDFBLD
+
+! _ABC_ >>>
+^*96, %%0 RunCmd "COMMON SPLCOV_OPNCHK",%%0 RunCmd "ABC COVER_TGL"
+! _ABC_ <<<
+
+^B01,=^*01
+^B02,=^*02
+^B16,=^*54
+
+! _ABC_ >>>
+^B86,=^*96
+! _ABC_ <<<
+
+@LOOP
+DISP_BTN
+
+@END
+

@@ -1,0 +1,1349 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+
+SSET $LCL_CMB_COLOR[1] "000255000"
+SSET $LCL_CMB_COLOR[0] "255000000"
+
+@MAIN
+
+@FIELD.JAPANESE
+
+!ITEM
+^L10,^F01,  0,  0,230, 40," 儅僋儘僞乕僎僢僩僄儞僩儕乕              (2.2.1)",,,,4,,1,
+^L11,^L10,  0, 40,230, 40," 僨僶僀僗僨乕僞儕僗僩                    (3.0)",,,,4,,1,
+^L12,^L11,  0, 80,230, 40," 僽儗乕僪岎姺                            (4.1)",,,,4,,1,
+^L13,^L12,  0,120,230, 40," 僽儗乕僪攋懝専弌憰抲丂挷惍              (4.2)",,,,4,,1,
+^L14,^L13,  0,160,230, 40," 僙僢僩傾僢僾                            (4.3)",,,,4,,1,
+^L15,^L14,  0,200,230, 40," 僪儗僗丂僨乕僞丂儕僗僩                  (4.4)",,,,4,,1,
+^L16,^L15,  0,240,230, 40," 僿傾儔僀儞崌傢偣                        (4.5)",,,,4,,1,
+^L17,^L16,  0,280,230, 40," 僙僢僩傾僢僾丂僨乕僞丂侾                (4.7)",,,,4,,1,
+^L18,^L17,  0,320,230, 40," 旕愙怗僙僢僩傾僢僾僙儞僒乕惔憒        (4.8)",,,,4,,1,
+?if SCMP $OP_PB_SUBCT YES
+^L19,^L18,  0,360,230, 40," 僒僽C/T儃乕僪岎姺                       (4.9)",,,,4,,1,
+?else
+^L19,^L18,  0,360,230, 40," 僆僾僔儑儞 ( . )",,,,4,,1,
+?endif
+?if SCMP $OP_PB_CST YES
+^L20,^L19,  0,400,230, 40," 僇僙僢僩儃乕僪岎姺                       ",,,,4,,1,
+?elseif SCMP $OP_PB_SPCST YES
+^L20,^L19,  0,400,230, 40," 愱梡僗儘僢僩儃乕僪岎姺                   ",,,,4,,1,
+?else
+^L20,^L19,  0,400,230, 40," 僆僾僔儑儞 ( . )",,,,4,,1,
+?endif
+^L21,^L20,  0,440,230, 40," 僾儕僇僢僩丂僨乕僞丂儕僗僩              (5.1)",,,,4,,1,
+^L22,^L21,  0,480,230, 40," 儊僕儍乕                                       (5.2)",,,,4,,1,
+^L23,^L22,  0,520,230, 40," 婡擻僨乕僞丂儊儞僥僫儞僗                (5.3)",,,,4,,1,
+^L24,^L23,  0,560,230, 40," 奜晹婰壇憰抲丂幚峴夋柺                  (5.4)",,,,4,,1,
+^L25,^L24,  0,600,230, 40," 僼儗乕儉僒僀僘曄峏                      (6.1)",,,,4,,1,
+^L26,^L25,  0,640,230, 40," 夞揮幉崌傢偣                            (6.2)",,,,4,,1,
+^L27,^L26,  0,680,230, 40," 僺僋僙儖僒僀僘儊僕儍乕                  (6.3)",,,,4,,1,
+^L28,^L27,  0,720,230, 40," 僼僅乕僇僗丂儊儞僥僫儞僗                (6.4)",,,,4,,1,
+^L29,^L28,  0,760,230, 40," C/T忋柺應掕                             (6.5)",,,,4,,1,
+^L30,^L29,  0,800,230, 40," 僙儞僒乕偟偒偄抣丂僨乕僞                (6.6)",,,,4,,1,
+^L31,^L30,  0,840,230, 40," 愗嶍悈挷惍                                     (6.7)",,,,4,,1,
+?if SCMP $FNCS_FUNC YES
+^L32,^L31,  0,880,230, 40," 旕愙怗僙僢僩傾僢僾僙儞僒乕惔憒        (6.8)",,,,4,,1,
+?else
+^L32,^L31,  0,880,230, 40," 僆僾僔儑儞 ( . )",,,,4,,1,
+?endif
+?if %%0 ChkCndBdCheck "SUBCT" {AND} SNCP $OP_PB_CSETUP YES
+^L33,^L32,  0,920,230, 40," 僒僽C/T僼僅乕僇僗僙僢僩傾僢僾       (6.9)",,,,4,,1,
+?else
+^L33,^L32,  0,920,230, 40," 僆僾僔儑儞 ( . )",,,,4,,1,
+?endif
+^L34,^L33,  0,960,230, 40," 僆僾僔儑儞丒儊儞僥僫儞僗                (6.10)",,,,4,,1,
+?if SCMP $OP_DBG YES
+^L35,^L34,  0,1000,230, 40," 僴乕僼僇僢僩儊儞僥僫儞僗            (6.11)",,,,4,,1,
+?else
+^L35,^L34,  0,1000,230, 40," 僆僾僔儑儞 ( . )",,,,4,,1,
+?endif
+^L36,^L35,  0,1040,230, 40," 抂柺廋惓                                       (7.1)",,,,4,,1,
+^L37,^L36,  0,1080,230, 40," 幉摦嶌                                         (7.2)",,,,4,,1,
+^L38,^L37,  0,1120,230, 40," I/O丂Check                              (7.3)",,,,4,,1,
+^L39,^L38,  0,1160,230, 40," 儐乕僓乕愝掕僨乕僞                      (7.4)",,,,4,,1,
+^L40,^L39,  0,1200,230, 40," 屄暿儐乕僓僷僗儚乕僪愝掕                (7.4.6)",,,,4,,1,
+^L41,^L40,  0,1240,230, 40," GEM parameter                           (7.5)",,,,4,,1,
+^L42,^L41,  0,1280,230, 40," 僨僶僀僗僨乕僞儊儞僥僫儞僗              (7.6)",,,,4,,1,
+^L43,^L42,  0,1320,230, 40," 儊儞僥僫儞僗丂僗働僕儏乕儔乕            (7.7)",,,,4,,1,
+?if NCMP #OP_MAINTLOG 2
+^L44,^L43,  0,1360,230, 40," 揰専夋柺                                       (7.8)",,,,4,,1,
+?else
+^L44,^L43,  0,1360,230, 40," 僆僾僔儑儞 ( . )",,,,4,,1,
+?endif
+^L45,^L44,  0,1400,230, 40," 僆僾僔儑儞 ( . )",,,,4,,1,
+^L46,^L45,  0,1440,230, 40," 偦偺懠偺忣曬丒儊儞僥僫儞僗              (7.10)",,,,4,,1,
+?if SCMP $OP_DBG YES
+^L47,^L46,  0,1480,230, 40," 僴乕僼僇僢僩儊儞僥僫儞僗            (7.11)",,,,4,,1,
+?else
+^L47,^L46,  0,1480,230, 40," 僆僾僔儑儞 ( . )",,,,4,,1,
+?endif
+?if SCMP $OP_ABC YES
+^L48,^L47,  0,1520,230, 40," ABC儊儞僥僫儞僗                     (7.12)",,,,4,,1,
+?else
+^L48,^L47,  0,1520,230, 40," 僆僾僔儑儞 ( . )",,,,4,,1,
+?endif
+
+@FIELD.S_CHINESE
+
+^L10,^F01,  0,  0,230, 40," 低倍目标确定                          (2.2.1)",,,,4,,1,
+^L11,^L10,  0, 40,230, 40," 切割参数表                              (3.0)",,,,4,,1,
+^L12,^L11,  0, 80,230, 40," 刀片更换                                (4.1)",,,,4,,1,
+^L13,^L12,  0,120,230, 40," 刀片破损检测装置 调节                    (4.2)",,,,4,,1,
+^L14,^L13,  0,160,230, 40," 测高                                    (4.3)",,,,4,,1,
+^L15,^L14,  0,200,230, 40," 修整参数表                              (4.4)",,,,4,,1,
+^L16,^L15,  0,240,230, 40," 基准线调准                              (4.5)",,,,4,,1,
+^L17,^L16,  0,280,230, 40," 测高参数 1                              (4.7)",,,,4,,1,
+^L18,^L17,  0,320,230, 40," 非接触测高传感器清扫                     (4.8)",,,,4,,1,
+?if SCMP $OP_PB_SUBCT YES
+^L19,^L18,  0,360,230, 40," Sub C/T Board Replacement          (4.9)",,,,4,,1,
+?else
+^L19,^L18,  0,360,230, 40," Option  ( . )",,,,4,,1,
+?endif
+?if SCMP $OP_PB_CST YES
+^L20,^L19,  0,400,230, 40," Cassette Board Replacement  ",,,,4,,1,
+?elseif SCMP $OP_PB_SPCST YES
+^L20,^L19,  0,400,230, 40," Dedicated Slot Board Replacement   ",,,,4,,1,
+?else
+^L20,^L19,  0,400,230, 40," Option  ( . )",,,,4,,1,
+?endif
+^L21,^L20,  0,440,230, 40," 预切参数目录                            (5.1)",,,,4,,1,
+^L22,^L21,  0,480,230, 40," 测量                                    (5.2)",,,,4,,1,
+^L23,^L22,  0,520,230, 40," 功能参数维护                            (5.3)",,,,4,,1,
+^L24,^L23,  0,560,230, 40," 外部记忆储存装置 实行画面               (5.4)",,,,4,,1,
+^L25,^L24,  0,600,230, 40," 框架尺寸变更                            (6.1)",,,,4,,1,
+^L26,^L25,  0,640,230, 40," 回转轴中心位置调准                      (6.2)",,,,4,,1,
+^L27,^L26,  0,680,230, 40," 像素尺寸测量                            (6.3)",,,,4,,1,
+^L28,^L27,  0,720,230, 40," 焦距 维护                               (6.4)",,,,4,,1,
+^L29,^L28,  0,760,230, 40," C/T 工作台表面测定                 (6.5)",,,,4,,1,
+^L30,^L29,  0,800,230, 40," 传感器临界值设定                        (6.6)",,,,4,,1,
+^L31,^L30,  0,840,230, 40," 切割水调整                              (6.7)",,,,4,,1,
+?if SCMP $FNCS_FUNC YES
+^L32,^L31,  0,880,230, 40," N.C.S. Sensor Cleaning                  (6.8)",,,,4,,1,
+?else
+^L32,^L31,  0,880,230, 40," Option  ( . )",,,,4,,1,
+?endif
+?if %%0 ChkCndBdCheck "SUBCT" {AND} SNCP $OP_PB_CSETUP YES
+^L33,^L32,  0,920,230, 40," Sub C/T Focus Setup                     (6.9)",,,,4,,1,
+?else
+^L33,^L32,  0,920,230, 40," Option  ( . )",,,,4,,1,
+?endif
+^L34,^L33,  0,960,230, 40," Option规格的维护                       (6.10)",,,,4,,1,
+?if SCMP $OP_DBG YES
+^L35,^L34,  0,1000,230, 40," Halfcut Maintenance                    (6.11)",,,,4,,1,
+?else
+^L35,^L34,  0,1000,230, 40," Option  ( . )",,,,4,,1,
+?endif
+^L36,^L35,  0,1040,230, 40," 整面研磨                                (7.1)",,,,4,,1,
+^L37,^L36,  0,1080,230, 40," 轴控制                                  (7.2)",,,,4,,1,
+^L38,^L37,  0,1120,230, 40," I/O Check                               (7.3)",,,,4,,1,
+^L39,^L38,  0,1160,230, 40," 用户设定参数                            (7.4)",,,,4,,1,
+^L40,^L39,  0,1200,230, 40," Individual User's Password            (7.4.6)",,,,4,,1,
+^L41,^L40,  0,1240,230, 40," GEM parameter                           (7.5)",,,,4,,1,
+^L42,^L41,  0,1280,230, 40," 切割参数维护                            (7.6)",,,,4,,1,
+^L43,^L42,  0,1320,230, 40," 维护保养日程表                          (7.7)",,,,4,,1,
+?if NCMP #OP_MAINTLOG 2
+^L44,^L43,  0,1360,230, 40," Maintenance Package main                (7.8)",,,,4,,1,
+?else
+^L44,^L43,  0,1360,230, 40," Option                                  ( . )",,,,4,,1,
+?endif
+^L45,^L44,  0,1400,230, 40," Option                                  ( . )",,,,4,,1,
+^L46,^L45,  0,1440,230, 40," Other Information & Maintenance        (7.10)",,,,4,,1,
+?if SCMP $OP_DBG YES
+^L47,^L46,  0,1480,230, 40," Halfcut Maintenance                (7.11)",,,,4,,1,
+?else
+^L47,^L46,  0,1480,230, 40," Option  ( . )",,,,4,,1,
+?endif
+?if SCMP $OP_ABC YES
+^L48,^L47,  0,1520,230, 40," ABC Maintenance                    (7.12)",,,,4,,1,
+?else
+^L48,^L47,  0,1520,230, 40," Option  ( . )",,,,4,,1,
+?endif
+
+@FIELD.T_CHINESE
+
+^L10,^F01,  0,  0,230, 40," ヘ夹絋﹚                          (2.2.1)",,,,4,,1,
+^L11,^L10,  0, 40,230, 40," ち澄把计                              (3.0)",,,,4,,1,
+^L12,^L11,  0, 80,230, 40," 传                                (4.1)",,,,4,,1,
+^L13,^L12,  0,120,230, 40," 瘆穕浪代杆竚 秸竊                    (4.2)",,,,4,,1,
+^L14,^L13,  0,160,230, 40," 代蔼                                    (4.3)",,,,4,,1,
+^L15,^L14,  0,200,230, 40," 俱把计                              (4.4)",,,,4,,1,
+^L16,^L15,  0,240,230, 40," 膀非絬秸非                              (4.5)",,,,4,,1,
+^L17,^L16,  0,280,230, 40," 代蔼把计 1                              (4.7)",,,,4,,1,
+^L18,^L17,  0,320,230, 40," 獶钡牟代蔼肚稰竟睲苯                     (4.8)",,,,4,,1,
+?if SCMP $OP_PB_SUBCT YES
+^L19,^L18,  0,360,230, 40," Sub C/T Board Replacement          (4.9)",,,,4,,1,
+?else
+^L19,^L18,  0,360,230, 40," Option  ( . )",,,,4,,1,
+?endif
+?if SCMP $OP_PB_CST YES
+^L20,^L19,  0,400,230, 40," Cassette Board Replacement  ",,,,4,,1,
+?elseif SCMP $OP_PB_SPCST YES
+^L20,^L19,  0,400,230, 40," Dedicated Slot Board Replacement   ",,,,4,,1,
+?else
+^L20,^L19,  0,400,230, 40," Option  ( . )",,,,4,,1,
+?endif
+^L21,^L20,  0,440,230, 40," 箇ち把计ヘ魁                            (5.1)",,,,4,,1,
+^L22,^L21,  0,480,230, 40," 代秖                                    (5.2)",,,,4,,1,
+^L23,^L22,  0,520,230, 40," 把计蝴臔                            (5.3)",,,,4,,1,
+^L24,^L23,  0,560,230, 40," 场癘拘纗杆竚 龟︽礶               (5.4)",,,,4,,1,
+^L25,^L24,  0,600,230, 40," 琜へ跑                            (6.1)",,,,4,,1,
+^L26,^L25,  0,640,230, 40," 锣禸いみ竚秸非                       (6.2)",,,,4,,1,
+^L27,^L26,  0,680,230, 40," 钩へ代秖                            (6.3)",,,,4,,1,
+^L28,^L27,  0,720,230, 40," 礘禯 蝴臔                               (6.4)",,,,4,,1,
+^L29,^L28,  0,760,230, 40," C/T Surface Measurement                 (6.5)",,,,4,,1,
+^L30,^L29,  0,800,230, 40," 肚稰竟羬砞﹚                        (6.6)",,,,4,,1,
+^L31,^L30,  0,840,230, 40," ち澄秸俱                              (6.7)",,,,4,,1,
+?if SCMP $FNCS_FUNC YES
+^L32,^L31,  0,880,230, 40," N.C.S. Sensor Cleaning                  (6.8)",,,,4,,1,
+?else
+^L32,^L31,  0,880,230, 40," Option  ( . )",,,,4,,1,
+?endif
+?if %%0 ChkCndBdCheck "SUBCT" {AND} SNCP $OP_PB_CSETUP YES
+^L33,^L32,  0,920,230, 40," Sub C/T Focus Setup                     (6.9)",,,,4,,1,
+?else
+^L33,^L32,  0,920,230, 40," Option  ( . )",,,,4,,1,
+?endif
+^L34,^L33,  0,960,230, 40," Option砏蝴臔                       (6.10)",,,,4,,1,
+?if SCMP $OP_DBG YES
+^L35,^L34,  0,1000,230, 40," Halfcut Maintenance                    (6.11)",,,,4,,1,
+?else
+^L35,^L34,  0,1000,230, 40," Option  ( . )",,,,4,,1,
+?endif
+^L36,^L35,  0,1040,230, 40," 俱縤                                (7.1)",,,,4,,1,
+^L37,^L36,  0,1080,230, 40," 禸北                                  (7.2)",,,,4,,1,
+^L38,^L37,  0,1120,230, 40," I/O Check                               (7.3)",,,,4,,1,
+^L39,^L38,  0,1160,230, 40," ノめ砞﹚把计                            (7.4)",,,,4,,1,
+^L40,^L39,  0,1200,230, 40," Individual User's Password            (7.4.6)",,,,4,,1,
+^L41,^L40,  0,1240,230, 40," GEM parameter                           (7.5)",,,,4,,1,
+^L42,^L41,  0,1280,230, 40," ち澄把计蝴臔                            (7.6)",,,,4,,1,
+^L43,^L42,  0,1320,230, 40," 蝴臔玂緄ら祘                          (7.7)",,,,4,,1,
+?if NCMP #OP_MAINTLOG 2
+^L44,^L43,  0,1360,230, 40," Maintenance Package main                (7.8)",,,,4,,1,
+?else
+^L44,^L43,  0,1360,230, 40," Option                                  ( . )",,,,4,,1,
+?endif
+^L45,^L44,  0,1400,230, 40," Option                                  ( . )",,,,4,,1,
+^L46,^L45,  0,1440,230, 40," Other Information & Maintenance        (7.10)",,,,4,,1,
+?if SCMP $OP_DBG YES
+^L47,^L46,  0,1480,230, 40," Halfcut Maintenance                (7.11)",,,,4,,1,
+?else
+^L47,^L46,  0,1480,230, 40," Option  ( . )",,,,4,,1,
+?endif
+?if SCMP $OP_ABC YES
+^L48,^L47,  0,1520,230, 40," ABC Maintenance                    (7.12)",,,,4,,1,
+?else
+^L48,^L47,  0,1520,230, 40," Option  ( . )",,,,4,,1,
+?endif
+
+@FIELD.KOREAN
+
+!ITEM
+^L10,^F01,  0,  0,230, 40," 付农肺 鸥百 浚飘府                             (2.2.1)",,,,4,,1,
+^L11,^L10,  0, 40,230, 40," 叼官捞胶 单捞磐 格废                           (3.0)",,,,4,,1,
+^L12,^L11,  0, 80,230, 40," 喉饭捞靛 背券                                  (4.1)",,,,4,,1,
+^L13,^L12,  0,120,230, 40," 喉饭捞靛 颇颊八免 厘摹炼例                     (4.2)",,,,4,,1,
+^L14,^L13,  0,160,230, 40," 悸诀                                          (4.3)",,,,4,,1,
+^L15,^L14,  0,200,230, 40," 靛饭胶单捞磐 格废                              (4.4)",,,,4,,1,
+^L16,^L15,  0,240,230, 40," 庆绢 扼牢 嘎勉                                 (4.5)",,,,4,,1,
+^L17,^L16,  0,280,230, 40," 悸诀 单捞磐 １                                 (4.7)",,,,4,,1,
+^L18,^L17,  0,320,230, 40," 厚立盟悸诀 季辑没家                            (4.8)",,,,4,,1,
+?if SCMP $OP_PB_SUBCT YES
+^L19,^L18,  0,360,230, 40," Sub C/T Board Replacement          (4.9)",,,,4,,1,
+?else
+^L19,^L18,  0,360,230, 40," Option  ( . )",,,,4,,1,
+?endif
+?if SCMP $OP_PB_CST YES
+^L20,^L19,  0,400,230, 40," Cassette Board Replacement  ",,,,4,,1,
+?elseif SCMP $OP_PB_SPCST YES
+^L20,^L19,  0,400,230, 40," Dedicated Slot Board Replacement   ",,,,4,,1,
+?else
+^L20,^L19,  0,400,230, 40," Option  ( . )",,,,4,,1,
+?endif
+^L21,^L20,  0,440,230, 40," 橇府钠 单捞磐 格废                             (5.1)",,,,4,,1,
+^L22,^L21,  0,480,230, 40," 皋捞历                                        (5.2)",,,,4,,1,
+^L23,^L22,  0,520,230, 40," 扁瓷 单捞磐 皋牢磐惩胶                         (5.3)",,,,4,,1,
+^L24,^L23,  0,560,230, 40," 寇何 扁撅 厘摹 角青 拳搁                       (5.4)",,,,4,,1,
+^L25,^L24,  0,600,230, 40," 橇饭烙 荤捞令 函版                             (6.1)",,,,4,,1,
+^L26,^L25,  0,640,230, 40," 雀傈 绵 嘎勉                                  (6.2)",,,,4,,1,
+^L27,^L26,  0,680,230, 40," 侨伎 荤捞令 皋捞历                             (6.3)",,,,4,,1,
+^L28,^L27,  0,720,230, 40," 器目胶 皋牢磐惩胶                              (6.4)",,,,4,,1,
+^L29,^L28,  0,760,230, 40," C/T Surface Measurement                        (6.5)",,,,4,,1,
+^L30,^L29,  0,800,230, 40," 季辑 饭骇 单捞磐                               (6.6)",,,,4,,1,
+^L31,^L30,  0,840,230, 40," 例昏荐 炼例                                   (6.7)",,,,4,,1,
+?if SCMP $FNCS_FUNC YES
+^L32,^L31,  0,880,230, 40," N.C.S. Sensor Cleaning                  (6.8)",,,,4,,1,
+?else
+^L32,^L31,  0,880,230, 40," Option  ( . )",,,,4,,1,
+?endif
+?if %%0 ChkCndBdCheck "SUBCT" {AND} SNCP $OP_PB_CSETUP YES
+^L33,^L32,  0,920,230, 40," Sub C/T Focus Setup                     (6.9)",,,,4,,1,
+?else
+^L33,^L32,  0,920,230, 40," Option  ( . )",,,,4,,1,
+?endif
+^L34,^L33,  0,960,230, 40," 可记/皋牢磐惩胶                               (6.10)",,,,4,,1,
+?if SCMP $OP_DBG YES
+^L35,^L34,  0,1000,230, 40," Halfcut Maintenance                    (6.11)",,,,4,,1,
+?else
+^L35,^L34,  0,1000,230, 40," Option  ( . )",,,,4,,1,
+?endif
+^L36,^L35,  0,1040,230, 40," 窜搁荐沥                                      (7.1)",,,,4,,1,
+^L37,^L36,  0,1080,230, 40," 绵 悼累                                       (7.2)",,,,4,,1,
+^L38,^L37,  0,1120,230, 40," I/O Check                                     (7.3)",,,,4,,1,
+^L39,^L38,  0,1160,230, 40," 蜡历 汲沥单捞磐                                (7.4)",,,,4,,1,
+^L40,^L39,  0,1200,230, 40," Individual User's Password            (7.4.6)",,,,4,,1,
+^L41,^L40,  0,1240,230, 40," GEM parameter                                 (7.5)",,,,4,,1,
+^L42,^L41,  0,1280,230, 40," 叼官捞胶 单捞磐 皋牢磐惩胶                     (7.6)",,,,4,,1,
+^L43,^L42,  0,1320,230, 40," 皋牢磐惩胶 胶纳临矾                            (7.7)",,,,4,,1,
+?if NCMP #OP_MAINTLOG 2
+^L44,^L43,  0,1360,230, 40," Maintenance Package main                      (7.8)",,,,4,,1,
+?else
+^L44,^L43,  0,1360,230, 40," Option                                        ( . )",,,,4,,1,
+?endif
+^L45,^L44,  0,1400,230, 40," Option                                        ( . )",,,,4,,1,
+^L46,^L45,  0,1440,230, 40," Other Information & Maintenance              (7.10)",,,,4,,1,
+?if SCMP $OP_DBG YES
+^L47,^L46,  0,1480,230, 40," Halfcut Maintenance                (7.11)",,,,4,,1,
+?else
+^L47,^L46,  0,1480,230, 40," Option  ( . )",,,,4,,1,
+?endif
+?if SCMP $OP_ABC YES
+^L48,^L47,  0,1520,230, 40," ABC Maintenance                    (7.12)",,,,4,,1,
+?else
+^L48,^L47,  0,1520,230, 40," Option  ( . )",,,,4,,1,
+?endif
+
+@FIELD
+
+!ITEM
+^L10,^F01,  0,  0,230, 40," Macro Target Teach                      (2.2.1)",,,,4,,1,
+^L11,^L10,  0, 40,230, 40," Device Data List                        (3.0)",,,,4,,1,
+^L12,^L11,  0, 80,230, 40," Blade Replacement                       (4.1)",,,,4,,1,
+^L13,^L12,  0,120,230, 40," Blade Breakage Detector Adjustment      (4.2)",,,,4,,1,
+^L14,^L13,  0,160,230, 40," Setup                                          (4.3)",,,,4,,1,
+^L15,^L14,  0,200,230, 40," Dress Data List                         (4.4)",,,,4,,1,
+^L16,^L15,  0,240,230, 40," Hairline Alignment                      (4.5)",,,,4,,1,
+^L17,^L16,  0,280,230, 40," Setup Data 1                            (4.7)",,,,4,,1,
+^L18,^L17,  0,320,230, 40," N.C.S. Sensor Cleaning                  (4.8)",,,,4,,1,
+?if SCMP $OP_PB_SUBCT YES
+^L19,^L18,  0,360,230, 40," Sub C/T Board Replacement          (4.9)",,,,4,,1,
+?else
+^L19,^L18,  0,360,230, 40," Option  ( . )",,,,4,,1,
+?endif
+?if SCMP $OP_PB_CST YES
+^L20,^L19,  0,400,230, 40," Cassette Board Replacement  ",,,,4,,1,
+?elseif SCMP $OP_PB_SPCST YES
+^L20,^L19,  0,400,230, 40," Dedicated Slot Board Replacement   ",,,,4,,1,
+?else
+^L20,^L19,  0,400,230, 40," Option  ( . )",,,,4,,1,
+?endif
+^L21,^L20,  0,440,230, 40," Precut Data List                        (5.1)",,,,4,,1,
+^L22,^L21,  0,480,230, 40," Measure                                        (5.2)",,,,4,,1,
+^L23,^L22,  0,520,230, 40," Function Data Maintenance            (5.3)",,,,4,,1,
+^L24,^L23,  0,560,230, 40," External Memory Unit Operation Screen   (5.4)",,,,4,,1,
+^L25,^L24,  0,600,230, 40," Change Frame Size                       (6.1)",,,,4,,1,
+^L26,^L25,  0,640,230, 40," Rotation Alignment                      (6.2)",,,,4,,1,
+^L27,^L26,  0,680,230, 40," Pixel Size Measure                      (6.3)",,,,4,,1,
+^L28,^L27,  0,720,230, 40," Focus Maintenance                       (6.4)",,,,4,,1,
+^L29,^L28,  0,760,230, 40," C/T Surface Measurement                 (6.5)",,,,4,,1,
+^L30,^L29,  0,800,230, 40," Sensor Threshold Data                   (6.6)",,,,4,,1,
+^L31,^L30,  0,840,230, 40," Flow Rate Control Maintenance      (6.7)",,,,4,,1,
+?if SCMP $FNCS_FUNC YES
+^L32,^L31,  0,880,230, 40," N.C.S. Sensor Cleaning                  (6.8)",,,,4,,1,
+?else
+^L32,^L31,  0,880,230, 40," Option  ( . )",,,,4,,1,
+?endif
+?if %%0 ChkCndBdCheck "SUBCT" {AND} SNCP $OP_PB_CSETUP YES
+^L33,^L32,  0,920,230, 40," Sub C/T Focus Setup                     (6.9)",,,,4,,1,
+?else
+^L33,^L32,  0,920,230, 40," Option  ( . )",,,,4,,1,
+?endif
+^L34,^L33,  0,960,230, 40," Option Maintenance                     (6.10)",,,,4,,1,
+?if SCMP $OP_DBG YES
+^L35,^L34,  0,1000,230, 40," Halfcut Maintenance                    (6.11)",,,,4,,1,
+?else
+^L35,^L34,  0,1000,230, 40," Option  ( . )",,,,4,,1,
+?endif
+^L36,^L35,  0,1040,230, 40," Flange Dressing                         (7.1)",,,,4,,1,
+^L37,^L36,  0,1080,230, 40," Axis Operation                          (7.2)",,,,4,,1,
+^L38,^L37,  0,1120,230, 40," I/O Check                                      (7.3)",,,,4,,1,
+^L39,^L38,  0,1160,230, 40," User Define Data                        (7.4)",,,,4,,1,
+^L40,^L39,  0,1200,230, 40," Individual User's Password            (7.4.6)",,,,4,,1,
+^L41,^L40,  0,1240,230, 40," GEM parameter                           (7.5)",,,,4,,1,
+^L42,^L41,  0,1280,230, 40," Device Data Maintenance               (7.6)",,,,4,,1,
+^L43,^L42,  0,1320,230, 40," Maintenance Scheduler                   (7.7)",,,,4,,1,
+?if NCMP #OP_MAINTLOG 2
+^L44,^L43,  0,1360,230, 40," Maintenance Package main                (7.8)",,,,4,,1,
+?else
+^L44,^L43,  0,1360,230, 40," Option  ( . )",,,,4,,1,
+?endif
+^L45,^L44,  0,1400,230, 40," Option  ( . )",,,,4,,1,
+^L46,^L45,  0,1440,230, 40," Other Information & Maintenance    (7.10)",,,,4,,1,
+?if SCMP $OP_DBG YES
+^L47,^L46,  0,1480,230, 40," Halfcut Maintenance                (7.11)",,,,4,,1,
+?else
+^L47,^L46,  0,1480,230, 40," Option  ( . )",,,,4,,1,
+?endif
+?if SCMP $OP_ABC YES
+^L48,^L47,  0,1520,230, 40," ABC Maintenance                    (7.12)",,,,4,,1,
+?else
+^L48,^L47,  0,1520,230, 40," Option  ( . )",,,,4,,1,
+?endif
+
+@FIELD.COMMON
+!------------------------------------------------------------------------------
+!	ITEM / OPERATOR / TECNICIAN / ENGINEER 
+!------------------------------------------------------------------------------
+
+
+!NONE
+^C01,^F01,230,  0,120,100,USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[0]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[0]:1]],255255000,,,
+^D01,^C01,"UNABLE",0
+^D02,^C01,"ENABLE",1
+
+^C02,^F01,230, 40,120, 100,USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[1]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[1]:1]],255255000,,,
+^D01,^C02,"UNABLE",0
+^D02,^C02,"ENABLE",1
+
+^C03,^F01,230, 80,120, 100,USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[2]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[2]:1]],255255000,,,
+^D01,^C03,"UNABLE",0
+^D02,^C03,"ENABLE",1
+
+^C04,^F01,230,120,120, 100,USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[3]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[3]:1]],255255000,,,
+^D01,^C04,"UNABLE",0
+^D02,^C04,"ENABLE",1
+
+^C05,^F01,230,160,120, 100,USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[4]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[4]:1]],255255000,,,
+^D01,^C05,"UNABLE",0
+^D02,^C05,"ENABLE",1
+
+^C06,^F01,230,200,120, 100,USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[5]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[5]:1]],255255000,,,
+^D01,^C06,"UNABLE",0
+^D02,^C06,"ENABLE",1
+
+^C07,^F01,230,240,120, 100,USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[6]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[6]:1]],255255000,,,
+^D01,^C07,"UNABLE",0
+^D02,^C07,"ENABLE",1
+
+^C08,^F01,230,280,120, 100,USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[7]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[7]:1]],255255000,,,
+^D01,^C08,"UNABLE",0
+^D02,^C08,"ENABLE",1
+
+^C09,^F01,230,320,120, 100,USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[8]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[8]:1]],255255000,,,
+^D01,^C09,"UNABLE",0
+^D02,^C09,"ENABLE",1
+
+^C10,^F01,230,360,120, 100,USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[9]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[9]:1]],255255000,,,
+^D01,^C10,"UNABLE",0
+^D02,^C10,"ENABLE",1
+
+^C11,^F01,230,400,120, 100,USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[10]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[10]:1]],255255000,,,
+^D01,^C11,"UNABLE",0
+^D02,^C11,"ENABLE",1
+
+^C12,^F01,230,440,120, 100,USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[11]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[11]:1]],255255000,,,
+^D01,^C12,"UNABLE",0
+^D02,^C12,"ENABLE",1
+
+^C13,^F01,230,480,120, 100,USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[12]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[12]:1]],255255000,,,
+^D01,^C13,"UNABLE",0
+^D02,^C13,"ENABLE",1
+
+^C14,^F01,230,520,120, 100,USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[13]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[13]:1]],255255000,,,
+^D01,^C14,"UNABLE",0
+^D02,^C14,"ENABLE",1
+
+^C15,^F01,230,560,120, 100,USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[14]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[14]:1]],255255000,,,
+^D01,^C15,"UNABLE",0
+^D02,^C15,"ENABLE",1
+
+^C16,^F01,230,600,120, 100,USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[15]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[15]:1]],255255000,,,
+^D01,^C16,"UNABLE",0
+^D02,^C16,"ENABLE",1
+
+^C17,^F01,230,640,120, 100,USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[16]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[16]:1]],255255000,,,
+^D01,^C17,"UNABLE",0
+^D02,^C17,"ENABLE",1
+
+^C18,^F01,230,680,120, 100,USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[17]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[17]:1]],255255000,,,
+^D01,^C18,"UNABLE",0
+^D02,^C18,"ENABLE",1
+
+^C19,^F01,230,720,120, 100,USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[18]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[18]:1]],255255000,,,
+^D01,^C19,"UNABLE",0
+^D02,^C19,"ENABLE",1
+
+^C20,^F01,230,760,120, 100,USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[19]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[19]:1]],255255000,,,
+^D01,^C20,"UNABLE",0
+^D02,^C20,"ENABLE",1
+
+^C21,^F01,230,800,120, 100,USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[20]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[20]:1]],255255000,,,
+^D01,^C21,"UNABLE",0
+^D02,^C21,"ENABLE",1
+
+^C22,^F01,230,840,120, 100,USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[21]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[21]:1]],255255000,,,
+^D01,^C22,"UNABLE",0
+^D02,^C22,"ENABLE",1
+
+^C23,^F01,230,880,120, 100,USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[22]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[22]:1]],255255000,,,
+^D01,^C23,"UNABLE",0
+^D02,^C23,"ENABLE",1
+
+^C24,^F01,230,920,120, 100,USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[23]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[23]:1]],255255000,,,
+^D01,^C24,"UNABLE",0
+^D02,^C24,"ENABLE",1
+
+^C25,^F01,230,960,120, 100,USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[24]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[24]:1]],255255000,,,
+^D01,^C25,"UNABLE",0
+^D02,^C25,"ENABLE",1
+
+^C26,^F01,230,1000,120, 100,USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[25]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[25]:1]],255255000,,,
+^D01,^C26,"UNABLE",0
+^D02,^C26,"ENABLE",1
+
+^C27,^F01,230,1040,120, 100,USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[26]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[26]:1]],255255000,,,
+^D01,^C27,"UNABLE",0
+^D02,^C27,"ENABLE",1
+
+^C28,^F01,230,1080,120, 100,USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[27]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[27]:1]],255255000,,,
+^D01,^C28,"UNABLE",0
+^D02,^C28,"ENABLE",1
+
+^C29,^F01,230,1120,120, 100,USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[28]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[28]:1]],255255000,,,
+^D01,^C29,"UNABLE",0
+^D02,^C29,"ENABLE",1
+
+^C30,^F01,230,1160,120, 100,USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[29]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[29]:1]],255255000,,,
+^D01,^C30,"UNABLE",0
+^D02,^C30,"ENABLE",1
+
+^C31,^F01,230,1200,120, 100,USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[30]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[30]:1]],255255000,,,
+^D01,^C31,"UNABLE",0
+^D02,^C31,"ENABLE",1
+
+^C32,^F01,230,1240,120, 100,USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[31]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[31]:1]],255255000,,,
+^D01,^C32,"UNABLE",0
+^D02,^C32,"ENABLE",1
+
+^C33,^F01,230,1280,120, 100,USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[32]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[32]:1]],255255000,,,
+^D01,^C33,"UNABLE",0
+^D02,^C33,"ENABLE",1
+
+^C34,^F01,230,1320,120, 100,USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[33]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[33]:1]],255255000,,,
+^D01,^C34,"UNABLE",0
+^D02,^C34,"ENABLE",1
+
+^C35,^F01,230,1360,120, 100,USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[34]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[34]:1]],255255000,,,
+^D01,^C35,"UNABLE",0
+^D02,^C35,"ENABLE",1
+
+^C36,^F01,230,1400,120, 100,USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[35]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[35]:1]],255255000,,,
+^D01,^C36,"UNABLE",0
+^D02,^C36,"ENABLE",1
+
+^C37,^F01,230,1440,120, 100,USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[36]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[36]:1]],255255000,,,
+^D01,^C37,"UNABLE",0
+^D02,^C37,"ENABLE",1
+
+^C38,^F01,230,1480,120, 100,USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[37]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[37]:1]],255255000,,,
+^D01,^C38,"UNABLE",0
+^D02,^C38,"ENABLE",1
+
+^C39,^F01,230,1520,120, 100,USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[38]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_NONE[#LCL_USRPW_SCR_IDX[38]:1]],255255000,,,
+^D01,^C39,"UNABLE",0
+^D02,^C39,"ENABLE",1
+
+
+!OPERATOR
+^C101,^F01,350,  0,120, 100,USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[0]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[0]:1]],255255000,,,
+^D01,^C101,"UNABLE",0
+^D02,^C101,"ENABLE",1
+
+^C102,^F01,350, 40,120, 100,USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[1]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[1]:1]],255255000,,,
+^D01,^C102,"UNABLE",0
+^D02,^C102,"ENABLE",1
+
+^C103,^F01,350, 80,120, 100,USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[2]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[2]:1]],255255000,,,
+^D01,^C103,"UNABLE",0
+^D02,^C103,"ENABLE",1
+
+^C104,^F01,350,120,120, 100,USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[3]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[3]:1]],255255000,,,
+^D01,^C104,"UNABLE",0
+^D02,^C104,"ENABLE",1
+
+^C105,^F01,350,160,120, 100,USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[4]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[4]:1]],255255000,,,
+^D01,^C105,"UNABLE",0
+^D02,^C105,"ENABLE",1
+
+^C106,^F01,350,200,120, 100,USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[5]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[5]:1]],255255000,,,
+^D01,^C106,"UNABLE",0
+^D02,^C106,"ENABLE",1
+
+^C107,^F01,350,240,120, 100,USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[6]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[6]:1]],255255000,,,
+^D01,^C107,"UNABLE",0
+^D02,^C107,"ENABLE",1
+
+^C108,^F01,350,280,120, 100,USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[7]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[7]:1]],255255000,,,
+^D01,^C108,"UNABLE",0
+^D02,^C108,"ENABLE",1
+
+^C109,^F01,350,320,120, 100,USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[8]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[8]:1]],255255000,,,
+^D01,^C109,"UNABLE",0
+^D02,^C109,"ENABLE",1
+
+^C110,^F01,350,360,120, 100,USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[9]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[9]:1]],255255000,,,
+^D01,^C110,"UNABLE",0
+^D02,^C110,"ENABLE",1
+
+^C111,^F01,350,400,120, 100,USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[10]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[10]:1]],255255000,,,
+^D01,^C111,"UNABLE",0
+^D02,^C111,"ENABLE",1
+
+^C112,^F01,350,440,120, 100,USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[11]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[11]:1]],255255000,,,
+^D01,^C112,"UNABLE",0
+^D02,^C112,"ENABLE",1
+
+^C113,^F01,350,480,120, 100,USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[12]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[12]:1]],255255000,,,
+^D01,^C113,"UNABLE",0
+^D02,^C113,"ENABLE",1
+
+^C114,^F01,350,520,120, 100,USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[13]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[13]:1]],255255000,,,
+^D01,^C114,"UNABLE",0
+^D02,^C114,"ENABLE",1
+
+^C115,^F01,350,560,120, 100,USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[14]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[14]:1]],255255000,,,
+^D01,^C115,"UNABLE",0
+^D02,^C115,"ENABLE",1
+
+^C116,^F01,350,600,120, 100,USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[15]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[15]:1]],255255000,,,
+^D01,^C116,"UNABLE",0
+^D02,^C116,"ENABLE",1
+
+^C117,^F01,350,640,120, 100,USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[16]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[16]:1]],255255000,,,
+^D01,^C117,"UNABLE",0
+^D02,^C117,"ENABLE",1
+
+^C118,^F01,350,680,120, 100,USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[17]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[17]:1]],255255000,,,
+^D01,^C118,"UNABLE",0
+^D02,^C118,"ENABLE",1
+
+^C119,^F01,350,720,120, 100,USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[18]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[18]:1]],255255000,,,
+^D01,^C119,"UNABLE",0
+^D02,^C119,"ENABLE",1
+
+^C120,^F01,350,760,120, 100,USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[19]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[19]:1]],255255000,,,
+^D01,^C120,"UNABLE",0
+^D02,^C120,"ENABLE",1
+
+^C121,^F01,350,800,120, 100,USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[20]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[20]:1]],255255000,,,
+^D01,^C121,"UNABLE",0
+^D02,^C121,"ENABLE",1
+
+^C122,^F01,350,840,120, 100,USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[21]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[21]:1]],255255000,,,
+^D01,^C122,"UNABLE",0
+^D02,^C122,"ENABLE",1
+
+^C123,^F01,350,880,120, 100,USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[22]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[22]:1]],255255000,,,
+^D01,^C123,"UNABLE",0
+^D02,^C123,"ENABLE",1
+
+^C124,^F01,350,920,120, 100,USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[23]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[23]:1]],255255000,,,
+^D01,^C124,"UNABLE",0
+^D02,^C124,"ENABLE",1
+
+^C125,^F01,350,960,120, 100,USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[24]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[24]:1]],255255000,,,
+^D01,^C125,"UNABLE",0
+^D02,^C125,"ENABLE",1
+
+^C126,^F01,350,1000,120, 100,USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[25]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[25]:1]],255255000,,,
+^D01,^C126,"UNABLE",0
+^D02,^C126,"ENABLE",1
+
+^C127,^F01,350,1040,120, 100,USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[26]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[26]:1]],255255000,,,
+^D01,^C127,"UNABLE",0
+^D02,^C127,"ENABLE",1
+
+^C128,^F01,350,1080,120, 100,USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[27]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[27]:1]],255255000,,,
+^D01,^C128,"UNABLE",0
+^D02,^C128,"ENABLE",1
+
+^C129,^F01,350,1120,120, 100,USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[28]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[28]:1]],255255000,,,
+^D01,^C129,"UNABLE",0
+^D02,^C129,"ENABLE",1
+
+^C130,^F01,350,1160,120, 100,USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[29]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[29]:1]],255255000,,,
+^D01,^C130,"UNABLE",0
+^D02,^C130,"ENABLE",1
+
+^C131,^F01,350,1200,120, 100,USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[30]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[30]:1]],255255000,,,
+^D01,^C131,"UNABLE",0
+^D02,^C131,"ENABLE",1
+
+^C132,^F01,350,1240,120, 100,USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[31]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[31]:1]],255255000,,,
+^D01,^C132,"UNABLE",0
+^D02,^C132,"ENABLE",1
+
+^C133,^F01,350,1280,120, 100,USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[32]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[32]:1]],255255000,,,
+^D01,^C133,"UNABLE",0
+^D02,^C133,"ENABLE",1
+
+^C134,^F01,350,1320,120, 100,USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[33]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[33]:1]],255255000,,,
+^D01,^C134,"UNABLE",0
+^D02,^C134,"ENABLE",1
+
+^C135,^F01,350,1360,120, 100,USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[34]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[34]:1]],255255000,,,
+^D01,^C135,"UNABLE",0
+^D02,^C135,"ENABLE",1
+
+^C136,^F01,350,1400,120, 100,USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[35]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[35]:1]],255255000,,,
+^D01,^C136,"UNABLE",0
+^D02,^C136,"ENABLE",1
+
+^C137,^F01,350,1440,120, 100,USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[36]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[36]:1]],255255000,,,
+^D01,^C137,"UNABLE",0
+^D02,^C137,"ENABLE",1
+
+^C138,^F01,350,1480,120, 100,USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[37]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[37]:1]],255255000,,,
+^D01,^C138,"UNABLE",0
+^D02,^C138,"ENABLE",1
+
+^C139,^F01,350,1520,120, 100,USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[38]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OPE[#LCL_USRPW_SCR_IDX[38]:1]],255255000,,,
+^D01,^C139,"UNABLE",0
+^D02,^C139,"ENABLE",1
+
+
+!TECNICIAN
+^C201,^F01,470,  0,120, 100,USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[0]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[0]:1]],255255000,,,
+^D01,^C201,"UNABLE",0
+^D02,^C201,"ENABLE",1
+
+^C202,^F01,470, 40,120, 100,USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[1]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[1]:1]],255255000,,,
+^D01,^C202,"UNABLE",0
+^D02,^C202,"ENABLE",1
+
+^C203,^F01,470, 80,120, 100,USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[2]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[2]:1]],255255000,,,
+^D01,^C203,"UNABLE",0
+^D02,^C203,"ENABLE",1
+
+^C204,^F01,470,120,120, 100,USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[3]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[3]:1]],255255000,,,
+^D01,^C204,"UNABLE",0
+^D02,^C204,"ENABLE",1
+
+^C205,^F01,470,160,120, 100,USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[4]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[4]:1]],255255000,,,
+^D01,^C205,"UNABLE",0
+^D02,^C205,"ENABLE",1
+
+^C206,^F01,470,200,120, 100,USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[5]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[5]:1]],255255000,,,
+^D01,^C206,"UNABLE",0
+^D02,^C206,"ENABLE",1
+
+^C207,^F01,470,240,120, 100,USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[6]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[6]:1]],255255000,,,
+^D01,^C207,"UNABLE",0
+^D02,^C207,"ENABLE",1
+
+^C208,^F01,470,280,120, 100,USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[7]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[7]:1]],255255000,,,
+^D01,^C208,"UNABLE",0
+^D02,^C208,"ENABLE",1
+
+^C209,^F01,470,320,120, 100,USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[8]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[8]:1]],255255000,,,
+^D01,^C209,"UNABLE",0
+^D02,^C209,"ENABLE",1
+
+^C210,^F01,470,360,120, 100,USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[9]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[9]:1]],255255000,,,
+^D01,^C210,"UNABLE",0
+^D02,^C210,"ENABLE",1
+
+^C211,^F01,470,400,120, 100,USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[10]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[10]:1]],255255000,,,
+^D01,^C211,"UNABLE",0
+^D02,^C211,"ENABLE",1
+
+^C212,^F01,470,440,120, 100,USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[11]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[11]:1]],255255000,,,
+^D01,^C212,"UNABLE",0
+^D02,^C212,"ENABLE",1
+
+^C213,^F01,470,480,120, 100,USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[12]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[12]:1]],255255000,,,
+^D01,^C213,"UNABLE",0
+^D02,^C213,"ENABLE",1
+
+^C214,^F11,470,520,120, 100,USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[13]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[13]:1]],255255000,,,
+^D01,^C214,"UNABLE",0
+^D02,^C214,"ENABLE",1
+
+^C215,^F01,470,560,120, 100,USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[14]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[14]:1]],255255000,,,
+^D01,^C215,"UNABLE",0
+^D02,^C215,"ENABLE",1
+
+^C216,^F01,470,600,120, 100,USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[15]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[15]:1]],255255000,,,
+^D01,^C216,"UNABLE",0
+^D02,^C216,"ENABLE",1
+
+^C217,^F01,470,640,120, 100,USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[16]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[16]:1]],255255000,,,
+^D01,^C217,"UNABLE",0
+^D02,^C217,"ENABLE",1
+
+^C218,^F01,470,680,120, 100,USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[17]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[17]:1]],255255000,,,
+^D01,^C218,"UNABLE",0
+^D02,^C218,"ENABLE",1
+
+^C219,^F01,470,720,120, 100,USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[18]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[18]:1]],255255000,,,
+^D01,^C219,"UNABLE",0
+^D02,^C219,"ENABLE",1
+
+^C220,^F01,470,760,120, 100,USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[19]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[19]:1]],255255000,,,
+^D01,^C220,"UNABLE",0
+^D02,^C220,"ENABLE",1
+
+^C221,^F01,470,800,120, 100,USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[20]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[20]:1]],255255000,,,
+^D01,^C221,"UNABLE",0
+^D02,^C221,"ENABLE",1
+
+^C222,^F01,470,840,120, 100,USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[21]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[21]:1]],255255000,,,
+^D01,^C222,"UNABLE",0
+^D02,^C222,"ENABLE",1
+
+^C223,^F01,470,880,120, 100,USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[22]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[22]:1]],255255000,,,
+^D01,^C223,"UNABLE",0
+^D02,^C223,"ENABLE",1
+
+^C224,^F01,470,920,120, 100,USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[23]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[23]:1]],255255000,,,
+^D01,^C224,"UNABLE",0
+^D02,^C224,"ENABLE",1
+
+^C225,^F01,470,960,120, 100,USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[24]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[24]:1]],255255000,,,
+^D01,^C225,"UNABLE",0
+^D02,^C225,"ENABLE",1
+
+^C226,^F01,470,1000,120, 100,USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[25]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[25]:1]],255255000,,,
+^D01,^C226,"UNABLE",0
+^D02,^C226,"ENABLE",1
+
+^C227,^F01,470,1040,120, 100,USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[26]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[26]:1]],255255000,,,
+^D01,^C227,"UNABLE",0
+^D02,^C227,"ENABLE",1
+
+^C228,^F01,470,1080,120, 100,USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[27]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[27]:1]],255255000,,,
+^D01,^C228,"UNABLE",0
+^D02,^C228,"ENABLE",1
+
+^C229,^F01,470,1120,120, 100,USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[28]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[28]:1]],255255000,,,
+^D01,^C229,"UNABLE",0
+^D02,^C229,"ENABLE",1
+
+^C230,^F01,470,1160,120, 100,USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[29]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[29]:1]],255255000,,,
+^D01,^C230,"UNABLE",0
+^D02,^C230,"ENABLE",1
+
+^C231,^F01,470,1200,120, 100,USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[30]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[30]:1]],255255000,,,
+^D01,^C231,"UNABLE",0
+^D02,^C231,"ENABLE",1
+
+^C232,^F01,470,1240,120, 100,USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[31]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[31]:1]],255255000,,,
+^D01,^C232,"UNABLE",0
+^D02,^C232,"ENABLE",1
+
+^C233,^F01,470,1280,120, 100,USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[32]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[32]:1]],255255000,,,
+^D01,^C233,"UNABLE",0
+^D02,^C233,"ENABLE",1
+
+^C234,^F01,470,1320,120, 100,USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[33]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[33]:1]],255255000,,,
+^D01,^C234,"UNABLE",0
+^D02,^C234,"ENABLE",1
+
+^C235,^F01,470,1360,120, 100,USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[34]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[34]:1]],255255000,,,
+^D01,^C235,"UNABLE",0
+^D02,^C235,"ENABLE",1
+
+^C236,^F01,470,1400,120, 100,USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[35]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[35]:1]],255255000,,,
+^D01,^C236,"UNABLE",0
+^D02,^C236,"ENABLE",1
+
+^C237,^F01,470,1440,120, 100,USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[36]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[36]:1]],255255000,,,
+^D01,^C237,"UNABLE",0
+^D02,^C237,"ENABLE",1
+
+^C238,^F01,470,1480,120, 100,USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[37]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[37]:1]],255255000,,,
+^D01,^C238,"UNABLE",0
+^D02,^C238,"ENABLE",1
+
+^C239,^F01,470,1520,120, 100,USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[38]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_TEC[#LCL_USRPW_SCR_IDX[38]:1]],255255000,,,
+^D01,^C239,"UNABLE",0
+^D02,^C239,"ENABLE",1
+
+
+!LEADER
+^C301,^F01,590,  0,120,100,USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[0]:1],N,,*,FONT0,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[0]:1]],255255000,,,
+^D01,^C301,"UNABLE",0
+^D02,^C301,"ENABLE",1
+
+^C302,^F01,590, 40,120, 100,USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[1]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[1]:1]],255255000,,
+^D01,^C302,"UNABLE",0
+^D02,^C302,"ENABLE",1
+
+^C303,^F01,590, 80,120, 100,USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[2]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[2]:1]],255255000,,
+^D01,^C303,"UNABLE",0
+^D02,^C303,"ENABLE",1
+
+^C304,^F01,590,120,120, 100,USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[3]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[3]:1]],255255000,,
+^D01,^C304,"UNABLE",0
+^D02,^C304,"ENABLE",1
+
+^C305,^F01,590,160,120, 100,USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[4]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[4]:1]],255255000,,
+^D01,^C305,"UNABLE",0
+^D02,^C305,"ENABLE",1
+
+^C306,^F01,590,200,120, 100,USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[5]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[5]:1]],255255000,,
+^D01,^C306,"UNABLE",0
+^D02,^C306,"ENABLE",1
+
+^C307,^F01,590,240,120, 100,USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[6]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[6]:1]],255255000,,
+^D01,^C307,"UNABLE",0
+^D02,^C307,"ENABLE",1
+
+^C308,^F01,590,280,120, 100,USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[7]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[7]:1]],255255000,,
+^D01,^C308,"UNABLE",0
+^D02,^C308,"ENABLE",1
+
+^C309,^F01,590,320,120, 100,USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[8]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[8]:1]],255255000,,
+^D01,^C309,"UNABLE",0
+^D02,^C309,"ENABLE",1
+
+^C310,^F01,590,360,120, 100,USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[9]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[9]:1]],255255000,,
+^D01,^C310,"UNABLE",0
+^D02,^C310,"ENABLE",1
+
+^C311,^F01,590,400,120, 100,USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[10]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[10]:1]],255255000,,
+^D01,^C311,"UNABLE",0
+^D02,^C311,"ENABLE",1
+
+^C312,^F01,590,440,120, 100,USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[11]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[11]:1]],255255000,,
+^D01,^C312,"UNABLE",0
+^D02,^C312,"ENABLE",1
+
+^C313,^F01,590,480,120, 100,USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[12]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[12]:1]],255255000,,
+^D01,^C313,"UNABLE",0
+^D02,^C313,"ENABLE",1
+
+^C314,^F01,590,520,120, 100,USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[13]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[13]:1]],255255000,,
+^D01,^C314,"UNABLE",0
+^D02,^C314,"ENABLE",1
+
+^C315,^F01,590,560,120, 100,USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[14]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[14]:1]],255255000,,
+^D01,^C315,"UNABLE",0
+^D02,^C315,"ENABLE",1
+
+^C316,^F01,590,600,120, 100,USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[15]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[15]:1]],255255000,,
+^D01,^C316,"UNABLE",0
+^D02,^C316,"ENABLE",1
+
+^C317,^F01,590,640,120, 100,USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[16]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[16]:1]],255255000,,
+^D01,^C317,"UNABLE",0
+^D02,^C317,"ENABLE",1
+
+^C318,^F01,590,680,120, 100,USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[17]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[17]:1]],255255000,,
+^D01,^C318,"UNABLE",0
+^D02,^C318,"ENABLE",1
+
+^C319,^F01,590,720,120, 100,USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[18]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[18]:1]],255255000,,
+^D01,^C319,"UNABLE",0
+^D02,^C319,"ENABLE",1
+
+^C320,^F01,590,760,120, 100,USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[19]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[19]:1]],255255000,,
+^D01,^C320,"UNABLE",0
+^D02,^C320,"ENABLE",1
+
+^C321,^F01,590,800,120, 100,USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[20]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[20]:1]],255255000,,
+^D01,^C321,"UNABLE",0
+^D02,^C321,"ENABLE",1
+
+^C322,^F01,590,840,120, 100,USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[21]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[21]:1]],255255000,,
+^D01,^C322,"UNABLE",0
+^D02,^C322,"ENABLE",1
+
+^C323,^F01,590,880,120, 100,USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[22]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[22]:1]],255255000,,
+^D01,^C323,"UNABLE",0
+^D02,^C323,"ENABLE",1
+
+^C324,^F01,590,920,120, 100,USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[23]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[23]:1]],255255000,,
+^D01,^C324,"UNABLE",0
+^D02,^C324,"ENABLE",1
+
+^C325,^F01,590,960,120, 100,USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[24]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[24]:1]],255255000,,
+^D01,^C325,"UNABLE",0
+^D02,^C325,"ENABLE",1
+
+^C326,^F01,590,1000,120, 100,USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[25]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[25]:1]],255255000,,
+^D01,^C326,"UNABLE",0
+^D02,^C326,"ENABLE",1
+
+^C327,^F01,590,1040,120, 100,USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[26]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[26]:1]],255255000,,
+^D01,^C327,"UNABLE",0
+^D02,^C327,"ENABLE",1
+
+^C328,^F01,590,1080,120, 100,USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[27]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[27]:1]],255255000,,
+^D01,^C328,"UNABLE",0
+^D02,^C328,"ENABLE",1
+
+^C329,^F01,590,1120,120, 100,USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[28]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[28]:1]],255255000,,
+^D01,^C329,"UNABLE",0
+^D02,^C329,"ENABLE",1
+
+^C330,^F01,590,1160,120, 100,USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[29]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[29]:1]],255255000,,
+^D01,^C330,"UNABLE",0
+^D02,^C330,"ENABLE",1
+
+^C331,^F01,590,1200,120, 100,USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[30]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[30]:1]],255255000,,
+^D01,^C331,"UNABLE",0
+^D02,^C331,"ENABLE",1
+
+^C332,^F01,590,1240,120, 100,USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[31]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[31]:1]],255255000,,
+^D01,^C332,"UNABLE",0
+^D02,^C332,"ENABLE",1
+
+^C333,^F01,590,1280,120, 100,USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[32]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[32]:1]],255255000,,
+^D01,^C333,"UNABLE",0
+^D02,^C333,"ENABLE",1
+
+^C334,^F01,590,1320,120, 100,USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[33]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[33]:1]],255255000,,
+^D01,^C334,"UNABLE",0
+^D02,^C334,"ENABLE",1
+
+^C335,^F01,590,1360,120, 100,USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[34]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[34]:1]],255255000,,
+^D01,^C335,"UNABLE",0
+^D02,^C335,"ENABLE",1
+
+^C336,^F01,590,1400,120, 100,USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[35]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[35]:1]],255255000,,
+^D01,^C336,"UNABLE",0
+^D02,^C336,"ENABLE",1
+
+^C337,^F01,590,1440,120, 100,USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[36]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[36]:1]],255255000,,
+^D01,^C337,"UNABLE",0
+^D02,^C337,"ENABLE",1
+
+^C338,^F01,590,1480,120, 100,USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[37]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[37]:1]],255255000,,
+^D01,^C338,"UNABLE",0
+^D02,^C338,"ENABLE",1
+
+^C339,^F01,590,1520,120, 100,USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[38]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_LEADER[#LCL_USRPW_SCR_IDX[38]:1]],255255000,,
+^D01,^C339,"UNABLE",0
+^D02,^C339,"ENABLE",1
+
+
+!ENGINEER
+^C401,^F01,710,  0,120, 100,USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[0]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[0]:1]],255255000,,,
+^D01,^C401,"UNABLE",0
+^D02,^C401,"ENABLE",1
+
+^C402,^F01,710, 40,120, 100,USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[1]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[1]:1]],255255000,,,
+^D01,^C402,"UNABLE",0
+^D02,^C402,"ENABLE",1
+
+^C403,^F01,710, 80,120, 100,USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[2]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[2]:1]],255255000,,,
+^D01,^C403,"UNABLE",0
+^D02,^C403,"ENABLE",1
+
+^C404,^F01,710,120,120, 100,USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[3]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[3]:1]],255255000,,,
+^D01,^C404,"UNABLE",0
+^D02,^C404,"ENABLE",1
+
+^C405,^F01,710,160,120, 100,USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[4]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[4]:1]],255255000,,,
+^D01,^C405,"UNABLE",0
+^D02,^C405,"ENABLE",1
+
+^C406,^F01,710,200,120, 100,USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[5]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[5]:1]],255255000,,,
+^D01,^C406,"UNABLE",0
+^D02,^C406,"ENABLE",1
+
+^C407,^F01,710,240,120, 100,USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[6]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[6]:1]],255255000,,,
+^D01,^C407,"UNABLE",0
+^D02,^C407,"ENABLE",1
+
+^C408,^F01,710,280,120, 100,USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[7]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[7]:1]],255255000,,,
+^D01,^C408,"UNABLE",0
+^D02,^C408,"ENABLE",1
+
+^C409,^F01,710,320,120, 100,USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[8]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[8]:1]],255255000,,,
+^D01,^C409,"UNABLE",0
+^D02,^C409,"ENABLE",1
+
+^C410,^F01,710,360,120, 100,USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[9]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[9]:1]],255255000,,,
+^D01,^C410,"UNABLE",0
+^D02,^C410,"ENABLE",1
+
+^C411,^F01,710,400,120, 100,USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[10]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[10]:1]],255255000,,,
+^D01,^C411,"UNABLE",0
+^D02,^C411,"ENABLE",1
+
+^C412,^F01,710,440,120, 100,USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[11]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[11]:1]],255255000,,,
+^D01,^C412,"UNABLE",0
+^D02,^C412,"ENABLE",1
+
+^C413,^F01,710,480,120, 100,USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[12]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[12]:1]],255255000,,,
+^D01,^C413,"UNABLE",0
+^D02,^C413,"ENABLE",1
+
+^C414,^F01,710,520,120, 100,USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[13]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[13]:1]],255255000,,,
+^D01,^C414,"UNABLE",0
+^D02,^C414,"ENABLE",1
+
+^C415,^F01,710,560,120, 100,USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[14]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[14]:1]],255255000,,,
+^D01,^C415,"UNABLE",0
+^D02,^C415,"ENABLE",1
+
+^C416,^F01,710,600,120, 100,USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[15]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[15]:1]],255255000,,,
+^D01,^C416,"UNABLE",0
+^D02,^C416,"ENABLE",1
+
+^C417,^F01,710,640,120, 100,USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[16]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[16]:1]],255255000,,,
+^D01,^C417,"UNABLE",0
+^D02,^C417,"ENABLE",1
+
+^C418,^F01,710,680,120, 100,USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[17]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[17]:1]],255255000,,,
+^D01,^C418,"UNABLE",0
+^D02,^C418,"ENABLE",1
+
+^C419,^F01,710,720,120, 100,USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[18]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[18]:1]],255255000,,,
+^D01,^C419,"UNABLE",0
+^D02,^C419,"ENABLE",1
+
+^C420,^F01,710,760,120, 100,USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[19]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[19]:1]],255255000,,,
+^D01,^C420,"UNABLE",0
+^D02,^C420,"ENABLE",1
+
+^C421,^F01,710,800,120, 100,USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[20]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[20]:1]],255255000,,,
+^D01,^C421,"UNABLE",0
+^D02,^C421,"ENABLE",1
+
+^C422,^F01,710,840,120, 100,USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[21]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[21]:1]],255255000,,,
+^D01,^C422,"UNABLE",0
+^D02,^C422,"ENABLE",1
+
+^C423,^F01,710,880,120, 100,USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[22]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[22]:1]],255255000,,,
+^D01,^C423,"UNABLE",0
+^D02,^C423,"ENABLE",1
+
+^C424,^F01,710,920,120, 100,USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[23]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[23]:1]],255255000,,,
+^D01,^C424,"UNABLE",0
+^D02,^C424,"ENABLE",1
+
+^C425,^F01,710,960,120, 100,USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[24]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[24]:1]],255255000,,,
+^D01,^C425,"UNABLE",0
+^D02,^C425,"ENABLE",1
+
+^C426,^F01,710,1000,120, 100,USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[25]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[25]:1]],255255000,,,
+^D01,^C426,"UNABLE",0
+^D02,^C426,"ENABLE",1
+
+^C427,^F01,710,1040,120, 100,USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[26]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[26]:1]],255255000,,,
+^D01,^C427,"UNABLE",0
+^D02,^C427,"ENABLE",1
+
+^C428,^F01,710,1080,120, 100,USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[27]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[27]:1]],255255000,,,
+^D01,^C428,"UNABLE",0
+^D02,^C428,"ENABLE",1
+
+^C429,^F01,710,1120,120, 100,USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[28]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[28]:1]],255255000,,,
+^D01,^C429,"UNABLE",0
+^D02,^C429,"ENABLE",1
+
+^C430,^F01,710,1160,120, 100,USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[29]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[29]:1]],255255000,,,
+^D01,^C430,"UNABLE",0
+^D02,^C430,"ENABLE",1
+
+^C431,^F01,710,1200,120, 100,USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[30]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[30]:1]],255255000,,,
+^D01,^C431,"UNABLE",0
+^D02,^C431,"ENABLE",1
+
+^C432,^F01,710,1240,120, 100,USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[31]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[31]:1]],255255000,,,
+^D01,^C432,"UNABLE",0
+^D02,^C432,"ENABLE",1
+
+^C433,^F01,710,1280,120, 100,USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[32]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[32]:1]],255255000,,,
+^D01,^C433,"UNABLE",0
+^D02,^C433,"ENABLE",1
+
+^C434,^F01,710,1320,120, 100,USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[33]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[33]:1]],255255000,,,
+^D01,^C434,"UNABLE",0
+^D02,^C434,"ENABLE",1
+
+^C435,^F01,710,1360,120, 100,USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[34]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[34]:1]],255255000,,,
+^D01,^C435,"UNABLE",0
+^D02,^C435,"ENABLE",1
+
+^C436,^F01,710,1400,120, 100,USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[35]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[35]:1]],255255000,,,
+^D01,^C436,"UNABLE",0
+^D02,^C436,"ENABLE",1
+
+^C437,^F01,710,1440,120, 100,USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[36]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[36]:1]],255255000,,,
+^D01,^C437,"UNABLE",0
+^D02,^C437,"ENABLE",1
+
+^C438,^F01,710,1480,120, 100,USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[37]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[37]:1]],255255000,,,
+^D01,^C438,"UNABLE",0
+^D02,^C438,"ENABLE",1
+
+^C439,^F01,710,1520,120, 100,USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[38]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_ENG[#LCL_USRPW_SCR_IDX[38]:1]],255255000,,,
+^D01,^C439,"UNABLE",0
+^D02,^C439,"ENABLE",1
+
+
+!OWNER
+^C501,^F01,830,  0,120, 100,USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[0]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[0]:1]],255255000,,,
+^D01,^C501,"UNABLE",0
+^D02,^C501,"ENABLE",1
+
+^C502,^F01,830, 40,120, 100,USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[1]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[1]:1]],255255000,,,
+^D01,^C502,"UNABLE",0
+^D02,^C502,"ENABLE",1
+
+^C503,^F01,830, 80,120, 100,USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[2]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[2]:1]],255255000,,,
+^D01,^C503,"UNABLE",0
+^D02,^C503,"ENABLE",1
+
+^C504,^F01,830,120,120, 100,USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[3]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[3]:1]],255255000,,,
+^D01,^C504,"UNABLE",0
+^D02,^C504,"ENABLE",1
+
+^C505,^F01,830,160,120, 100,USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[4]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[4]:1]],255255000,,,
+^D01,^C505,"UNABLE",0
+^D02,^C505,"ENABLE",1
+
+^C506,^F01,830,200,120, 100,USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[5]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[5]:1]],255255000,,,
+^D01,^C506,"UNABLE",0
+^D02,^C506,"ENABLE",1
+
+^C507,^F01,830,240,120, 100,USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[6]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[6]:1]],255255000,,,
+^D01,^C507,"UNABLE",0
+^D02,^C507,"ENABLE",1
+
+^C508,^F01,830,280,120, 100,USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[7]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[7]:1]],255255000,,,
+^D01,^C508,"UNABLE",0
+^D02,^C508,"ENABLE",1
+
+^C509,^F01,830,320,120, 100,USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[8]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[8]:1]],255255000,,,
+^D01,^C509,"UNABLE",0
+^D02,^C509,"ENABLE",1
+
+^C510,^F01,830,360,120, 100,USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[9]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[9]:1]],255255000,,,
+^D01,^C510,"UNABLE",0
+^D02,^C510,"ENABLE",1
+
+^C511,^F01,830,400,120, 100,USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[10]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[10]:1]],255255000,,,
+^D01,^C511,"UNABLE",0
+^D02,^C511,"ENABLE",1
+
+^C512,^F01,830,440,120, 100,USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[11]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[11]:1]],255255000,,,
+^D01,^C512,"UNABLE",0
+^D02,^C512,"ENABLE",1
+
+^C513,^F01,830,480,120, 100,USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[12]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[12]:1]],255255000,,,
+^D01,^C513,"UNABLE",0
+^D02,^C513,"ENABLE",1
+
+^C514,^F11,830,520,120, 100,USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[13]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[13]:1]],255255000,,,
+^D01,^C514,"UNABLE",0
+^D02,^C514,"ENABLE",1
+
+^C515,^F01,830,560,120, 100,USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[14]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[14]:1]],255255000,,,
+^D01,^C515,"UNABLE",0
+^D02,^C515,"ENABLE",1
+
+^C516,^F01,830,600,120, 100,USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[15]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[15]:1]],255255000,,,
+^D01,^C516,"UNABLE",0
+^D02,^C516,"ENABLE",1
+
+^C517,^F01,830,640,120, 100,USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[16]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[16]:1]],255255000,,,
+^D01,^C517,"UNABLE",0
+^D02,^C517,"ENABLE",1
+
+^C518,^F01,830,680,120, 100,USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[17]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[17]:1]],255255000,,,
+^D01,^C518,"UNABLE",0
+^D02,^C518,"ENABLE",1
+
+^C519,^F01,830,720,120, 100,USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[18]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[18]:1]],255255000,,,
+^D01,^C519,"UNABLE",0
+^D02,^C519,"ENABLE",1
+
+^C520,^F01,830,760,120, 100,USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[19]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[19]:1]],255255000,,,
+^D01,^C520,"UNABLE",0
+^D02,^C520,"ENABLE",1
+
+^C521,^F01,830,800,120, 100,USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[20]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[20]:1]],255255000,,,
+^D01,^C521,"UNABLE",0
+^D02,^C521,"ENABLE",1
+
+^C522,^F01,830,840,120, 100,USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[21]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[21]:1]],255255000,,,
+^D01,^C522,"UNABLE",0
+^D02,^C522,"ENABLE",1
+
+^C523,^F01,830,880,120, 100,USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[22]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[22]:1]],255255000,,,
+^D01,^C523,"UNABLE",0
+^D02,^C523,"ENABLE",1
+
+^C524,^F01,830,920,120, 100,USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[23]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[23]:1]],255255000,,,
+^D01,^C524,"UNABLE",0
+^D02,^C524,"ENABLE",1
+
+^C525,^F01,830,960,120, 100,USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[24]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[24]:1]],255255000,,,
+^D01,^C525,"UNABLE",0
+^D02,^C525,"ENABLE",1
+
+^C526,^F01,830,1000,120, 100,USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[25]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[25]:1]],255255000,,,
+^D01,^C526,"UNABLE",0
+^D02,^C526,"ENABLE",1
+
+^C527,^F01,830,1040,120, 100,USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[26]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[26]:1]],255255000,,,
+^D01,^C527,"UNABLE",0
+^D02,^C527,"ENABLE",1
+
+^C528,^F01,830,1080,120, 100,USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[27]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[27]:1]],255255000,,,
+^D01,^C528,"UNABLE",0
+^D02,^C528,"ENABLE",1
+
+^C529,^F01,830,1120,120, 100,USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[28]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[28]:1]],255255000,,,
+^D01,^C529,"UNABLE",0
+^D02,^C529,"ENABLE",1
+
+^C530,^F01,830,1160,120, 100,USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[29]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[29]:1]],255255000,,,
+^D01,^C530,"UNABLE",0
+^D02,^C530,"ENABLE",1
+
+^C531,^F01,830,1200,120, 100,USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[30]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[30]:1]],255255000,,,
+^D01,^C531,"UNABLE",0
+^D02,^C531,"ENABLE",1
+
+^C532,^F01,830,1240,120, 100,USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[31]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[31]:1]],255255000,,,
+^D01,^C532,"UNABLE",0
+^D02,^C532,"ENABLE",1
+
+^C533,^F01,830,1280,120, 100,USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[32]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[32]:1]],255255000,,,
+^D01,^C533,"UNABLE",0
+^D02,^C533,"ENABLE",1
+
+^C534,^F01,830,1320,120, 100,USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[33]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[33]:1]],255255000,,,
+^D01,^C534,"UNABLE",0
+^D02,^C534,"ENABLE",1
+
+^C535,^F01,830,1360,120, 100,USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[34]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[34]:1]],255255000,,,
+^D01,^C535,"UNABLE",0
+^D02,^C535,"ENABLE",1
+
+^C536,^F01,830,1400,120, 100,USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[35]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[35]:1]],255255000,,,
+^D01,^C536,"UNABLE",0
+^D02,^C536,"ENABLE",1
+
+^C537,^F01,830,1440,120, 100,USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[36]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[36]:1]],255255000,,,
+^D01,^C537,"UNABLE",0
+^D02,^C537,"ENABLE",1
+
+^C538,^F01,830,1480,120, 100,USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[37]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[37]:1]],255255000,,,
+^D01,^C538,"UNABLE",0
+^D02,^C538,"ENABLE",1
+
+^C539,^F01,830,1520,120, 100,USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[38]:1],N,,*,,35,,0,,,$LCL_CMB_COLOR[#USRPW_SCREEN_OWNER[#LCL_USRPW_SCR_IDX[38]:1]],255255000,,,
+^D01,^C539,"UNABLE",0
+^D02,^C539,"ENABLE",1
+
+@FKEY
+
+
+@END

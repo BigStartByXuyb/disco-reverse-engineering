@@ -1,0 +1,231 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=CHGSUBCT.SDM
+INCLUDE=$INC_INDEX_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+
+SSET UNIT $UNIT_SICHIP
+%%0 WMAuto "Spndl OFF",%%0 WMAuto "Water OFF WFU"
+! _FREEZE_RECCCS >>>>>
+! RECCCS.SDF偐傜偺夋柺慗堏帪偺傒幚峴偡傞傛偆偵曄峏偟傑偡
+SCMP $PRIV_SDF RECCCS.SDF && %%0 CCSetupMent "START MOVE"
+!%%0 CCSetupMent "START MOVE"
+! _FREEZE_RECCCS <<<<<
+%%0 ComClr
+%%5 CmdToIPU "wndset hide"
+
+%%6 SetMinPanel		! Opepane徚偡
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE  *04,*05,*09,*10
+DISABLE *01,*02,*03,*06,*07,*08
+
+ENABLE	*13,*16
+DISABLE	*11,*12,*14,*15,*17,*18,*19,*20
+
+ENABLE  *54,*55
+DISABLE *56
+! _ABC_ >>>
+ENABLE  *96
+
+ENABLE	ENT
+
+@FIELD.JAPANESE
+! _HEIGHT_ORDER >>>>>
+?if SCMP $OP_HEIGHT_ORDER YES
+^L00,,  5,  0,1260,  40,"俥乛俠 僒僽俠乛俿曗惓梡僔儕僐儞僠僢僾岎姺",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?else
+^L00,,  5,  0,1260,  40,"僒僽俠乛俿曗惓梡僔儕僐儞僠僢僾岎姺",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+! _HEIGHT_ORDER <<<<<
+^L01,^F01,100, 55,  70,  25,"儐僯僢僩"
+
+^L02,^L01,125, 95, 225,  20,"曗惓梡僔儕僐儞僠僢僾"
+^L03,^L02,185,125,  55,  20,"僒僀僘"
+^L04,^L03,185,185, 110,  20,"岤傒"
+^L05,^L02,125,225, 225,  20,"俠俠俽僀儞僨僢僋僗"
+
+^L06,^L02,580, 95, 225,  20,"俠俠俽梋敀"
+^L07,^L06,635,125,  55,  20,"忋"
+^L08,^L07,635,155,  55,  20,"壓"
+^L09,^L08,635,185,  55,  20,"嵍"
+^L10,^L09,635,215,  55,  20,"塃"
+
+^L11,^L02,125,365, 915,  20,"曗惓梡僔儕僐儞僠僢僾偺岎姺偑廔傢偭偨傜俤俶俿俤俼儃僞儞傪墴偟偰偔偩偝偄丅"
+^L12,^L11,125,395, 915,  20,"僒僽俠乛俿僽儘乕俷俶偼丄僒僽俠乛俿偺僶僉儏乕儉傪俷俥俥偟偰偐傜幚峴偟偰偔偩偝偄丅"
+
+@FIELD.S_CHINESE
+! _HEIGHT_ORDER >>>>>
+?if SCMP $OP_HEIGHT_ORDER YES
+^L00,,  5,  0,1260,  40,"F/C 副工作台校正用硅芯片更换",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?else
+^L00,,  5,  0,1260,  40,"副工作台校正用硅芯片更换",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+! _HEIGHT_ORDER <<<<<
+^L01,^F01,100, 55,  70,  25,"单位"
+
+^L02,^L01,125, 95, 225,  20,"校正用硅芯片"
+^L03,^L02,185,125,  55,  20,"尺寸"
+^L04,^L03,185,185, 110,  20,"厚度"
+
+^L05,^L02,125,225, 225,  20,"CCS 步进值"
+
+^L06,^L02,580, 95, 225,  20,"CCS 余量"
+^L07,^L06,635,125,  55,  20,"上"
+^L08,^L07,635,155,  55,  20,"下"
+^L09,^L08,635,185,  55,  20,"左"
+^L10,^L09,635,215,  55,  20,"右"
+
+^L11,^L02,125,365, 915,  20,"更换完校正用硅芯片后请按下ENTER键。"
+^L12,^L11,125,395, 915,  20,"请关掉副工作台真空后再打开副工作台吹气。"
+
+@FIELD.T_CHINESE
+! _HEIGHT_ORDER >>>>>
+?if SCMP $OP_HEIGHT_ORDER YES
+^L00,,  5,  0,1260,  40,"F/C 捌タノ垂传",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?else
+^L00,,  5,  0,1260,  40,"捌タノ垂传",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+! _HEIGHT_ORDER <<<<<
+^L01,^F01,100, 55,  70,  25,"虫"
+
+^L02,^L01,125, 95, 225,  20,"タノ垂"
+^L03,^L02,185,125,  55,  20,"へ"
+^L04,^L03,185,185, 110,  20,"玴"
+
+^L05,^L02,125,225, 225,  20,"CCS ˙秈"
+
+^L06,^L02,580, 95, 225,  20,"CCS 逞緇秖"
+^L07,^L06,635,125,  55,  20,""
+^L08,^L07,635,155,  55,  20,""
+^L09,^L08,635,185,  55,  20,"オ"
+^L10,^L09,635,215,  55,  20,""
+
+^L11,^L02,125,365, 915,  20,"传Чタノ垂叫ENTER龄"
+^L12,^L11,125,395, 915,  20,"叫闽超捌痷ゴ秨捌"
+
+@FIELD.KOREAN
+! _HEIGHT_ORDER >>>>>
+?if SCMP $OP_HEIGHT_ORDER YES
+^L00,,  5,  0,1260,  40,"F/C 辑宏 C/T 焊沥侩 角府能 抹 背券",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?else
+^L00,,  5,  0,1260,  40,"辑宏 C/T 焊沥侩 角府能 抹 背券",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+! _HEIGHT_ORDER <<<<<
+^L01,^F01,100, 55,  70,  25,"蜡粗"
+
+^L02,^L01,125, 95, 225,  20,"焊沥侩 角府能 抹"
+^L03,^L02,185,125,  55,  20,"荤捞令"
+^L04,^L03,185,185, 110,  20,"滴膊"
+
+^L05,^L02,125,225, 225,  20,"CCS 牢郸胶"
+
+^L06,^L02,580, 95, 225,  20,"CCS 咯归"
+^L07,^L06,635,125,  55,  20,"惑"
+^L08,^L07,635,155,  55,  20,"窍"
+^L09,^L08,635,185,  55,  20,"谅"
+^L10,^L09,635,215,  55,  20,"快"
+
+^L11,^L02,125,365, 915,  20,"焊沥侩 角府能 抹狼 背券捞 场唱搁 ENTER 滚瓢阑 喘矾林绞矫坷."
+^L12,^L11,125,395, 915,  20,"辑宏 C/T 喉肺快 ON 滚瓢阑 穿甫 版快 OFF 滚瓢阑 穿弗 饶俊 角青窍绞矫坷."
+
+@FIELD
+! _HEIGHT_ORDER >>>>>
+?if SCMP $OP_HEIGHT_ORDER YES
+^L00,,  5,  0,1260,  40,"F/C Sub C/T Si Calibration Chip Replacement",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?else
+^L00,,  5,  0,1260,  40,"Sub C/T Si Calibration Chip Replacement",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+! _HEIGHT_ORDER <<<<<
+^L01,^F01,100, 55,  70,  25,"Unit"
+
+^L02,^L01,125, 95, 225,  20,"Si calibration chip"
+^L03,^L02,185,125,  55,  20,"Size"
+^L04,^L03,185,185, 110,  20,"Thickness"
+
+^L05,^L02,125,225, 225,  20,"CCS index"
+
+^L06,^L02,580, 95, 225,  20,"CCS Margin"
+^L07,^L06,635,125,  55,  20,"Top"
+^L08,^L07,635,155,  55,  20,"Bottom"
+^L09,^L08,635,185,  55,  20,"Left"
+^L10,^L09,635,215,  55,  20,"Right"
+
+^L11,^L02,125,365, 915,  20,"After Sub C/T Si Calibration Chip replacement\, press ENTER key."
+^L12,^L11,125,395, 915,  20,"Execute Sub C/T blowing after releasing Sub C/T."
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!^B11,^F02,872, 20,134, 70,"Start",FONT7
+!^B12,^F02,872,100,134, 70,"Stop",FONT7
+!^B13,^F02,872,180,134, 70,"",FONT7
+!^B14,^F02,872,260,134, 70,"",FONT7
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+! _ABC_
+?if SCMP $OP_ABC YES
+!教咦兽皧J暵
+^B86,^F01,1118,420,134,70,"",FONT1,32623,
+?endif
+
+^O01,^L01,205, 50,  80,  25,"mm",UNIT,S,"MM",,SSET UNIT MM,READ_VMTEXT
+^O02,^L01,300, 50,  80,  25,"inch",UNIT,S,"INCH",,SSET UNIT INCH,READ_VMTEXT
+
+!^L03,"僒僀僘"
+^L13,^L03,240,125,  55,  20,"X"
+^T01,^L13,300,120, 100,  25,SUB_WORK_X,N,7.3,MM,3,,RYL,GE=0,LE=40000000
+^L14,^T01,405,125,  45,  20,MM[0],
+^L15,^L13,240,155,  55,  20,"Y"
+^T02,^L15,300,150, 100,  25,SUB_WORK_Y,N,7.3,MM,3,,RYL,GE=0,LE=100000000
+^L16,^T02,405,155,  45,  20,MM[0],
+
+!^L04,"岤傒"
+^T03,^L04,300,180, 100,  25,SUB_W_THICK,N,6.3,MM,3,,RYL,GE=1,
+^L17,^T03,405,185,  45,  20,MM[0],
+
+!^L05,"俠俠俽僀儞僨僢僋僗"
+^L18,^L05,240,255,  55,  20,"X"
+^T04,^L18,300,250, 100,  25,SUB_INDEX_X,N,7.3,MM,0,,RYL,GE=5000000,LE=#SUB_WORK_X
+^L19,^T04,405,255,  45,  20,MM[0],
+^L20,^L18,240,285,  55,  20,"Y"
+^T05,^L20,300,280, 100,  25,SUB_INDEX_Y,N,7.3,MM,0,,RYL,GE=1000000,LE=#SUB_WORK_Y
+^L21,^T05,405,285,  45,  20,MM[0],
+
+!^L06,"俠俠俽梋敀"
+!^L07,"忋"
+^T06,^L07,695,120, 100,  25,MARGIN_T,N,7.3,MM,0,,RYL,GE=5000000,LE=#SUB_WORK_Y
+^L22,^T06,800,125,  45,  20,MM[0],
+!^L08,"壓"
+^T07,^L08,695,150, 100,  25,MARGIN_B,N,7.3,MM,0,,RYL,GE=5000000,LE=#SUB_WORK_Y
+^L23,^T07,800,155,  45,  20,MM[0],
+!^L09,"嵍"
+^T08,^L09,695,180, 100,  25,MARGIN_L,N,7.3,MM,0,,RYL,GE=2500000,LE=#SUB_WORK_X
+^L24,^T08,800,185,  45,  20,MM[0],
+!^L10,"塃"
+^T09,^L10,695,210, 100,  25,MARGIN_R,N,7.3,MM,0,,RYL,GE=3600000,LE=#SUB_WORK_X
+^L25,^T09,800,215,  45,  20,MM[0],
+
+@FKEY
+^*54,DLLNORTN DMD DmRead "$ENV_DATA SICHIPINF DAT",SCMP $CCSBKSDF RECCCS.SDF && SSET ERRSDF $CCSERRSDF,%%0 CCSetupMent "EXIT", NSET CT_PAUSE 0 , MENU $CCSBKSDF || MENU $CCSBKSDF
+!^*54,SCMP $CCSBKSDF RECCCS.SDF && %%0 CCSetupMent "EXIT", NSET CT_PAUSE 0 , MENU $CCSBKSDF || MENU $CCSBKSDF
+^ENT,UPDATE_VM,SSET UNIT_SICHIP $UNIT,%%1 DmWrite "$ENV_DATA SICHIPINF DAT $ENV_DDF SICHIPINF DDF",%%0 CCSetupMent "CHG"
+
+! _ABC_
+?if SCMP $OP_ABC YES
+^*96, %%0 WMAuto "COMMON SPLCOV_OPNCHK",%%0 MAuto "ABC COVER_TGL"
+?else
+^*96,
+?endif
+
+^B16,=^*54
+^B15,=^ENT
+!_ABC_
+^B86,=^*96
+
+@END

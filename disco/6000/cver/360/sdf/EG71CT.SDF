@@ -1,0 +1,55 @@
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+%%6 SetMinPanel
+SSET UNIT $UNIT_FDRS
+@MAIN
+DISABLE *01,*02,*03,*04,*05,*06,*07,*08,*09,*10,*55,*56,*80,*81,*96,ENT
+ENABLE *54
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"抂柺廋惓 CT曄峏  (7.1.CT)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,340,140, 745, 200,"抂柺廋惓梡偺CT傪嵹偣丄帯嬶偼嵹偣側偄偱偔偩偝偄",FONT7
+^L02,^F01,340,190, 745, 200,"僽儗乕僪傪庢傝奜偟丄抂柺廋惓梡偺CT偩偗傪嵹偣偰偐傜NEXT傪墴偟偰偔偩偝偄",FONT7
+
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"整面  CT 变更 (7.1.CT)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,340,140, 745, 200,"请装上整面研磨用的工作台，但不要装治具。",FONT7
+^L02,^F01,340,190, 745, 200,"请取下刀片在只装有整面研磨用的工作台之后按下NEXT。",FONT7
+
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"狠タ  CT 跑 (7.1.CT)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,340,140, 745, 200,"叫杆狠タノぃ璶杆獀ㄣ",FONT7
+^L02,^F01,340,190, 745, 200,"叫杆Τ狠タノぇNEXT龄",FONT7
+
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"窜搁荐沥  C/T 函版 (7.1.CT)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,340,140, 745, 200,"瘤弊甫 棵府瘤 臼篮 惑怕俊辑 窜搁荐沥侩 C/T甫 技泼秦林绞矫坷.",FONT7
+^L02,^F01,340,190, 745, 200,"喉饭捞靛甫 力芭茄 饶\, 窜搁荐沥侩 C/T甫 技泼窍绊 NEXT滚瓢阑 穿福绞矫坷.",FONT7
+
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Flange Dressing CT Replace (7.1.CT)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,340,140, 745, 200,"Place the C/T for conditioning\, but do not place the jig.",FONT7
+^L02,^F01,340,190, 745, 200,"Remove the blade\, and place only the C/T for conditioning\, then press NEXT.",FONT7
+
+
+@FIELD.COMMON
+^LOF,,5,0,1260,40,"OFFLINE FLANGE DRESS CT - VIEW ONLY",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!Full Auto,F1
+^B01,^F01,110, 80, 160, 160,"",FONT7,30240,1001
+!Next Screen
+^B11,^F02,1118, 50, 134,  70,"",FONT7,20720
+!Exit
+
+
+^B16,,1118,596,134,70,"",FONT7,1216
+@FKEY
+^*54,MENU EGLIST.SDF
+^B16,=^*54
+@END

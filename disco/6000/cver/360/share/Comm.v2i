@@ -1,0 +1,47 @@
+GEM.EstablishCommunicationTimeout = #GEM_ESTTM
+GEM.InitControlState = #InitControlState
+GEM.OnlineSubState = #OnlineSubState
+GEM.OfflineSubState = #OfflineSubState
+GEM.OnlineFailed = #OnlineFailure
+GEM.OpenTransactionSndMaximum = #GEM_OTSMAX
+GEM.OpenTransactionRcvMaximum = #GEM_OTSRMAX
+GEM.ConversationTimeout = #GEM_TO_TC
+GEM.TimeFormat = #TimeFormat
+GEM.MDLN =$MDLN
+GEM.SOFTREV = $SoftwareRevisionCode
+GEM.TimeSet = $TimeSet
+GEM.COMM_SCENARIO = $COMM_SCENARIO
+GEM.OnlineS1F13_Send = $OnlineS1F13
+GEM.HeartBeat = #HeartBeat
+GEM.Protocol = $Protocol
+
+SECS-I.PORT = #ComPort
+SECS-I.BAUD = #GEM_BRATE
+SECS-I.DEVID = #GEM_DEVID
+SECS-I.T1 = #GEM_TO_T1
+SECS-I.T2 = #GEM_TO_T2
+SECS-I.T3 = #GEM_TO_T3
+SECS-I.T4 = #GEM_TO_T4
+SECS-I.RTY = #GEM_RETRY
+SECS-I.INIT = #GEM_TRANS
+!SECS-I.GEM_Contention = "MASTER"
+SECS-I.DUP = $GEM_DupCheck
+
+HSMS-SS.DEVID = #GEM_DEVID
+HSMS-SS.HOSTNAME = $HSMS_RemoteNode_IP
+HSMS-SS.MODE = $HSMS_ConnectMode
+HSMS-SS.PORT = #HSMS_PortNo
+HSMS-SS.T3 = #GEM_TO_T3
+HSMS-SS.T5 = #GEM_TO_T5
+HSMS-SS.T6 = #GEM_TO_T6
+HSMS-SS.T7 = #GEM_TO_T7
+HSMS-SS.T8 = #GEM_TO_T8
+!HSMS-SS.RemoteConfurm  = $HSMS_RemoteCheck
+HSMS-SS.RemoteConfirm  = $HSMS_RemoteCheck
+
+E87.E87_PASS = $E87_PASS
+E87.IDREAD_PASS = $IDREAD_PASS
+E87.Bypass_ReadID = #Bypass_ReadID
+E87.SLOTMAP_PASS = $SLOTMAP_PASS
+
+GEM.InitCommState = $InitCommState_S

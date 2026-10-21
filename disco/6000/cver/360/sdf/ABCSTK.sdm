@@ -1,0 +1,109 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=MENUKEY
+!
+@FIELD
+^L1,,   5,  1, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L2,,   5,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L3,,1105,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L4,,1265,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L5,,   5,170, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+
+!F1:Set to Z1
+^B01,^F1,  58,  15, 134,  70,"",FONT1,21560,1001
+!F2:
+^B02,^F1, 228,  15, 134,  70,"",FONT1,21560,1002
+
+!F3:
+?if NCMP #ABC_HAITA 1
+?if NCMP #RECABCF 3
+^B03,^F1, 398,  15, 134,  70,"",FONT1,32601,1003
+?else
+^B03,^F1, 398,  15, 134,  70,"",FONT1,32601,1003
+?endif
+?else
+^B03,^F1, 398,  15, 134,  70,"",FONT1,32601,1003
+?endif
+
+!F4:
+^B04,^F1, 568,  15, 134,  70,"",FONT1,21560,1004
+
+!F5:
+^B05,^F1, 738,  15, 134,  70,"",,20130,1005
+^B101,^F1, 908,  15, 134,  70,"",FONT7
+
+!F6:
+^B06,^F1,  58,  90, 134,  70,"",FONT1,21560,1006
+
+!F07
+^B07,^F1, 228,  90, 134,  70,"",FONT1,21560,1007
+
+!F8
+?if NCMP #ABC_HAITA 1
+?if NCMP #RECABCF 3
+^B08,^F1, 398,  90, 134,  70,"",FONT1,32602,1008
+?else
+^B08,^F1, 398,  90, 134,  70,"",FONT1,32602,1008
+?endif
+?else
+^B08,^F1, 398,  90, 134,  70,"",FONT1,32602,1008
+?endif
+
+!F9
+^B09,^F1, 568,  90, 134,  70,"",FONT1,21560,1009
+
+!F10
+^B10,^F1, 738,  90, 134,  70,"",FONT1,25206,1010
+^B102,^F1, 908,  90, 134,  70,"",FONT7
+
+! Ç±Ç±Ç…í«â¡É{É^Éì
+!
+@FKEY
+^*01,
+^*02, 
+
+!	?if NCMP #ABC_HAITA 1
+?if NNCP #ABC_HAITA 0
+?if NCMP #RECABCF 3
+^*03,%%0 Initial,NSET ABC_UPTBL 0,MENU ABCUPDTBL.SDF
+?else
+^*03,
+?endif
+?else
+^*03,%%0 Err,%%0 Initial, NSET ABC_UPTBL 0,MENU ABCUPDTBL.SDF
+?endif
+
+
+^*04,
+! ABCé¿çsíÜ(ÿ∂ ﬁÿâÊñ Ç©ÇÁÇÃëJà⁄)ÇÕABCBLDSELÇ÷ì¸ÇÍÇ»Ç¢ÇÊÇ§Ç…Ç∑ÇÈ
+^*05,%%0 CheckABCStatus, %%0 Err,%%0 Initial,MENU ABCBLDSEL.SDF
+^*06,
+^*07,
+
+!	?if NCMP #ABC_HAITA 1
+?if NNCP #ABC_HAITA 0
+?if NCMP #RECABCF 3
+^*08,%%0 Initial, NSET ABC_UPTBL 1,MENU ABCUPDTBL.SDF
+?else
+^*08,
+?endif
+?else
+^*08,%%0 Err,%%0 Initial, NSET ABC_UPTBL 1,MENU ABCUPDTBL.SDF
+?endif
+
+^*09,
+^*10,NSET FROM_BSEL 1,MENU ABCUSEDBLD.SDF
+
+^B01, =^*01
+^B02, =^*02
+^B03, =^*03
+^B04, =^*04
+^B05, =^*05
+^B06, =^*06
+^B07, =^*07
+^B08, =^*08
+^B09, =^*09
+^B10, =^*10
+
+@END
+

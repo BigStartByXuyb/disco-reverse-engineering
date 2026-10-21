@@ -1,0 +1,115 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=MENUKEY
+!
+!ボタンのみ記述する事
+!
+!	＜制限＞
+!	ボタン  ：１０
+!	フレーム：１
+!
+@FIELD
+^L1,,   5,  1, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L2,,   5,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L3,,1105,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L4,,1265,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L5,,   5,170, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+
+
+!F1
+?if SNCP $CP_ALI_DATA_CH "MAC"
+^B01,^F01,  58,  15, 134,  70,"",FONT7,25378,1001
+?else
+^B01,^F01,  58,  15, 134,  70,"",FONT7,,1001
+?endif
+!F2
+?if SNCP $CP_ALI_DATA_CH "CH1"
+^B02,^F01, 228,  15, 134,  70,,FONT7,21520,1002
+?else
+^B02,^F01, 228,  15, 134,  70,"",FONT7,,1002
+?endif
+!F3
+?if SNCP $CP_ALI_DATA_CH "CH2"
+^B03,^F01, 398,  15, 134,  70,,FONT7,21530,1003
+?else
+^B03,^F01, 398,  15, 134,  70,"",FONT7,,1003
+?endif
+!F4
+?if SNCP $CP_ALI_DATA_CH "CH3"
+^B04,^F01, 568,  15, 134,  70,,FONT7,21540,1004
+?else
+^B04,^F01, 568,  15, 134,  70,"",FONT7,,1004
+?endif
+!F5
+?if SNCP $CP_ALI_DATA_CH "CH4"
+^B05,^F01, 738,  15, 134,  70,,FONT7,21550,1005
+!SP1
+^B101,^F1, 908,  15, 134,  70,"",FONT7
+?else
+^B05,^F01, 738,  15, 134,  70,"",FONT7,,1005
+!SP1
+^B101,^F1, 908,  15, 134,  70,"",FONT7
+?endif
+!,F6
+^B06,^F01,  58,  90, 134,  70,"",FONT7,,
+!F7
+^B07,^F01, 228,  90, 134,  70,"",FONT7,,
+!F8
+^B08,^F01, 398,  90, 134,  70,"",FONT7,,
+!F9
+^B09,^F01, 568,  90, 134,  70,"",FONT7,,
+!F10
+^B10,^F01, 738,  90, 134,  70,"",FONT7,,
+!SP2
+^B102,^F1, 908,  90, 134,  70,"",FONT7
+
+! ここに追加ボタン
+
+!
+!  該当ボタンの処理を記述
+!
+@FKEY
+! ＾B101,^B102ボタンは　^B101,=^*0A,^B102,=^*0B で定義
+
+?if SNCP $CP_ALI_DATA_CH "MAC"
+^*01,SSET $CP_ALI_DATA_CH "MAC" ,%%0 GetContourParamH "0 CP_ALI_DATA_CH" ,MENU $PRESENT_SDF
+?else
+^*01,
+?endif
+?if SNCP $CP_ALI_DATA_CH "CH1"
+^*02,SSET $CP_ALI_DATA_CH "CH1" ,%%0 GetContourParamH "0 CP_ALI_DATA_CH" ,MENU $PRESENT_SDF
+?else
+^*02,
+?endif
+?if SNCP $CP_ALI_DATA_CH "CH2"
+^*03,SSET $CP_ALI_DATA_CH "CH2" ,%%0 GetContourParamH "0 CP_ALI_DATA_CH" ,MENU $PRESENT_SDF
+?else
+^*03,
+?endif
+?if SNCP $CP_ALI_DATA_CH "CH3"
+^*04,SSET $CP_ALI_DATA_CH "CH3" ,%%0 GetContourParamH "0 CP_ALI_DATA_CH" ,MENU $PRESENT_SDF
+?else
+^*04,
+?endif
+?if SNCP $CP_ALI_DATA_CH "CH4"
+^*05,SSET $CP_ALI_DATA_CH "CH4" ,%%0 GetContourParamH "0 CP_ALI_DATA_CH" ,MENU $PRESENT_SDF
+?else
+^*05,
+?endif
+^*06,
+^*07,
+^*08,
+^*09,
+^*10,
+
+
+^B01,=^*01
+^B02,=^*02
+^B03,=^*03
+^B04,=^*04
+^B05,=^*05
+^B06,=^*06
+^B07,=^*07
+^B08,=^*08
+^B09,=^*09
+^B10,=^*10

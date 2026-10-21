@@ -1,0 +1,53 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>E0003: 主空氣提供不足 請重新執行初始化<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>檢出內容</h4></th>
+				<td width="500">空氣壓力降到0.4 MPa以下，壓力傳感器接收到了相關信號</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>檢測時機</h4></th>
+				<td width="500">常時檢測</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>檢出後機器的動作</h4></th>
+				<td width="500">Z軸退避到上端，主軸停止旋轉。<br/>其他軸的驅動立即停止</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>異常內容及<br/>確認部位</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">異常情況</th>
+							<th width="150">原因</th>
+							<th width="150">處理</th>
+						</tr>
+						<tr>
+							<td rowspan="2">供給的空氣壓力在0.4 MPa以下時檢出故障</td>
+							<td rowspan="2">供給的空氣壓力低下</td>
+							<td>確認供給的空氣壓力</td>
+						</tr>
+						<tr>
+							<td>確認空氣供給管路有無堵塞或折斷</td>
+						</tr>
+						<tr>
+							<td>供給的空氣壓力在0.4 MPa以上時檢出故障</td>
+							<td>壓力傳感器的極限設定值不良</td>
+							<td>將壓力傳感器的設定值修改為0.4 MPa</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>故障發生後的<br/>恢復步驟</h4></th>
+				<td width="500">（1）取消警報<br/>（2）按下畫面的『傳感器』按鈕，顯示傳感器狀況畫面<br/>（3）確認空氣壓力是否為0.5 MPa<br/>（4）執行系統初始化</td>
+			</tr>
+		</table>
+	</body>
+</html>

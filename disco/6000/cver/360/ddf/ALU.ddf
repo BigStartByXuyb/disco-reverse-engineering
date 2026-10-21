@@ -1,0 +1,14 @@
+;Root Imageの大きさ
+ALU_RIMG_SIZE[2] = {640,480} $Now
+;Root Imageの中心
+ALU_RIMG_CENTER[2] = {320,240} $Now
+;画像表示用メインウィンドウの位置とサイズ
+ALU_MAIN_WND_RECT[4] = {15,105,512,480} $Now
+;画像表示用子ウィンドウの位置とサイズ
+ALU_DISP_WND0_RECT[4] = {0,0,500,380} $Now
+
+;チャックテーブルの位置
+CT_POSM = 0 $Now
+
+;アライメントパターン
+ALI_PATRN_SEL[16] = {"","","","","","","","","","","","","","","",""} $Now

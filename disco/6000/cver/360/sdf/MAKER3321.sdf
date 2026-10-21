@@ -1,0 +1,41 @@
+! Created with toSDsfm(ver.1.00)
+! >>>>>>>>>> _LASER_SENSOR_SWITCH (New File)
+
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+
+
+@MAIN
+DISABLE *0A,*0B
+DISABLE	*01,*02,*03,*04*,05,*06,*07,*08,*09,*10
+ENABLE *DEV_OPEN
+DISABLE	*11,*12,*13,*14,*15,*16,*17,*18,*19,*20
+DISABLE *21,*22,*23,*24,*25,*26,*27,*28,*29,*30
+DISABLE *31,*32,*33,*34,*35,*36,*37,*38,*39,*40
+DISABLE	*41,*42,*43,*44
+DISABLE *54,*55,*56
+ENABLE	ENT
+
+@FIELD.JAPANESE
+^L00,,  5,  0, 1100,  40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,305,190, 575, 150,"センサーの構成が変更されました！",FONT4
+^L02,^F01,305,240, 575, 150,"レーザー変位計を接続し直し、装置を再起動してください。",FONT4
+
+@FIELD
+^L00,,  5,  0, 1100,  40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,305,190, 575, 150,"The sensor setting has been changed.",FONT3
+^L02,^F01,305,240, 575, 150,"Please reconfigure the laser displacement gauge and restart the machine",FONT3
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,0,$TITLE_C,5,$TITLE_BACK_C
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+
+@FKEY
+^ENT,MENU MAKER332
+
+^B15,=^ENT
+
+@END

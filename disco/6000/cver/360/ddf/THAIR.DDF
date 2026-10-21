@@ -1,0 +1,17 @@
+UNIT_THAIR = "MM" $Now
+THAIR_AXIS = "Z1" $Now
+THAIR_HEIGHT1 = 2000000 $Now
+THAIR_HEIGHT2 = 2000000 $Now
+;
+; スクエアＣ／Ｔテープヘアライン合わせ
+;
+THAIR_X_START = 0 $Now
+THAIR_X_END = 0 $Now
+THAIR_X_INDEX = 0 $Now
+THAIR_T_POS = 0 $Now
+THAIR_Y_POS = 0 $Now
+THAIR_V_POS = 0 $Now
+
+; _DBG
+CCS_HAIR_Z[2] = { 15000,15000 } $Now
+CCS_HAIR_T[2] = { 2000000,4000000} $Now

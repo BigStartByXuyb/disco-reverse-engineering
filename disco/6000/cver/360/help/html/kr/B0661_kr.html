@@ -1,0 +1,53 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>B0661: 블레이드 이상 검출 （Z1 전손검출）<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>검출내용</h4></th>
+				<td width="500">Z1축 블레이드가 파손（블레이드 마모）된 것을 블레이드 파손검출기가 발견했다.</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>검출 타이밍</h4></th>
+				<td width="500">절삭 동작 중</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>검출 후 기계동작</h4></th>
+				<td width="500">Z축 업 엔드까지 물러난다.<br/>X축은 현미경 밑에까지 돌아간다. Y,θ축은 감속 정지</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>이상 내용이나<br/>확인 사항</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">이럴 때는</th>
+							<th width="150">이런 이유로</th>
+							<th width="150">이렇게 합니다</th>
+						</tr>
+						<tr>
+							<td rowspan="3">Z1축 블레이드는 파손되어 있지 않은데,에러가 발생하여 절삭 동작에 들어갈 수 없다</td>
+							<td>Z1축 블레이드 파손검출기의 파이버가 부러짐</td>
+							<td>Z1축의 파이버를 교환한다</td>
+						</tr>
+						<tr>
+							<td>휠 커버부,파이버 단면 오염</td>
+							<td>파이버 단면 청소</td>
+						</tr>
+						<tr>
+							<td>블레이드 마모에 의한 오검출</td>
+							<td>블레이드 파손검출기를 재조정한다</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>에러 발생 후<br/>복귀 순서</h4></th>
+				<td width="500">(1)알람 캔슬 후,에러리커버리（블레이드파손）화면을 표시한다<br/>(2)리커버리화면에 따라 작업한다</td>
+			</tr>
+		</table>
+	</body>
+</html>

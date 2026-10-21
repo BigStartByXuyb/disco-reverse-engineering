@@ -1,0 +1,183 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=SUPER.SDS
+MENUKEY=SUPER3.SDM
+INCLUDE=$INC_ALL_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+
+SSET DEBUG_PROG ""
+
+!	INCLUDE_SCROLL=SUPER3_SUB.SDF 15 40 500 445 0 450
+INCLUDE_SCROLL=SUPER3_SUB.SDF 100 60 600 600 0 800
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE  *01,*02,*04,*05,*08,*09,*10
+DISABLE *03,*06,*07,*08
+
+ENABLE	*54
+DISABLE *55,*56
+ENABLE	ENT
+
+@FIELD.JAPANESE
+^L00,    ,  5,  0,1260,  40,"Super Maker Data 3",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!----------------------- 3行目　-------------------------------
+!_OP_IR >>>
+?if SCMP $OP_IR YES
+?else
+^L01,^F01,720, 60, 280,  20,"コントラスト／ブライトネス"  ,FONT1
+^L02,^L01,750, 85, 250,  20,"コントラスト"                ,FONT1
+^L03,^L02,750,110, 250,  20,"ブライトネス"                ,FONT1
+?endif	
+!_OP_IR <<<
+
+^L04,^L03,720,135, 280,  20,"C/T 最大値"                  ,FONT1
+
+^L05,^L04,720,160, 280,  20,"ワーク最大値"                ,FONT1
+
+^L06,^L05,720,185, 280,  20,"スクリーンサイズ(H/V) "      ,FONT1
+
+^L07,^L06,720,210, 280,  20,"ボタンブザー(No/Time)"       ,FONT1
+
+^L08,^L07,720,235, 280,  20,"Command Display Pos"         ,FONT1
+
+^L09,^L08,720,260, 280,  20,"スピンドル回転数 Max.(5V時)" ,FONT1
+^L10,^L09,720,285, 280,  20,"スピンドル回転数 Min."       ,FONT1
+
+^L11,^L10,720,310, 280,  20,"スピンドル回転数 Max."       ,FONT1
+^L12,^L11,750,335, 250,  20,"2 inch"                      ,FONT1
+^L13,^L12,750,360, 250,  20,"3 inch"                      ,FONT1
+^L14,^L13,750,385, 250,  20,"4 inch"                      ,FONT1
+^L15,^L14,750,410, 250,  20,"5 inch"                      ,FONT1
+^L16,^L15,750,435, 250,  20,"Delay"                       ,FONT1
+
+^L17,^L16,720,460, 280,  20,"ブレード最大径"              ,FONT1
+
+^L18,^L17,720,485, 280,  20,"ブレード最小径"              ,FONT1
+
+^L19,^L18,720,535, 280,  20,"実行プログラム"              ,FONT1
+
+@FIELD
+^L00,    ,  5,  0,1260,  40,"Super Maker Data 3",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!_OP_IR >>>
+?if SCMP $OP_IR YES
+?else
+^L01,^F01,720, 60, 280,  20,"Contrast and Brightness" ,FONT1
+^L02,^L01,750, 85, 250,  20,"Contrast"                ,FONT1
+^L03,^L02,750,110, 250,  20,"Brightness"              ,FONT1
+?endif	
+!_OP_IR <<<
+
+^L04,^L03,720,135, 280,  20,"C/T Max Value"           ,FONT1
+
+^L05,^L04,720,160, 280,  20,"Workpiece Max Value"     ,FONT1
+
+^L06,^L05,720,185, 280,  20,"Screen Size(H/V) "       ,FONT1
+
+^L07,^L06,720,210, 280,  20,"Button Buzzer(No/Time)"  ,FONT1
+
+^L08,^L07,720,235, 280,  20,"Command Display Pos"     ,FONT1
+
+^L09,^L08,720,260, 280,  20,"Spindle Max. RPM (5V)"   ,FONT1
+^L10,^L09,720,285, 280,  20,"Spindle Min. RPM"        ,FONT1
+
+^L11,^L10,720,310, 280,  20,"Spindle RPM"             ,FONT1
+^L12,^L11,750,335, 250,  20,"2 inch"                  ,FONT1
+^L13,^L12,750,360, 250,  20,"3 inch"                  ,FONT1
+^L14,^L13,750,385, 250,  20,"4 inch"                  ,FONT1
+^L15,^L14,750,410, 250,  20,"5 inch"                  ,FONT1
+^L16,^L15,750,435, 250,  20,"Delay"                   ,FONT1
+
+^L17,^L16,720,460, 280,  20,"Maximum blade diameter"  ,FONT1
+
+^L18,^L17,720,485, 280,  20,"Minimum blade diameter"  ,FONT1
+
+^L19,^L18,720,535, 280,  20,"Execute program"         ,FONT1
+
+@FIELD.COMMON
+^L3 ,^L99,1105,  0, 160,  40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+!Enter
+^B15,^F02,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F02,1118,596, 134,  70,"",FONT7,1216
+
+
+!----------------------- 3行目　-------------------------------
+!_OP_IR >>>
+?if SCMP $OP_IR YES
+?else
+!"Contrast and Brightness"
+!"Contrast"
+^T01,^L02,1000, 80,  90,  25,ALU3_CONT    ,N,6.4,10000,0,,RYL,GE=0,LE=10000,FONT1
+!"Brightness"
+^T02,^L03,1000,105,  90,  25,ALU3_BRIGHT  ,N,6.4,10000,0,,RYL,GE=0,LE=10000,FONT1
+?endif	
+!_OP_IR <<<
+
+!"C/T Max Value"
+^T03,^L04,1000,130,  90,  25,CT_MAX       ,N,2  ,*    ,0,,RYL,GE=0,LE=12   ,FONT1
+
+!"Workpiece Max Value"
+^T04,^L05,1000,155,  90,  25,WORK_MAX     ,N,7.3,MM   ,0,,RYL,,,FONT1
+
+!"Screen Size(H/V) "
+^T05,^L06,1000,180,  45,  25,MAXCOL       ,N,2  ,*    ,0,,RYL,,,FONT1
+^T06,^L06,1050,180,  45,  25,MAXROW       ,N,2  ,*    ,0,,RYL,,,FONT1
+
+!"Button Buzzer(No/Time)"
+^T07,^L07,1000,205,  45,  25,KEY_BEEP     ,N,2  ,*    ,0,,RYL,,,FONT1
+^T08,^L07,1050,205,  45,  25,BEEPTIMES    ,N,4  ,*    ,0,,RYL,,,FONT1
+
+!^"Command Display Pos"
+^T09,^L08,1000,230,  90,  25,ERR_PRT      ,N,2  ,*    ,0,,RYL,,,FONT1
+
+!"Spindle Max. RPM (5V)"
+^T10,^L09,1000,255,  90,  25,SPNDL_DA     ,N,5  ,*    ,0,,RYL,,,FONT1
+
+!"Spindle Min. RPM"
+^T11,^L10,1000,280,  90,  25,SPNDL_REV_MIN,N,5  ,*    ,0,,RYL,,,FONT1
+
+!"Spindle RPM"
+!"2 inch"
+^T12,^L12,1000,330,  90,  25,SPNDL_RPM[2] ,N,5  ,*    ,0,,RYL,,,FONT1
+!"3 inch"
+^T13,^L13,1000,355,  90,  25,SPNDL_RPM[3] ,N,5  ,*    ,0,,RYL,,,FONT1
+!"4 inch"
+^T14,^L14,1000,380,  90,  25,SPNDL_RPM[4] ,N,5  ,*    ,0,,RYL,,,FONT1
+!"5 inch"
+^T15,^L15,1000,405,  90,  25,SPNDL_RPM[5] ,N,5  ,*    ,0,,RYL,,,FONT1
+!"Delay"
+^T16,^L16,1000,430,  90,  25,EM_DELAY_T   ,N,5  ,*    ,0,,RYL,,,FONT1
+
+!"Maximum blade diameter"
+^T17,^L17,1000,455,  90,  25,BLADE_MAXD   ,N,7.3,MM   ,0,,RYL,,,FONT1
+
+!"Minimum blade diameter"
+^T18,^L18,1000,480,  90,  25,BLADE_MIND   ,N,7.3,MM   ,0,,RYL,,,FONT1
+
+^T19,^L18,860,525, 200,  25,COMTSK_NAME  ,S,8  ,*    ,0,,RYL,
+^L20,^T19,720,505, 225,  25,"Communicate Program Name",FONT1
+
+^C01,^L19,860,555, 225, 120,DEBUG_PROG   ,S,20 ,*     ,FONT1
+^D01,^C01,"DecosTM.EXE","DecosTM.EXE"
+?if SCMP $KIND_OF_OS WindowsXP
+^D02,^C01,"TaskMgr.EXE","C:\WINDOWS\SYSTEM32\TASKMGR.EXE"
+?else
+^D02,^C01,"TaskMgr.EXE","C:\WINNT\SYSTEM32\TASKMGR.EXE"
+?endif
+?if SCMP $OP_IGEM YES
+^D03,^C01,"iGEMLogViewer.exe","iGEMLogViewer.exe -top -convoff"
+?endif
+
+@FKEY
+^*54,MENU MAKER1.SDF
+^ENT,UPDATE_VM,%%1 DmWrite "$ENV_DATA SUPER DAT $ENV_DDF SUPER DDF"
+
+^B16,=^*54
+^B15,=^ENT
+
+@END

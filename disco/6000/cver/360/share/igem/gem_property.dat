@@ -1,0 +1,105 @@
+[GEM_PROPERTY]
+CommState = "Disable"
+MDLN = "DFD-6K"
+SOFTREV = "V-3.01"
+EstablishCommunicationsTimeout = 30
+SndTransOpenMax = 5
+RcvTransOpenMax = 5
+InitCtrlState = "Offline"
+OnlineState = "OnlineRemote"
+OfflineState = "AttemptOnline"
+OnlineFailedState = "HostOffline"
+ConversationTimeout = 120
+CommProtocol = "HSMS-SS"
+EventReportMsg = "S6F11"
+HeartBeatCycle = 0
+MultiblockMsg = "Auto"
+DeviceID = 1
+T1 = 500
+T2 = 1000
+T3 = 45000
+T4 = 45000
+T5 = 10000
+T6 = 5000
+T7 = 10000
+T8 = 5000
+SourceID = 0
+InitTransID = 1
+
+[SECS_PROPERTY]
+ComPort = 2
+BaudRate = "9600"
+Retry = 3
+Contention = "MASTER"
+DuplicateCheck = "TRUE"
+
+[HSMS_PROPERTY]
+IpAddress = ""
+PortNum = 5000
+Mode = "PASSIVE"
+LinkTestCycle = 0
+
+[TRACE_PROPERTY]
+TraceMonitorMax = 10
+TracePeriodMin = 100
+TraceSampleMax = 0xffff
+TraceGroupMax = 0xff
+TraceSVIDMax = 100
+
+[LIMIT_PROPERTY]
+LimitMonitorMax = 10
+LimitMonitorCycle = 1000
+
+[SPOOL_PROPERTY]
+EnableSpooling = "False"
+MaxSpoolTransmit = 10
+OverWriteSpool = "True"
+SpoolBufferSize = 100
+
+[S9_PROPERTY]
+S9F1 = "True"
+S9F3 = "True"
+S9F5 = "True"
+S9F7 = "True"
+S9F9 = "True"
+S9F11 = "True"
+S9F13 = "True"
+
+[OPT_PROPERTY]
+S7F1Inquire = "Use"
+PPFormat = "UnformattedPP"
+WaitS5Reply = "True"
+WaitS6Reply = "True"
+WaitS10Reply = "True"
+TimeFormat = "16"
+ALIDFormat = "U4"
+CEIDFormat = "U4"
+DATAIDFormat = "U2"
+RPTIDFormat = "U2"
+TRIDFormat = "U2"
+VIDFormat = "U4"
+PPIDFormat = "A"
+MIDFormat = "A"
+LENGTHFormat = "U4"
+DATALENGTHFormat = "U4"
+ALTXLength = 40
+PPIDLength = 0
+MIDLength = 0
+PaddingChar = "Space"
+TimeSet = "Enable"
+TimeSync = "Enable"
+IncrementDATAID = "Enable"
+PPLoadInquireMax = 1
+AccessDeniedEAC = "NotExist"
+CEIDOffsetMode = "BothMode"
+AlarmSetCEID = 0x10000000
+AlarmClearCEID = 0x20000000
+LimitCtrlCEID = 0x30000000
+
+[SYS_PROPERTY]
+CommEvtQueMax = 100
+CommRspQueMax = 100
+CommSndMsgQueMax = 100
+CommRcvMsgQueMax = 100
+GemEvtQueMax = 100
+GemRcvMsgQueMax = 100

@@ -1,0 +1,257 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=NOBUTTON.SDM
+SSET UNIT $UNIT_MODE
+%%0 ComClr
+?if NCMP #PortTransferState1 0
+NSET LP_SERVICE1:2 0
+?else
+NSET LP_SERVICE1:2 1
+?endif
+?if NCMP #PortTransferState2 0
+NSET LP_SERVICE2:2 0
+?else
+NSET LP_SERVICE2:2 1
+?endif
+
+NSET #OLD_GEM300_USE #LP_GEM300_USE
+
+! ｶｾｯﾄﾃﾞｰﾀを保存
+SSET TMP_CST_TYPE[0] $CST_TYPE[0]
+SSET TMP_CST_TYPE[1] $CST_TYPE[1]
+
+! ﾌﾚｰﾑｶｾｯﾄ判定
+?if SCMP $OP_CST_GEM300 "YES"
+NSET #FOUP_DISABLE 1
+?else
+NSET #FOUP_DISABLE 0
+?endif
+
+SSET ExCarrierIDAvail:2 $IDREAD_PASS[0]
+
+INCLUDE=$INC_SDS_DIS:1
+INCLUDE=$INC_INDEX_DIS:1
+
+@MAIN
+ENABLE  *01,*02,*03,*04,*05,*06,*07,*08,*09,*10
+ENABLE	*13,*16
+DISABLE	*11,*12,*14,*15,*17,*18,*19,*20
+
+ENABLE  *54,*55
+DISABLE *56
+ENABLE	ENT, *80
+
+@FIELD.JAPANESE
+^L00,,  5,  0, 1260,  40,"ロードポートデータ     (7.4.7.GEM.2)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,^F01,320, 80, 170,  20,"ロードポートの運用",FONT1
+
+^F02,^F01,110, 70, 180,  45,"ユニット"
+
+! ------------------------------------------------------------------------- !
+!							Carrier											!
+! ------------------------------------------------------------------------- !
+
+^L02,^F02,135,145, 205,  20,"ウエーハサイズ",FONT1
+^O01,^F02,365,140, 110,  25,"12インチ",LP_SIZE,N,0,0,1
+^O02,^F02,480,140, 110,  25,"8インチ",LP_SIZE,N,1,0,1
+!^L03,^F02, 135, 170, 205,  20,"段数",FONT1
+
+^F03,^F01,110,125, 480, 415,"Carrier"
+^L04,^F03,135,200, 205,  20,"ウエーハ厚さ",FONT1
+
+!^F04,^F03, 120, 249, 455, 145,"ポート１"
+!^L05,^F04, 135, 275, 205,  20,"ウエーハ厚さ公差",FONT1
+!^L06,^F04, 135, 305, 205,  20,"ウエーハ位置公差",FONT1
+!^L07,^F04, 135, 335, 205,  20,"検出開始位置オフセット",FONT1
+!^L08,^F04, 135, 365, 205,  20,"スロット間ピッチ",FONT1
+
+! ------------------------------------------------------------------------- !
+!							ﾛｰﾄﾞﾎﾟｰﾄ搬送状態								!
+! ------------------------------------------------------------------------- !
+^F05,,605,125, 455, 125,"ロードポート搬送状態",
+^F06,^F05,610,150, 425,  50,"ポート1",
+
+
+! ------------------------------------------------------------------------- !
+!							ｶｾｯﾄ設定										!
+! ------------------------------------------------------------------------- !
+^F07,,605,250, 455,  80,"カセットタイプ",
+^L09,^F07,615,280,  80,  20,"ポート1",
+
+! ------------------------------------------------------------------------- !
+!							E87												!
+! ------------------------------------------------------------------------- !
+^F08,,605,320, 455, 220,"E87 CMS",
+^L10,^F07,615,350, 180,  30,"バイパス キャリアID読込み",
+^L11,^F07,615,390, 240,  30,"ポート1 キャリアIDリーダー使用",
+^L12,^F07,615,430, 250,  30,"ポート1 スロットマップ読込み使用",
+! _E87_0709_AMV_CONT_OPTION >>>
+^L13,^F07,615,470, 310,  30,"アクセスモード違反時の継続オプション"
+! _E87_0709_AMV_CONT_OPTION <<<
+
+
+@FIELD
+^L00,,  5,  0, 1260,  40,"Load Port Data       (7.4.7.GEM.2)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+
+^L01,^F01,320, 80, 170,  20,"Load Port Operation",FONT1
+
+^F02,^F01,110, 70, 180,  45,"UNIT"
+
+! ------------------------------------------------------------------------- !
+!							Carrier											!
+! ------------------------------------------------------------------------- !
+^L02,^F02,135,145, 205,  20,"Wafer Size",FONT1
+^O01,^F02,365,140, 110,  25,"12 inch",LP_SIZE,N,0,0,1
+^O02,^F02,480,140, 110,  25,"8 inch",LP_SIZE,N,1,0,1
+!^L03,"Slot Num.",FONT1
+
+^F03,^F01,110,125, 480, 415,"Carrier"
+^L04,^F03,135,200, 205,  20,"Wafer Thickness",FONT1
+
+!^F04,"Port #1"
+!^L05,"Wafer Thickness Range",FONT1
+!^L06,"Wafer Position Range",FONT1
+!^L07,"Offset for Start Posi.",FONT1
+!^L08,"Slot Pitch",FONT1
+
+! ------------------------------------------------------------------------- !
+!							ﾛｰﾄﾞﾎﾟｰﾄ搬送状態								!
+! ------------------------------------------------------------------------- !
+^F05,,605,125, 455, 125,"Load Port Transfer State",
+^F06,^F05,610,150, 425,  50,"Port #1",
+
+! ------------------------------------------------------------------------- !
+!							ｶｾｯﾄ設定										!
+! ------------------------------------------------------------------------- !
+^F07,,605,250, 455,  80,"Cassette type",
+^L09,^F07,615,280,  80,  20,"Port1",
+
+! ------------------------------------------------------------------------- !
+!							E87												!
+! ------------------------------------------------------------------------- !
+^F08,,605,320, 455, 220,"E87 CMS Configration",
+^L10,^F07,615,350, 180,  30,"Bypass ID READ",
+^L11,^F07,615,390, 240,  30,"Port#1 ID READ HW READY",
+^L12,^F07,615,430, 250,  30,"Port#1 Slot Map HW READY",
+! _E87_0709_AMV_CONT_OPTION >>>
+^L13,^F07,615,470, 310,  30,"Continue option when Access Mode Violation"
+! _E87_0709_AMV_CONT_OPTION <<<
+
+@FIELD.COMMON
+!^L20,^F01, 20, 40,160, 20,"ロードポートの運用",FONT1
+!通信DISABLE時のみGEM300機能の使用切替を許可
+?if NCMP #InitCommState 2
+^C01,^F01,495, 70, 360, 200,LP_GEM300_USE,N,,*,,30
+?else
+^C01,^F01,495, 70, 360, 200,LP_GEM300_USE,N,,*,,30,,,,1,
+?endif
+^D01,^C01,"Not Use",0
+!^D02,^C01,"E84 AMHS with PIO",1
+!^D03,^C01,"E84 & E87 CMS",2
+^D04,^C01,"E84\,E87\,E40 PJM & E94 CJM",3
+
+!^F04,^F01, 20, 40,160, 45,"ﾕﾆｯﾄ"
+^O01,^F04,120, 85,  80,  25,"mm",UNIT,S,"MM",,SSET UNIT MM,READ_VMTEXT
+^O02,^F04,215, 85,  80,  25,"inch",UNIT,S,"INCH",,SSET UNIT INCH,READ_VMTEXT
+
+! ------------------------------------------------------------------------- !
+!							Carrier											!
+! ------------------------------------------------------------------------- !
+!^T01,^F02,240,125, 80, 25,INCH_WAFERS_A,N,2,*,0,,RYL,GE=0,LE=30,
+!^T01,^F02, 365, 165,  90,  25,LP_SLOT_CNT,N,2,*,1,,RYL,GE=0,LE=30,
+
+
+^T03,^F02,365,195,  90,  25,LP_THICK,N,6.3,MM,0,,RYL,,,
+^L21,^F02,460,200,  45,  20,MM[0],
+
+! ----------------------  PORT1 ------------------------ !
+!^T04,^F03, 365, 270,  90,  25,LP_RANGE[1],N,7.3,MM,1,,,,
+!^L22,^F03, 460, 280,  45,  20,MM[0],
+!^T05,^F03, 365, 300,  90,  25,LP_POS_RANGE[1],N,7.3,MM,1,,,,
+!^L23,^F03, 460, 310,  45,  20,MM[0],
+!^T06,^F03, 365, 330,  90,  25,LP_OFFSET[1],N,7.3,MM,1,,,,
+!^L24,^F03, 460, 340,  45,  20,MM[0],
+!^T10,^F03, 240,320, 80, 25,LP_FOUP_H_OFFSET[1],N,7.3,MM,#PORT_DISABLE,,,,
+!^L30,^F03, 325,330, 40, 20,MM[0],
+!^T02,^F02, 365, 360,  90,  25,CSA_INDEX_PITCH[#LP_SIZE],N,7.3,MM,1,,,,
+!^L20,^F02, 460, 365,  45,  20,MM[0],
+
+! ------------------------------------------------------------------------- !
+!							ﾛｰﾄﾞﾎﾟｰﾄ搬送状態								!
+! ------------------------------------------------------------------------- !
+^O05,^F06,680,170, 170,  25,"Out of Service",LP_SERVICE1:2,N,0,,UPDATE_VM,DLLNORTN GemFunc GEM300Operation ChangeService1
+^O06,^F06,865,170, 170,  25,"In Service"    ,LP_SERVICE1:2,N,1,,UPDATE_VM,DLLNORTN GemFunc GEM300Operation ChangeService1
+
+
+! ------------------------------------------------------------------------- !
+!							ｶｾｯﾄ設定										!
+! ------------------------------------------------------------------------- !
+^C02,^F01,685,270, 110, 120,CST_TYPE[0],S,,*,,25,,,,1,
+^D01,^C02,"FOUP","FOUP"
+^D02,^C02,"FOSB","FOSB"
+^D03,^C02,"SMIF","SMIF"
+
+!^C03,^F01,720,230,100,120,CST_TYPE[1],S,,*,,25,,,,1,
+!^D01,^C03,"FOUP","FOUP"
+!^D02,^C03,"FOSB","FOSB"
+!^D03,^C03,"SMIF","SMIF"
+
+
+! ------------------------------------------------------------------------- !
+!							E87												!
+! ------------------------------------------------------------------------- !
+^C03,^F07,925,335, 125, 200,Bypass_ReadID[0],N,,*,,25
+^D01,^C03,"TRUE",1
+^D02,^C03,"FALSE",0
+
+^C04,^F07,925,375, 125, 200,IDREAD_PASS[0],S,,*,,25
+^D01,^C04,"YES"
+^D02,^C04,"NO"
+
+^C05,^F07,925,415, 125, 200,SlotMap_PASS[0],S,,*,,25,,,,1,
+^D01,^C05,"YES"
+^D02,^C05,"NO"
+
+! _E87_0709_AMV_CONT_OPTION >>>
+^C06,^L13,925,455, 125, 200,E_AMV_OPTION[0],N,,*,,25
+^D11,^C06,"ENABLE",1
+^D12,^C06,"DISABLE",0
+! _E87_0709_AMV_CONT_OPTION <<<
+
+
+!Enter
+^B15,^F06,1118,518, 134,  70,"",FONT7,1215
+!Exit
+^B16,^F06,1118,596, 134,  70,"",FONT7,1216
+
+
+
+@FKEY
+
+^*54,MENU MENU747GEM.SDF
+!   ENTボタン押下時の動作；
+!  		状態		PARAMEVT_SEND	処理
+!   (A)通常				0			DATファイルをバックアップし、イベント通知します。PARAMEVT_SENDを1にします。
+!  （B)ｲﾍﾞﾝﾄ送信開始後	1			DLLで送信準備中を意味するエラーコメントを表示します。
+!  （C)ﾒｯｾｰｼﾞ作成完了後	2			DLLでPARAMEVT_SENDを0にしてから、PARAMEVT_SEND==0の動作をします。
+! Foupの場合はRS_INITが必要
+!^ENT,%%1 DmWritePrecheck,%%0 Err, UPDATE_VM, %%0 RunCmd "Common FOUP_CHK",%%1 DatFileBackup "$ENV_DATA MACHINE DAT $ENV_DATA GEM DAT",%%1 DmWrite "$ENV_DATA MACHINE DAT $ENV_DDF MACHINE DDF", KEYSIM *80
+!^*80,%%0 SecsParaSet,UPDATE_VM,%%1 DmWrite "$ENV_DATA GEM DAT $ENV_DDF GEM DDF",  DLLNORTN GEMini GEMini W COMM,SECSEVT 317,%%0 RunCmd "FOUP_1 RS_INIT",%%0 RunCmd "FOUP_2 RS_INIT" ,MENU MENU746.SDF
+!^ENT, UPDATE_VM,%%1 DmWrite "$ENV_DATA MACHINE DAT $ENV_DDF MACHINE DDF",KEYSIM *80
+!>>> 1port仕様限定のIDリーダ有効/無効イベント対応
+^ENT, UPDATE_VM,%%1 DmWrite "$ENV_DATA MACHINE DAT $ENV_DDF MACHINE DDF",DLLNORTN GemFunc CheckCarrierIDAvail,SSET ExCarrierIDAvail:2 $IDREAD_PASS[0],KEYSIM *80
+!>>> iGEM300組込(iGEM/DSDGEMセレクタブル) By H.Imano
+?if SCMP $OP_IGEM YES
+^*80,%%0 SecsParaSet,UPDATE_VM,%%1 DmWrite "$ENV_DATA GEM DAT $ENV_DDF GEM DDF",  DLLNORTN GEMini GEMini W COMM, SECS CONFIG300, %%0 changeOutInService,
+?else
+^*80,%%0 SecsParaSet,UPDATE_VM,%%1 DmWrite "$ENV_DATA GEM DAT $ENV_DDF GEM DDF",  DLLNORTN GEMini GEMini W COMM, %%0 changeOutInService,
+?endif
+!<<< iGEM300組込(iGEM/DSDGEMセレクタブル) By H.Imano
+
+^B16,=^*54
+^B15,=^ENT
+
+@END

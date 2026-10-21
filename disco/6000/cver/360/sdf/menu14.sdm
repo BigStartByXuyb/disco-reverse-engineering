@@ -1,0 +1,112 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=MENUKEY
+!
+!ボタンのみ記述する事
+!
+!	＜制限＞
+!	ボタン  ：１０
+!	フレーム：１
+!
+@FIELD
+^L1,,   5,  1, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L2,,   5,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L3,,1105,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L4,,1265,  1,    1,169,"",FONT0,0,,,"RGB",,,,,128,128,128
+^L5,,   5,170, 1260,  1,"",FONT0,0,,,"RGB",,,,,128,128,128
+
+!Stop Operation,F1
+^B01,^F1,  58,  15, 134,  70,"",FONT7,21020,1001
+
+?if %%0 ChkCndBdCheck "ALL"
+!Conditioning Board Status,F2
+^B02,^F1, 228,  15, 134,  70,"",FONT7,32183,1002
+?else
+!F2
+^B02,^F1, 228,  15, 134,  70,"",FONT7,
+?endif
+
+!F3 UV Sensor
+!^B03,^F1,365, 15,134, 70,"UV_Sensor",,21560,1003
+! _UVLED >>>
+?if SCMP $OP_UVLED YES
+^B03,^F1, 398,  15, 134,  70,"",FONT7,
+?else
+^B03,^F1, 398,  15, 134,  70,"",FONT7,31680,1003
+?endif
+! _UVLED <<<
+!Status,F4
+^B04,^F1, 568,  15, 134,  70,"",FONT7,20260,1004
+!Pause,F5
+?if NCMP #LOADERSTOP_TGL 0
+^B05,^F1, 738,  15, 134,  70,"",FONT7,20750,1005
+?else
+^B05,^F1, 738,  15, 134,  70,"",FONT7,,
+?endif
+!SP1
+^B101,, 908,  15, 134,  70,"",FONT7
+!F6
+^B06,^F1,  58,  90, 134,  70,"",FONT7,,
+!F7
+^B07,^F1, 228,  90, 134,  70,"",FONT7,
+!,F8
+^B08,^F1, 398,  90, 134,  70,"",FONT7,,
+!Pre Cut ON,F9
+^B09,^F1, 568,  90, 134,  70,"",FONT7,20810,1009
+!Restart,F10
+?if NCMP #LOADERSTOP_TGL 1
+^B10,^F1, 738,  90, 134,  70,"",FONT7,20910,1010
+?else
+^B10,^F1, 738,  90, 134,  70,"",FONT7,,
+?endif
+!SP2
+^B102,, 908,  90, 134,  70,"",FONT7
+
+! ここに追加ボタン
+!
+!  該当ボタンの処理を記述
+!
+@FKEY
+! ＾B101,^B102ボタンは　^B101,=^*0A,^B102,=^*0B で定義
+
+^*01,MENU MENU131.SDF
+
+?if %%0 ChkCndBdCheck "ALL"
+!Conditioning Board Status,F2
+^*02,NSET PB_BOARD_CHG 0,MENU PB_RSV.SDF
+?else
+^*02,
+?endif
+
+! _UVLED >>>
+!^*03,%%0 OP_Check OP_UV,MENU UV_DISP.SDF
+?if SCMP $OP_UVLED YES
+^*03,
+?else
+^*03,%%0 OP_Check OP_UV,MENU UV_DISP.SDF
+?endif
+! _UVLED >>>
+^*04,SSET WVIEWSDF $PRESENT_SDF,MENU W_VIEW.SDF
+^*05,NCMP #LOADERSTOP_TGL 0, %%0 LogW "MANU LoadPause",NSET LOADER_STOP 1
+?if %%0 ChkCndBdCheck "ALL"
+!コンディショニングカット中かどうかのチェック
+^*09,%%0 ComClr,%%0 CheckConditioning "PRECUT" && %%0 RunProc "COMMON PRECUT ON"
+?else
+^*09,%%0 RunProc "COMMON PRECUT ON"
+?endif
+^*10,NCMP #LOADERSTOP_TGL 1, %%0 LogW "MANU LoadRestart",NSET LOADER_STOP 2
+
+
+^B01,=^*01
+^B02,=^*02
+^B03,=^*03
+^B04,=^*04
+^B05,=^*05
+^B06,=^*06
+^B07,=^*07
+^B08,=^*08
+^B09,=^*09
+^B10,=^*10
+
+@END
+

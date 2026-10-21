@@ -1,0 +1,94 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=MENU541.SDM
+INCLUDE=$INC_INIT_ONLY:1
+
+SSET SEL_DIR[1] $DEV_DIR
+%%0 ComClr
+%%3 SetDir2 "FDDEV"
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE  *05,*10
+DISABLE *01,*02,*03,*04,*06,*07,*08,*09
+
+ENABLE  *54
+DISABLE *55,*56
+ENABLE 	ENT
+
+!
+!	俿倰倕倕倁倝倕倵仌俿倎倐俴倝倱倲
+!
+!	W: TreeView		恊ID,x,y,w,h,専嶕奐巒Dir,曐懚愭暥帤倁俵,font,昞帵崅偝,Command-List
+!	A: TabList		恊ID,x,y,w,h,撉崬Dir,撉崬僼傽僀儖,昞帵崁栚悢,曐懚暥帤倁俵,曐懚崁栚俶倧,Font,昞帵崅偝
+!
+!	捛壛僐儅儞僪丗READ_TABLIST 僞僽儕僗僩偺撪梕嵞昞帵
+!
+!	摦嶌愢柧:TreeView偼専嶕奐巒Dir埲壓偺偺僣儕乕傪嶌惉丄弶夞偼偙偺Dir傪曐懚愭VM傊擖傟丄僐儅儞僪傪婲摦丅
+!				摨偠偔丄僣儕乕偺僲乕僪傪慖戰偝傟傞偲丄偦偺僲乕僪偺僼儖僷僗傪曐懚愭VM傊偄傟丄僐儅儞僪傪婲摦丅
+!
+!			TabList偼撉崬傒愭Dir偵撉崬傒僼傽僀儖偑桳傟偽丄偦傟傪撉傒崬傒巜掕偝傟偨崁栚悢暘昞帵偡傞丅
+!				慖戰偝傟傞偲丄巜掕偝傟偨曐懚崁栚No偺僨乕僞傪愗傝弌偟丄恊偵僥僉僗僩偐儔儀儖偑巜掕偝傟偰偄傟偽丄
+!				偦偙偵昞帵偟傑偡丅
+!				VM_UPDATE偱巜掕VM傊偦偺僨乕僞傪曐懚偟傑偡丅
+!
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"僨僶僀僗 僨乕僞 儘乕僪     (5.4.1)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,1110,155, 135,  20,"",
+^L02,^L01,1110,175, 135,  20,"慖戰惢斣",
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"切割数据输入     (5.4.1)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,1110,155, 135,  20,"已选",FONT1
+^L02,^L01,1110,175, 135,  20,"设备编号",FONT1
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"ち澄计沮块     (5.4.1)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,1110,155, 135,  20,"匡",FONT1
+^L02,^L01,1110,175, 135,  20,"砞称絪腹",FONT1
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"叼官捞胶 单捞磐 肺靛     (5.4.1)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,1110,155, 135,  20,"",FONT1
+^L02,^L01,1110,175, 135,  20,"急琶茄 力炼 锅龋",FONT1
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Load Device Data     (5.4.1)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,1110,155, 135,  20,"Selected",FONT1
+^L02,^L01,1110,175, 135,  20,"Machine No.",FONT1
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!^B11,^F02,872, 20,134, 70,"",FONT7,1211
+!^B12,^F02,872,100,134, 70,"",FONT7,1212
+!^B13,^F02,872,180,134, 70,"",FONT7,1213
+!^B14,^F02,872,260,134, 70,"",FONT7,1214
+!Enter
+!^B15,^F02,872,340,134, 70,"",FONT7,1215
+!Exit
+^B16,^F01,1118,596, 134,  70,"",FONT7,1216
+
+^T01,^F01,105, 80, 225,  30,TMP_SEL_DIR[1],S,,*,2,,RYL,,,FONT6
+
+^T02,^F01,375, 80, 595,  30,TMP_DEV_NO[1],S,,*,0,,,,,FONT6
+^W01,^F01, 105, 120, 260, 480,$ENV_FDD_DIR,SEL_DIR[1],FONT6,50,10,1810,1811,0,SSET SET_FILE_DIR "DIR",%%3 SetDir2 "FDDEV", READ_TABLIST
+^A01,^T02,375,120, 700, 480,SEL_DIR[1],"dev.lst",2,SELNAME,1,FONT6,50,2,20,20,10100,SSET SET_FILE_DIR "FILE"
+
+?if SCMP $KIND_OF_OS WindowsXP
+^L03,^L02,1110,105, 135,  20,"External Unit",FONT1
+^T01,^L03,1110,125, 135,  25,$TEMP_DRIVE_DISP,S,10,*,2,,RYL,,
+?endif
+
+^T03,^L02,1110,195, 135,  30,TMP_MAC_NO,S,,*,1,,,,,FONT6
+
+@FKEY
+^*54,%%0 ComClr,MENU MACNOLIST.SDF
+!^ENT,UPDATE_VM,%%3 SelData D,%%2 R ,SSET PASS_GO MENU312.SDF,%%0 PassChk CHECK DEV && SSET DEVSDF1 $PRESENT_SDF,SSET DEVSDF2 $PRESENT_SDF,MENU $PASS_SDF
+
+^B16,=^*54
+!^B15,=^ENT
+
+@END

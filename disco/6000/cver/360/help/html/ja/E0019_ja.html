@@ -1,0 +1,57 @@
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<link rel="stylesheet" href="..\ErrList.css" type="text/css"/>
+		<title> Help</title>
+	</head>
+	<body>
+		<h3>E0019: クリーンエアーの圧力が不足しています。<br/></h3>
+		<p/><table border="1">
+			<tr>
+				<th width="150"><h4>検出内容</h4></th>
+				<td width="500">クリーンエアーの供給圧力がセンサしきい値データ画面［6.6］のクリーンエアー圧力下限値を下回った</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>検出のタイミング</h4></th>
+				<td width="500">常時検知</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>検出後の機械動作</h4></th>
+				<td width="500">Z軸はアップエンドまで退避し、スピンドルは回転停止。<br/>X軸は顕微鏡下まで戻る。Y、θ軸は減速停止。切削水は停止。</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>異常内容や<br/>確認箇所</h4></th>
+				<td width="500">
+					<table border="1" table-layout="fixed">
+						<tr>
+							<th width="200">こんなときは</th>
+							<th width="150">こんな理由で</th>
+							<th width="150">こうします</th>
+						</tr>
+						<tr>
+							<td rowspan="2">供給クリーンエアーの圧力がクリーンエアー圧力下限値未満でエラーを検知</td>
+							<td rowspan="2">供給クリーンエアーの圧力低下</td>
+							<td>供給クリーンエアーの圧力を確認する</td>
+						</tr>
+						<tr>
+							<td>供給クリーンエアーの配管の詰まり、または折れを確認する</td>
+						</tr>
+						<tr>
+							<td rowspan="2">供給クリーンエアーの圧力がクリーンエアー圧力下限値以上でエラーが発生</td>
+							<td>クリーンエアー圧力下限値の不良</td>
+							<td>クリーンエアー圧力下限値の設定値を0.2 MPaに修正する</td>
+						</tr>
+						<tr>
+							<td>圧力センサの不良</td>
+							<td>圧力センサの交換</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th width="150"><h4>エラー発生後の<br/>復帰手順</h4></th>
+				<td width="500">（1）アラームキャンセル<br/>（2）画面の『センサ』ボタンを押して、センサステータス画面を表示させる<br/>（3）クリーンエアー圧力が0.5 MPaであることを確認する<br/>（4）システムイニシャルを行う</td>
+			</tr>
+		</table>
+	</body>
+</html>

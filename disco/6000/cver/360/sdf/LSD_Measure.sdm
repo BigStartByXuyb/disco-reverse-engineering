@@ -1,0 +1,83 @@
+! Created with toSDsfm(ver.1.00)
+! >>>>>>>>>> _HEIGHT_ORDER (New File)
+
+@INIT
+SCRNTYPE=MENUKEY
+!
+!ボタンのみ記述する事
+!
+!	＜制限＞
+!	ボタン  ：１０
+!	フレーム：１
+!
+@FIELD
+^F1,,   5,   0,1260, 174,,FONT1
+!F1
+^B01,^F01,  58,  15, 134,  70,"",FONT7
+!F2
+^B02,^F01, 228,  15, 134,  70,"",FONT7
+!F3
+^B03,^F01, 398,  15, 134,  70,"",FONT7
+!F4
+^B04,^F01, 568,  15, 134,  70,"",FONT7
+!Align Theta,F5
+!Measure KAOZEN
+!θ合わせを有効化
+^B05,^F01, 738,  15, 134,  70,"",FONT7,20060,1005
+^B101,^F1, 908,  15, 134,  70,"",FONT7
+!Clear to 0,F6
+!^B06,^F01, 25, 90,134, 70,"",FONT7,20200,1006
+^B06,^F01,  58,  90, 134,  70,"",FONT7
+!Light,F7
+^B07,^F01, 228,  90, 134,  70,"",FONT7,20560,1007
+!Focus,F8
+^B08,^F01, 398,  90, 134,  70,"",FONT7,20460,1008
+!F9
+^B09,^F01, 568,  90, 134,  70,"",FONT7
+!Change Magnif
+^B10,^F01, 738,  90, 134,  70,"",FONT7,20190,1010
+^B102,^F1, 908,  90, 134,  70,"",FONT7
+
+^F02,,1105,   0, 160, 174,,FONT1
+! ここに追加ボタン
+!
+!  該当ボタンの処理を記述
+!
+@FKEY
+!^*01
+!^*02,
+!^*03,
+!^*04,
+!Measure KAOZEN
+!θ合わせを有効化
+^*05,%%0 WMAuto "TEACH AUTO_THETA"
+!^*06,
+^*07,NCMP #AUTO_L_FLAG 0 && %%0 KeepDown "" "LIGHT AUTO" "W=2", MENU LIGHT.SDF || NSET AUTO_L_FLAG 2
+^*08,%%0 KeepDown "" "FOCUS SUPER 50000 #FOCUS_LONG" "W=0", MENU FOCUS.SDF
+!^*09,
+^*10,%%0 WMAuto "DISP MAG TGL"
+
+!^B01,=^*01
+!^B02,=^*02
+!^B03,=^*03
+!^B04,=^*04
+!Measure KAOZEN
+!θ合わせを有効化
+^B05,=^*05
+^B06,=^*06
+^B07D,=^*07
+^B08D,=^*08
+!^B09,=^*09
+^B10,=^*10
+
+! 軸のIndex動作は画面上のIndexで動きます
+^*31,UPDATE_VM,%%0 JogKey "INDEX T+I"
+^*32,UPDATE_VM,%%0 JogKey "INDEX T-I"
+^*33,UPDATE_VM,%%0 JogKey "INDEX X+I"
+^*34,UPDATE_VM,%%0 JogKey "INDEX X-I"
+^*35,UPDATE_VM,%%0 JogKey "INDEX Y-I"
+^*36,UPDATE_VM,%%0 JogKey "INDEX Y+I"
+
+
+@END
+

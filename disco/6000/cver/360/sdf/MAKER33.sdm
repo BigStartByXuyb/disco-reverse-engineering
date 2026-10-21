@@ -1,0 +1,67 @@
+! Created with toSDsfm(ver.1.00)
+! >>>>>>>>>> _HEIGHT_ORDER (New File)
+
+@INIT
+SCRNTYPE=MENUKEY
+!
+!ボタンのみ記述する事
+!
+!	＜制限＞
+!	ボタン  ：１０
+!	フレーム：１
+!
+@FIELD
+!OFFSET=470
+^F1,,   5,   0,1260, 174,,FONT1
+^B01,^F1,  58,  15, 134,  70,"",,21560,1001
+^B02,^F1, 228,  15, 134,  70,"",,21560,1002
+^B03,^F1, 398,  15, 134,  70,"MakerData3",,21560,1003
+!Z軸がｻｰﾎﾞ化されているためBACKLASHは不要
+!	^B04,^F1,535, 15,134, 70,"BackLash_Mes",,21560,1004
+^B04,^F1, 568,  15, 134,  70,"",,21560,1004
+^B05,^F1, 738,  15, 134,  70,"Pitch_Adjust",,21560,1005
+^B101,^F1, 908,  15, 134,  70,"",FONT7
+^B06,^F1,  58,  90, 134,  70,"MakeLSD2",,21560,1006
+!	^B07,^F1,195, 90,134, 70,"",,21560,1007
+^B07,^F1, 228,  90, 134,  70,"MakeLSD3",,21560,1007
+!_LSD_CHANGE_DRIVE
+^B08,^F1, 398,  90, 134,  70,"MakeLSD4",,21560,1008
+^B09,^F1, 568,  90, 134,  70,"",FONT1,21560,1009
+^B10,^F1, 738,  90, 134,  70,"",,21560,1010
+^B102,^F1, 908,  90, 134,  70,"",FONT7
+
+
+^F02,,1105,   0, 160, 174,,FONT1
+! ここに追加ボタン
+!
+!  該当ボタンの処理を記述
+!
+@FKEY
+!^*01,
+!^*02,
+^*03,%%0 ManuFlag,MENU MAKER3.SDF
+!Z軸がｻｰﾎﾞ化されているためBACKLASHは不要
+!	^*04,%%0 ManuFlag,MENU BackLashMeasure.SDF
+^*05,%%0 ManuFlag,%%0 Initial,%%0 Err,UPDATE_VM,%%0 DevSet,%%2 R,%%0 VacCheck 0,MENU LaserPitchAdjust.SDF
+^*06, %%0 ManuFlag,MENU MAKER332.SDF
+^*07, %%0 ManuFlag,MENU MAKER333.SDF
+!_LSD_CHANGE_DRIVE
+^*08, %%0 ManuFlag,MENU MAKER334.SDF
+!^*09, MENU J_MAIN.SDF
+!^*10,
+
+
+!^B01, =^*01
+!^B02, =^*02
+^B03, =^*03
+!Z軸がｻｰﾎﾞ化されているためBACKLASHは不要
+!^B04, =^*04
+^B05,=^*05
+^B06, =^*06
+^B07, =^*07
+!_LSD_CHANGE_DRIVE
+^B08, =^*08
+!^B09, =^*09
+!^B10, =^*10
+
+@END

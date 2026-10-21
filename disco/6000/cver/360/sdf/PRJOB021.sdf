@@ -1,0 +1,169 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=PRJOB021.SDM
+
+INCLUDE=CJPJMENU.inc
+
+?if SCMP $PRIV_SDF MENU30.SDF
+SSET RECIPE_FOLDER:5 $TMP_SEL_DIR:0
+SSET RECIPE_NAME:5 $TMP_DEV_NO:0
+?elseif NCMP #PJ_NEW_EDIT_F:5 1
+SSET PRJOBID:5 "PJ000"
+SSET CARRIER_ID:5 ""
+NSET DATA_ID:5 0
+SSET RECIPE_FOLDER:5 ""
+SSET RECIPE_NAME:5 ""
+SSET PROCESSSTART:5 "Automatic Start"
+SSET RECIPE_MTD:5 "Recipe Only"
+SSET MF:5 "Carrier"
+NSET SLOT_CNT:5 0
+?endif
+NSET PAUSE_EVENT:5 0
+
+!INCLUDE_SCROLL=PRJOB021INC.SDF 360 205 360 290 0 3600 0 0 200 40
+
+@MAIN
+ENABLE	*02,*09,*10
+DISABLE *01,*03,*04,*05,*06,*07,*08
+DISABLE	*11,*12,*13,*14,*15,*16,*17,*18,*19,*20
+
+ENABLE  *21,*22,*29,*30
+DISABLE *23,*24,*25,*26,*27,*28
+ENABLE  *37,*38
+DISABLE *31,*32,*33,*34,*35,*36,*39,*40
+DISABLE	*41,*42,*43,*44
+
+DISABLE  *54,*55,*56
+DISABLE ENT
+
+@FIELD.JAPANESE
+
+@FIELD.S_CHINESE
+
+@FIELD.T_CHINESE
+
+
+@FIELD.COMMON
+
+!****************************
+!* Frame
+!****************************
+?if NCMP #PJ_NEW_EDIT_F:5 1
+^L00,,  5,  0,1260,  40,"Process Job Edit/New",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?else
+^L00,,  5,  0,1260,  40,"Process Job Edit/Edit",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+?endif
+
+!Back
+^B20,^F01,965,600, 110,  50,"Back",FONT1,,,,#F_BTN_CJBack:5
+
+!Save
+^B28,^F01,965,530, 110,  50,"Save",FONT1,,,,#F_BTN_CJCreate:5
+
+!ATTRID and ATTRDATA部分
+!^F03,,10,330,721,175,"Edit ATTRID and ATTRDATA",FONT6
+
+!****************************
+!* 画面上部表示部分 PRJobID/CarrierIDなど
+!****************************
+! _DEVICE_BUF >>>>>
+^L30,^F01,115, 60, 100,  20,"PRJobID",FONT6,0,"NBK"     ,7,,,,,,
+^L31,^L30,115, 90, 100,  20,"CarrierID",FONT6,0,"NBK"   ,7,,,,,,
+^L32,^L31,115,120, 100,  20,"DataID",FONT6,0,"NBK"      ,7,,,,,,
+^L33,^L32,115,150, 100,  20,"RecipeID",FONT6,0,"NBK"    ,7,,,,,,
+^L34,^L33,335,150,  20,  20,"/",FONT6,0,"NBK"           ,7,,,,,,
+! _DEVICE_BUF <<<<<
+^L35,^L31,635, 90, 145,  20,"ProcessStart",FONT6,0,"NBK",7,,,,,,
+^L36,^L32,635,120, 145,  20,"RecipeMethod",FONT6,0,"NBK",7,,,,,,
+^L37,^L33,635,150, 145,  20,"MF",FONT6,0,"NBK"          ,7,,,,,,
+
+! _DEVICE_BUF >>>>>
+^T30,^L30,215, 55, 365,  25,PRJOBID:5       S,32, ,3,,RYL,
+^T31,^L31,215, 85, 365,  25,CARRIER_ID:5   ,S,32, ,3,,RYL,
+^T32,^L32,215,115, 225,  25,DATA_ID:5      ,N,32,*,1,,RYL,GE=0,LE=65535,
+^T33,^L33,215,145, 100,  25,RECIPE_FOLDER:5,S,25, ,3,,RYL,,,FONT1
+^T34,^T33,215,175, 365,  25,RECIPE_NAME:5,  S,32, ,3,,RYL,,,FONT1
+! _DEVICE_BUF <<<<<
+
+!キャリアIDが16バイトに満たないとき足りない分スペースを詰める
+^K20,^L30,635, 50, 345,  40," Padding CarrierID with space",SP_CID_SPC,S,"YES","NO",FONT6
+
+^C01,^L35,785, 85, 250, 100,PROCESSSTART:5,S,5,*,,25,,1,,1,
+^D01,^C01,"Automatic Start","Automatic Start"
+^D02,^C01,"Manual Start","Manual Start"
+
+^C02,^L36,785,115, 250, 100,RECIPE_MTD:5,S,5,*,,25,,1,,1,
+^D01,^C02,"Recipe Only","Recipe Only"
+!^D02,^C02,"Recipe With Tuning","Recipe With Tuning"
+
+^C03,^L37,785,145, 250, 100,MF:5,S,5,*,,25,,1,,1,
+^D01,^C03,"Carrier","Carrier"
+!^D02,^C03,"Substrate","Substrate"
+
+!****************************
+!* Select SlotID
+!****************************
+!Select SlotID部分
+^F02,,100,210, 410, 235, "Select SlotID",FONT6
+^L21,^F02,110,240, 130,  25, " SlotID",FONT1,0,"NWH",4,"RGB",0,,,,0,0,160
+^A01,^F02,110,265, 130, 170, $CJPJEDITFOLDER:5,$LISTFILE_PJ_SL:5,1,SELECTSLOT:5,1,FONT19,25,1,10,25,01100,UPDATE_VM
+
+^L22,^F02,370,240, 130,  25, " SlotID",FONT1,0,"NWH",4,"RGB",0,,,,0,0,160
+^A02,^F02,370,265, 130, 170, $CJPJEDITFOLDER:5,$LISTFILE_PJ_SLSEL:5,1,DELETESLOT:5,1,FONT19,25,1,10,25,01100,UPDATE_VM
+
+^L40,^F02,270,235,  80,  20,"Total",FONT1,0,"NBK",7,,,,,,
+^T40,^L40,270,255,  80,  25,SLOT_CNT:5,N,,,2,,,,,FONT1,,
+
+!Select Slot
+^B21,,270,290,  70,  50,">>",FONT1,,,,#F_BTN_CJCreate:5	!一覧からPJを選択
+^B22,,270,350,  70,  50,"<<",FONT1,,,,#F_BTN_CJCreate:5	!選択したPJを削除
+
+!****************************
+!* Pause Event
+!****************************
+^F03,,100,460, 410, 200, "Pause Event",FONT6
+^L41,^F03,110,490, 200,  25," Pause Event",FONT1,0,"NWH",4,"RGB",0,,,,0,0,160
+^A03,^F03,110,515, 200, 130,$CJPJEDITFOLDER:5,$LISTFILE_PJ_PE:5,1,SEL_PE:5,1,FONT19,25,1,10,25,01100,UPDATE_VM
+
+^T36,^L41,330,490, 125,  25,PAUSE_EVENT:5,N,5,,0,,,,,FONT1
+!Button
+^B23,^T36,330,530, 110,  50, "Add",FONT1,,,,#F_BTN_CJCreate:5
+^B25,^T36,330,590, 110,  50, "Delete",FONT1,,,,#F_BTN_CJCreate:5
+
+!****************************
+!* Recipe Parameter
+!****************************
+!^F04,    ,350,150,380,350, "Recipe Parameter",FONT6
+!^L50,    ,360,180, 40, 25, " USE"       ,FONT1,0,"NWH",4,"RGB",0,,,,0,0,160
+!^L51,    ,401,180,155, 25, " RcpParaNM" ,FONT1,0,"NWH",4,"RGB",0,,,,0,0,160
+!^L52,    ,557,180,110, 25, " RcpParaVal",FONT1,0,"NWH",4,"RGB",0,,,,0,0,160
+
+@FKEY
+
+!Back
+^B20,KEYSIMW ^N540,KEYSIMW ^N630
+
+!選んだSlotIDを選択済みSlotIDに移すﾎﾞﾀﾝ
+!>>ﾎﾞﾀﾝ
+^B21, %%10 CreatePJSelectedSlot "C:\Disco\6000\Cver\360\TMP\" "CreatePJSlotList.lst" "CreatePJSelectedSlotList.lst" "ErrorMsg" $SELECTSLOT:5,READ_TABLIST,READ_VMTEXT
+
+!選択済みSlotIDの中から選らんだSlotを消すﾎﾞﾀﾝ
+!<<ﾎﾞﾀﾝ
+^B22,%%10 CreateCJDelete "C:\Disco\6000\Cver\360\TMP\" "CreatePJSelectedSlotList.lst" "ErrorMsg" $DELETESLOT:5 "SLOT" , READ_TABLIST,READ_VMTEXT
+
+!Save
+!>>> iGEM300組込時修正 By H.Imano
+!^B28,UPDATE_VM,%%1 DmWrite "$ENV_DATA GEM DAT $ENV_DDF GEM DDF",DLLNORTN GemFunc PaddingWithSpace CARRIER_ID 5,%%10 CreatePJFileSave $ENV_PJ:5 $CJPJEDITFOLDER:5 $LISTFILE_PJ_PE:5 $LISTFILE_PJ_SLSEL:5 $LISTFILE_PJ_RTLST:5 0
+^B28,UPDATE_VM,%%1 DmWrite "$ENV_DATA GEM DAT $ENV_DDF GEM DDF",DLLNORTN GemFunc PaddingWithSpace CARRIER_ID 5,READ_VM,%%10 CreatePJFileSave $ENV_PJ:5 $CJPJEDITFOLDER:5 $LISTFILE_PJ_PE:5 $LISTFILE_PJ_SLSEL:5 $LISTFILE_PJ_RTLST:5 0
+!<<< iGEM300組込時修正 By H.Imano
+
+!Addﾎﾞﾀﾝ
+^B23,UPDATE_VM,%%10 CreateCJPauseEvent $CJPJEDITFOLDER:5 $LISTFILE_PJ_PE:5 $SEL_PE:5 0 "EP_ERR" , READ_TABLIST
+
+!Deleteﾎﾞﾀﾝ
+^B25, %%10 CreateCJDelete $CJPJEDITFOLDER:5 $LISTFILE_PJ_PE:5 "ErrorMsg" $SEL_PE:5 , READ_TABLIST
+
+@LOOP
+@END

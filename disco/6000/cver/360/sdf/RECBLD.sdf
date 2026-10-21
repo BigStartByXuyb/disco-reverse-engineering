@@ -1,0 +1,154 @@
+! Created with toSDsfm(ver.1.00)
+@INIT
+SCRNTYPE=WORK
+STATUS=BASIC.SDS
+MENUKEY=BASIC.SDM
+INCLUDE=$INC_INDEX_DIS:1
+INCLUDE=$INC_SDS_DIS:1
+
+NSET RECVERF 0
+%%0 WMAuto "COMMON HOME_Z",%%0 WMAuto "COMMON HOME_Y"
+%%5 CmdToIPU "wndset hide" , %%5 livestop
+DLLNORTN TargetViewDll ExitTargetView
+
+%%6 SetDirPanel		! Directƒ{ƒ^ƒ“
+
+@MAIN
+DISABLE *0A,*0B
+ENABLE  *01,*02,*03,*04
+ENABLE  *05
+!_ABC_
+ENABLE  *06,*96
+
+DISABLE *07,*08,*09,*10
+
+ENABLE	*13,*16,*17,*18
+DISABLE	*11,*12,*14,*15,*19,*20
+
+DISABLE *54,*55,*56
+DISABLE ENT
+ENABLE	*83,*84,*85
+
+@FIELD.JAPANESE
+^L00,,  5,  0,1260,  40,"ƒGƒ‰[ƒŠƒJƒoƒŠ[   (ƒuƒŒ[ƒh”j‘¹)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,810,430, 170,  25,"“§‰ß—Ê",FONT1
+
+@FIELD.S_CHINESE
+^L00,,  5,  0,1260,  40,"¹ÊÕÏÅÅ³ý£¨µ¶Æ¬ÆÆËð£©",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,810,430, 170,  25,"Í¸¹ýÁ¿",FONT1
+
+@FIELD.T_CHINESE
+^L00,,  5,  0,1260,  40,"¬G»Ù±Æ°£¡]¤M¤ù¯}·l¡^",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,810,430, 170,  25,"³z¹L¶q",FONT1
+
+@FIELD.KOREAN
+^L00,,  5,  0,1260,  40,"¿¡·¯ ¸®Ä¿¹ö¸®   (ºí·¹ÀÌµå ÆÄ¼Õ)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,810,430, 170,  25,"Åõ°ú·®",FONT1
+
+@FIELD
+^L00,,  5,  0,1260,  40,"Error Recovery   (Blade Detector)",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+^L01,^F01,810,430, 170,  25,"Sensitivity",FONT1
+
+@FIELD.COMMON
+^L3,^L99,1105,  0, 160, 40,"",FONT4,1,$TITLE_C,5,$TITLE_BACK_C
+!Restart,F1
+^B01,^F01,110, 80, 160, 160,"",FONT7,30700,1001
+
+?if %%0 ChkCndBdCheck "ALL"
+!Abort Full Auto,F2
+! ƒRƒ“ƒfƒBƒVƒ‡ƒjƒ“ƒOƒJƒbƒg’†(SubC/T ,CST ‚Ç‚¿‚ç‚à)‚Å‚Í‚È‚¢ê‡‚Ì‚Ý•\Ž¦
+?if NCMP #EP_DRESSF 0 {AND} NCMP #PB_CST_CND 0
+^B02,^F01,310, 80, 160, 160,"",FONT7,31240,1002
+?endif
+?else
+^B02,^F01,310, 80, 160, 160,"",FONT7,31240,1002
+?endif
+
+!Blade Replacement,F3
+^B03,^F01,510, 80, 160, 160,"",FONT7,31270,1003
+!Blade Information,F4
+^B04,^F01,710, 80, 160, 160,"",FONT7,30100,1004
+!Use Opposite Blade,F5
+
+?if %%0 ChkCndBdCheck "ALL"
+!Abort Full Auto,F2
+! ƒRƒ“ƒfƒBƒVƒ‡ƒjƒ“ƒOƒJƒbƒg’†(SubC/T ,CST ‚Ç‚¿‚ç‚à)‚Å‚Í‚È‚¢ê‡‚Ì‚Ý•\Ž¦
+?if NCMP #EP_DRESSF 0 {AND} NCMP #PB_CST_CND 0
+^B05,^F01,910, 80, 160, 160,"",FONT7,31890,1005
+?endif
+?else
+^B05,^F01,910, 80, 160, 160,"",FONT7,31890,1005
+?endif
+
+
+! _ABC_
+?if SCMP $OP_ABC YES
+?if SCMP $ABC_PASS YES
+! F6:BladeStker
+^B06,^B01,110,260,160,160,"",FONT7,32600,1006
+?endif
+! ½Ìß×¯¼­¶ÊÞ°ŠJ•Â
+^B86,^F01,1118,420,134,70,"",FONT1,32623,
+?endif
+
+!Start/Stop
+!^B11,^F02,872, 20,134, 70,"",FONT7,1217
+
+^L01,^F01,320,470,  55,  20,"Z1",FONT6
+^L02,^F01,320,540,  55,  20,"Z2",FONT6
+
+!^T01,^F01,250,300,350, 30,"",N,7.3,MM,2,,RYL,,,
+^M01,,380,465,350,30,"MATSU",0,0,0,100,PEEK,BBD_TOUKA1,"NYL",1,"NBK",1,100,"NYL",100,"NYL",4,FONT1
+!^T02,^F01,250,400,350, 30,"",N,7.3,MM,2,,RYL,,,
+^M02,,380,535,350,30,"MATSU",0,0,0,100,PEEK,BBD_TOUKA2,"NYL",1,"NBK",1,100,"NYL",100,"NYL",4,FONT1
+
+!^L03,^F01,630,270,150, 25,"Sensitivity",
+
+^T01,^F01,810,460,  90,  35,BBD_TOUKA1,N,4,*,2,,RYL,,,FONT3
+^T02,^F01,810,530,  90,  35,BBD_TOUKA2,N,4,*,2,,RYL,,,FONT3
+
+^L04,^F01,915,470, 170,  20,"%",FONT2
+^L05,^F01,915,540, 170,  20,"%",FONT2
+
+
+@FKEY
+^*01,%%0 LogW "ERRRCV B.B.D F1:Restart",NSET RECBLDF 1,MENU $ERRSDF
+^*02,%%0 LogW "ERRRCV B.B.D F2:Abort_fullauto",NSET RECBLDF 2,NSET FULL_BREAK 1,MENU $ERRSDF
+^*03,%%0 ComClr,%%0 S_CLASS_CHK MENU41.SDF,KEYSIM ^*85
+^*85,SCMP $ERRSDF DRS_STAT.SDF && KEYSIM ^*83 || KEYSIM ^*84
+^*04,%%0 LogW "ERRRCV B.B.D F4:Information",SSET SDFBLD RECBLD.SDF, MENU CUTBLD.SDF
+^*05,%%0 LogW "ERRRCV B.B.D F5:Restart(Unbroken)",%%0 OppBlade "IsUsable",NSET RECBLDF 4,MENU $ERRSDF
+! _ABC_ >>>
+?if SCMP $OP_ABC YES {AND} SCMP $ABC_PASS YES
+^*06,%%0 LogW "ABC ERRRCV B.B.D F6:BladeStker",NSET RECABCF 3 ,SSET $ABCPRE_SDF $PRESENT_SDF,MENU ABCSTK.SDF
+?else
+^*06,
+?endif
+
+!ƒuƒŒ[ƒhŒðŠ·ƒiƒr
+!‚±‚±‚Å‚Í]—ˆ“¯—lAF3‚ð‰Ÿ‚³‚ê‚½Žž“_‚Å…OFF‚âYŽ²ˆÚ“®‚ÍÏ‚Ü‚¹‚Äƒiƒr‰æ–Ê‚Ö
+!s‚­Ž–‚Æ‚·‚éB
+^*83,%%0 LogW "ERRRCV B.B.D F3:Replace",%%0 WMAuto "WATER OFF WFUCP CTWCTN OFF",%%0 WMAuto "COMMON BLDCHGPOS",%%0 WMAuto "SPNDL OFF LOCKON $CHG_BLADE",SSET SDFBLD DRS_STOP.SDF,%%0 PreBldRlcNv,%%1 DmRead "$ENV_DATA BLADEINF DAT",NSET RECBLDF 3,MENU BladeReplaceNavi_Broken.SDF
+!ÌÞÚ°ÄÞ”j‘¹Žž‚ÍC/Tã‚ÉÜ°¸—L‚è‚Æ‚µÌ×¸Þ¾¯Ä‚µÌÞÚ°ÄÞŒðŠ·ÅËÞ‚Ö¡
+^*84,%%0 LogW "ERRRCV B.B.D F3:Replace",%%0 WMAuto "WATER OFF WFUCP CTWCTN OFF",%%0 WMAuto "COMMON BLDCHGPOS",%%0 WMAuto "SPNDL OFF LOCKON $CHG_BLADE",SSET SDFBLD STOP1.SDF,%%0 PreBldRlcNv,%%1 DmRead "$ENV_DATA BLADEINF DAT",NSET LCL_BLDNV_WORK_ON 1,NSET RECBLDF 3,MENU BladeReplaceNavi_Broken.SDF
+
+! _ABC_ >>>
+^*96, %%0 WMAuto "COMMON SPLCOV_OPNCHK", %%0 MAuto "ABC COVER_TGL"
+
+
+^B01,=^*01
+^B02,=^*02
+^B03,=^*03
+^B04,=^*04
+^B05,=^*05
+!^B11,=^*56
+
+! _ABC_ >>>
+^B06,=^*06
+^B86,=^*96
+
+@LOOP
+%%0 RunCmd "COMMON BBD_LEVEL"
+
+@END
+
