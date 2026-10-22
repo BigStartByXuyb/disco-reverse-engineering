@@ -11,3 +11,6 @@ Desktop.ini
 
 # 我的工作截图（有用的两张已裁进 docs/img）
 shots/
+
+# Notion 导出包（构建产物，随时用 tools/export-to-notion.ps1 重新生成）
+/notion-import.zip
