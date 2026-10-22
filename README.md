@@ -42,6 +42,7 @@ tools/vm-ring/ shot/         ← VM 环形缓冲读写 / 窗口截图
 
 docs/                        ← 问题清单、项目入门、逆向过程记录、界面截图
   SDF-ARCHITECTURE.md        ← ★ 平台与界面架构（Decos / SDF / 多语言 / 坐标模型，全部取证）
+  CONFIG-VS-CODE.md          ← ★ 配置层与业务层的边界（46 个动词全量统计 + PE 导出表对质）
   sdf-lang-geom-diff.csv     ← 多语言段之间的控件几何差异清单（85 个文件 / 562 行）
 setup.ps1                    ← 部署脚本
 ```
