@@ -4,11 +4,15 @@ name: Sync docs to Notion
 # 触发：main 分支上任何 .md 变更，或手动触发
 # 落地页：https://app.notion.com/p/4016f59ec8ba815c91cbfd69d41fd98e
 #
-# 说明：
-#   - 使用第三方 Action pechorin/sync-repo-docs-to-notion（当前 0.0.1，示例用 @main）
-#   - 只同步 .md；不支持图片
-#   - 按文件树生成页面，与「作战室」下人工编排的 01~08 页面互不干扰
-#   - 已存在的页面按文件中写入的 md5 hash 判断是否更新
+# 为什么不用第三方 Action：
+#   - sourcegraph/notionreposync 自称 work-in-progress，且只追加不更新
+#   - pechorin/sync-repo-docs-to-notion 为 0.0.1，action.yml 无 input 声明，
+#     两次实测失败（页面 ID 解析 / Cannot read properties of undefined）
+#   - 两者运行时都能读到 NOTION_TOKEN，供应链面不可控
+#
+# 本 workflow 直接运行仓库内的 tools/notion-sync.py：
+#   - 脚本可读、可审、可本地复现
+#   - 已实现重试（SSL/超时指数退避）与「先补后删」（失败不留空白页）
 
 on:
   push:
@@ -20,20 +24,24 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: notion-sync
+  cancel-in-progress: false
+
 jobs:
   notion_sync:
-    timeout-minutes: 15
+    timeout-minutes: 30
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-      - name: Sync repo docs to Notion
-        uses: pechorin/sync-repo-docs-to-notion@main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Sync docs to Notion
         env:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
-          # 该 Action 用 split('-').pop() 解析页面 ID，必须传「slug-<32位hex>」形式的 URL
-          NOTION_ROOT_PAGE_ID: https://app.notion.com/p/RepoMirror-4016f59ec8ba815c91cbfd69d41fd98e
-          FOLDER: ${{ github.workspace }}
-          RELATIVE_URLS_ROOT: ${{ github.server_url }}/${{ github.repository }}
-          IGNORE_CREATE_ERRORS: 1
-          DEBUG: 1
+          # 作战室：01~08 子页即仓库文档的镜像；交接台/导航/看板为手工编排层，脚本不触碰
+          NOTION_ROOT_PAGE: 4016f59e-c8ba-8159-bde0-eebbb26d4b36
+        run: python tools/notion-sync.py --force
