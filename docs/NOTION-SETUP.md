@@ -189,3 +189,86 @@ ntn CLI         =  同步到 Notion 的唯一通道（agent 用 shell 调）
 MCP             =  可选；加了会在"换 agent"时多一份配置负担
 ```
 
+---
+
+## 8. 当前配置状态（2026-10-22 · 已全部打通）
+
+### 8.1 三条通道并存
+
+| 通道 | 用在哪 | 认证 | 组件 |
+|---|---|---|---|
+| **Claude Code plugin** | Claude Code 会话内 | OAuth（首次） | `notion@claude-plugins-official`：**6 skills + 1 MCP** |
+| **`ntn` CLI** | 任何 agent（shell） | ✅ **已登录** | `ntn` 0.23.23 |
+| **Codex MCP** | Codex / ChatGPT 桌面端 | OAuth（`mcp-remote` 首次） | `[mcp_servers.notion]` |
+
+**三条通道连的是同一个 Notion 账号（XU YiBo 的工作空间），看到的是同一批页面。**
+
+### 8.2 Claude Code plugin
+
+```
+版本       0.1.0
+Scope      user
+状态       ✅ enabled
+Skills     create-database-row / create-page / create-task /
+           database-query / find / search
+MCP        notion
+常驻开销   ~156 token
+斜杠命令   /Notion:search  /Notion:create-page  /Notion:database-query
+           /Notion:create-task  /Notion:find  /Notion:tasks:*  （共 10 条）
+```
+
+换电脑时安装：
+
+```bash
+claude plugin install notion@claude-plugins-official
+```
+
+### 8.3 Codex MCP
+
+**⚠ 必须写三份** —— `~/.codex/launchers/launch-chatgpt.ps1` 会用变体文件**覆盖** `config.toml`：
+
+| 文件 | 何时生效 |
+|---|---|
+| `~/.codex/config.toml` | 当前生效 |
+| `~/.codex/config.custom.toml` | `-Mode custom`（DeepSeek） |
+| `~/.codex/config.native.toml` | `-Mode native`（原生 OpenAI） |
+
+三份都要有这一段：
+
+```toml
+[mcp_servers.notion]
+command = 'C:\Program Files\nodejs\npx.cmd'
+args = ["-y", "mcp-remote", "https://mcp.notion.com/mcp"]
+startup_timeout_sec = 180.0
+```
+
+> 与已有的 `[mcp_servers.ones]` 同一套模式（`npx mcp-remote`）。
+> 首次启动会弹浏览器走 OAuth；之后免登录。
+
+**改完验证**（TOML 合法性 + 段落存在）：
+
+```powershell
+python -c "import tomllib,os;d=tomllib.load(open(os.path.expanduser('~/.codex/config.toml'),'rb'));print(d['mcp_servers']['notion'])"
+```
+
+### 8.4 已建的 Notion 页面
+
+| 名称 | page id |
+|---|---|
+| **DISCO 逆向 · 作战室** | `4016f59e-c8ba-8159-bde0-eebbb26d4b36` |
+| 交接台 | 已写在作战室首屏（heading + 3 段 + 分隔线） |
+
+链接：<https://app.notion.com/p/DISCO-4016f59ec8ba8159bde0eebbb26d4b36>
+
+### 8.5 换电脑时的完整动作
+
+```
+① 装 Notion 桌面端（可选，网页版也行）
+② ntn：winget install --id Notion.ntn --source winget  →  ntn login
+③ Claude Code：claude plugin install notion@claude-plugins-official
+④ Codex：把 §8.3 的三段 TOML 写进三份 config 变体
+⑤ 装 skill：Copy-Item -Recurse .\skills\notion-journal "$env:USERPROFILE\.claude\skills\"
+⑥ 打开 Notion → 「DISCO 逆向 · 作战室」→ 读「交接台」
+```
+
+

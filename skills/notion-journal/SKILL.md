@@ -124,10 +124,26 @@ git clone https://github.com/BigStartByXuyb/disco-reverse-engineering.git D:\rep
 
 ---
 
-## 页面对照（首次建好后回填）
+## 页面对照（已回填）
 
 | 名称 | Notion page id |
 |---|---|
-| DISCO 逆向 · 作战室 | `<待填>` |
-| 交接台 | `<待填>` |
-| 施工日志（database） | `<待填>` |
+| **DISCO 逆向 · 作战室** | `4016f59e-c8ba-8159-bde0-eebbb26d4b36` |
+| 交接台 | 已写在作战室首屏（无独立页面） |
+| 施工日志（database） | 尚未创建 |
+
+> 页面链接：<https://app.notion.com/p/DISCO-4016f59ec8ba8159bde0eebbb26d4b36>
+
+---
+
+## 三条通道（同一账号，同一批页面）
+
+| 通道 | 用在哪 | 认证 |
+|---|---|---|
+| Claude Code plugin `notion@claude-plugins-official` | Claude Code 会话内 | OAuth（首次） |
+| **`ntn` CLI** | **任何 agent（shell）** | ✅ 已登录 |
+| Codex `[mcp_servers.notion]` | Codex / ChatGPT 桌面端 | OAuth（`mcp-remote` 首次） |
+
+> **Codex 侧必须写三份配置** —— `launch-chatgpt.ps1` 会用
+> `config.custom.toml` / `config.native.toml` 覆盖 `config.toml`。
+> 详见仓库 `docs/NOTION-SETUP.md` §8.3。
