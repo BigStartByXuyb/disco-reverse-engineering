@@ -282,13 +282,15 @@ python -c "import tomllib,os;d=tomllib.load(open(os.path.expanduser('~/.codex/co
 | **Agent status** | rich_text | ★ 插件 tasks 命令要求 |
 | **Agent blocked** | checkbox | ★ 插件 tasks 命令要求 |
 
-**三个视图**：
+**五个视图**：
 
 | 视图 | 类型 | 配置 |
 |---|---|---|
 | 默认 | table | — |
 | **看板 · 按状态** | board | 按「状态」分组，manual 排序，显示空列 |
 | **看板 · 按方向** | board | 按「方向」分组，manual 排序，显示空列 |
+| **日历** | calendar | 按「日期」显示，看时间线 |
+| **终止点** | list | **筛选 `状态 = 已停`** —— 开工前扫一眼，别重走死路 |
 
 > 建视图的 API 坑：`group_by` **必须带 `sort`**（`{"type":"manual"}`），
 > 否则报 `body.configuration.group_by.sort should be defined`。
