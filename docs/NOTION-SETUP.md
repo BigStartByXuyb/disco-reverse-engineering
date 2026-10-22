@@ -133,3 +133,59 @@ Notion 会保留目录结构，`docs/JOURNAL/*.md` 会变成子页面。
 
 **⇒ 如果只是"换电脑能看"，飞书是更省事的选择。**
 需要的话可以把同样的内容同步成飞书文档。
+
+---
+
+## 7. agent 互通：三条路，成本差很多
+
+| 方式 | 是什么 | **换 agent 的成本** | **换电脑的成本** | 需要什么 |
+|---|---|---|---|---|
+| **文件**（底座） | 仓库里的 Markdown | **0** | `git clone` | 文件系统 |
+| **CLI `ntn`**（写入通道） | Notion 官方命令行 | **0** —— 任何 agent 都能跑同一条命令 | 装一次 + `ntn login` | Node / winget |
+| **MCP** | `@notionhq/notion-mcp-server`（官方） | **每个 client 都要配一遍** | 每台机器都要配 | Node + token |
+
+### 为什么"换 agent"时 CLI 比 MCP 划算
+
+```
+MCP   = per-client 配置  → Claude Code 配一次、Cursor 配一次、Codex 再配一次…
+CLI   = 系统级命令        → 装一次，任何 agent 用 shell 都能调
+```
+
+**⇒ 如果目标是「换 agent 能接上」，CLI 是唯一做到"配一次到处能用"的方式。**
+
+### 共同前提：Integration Token（MCP 和 CLI 都要）
+
+1. 打开 <https://www.notion.so/my-integrations> → **New integration**
+2. 复制 token（形如 `ntn_...` 或 `secret_...`）
+3. **回到目标页面 → 右上角 `...` → `Connections` → 连上这个 integration**
+4. ⚠️ **第 3 步不做，API 一律返回 404** —— 这是最常见的坑，且报错看起来像"页面不存在"
+
+### 安装 CLI
+
+```powershell
+# 方式一：winget（清单里有 Notion.ntn）
+winget install --id Notion.ntn --source winget
+
+# 方式二：npm
+npm i -g ntn
+
+# 然后登录（会开浏览器）
+ntn login
+```
+
+### 安装 MCP（可选，只在某个 agent 特别需要结构化操作时）
+
+```powershell
+# Claude Code
+claude mcp add notion -- npx -y @notionhq/notion-mcp-server
+# 再按官方 README 设置 token 环境变量（NOTION_TOKEN）
+```
+
+### 推荐组合
+
+```
+仓库 Markdown   =  真源（唯一能改的地方）
+ntn CLI         =  同步到 Notion 的唯一通道（agent 用 shell 调）
+MCP             =  可选；加了会在"换 agent"时多一份配置负担
+```
+
