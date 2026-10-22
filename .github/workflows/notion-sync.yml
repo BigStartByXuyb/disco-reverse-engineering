@@ -1,0 +1,38 @@
+name: Sync docs to Notion
+
+# 方向：仓库 → Notion（单向镜像）
+# 触发：main 分支上任何 .md 变更，或手动触发
+# 落地页：https://app.notion.com/p/4016f59ec8ba815c91cbfd69d41fd98e
+#
+# 说明：
+#   - 使用第三方 Action pechorin/sync-repo-docs-to-notion（当前 0.0.1，示例用 @main）
+#   - 只同步 .md；不支持图片
+#   - 按文件树生成页面，与「作战室」下人工编排的 01~08 页面互不干扰
+#   - 已存在的页面按文件中写入的 md5 hash 判断是否更新
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  notion_sync:
+    timeout-minutes: 15
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Sync repo docs to Notion
+        uses: pechorin/sync-repo-docs-to-notion@main
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          NOTION_ROOT_PAGE_ID: 4016f59e-c8ba-815c-91cb-fd69d41fd98e
+          FOLDER: ${{ github.workspace }}
+          RELATIVE_URLS_ROOT: ${{ github.server_url }}/${{ github.repository }}
+          IGNORE_CREATE_ERRORS: 1
+          DEBUG: 1
