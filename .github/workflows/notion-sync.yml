@@ -31,7 +31,8 @@ jobs:
         uses: pechorin/sync-repo-docs-to-notion@main
         env:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
-          NOTION_ROOT_PAGE_ID: 4016f59e-c8ba-815c-91cb-fd69d41fd98e
+          # 该 Action 用 split('-').pop() 解析页面 ID，必须传「slug-<32位hex>」形式的 URL
+          NOTION_ROOT_PAGE_ID: https://app.notion.com/p/RepoMirror-4016f59ec8ba815c91cbfd69d41fd98e
           FOLDER: ${{ github.workspace }}
           RELATIVE_URLS_ROOT: ${{ github.server_url }}/${{ github.repository }}
           IGNORE_CREATE_ERRORS: 1
