@@ -253,12 +253,55 @@ python -c "import tomllib,os;d=tomllib.load(open(os.path.expanduser('~/.codex/co
 
 ### 8.4 已建的 Notion 页面
 
-| 名称 | page id |
+| 名称 | id |
 |---|---|
-| **DISCO 逆向 · 作战室** | `4016f59e-c8ba-8159-bde0-eebbb26d4b36` |
-| 交接台 | 已写在作战室首屏（heading + 3 段 + 分隔线） |
+| **DISCO 逆向 · 作战室**（根） | `4016f59e-c8ba-8159-bde0-eebbb26d4b36` |
+| 交接台 | 写在作战室首屏（heading + 3 段 + 分隔线） |
+| **施工日志（看板）** 数据库 | `4016f59e-c8ba-812c-8d81-f8da26691c3a` |
+| 　└ data_source | `4016f59e-c8ba-813f-a8fa-000bad38edc4` |
 
-链接：<https://app.notion.com/p/DISCO-4016f59ec8ba8159bde0eebbb26d4b36>
+**作战室下的 8 个子页**：01 快速接手 / 02 施工日志索引 / 03 平台与架构 /
+04 配置层 vs 业务层 / 05 Notion 与 Agent 协作 / 06 施工记录 10-16 /
+07 施工记录 10-21~22 / 08 施工日志模板
+
+**施工日志数据库的 13 个属性**：
+
+| 属性 | 类型 | 说明 |
+|---|---|---|
+| 标题 | title | |
+| 日期 | date | |
+| 状态 | select | 进行中 / 已停 / 已废弃 / 已完成 |
+| 方向 | select | 启动器 / 界面配置 / 逻辑层 / 多语言 / 配方 / 文档 / 协作 |
+| 执行 agent | select | Claude Code / Codex / Cursor / 人 |
+| **停在哪** | rich_text | ★ |
+| **为什么停** | rich_text | ★ |
+| **重启入口** | rich_text | ★ |
+| 前置条件 | rich_text | |
+| 关联文件 | rich_text | |
+| 置信度 | select | 取证 / 强旁证 / 推断 / 未取证 |
+| **Agent status** | rich_text | ★ 插件 tasks 命令要求 |
+| **Agent blocked** | checkbox | ★ 插件 tasks 命令要求 |
+
+**三个视图**：
+
+| 视图 | 类型 | 配置 |
+|---|---|---|
+| 默认 | table | — |
+| **看板 · 按状态** | board | 按「状态」分组，manual 排序，显示空列 |
+| **看板 · 按方向** | board | 按「方向」分组，manual 排序，显示空列 |
+
+> 建视图的 API 坑：`group_by` **必须带 `sort`**（`{"type":"manual"}`），
+> 否则报 `body.configuration.group_by.sort should be defined`。
+> 且 `Notion-Version` 要用 `2026-03-11`（旧版 2022-06-28 没有 `/v1/views`）。
+
+**已灌入 6 条记录**：10-16 离线版跑通（已完成）、10-21~22 架构与 DMB（已停）、
+多语言 5 段（已完成）、配置 vs 业务（已完成）、Notion 三通道（已完成）、
+挖 .DFD 配方（进行中）。
+
+链接：
+
+- 作战室 <https://app.notion.com/p/DISCO-4016f59ec8ba8159bde0eebbb26d4b36>
+- 看板视图 <https://app.notion.com/p/4016f59ec8ba812c8d81f8da26691c3a?v=4016f59ec8ba81108202000cefc75524>
 
 ### 8.5 换电脑时的完整动作
 
