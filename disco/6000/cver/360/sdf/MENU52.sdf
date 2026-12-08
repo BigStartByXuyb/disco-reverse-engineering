@@ -14,18 +14,18 @@ INCLUDE=SP_Panel.sdf
 ?endif
 !_OP_IR <<<
 %%6 SetMinPanel
-%%5 CmdToIPU "wndset show",%%5 CmdToIPU "wndsize -1"
-%%5 CmdToIPU "DISPLAY -1"
-%%5 CmdToIPU "CLEAR 2"
+!%%5 CmdToIPU "wndset show",%%5 CmdToIPU "wndsize -1"
+!%%5 CmdToIPU "DISPLAY -1"
+!%%5 CmdToIPU "CLEAR 2"
 %%5 drawHairLine "2 0"
 NCMP #ALI_READY 0, %%0 WMAuto "DISP MAG HI",NSET ALI_READY 1
-%%0 WMAuto "INDEX READ XY"
-%%0 RunProc "WATER ON cm"
+!%%0 WMAuto "INDEX READ XY"
+!%%0 RunProc "WATER ON cm"
 %%2 R
 SSET UNIT $UNIT_MODE
 NCMP #WORK_THETA 1 && NSET COMMENT 101
-%%0 WMAuto "INDEX SYOKI"
-%%5 CmdToIPU "DISPLAY 0 0 1"
+!%%0 WMAuto "INDEX SYOKI"
+!%%5 CmdToIPU "DISPLAY 0 0 1"
 
 @MAIN
 DISABLE *0A,*0B
