@@ -24,9 +24,16 @@ foreach($engineeringFile in Get-Content -LiteralPath $engineeringManifest){if(-n
 if($CheckOnly){Write-Output "Validated files; language=$language; font=$font";return}
 if(-not(Test-Path -LiteralPath 'C:\temp' -PathType Container)){throw 'Dmd.dll requires C:\temp for encoded data. Create this directory before starting; original data files must not be replaced.'}
 foreach($name in 'Vm','Kit6000','Kit6000_offline','OpePane','NTMMM','NTMMM_offline'){if(Get-Process -Name $name -ErrorAction SilentlyContinue){throw "$name already running. Close the existing software before starting a second instance."}}
+$logHelperNames=@('UraLog','LogDBDlg','LogDBDlg_offline','LogDBDlg_offline_test','LogDBDlg_dao_test')
 foreach($name in 'BldLifePredict','Starter3','dm','MsgmSock','OptionDaemon','DprDaemon','DeviceRead','UraLog','LogDBDlg','LogDBDlg_offline','LogDBDlg_offline_test','LogDBDlg_dao_test'){
  foreach($existing in @(Get-Process -Name $name -ErrorAction SilentlyContinue)){
-  throw "Existing DISCO-related process $name PID=$($existing.Id) path=$($existing.Path). Close the other instance first; shared VM synchronization names may conflict."
+  if($logHelperNames -contains $name){
+   Note "Closing leftover log window $name PID=$($existing.Id)"
+   try{Stop-Process -Id $existing.Id -Force -ErrorAction Stop}
+   catch{throw "Failed to close leftover log window $name PID=$($existing.Id): $($_.Exception.Message)"}
+  }else{
+   throw "Existing DISCO-related process $name PID=$($existing.Id) path=$($existing.Path). Close the other instance first; shared VM synchronization names may conflict."
+  }
  }
 }
 Note 'Starting offline UI directly; Starter3 EmbeddedOS/RAS initialization is not invoked.'
